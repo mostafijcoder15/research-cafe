@@ -24,6 +24,11 @@ Route::get('/clear-all', function() {
     Artisan::call('config:clear');
     return "All is cleared";
 });  
+
+Route::get('/', function () {
+    return redirect('https://researchadmission.com/login');
+    // return redirect('http://research_applicant.test/login');
+});
  
 Route::get('/register-cafe', [App\Http\Controllers\HomeController::class,'signupFormCafe'])->name('signup-form-cafe');
 Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'signupFormCafeDemo'])->name('signup-form-cafe'); 

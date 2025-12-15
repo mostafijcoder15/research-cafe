@@ -1,4 +1,4 @@
-@extends('applicant.research_cafe.layouts.master')
+@extends('research_cafe.layouts.master')
 @push('title') All Courses @endpush
 @push('css')
 <style>
