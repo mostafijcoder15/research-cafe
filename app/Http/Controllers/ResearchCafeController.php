@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\ResearchCafe;
+use Auth;
+use DB;
+use Carbon\Carbon;
+
+class ResearchCafeController extends Controller
+{
+    public function __construct()
+    {
+         $this->middleware('researchcafe');
+    }
+
+    public function researchCafeProfile(){  
+
+        $cafeUser = Auth::guard('researchcafe')->user(); 
+        $data['cafeUser'] = $cafeUser; 
+        
+        return view('research_cafe.cafe_profile',$data);
+    }
+
+    public function researchDashboard(){ 
+        return view('research_cafe.dashboard');
+    }
+
+    public function researchEventDetails(){ 
+        return view('research_cafe.event_details');
+    }
+
+    public function cafeLogout(){
+        Auth::guard('researchcafe')->logout();
+        request()->session()->invalidate();
+        return redirect('/login');
+
+    }
+}

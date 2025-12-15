@@ -1,0 +1,1083 @@
+@extends('applicant.research_cafe.layouts.master')
+@push('title') Dashboard @endpush
+@push('css')
+<style>
+    .white_box.top_flex_menu_box{
+        padding: .95rem 1.15rem;
+    }
+    /* .white_box.top_flex_menu_box .col-md-3{
+        padding: 0 0.15rem;
+    } */
+    .top_flex_menu {
+        display: flex;
+        width: 100%;
+        gap: .35rem;
+        padding: .5rem;
+        border: 1px solid #afaad62e;
+    }
+    .top_flex_menu .left {
+        width: 2.05rem;
+    }
+    .top_flex_menu .right {
+        width: calc(100% - 2.05rem);
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #50519e;
+    }
+    .top_flex_menu .left .fi {
+        background: #ddd2db;
+        width: 2.05rem;
+        height: 2.05rem;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        color: #50519e;
+    }
+    .top_flex_menu .right .sub_line {
+        display: block;
+        font-size: .825rem;
+        font-weight: 300;
+        color: #5e6266;
+    }
+    .top_flex_menu:hover{
+        background: #ddd2db;
+    }
+    .top_flex_menu:hover .right{
+        color: #f57629;
+    }
+    .top_flex_menu:hover .left .fi {
+        background: #f57629;
+        color: #fff;
+    }
+    .event_box .event_top .title{
+        font-size: .95rem;
+        font-weight: 600;
+        color: #50519e;
+        margin-bottom: .5rem;
+        line-height: 1.25;
+    }
+    .event_box .event_top .title a{
+        color: #50519e;
+    }
+    .event_box .event_top .title:hover a{
+        color: #f57629;
+    }
+    .event_box .description, .event_box .bottom{
+        border-top: 1px solid #afaad62e;
+        padding-top: .5rem;
+        margin-top: .75rem;
+    }
+    .event_box .description .icon_line .fi{
+        top: .125rem;
+        position: relative;
+    }
+    .event_box .bottom .bottom_items, .event_box .event_top .top_items{
+        display: flex;
+    }
+    .event_box .item{
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+    }
+    .event_box .item .left{
+        width: 2rem;
+    }
+    .event_box .item .right{
+        width: calc(100% - 2rem);
+    }
+    .event_box .item .left .fi{
+        background: #afaad626;
+        font-size: .85rem;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 30px;
+        color: #50519e;
+        display: block;
+        margin-top: 0.25rem;
+    }
+    .event_box .bold_text{
+        font-size: .825rem;
+    }
+    .event_box .event_top .left .host_logo{
+        width: 1.75rem;
+        height: 1.75rem;
+        background: #fff;
+        padding: .1rem;
+        border: 1px solid #afaad62e;
+        border-radius: .375rem;
+        align-content: center;
+        margin-top: 0.25rem;
+    }
+    .event_box .event_top .left .host_logo img{
+        border-radius: .375rem;
+    }
+    .event_box .event_top .left .fi{
+        background: #fff;
+        border: 1px solid #afaad62e;
+    }
+    .event_box .bottom .join_link{
+        top: .1rem;
+        position: relative;
+        margin-left: .25rem;
+        font-size: .75rem;
+    }
+    .event_box .bottom .col-md-4{
+        text-align: right;
+    }
+    .event_list{
+        height: 14.75rem;
+    }
+    .event_list .flex_item {
+        border: none;
+        border-bottom: 1px solid #afaad62e;
+        padding: .75rem 0;
+    }
+    .event_list .flex_item:first-child{
+        padding-top: 0;
+    }
+    .event_list .flex_item:last-child{
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    .event_list .flex_item:hover {
+        background: none;
+    }
+    .event_list .flex_item .light_text {
+        font-size: .9rem;
+        font-weight: 300;
+    }
+    .research_course .card_box{
+        padding: .75rem;
+        border: 1px solid #afaad62e;
+        border-radius: .375rem;
+        color: #161c2d;
+    }
+    .research_course .card_box:hover{
+        background: #afaad626;
+    }
+    .research_course .card_box .img_box img{
+        border-radius: .375rem;
+        width: 100%;
+        aspect-ratio: 12/6;
+        object-fit: cover;
+    }
+    .research_course .card_box .university_box{
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+        margin: .75rem 0;
+    }
+    .research_course .card_box .university_box .left {
+        width: 2rem;
+        height: 2rem;
+        background: #fff;
+        padding: .25rem;
+        border: 1px solid #afaad65e;
+        border-radius: .375rem;
+        z-index: 1;
+        align-content: center;
+        line-height: 1rem;
+    }
+    .research_course .card_box .university_box .left img {
+        border-radius: .375rem;
+    }
+    .research_course .card_box .university_box .right{
+        width: calc(100% - 2rem);
+        align-self: center;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+    .research_course .card_box .title{
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+        margin-bottom: .5rem;
+    }
+    .research_course .card_box .bottom{
+        line-height: 1.25;
+    }
+    .research_course .card_box .bottom .review_line .star{
+        font-weight: 400;
+    }
+    .research_course .card_box .bottom .review_line .star .fi{
+        top: .1rem;
+        position: relative;
+    }
+    .research_course .card_box .bottom .speaker{
+        line-height: 1.25;
+        font-size: .85rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+    }
+    .flex_item {
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+        padding: .75rem;
+        border: 1px solid #afaad62e;
+        border-radius: .375rem;
+    }
+    .flex_item .left {
+        width: 2.05rem;
+    }
+    .flex_item .right {
+        width: calc(100% - 2.05rem);
+        align-self: center;
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+    }
+    .flex_item .left .fi {
+        background: #afaad626;
+        width: 2.05rem;
+        height: 2.05rem;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        color: #585757;
+        border-radius: .375rem;
+    }
+    .flex_item:hover{
+        background: #afaad626;
+    }
+    .no_info_box {
+        color: #e43f52;
+        border: 1px solid #afaad62e;
+        padding: .5rem 1rem;
+        border-radius: 0.375rem;
+        font-size: .85rem;
+        background: #fff;
+    }
+    .white_box_title_sub{
+        margin-left: 1.175rem;
+    }
+
+    /* .split_part .white_box {
+        background: #17a2b81a;
+    } */
+    .split_part .part_inner {
+        height: 17rem;
+        margin-top: 1.5rem;
+    }
+    .split_part .part_inner .flex_item {
+        background: #fff;
+        margin-bottom: .5rem;
+    }
+    .split_part .part_inner .flex_item .light_text {
+        font-size: .9rem;
+        font-weight: 300;
+    }
+    .split_part .part_inner .flex_item .light_text .fi {
+        color: #737578;
+        top: 0.05rem;
+        position: relative;
+        font-size: .75rem;
+        margin-right: .25rem;
+    }
+    .split_part .part_inner .flex_item .left img {
+        width: 2rem;
+        border-radius: .375rem;
+        margin-top: .15rem;
+    }
+    .split_part .last_coll .part_inner{
+        height: 5.075rem;
+    }
+    .split_part .admission_fair .part_inner .flex_item{
+        border: none;
+        border-bottom: 1px solid #afaad62e;
+        border-radius: 0;
+        padding: .75rem 0;
+    }
+    .split_part .admission_fair .part_inner .flex_item:first-child{
+        padding-top: 0;
+    }
+    .split_part .admission_fair .part_inner .flex_item:last-child{
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    .cafe_premium .row .col-md-4 .cafe_box {
+        padding: 1rem;
+        border-radius: 0.375rem;
+        /* background: #17a2b81a; */
+        min-height: 11.6rem;
+        border: 1px solid #afaad62e;
+    }
+    .cafe_premium .cafe_box .cafe_title {
+        display: flex;
+        width: 100%;
+        gap: 10px;
+        align-items: center;
+    }
+    .cafe_premium .cafe_box .cafe_title .left {
+        width: 2.05rem;
+    }
+    .cafe_premium .cafe_box .cafe_title .left .fi {
+        background: #afaad626;
+        width: 2.05rem;
+        height: 2.05rem;
+        border-radius: .375rem;
+        color: #585757;
+        border: 1px solid #afaad62e;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        margin-top: -.9rem;
+    }
+    .cafe_premium .cafe_box .cafe_title .right {
+        width: calc(100% - 2.05rem);
+        align-self: center;
+    }
+    .cafe_premium .cafe_box .cafe_title .right .main_line {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #585757;
+        margin-bottom: -.3rem;
+    }
+    .cafe_premium .cafe_box .cafe_title .right .light_text {
+        font-size: .8rem;
+    }
+    .cafe_premium .row .col-md-4 .cafe_box .cafe_text {
+        min-height: 4rem;
+        margin-bottom: .5rem;
+    }
+    .cafe_premium .cafe_box .gen_btn_sm {
+        position: absolute;
+        bottom: 1rem;
+    }
+    .gen_btn_sm {
+        background: #372580;
+        color: #fff;
+        border: 1px solid #372580;
+        border-radius: 0.25rem;
+        padding: .05rem .5rem;
+        font-size: .7rem;
+    }
+    .gen_btn_sm:hover {
+        background: #fff;
+        color: #372580;
+    }
+</style>
+@endpush
+@section('content')
+<div class="row">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12 mb-4">
+                <div class="white_box top_flex_menu_box">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="top_flex_menu">
+                                    <div class="left">
+                                        <i class="fi fi-rr-question"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Have a query on Research?</span>
+                                        Ask a Question
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="top_flex_menu">
+                                    <div class="left">
+                                        <i class="fi fi-rr-time-twenty-four"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Need professional support?</span>
+                                        Book a Service
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="top_flex_menu">
+                                    <div class="left">
+                                        <i class="fi fi-rr-people-network-partner"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Need guidance from faculty?</span>
+                                        Consult a Mentor
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="top_flex_menu">
+                                    <div class="left">
+                                        <i class="fi fi-rr-meeting"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Get support from a PhD student</span>
+                                        Consult a Peer
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="white_box event_box">
+                    <div class="event_top">
+                        <div class="title"><a href="{{ url('/cafe/event-details') }}">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</a></div>
+                        {{-- <div class="left">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <span class="bold_text me-1">
+                                        <i class="fi fi-rr-clock me-1"></i>
+                                        13 Dec 2025, 4:45 PM
+                                    </span>
+                                    <span class="text-warning">(14 days left)</span>
+                                    <br>
+                                    <span>Format: Online / Face-to-Face</span>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <i>Registration Deadline: 10 Dec 2025</i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="right">
+                            <div class="host_logo">
+                                <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                            </div>
+                        </div> --}}
+                        <div class="top_items">
+                            <div class="item">
+                                <div class="left">
+                                    <div class="host_logo">
+                                        <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <span class="light_text">Hosted By </span>
+                                    <span class="bold_text d-block">ABC Consultation</span>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <div class="left">
+                                    <i class="fi fi-rr-calendar-clock"></i>
+                                </div>
+                                <div class="right">
+                                    <span class="light_text">Date and Time </span>
+                                    <span class="bold_text d-block">
+                                        <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <div class="left">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <div class="right">
+                                    <span class="light_text">Suitable For </span>
+                                    <span class="bold_text d-block">PhD Applicant</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="description">
+                        <div class="light_text">Description</div>
+                        <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</span>
+                        <div class="row my-2">
+                            <div class="col-md-12">
+                                <span class="light_text">Seassion Speakers: </span>
+                                <span class="bold_text">John Doe, Mark Royel, Jemi Anderson</span>
+                            </div>
+                        </div>
+                        <div class="row my-2">
+                            <div class="col-md-9">
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-square-info me-1"></i>
+                                    Available for Bangladeshi members only
+                                </span>
+                                <span class="icon_line d-block">
+                                    <i class="fi fi-rr-calendar me-1"></i>
+                                    <i>Registration Deadline: 10 Dec 2025</i>
+                                </span>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <span class="light_text">Taught in: </span>
+                                Bangla
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="bottom_items">
+                                    <div class="item">
+                                        <div class="left">
+                                            <i class="fi fi-rr-site-alt"></i>
+                                        </div>
+                                        <div class="right">
+                                            <span class="light_text">Online </span>
+                                            <span class="bold_text d-block">
+                                                Join Now
+                                                <a href="javascript:void()" class="join_link" target="__blank">
+                                                    <i class="fi fi-rr-link-alt"></i>
+                                                </a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    {{-- <div class="item">
+                                        <div class="left">
+                                            <i class="fi fi-rr-street-view"></i>
+                                        </div>
+                                        <div class="right">
+                                            <span class="light_text">Face-to-Face </span>
+                                            <span class="bold_text d-block">Aston University</span>
+                                        </div>
+                                    </div> --}}
+                                    <div class="item ms-1">
+                                        <div class="left">
+                                            <i class="fi fi-rr-fee-receipt"></i>
+                                        </div>
+                                        <div class="right">
+                                            <span class="light_text">Admission Fees </span>
+                                            <span class="bold_text d-block">£50</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="button" class="btn gen_btn mt-3">Reserve a Seat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="white_box">
+                    <h6 class="white_box_title">
+                        <i class="fi fi-rr-calendar-image"></i>
+                        Upcoming Event
+                    </h6>
+                    <div class="event_list scroll_bar">
+                        <div class="flex_item">
+                            <div class="left">
+                                <i class="fi fi-rr-calendar-image"></i>
+                            </div>
+                            <div class="right">
+                                <div class="bold_text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto, pariatur?</div>
+                                <span class="light_text">13 Dec 2025, 4:45 PM</span> <br>
+                                <span class="light_text">Online</span>
+                            </div>
+                        </div>
+                        <div class="flex_item">
+                            <div class="left">
+                                <i class="fi fi-rr-calendar-image"></i>
+                            </div>
+                            <div class="right">
+                                <div class="bold_text">Lorem ipsum dolor sit amet.</div>
+                                <span class="light_text">13 Dec 2025, 4:45 PM</span> <br>
+                                <span class="light_text">Online</span>
+                            </div>
+                        </div>
+                        <div class="flex_item">
+                            <div class="left">
+                                <i class="fi fi-rr-calendar-image"></i>
+                            </div>
+                            <div class="right">
+                                <div class="bold_text">Lorem ipsum dolor, sit amet consectetur adipisicing.</div>
+                                <span class="light_text">13 Dec 2025, 4:45 PM</span> <br>
+                                <span class="light_text">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-end mt-1">
+                        <button type="button" class="btn gen_btn">View More</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-4 research_course">
+                <div class="white_box">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="white_box_title mb-0">
+                                <i class="fi fi-rr-department"></i>
+                                Research Skill Development Courses
+                            </h6>
+                            <span class="light_text d-block mb-3 white_box_title_sub">Offered by academics and expert</span>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button type="button" class="btn gen_btn mb-3">View More</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="img_box">
+                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="university_box">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="review_line">
+                                            <span class="star">
+                                                <i class="fi fi-rr-star me-1"></i>
+                                                4.8
+                                            </span>
+                                            <span class="light_text">
+                                                <span class="mx-1">&bull;</span>
+                                                2K reviews
+                                            </span>
+                                        </div>
+                                        <div class="light_text">
+                                            Lorem
+                                            <span class="mx-1">&bull;</span>
+                                            Ipsum
+                                            <span class="mx-1">&bull;</span>
+                                            3-6 Months
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="img_box">
+                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="university_box">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="review_line">
+                                            <span class="star">
+                                                <i class="fi fi-rr-star me-1"></i>
+                                                4.8
+                                            </span>
+                                            <span class="light_text">
+                                                <span class="mx-1">&bull;</span>
+                                                2K reviews
+                                            </span>
+                                        </div>
+                                        <div class="light_text">
+                                            Lorem
+                                            <span class="mx-1">&bull;</span>
+                                            Ipsum
+                                            <span class="mx-1">&bull;</span>
+                                            3-6 Months
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="img_box">
+                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="university_box">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="review_line">
+                                            <span class="star">
+                                                <i class="fi fi-rr-star me-1"></i>
+                                                4.8
+                                            </span>
+                                            <span class="light_text">
+                                                <span class="mx-1">&bull;</span>
+                                                2K reviews
+                                            </span>
+                                        </div>
+                                        <div class="light_text">
+                                            Lorem
+                                            <span class="mx-1">&bull;</span>
+                                            Ipsum
+                                            <span class="mx-1">&bull;</span>
+                                            3-6 Months
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="img_box">
+                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="university_box">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p>Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="review_line">
+                                            <span class="star">
+                                                <i class="fi fi-rr-star me-1"></i>
+                                                4.8
+                                            </span>
+                                            <span class="light_text">
+                                                <span class="mx-1">&bull;</span>
+                                                2K reviews
+                                            </span>
+                                        </div>
+                                        <div class="light_text">
+                                            Lorem
+                                            <span class="mx-1">&bull;</span>
+                                            Ipsum
+                                            <span class="mx-1">&bull;</span>
+                                            3-6 Months
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-4 research_course">
+                <div class="white_box">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="white_box_title mb-0">
+                                <i class="fi fi-rr-calendar-image"></i>
+                                Workshop
+                            </h6>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button type="button" class="btn gen_btn mb-3">View More</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="university_box mt-0">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            <span class="bold_text d-block">Host</span>
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="bold_text">
+                                            Beginner
+                                            <span class="mx-1">&bull;</span>
+                                            <span class="simpl_bdg">Online</span>
+                                            <span class="mx-1">&bull;</span>
+                                            2 Hours
+                                        </div>
+                                        <div class="light_text mt-3">Session Speaker</div>
+                                        <div class="speaker">John Doe</div>
+                                        <div>Consultant</div>
+                                        <div>Nutinghum University</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="university_box mt-0">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            <span class="bold_text d-block">Host</span>
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="bold_text">
+                                            Beginner
+                                            <span class="mx-1">&bull;</span>
+                                            <span class="simpl_bdg">Online</span>
+                                            <span class="mx-1">&bull;</span>
+                                            2 Hours
+                                        </div>
+                                        <div class="light_text mt-3">Session Speaker</div>
+                                        <div class="speaker">John Doe</div>
+                                        <div>Consultant</div>
+                                        <div>Nutinghum University</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="university_box mt-0">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            <span class="bold_text d-block">Host</span>
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="bold_text">
+                                            Beginner
+                                            <span class="mx-1">&bull;</span>
+                                            <span class="simpl_bdg">In Person</span>
+                                            <span class="mx-1">&bull;</span>
+                                            2 Hours
+                                        </div>
+                                        <div class="light_text mt-3">Session Speaker</div>
+                                        <div class="speaker">John Doe</div>
+                                        <div>Consultant</div>
+                                        <div>Nutinghum University</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="university_box mt-0">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            <span class="bold_text d-block">Host</span>
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="bold_text">
+                                            Beginner
+                                            <span class="mx-1">&bull;</span>
+                                            <span class="simpl_bdg">Online</span>
+                                            <span class="mx-1">&bull;</span>
+                                            2 Hours
+                                        </div>
+                                        <div class="light_text mt-3">Session Speaker</div>
+                                        <div class="speaker">John Doe</div>
+                                        <div>Consultant</div>
+                                        <div>Nutinghum University</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-4 split_part">
+                <div class="row">
+                    <div class="col-md-4 admission_fair">
+                        <div class="white_box">
+                            <h6 class="white_box_title mb-0">
+                                <i class="fi fi-rr-calendar-image"></i>
+                                Admission Fair
+                            </h6>
+                            <div class="part_inner scroll_bar">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold_text">Admission Fair 2025</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Dhaka, Bangladesh
+                                        </span> <br>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Feb 2025 - 10.00am to 5.00pm
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold_text">Admission Fair 2025</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Dhaka, Bangladesh
+                                        </span> <br>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Feb 2025 - 10.00am to 5.00pm
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold_text">Admission Fair 2025</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Dhaka, Bangladesh
+                                        </span> <br>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Feb 2025 - 10.00am to 5.00pm
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="white_box">
+                            <h6 class="white_box_title mb-0">
+                                <i class="fi fi-rr-calendar-image"></i>
+                                ResearchCon Student
+                            </h6>
+                            <div class="part_inner scroll_bar">
+                                <div class="no_info_box">
+                                    No Event available
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 last_coll">
+                        <div class="white_box">
+                            <h6 class="white_box_title mb-0">
+                                <i class="fi fi-rr-population-globe"></i>
+                                Join our Community in your country
+                            </h6>
+                            <div class="part_inner scroll_bar">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold_text">United Kingdom</div>
+                                        <span class="light_text">150 Members</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="white_box mt-3">
+                            <h6 class="white_box_title">
+                                <i class="fi fi-rr-users-medical"></i>
+                                We're already on your campus - Join us!
+                            </h6>
+                            <div class="part_inner scroll_bar">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold_text">Dhaka University</div>
+                                        <span class="light_text">10 Members</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-4">
+                <div class="white_box cafe_premium">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="cafe_box">
+                                <div class="cafe_title">
+                                    <div class="left">
+                                        <i class="fi fi-rr-mug-hot-alt"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">Channel</span>
+                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                                <div class="cafe_text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe voluptate reprehenderit placeat, tempora cum hic.
+                                </div>
+                                {{-- <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cafe_box">
+                                <div class="cafe_title">
+                                    <div class="left">
+                                        <i class="fi fi-rr-user"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">Internship</span>
+                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                                <div class="cafe_text">
+                                    3-Month Internships with PhD Mentors — For Research Café Members Only.
+                                </div>
+                                {{-- <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cafe_box">
+                                <div class="cafe_title">
+                                    <div class="left">
+                                        <i class="fi fi-rr-calendar-day"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">Freelancing</span>
+                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                                <div class="cafe_text">
+                                    We are launching freelance opportunities for qualified professionals seeking part-time or full-time research assignments, available exclusively to Research Café Members.
+                                </div>
+                                {{-- <button class="btn gen_btn_sm" type="button">Coming soon</button> --}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

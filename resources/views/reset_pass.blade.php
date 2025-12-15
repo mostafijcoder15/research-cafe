@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="utf-8" />
+            <div class="alert" style="margin-bottom: 0px; color: #3c3d5b; padding: 0px !important;">  
+            <title>Research Admission</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <meta name="description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
+            <meta name="keywords" content="" />
+
+            <!-- facebook tags -->
+            <meta property="og:url" content="http://www.facebook.com/researchadmission"/>
+            <meta property="og:type" content="website"/>
+            <meta property="og:title" content="Research Admission"/>
+            <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many"/>
+            <!-- Linkedin tags -->
+            <meta property="og:url" content="https://www.linkedin.com/company/researchadmission"/>
+            <meta property="og:type" content="website"/>
+            <meta property="og:title" content="Research Admission"/>
+            <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many"/>
+
+            <!-- favicon -->
+            <link rel="shortcut icon" href="{{asset('web/images/facicon_img.png') }}">
+            <!-- Bootstrap -->
+            <link href="{{ asset('web/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+            <!-- tobii css -->
+            <link href="{{asset('web/css/tobii.min.css')}}" rel="stylesheet" type="text/css" />
+            <!-- Icons -->
+            <link href="{{asset('web/css/materialdesignicons.min.css')}}" rel="stylesheet" type="text/css" />
+            <link rel="stylesheet" type="text/css" href="{{ asset('web/stylesheets/font-awesome.min.css') }}" />
+            <link rel="stylesheet" href="https://unicons.iconscout.com/release/v3.0.6/css/line.css">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+            <!-- Slider -->
+            <link rel="stylesheet" href="{{asset('web/css/tiny-slider.css')}}"/>
+            <!-- Main Css -->
+            <link href="{{asset('web/css/style.css')}}" rel="stylesheet" type="text/css" id="theme-opt" />
+            <link href="{{asset('web/css/colors/default.css')}}" rel="stylesheet" id="color-opt">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;900&display=swap" rel="stylesheet">
+
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&display=swap" rel="stylesheet">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300&display=swap" rel="stylesheet">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="{{ asset('css/pnotify/pnotify.min.css') }}">
+            <link href="{{ asset('css/noty/lib/noty.css') }}" rel="stylesheet" type="text/css">
+            <link href="{{ asset('css/noty/lib/themes/sunset.css') }}" rel="stylesheet" type="text/css">
+            <link href="{{ asset('css/wait-me/waitMe.min.css') }}" rel="stylesheet" type="text/css">
+            <link href="{{asset('assets/flaticon-2.6-0/css/uicons-regular-rounded.css')}}" rel="stylesheet" type="text/css" />
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+            <link href="{{ asset('css/pretty-checkbox/pretty-checkbox.min.css')}}"  rel="stylesheet" type="text/css">
+      </head>
+<style>
+
+body {
+   font-family: "Roboto Flex", serif !important;
+   font-family: "Roboto Flex", serif !important;
+}
+h1, h2, h3, h4, h5, h6 {
+   font-family: "Roboto Flex", serif !important;
+   font-family: "Roboto Flex", serif !important;
+} 
+.bg-half-170 {
+   padding: 0px;
+}
+.logo {
+    font-weight: 700;
+    font-size: 24px;
+    margin-right: 0px;
+    padding: 0 0 6px;
+    letter-spacing: 1px;
+    line-height: 68px;
+}
+a {
+    text-decoration: none !important;
+}
+.change_pass_btn {
+    margin-top: 0;
+    color: #ffff;
+    border: 1px solid #9f9fa169;
+    border-radius: 50%;
+    padding: 8px 8px;
+    margin-right: 0;
+    background: #191e38;
+    font-size: 15px!important;
+}
+.change_pass_btn:hover {
+    color: #ff7f00;
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1) 0s;
+    border: 1px solid #ff7f00 !important;
+}
+.icon_btn {
+    margin-top: 0;
+    color: #5556a0;
+    border-radius: 50%;
+    padding: 8px 8px;
+    margin-right: 0;
+    background: #e2e2fb;
+    font-size: 15px!important;
+}
+.icon_btn:hover {
+    color: #ff7f00;
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1) 0s;
+}
+.icon_bar {
+    width: fit-content;
+    overflow: auto;
+    border-radius: 0.25rem;
+    padding: 2px 4px;
+    margin: 0 auto;
+    border: 0.5px solid #d8e2e7;
+}
+
+.site-header {
+   /* position: fixed; */
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: auto;
+   max-height: 80px;
+   /* background: #fff; */
+   padding: 0px 15px 0 0;
+   z-index: 80;
+}
+.i-clock{
+   font-size: 20px;
+   border: 1px solid black;
+   padding: 8px;
+   border-radius: 10px;
+   background-color: black;
+   color: white;
+}
+.i-ellipse{
+   font-size: 19px;
+   padding: 11px 10px;
+   border-radius: 25px;
+   background-color: #d9d9f4;
+   color: #5556a0;
+}
+.i-user{
+   font-size: 19px;
+   padding: 11px 10px;
+   border-radius: 25px;
+   background-color: #797a8d5e;
+   color: #191e38;
+}
+.btn2 {
+   border-radius: 5px;
+   padding: 7px 9px;
+   background: #e5ebf7;
+   font-size: 13px !important;
+   color: #2466dc;
+   font-weight: 800;
+}
+.btn3 {
+    background-color: #191e38 !important;
+    color: white !important;
+    border-radius: 20px;
+    box-shadow: none !important;
+    padding: 3px 6px !important;
+    font-size: 11px;
+}
+.btn3:hover {
+    background: #fff !important;
+    color: #191e38 !important;
+    border-radius: 20px;
+    border-color: #191e38 !important;
+}
+.btn4 {
+   background-color: #191e38 !important;
+   color: white !important;
+   border-radius: 20px;
+   box-shadow: none !important;
+   padding: 9px 11px !important;
+   font-size: 14px;
+   font-weight: 900;
+   width: 100%;
+}
+.btn4:hover {
+    background: #fff !important;
+    color: #191e38 !important;
+    border-color: #191e38 !important;
+}
+.table {
+      width: 100%;
+      color: #6e6b7b;
+}
+.list_table thead tr th {
+      font-size: 12px;
+      font-weight: 700;
+      background-color: #16183f69;
+      text-transform: capitalize;
+      color: #ffff;
+}
+.list_table thead tr th {
+      padding: 11px 6px 10px!important;
+}
+.list_table .institute_info {
+      display: flex !important;
+}
+.list_table .institute_info .left {
+      width: 37px;
+      align-self: center;
+}
+.list_table .institute_info .left .fa {
+      background: #f1f0fb;
+      padding: 10px;
+      border-radius: 100%;
+      font-size: 14px;
+      color: #2e1153;
+}
+tbody, td, tfoot, th, thead, tr {
+      border-color: inherit;
+      /* border-style: dashed; */
+      border-width: 0;
+}
+.alert {
+    width: 100%;
+    display: -webkit-inline-box;
+    font-weight: bold !important;
+    color: black;
+    border-radius: 6px;
+    line-height: 1.2;
+}
+.bg-primary, .btn-primary, .btn-soft-primary:hover, .btn-soft-primary:focus, .btn-soft-primary:active, .btn-soft-primary.active, .btn-soft-primary.focus, .btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active, .btn-outline-primary.active, .btn-outline-primary.focus, .btn-outline-primary:not(:disabled):not(.disabled):active, .pagination .page-item.active .page-link, .nav-pills .nav-link.active, #preloader #status .spinner .double-bounce1, #preloader #status .spinner .double-bounce2, .social-icon li a:hover, #topnav .navbar-toggle.open span:hover, .bg-animation-left.crypto-home:after, .bg-animation-left.task-management-home:after, .classic-app-image .bg-app-shape:after, .classic-saas-image .bg-saas-shape:after, .swiper-slider-hero .swiper-container .swiper-button-prev:hover, .features.fea-primary:hover, .tns-nav button.tns-nav-active, .ribbon.ribbon-primary span, .sidebar .widget .tagcloud > a:hover, .work-container.work-modern .icons .work-icon:hover, .timeline-page .timeline-item .date-label-left:after, .timeline-page .timeline-item .duration-right:after, #navmenu-nav li.account-menu.active .navbar-link, #navmenu-nav li.account-menu:hover .navbar-link, .form-check-input.form-check-input:checked, .qs-datepicker-container .qs-squares .qs-square:not(.qs-empty):not(.qs-disabled):not(.qs-day):not(.qs-active):hover, .qs-datepicker-container .qs-squares .qs-square.qs-current, .carousel-indicators [data-bs-target], .carousel-indicators .active, .tns-controls button[data-controls="prev"]:hover, .tns-controls button[data-controls="next"]:hover, .back-to-top{
+   background-color: #2c2266 !important;
+}
+.nav-pills .nav-link.active{
+   background: #2c2266;
+   color: #ffffff !important;
+}
+.nav-pills .nav-link{
+   padding: 13px;
+}
+ ul li:hover>a {
+    background-color: #7962ff47 !important;
+    border-radius: 6px !important;
+}
+.nav-pills {
+    margin-bottom: 15px;
+    background: #f2f4f5;
+}
+.box1{
+   background-color: white;
+   /* border: 2px solid #2c2266; */
+   border-radius: 6px;
+   color: black;
+   box-shadow: 0 0 3px rgba(60, 72, 88, 0.15) !important; 
+   padding: 11px;
+}
+.box1 .icon{
+   border: 2px solid #eee; 
+   padding: 11px; 
+   border-radius: 6px;
+}
+.box1:hover{
+   background-color: white;
+   border: 2px solid #2c2266;
+   border-radius: 6px;
+   color: black;
+   padding: 11px;
+   transition: all 0.5s ease;
+}
+.box .icon:hover{
+   border: 2px solid #2c2266; 
+}
+.btn1{
+    background-color: #463993 !important;
+    color:white !important;
+    border-radius: 20px;
+    box-shadow:none !important;
+    font-size: 14px !important;
+    padding: 2px 11px;
+}
+.btn1:hover{
+    background: #ffff !important;
+    color: #463993 !important;
+    border-radius: 20px;
+    border: 1px solid #463993;
+}
+.logo {
+    font-weight: 700;
+    font-size: 24px;
+    margin-right: 0px;
+    padding: 0 0 6px;
+    letter-spacing: 1px;
+    line-height: 80px;
+}
+:root {
+   --bg: #2c2537;
+   --text: #fff;
+   --accent: gold;
+}
+   .form-group {
+   --pad: .75rem;
+   position: relative;
+}
+   input {
+   padding: var(--pad);
+   border-radius: 8px;
+   border: 1px solid #eee;
+   color: inherit;
+   width: 300px;
+   outline: none;
+}
+   label {
+   position: absolute;
+   left: var(--pad);
+   top: var(--pad);
+   padding-inline: .3em;
+   transition: transform 200ms;
+   pointer-events: none;
+   transform-origin: left;
+   translate: -.3em;
+   margin-top: 0px;
+   font-weight: 300;
+}
+
+   input::placeholder {
+   opacity: 0;
+}
+   input:focus + label,
+   input:not(:placeholder-shown) + label {
+   transform: translateY(calc(-50% - var(--pad))) scale(.8);
+   color: #985ACE;
+   background-color: white;
+   margin-top: -1px;
+}
+
+   input:focus {
+      border: 1px solid #985ACE;
+}
+   .form-control {
+      background-color: #F6F4F8;
+      height: 43px;
+      font-weight: 300;
+      border: none;
+}
+   .form-control:focus {
+      background-color: #F6F4F8;
+}
+</style>
+<section class="bg-half-170 d-table w-100" style="background: url('web/images/bg.png') center center; background-repeat: no-repeat; background-size: cover; height: 99.7vh;">
+      <div class="col-md-12">
+         <div style="background-color: #c3bfe045; text-align: left; box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px; height: 88px;">
+            <a class="logo" href="">
+               <img src="{{ asset('/web/images/Logo (1).png') }}" height="180" class="logo-light-mode" alt="" style="margin-top: -40px;">
+            </a>
+         </div>
+         <div class="row g-0 position-relative">
+            <div class="col-md-4"></div>
+            <div class="col-lg-4 cover-my-30 mt-5" style="width: 30%;">
+               <div class="cover-user-img align-items-center high">
+                  <div class="row">
+                     <div class="col-12" style="padding: 60px 0px;">
+                        <div class="login-page" style="background-color: white; border-radius: 13px;">
+                           <div class="card-body p-5">  
+                              <h6 class="mt-53 mb-4" style="text-align: center; font-weight: 800; font-size: 18px !important;">Reset Password</h6>
+                              <div>
+                                 <div class="col-md-12 mt-1">
+                                    <div class="mb-3"> 
+                                       <div class="form-group">
+                                          <input type="text" class="form-control" id="" placeholder="" name="email" value="" required="" autocomplete="off">
+                                          <label for="Email">Email </label>
+                                       </div>
+                                    </div>
+                                 </div>
+                                 <div class="col-md-12 mt-1">
+                                    <div class="mb-3"> 
+                                       <div class="form-group">
+                                          <input type="text" class="form-control" id="" placeholder="" name="password" value="" required="" autocomplete="off">
+                                          <label for="Password">Password </label>
+                                       </div>
+                                    </div>
+                                 </div>
+                                 <div class="col-md-12 mt-1">
+                                    <div class="mb-3"> 
+                                       <div class="form-group">
+                                          <input type="text" class="form-control" id="" placeholder="" name="confirm_password" value="" required="" autocomplete="off">
+                                          <label for="Confirm Password">Confirm Password </label>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div class="col-md-12">
+                                 <div class="row">
+                                    <div class="col-md-6">
+                                       <a href="" style="color: #463993;"><i class="fa-solid fa-arrow-left"></i> <span>Back to Log In </span></a>
+                                    </div>
+                                    <div class="col-md-6 text-end">
+                                       <button type="submit" class="btn btn1" style="font-size: 18px;">
+                                          {{ __('Reset Password') }}
+                                       </button>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="col-lg-4 padding-less"> </div> 
+            <div class="sidebar-footer mb-4" style="position: unset !important; display: block;bottom: 0px !important; margin-left: -17px; margin-right: -17px;">
+               <div class="sidebar-menu" style="padding: 0 !important;">
+                  <ul class="nav nav-pills nav-justified flex-column mb-0" id="" style="background: none;">
+                     <li class="nav-item" style="margin-bottom: -16px;">
+                        <div class="nav-link" style="border-radius: 0px !important;">
+                           <div class="text-start py-1 px-2">
+                              <p class="mb-2" style="font-size: 14px;text-align: center;  color: #7b2ebe; margin-left: -45px; padding: 5px; font-weight: 400;">Copyright © <script>document.write(new Date().getFullYear())</script>
+                              Research Admission</p>
+                           </div>
+                        </div><!--end nav link-->
+                     </li><!--end nav item-->
+                  </ul><!--end nav pills-->
+               </div>
+            </div> 
+         </div> 
+      </Section> 
+
+        <!-- javascript -->
+        <script src="{{asset('web/js/bootstrap.bundle.min.js')}}"></script>
+        <!-- tobii js -->
+        <script src="{{asset('web/js/tobii.min.js')}}"></script>
+        <!-- SLIDER -->
+        <script src="{{asset('web/js/tiny-slider.js')}}"></script>
+        <!-- Icons -->
+        <script src="{{asset('web/js/feather.min.js')}}"></script>
+        <!-- Main Js -->
+        <script src="{{asset('web/js/plugins.init.js')}}"></script>
+        <script src="{{asset('web/js/app.js')}}"></script>
+        <script src="{{ asset('css/jquery.min.js') }}"></script>
+        <script src="{{ asset('css/jquery-form/dist/jquery.form.min.js') }}"></script>
+        <script src="{{ asset('css/pnotify/pnotify.js') }}"></script>
+        <script src="{{ asset('css/noty/lib/noty.min.js') }}"></script>
+        <script src="{{ asset('css/wait-me/waitMe.min.js') }}"></script>
+    
+        </body>
+  </html>
+

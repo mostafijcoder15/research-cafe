@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+
+class ResearchCafe extends Authenticatable
+{
+    use Notifiable; 
+
+    protected $table = 'research_cafes';
+
+    protected $fillable = [
+        'first_name',
+        'last_name',
+        'email',
+        'membership_number',
+        'password',
+        'dob',
+        'nationality',
+        'gender',
+        'university',
+        'academic_level',
+        'present_location',
+        'is_academic',
+        'is_research_professional',
+        'joining_purpose',
+        'status',
+        'last_logged_timezone',
+        'last_logged_at',
+        'last_session_id',
+    ];
+
+    public $timestamps = true;
+
+    protected $hidden = [
+        'password', 'remember_token',
+    ];
+
+    public function get_country(){
+        return $this->belongsTo('App\Country', 'nationality');
+    }
+}

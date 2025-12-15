@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class University extends Model
+{
+    protected $guarded=['id']; 
+
+    public function country(){
+        return $this->belongsTo('App\Country','country_id','id');
+    } 
+     
+}

@@ -1,0 +1,436 @@
+<style>
+    .my_profile_toggle_part{
+        background: #fff;
+        position: relative;
+    }
+    .my_profile_toggle_part .white_box{
+        border: 1px solid #afaad62e;
+        padding: 1rem;
+        font-size: .85rem;
+        min-height: 17.5rem;
+    }
+    .my_profile_toggle_part .white_box .name{
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+        margin-bottom: .5rem;
+    }
+    .my_profile_toggle_part .white_box table{
+        width: 100%;
+    }
+    .my_profile_toggle_part .white_box table tr td{
+        /* border-bottom: 1px solid #afaad62e; */
+        padding: 0.1rem 0;
+    }
+    .my_profile_toggle_part .white_box table tr:last-child td{
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .my_profile_toggle_part .white_box table tr td:first-child{
+        color: #737578;
+        font-size: .825rem;
+        width: 9rem;
+    }
+    .my_profile_toggle_part .white_box .light_text{
+        font-size: .825rem;
+    }
+    .my_profile_toggle_part .white_box .radio_box {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .my_profile_toggle_part .white_box .radio_box label {
+        display: flex;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    .my_profile_toggle_part .white_box .radio_box label input {
+        position: absolute;
+        left: -9999px;
+    }
+    .my_profile_toggle_part .white_box .radio_box label input:checked + span:before {
+        box-shadow: inset 0 0 0 0.3em #ddd2db;
+    }
+    .my_profile_toggle_part .white_box .radio_box label span {
+        display: flex;
+        align-items: center;
+        padding: 0 0.35em;
+        border-radius: .375rem;
+        transition: 0.25s ease;
+    }
+    .my_profile_toggle_part .white_box .radio_box label span:before {
+        display: flex;
+        flex-shrink: 0;
+        content: "";
+        background-color: #fff;
+        width: 1em;
+        height: 1em;
+        border-radius: .25rem;
+        margin-right: 0.375em;
+        transition: 0.25s ease;
+        box-shadow: inset 0 0 0 0.125em #ddd2db;
+    }
+    .my_profile_toggle_part .white_box hr {
+        background-color: #afaad6;
+        margin: 1rem 0 .75rem;
+    }
+    .my_profile_toggle_part .white_box .consultant_bdg {
+        background: #ddd2db;
+        color: #973d86;
+    }
+    .blur_profile.blur_active {
+        filter: blur(5px);
+        transition: 0.3s;
+        background: rgb(0 0 0 / 20%);   
+    }
+    .my_profile_toggle_part .my_profile_toggle_close{
+        position: absolute;
+        right: .75rem;
+        bottom: 1.25rem;
+    }
+    .my_profile_toggle_part .my_profile_toggle_close a{
+        color: #f57629;
+        line-height: 32px;
+    }
+
+</style>
+
+<!-- Navbar STart -->
+<header id="topnav" class="defaultscroll sticky tagline-height" style="background: url('{{ asset('website/banner/ra-bg-banner.png') }}');">
+    <!-- TAGLINE START-->
+    <div class="tagline">
+        <div class="container">                
+            <div class="row">
+                <div class="col-6">                        
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item mb-0">
+                            <span class="hi_user">Hello John Doe</span>
+                        </li>
+                    </ul>
+                </div><!--end col-->
+                <div class="col-6 text-end">                        
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item mb-0">
+                            <a href="{{ url('cafe/profile') }}">
+                                <i class="fi fi-rr-user"></i>
+                                My Profile
+                            </a>
+                        </li>
+                        <li class="list-inline-item mb-0">
+                            <a href="javascript:void()" class="my_profile_toggle">
+                                <i class="fi fi-rr-user"></i>
+                                My Profile
+                            </a>
+                        </li>
+                        <li class="list-inline-item mb-0">
+                            <div class="dropdown">
+                                <a href="javascript:void(0)" class="dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fi fi-rr-time-twenty-four"></i>
+                                    My Services
+                                    <i class="fi fi-rr-angle-small-down"></i>
+                                </a>
+                                <div class="dropdown-menu">
+                                    <a href="javascript:void()" class="dropdown-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-time-twenty-four"></i>
+                                            </div>
+                                            <div class="right">
+                                                <span class="sub_line">Search by</span>
+                                                Manage Services
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="javascript:void()" class="dropdown-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-time-twenty-four"></i>
+                                            </div>
+                                            <div class="right">
+                                                <span class="sub_line">Search by</span>
+                                                Set-up My Services
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-inline-item mb-0">
+                            <a href="{{ url('cafe/cafe-logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                <i class="fi fi-rr-sign-out-alt"></i>
+                                Logout
+                            </a>
+                            <form id="logout-form" action="{{ url('cafe/cafe-logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
+                        </li>
+                    </ul>
+                </div><!--end col-->
+            </div><!--end row-->
+        </div><!--end container-->
+    </div><!--end tagline-->
+    <!-- TAGLINE END-->
+
+    <div class="my_profile_toggle_part">
+        <div class="action_btn my_profile_toggle_close" data-tooltip="Close">
+            <a href="javascript:void()">
+                <i class="fi fi-rr-cross"></i>
+            </a>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="white_box my-3">
+                        <div class="row">
+                            <div class="col-md-10">
+                                <h6 class="white_box_title">
+                                    <i class="fi fi-rr-user"></i>
+                                    Personal Information
+                                </h6>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="action_btn" data-tooltip="Edit">
+                                    <a href="javascript:void()">
+                                        <i class="fi fi-rr-pencil"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>John Doe</td>
+                                </tr>
+                                <tr>
+                                    <td>Date of Birth</td>
+                                    <td>13 Dec 2015</td>
+                                </tr>
+                                <tr>
+                                    <td>Nationality</td>
+                                    <td>Bangladeshi</td>
+                                </tr>
+                                <tr>
+                                    <td>Gender</td>
+                                    <td>Male</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="my-3">
+                            <div class="light_text">Present Location</div>
+                            <div>Bangladesh</div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-10">
+                                <div class="light_text">Email Address</div>
+                                <div>johndoe@gmail.com</div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="action_btn" data-tooltip="Edit">
+                                    <a href="javascript:void()">
+                                        <i class="fi fi-rr-pencil"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="white_box my-3">
+                        <div class="row">
+                            <div class="col-md-10">
+                                <h6 class="white_box_title">
+                                    <i class="fi fi-rr-school"></i>
+                                    Institute currently associated with
+                                </h6>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="action_btn" data-tooltip="Edit">
+                                    <a href="javascript:void()">
+                                        <i class="fi fi-rr-pencil"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Nutinghum University</td>
+                                </tr>
+                                <tr>
+                                    <td>Location</td>
+                                    <td>United Kingdom</td>
+                                </tr>
+                                <tr>
+                                    <td>Current Status</td>
+                                    <td>PhD Applicant</td>
+                                </tr>
+                                <tr>
+                                    <td>Highest Academic Level</td>
+                                    <td>Masters</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr>
+                        <div>
+                            <div class="light_text">Purpose of Joining</div>
+                            <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, ad?</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="white_box my-3">
+                        <h6 class="white_box_title">
+                            <i class="fi fi-rr-membership-vip"></i>
+                            Membership Details
+                        </h6>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Joining Date</td>
+                                    <td>13 Dec 2020</td>
+                                </tr>
+                                <tr>
+                                    <td>Membership Type</td>
+                                    <td>Basic</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-md-10">
+                                Are you member of Research Admission?
+                            </div>
+                            <div class="col-md-2 text-end">
+                                {{-- <div class="radio_box">
+                                    <label>
+                                        <input type="radio" name="radio" checked/>
+                                        <span>Yes</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="radio"/>
+                                        <span>No</span>
+                                    </label>
+                                </div> --}}
+                                <span class="simpl_bdg green_bdg">Yes</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-10">
+                                Are you consultant of Research Admission?
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <span class="simpl_bdg red_bdg">No</span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div>
+                            <div class="light_text">Research Admission Role</div>
+                            <span class="simpl_bdg consultant_bdg">Consultant</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Logo container-->
+        <a class="logo" href="index.html">
+            <span class="logo-light-mode">
+                <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" class="l-dark" height="34" alt="">
+                <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" class="l-light" height="34" alt="">
+            </span>
+            <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" height="24" class="logo-dark-mode" alt="">
+        </a>
+
+        <div class="membership_no">
+            Membership Number: &nbsp;<strong>XXXX XXXX XXXX XX</strong>
+        </div>
+
+        <!-- End Logo container-->
+        <div class="menu-extras">
+            <div class="menu-item">
+                <!-- Mobile menu toggle-->
+                <a class="navbar-toggle" id="isToggle" onclick="toggleMenu()">
+                    <div class="lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </a>
+                <!-- End mobile menu toggle-->
+            </div>
+        </div>
+
+        <div id="navigation">
+            <!-- Navigation Menu-->   
+            <ul class="navigation-menu nav-light">
+                <li><a href="{{ url('cafe/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
+                {{-- <li><a href="index.html" class="sub-menu-item">My Profile</a></li>
+                <li class="has-submenu parent-menu-item">
+                    <a href="javascript:void(0)">My Services</a><span class="menu-arrow"></span>
+                    <ul class="submenu">
+                        <li><a href="javascript:void()" class="sub-menu-item">Manage Services</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">Set-up My Services</a></li>
+                    </ul>
+                </li> --}}
+                {{-- <li><a href="index.html" class="sub-menu-item">Book a Service</a></li>
+                <li><a href="index.html" class="sub-menu-item">Consult a Mentor</a></li> --}}
+                {{-- <li><a href="index.html" class="sub-menu-item">Ask a Question</a></li> --}}
+                <li class="has-submenu parent-menu-item">
+                    <a href="javascript:void(0)">Resources</a><span class="menu-arrow"></span>
+                    <ul class="submenu">
+                        <li>
+                            <a href="javascript:void()" class="sub-menu-item">
+                                <div class="menu_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-employee-man-alt"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Search by</span>
+                                        English for Research
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                {{-- <li><a href="index.html" class="sub-menu-item">Virtual Webinar</a></li> --}}
+                <li><a href="index.html" class="sub-menu-item">Channels</a></li>
+                <li class="has-submenu parent-menu-item">
+                    <a href="javascript:void(0)">Community</a><span class="menu-arrow"></span>
+                    <ul class="submenu">
+                        <li><a href="javascript:void()" class="sub-menu-item">In-country Community</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">On-Campus Community</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu parent-menu-item">
+                    <a href="javascript:void(0)">Events & Workshops</a><span class="menu-arrow"></span>
+                    <ul class="submenu">
+                        <li><a href="javascript:void()" class="sub-menu-item">Research Admission Fair</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">Workshops</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">ResearchCon Student</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">ResearchCon Academic</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html" class="sub-menu-item">Internship</a></li>
+                <li><a href="index.html" class="sub-menu-item">Freelancing</a></li>
+                {{-- <li class="has-submenu parent-menu-item">
+                    <a href="javascript:void(0)">Settings</a><span class="menu-arrow"></span>
+                    <ul class="submenu">
+                        <li><a href="javascript:void()" class="sub-menu-item">Manage Communities</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">Manage Events</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">Manage Workshops</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">Manage Service List</a></li>
+                    </ul>
+                </li> --}}
+            </ul><!--end navigation menu-->
+        </div><!--end navigation-->
+    </div><!--end container-->
+</header><!--end header-->
+<!-- Navbar End -->

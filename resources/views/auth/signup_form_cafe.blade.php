@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+        <meta charset="utf-8" />
+        <title>Sign Up &bull; Research Admission</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
+        <meta name="keywords" content="" />
+        <!-- facebook tags -->
+        <meta property="og:url" content="http://www.facebook.com/researchadmission" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Research Admission" />
+        <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
+        <!-- Linkedin tags -->
+        <meta property="og:url" content="https://www.linkedin.com/company/researchadmission" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Research Admission" />
+        <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
+        <link rel="shortcut icon" href="{{asset('web/images/ra-square-logo.png') }}">
+        <link href="{{ asset('web/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
+        <link href="{{asset('assets/flaticon-2.6-0/css/uicons-regular-rounded.css')}}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('css/noty/lib/noty.css') }}" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="{{ asset('css/pnotify/pnotify.min.css') }}">
+        <link href="{{ asset('css/noty/lib/themes/sunset.css') }}" rel="stylesheet" type="text/css">
+        <link href="{{ asset('css/wait-me/waitMe.min.css') }}" rel="stylesheet" type="text/css">
+        <link href="{{asset('web/css/style.css')}}" rel="stylesheet" type="text/css" id="theme-opt" />
+
+        <link rel="stylesheet" href="{{asset('web/css/tiny-slider.css')}}"/>
+        <link href="{{ asset('css/flatpickr/dist/flatpickr.min.css') }}" rel="stylesheet" type="text/css">
+        <link href="{{ asset('css/pretty-checkbox/pretty-checkbox.min.css')}}"  rel="stylesheet" type="text/css">
+        <script src="{{ asset('css/jquery.min.js') }}"></script>
+        <script src="{{ asset('css/jquery-ui.min.js') }}"></script> 
+
+        <!-- Google tag (gtag.js) --> 
+         <script async src="https://www.googletagmanager.com/gtag/js?id=G-00ED5742H3"></script> 
+         <script>   
+            window.dataLayer = window.dataLayer || [];   
+            function gtag(){dataLayer.push(arguments);}   
+            gtag('js', new Date());   
+            
+            gtag('config', 'G-00ED5742H3'); 
+         </script>
+      
+      <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Assistant", serif;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #afaad659;
+            font-size: .95rem;
+            color: #716979d9;
+            font-weight: 300;
+        }
+        *, *:after, *:before {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+        .full_body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100vh;
+        }
+        .full_body .order_left {
+            order: 1;
+            padding:  40px;
+            background: #fff;
+        }
+        .full_body .order_right {
+            order: 2;
+        }
+        .full_body .menu_btn{
+            position: absolute;
+            right: 2rem;
+            top: 2rem;
+            display: flex;
+        }
+        .full_body .btn_item a{
+            background: #fff;
+            height: 2.05rem;
+            border-radius: .375rem;
+            color: #50519e;
+            border: 1px solid #afaad62e;
+            justify-content: center;
+            display: flex;
+            font-size: .75rem;
+            line-height: 2rem;
+            padding: 0 .75rem;
+            font-weight: 500;
+        }
+        .full_body .btn_item a .fi{
+            margin-top: .1rem;
+        }
+        .full_body .btn_item a:hover {
+            color: #1e2125;
+            background-color: #ddd2db;
+            transition: all 0.5s ease;
+            border: 1px solid #cdccd1d4;
+        }
+        .full_body .centered {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .full_body .no_overflow {
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-size: cover !important;
+            background-position: bottom !important;
+        }
+        .full_body h5 {
+            font-size: 1.25rem !important;
+            font-weight: 500;
+            position: relative;
+            color: #372580;
+        }
+        .full_body p {
+            color: #867992;
+        }
+        .full_body .img {
+            height: 100%;
+            object-fit: cover;
+            max-width: auto;
+        }
+        .full_body .login_button {
+            outline-color: #734E96;
+            width: 100%;
+            border: none;
+            background-color: #372580;
+            padding: 13px 17px;
+            color: #fff;
+            border-radius: 0.375rem;
+            font-size: .95rem;
+            cursor: pointer;
+            transition: box-shadow 0.25s ease-in-out, background-color 0.3s;
+        }
+        .full_body .login_button:hover {
+            box-shadow: 0 0 0 0.1rem #37258069;
+        }
+        .full_body .login_button:active {
+            background-color: #372580ad;
+            box-shadow: 0 0 0 0.1rem #37258069;
+        }
+
+        .full_body .order_left .form_box {
+            width: 25rem;
+            display: none;
+        }
+        .full_body .order_left .form_box.active {
+            display: block;
+        }
+        .full_body .order_left .title_box {
+            display: flex;
+            width: 100%;
+            padding-bottom: 2rem;
+        }
+        .full_body .order_left .title_box .left {
+            width: 3.5rem;
+        }
+        .full_body .order_left .title_box .right {
+            width: calc(100% - 3.5rem);
+            align-self: center;
+            line-height: 1.25;
+        }
+        .full_body .order_left .title_box .left img {
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 1px solid #afaad62e;
+            margin-top: 0.05rem;
+        }
+        .full_body .order_left .title_box .right .light_text{
+            font-weight: 400;
+        }
+        .full_body .order_left .title_line{
+            margin-bottom: 2rem;
+            color: #372580;
+        }
+
+        .full_body .order_left .portion_title{
+            margin-bottom: .75rem;
+        }
+        .full_body .order_left .portion_title .main{
+            font-size: 0.975rem;
+            font-weight: 600;
+            color: #585757;
+        }
+        .full_body .order_left .portion_title .sub{
+            font-size: .85rem;
+        }
+        .full_body .order_left .login_option {
+            display: flex;
+            padding: .5rem 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            /* border-bottom: 1px solid #afaad652;
+            border-left: 1px solid #afaad652;
+            border-right: 1px solid #afaad652; */
+            border: 1px solid #afaad652;
+            border-radius: 0.75rem;
+        }
+        .full_body .order_left .login_option:hover {
+                color: #1e2125;
+                background-color: #f3f2f9;
+                transition: all 0.5s ease;
+        }
+        .full_body .order_left .login_option:last-child {
+                margin-bottom: 0;
+        }
+        .full_body .order_left .login_option .fi {
+                top: 0.1rem;
+                position: relative;
+                color: #50519e;
+                font-size: 1rem;
+                width: 1.75rem;
+        }
+        .full_body .order_left .login_option div{
+                align-self: center;
+        }
+        .full_body .order_left .login_option h3 {
+                font-weight: 500;
+                color: #372580;
+                font-size: .85rem !important;
+                margin-bottom: 0;
+        }
+        .full_body .order_left .login_option p {
+                color: #716979d9;
+                margin-bottom: 0;
+                font-size: .85rem;
+        }
+        /* .full_body .order_left .login_option#student_login {
+                border-top: 1px solid #c2bedf52;
+                border-top-left-radius: 0.75rem;
+                border-top-right-radius: 0.75rem;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+        }
+        .full_body .order_left .login_option#professional_login {
+                border-top: none;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+                border-bottom-left-radius: 0.75rem;
+                border-bottom-right-radius: 0.75rem;
+        }
+        .full_body .order_left .login_option#consultant_login {
+                border-top: 1px solid #c2bedf52;
+                border-top-left-radius: 0.75rem;
+                border-top-right-radius: 0.75rem;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+        }
+        .full_body .order_left .login_option#institute_login {
+                border-top: none;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+                border-bottom-left-radius: 0.75rem;
+                border-bottom-right-radius: 0.75rem;
+        } */
+        .full_body .order_left .check_existing .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+        }
+        .full_body .order_left .check_existing .radio-option {
+            display: flex;
+            /* align-items: center; */
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            border-radius: .375rem;
+            padding: .5rem;
+        }
+        .full_body .order_left .check_existing .radio-option:hover {
+            border-color: #afaad62e;
+        }
+        .full_body .order_left .check_existing .radio-option input {
+            display: none;
+        }
+        .full_body .order_left .check_existing .radio-option input:checked ~ label {
+            background-color: #f3f2f9;
+        }
+        .full_body .order_left .check_existing .radio-circle {
+            width: 16px;
+            height: 16px;
+            border-radius: .25rem;
+            border: 1px solid #8b83cf4d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: .75rem;
+            transition: all 0.3s ease;
+            top: 6px;
+            position: relative;
+        }
+        .full_body .order_left .check_existing .radio-option input:checked + .radio-circle {
+            border-color: #afaad6;
+            background-color: #afaad6;
+        }
+        .full_body .order_left .check_existing .radio-circle::after {
+            content: "";
+            width: 16px;
+            height: 14px;
+            background: #fff;
+            border-radius: .25rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border: 2px solid #afaad6;
+        }
+        .full_body .order_left .check_existing .radio-option input:checked + .radio-circle::after {
+            opacity: 1;
+        }
+        .full_body .order_left .check_existing .radio-content {
+            display: flex;
+            flex-direction: column;
+        }
+        .full_body .order_left .check_existing .radio-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #585757;
+            margin-top: 2px;
+        }
+        .full_body .order_left .check_existing .radio-option:has(input:checked) {
+            background-color: #f3f2f9;
+        }
+        .full_body .order_left .check_existing .radio-description.light_text {
+            font-size: 0.8rem;
+        }
+
+
+        .full_body .order_left input[type=text], .full_body .order_left input[type=password], .full_body .order_left select {
+            width: 100%;
+            padding: .5rem .75rem;
+            margin: 1rem 0;
+            display: block;
+            border: 1px solid #dee2e6;
+            border-radius: .375rem;
+            box-sizing: border-box;
+            background-color: #F6F5F7;
+            font-size: .85rem;
+            color: #4F4659;
+            outline: none;
+            transition: box-shadow 0.25s ease-in-out,  background-image 0.25s;
+        }
+        .full_body .order_left input[type=text]:focus, .full_body .order_left input[type=password]:focus, .full_body .order_left select:focus {
+            border-color: #afaad6;
+            background: #FAF8FD;
+            background: #FDFCFE;
+        }
+        ::-webkit-input-placeholder {
+            color: #A29CA8;
+        }
+        :-ms-input-placeholder {
+            color: #A29CA8;
+        } ::placeholder {
+            color: #A29CA8;
+        }
+        .full_body .order_left a:hover{
+            color: #f57629;
+            transition: all 0.5s ease;
+        }
+        .full_body .order_left .password_instruction ul{
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .full_body .order_left .password_instruction ul li .fi{
+            top: .1rem;
+            position: relative;
+            margin-right: 0.5rem;
+            font-size: .8rem;
+        }
+        .full_body .order_left .otp_box {
+            display: flex;
+            gap: .5rem;
+            align-items: center;
+        }
+        .full_body .order_left .otp_box .item input {
+            width: 2rem;
+            height: 2rem;
+            text-align: center;
+            font-size: .85rem;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            margin: 0 0 1rem;
+        }
+        .full_body .order_left .otp_box .item input:focus {
+            border-color: #afaad6;
+        }
+        .full_body .order_left .otp_box .item input::-webkit-outer-spin-button,
+        .full_body .order_left .otp_box .item input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .full_body .order_left .otp_box .item input[type=number] {
+            -moz-appearance: textfield; /* Firefox */
+        }
+        .full_body .order_left .form_box .email_line{
+            padding: .5rem 1rem;
+            border-radius: 0.375rem;
+            background: #afaad659;
+            color: #372580;
+            margin: 0 0 1.5rem;
+        }
+        .full_body .order_left .form_box .try_other_email{
+            margin-bottom: 1rem;
+            margin-top: .5rem;
+            text-align: right;
+        }
+        .full_body .order_left .flatpickr-months .flatpickr-month{
+            overflow: visible;
+        }
+        .full_body .order_left .numInputWrapper {
+            top: -1.5rem;
+            margin-left: 3rem;
+        }
+        .full_body .order_left .gender_box{
+            align-self: center;
+            font-size: .8rem;
+        }
+        .full_body .order_left .gender_box .pretty .state label{
+            background: #f6f5f7;
+            border-radius: 0.375rem;
+            padding: 0.35rem 0.5rem;
+            font-size: .85rem;
+            font-weight: 300;
+            line-height: 1.1rem;
+            border: 1px solid #dee2e6;
+        }
+        .full_body .order_left .gender_box .pretty .state label:after, .full_body .order_left .gender_box .pretty .state label:before {
+            left: .5rem;
+            top: calc((0% - (100% - 2.95em)) - 8%);
+        }
+        .full_body .order_left .gender_box .pretty input:checked~.state.p-primary label:after, .full_body .order_left .gender_box .pretty.p-toggle .state.p-primary label:after {
+            border-color: #5e5ea6 !important;
+            background-color: #50519e !important;
+        }
+        .full_body .order_left .gender_box .pretty input:checked~.state.p-primary label{
+            background: #50519e;
+            color: #fff;
+        }
+
+        .full_body .order_right .logo_box {
+            margin-bottom: 1.25rem;
+            width: 15rem;
+        }
+        .full_body .order_right .logo_box img {
+            width: 100%;
+        }
+        .full_body .order_right .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 6.5rem);
+            grid-template-rows: repeat(4, 6.5rem);
+            gap: .5rem;
+        }
+        .full_body .order_right .box {
+            border: 1px solid #afaad62e;
+            border-radius: .375rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f5f5f9;
+        }
+        .full_body .order_right .box:hover{
+            background: #afaad652;
+            border-color: transparent;
+        }
+        .full_body .order_right .box.default{
+            /* background: #afaad652;
+            border-color: transparent; */
+        }
+        .full_body .order_right .box.default:hover{
+            background: #fff;
+            border-color: #afaad62e;
+        }
+        .full_body .order_right .box.default:hover i{
+            margin-top: 1rem;
+            transform: none;
+            color: #737578a6;
+        }
+        .full_body .order_right .box.bg{
+            background: #afaad652;
+            border-color: transparent;
+        }
+        .full_body .order_right .box.bg:hover{
+            background: #fff;
+            border-color: #afaad62e;
+        }
+        .full_body .order_right .box i {
+            font-size: 1.25rem;
+            color: #737578a6;
+            transition: color 0.3s, transform 0.3s;
+            margin-top: 1rem;
+        }
+        .full_body .order_right .box.bg i {
+            color: #c8cbcfb3;
+        }
+        .full_body .order_right .box span {
+            font-size: .85rem;
+            font-weight: 600;
+            color: #50519e;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .full_body .order_right .box:hover i {
+            color: #fff;
+            transform: scale(1.2);
+            margin-top: 0rem;
+        }
+        .full_body .order_right .box:hover span {
+            opacity: 1;
+            transform: translateY(0);
+            color: #fff;
+        }     
+        .full_body .order_right .box.bg:hover i {
+            color: #50519e;
+        }
+        .full_body .order_right .box.bg:hover span {
+            color: #50519e;
+        }     
+
+        @media only screen and (max-width:  800px) {
+            .full_body {
+                grid-template-columns: auto;
+            }
+            .full_body .order_left {
+                order: 2;
+                padding: 20px;
+            }
+            .full_body .order_right {
+                order: 1;
+            }
+            .full_body .centered {
+                align-items: flex-start;
+            }      
+            .full_body .no_overflow {
+                align-items: flex-start;
+            }
+            .full_body .img {
+                width: 100vw;
+            }
+        }
+        @media only screen and (max-height:  600px) {
+            .full_body .img {
+                width: 120%;
+            }
+        }
+
+        /* Custom Tooltip */
+        .tooltip-popup {
+            position: fixed;
+            background: #333;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            z-index: 9999;
+            white-space: nowrap;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .tooltip-popup.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .tooltip-popup::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        .tooltip-popup::after {
+            bottom: -6px;
+            left: 50%;
+            margin-left: -6px;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid #333;
+        }
+        .tooltip-popup.left::after {
+            top: 50%;
+            left: auto;
+            right: -6px;
+            margin-left: 0;
+            margin-top: -6px;
+            border: none;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 6px solid #333;
+        }
+
+        .full_body .order_left .form_box .link .fi {
+            top: 0.2rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .full_body .order_left .form_box .select_dropdown {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+            width: -webkit-fill-available;
+        }
+        .full_body .order_left .form_box .select_dropdown_toggle {
+            width: 100%;
+            padding: .5rem .75rem;
+            margin: 1rem 0;
+            display: block;
+            border: 1px solid #dee2e6;
+            border-radius: .375rem;
+            box-sizing: border-box;
+            background-color: #F6F5F7;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #585757;
+            text-align: left;
+        }
+        .full_body .order_left .form_box .select_dropdown_toggle::focus {
+            outline: none;
+        }
+        .full_body .order_left .form_box .select_dropdown_toggle .zmdi-chevron-down {
+            position: absolute;
+            right: 10px;
+            top: 12px;
+        }
+        .full_body .order_left .form_box .select_dropdown_list {
+            position: absolute;
+            display: block;
+            left: 0;
+            right: 0;
+            max-height: 200px;
+            overflow: auto;
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+            opacity: 0;
+            pointer-events: none;
+            transform-origin: top left;
+            transform: scale(1, 0);
+            transition: all ease-in-out 0.3s;
+            z-index: 2;
+        }
+        .full_body .order_left .form_box .select_dropdown_list{
+            overflow-y: auto;
+            overflow-x: hidden;
+            /* padding-right: 10px; */
+        }
+        .full_body .order_left .form_box .select_dropdown_list::-webkit-scrollbar-track
+        {
+            -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+            background-color: #fefeff;
+            border-radius: 10px;
+        }
+        .full_body .order_left .form_box .select_dropdown_list::-webkit-scrollbar
+        {
+            width: 8px;
+            background-color: #fefeff;
+        }
+        .full_body .order_left .form_box .select_dropdown_list::-webkit-scrollbar-thumb
+        {
+            background-color: #8b83cf6e;
+            border-radius: 10px;
+            background-image: -webkit-linear-gradient(0deg,
+                            rgba(255, 255, 255, 0.5) 25%,
+                            rgba(255, 255, 255, 0.5) 50%,
+                            transparent)
+        }
+        .full_body .order_left .form_box .select_dropdown_list.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1, 1);
+            border: 1px solid #afaad62e;
+            border-radius: .375rem;
+            margin-top: -14px;
+        }
+        .full_body .order_left .form_box .select_dropdown_list_item {
+            display: block;
+            list-style-type: none;
+            padding: 10px 15px;
+            background: #fff;
+            border-top: 1px solid #e6e6e6;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #616161;
+            transition: all ease-in-out 0.3s;
+        }
+        .full_body .order_left .form_box .select_dropdown_list_item:first-child {
+            border-top-left-radius: .375rem;
+            border-top-right-radius: .375rem;
+        }
+        .full_body .order_left .form_box .select_dropdown_list_item:last-child {
+            border-bottom-left-radius: .375rem;
+            border-bottom-right-radius: .375rem;
+        }
+
+        .full_body .order_left .form_box .select_dropdown .flex_item {
+            display: flex;
+            width: 100%;
+            gap: .5rem;
+        }
+        .full_body .order_left .form_box .select_dropdown .flex_item .left {
+            width: 2.05rem;
+        }
+        .full_body .order_left .form_box .select_dropdown .flex_item .right {
+            width: calc(100% - 2.05rem);
+            align-self: center;
+            line-height: 1.25;
+            font-size: .9rem;
+            font-weight: 600;
+        }
+        .full_body .order_left .form_box .select_dropdown .flex_item .left .fi {
+            background: #ddd2db;
+            width: 2.05rem;
+            height: 2.05rem;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+        .full_body .order_left .form_box .select_dropdown .flex_item .right .sub_line {
+            display: block;
+            font-size: .825rem;
+            font-weight: 300;
+            color: #5e6266;
+        }
+        .full_body .order_left .form_box .select_dropdown .select_dropdown_list_item:hover{
+            color: #f57629 !important;
+            background: #ddd2db !important;
+        }
+        .full_body .order_left .form_box .select_dropdown .select_dropdown_list_item:hover .flex_item .left .fi {
+            background: #f57629;
+            color: #fff;
+        }
+
+        
+      </style>
+   </head>
+   
+   <body>
+      <div class="full_body">
+        <div class="menu_btn">
+            <div class="btn_item">
+                  <a href="{{ url('https://www.researchadmission.com/') }}">
+                        <i class="fi fi-rr-house-chimney me-2"></i>
+                        Home
+                  </a>
+            </div>
+            <div class="btn_item ms-2">
+                  <a href="{{ url('https://researchadmission.com/all-research-interest') }}">
+                        <i class="fi fi-rr-member-search me-2"></i>
+                        Find a Supervisor
+                  </a>
+            </div>
+            {{-- <div class="btn_item ms-2">
+                  <a href="{{ url('https://www.researchadmission.com/') }}">
+                        <i class="fi fi-rr-master-plan me-2"></i>
+                        Find a Project
+                  </a>
+            </div> --}}
+         </div>
+        <div class="order_left centered">
+
+            <!-- STEP 1 -->
+            <div class="form_box active" id="step1">
+
+                <div class="title_box mt-0">
+                    <div class="left">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                    </div>
+                    <div class="right">
+                        <span class="light_text">Be part of Research Café</span>
+                        <h5 class="mb-0">Sign up and join the community</h5>
+                    </div>
+                </div>
+
+                {{-- <form action="#" method="get">
+                    <div class="select_dropdown">
+                        <button href="#" role="button" data-value="" class="select_dropdown_toggle">
+                            <span>Select your current level</span> 
+                            <i class="zmdi zmdi-chevron-down"></i>
+                        </button>
+                        <ul class="select_dropdown_list">
+                            <li data-value="1" class="select_dropdown_list_item">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-customization-cogwheel"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">Bachelor of Masters Level</span>
+                                        <span class="sub_line">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-value="2" class="select_dropdown_list_item">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-customization-cogwheel"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">PhD Applicant</span>
+                                        <span class="sub_line">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-value="3" class="select_dropdown_list_item">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-customization-cogwheel"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">PhD Student</span>
+                                        <span class="sub_line">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-value="4" class="select_dropdown_list_item">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-customization-cogwheel"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">Post Doctoral Candidate</span>
+                                        <span class="sub_line">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-value="4" class="select_dropdown_list_item">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-customization-cogwheel"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">Academic</span>
+                                        <span class="sub_line">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-value="4" class="select_dropdown_list_item">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-customization-cogwheel"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="main_line">Research Professional</span>
+                                        <span class="sub_line">Lorem ipsum dolor sit amet.</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
+                    <button class="login_button my-3">Get Started</button>
+                </form> --}}
+                
+                {{-- <div class="portion_title">
+                    <div class="main">Select user type</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <div class="login_option" id="student_login">
+                            <i class="fi fi-rr-user me-1"></i>
+                            <div>
+                                <h3>Student</h3>
+                                <p>If you are Bachelor / Masters level student</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <div class="login_option" id="academic_login">
+                            <i class="fi fi-rr-user me-1"></i>
+                            <div>
+                                <h3>Academic</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <div class="login_option" id="php_applicant_login">
+                            <i class="fi fi-rr-user me-1"></i>
+                            <div>
+                                <h3>PhD Applicant</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <div class="login_option" id="phd_student_login">
+                            <i class="fi fi-rr-user me-1"></i>
+                            <div>
+                                <h3>PhD Student</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="login_option" id="professional_login">
+                            <i class="fi fi-rr-user me-1"></i>
+                            <div>
+                                <h3>Professional</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portion_title mt-3">
+                    <div class="main">Register as Consultant</div>
+                    <div class="sub">If you wish to offer services to our members.</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="login_option" id="consultant_login">
+                            <i class="fi fi-rr-man-scientist me-1"></i>
+                            <div>
+                                <h3>Freelancing Consultant</h3>
+                                <p>For individuals</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="login_option" id="institute_login">
+                            <i class="fi fi-rr-man-scientist me-1"></i>
+                            <div>
+                                <h3>Institute</h3>
+                                <p>For institutes / organisation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div> --}}
+
+                <p class="title_line">Thanks for your interest in joining our community! <br> Membership will be open to everyone.</p>
+                <p class="title_line">Starting <strong>1st January 2026</strong>.</p>
+
+                {{-- <form id="email_form" method="POST" action="">
+                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
+                    <button class="login_button my-3">Get Started</button>
+                </form> --}}
+                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="form_box" id="step2">
+                <div class="title_box mt-0">
+                    <div class="left">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                    </div>
+                    <div class="right">
+                        <span class="light_text">Be part of Research Café</span>
+                        <h5 class="mb-0">Sign up and join the community</h5>
+                    </div>
+                </div>
+
+                <div class="check_existing">
+                    <p class="title_line">Check existing account with email (Supervisor Account)</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" class="" id="" name="check_exists" value="1" checked="">
+                            <div class="radio-circle"></div>
+                            <div class="radio-content">
+                                <div class="radio-title">Use your existing email address</div>
+                                <div class="radio-description">
+                                    <strong>abc***@gmail.com</strong>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" class="" id="" name="check_exists" value="0">
+                            <div class="radio-circle"></div>
+                            <div class="radio-content">
+                                <div class="radio-title">Use a new email address</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                {{-- <div class="email_line">
+                    <span id="request_email">mostafizur@gmail.com</span>
+                </div>
+
+                <form action="">
+                    <input type="text" id="password" name="password" placeholder="Enter your Password" autocomplete="off">
+                    <button  class="login_button my-3">Continue</button>
+                </form> --}}
+
+                {{-- <p class="title_line">We’ve sent a 5-digit code to your above email. Please check your inbox or spam folder and enter it below.</p>
+                <form id="email_verification_form" method="POST" action="">
+                    <div class="otp_box">
+                        <div class="item">
+                            <input type="text" name="otp1" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                        </div>
+                        <div class="item">
+                            <input type="text" name="otp2" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                        </div>
+                        <div class="item">
+                            <input type="text" name="otp3" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                        </div>
+                        <div class="item">
+                            <input type="text" name="otp4" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                        </div>
+                        <div class="item">
+                            <input type="text" name="otp5" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                        </div>
+                    </div>
+
+                    <button  class="login_button my-3">Verify</button>
+                </form> --}}
+                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="form_box" id="step3">
+                <div class="title_box mt-0">
+                    <div class="left">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                    </div>
+                    <div class="right">
+                        <span class="light_text">Be part of Research Café</span>
+                        <h5 class="mb-0">Sign up and join the community</h5>
+                    </div>
+                </div>
+
+                <div class="email_line">
+                    <span id="request_email">mostafizur@gmail.com</span>
+                </div>
+
+                <p class="title_line">Set a password to finish your account setup. You will need it to access your account in the future.</p>
+                <form id="applicant_password_set_form" method="POST" action="">
+                    <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="off">
+                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off">
+                    <div class="password_instruction">
+                        <ul>
+                            <li class="text-success"><i class="fi fi-rr-octagon-check"></i>Minimum 8 characters</li>
+                            <li class="text-success"><i class="fi fi-rr-octagon-check"></i>At least one special character (e.g. !, @, #, $ etc)</li>
+                            <li class="text-danger"><i class="fi fi-rr-octagon-check"></i>At least one uppercase letter (A-Z)</li>
+                            <li><i class="fi fi-rr-octagon-check"></i>At least one lowercase letter (a-z)</li>
+                            <li><i class="fi fi-rr-octagon-check"></i>At least one number (0-9)</li>
+                        </ul>
+                    </div>
+
+                    <div class="row mb-4 d-none" id="sugg_div">
+                        <span>
+                            <span class="text-success character-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="text-warning character-warning">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </span>
+                            At least 8 character long.
+                        </span><br>
+                        <span>
+                            <span class="text-success lower-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="text-warning lower-warning">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </span>
+                            At least one lowercase letter (a-z)
+                        </span><br>
+                        <span>
+                            <span class="text-success upper-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="text-warning upper-warning">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </span>
+                            At least one uppercase letter (A-Z)
+                        </span><br>
+                        <span>
+                            <span class="text-success number-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="text-warning number-warning">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </span>
+                            At least one number (0-9)
+                        </span><br>
+                        <span>
+                            <span class="text-success special-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="text-warning special-warning">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </span>
+                            At least one special character (e.g. !, @, #, $ etc)
+                        </span><br>
+                        <span>
+                            <span class="text-success confirm-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="text-warning confirm-warning">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </span>
+                            Confirm password not match.
+                        </span>
+                    </div>
+
+                    <button  class="login_button my-3">Continue</button>
+                </form>
+                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="form_box" id="step4">
+                <div class="title_box mt-0">
+                    <div class="left">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                    </div>
+                    <div class="right">
+                        <span class="light_text">Be part of Research Café</span>
+                        <h5 class="mb-0">Sign up and join the community</h5>
+                    </div>
+                </div>
+
+                <div class="email_line">
+                     <span id="request_email">mostafizur@gmail.com</span>
+                </div>
+
+                <p class="title_line">Provide below information to complete your account. Your email will never be shared with any.</p>
+                <form id="onboard_applicant_form" method="POST" action="">
+                    <select name="nationality" id="nationality">
+                        <option disabled="" selected="" value="">Nationality</option>
+                        <option value="">Opt one</option>
+                        <option value="">Opt two</option>
+                        <option value="">Opt three</option>
+                    </select>
+                    <select name="current_location" id="current_location">
+                        <option disabled="" selected="" value="">Your current location</option>
+                        <option value="">Opt one</option>
+                        <option value="">Opt two</option>
+                        <option value="">Opt three</option>
+                    </select>
+                    <input name="dob" type="text" class="birth_date" placeholder="Birth Date" autocomplete="off">
+                    <div class="gender_box mt-1">
+                        <div class="pretty p-default p-round">
+                            <input type="radio" class="gender" name="gender" value="male">
+                            <div class="state p-primary">
+                                <label class="form-check-label">Male</label>
+                            </div>
+                        </div>
+                        <div class="pretty p-default p-round">
+                            <input type="radio" class="gender" name="gender" value="female">
+                            <div class="state p-primary">
+                                <label class="form-check-label">Female</label>
+                            </div>
+                        </div>
+                        <div class="pretty p-default p-round">
+                            <input type="radio" class="gender" name="gender" value="other">
+                            <div class="state p-primary">
+                                <label class="form-check-label">Other</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="login_button my-3">Complete</button>
+                </form>
+                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+            </div>
+
+        </div>
+
+        <div class="order_right centered no_overflow" style="background: url('{{ asset('website/banner/ra-bg-banner.png') }}');">
+            <div class="grid">
+                <div class="box"><i class="fi fi-rr-calendar-day"></i><span>Event</span></div>
+                <div class="box bg"><i class="fi fi-rr-calendar-image"></i><span>Workshop</span></div>
+                <div class="box default"><i class="fi fi-rr-mug-hot-alt"></i><span>&nbsp;</span></div>
+                <div class="box bg"><i class="fi fi-rr-question"></i><span>Question</span></div>
+                <div class="box bg"><i class="fi fi-rr-leader-speech"></i><span>Conference</span></div>
+                <div class="box"><i class="fi fi-rr-employee-man-alt"></i><span>Intern</span></div>
+                <div class="box bg"><i class="fi fi-rr-responsability"></i><span>Skill</span></div>
+                <div class="box default"><i class="fi fi-rr-mug-hot-alt"></i><span>&nbsp;</span></div>
+                <div class="box"><i class="fi fi-rr-man-scientist"></i><span>Freelance</span></div>
+                <div class="box bg"><i class="fi fi-rr-population-globe"></i><span>Community</span></div>
+                <div class="box default"><i class="fi fi-rr-mug-hot-alt"></i><span>&nbsp;</span></div>
+                <div class="box bg"><i class="fi fi-rr-resources"></i><span>Resource</span></div>
+                <div class="box bg"><i class="fi fi-rr-time-twenty-four"></i><span>Service</span></div>
+                <div class="box default"><i class="fi fi-rr-mug-hot-alt"></i><span>&nbsp;</span></div>
+                <div class="box bg"><i class="fi fi-rr-castle"></i><span>Fair</span></div>
+                <div class="box"><i class="fi fi-rr-house-user"></i><span>Mentor</span></div>
+            </div>
+        </div><!-- order__right centered no__overflow -->
+
+      </div> 
+      
+      <script src="{{asset('web/js/bootstrap.bundle.min.js')}}"></script>
+      
+      <script src="{{ asset('css/jquery-form/dist/jquery.form.min.js') }}"></script>
+      <script src="{{ asset('css/noty/lib/noty.min.js') }}"></script>
+      <script src="{{ asset('css/wait-me/waitMe.min.js') }}"></script>
+
+      <script src="{{ asset('css/moment/min/moment-with-locales.min.js') }}"></script>
+      <script src="{{ asset('css/moment-timezone/builds/moment-timezone-with-data.min.js') }}"></script>
+      <script src="{{asset('web/js/feather.min.js')}}"></script>
+      <script src="{{asset('web/js/app.js')}}"></script> 
+
+      <script src="{{asset('web/js/tiny-slider.js')}}"></script>
+      <script src="{{ asset('css/flatpickr/dist/flatpickr.min.js') }}"></script>
+      <script src="{{ asset('css/pnotify/pnotify.js') }}"></script>
+       <script src="{{ asset('css/jquery.validate.min.js') }}"></script>
+
+      <script>
+
+        // $('.select_dropdown_toggle').on('click', function(){
+        //     $('.select_dropdown_list').toggleClass('active');
+        // });
+        // $('.select_dropdown_list_item').on('click', function(){
+        //     var itemValue = $(this).data('value');
+        //     console.log(itemValue);
+        //     $('.select_dropdown_toggle .main_line').text($(this).text()).parent().attr('data-value', itemValue);
+        //     $('.select_dropdown_list').toggleClass('active');
+        // });
+
+        $(document).ready(function(){
+            // toggle dropdown
+            $('.select_dropdown_toggle').on('click', function(e){
+                e.stopPropagation();
+                $('.select_dropdown_list').toggleClass('active');
+            });
+
+            // choose an item
+            $('.select_dropdown_list_item').on('click', function(e){
+                e.stopPropagation();
+                var itemValue = $(this).data('value');
+                var titleText = $(this).find('.main_line').text().trim();
+
+                $('.select_dropdown_toggle span').text(titleText);
+                $('.select_dropdown_toggle').attr('data-value', itemValue);
+                $('.select_dropdown_list').removeClass('active');
+            });
+
+            // close when click outside
+            $(document).on('click', function(){
+                $('.select_dropdown_list').removeClass('active');
+            });
+
+            // close on escape
+            $(document).on('keydown', function(e){
+                if(e.key === "Escape"){
+                $('.select_dropdown_list').removeClass('active');
+                }
+            });
+        });
+
+        function wait_me(selector, config=null){
+
+            if(config){
+
+                selector.waitMe(config);
+
+            }else{ 
+                selector.waitMe({
+                    effect: 'facebook',
+                    //color: '#000',
+                    text: 'Please! Wait ...'
+                });
+            }
+        }
+
+
+        function pop_up_msg(msg='No message specified', type='success', callback=null){
+            new Noty({
+                theme:'sunset',
+                text: msg,
+                type: type,
+                timeout:1500,
+                callbacks:{
+                afterClose: callback
+                }
+            }).show();
+        }
+
+        function err_msg(err){
+
+            var msg="Request failed to process, try again later.";
+
+            if(err.responseJSON && err.responseJSON.msg){
+                msg=err.responseJSON.msg;
+            }
+
+            return msg; 
+        }
+
+        function ajax_form(form, cllback=null, config={spinner: true}){
+
+            $('.btn-submit').prop('disabled', true);
+            var redirect=$(form).data('redirect');
+
+            if(typeof config=='object'){
+
+                if(config.spinner) wait_me($(form));
+
+            }
+
+            $(form).ajaxSubmit({
+                success:function(res){ 
+                    wait_me($(form), 'hide');
+
+                    if(res.msg){
+
+                        pop_up_msg(res.msg, 'success', function(){
+
+                            $('.btn-submit').prop('disabled', false);
+
+                            if(redirect) window.location.replace(redirect);
+                            else if(typeof cllback=='function'){
+                            cllback(form, res);
+                            } 
+                        }); 
+                    }
+
+                //$.notify(res.msg, 'success');
+                },
+                error:function(res){
+
+                    wait_me($(form), 'hide');
+
+                    var msg="Request failed to process, try again later.";
+
+                    if(res.responseJSON && res.responseJSON.msg){
+                        msg=res.responseJSON.msg;
+                    }
+
+                    pop_up_msg(msg, 'error');
+                    $('.btn-submit').prop('disabled', false);
+
+                }
+
+            });
+
+        } //End of ajax form definition 
+       
+
+        $(document).ready(function() {
+
+            $('#email_form').on('submit', function(event){ 
+                event.preventDefault();
+                ajax_form(this, function(form, res){  
+                    nextStep(1);
+                    $('#request_email').html(res.data.req_email);
+                    
+                // window.location.replace(res.data.redirect_url);
+                });
+            });
+
+            $('#email_verification_form').on('submit', function(event){ 
+                event.preventDefault();
+                ajax_form(this, function(form, res){  
+                    nextStep(2);
+                    $('#request_email_step_3').html(res.data.req_email);
+                    $("#request_email_hidden_3").val(res.data.req_email);
+                // window.location.replace(res.data.redirect_url);
+                });
+            });
+
+
+            $('#applicant_password_set_form').on('submit', function(event){ 
+                event.preventDefault();
+                ajax_form(this, function(form, res){  
+                    nextStep(3);
+                    $('#request_email_step_4').html(res.data.req_email); 
+                    $('#request_email_hidden_4').val(res.data.req_email); 
+                    $("#request_pw_hidden_4").val(res.data.req_pw); 
+                });
+            });
+
+
+            $('#onboard_applicant_form').on('submit', function(event){ 
+                event.preventDefault();
+                ajax_form(this, function(form, res){   
+                  window.location.href = res.data.redirect_url;
+                });
+            });
+
+
+
+            $('.character-success').hide();
+            $('.lower-success').hide();
+            $('.upper-success').hide();
+            $('.number-success').hide();
+            $('.special-success').hide();
+            $('.confirm-success').hide();
+            $("#password_confirmation").attr("disabled", true);
+
+            $("#password").on("input", function() {
+                $("#sugg_div").removeClass('d-none');
+                var pass_val = $('#password').val();
+                var pass_confirm_val = $('#password_confirmation').val();
+
+                if(pass_val.length >= 8 ){
+                    $('.character-success').show();
+                    $('.character-warning').hide();
+                }else{
+                    $('.character-warning').show();
+                    $('.character-success').hide();
+                }
+
+                var i=0;
+                var character='';
+                var upper_chk = 0;
+                while (i <= pass_val.length){
+                    character = pass_val.charAt(i);
+                    if (/^[a-zA-Z0-9- ]*$/.test(character) == false || !isNaN(character * 1)){
+                        // alert('character is numeric');
+                    }else{
+                        if (character == character.toUpperCase() && pass_val.length >= 1) {
+                            upper_chk = 1;
+                        }
+                    }
+                    i++;
+                }
+
+                if(upper_chk == 1){
+                    $('.upper-success').show();
+                    $('.upper-warning').hide();
+                }else{
+                    $('.upper-success').hide();
+                    $('.upper-warning').show();
+                }
+
+                var k=0;
+                var lower_val='';
+                var lower_chk = 0;
+                while (k <= pass_val.length){
+                    lower_val = pass_val.charAt(k);
+                    // if (!isNaN(lower_val * 1)){
+                    if (/^[a-zA-Z0-9- ]*$/.test(lower_val) == false || !isNaN(lower_val * 1)){
+                        // alert('character is numeric');
+
+                    }else{
+                        if (lower_val == lower_val.toLowerCase() && pass_val.length >= 1){
+                            lower_chk = 1;
+                        }
+                    }
+
+                    k++;
+                }
+
+                if(lower_chk == 1){
+                    $('.lower-success').show();
+                    $('.lower-warning').hide();
+                }else{
+                    $('.lower-success').hide();
+                    $('.lower-warning').show();
+                }
+
+                var j=0;
+                var number_val='';
+                var number_chk = 0;
+                while (j <= pass_val.length){
+                    number_val = pass_val.charAt(j);
+                    // if (!isNaN(number_val * 1)){
+                    //     number_chk = 1;
+                    // }
+
+                    if (number_val.match(/^\d+$/)){
+                        number_chk = 1;
+                    }
+
+                    j++;
+                }
+
+                var m=0;
+                var special_val='';
+                var special_chk = 0;
+                while (m <= pass_val.length){
+                    special_val = pass_val.charAt(m);
+
+                    if(/^[a-zA-Z0-9- ]*$/.test(special_val) == false) {
+                        // alert("Nickname can have only alphabets and numbers.");
+                        special_chk = 1;
+                    }
+
+                    m++;
+                }
+
+                if(number_chk == 1){
+                    $('.number-success').show();
+                    $('.number-warning').hide();
+                }else{
+                    $('.number-success').hide();
+                    $('.number-warning').show();
+                }
+
+                if(special_chk == 1){
+                    $('.special-success').show();
+                    $('.special-warning').hide();
+                }else{
+                    $('.special-success').hide();
+                    $('.special-warning').show();
+                }
+
+                if(pass_val.length == 0){
+                    $('.number-success').hide();
+                    $('.number-warning').show();
+                    $('.special-success').hide();
+                    $('.special-warning').show();
+                }
+
+                if(pass_val.length >= 1 && upper_chk == 1 && lower_chk == 1 && number_chk == 1 && special_chk == 1){
+                    $("#password_confirmation").attr("disabled", false);
+                    // $(".btn-submit").attr("disabled", false);
+                }else{
+                    // $(".btn-submit").attr("disabled", true);
+                }
+
+            });
+
+            $("#password_confirmation").on("input", function() {
+                $('.confirm-success').hide();
+
+                var pass_val = $('#password').val();
+                var pass_confirm_val = $('#password_confirmation').val();
+
+                if(pass_val.length >= 1 && (pass_val == pass_confirm_val)){
+                    $('.confirm-success').show();
+                    $('.confirm-warning').hide();
+                    // $(".btn-submit").attr("disabled", false);
+                }else{
+                    $('.confirm-success').hide();
+                    $('.confirm-warning').show();
+                    // $(".btn-submit").attr("disabled", true);
+                }
+            });
+        });
+
+        $(".birth_date").flatpickr({
+            dateFormat: 'd-m-Y', 
+        });
+
+
+      </script>
+
+      <script>
+            const inputs = document.querySelectorAll('.otp_box input');
+
+            inputs.forEach((input, index) => {
+                input.addEventListener('input', () => {
+                input.value = input.value.replace(/[^0-9]/g, ''); // Allow only digits
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                });
+
+                input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+                });
+            });
+      </script>
+
+      <script>
+            function nextStep(currentStep) {
+                // Hide current step
+                const current = document.getElementById('step' + currentStep);
+                if (current) {
+                current.classList.remove('active');
+                }
+
+                // Show next step
+                const next = document.getElementById('step' + (currentStep + 1));
+                if (next) {
+                next.classList.add('active');
+                }
+            }
+      </script>
+
+      <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".slide_item");
+        const dots = document.querySelectorAll(".dot");
+
+        function showSlide(index) {
+                slides[currentSlide].classList.remove("active");
+                dots[currentSlide].classList.remove("active");
+
+                currentSlide = index;
+                slides[currentSlide].classList.add("active");
+                dots[currentSlide].classList.add("active");
+        }
+
+        function nextSlide() {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+        }
+
+        let slideInterval = setInterval(nextSlide, 4000); // Auto-slide every 4 seconds
+
+        // Manual control resets auto-slide timer
+        dots.forEach((dot, index) => {
+                dot.addEventListener("click", () => {
+                    clearInterval(slideInterval);
+                    showSlide(index);
+                    slideInterval = setInterval(nextSlide, 4000);
+                });
+        });
+        </script>
+
+        {{-- For Custom Tooltip --}}
+        <script>
+            let tooltip;
+
+            document.addEventListener('mouseover', function (e) {
+                const target = e.target.closest('[data-tooltip]');
+                if (!target || tooltip) return;
+
+                const text = target.getAttribute('data-tooltip');
+                if (!text) return;
+
+                tooltip = document.createElement('div');
+                tooltip.className = 'tooltip-popup';
+
+                const position = target.getAttribute('data-tooltip-position');
+                if (position === 'left') {
+                    tooltip.classList.add('left');
+                }
+
+                tooltip.textContent = text;
+                document.body.appendChild(tooltip);
+
+                requestAnimationFrame(() => {
+                    const rect = target.getBoundingClientRect();
+
+                    if (position === 'left') {
+                        tooltip.style.top = `${rect.top + rect.height / 2 - tooltip.offsetHeight / 2}px`;
+                        tooltip.style.left = `${rect.left - tooltip.offsetWidth - 8}px`;
+                    } else {
+                        // default is top
+                        tooltip.style.top = `${rect.top - tooltip.offsetHeight - 8}px`;
+                        tooltip.style.left = `${rect.left + rect.width / 2 - tooltip.offsetWidth / 2}px`;
+                    }
+
+                    tooltip.classList.add('show');
+                });
+            });
+
+            document.addEventListener('mouseout', function () {
+                if (tooltip) {
+                    tooltip.remove();
+                    tooltip = null;
+                }
+            });
+        </script>
+
+   </body>
+</html>
