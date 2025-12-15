@@ -12,7 +12,7 @@ class ResearchCafeController extends Controller
 {
     public function __construct()
     {
-         $this->middleware('researchcafe');
+         //$this->middleware('researchcafe');
     }
 
     public function researchCafeProfile(){  
@@ -29,6 +29,22 @@ class ResearchCafeController extends Controller
 
     public function researchEventDetails(){ 
         return view('research_cafe.event_details');
+    }
+
+    public function researchAllEvent(){ 
+        return view('research_cafe.all_event');
+    }
+
+    public function researchAllCourse(){ 
+        return view('research_cafe.all_course');
+    }
+
+    public function researchAllWorkshop(){ 
+        return view('research_cafe.all_workshop');
+    }
+
+    public function researchEventDetailsNew(){ 
+        return view('research_cafe.event_details_new');
     }
 
     public function cafeLogout(){

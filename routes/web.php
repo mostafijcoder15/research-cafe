@@ -29,12 +29,24 @@ Route::get('/register-cafe', [App\Http\Controllers\HomeController::class,'signup
 Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'signupFormCafeDemo'])->name('signup-form-cafe'); 
  
 
-Route::get('/cafe/dashboard-demo',
+Route::get('dashboard-demo',
         [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
-        ->name('cafe-dashboard');
-Route::get('/cafe/event-details',
+        ->name('cafe-dashboard'); 
+Route::get('event-details',
         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])
-        ->name('cafe-event-details');
+        ->name('cafe-event-details');  
+Route::get('event-details-new',
+        [App\Http\Controllers\ResearchCafeController::class,'researchEventDetailsNew'])
+        ->name('cafe-event-details-new');
+Route::get('all-event',
+        [App\Http\Controllers\ResearchCafeController::class,'researchAllEvent'])
+        ->name('cafe-all-event');
+Route::get('all-course',
+        [App\Http\Controllers\ResearchCafeController::class,'researchAllCourse'])
+        ->name('cafe-all-course');
+Route::get('all-workshop',
+        [App\Http\Controllers\ResearchCafeController::class,'researchAllWorkshop'])
+        ->name('cafe-all-workshop');
 
 // Research Cafe
 Route::group(['prefix'=>'cafe'], function(){
@@ -49,7 +61,7 @@ Route::group(['prefix'=>'cafe'], function(){
     Route::post('/research-cafe-login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('research-cafe-login');
 });
 
-Route::group(['middleware' => ['researchcafe'], 'prefix'=>'cafe'], function() {
+Route::group(['middleware' => ['researchcafe']], function() {
     Route::get('/profile',
         [App\Http\Controllers\ResearchCafeController::class,'researchCafeProfile'])
         ->name('cafe-profile');

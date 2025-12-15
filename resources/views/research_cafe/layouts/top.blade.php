@@ -395,6 +395,68 @@
         .breadcrumb .breadcrumb-item.active {
             color: #737578 !important;
         }
+        .page_title {
+            font-size: 1.15rem !important;
+            line-height: 1.5;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .page_title .fi {
+            font-size: .9rem;
+            margin-right: 0.5rem;
+            top: .075rem;
+            position: relative;
+        }
+        /* Custom Tooltip */
+        .tooltip-popup {
+            position: fixed;
+            background: #333;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            z-index: 9999;
+            white-space: nowrap;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            transform: translateY(-8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .tooltip-popup.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* .tooltip-popup::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            margin-left: -6px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid #333;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+        } */
+        .tooltip-popup::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            margin-left: -6px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+        }
+        .tooltip-popup:not(.bottom)::after {
+            bottom: -6px;
+            border-top: 6px solid #333;
+        }
+        .tooltip-popup.bottom::after {
+            top: -6px;
+            border-bottom: 6px solid #333;
+        }
         .scroll_bar{
             overflow-y: auto;
             overflow-x: hidden;

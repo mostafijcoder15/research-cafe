@@ -1,4 +1,4 @@
-@extends('applicant.research_cafe.layouts.master')
+@extends('research_cafe.layouts.master')
 @push('title') Dashboard @endpush
 @push('css')
 <style>
@@ -155,6 +155,10 @@
         border: 1px solid #afaad62e;
         border-radius: .375rem;
         color: #161c2d;
+        min-height: 21rem;
+    }
+    .research_course.workshop .card_box{
+        min-height: 18rem;
     }
     .research_course .card_box:hover{
         background: #afaad626;
@@ -375,7 +379,7 @@
                 <div class="white_box top_flex_menu_box">
                     <div class="row">
                         <div class="col-md-3">
-                            <a href="javacript:void()">
+                            <a href="javacript:void()" class="ask_question">
                                 <div class="top_flex_menu">
                                     <div class="left">
                                         <i class="fi fi-rr-question"></i>
@@ -425,6 +429,9 @@
                                     </div>
                                 </div>
                             </a>
+                        </div>
+                        <div class="col-md-12 ask_question_form">
+                            jdfjs
                         </div>
                     </div>
                 </div>
@@ -598,7 +605,7 @@
                         </div>
                     </div>
                     <div class="text-end mt-1">
-                        <button type="button" class="btn gen_btn">View More</button>
+                        <a href="{{ url('/cafe/all-event') }}" type="button" class="btn gen_btn">View More</a>
                     </div>
                 </div>
             </div>
@@ -613,7 +620,7 @@
                             <span class="light_text d-block mb-3 white_box_title_sub">Offered by academics and expert</span>
                         </div>
                         <div class="col-md-4 text-end">
-                            <button type="button" class="btn gen_btn mb-3">View More</button>
+                            <a href="{{ url('/cafe/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a>
                         </div>
                     </div>
                     <div class="row">
@@ -772,7 +779,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-12 mt-4 research_course">
+            <div class="col-md-12 mt-4 research_course workshop">
                 <div class="white_box">
                     <div class="row">
                         <div class="col-md-8">
@@ -782,7 +789,7 @@
                             </h6>
                         </div>
                         <div class="col-md-4 text-end">
-                            <button type="button" class="btn gen_btn mb-3">View More</button>
+                            <a href="{{ url('/cafe/all-workshop') }}" type="button" class="btn gen_btn mb-3">View More</a>
                         </div>
                     </div>
                     <div class="row">
@@ -1081,3 +1088,17 @@
     </div>
 </div>
 @endsection
+
+@push('js')
+<script>
+    $(document).ready(function () {
+        $(".ask_question_form").hide();
+        $(".ask_question").click(function () {
+            $(".ask_question_form").slideToggle(300);
+        });
+        $(".ask_question_form_close").click(function () {
+            $(".ask_question_form").slideUp(300);
+        });
+    });
+</script>
+@endpush

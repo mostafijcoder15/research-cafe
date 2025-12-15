@@ -14,7 +14,7 @@ return [
     */
 
     'defaults' => [
-        'guard' => 'web',
+        'guard' => 'researchcafe',
         'passwords' => 'users',
     ],
 
@@ -41,7 +41,7 @@ return [
         //     'provider' => 'users',
         // ],
 
-        'web' => [
+        'researchcafe' => [
             'driver' => 'session',
             'provider' => 'researchcafes',
         ],
