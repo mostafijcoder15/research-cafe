@@ -337,6 +337,19 @@
             background: #fff;
             color: #372580;
         }
+        .gen_btn_cl {
+            background: #ffc107;
+            color: #fff;
+            border: 1px solid #ffc107;
+            border-radius: 0.375rem;
+            padding: .25rem .5rem;
+            font-size: .8rem;
+            margin-right: .5rem;
+        }
+        .gen_btn_cl:hover {
+            background: #fff;
+            color: #ffc107;
+        }
         .simpl_bdg {
             background: #e5e4f2;
             border-radius: 0.25rem;

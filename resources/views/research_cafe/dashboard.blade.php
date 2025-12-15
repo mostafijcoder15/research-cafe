@@ -369,6 +369,27 @@
         background: #fff;
         color: #372580;
     }
+    .ask_question_form .inner{
+        display: flex;
+        width: 100%;
+        margin-top: 1rem;
+        background: #f3f2f9;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    .ask_question_form .inner .left{
+        width: calc(100% - 9rem);
+        padding-right: 1.5rem;
+    }
+    .ask_question_form .inner .right{
+        width: 9rem;
+        align-self: center;
+    }
+    .ask_question_form .icon_line .fi{
+        top: .125rem;
+        position: relative;
+        color: #737578ab;
+    }
 </style>
 @endpush
 @section('content')
@@ -431,7 +452,31 @@
                             </a>
                         </div>
                         <div class="col-md-12 ask_question_form">
-                            jdfjs
+                            <div class="inner">
+                                <div class="left">
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            <input type="text" class="form-control" placeholder="If you have any research related questions, please submit them. An expert will review and responed">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <select name="" class="form-control" id="">
+                                                <option value="" selected disabled>Select one</option>
+                                                <option value="">Opt one</option>
+                                                <option value="">Opt two</option>
+                                                <option value="">Opt three</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <button type="button" class="btn gen_btn_cl ask_question_form_close">Cancel</button>
+                                    <button type="button" class="btn gen_btn">Submit</button>
+                                </div>
+                            </div>
+                            <span class="icon_line d-block mt-2 light_text">
+                                <i class="fi fi-rr-square-info me-1"></i>
+                                Limit 1 Question's monthly
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -439,7 +484,7 @@
             <div class="col-md-8">
                 <div class="white_box event_box">
                     <div class="event_top">
-                        <div class="title"><a href="{{ url('/cafe/event-details') }}">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</a></div>
+                        <div class="title"><a href="{{ url('/event-details-new') }}">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</a></div>
                         {{-- <div class="left">
                             <div class="row">
                                 <div class="col-md-6">
@@ -605,7 +650,7 @@
                         </div>
                     </div>
                     <div class="text-end mt-1">
-                        <a href="{{ url('/cafe/all-event') }}" type="button" class="btn gen_btn">View More</a>
+                        <a href="{{ url('/all-event') }}" type="button" class="btn gen_btn">View More</a>
                     </div>
                 </div>
             </div>
@@ -620,7 +665,7 @@
                             <span class="light_text d-block mb-3 white_box_title_sub">Offered by academics and expert</span>
                         </div>
                         <div class="col-md-4 text-end">
-                            <a href="{{ url('/cafe/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a>
+                            <a href="{{ url('/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a>
                         </div>
                     </div>
                     <div class="row">
@@ -789,7 +834,7 @@
                             </h6>
                         </div>
                         <div class="col-md-4 text-end">
-                            <a href="{{ url('/cafe/all-workshop') }}" type="button" class="btn gen_btn mb-3">View More</a>
+                            <a href="{{ url('/all-workshop') }}" type="button" class="btn gen_btn mb-3">View More</a>
                         </div>
                     </div>
                     <div class="row">

@@ -250,9 +250,9 @@
             </div>
             <div class="col-md-12 mb-4">
                 <div class="details_top white_box">
-                    <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div>
                     <div class="row">
                         <div class="col-md-9">
+                            <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div>
                             <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt nihil aliquam deserunt ut dolore quidem id est neque, voluptatum maiores amet facilis repellendus totam porro eius architecto ea eveniet libero veniam quaerat nostrum cumque error doloremque repellat. Quod veniam optio corrupti, voluptate molestias facere, recusandae veritatis obcaecati laboriosam, dolore ipsum!</p>
                         </div>
                         <div class="col-md-3 speaker">
@@ -329,11 +329,9 @@
                                     <i class="fi fi-rr-site-alt"></i>
                                 </div>
                                 <div class="right">
-                                    <span class="light_text">Online / In-Person </span>
+                                    <span class="light_text">Session Format </span>
                                     <span class="bold_text d-block">
-                                        <a href="javascript:void()" class="join_link" target="__blank">
-                                            https://meet.google.com/
-                                        </a>
+                                        <span class="light_text">Online</span>
                                     </span>
                                 </div>
                             </div>

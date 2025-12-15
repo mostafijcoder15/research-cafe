@@ -232,7 +232,8 @@
                                         4:45 PM
                                     </div>
                                     <div class="col-md-3">
-                                        <span class="text-muted">Online / In-Person - </span>
+                                        <span class="text-muted">Session Format - </span>
+                                        Online
                                     </div>
                                     <div class="col-md-3">
                                         <span class="text-muted">Admission Fees - </span>
@@ -257,7 +258,7 @@
                                         </span>
                                     </div>
                                     <div class="col-md-6 text-end">
-                                        <a href="{{ url('/cafe/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
+                                        <a href="{{ url('/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
                                             Details
                                         </a>
                                     </div>
@@ -316,7 +317,8 @@
                                         4:45 PM
                                     </div>
                                     <div class="col-md-3">
-                                        <span class="text-muted">Online / In-Person - </span>
+                                        <span class="text-muted">Session Format - </span>
+                                        Online
                                     </div>
                                     <div class="col-md-3">
                                         <span class="text-muted">Admission Fees - </span>
@@ -341,7 +343,7 @@
                                         </span>
                                     </div>
                                     <div class="col-md-6 text-end">
-                                        <a href="{{ url('/cafe/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
+                                        <a href="{{ url('/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
                                             Details
                                         </a>
                                     </div>
@@ -400,7 +402,8 @@
                                         4:45 PM
                                     </div>
                                     <div class="col-md-3">
-                                        <span class="text-muted">Online / In-Person - </span>
+                                        <span class="text-muted">Session Format - </span>
+                                        In-Person
                                     </div>
                                     <div class="col-md-3">
                                         <span class="text-muted">Admission Fees - </span>
@@ -425,7 +428,7 @@
                                         </span>
                                     </div>
                                     <div class="col-md-6 text-end">
-                                        <a href="{{ url('/cafe/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
+                                        <a href="{{ url('/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
                                             Details
                                         </a>
                                     </div>
