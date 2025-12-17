@@ -370,65 +370,67 @@
         <div id="navigation">
             <!-- Navigation Menu-->   
             <ul class="navigation-menu nav-light">
-                <li><a href="{{ url('cafe/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
-                {{-- <li><a href="index.html" class="sub-menu-item">My Profile</a></li>
+                <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Dashboard</a></li>
+                <li><a href="{{ url('/question-&-answer') }}" class="sub-menu-item">Q&A</a></li>
                 <li class="has-submenu parent-menu-item">
-                    <a href="javascript:void(0)">My Services</a><span class="menu-arrow"></span>
-                    <ul class="submenu">
-                        <li><a href="javascript:void()" class="sub-menu-item">Manage Services</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">Set-up My Services</a></li>
-                    </ul>
-                </li> --}}
-                {{-- <li><a href="index.html" class="sub-menu-item">Book a Service</a></li>
-                <li><a href="index.html" class="sub-menu-item">Consult a Mentor</a></li> --}}
-                {{-- <li><a href="index.html" class="sub-menu-item">Ask a Question</a></li> --}}
-                <li class="has-submenu parent-menu-item">
-                    <a href="javascript:void(0)">Resources</a><span class="menu-arrow"></span>
+                    <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
                     <ul class="submenu">
                         <li>
                             <a href="javascript:void()" class="sub-menu-item">
                                 <div class="menu_item">
                                     <div class="left">
-                                        <i class="fi fi-rr-employee-man-alt"></i>
+                                        <i class="fi fi-rr-calendar-image"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Search by</span>
-                                        English for Research
+                                        My Event
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void()" class="sub-menu-item">
+                                <div class="menu_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-calendar-image"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Search by</span>
+                                        My Workshop
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void()" class="sub-menu-item">
+                                <div class="menu_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-department"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Search by</span>
+                                        My Course
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void()" class="sub-menu-item">
+                                <div class="menu_item">
+                                    <div class="left">
+                                        <i class="fi fi-rr-time-twenty-four"></i>
+                                    </div>
+                                    <div class="right">
+                                        <span class="sub_line">Search by</span>
+                                        My Services
                                     </div>
                                 </div>
                             </a>
                         </li>
                     </ul>
                 </li>
-                {{-- <li><a href="index.html" class="sub-menu-item">Virtual Webinar</a></li> --}}
-                <li><a href="index.html" class="sub-menu-item">Channels</a></li>
-                <li class="has-submenu parent-menu-item">
-                    <a href="javascript:void(0)">Community</a><span class="menu-arrow"></span>
-                    <ul class="submenu">
-                        <li><a href="javascript:void()" class="sub-menu-item">In-country Community</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">On-Campus Community</a></li>
-                    </ul>
-                </li>
-                <li class="has-submenu parent-menu-item">
-                    <a href="javascript:void(0)">Events & Workshops</a><span class="menu-arrow"></span>
-                    <ul class="submenu">
-                        <li><a href="javascript:void()" class="sub-menu-item">Research Admission Fair</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">Workshops</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">ResearchCon Student</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">ResearchCon Academic</a></li>
-                    </ul>
-                </li>
-                <li><a href="index.html" class="sub-menu-item">Internship</a></li>
-                <li><a href="index.html" class="sub-menu-item">Freelancing</a></li>
-                {{-- <li class="has-submenu parent-menu-item">
-                    <a href="javascript:void(0)">Settings</a><span class="menu-arrow"></span>
-                    <ul class="submenu">
-                        <li><a href="javascript:void()" class="sub-menu-item">Manage Communities</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">Manage Events</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">Manage Workshops</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">Manage Service List</a></li>
-                    </ul>
-                </li> --}}
+                <li><a href="javascript:void()" class="sub-menu-item">My Community</a></li>
+                <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
             </ul><!--end navigation menu-->
         </div><!--end navigation-->
     </div><!--end container-->

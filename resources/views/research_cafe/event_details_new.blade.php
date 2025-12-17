@@ -232,6 +232,10 @@
     .details_page .details_top .bottom .flex_item .left .fi{
         background: #fff;
     }
+    .details_page .details_top .col_right_div{
+        float: right;
+        margin-right: 1rem;
+    }
     
 </style>
 @endpush
@@ -251,11 +255,35 @@
             <div class="col-md-12 mb-4">
                 <div class="details_top white_box">
                     <div class="row">
-                        <div class="col-md-9">
+                        <div class="col-md-8">
                             <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div>
                             <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt nihil aliquam deserunt ut dolore quidem id est neque, voluptatum maiores amet facilis repellendus totam porro eius architecto ea eveniet libero veniam quaerat nostrum cumque error doloremque repellat. Quod veniam optio corrupti, voluptate molestias facere, recusandae veritatis obcaecati laboriosam, dolore ipsum!</p>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <span class="icon_line d-block mb-1">
+                                        <i class="fi fi-rr-shield-trust me-1"></i>
+                                        <span>Taught in:</span> English, Bangla
+                                    </span>
+                                    <span class="icon_line d-block">
+                                        <i class="fi fi-rr-shield-trust me-1"></i>
+                                        <span>Suitable for:</span> PhD Applicant
+                                    </span>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col_right_div">
+                                        <span class="icon_line d-block mb-1">
+                                            <i class="fi fi-rr-shield-trust me-1"></i>
+                                            Certificate after completion
+                                        </span>
+                                        <span class="icon_line d-block">
+                                            <i class="fi fi-rr-shield-trust me-1"></i>
+                                            <span>Level:</span> Beginner
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-md-3 speaker">
+                        <div class="col-md-4 speaker">
                             {{-- <div class="main_line">Offered By</div> --}}
                             <div class="flex_item host">
                                 <div class="left">
@@ -268,32 +296,6 @@
                                     <span class="bold_text d-block">Research Admission</span>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="row mt-3">
-                        <div class="col-md-6 mb-1">
-                            <span class="icon_line d-block">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Taught in:</span> English, Bangla
-                            </span>
-                        </div>
-                        <div class="col-md-6 mb-1">
-                            <span class="icon_line d-block">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                Certificate after completion
-                            </span>
-                        </div>
-                        <div class="col-md-6">
-                            <span class="icon_line d-block">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Suitable for:</span> PhD Applicant
-                            </span>
-                        </div>
-                        <div class="col-md-6">
-                            <span class="icon_line d-block">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Level:</span> Beginner
-                            </span>
                         </div>
                     </div>
                     <div class="row mt-4 bottom">

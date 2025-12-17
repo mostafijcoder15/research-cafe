@@ -52,6 +52,9 @@ Route::get('all-course',
 Route::get('all-workshop',
         [App\Http\Controllers\ResearchCafeController::class,'researchAllWorkshop'])
         ->name('cafe-all-workshop');
+Route::get('question-&-answer',
+        [App\Http\Controllers\ResearchCafeController::class,'researchQuestionAnswer'])
+        ->name('cafe-question-&-answer');
 
 // Research Cafe
 Route::group(['prefix'=>'cafe'], function(){
