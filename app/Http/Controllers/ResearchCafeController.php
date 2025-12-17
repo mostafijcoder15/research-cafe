@@ -47,8 +47,16 @@ class ResearchCafeController extends Controller
         return view('research_cafe.event_details_new');
     }
 
+    public function researchQuestionCategory(){ 
+        return view('research_cafe.question_category');
+    }
+
+    public function researchQuestionList(){ 
+        return view('research_cafe.question_list');
+    }
+
     public function researchQuestionAnswer(){ 
-        return view('research_cafe.question_and_answer');
+        return view('research_cafe.question_answer');
     }
 
     public function cafeLogout(){
