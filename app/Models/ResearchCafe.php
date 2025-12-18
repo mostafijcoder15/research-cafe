@@ -13,6 +13,7 @@ class ResearchCafe extends Authenticatable
     protected $table = 'research_cafes';
 
     protected $fillable = [
+        'current_level',
         'first_name',
         'last_name',
         'email',
@@ -22,7 +23,7 @@ class ResearchCafe extends Authenticatable
         'nationality',
         'gender',
         'university',
-        'academic_level',
+        'height_academic_level',
         'present_location',
         'is_academic',
         'is_research_professional',
