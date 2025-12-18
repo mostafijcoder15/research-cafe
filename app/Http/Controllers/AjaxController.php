@@ -2380,72 +2380,6 @@ class AjaxController extends Controller
             return response([
                 'msg'=>'Your registration is successful. Please check your email to verify your account.'
             ]);
-        }elseif($name=="applicant_signin"){
-
-            $validator=\Validator::make($req->all(), [
-                'email' => 'required|email',
-                'password'=> 'required',
-            ],[
-               'password.required'=>'The Password field is required',
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $student = User::where('user_type',1)
-                    ->where('email',$req->email)
-                    ->where('sign_up',1)
-                    ->first();
-
-            if(!$student){
-                return response(['msg'=>'Unknown Email address!'], 403);
-            }
-
-            if($student->status == 0){
-                return response(['msg'=>'This account is block!'],403);
-            }
-
-            if($student->email_verification == 0){
-                return response(['msg'=>'This account is not verified!. Please check your email.!'],403);
-            }
-
-            if(!Hash::check($req->password, $student->password)){
-                return response(['msg'=>'Wrong Email/Password combination'], 403);
-            }
-
-            $credentials = [
-                'email' => $req->email,
-                'password' => $req->password,
-                'status' => '1',
-                'email_verification'=>'1',
-                'sign_up'=>'1',
-            ];
-
-            if (Auth::attempt($credentials)) {
-
-                // Terminate previous session if exists
-                if ($student->last_session_id) {
-                    DB::table('sessions')->where('id', $student->last_session_id)->delete();
-                }
-
-                // Save current session ID
-                $student->last_session_id = Session::getId();
-
-                $student->last_logged_timezone=$req->last_logged_timezone;
-                $student->last_logged_at=now();
-                $student->update();
-
-                return response([
-                    'msg'=>"You’re successfully logged in."
-                ]);
-
-            }else{
-                return response(['msg'=>'Wrong Email/Password combination'], 403);
-            }
-
-
         }elseif($name=="cafe_signin"){
 
             $validator=\Validator::make($req->all(), [
@@ -2499,188 +2433,6 @@ class AjaxController extends Controller
                     }
                 }
             }
-        }elseif($name=="save_adverts_find_project"){
-            $student = \Auth::user();
-
-            if($req->status == 1){
-                $advert = new SavedAdvert;
-                $advert->student_id = $student->id;
-                $advert->project_id = $req->id;
-                $advert->saved_status = 1;
-                $advert->save();
-            }else{
-                $advert = SavedAdvert::where('student_id',$student->id)
-                    ->where('project_id',$req->id)
-                    ->first();
-                if($advert){
-                    $advert->delete();
-                }
-            }
-            return response(['msg'=>'Status updated successfully.']);
-
-        }elseif($name=="apply_project_supervisor_invite_v1"){
-            $student = \Auth::user();
-            $supervisor = Supervisor::find($req->teacher_id);
-
-            $project = model('MyProject')::find($req->project_id);
-
-            $referUserExists = ReferUser::query()
-                ->where('project_id', $req->project_id)
-                ->where('teacher_id', $supervisor->id)
-                ->where('student_id', $student->id)
-                ->where('email', $student->email)
-                ->exists();
-
-            if ($referUserExists) {
-                return response(['msg' => 'This applicant already has an active invite'], 403);
-            }else{
-                $refer =new ReferUser;
-                $refer->name =$student->first_name .''. $student->last_name;
-                $refer->email =$student->email;
-                $refer->student_id =$student->id;
-                $refer->teacher_id =$supervisor->id;
-                $refer->project_id =$req->project_id;
-                $refer->q_form_status =3;
-                $refer->invited_status =0;
-                $refer->find_apply_status =3; // 1=Apply; 2=QApply 3= My-Project
-                $refer->invitaion_exp_date =$carbon->now()->addDays(90);
-                $refer->save();
-
-                if($student){
-                    \Notification::send($student, new \App\Notifications\NewInviteNotification($supervisor,'new_qapply_invite_notification',$project));
-                }
-            }
-
-            return response(['msg' => 'Succesfully saved'], 200);
-
-        }elseif($name=="update_personal_info"){
-
-            $validator=\Validator::make($req->all(), [
-                'first_name'=>'required',
-                'last_name'=>'required',
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $data = User::find($req->id);
-            $data->first_name =$req->first_name;
-            $data->last_name =$req->last_name;
-            $data->nationality =$req->nationality;
-            $data->current_location =$req->current_location;
-            $data->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
-            $data->gender =$req->gender;
-            $data->update();
-
-            return response(
-                ['msg'=>'Saved successfully.']
-            );
-        }elseif($name=="student_email_change_v1"){
-
-            $validator=\Validator::make($req->all(), [
-                'new_email' => [
-                    'required',
-                    'email',
-                    'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
-                    'max:255',
-                ],
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $student = User::find($req->id);
-
-            $otp = rand(10000, 99999);
-
-            $expiry = Carbon::now()->addDays(7); // OTP valid for 7 days
-
-            EmailVerificationOtp::create([
-                'email' => $req->new_email,
-                'otp' => $otp,
-                'expires_at' => $expiry,
-                'user_id' => $student->id,
-                'user_type' => 'applicant',
-            ]);
-
-            $data['student'] = $student;
-            $data['otp'] = $otp;
-            $user_new_mail = $req->new_email;
-            $from = 'notification@researchadmission.com';
-
-            Mail::send('email.new_email_verification_otp',$data, function ($message) use ($user_new_mail,$from) {
-                $message->from($from);
-                $message->to($user_new_mail)->subject("OTP Verification");
-            });
-
-            return response(
-                ['msg'=>'Please check your email. We have sent you an email to OTP your new email address.']
-            );
-        }elseif($name=="student_email_otp_verification"){
-
-            $validator=\Validator::make($req->all(), [
-                'otp1' =>'required',
-                'otp2' =>'required',
-                'otp3' =>'required',
-                'otp4' =>'required',
-                'otp4' =>'required',
-            ],
-            [
-                'otp1.required'=>'Each Otp field is required',
-                'otp2.required'=>'Each Otp field is required',
-                'otp3.required'=>'Each Otp field is required',
-                'otp4.required'=>'Each Otp field is required',
-                'otp5.required'=>'Each Otp field is required',
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $otp = $req->otp1 . $req->otp2 . $req->otp3 . $req->otp4 . $req->otp5;
-
-            $verify_otp = EmailVerificationOtp::where('otp', $otp)->first();
-
-            if (!$verify_otp) {
-                return response([
-                    'msg' => 'Invalid OTP'
-                ], 403);
-            }
-
-            if ($otp == $verify_otp->otp) {
-                // Check if OTP is expired
-                if (Carbon::now()->lt($verify_otp->expires_at)) {
-                    $student = User::find($req->id);
-                    $student->email = $verify_otp->email;
-                    $student->update();
-
-                    $verify_otp->update([
-                        'is_verified' => 1,
-                    ]);
-
-                    $data['student'] = $student;
-                    $user_new_mail = $verify_otp->email;
-                    $from = 'notification@researchadmission.com';
-
-                    Mail::send('email.applicant_email_change_confirmation',$data, function ($message) use ($user_new_mail,$from) {
-                        $message->from($from);
-                        $message->to($user_new_mail)->subject("Research Admission - Email Change Confirmation");
-                    });
-
-                    return response([
-                        'msg' => 'OTP verified successfully',
-                    ]);
-                } else {
-                    return response([
-                        'msg' => 'OTP has expired'
-                    ], 403);
-                }
-            }
         }elseif($name =='student_change_password') {
 
 			$validator=\Validator::make($req->all(), [
@@ -2722,26 +2474,47 @@ class AjaxController extends Controller
 
             }
 
-		}elseif($name=="email_verification_code_sent"){
+		}elseif($name=="cafe_email_verification_code_sent"){
+            
             $validator=\Validator::make($req->all(), [
+                'current_level' => 'required',
                 'email' => [
                     'required',
                     'email',
                     'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
                     'max:255',
                 ],
-            ]);
+                
+            ],
+                [
+                    'current_level.required' =>  'Please select a current level.',
+                    'email.regex' => 'Please enter a valid email address.',
+                ]
+            );
 
             if($validator->fails()){
                 $errors=$validator->errors()->all();
                 return response(['msg'=>$errors[0]], 422);
             }
 
-            $user = User::where('email', $req->email)->first();
+            $existsSupervisor = User::where('email', $req->email)->first();
 
-            if($user){
-                return response(['msg'=>'This email is already registered.'], 403);
+            if($existsSupervisor){
+                    return response()->json([
+                    'msg'=>'An account already exists in the applicant portal with this email address.',
+                    'data' => [
+                        'req_email' => $req->email,
+                        'already_exists' => 'yes',
+                        'current_level'=> $req->current_level
+                    ]
+                ]);
             }
+
+            $cafeUser = ResearchCafe::where('email', $req->email)->first();
+
+            if($cafeUser){
+                return response(['msg'=>'This email is already registered.'], 403);
+            }  
 
             $otp = rand(10000, 99999);
 
@@ -2760,18 +2533,22 @@ class AjaxController extends Controller
             $request_email = $req->email;
 			$from = 'notification@researchadmission.com';
 
-            Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
-                $message->from($from);
-                $message->to($request_email)->subject('Your One-Time Verification Code');
-            });
+            // Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
+            //     $message->from($from);
+            //     $message->to($request_email)->subject('Your One-Time Verification Code');
+            // });
 
             return response()->json([
                 'msg'=>'Please check your email. We have sent you a verification code your email address.',
                 'data' => [
                     'req_email' => $req->email,
+                    'already_exists' => 'no',
+                    'current_level'=> $req->current_level
                 ]
             ]);
-        }elseif($name=="email_verification_code_verify"){
+
+        }elseif($name=="cafe_email_verification_code_verify"){
+
             $validator=\Validator::make($req->all(), [
                 'otp1' =>'required',
                 'otp2' =>'required',
@@ -2813,6 +2590,7 @@ class AjaxController extends Controller
                         'msg' => 'OTP verified successfully',
                         'data'=>[
                             'req_email' => $verify_otp->email,
+                            'current_level'=> $req->current_level
                         ]
                     ]);
                 } else {
@@ -2821,7 +2599,9 @@ class AjaxController extends Controller
                     ], 403);
                 }
             }
-        }elseif($name=="applicant_password_set"){
+
+        }elseif($name=="cafe_password_set"){
+
             $new_rules=[
                 'password'=>[
                     'required',
@@ -2862,9 +2642,10 @@ class AjaxController extends Controller
                 'data'=>[
                     'req_email' => $email,
                     'req_pw' => $password,
+                    'current_level'=> $req->current_level
                 ]
             ]);
-        }elseif($name=="onboard_applicant_signup"){
+        }elseif($name=="onboard_cafe_signup"){
             $new_rules=[
                 'first_name'=>[
                     'required',
@@ -2889,9 +2670,17 @@ class AjaxController extends Controller
                 'nationality.required'=>'Nationality field is required',
                 'dob.required'=>'Date of birth field is required.',
                 'gender.required'=>'Gender field is required',
-            ], [
+            ], [ 
+                'first_name.required' => 'The first name field is required.',
                 'first_name.regex' => 'The first name may only contain letters, spaces, hyphens, and apostrophes.',
+                'last_name.required' => 'The last name field is required.',
                 'last_name.regex' => 'The last name may only contain letters, spaces, hyphens, and apostrophes.',
+                'email.required' => 'The email field is required.',
+                'email.email' => 'Please provide a valid email address.',
+                'dob.required' => 'The Date of Birth field is required.',
+                'nationality.required' => 'The nationality field is required.',
+                'nationality.integer' => 'The nationality field must be a valid integer.',
+                'gender.required' => 'The gender field is required.',
             ]);
 
             if($validator->fails()){
@@ -2899,23 +2688,26 @@ class AjaxController extends Controller
                 return response(['msg'=>$errors[0]], 422);
             }
 
-            $user_data = new User;
-            $user_data->first_name =$req->first_name;
-            $user_data->last_name =$req->last_name;
-            $user_data->email =$req->email;
-            $user_data->nationality =$req->nationality;
-            $user_data->current_location =$req->current_location;
-            $user_data->dob =\Carbon\Carbon::parse($req->dob)->format('Y-m-d');
-            $user_data->gender =$req->gender;
-            $user_data->password = Hash::make($req->password);
-            $user_data->user_type =1;
-            $user_data->status =1;
-            $user_data->sign_up =1;
-            $user_data->registered_date = now();
-            $user_data->email_verification=1;
-            //$user_data->remember_token=$token;
-            $user_data->email_verified_at = now();
-            $user_data->save();
+            $cafeData = new ResearchCafe;
+            $cafeData->current_level = $req->current_level;
+            $cafeData->first_name = $req->first_name;
+            $cafeData->last_name = $req->last_name;
+            $cafeData->email = $req->email;
+            $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
+            $cafeData->nationality = $req->nationality;
+            $cafeData->gender = $req->gender;
+            $cafeData->present_location = $req->present_location; 
+           // $cafeData->university  = $req->university;
+           // $cafeData->academic_level = $req->academic_level;
+            //$cafeData->is_academic = $req->is_academic;
+           // $cafeData->is_research_professional = $req->is_research_professional;
+            //$cafeData->membership_number = membershipNumber($req->academic_level, $req->is_academic, $req->is_research_professional);
+           // $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+            $cafeData->save();
+
+            Mail::to($req->email)
+                    ->bcc("hadiur@researchadmission.com")
+                    ->send(new \App\Mail\CafeSignupPasswordResetLink($cafeData));
 
             \Auth::login($user_data);
 
@@ -2926,710 +2718,6 @@ class AjaxController extends Controller
                 ]
             ]);
 
-        }elseif($name=="get_invite_premium_apply"){
-            $new_rules=[
-                'payment_amount'=>'required',
-            ];
-
-            $validator=\Validator::make($req->all(),$new_rules,[
-                'payment_amount.required'=>'Please select a package to proceed',
-            ]);
-
-            if($validator->fails()){
-
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $student = \Auth::user();
-            $supervisor =Supervisor::find($req->id);
-
-            $select_package = $req->payment_amount;
-
-            if($select_package ==100){
-                $package =1; // 10 days decision : £100
-            }elseif($select_package==50){
-                $package =2; //20 days decision : £50
-            }else{
-                $package =3; //30 days decision : £30
-            }
-
-            $refer_user_exists =ReferUser::where(
-                'teacher_id', $req->id
-            )->where(
-                'student_id',$student->id
-            )->where(
-                'email',$student->email
-            )->exists();
-
-            if($refer_user_exists){
-
-                $isPending =ReferUser::where(
-                    'teacher_id', $req->id
-                )->where(
-                    'student_id',$student->id
-                )->where(
-                    'email',$student->email
-                )->where(
-                    'invitaion_exp_date','>',$carbon->now()
-                )->where(
-                    'invited_status',0
-                )->exists();
-
-                if($isPending){
-                    return response(
-                        ['msg'=>'This applicant already has an active invite'],403
-                    );
-                }
-
-                $is_student_proposal_exists =StudentProposal::where(
-                    'teacher_id',$req->id
-                )->where(
-                    'student_id',$student->id
-                )->whereIn(
-                    'proposal_status',[1,2,3,4] // 1 =New; 2 =In Review; 3=Push; 4=Hold;
-                )->exists();
-
-                if($is_student_proposal_exists){
-                    return response(
-                        ['msg'=>'You already have an active application'],403
-                    );
-                }
-
-
-                $over_expired_date =ReferUser::where(
-                    'teacher_id', $req->id
-                )->where(
-                    'student_id',$student->id
-                )->where(
-                    'email',$student->email
-                )->where(
-                    'invitaion_exp_date','<',$carbon->now()
-                )->exists();
-
-                if($over_expired_date){
-                    $refer =ReferUser::where(
-                        'teacher_id', $req->id
-                    )->where(
-                        'student_id',$student->id
-                    )->where(
-                        'email',$student->email
-                    )->where(
-                        'invitaion_exp_date','<',$carbon->now()
-                    )->where(
-                        'invited_status',0
-                    )->first();
-
-                    $refer->name =$student->first_name .''. $student->last_name;
-                    $refer->email =$student->email;
-                    $refer->student_id =$student->id;
-                    $refer->teacher_id =$req->id;
-                    $refer->q_form_status =3;
-                    $refer->invited_status =0;
-                    $refer->find_apply_status =2; // 1=Apply; 2=QApply
-                    $refer->payment_amount =$req->payment_amount;
-                    $refer->package_status =$package;
-                    $refer->invitaion_exp_date =$carbon->now()->addDays(90);
-                    $refer->update();
-
-                }else{
-                    $refer =new ReferUser;
-                    $refer->name =$student->first_name .''. $student->last_name;
-                    $refer->email =$student->email;
-                    $refer->student_id =$student->id;
-                    $refer->teacher_id =$req->id;
-                    $refer->q_form_status =3;
-                    $refer->invited_status =0;
-                    $refer->find_apply_status =2; // 1=Apply; 2=QApply
-                    $refer->payment_amount =$req->payment_amount;
-                    $refer->package_status =$package;
-                    $refer->invitaion_exp_date =$carbon->now()->addDays(90);
-                    $refer->save();
-
-                }
-
-                if($student){
-                    \Notification::send($student, new \App\Notifications\NewInviteNotification($supervisor,'new_qapply_invite_notification',NULL));
-                }
-
-
-            }else{
-                $refer =new ReferUser;
-                $refer->name =$student->first_name .''. $student->last_name;
-                $refer->email =$student->email;
-                $refer->student_id =$student->id;
-                $refer->teacher_id =$req->id;
-                $refer->q_form_status =3;
-                $refer->invited_status =0;
-                $refer->find_apply_status =2; // 1=Apply; 2=QApply
-                $refer->payment_amount =$req->payment_amount;
-                $refer->package_status =$package;
-                $refer->invitaion_exp_date =$carbon->now()->addDays(90);
-                $refer->save();
-
-                if($student){
-                    \Notification::send($student, new \App\Notifications\NewInviteNotification($supervisor,'new_qapply_invite_notification', NULL));
-                }
-
-            }
-
-            return response(['msg'=>'Primium apply saved successfully.']);
-
-        }elseif($name=="research_projects_keywords_save"){
-            $validator=\Validator::make($req->all(), [
-                'keywords'=>'required',
-
-            ], [
-                'keywords.required' => 'Keywords field is required',
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-
-            $student =Auth::user();
-
-            if($req->keywords){
-                $app_keywords =ResearchProjectKeyword::where('student_id',$student->id)->delete();
-                $keywords = explode(",", $req->keywords);
-                foreach($keywords as $keyword){
-                    $app_keywords = new ResearchProjectKeyword;
-                    $app_keywords->student_id =$student->id;
-                    $app_keywords->keyword =$keyword;
-                    $app_keywords->save();
-                }
-            }
-
-            return response(
-                ['msg'=>'Keywords saved successfully.']
-            );
-
-        }elseif($name=="add_test_score"){
-
-            $student = Auth::user();
-
-            $score= New Score;
-            $score->student_id= $student->id;
-            $score->test_date= Carbon::parse($req->testdate)->format('Y-m-d');
-            $score->expiration_date= Carbon::parse($req->expirationdate)->format('Y-m-d');
-            $score->test_name= $req->testname;
-            $score->overall_score= $req->overallscore;
-            $score->listening= $req->listening;
-            $score->writing= $req->speaking;
-            $score->reading= $req->writing;
-            $score->speaking= $req->reading;
-            $score->save();
-
-            return response(
-                ['msg'=>'Saved successfully.']
-            );
-        }elseif($name=="update_student_proposal"){
-            $new_rules=[
-                'proposal_id'=>'required',
-                'startmonth'=>'required',
-                'startdate'=>'required',
-            ];
-
-            $validator=\Validator::make($req->all(),$new_rules,[
-                'proposal_id.required'=>'Please select a proposal to submit',
-                'startmonth.required'=>'Please select preferred start month',
-                'startdate.required'=>'Please select preferred start year',
-            ]);
-
-            if($validator->fails()){
-
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $user = Auth::user();
-
-            $isProfileExists =User::where('id',$req->student_id)->where(function($q){
-                $q->where(
-                    'is_publication',0
-                )->orWhere(
-                    'is_work_experience',0
-                )->orWhere(
-                    'is_education',0
-                )->orWhere(
-                    'is_test_score',0
-                );
-            })->exists();
-
-
-            if($isProfileExists){
-                return response(['msg'=>'you didn\'t complete your profile.'],403);
-            }
-
-
-            $isPublicationYes =User::where(
-                'id',$req->student_id
-            )->where(
-                'is_publication',1
-            )->first();
-
-            if($isPublicationYes){
-                $isPublicationExist = Publication::where(
-                    'student_id',$req->student_id
-                )->doesntExist();
-
-                if($isPublicationExist){
-                    return response(['msg'=>'you didn\'t complete your profile.'],403);
-                }
-            }
-
-            $isExperienceYes =User::where(
-                'id',$req->student_id
-            )->where(
-                'is_work_experience',1
-            )->first();
-
-            if($isExperienceYes){
-                $isWorkExist = Workexperience::where(
-                    'student_id',$req->student_id
-                )->doesntExist();
-
-                if($isWorkExist){
-                    return response(['msg'=>'you didn\'t complete your profile.'],403);
-                }
-            }
-
-            $isScoreYes =User::where(
-                'id',$req->student_id
-            )->where(
-                'is_test_score',1
-            )->first();
-
-            if($isScoreYes){
-
-                $isScoreExist = Score::where(
-                    'student_id',$req->student_id
-                )->doesntExist();
-
-                if($isScoreExist){
-                    return response(['msg'=>'you didn\'t complete your profile.'],403);
-                }
-            }
-
-            $active = StudentProposal::where([
-                    ['student_id',$req->student_id],
-                    ['teacher_id',$req->teacher_id],
-                    ['proposal_submit_status', 1],
-                ])->whereIn('proposal_status',[1,2,3,4]) // 1 =New; 2 =In Review; 3=Push; 4=Hold;
-                ->exists();
-
-            if($active){
-                return response(['msg'=>'You have already an active invite that are currently awaiting decision'],403);
-            }
-
-            $awaiting = StudentProposal::where([
-                    ['student_id', $req->student_id],
-                    ['teacher_id', $req->teacher_id],
-                    ['proposal_id', $req->proposal_id],
-                    ['proposal_submit_status', 1],
-                ])->whereIn(
-                    'proposal_status',[1,2,3,4] // 1 =New; 2 =In Review; 3=Push; 4=Hold;
-                )->exists();
-
-            if($awaiting){
-                return response(['msg'=>'Application you have submitted that are currently awaiting decisions'],403);
-            }
-
-            $approved_proposal = StudentProposal::where([
-                    ['student_id', $req->student_id],
-                    ['teacher_id', $req->teacher_id],
-                    ['proposal_id', $req->proposal_id],
-                    ['proposal_submit_status', 1],
-                    ['proposal_status', 5], // Interested
-                ])->exists();
-
-            if($approved_proposal){
-                return response(['msg'=>'Already Selected proposal has been submitted'], 403);
-            }
-
-            $is_rejected = StudentProposal::where([
-                    ['student_id', $req->student_id],
-                    ['teacher_id', $req->teacher_id],
-                    ['proposal_id', $req->proposal_id],
-                    ['proposal_submit_status', 1],
-                    ['proposal_status', 6 ],
-                ])->exists();
-
-            if($is_rejected){
-                return response(['msg'=>'Your application is rejected. You wont be able to submit this proposal.'],403);
-            }
-
-
-            $currentYear = date('Y');
-            $currentMonth = date('m');
-            $selectedMonth =$req->startmonth;
-
-            if($currentYear ==$req->startdate && $currentMonth >= $selectedMonth){
-                return response(['msg'=>'Current or previous month is not supported'],403);
-            }
-
-            $payment = StudentProposal::where(
-                    'id',$req->id
-                )->whereNotNull(
-                    'payment_amount'
-                )->whereIn(
-                    'proposal_status',[1,2,3,4] // 1 =New; 2 =In Review; 3=Push; 4=Hold;
-            )->exists();
-
-            if($payment){
-                return response(['msg'=>'This application requires a fees.'],403);
-            }
-
-
-            $student_proposal =StudentProposal::find($req->id);
-            $student_proposal->proposal_id =$req->proposal_id;
-            $student_proposal->start_year =$req->startdate;
-            $student_proposal->start_month =$req->startmonth;
-            $student_proposal->preferred_start_date =$req->startdate.'-'.$req->startmonth.'-'.'01';
-            $student_proposal->student_apply_ref =studentRefNoGenerate();
-            $student_proposal->proposal_submit_status = 1;
-            $student_proposal->submitted_date = now();
-            $student_proposal->created_by =$req->student_id;
-            $student_proposal->draft_status =1; // Q-Form
-            $student_proposal->update();
-
-
-            $exp_date_update = ReferUser::find($student_proposal->invite_id);
-            if($exp_date_update){
-                $exp_date_update->invitaion_exp_date = NULL;
-                $exp_date_update->update();
-            }
-
-            $student_data =User::find($req->student_id);
-            if($student_data){
-                $student_data->freez_profile =1;
-                $student_data->update();
-            }
-
-            $teacher =Supervisor::find($student_proposal->teacher_id);
-
-            if($teacher->university_name){
-                $university =$teacher->university_name;
-            }else{
-                $university = cn($teacher,'university.name','');
-            }
-
-            $proposal =Proposal::where(
-                'student_id',$student_proposal->student_id
-            )->where(
-                'id',$student_proposal->proposal_id
-            )->first();
-
-            $proposal_title = $proposal->title;
-            $proposal_type = 'proposal';
-
-            $premium = "";
-            if($student_proposal->payment_status ==1){
-                $premium = 'Premium';
-            }
-
-			if($student_data){
-				$data['name'] = $student_data->first_name.' '.$student_data->last_name;
-				$data['teacher'] = $teacher->first_name.' '.$teacher->last_name;
-                $data['university'] = $university;
-                $data['premium'] = $premium;
-                $data['designation']= $teacher->designation;
-                $data['proposal_title']= $proposal_title;
-                $data['proposal_type']= $proposal_type;
-                $data['submission_date'] = utc_to_ltz($student_proposal->submitted_date, 'd M Y g:i A', local_tz($user));
-                $data['proposalDetails'] = $proposal;
-                $data['receive_email']=$student_data->email;
-				$user_mail =$student_data->email;
-				$from = 'notification@researchadmission.com';
-				Mail::send('email.student_proposal_email',$data, function ($message) use ($user_mail,$from,$student_proposal) {
-					$message->from($from);
-					$message->to($user_mail)->subject('Apply Ref:' .$student_proposal->student_apply_ref. '- Proposal has been submitted successfully ');
-				});
-
-                \Notification::send($student_data, new \App\Notifications\ApplicationSentNotification($student_proposal,$teacher,$user));
-			}
-
-
-            $registered_supervisor = $teacher->sign_up;
-            $supervisor_type = $teacher->premium_type;
-
-            if($registered_supervisor == 1){ // 1 = Basic; 0 = Premium
-                // Basic Supervisor
-                if($supervisor_type == 1){
-                    $data['name'] = $teacher->first_name.' '.$teacher->last_name;
-                    $data['ref_no'] = $teacher->ref_no;
-                    $data['university'] = $university;
-                    $data['std_name'] = $student_data->first_name.' '.$student_data->last_name;
-                    $data['proposal_title'] = $proposal_title;
-                    $data['premium'] = $premium;
-                    $data['submission_date']= utc_to_ltz($student_proposal->submitted_date, 'd M Y g:i A', local_tz($user));
-                    $data['apply_ref'] = $student_proposal->student_apply_ref;
-                    $data['receive_email']=$teacher->email;
-                    $data['application_id']=$student_proposal->id;
-                    $user_mail =$teacher->email;
-                    $from = 'notification@researchadmission.com';
-
-                    Mail::send('email.basic_supervisor_proposal_submit_email',$data, function ($message) use ($user_mail,$from) {
-                        $message->from($from);
-                        $message->to($user_mail)->subject('New Proposal Received – Awaiting Your Review');
-                    });
-
-                    \Notification::send($teacher, new \App\Notifications\NewProposalNotification($student_proposal,$proposal,$student_data));
-
-                }else{
-                    // Premium Supervisor
-                    $data['name'] = $teacher->first_name.' '.$teacher->last_name;
-                    $data['ref_no'] = $teacher->ref_no;
-                    $data['university'] = $university;
-                    $data['std_name'] = $student_data->first_name.' '.$student_data->last_name;
-                    $data['proposal_title'] = $proposal_title;
-                    $data['submission_date']= utc_to_ltz($student_proposal->submitted_date, 'd M Y g:i A', local_tz($user));
-                    $data['premium'] = $premium;
-                    $data['student_apply_ref']= $student_proposal->student_apply_ref;
-                    $data['receive_email']=$teacher->email;
-                    $user_mail =$teacher->email;
-                    $from = 'notification@researchadmission.com';
-
-                    Mail::send('email.premium_supervisor_proposal_submit_email',$data, function ($message) use ($user_mail,$from) {
-                        $message->from($from);
-                        $message->to($user_mail)->subject('New Proposal Received – Awaiting Your Review');
-                    });
-
-                    \Notification::send($teacher, new \App\Notifications\NewProposalNotification($student_proposal,$proposal,$student_data));
-                }
-            }else{
-                $data['name'] = $teacher->first_name.' '.$teacher->last_name;
-                $data['ref_no'] = $teacher->ref_no;
-                $data['university'] = $university;
-                $data['apply_ref'] = $student_proposal->student_apply_ref;
-                $data['std_name'] = $student_data->first_name.' '.$student_data->last_name;
-                $data['proposal_title'] = $proposal_title;
-                $data['proposal_type']= $proposal_type;
-                $data['submission_date']= utc_to_ltz($student_proposal->submitted_date, 'd M Y g:i A', local_tz($user));
-                $data['application_id']=$student_proposal->id;
-                $data['receive_email']=$teacher->email;
-                $student_name = $student_data->first_name.' '.$student_data->last_name;
-                $user_mail =$teacher->email;
-                $from = 'notification@researchadmission.com';
-
-                Mail::send('email.direct_supervisor_email',$data, function ($message) use ($user_mail,$from,$student_name) {
-                    $message->from($from);
-                    $message->to($user_mail)->subject("Self-Funded PhD Candidate – Request for Pre-assessment");
-                });
-            }
-
-
-            return response(['msg'=>'Successfully updated.']);
-
-        }elseif($name=="login_to_apply"){
-
-            $validator=\Validator::make($req->all(),[
-                'email'=>'required|email|max:255',
-                'password'=>'required',
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $student = User::where('user_type',1)
-                ->where('email',$req->email)
-                ->where('sign_up',1)
-                ->first();
-
-            if(!$student){
-
-                return response(['msg' => 'Unknown Email address!'], 403);
-
-            }else{
-                if($student->email_verification == 0){
-                    return response(['msg' => 'This account is not verified!. Please check your email.'], 403);
-                }else{
-                    $credentials = [
-                        'email' => $req->email,
-                        'password' => $req->password,
-                        'status' => '1',
-                        'email_verification'=>'1',
-                        'sign_up'=>'1',
-                    ];
-
-                    if (Auth::attempt($credentials)) {
-
-                        $student->last_logged_timezone=$req->last_logged_timezone;
-                        $student->last_logged_at=now();
-                        $student->update();
-
-                        return response([
-                            'msg' => "You're succesfully Logged in"
-                        ], 200);
-
-                      }
-                      else{
-                        return response(['msg' => 'Wrong Email/Password combination'], 403);
-                    }
-                }
-            }
-        }elseif($name=="send_invite_v3"){
-            $student    = Auth::user();
-            $supervisor = Supervisor::findOrFail($req->id);
-            $carbon     = Carbon::now();
-
-            // Common query conditions
-            $conditions = [
-                'teacher_id' => $req->id,
-                'student_id' => $student->id,
-                'email'      => $student->email,
-            ];
-
-            $referQuery = ReferUser::where($conditions);
-
-            if ($referQuery->exists()) {
-                //  Step 1: Check if still pending
-                $isPending = (clone $referQuery)
-                    ->where('invitaion_exp_date', '>', $carbon)
-                    ->where('invited_status', 0)
-                    ->exists();
-
-                if ($isPending) {
-                    return response(['msg' => 'This applicant already has an active invite'], 403);
-                }
-
-                //  Step 2: Check if student already has proposal (only if no pending invite)
-                $isProposalExists = StudentProposal::where([
-                        'teacher_id' => $req->id,
-                        'student_id' => $student->id,
-                    ])
-                    ->whereIn('proposal_status', [1, 2, 3, 4]) // 1=New, 2=In Review, 3=Push, 4=Hold
-                    ->exists();
-
-                 //dd($supervisor);
-
-                if ($isProposalExists) {
-                    return response(['msg' => 'You already have an active application'], 403);
-                }
-
-                //  Step 3: If expired, update invitation
-                $expiredInvite = (clone $referQuery)
-                    ->where('invitaion_exp_date', '<', $carbon)
-                    ->where('invited_status', 0)
-                    ->first();
-
-                if ($expiredInvite) {
-                    $expiredInvite->update([
-                        'name'               => $student->first_name . ' ' . $student->last_name,
-                        'email'              => $student->email,
-                        'student_id'         => $student->id,
-                        'teacher_id'         => $req->id,
-                        'q_form_status'      => 3,
-                        'invited_status'     => 0,
-                        'invitaion_exp_date' => $carbon->copy()->addDays(90),
-                    ]);
-
-                    $refer = $expiredInvite;
-                } else {
-                    $refer = ReferUser::create([
-                        'name'               => $student->first_name . ' ' . $student->last_name,
-                        'email'              => $student->email,
-                        'student_id'         => $student->id,
-                        'teacher_id'         => $req->id,
-                        'q_form_status'      => 3,
-                        'invited_status'     => 0,
-                        'invitaion_exp_date' => $carbon->copy()->addDays(90),
-                    ]);
-                }
-
-            } else {
-                //  Step 4: Fresh invite
-                $refer = ReferUser::create([
-                    'name'               => $student->first_name . ' ' . $student->last_name,
-                    'email'              => $student->email,
-                    'student_id'         => $student->id,
-                    'teacher_id'         => $req->id,
-                    'q_form_status'      => 3,
-                    'invited_status'     => 0,
-                    'invitaion_exp_date' => $carbon->copy()->addDays(90),
-                ]);
-            }
-
-            //  Step 5: Send notification
-            if ($student) {
-                \Notification::send($student, new \App\Notifications\NewInviteNotification(
-                    $supervisor,
-                    'new_qapply_invite_notification',
-                    null
-                ));
-            }
-
-            return response(['msg' => 'Invitation sent successfully'], 200);
-
-        }elseif($name=="contact_us"){
-
-            $validator = \Validator::make($req->all(), [
-                'full_name' => 'required|max:60|regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\' -]+$/u',
-                'email' => [
-                    'required',
-                    'email:rfc,dns',
-                    'max:255'
-                ],
-                'phone_number' => [
-                    'required',
-                    'regex:/^\+?[0-9]{1,15}$/'
-                ],
-                'query_type' => 'required',
-                'message' => [
-                    'required',
-                    'string',
-                    'min:10',
-                    'max:2000',
-                    'not_regex:/<\s*script/iu'  // Prevent XSS/script injection
-                ]
-            ], [
-                'full_name.required' => 'Full name is required.',
-                'full_name.max' => 'Full name must not exceed 60 characters.',
-                'full_name.regex' => 'Full name can only contain letters, spaces, apostrophes, and hyphens.',
-
-                'email.required' => 'Email address is required.',
-                'email.email' => 'Please enter a valid email address.',
-                'email.max' => 'Email must not exceed 255 characters.',
-
-                'phone_number.required' => 'Phone number is required.',
-                'phone_number.regex' => 'Phone number must contain only digits (max 15) and may start with a plus (+) sign.',
-
-                'query_type.required' => 'Please select a query type.',
-
-                'message.required' => 'Message field is required.',
-                'message.min' => 'Message must be at least 10 characters.',
-                'message.max' => 'Message must not exceed 2000 characters.',
-                'message.not_regex' => 'Invalid characters found in the message.'
-            ]);
-
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $contact= Contact::create($req->all());
-            return response(['msg'=>'Your message has been sent successfully.'], 200);
-        }elseif($name=="new_payment_reference_no_submit"){
-
-            $user = Auth()->user();
-
-            $datePart = date('ymd'); // d = day, m = month, y = 2-digit year
-            // Generate 3 random digits
-            $randomPart = str_pad(random_int(0, 999), 3, '0', STR_PAD_LEFT);
-            // Combine
-            $reference = 'PRN' . $datePart . $randomPart;
-
-            $newRef = new PaymentReference;
-            $newRef->user_id = $user->id;
-            $newRef->payment_ref_no = $reference;
-            $newRef->save();
-
-            return response(['msg' => 'Payment reference no saved successful!'], 200);
         }
     }
 }

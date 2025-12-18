@@ -49,7 +49,8 @@ class HomeController extends Controller
     }
 
     public function signupFormCafeDemo(){
-        return view('auth.signup_form_cafe_demo');
+        $data['countries'] = Country::where('status', 1)->orderBy('name','asc')->get();
+        return view('auth.signup_form_cafe_demo', $data);
     }  
 
 
