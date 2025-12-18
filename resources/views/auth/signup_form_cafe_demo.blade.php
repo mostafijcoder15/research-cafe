@@ -796,7 +796,7 @@
 
                 <p class="title_line">Please choose the option that best describes your current academic or professional status. This helps us personalize your experience.</p>
 
-                <form action="#" method="get">
+                {{-- <form action="#" method="get"> --}}
                     <div class="select_dropdown">
                         <button href="#" role="button" data-value="" class="select_dropdown_toggle mt-0">
                             <span>Select your current level</span> 
@@ -847,7 +847,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li data-value="4" class="select_dropdown_list_item">
+                            <li data-value="5" class="select_dropdown_list_item">
                                 <div class="flex_item">
                                     <div class="left">
                                         <i class="fi fi-rr-user"></i>
@@ -858,7 +858,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li data-value="4" class="select_dropdown_list_item">
+                            <li data-value="6" class="select_dropdown_list_item">
                                 <div class="flex_item">
                                     <div class="left">
                                         <i class="fi fi-rr-user"></i>
@@ -871,9 +871,12 @@
                             </li>
                         </ul>
                     </div>
-                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
-                    <button class="login_button my-3">Get Started</button>
-                </form>
+                    <form id="cafe_email_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
+                         {{ csrf_field() }}
+                        <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
+                        <input type="hidden" class="current_level_1" name="current_level" value="">
+                        <button class="login_button my-3">Get Started</button>
+                    </form>
                 
                 {{-- <div class="portion_title">
                     <div class="main">Select user type</div>
@@ -964,46 +967,23 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Be part of Research Café</span>
-                        <h5 class="mb-0">Sign up and join the community</h5>
+                        <span class="light_text">If you are a PhD Applicant</span>
+                        <h5 class="mb-0">Create your account to start</h5>
                     </div>
                 </div>
 
-                <div class="check_existing">
-                    <p class="title_line">Check existing account with email (Supervisor Account)</p>
-                    <div class="radio-group">
-                        <label class="radio-option">
-                            <input type="radio" class="" id="" name="check_exists" value="1" checked="">
-                            <div class="radio-circle"></div>
-                            <div class="radio-content">
-                                <div class="radio-title">Use your existing email address</div>
-                                <div class="radio-description">
-                                    <strong>abc***@gmail.com</strong>
-                                </div>
-                            </div>
-                        </label>
-                        <label class="radio-option">
-                            <input type="radio" class="" id="" name="check_exists" value="0">
-                            <div class="radio-circle"></div>
-                            <div class="radio-content">
-                                <div class="radio-title">Use a new email address</div>
-                            </div>
-                        </label>
-                    </div>
+                <div class="email_line mb-0">
+                    <span id="request_email_step_2"></span>
                 </div>
+                {{-- <div class="try_other_email">
+                    <a href="{{ url('/applicant/sign-up') }}">Try a different email</a>
+                </div> --}}
 
-                {{-- <div class="email_line">
-                    <span id="request_email">mostafizur@gmail.com</span>
-                </div>
-
-                <form action="">
-                    <input type="text" id="password" name="password" placeholder="Enter your Password" autocomplete="off">
-                    <button  class="login_button my-3">Continue</button>
-                </form> --}}
-
-                {{-- <p class="title_line">We’ve sent a 5-digit code to your above email. Please check your inbox or spam folder and enter it below.</p>
-                <form id="email_verification_form" method="POST" action="">
+                <p class="title_line">We’ve sent a 5-digit code to your above email. Please check your inbox or spam folder and enter it below.</p>
+                <form id="email_verification_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_verify'])}}">
+                    {{ csrf_field() }}
                     <div class="otp_box">
+                        <input type="hidden" id="current_level_2" name="current_level" value="">
                         <div class="item">
                             <input type="text" name="otp1" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
                         </div>
@@ -1022,7 +1002,7 @@
                     </div>
 
                     <button  class="login_button my-3">Verify</button>
-                </form> --}}
+                </form>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
             </div>
 
@@ -1038,15 +1018,57 @@
                     </div>
                 </div>
 
+                <div class="check_existing">
+                    <p class="title_line">Check existing account with email (Supervisor Account)</p>
+                    <input type="hidden" id="current_level_3" name="current_level" value="">
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" class="" id="" name="check_exists" value="1" checked="">
+                            <div class="radio-circle"></div>
+                            <div class="radio-content">
+                                <div class="radio-title">Use your existing email address</div>
+                                <div class="radio-description">
+                                    <strong id="request_email_step_3"></strong>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" class="" id="" name="check_exists" value="0">
+                            <div class="radio-circle"></div>
+                            <div class="radio-content">
+                                <div class="radio-title">Use a new email address</div>
+                            </div>
+                        </label>
+                    </div>
+                </div> 
+                <button class="login_button next_step_btn my-3">Continue</button>
+                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="form_box" id="step4">
+                <div class="title_box mt-0">
+                    <div class="left">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                    </div>
+                    <div class="right">
+                        <span class="light_text">Be part of Research Café</span>
+                        <h5 class="mb-0">Sign up and join the community</h5>
+                    </div>
+                </div>
+
                 <div class="email_line">
-                    <span id="request_email">mostafizur@gmail.com</span>
+                    <span id="request_email_step_4"></span>
                 </div>
 
                 <p class="title_line">Set a password to finish your account setup. You will need it to access your account in the future.</p>
-                <form id="applicant_password_set_form" method="POST" action="">
+                <form id="password_set_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_password_set'])}}">
+                    {{ csrf_field() }}
+                    <input type="hidden" id="request_email_hidden_4" name="email" value="">
+                    <input type="hidden" id="current_level_4" name="current_level" value="">
                     <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="off">
                     <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off">
-                    <div class="password_instruction">
+                    {{-- <div class="password_instruction">
                         <ul>
                             <li class="text-success"><i class="fi fi-rr-octagon-check"></i>Minimum 8 characters</li>
                             <li class="text-success"><i class="fi fi-rr-octagon-check"></i>At least one special character (e.g. !, @, #, $ etc)</li>
@@ -1054,7 +1076,7 @@
                             <li><i class="fi fi-rr-octagon-check"></i>At least one lowercase letter (a-z)</li>
                             <li><i class="fi fi-rr-octagon-check"></i>At least one number (0-9)</li>
                         </ul>
-                    </div>
+                    </div> --}}
 
                     <div class="row mb-4 d-none" id="sugg_div">
                         <span>
@@ -1118,8 +1140,8 @@
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
             </div>
 
-            <!-- STEP 4 -->
-            <div class="form_box" id="step4">
+            <!-- STEP 5 -->
+            <div class="form_box" id="step5">
                 <div class="title_box mt-0">
                     <div class="left">
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
@@ -1131,24 +1153,30 @@
                 </div>
 
                 <div class="email_line">
-                     <span id="request_email">mostafizur@gmail.com</span>
+                     <span id="request_email_step_5"></span>
                 </div>
 
                 <p class="title_line">Provide below information to complete your account. Your email will never be shared with any.</p>
-                <form id="onboard_applicant_form" method="POST" action="">
+                <form id="onboard_applicant_form" method="POST" action="{{ route('ajax-post',['name'=>'onboard_cafe_signup'])}}">
+                    {{ csrf_field() }}
+                    <input type="hidden" id="request_email_hidden_5" name="email" value="">
+                    <input type="hidden" id="request_pw_hidden_5" name="password" value="">
+                    <input type="hidden" id="current_level_5" name="current_level" value="">
+                    <input type="text" id="given_name" name="first_name" placeholder="Given Name" autocomplete="off">
+                    <input type="text" id="family_name" name="last_name" placeholder="Family Name" autocomplete="off">
                     <select name="nationality" id="nationality">
                         <option disabled="" selected="" value="">Nationality</option>
-                        <option value="">Opt one</option>
-                        <option value="">Opt two</option>
-                        <option value="">Opt three</option>
+                        @foreach($countries as $country)
+                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                        @endforeach
                     </select>
                     <select name="current_location" id="current_location">
-                        <option disabled="" selected="" value="">Your current location</option>
-                        <option value="">Opt one</option>
-                        <option value="">Opt two</option>
-                        <option value="">Opt three</option>
+                        <option disabled="" selected="" value="">Your present location</option>
+                        @foreach($countries as $country)
+                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                        @endforeach
                     </select>
-                    <input name="dob" type="text" class="birth_date" placeholder="Birth Date" autocomplete="off">
+                    <input name="dob" type="text" class="birth_date" placeholder="Birth Date" autocomplete="off"> 
                     <div class="gender_box mt-1">
                         <div class="pretty p-default p-round">
                             <input type="radio" class="gender" name="gender" value="male">
@@ -1168,8 +1196,49 @@
                                 <label class="form-check-label">Other</label>
                             </div>
                         </div>
-                    </div>
+                    </div> 
+                    <input type="text" class="form-control d-none" name="university" id="university" placeholder="Write the name of your institute" autocomplete="off">
+                    <select class="academic_level d-none" name="academic_level" id="academic_level">
+                        <option selected disabled>Select your highest academic level</option>  
+                        <option value="00">Below Undergraduate</option> 
+                        <option value="01">Undergraduate</option> 
+                        <option value="02">PostGraduate</option> 
+                        <option value="04">PhD Student</option> 
+                        <option value="03">PhD Candidate</option> 
+                        <option value="05">Post PhD or Higher</option> 
+                    </select>
 
+                    <div class="col-md-12 mt-2 d-none" id="purpose_cafe"> 
+                        <label class="form-label" style="display: contents; font-weight: 700;">What is the main purpose for becoming a member of the cafe?</label>
+                        <div style="display: flex; text-align:center; margin-top:5px;">  
+                            <div class="pretty p-default p-curve p-thick">
+                                <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="1" style="width: 12px;opacity:1;"/>
+                                <div class="state p-danger-o"></div>
+                            </div> 
+                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To advance research skill for my dissertation</label>  
+                        </div> 
+                        <div style="display: flex; text-align:center;">  
+                            <div class="pretty p-default p-curve p-thick">
+                                <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="2" style="width: 13px; opacity:1;"/>
+                                <div class="state p-danger-o"></div>
+                            </div> 
+                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To prepare for a PhD with insights and guidance</label>  
+                        </div> 
+                        <div style="display: flex; text-align:center;">  
+                            <div class="pretty p-default p-curve p-thick">
+                                <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="3" style="width: 13px;opacity:1;"/>
+                                <div class="state p-danger-o"></div>
+                            </div> 
+                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To learn research skills for freelancing work</label>  
+                        </div> 
+                        <div style="display: flex; text-align:center;">  
+                            <div class="pretty p-default p-curve p-thick">
+                                <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="4" style="width: 13px;opacity:1;"/>
+                                <div class="state p-danger-o"></div>
+                            </div> 
+                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">Others - Pls write the reason</label>  
+                        </div>  
+                    </div>
                     <button class="login_button my-3">Complete</button>
                 </form>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
@@ -1218,6 +1287,29 @@
 
       <script>
 
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const dropdownToggle = document.querySelector('.select_dropdown_toggle span');
+            const dropdownItems = document.querySelectorAll('.select_dropdown_list_item');
+            const levelInput = document.querySelector('.current_level_1');
+
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', function () {
+
+                    const value = this.getAttribute('data-value');
+                    const text = this.querySelector('.main_line').innerText;
+
+                    // Set button text
+                    dropdownToggle.innerText = text;
+
+                    // Set hidden/text input value
+                    levelInput.value = value;
+
+                });
+            });
+
+        });
         // $('.select_dropdown_toggle').on('click', function(){
         //     $('.select_dropdown_list').toggleClass('active');
         // });
@@ -1350,12 +1442,19 @@
 
         $(document).ready(function() {
 
-            $('#email_form').on('submit', function(event){ 
+            $('#cafe_email_form').on('submit', function(event){ 
                 event.preventDefault();
                 ajax_form(this, function(form, res){  
-                    nextStep(1);
-                    $('#request_email').html(res.data.req_email);
-                    
+                    if(res.data.already_exists == 'no'){  
+                        nextStep(1);
+                        $("#request_email_step_2").html(res.data.req_email);
+                        $('#current_level_2').val(res.data.current_level);
+                    }else{
+                        $("#step1").addClass('d-none');
+                        nextStep(2);
+                        $('#request_email_step_3').html(res.data.req_email);
+                        $('#current_level_3').val(res.data.current_level);
+                    }   
                 // window.location.replace(res.data.redirect_url);
                 });
             });
@@ -1363,21 +1462,30 @@
             $('#email_verification_form').on('submit', function(event){ 
                 event.preventDefault();
                 ajax_form(this, function(form, res){  
-                    nextStep(2);
-                    $('#request_email_step_3').html(res.data.req_email);
-                    $("#request_email_hidden_3").val(res.data.req_email);
+                    $("#step2").addClass('d-none');
+                    nextStep(3);
+                    $('#request_email_step_4').html(res.data.req_email);
+                    $("#request_email_hidden_4").val(res.data.req_email);
+                    $('#current_level_4').val(res.data.current_level);
                 // window.location.replace(res.data.redirect_url);
                 });
             });
 
 
-            $('#applicant_password_set_form').on('submit', function(event){ 
+            $('#password_set_form').on('submit', function(event){ 
                 event.preventDefault();
                 ajax_form(this, function(form, res){  
-                    nextStep(3);
-                    $('#request_email_step_4').html(res.data.req_email); 
-                    $('#request_email_hidden_4').val(res.data.req_email); 
-                    $("#request_pw_hidden_4").val(res.data.req_pw); 
+                    $("#step2").addClass('d-none');
+                    nextStep(4);
+                    $('#request_email_step_5').html(res.data.req_email); 
+                    $('#request_email_hidden_5').val(res.data.req_email); 
+                    $("#request_pw_hidden_5").val(res.data.req_pw); 
+                    $('#current_level_5').val(res.data.current_level);
+                    if(res.data.current_level == 1){
+                        $("#university").removeClass('d-none');
+                        $("#academic_level").removeClass('d-none');
+                        $("#purpose_cafe").removeClass('d-none');
+                    }
                 });
             });
 
