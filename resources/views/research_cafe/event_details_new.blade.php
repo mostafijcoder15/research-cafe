@@ -236,6 +236,15 @@
         float: right;
         margin-right: 1rem;
     }
+    .details_page .details_top .type_bdg{
+        position: absolute;
+        top: -.75rem;
+        padding: 0.25rem 1rem;
+        font-size: .85rem;
+        font-weight: 500;
+        background: #ddd2db;
+        right: 2rem;
+    }
     
 </style>
 @endpush
@@ -254,6 +263,7 @@
             </div>
             <div class="col-md-12 mb-4">
                 <div class="details_top white_box">
+                    <span class="simpl_bdg type_bdg">Event</span>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div>

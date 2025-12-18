@@ -69,6 +69,13 @@
         padding-top: .5rem;
         margin-top: .75rem;
     }
+    .event_box .description .col_right_div{
+        float: right;
+        margin-right: 1rem;
+    }
+    .event_box .description .icon_line span {
+        font-weight: 400;
+    }
     .event_box .description .icon_line .fi{
         top: .125rem;
         position: relative;
@@ -155,10 +162,10 @@
         border: 1px solid #afaad62e;
         border-radius: .375rem;
         color: #161c2d;
-        min-height: 21rem;
+        min-height: 17.5rem;
     }
     .research_course.workshop .card_box{
-        min-height: 18rem;
+        min-height: 17rem;
     }
     .research_course .card_box:hover{
         background: #afaad626;
@@ -173,7 +180,7 @@
         display: flex;
         width: 100%;
         gap: .5rem;
-        margin: .75rem 0;
+        margin-bottom: .75rem;
     }
     .research_course .card_box .university_box .left {
         width: 2rem;
@@ -195,6 +202,9 @@
         font-weight: 500;
         line-height: 1.2;
     }
+    .research_course .card_box .university_box .right .light_text{
+        font-weight: 300;
+    }
     .research_course .card_box .title{
         line-height: 1.25;
         font-size: .9rem;
@@ -205,6 +215,13 @@
     }
     .research_course .card_box .bottom{
         line-height: 1.25;
+    }
+    .research_course .card_box .date_time .fi{
+        color: #737578;
+        top: 0.05rem;
+        position: relative;
+        font-size: .75rem;
+        margin-right: .25rem;
     }
     .research_course .card_box .bottom .review_line .star{
         font-weight: 400;
@@ -520,22 +537,24 @@
                             </div>
                             <div class="item">
                                 <div class="left">
-                                    <i class="fi fi-rr-calendar-clock"></i>
+                                    <i class="fi fi-rr-calendar"></i>
                                 </div>
                                 <div class="right">
-                                    <span class="light_text">Date and Time </span>
+                                    <span class="light_text">Date </span>
                                     <span class="bold_text d-block">
-                                        <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                        <span class="light_text">13 Dec 2025</span>
                                     </span>
                                 </div>
                             </div>
                             <div class="item">
                                 <div class="left">
-                                    <i class="fi fi-rr-user"></i>
+                                    <i class="fi fi-rr-clock"></i>
                                 </div>
                                 <div class="right">
-                                    <span class="light_text">Suitable For </span>
-                                    <span class="bold_text d-block">PhD Applicant</span>
+                                    <span class="light_text">Time </span>
+                                    <span class="bold_text d-block">
+                                        <span class="light_text">4:45 PM</span>
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -543,13 +562,37 @@
                     <div class="description">
                         <div class="light_text">Description</div>
                         <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</span>
-                        <div class="row my-2">
+                        {{-- <div class="row my-2">
                             <div class="col-md-12">
                                 <span class="light_text">Seassion Speakers: </span>
                                 <span class="bold_text">John Doe, Mark Royel, Jemi Anderson</span>
                             </div>
+                        </div> --}}
+                        <div class="row my-3">
+                            <div class="col-md-6">
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Taught in:</span> English, Bangla
+                                </span>
+                                <span class="icon_line d-block">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Suitable for:</span> PhD Applicant
+                                </span>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col_right_div">
+                                    <span class="icon_line d-block mb-1">
+                                        <i class="fi fi-rr-shield-trust me-1"></i>
+                                        Certificate after completion
+                                    </span>
+                                    <span class="icon_line d-block">
+                                        <i class="fi fi-rr-shield-trust me-1"></i>
+                                        <span>Level:</span> Beginner
+                                    </span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="row my-2">
+                        {{-- <div class="row my-2">
                             <div class="col-md-9">
                                 <span class="icon_line d-block mb-1">
                                     <i class="fi fi-rr-square-info me-1"></i>
@@ -564,7 +607,7 @@
                                 <span class="light_text">Taught in: </span>
                                 Bangla
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                     <div class="bottom">
                         <div class="row">
@@ -671,7 +714,7 @@
                     <div class="row">
                         <div class="col-md-3">
                             <a href="javacript:void()">
-                                <div class="card_box">
+                                {{-- <div class="card_box">
                                     <div class="img_box">
                                         <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
                                     </div>
@@ -704,42 +747,37 @@
                                             3-6 Months
                                         </div>
                                     </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
+                                </div> --}}
                                 <div class="card_box">
-                                    <div class="img_box">
-                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
-                                    </div>
                                     <div class="university_box">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
                                         </div>
                                         <div class="right light_text">
+                                            <div class="light_text">Offered By</div>
                                             Boston University
                                         </div>
                                     </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
                                     <div class="bottom">
-                                        <div class="review_line">
-                                            <span class="star">
-                                                <i class="fi fi-rr-star me-1"></i>
-                                                4.8
-                                            </span>
-                                            <span class="light_text">
-                                                <span class="mx-1">&bull;</span>
-                                                2K reviews
-                                            </span>
+                                        <div class="my-3 date_time">
+                                            <div>
+                                                <i class="fi fi-rr-calendar-clock"></i>
+                                                13 Dec 2025, 4:45 PM
+                                            </div>
+                                            <div>
+                                                <i class="fi fi-rr-land-layer-location"></i>
+                                                Massachusetts, United States
+                                            </div>
                                         </div>
-                                        <div class="light_text">
-                                            Lorem
+                                        <div class="bold_text">
+                                            2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            Ipsum
+                                            <span class="simpl_bdg">Online</span>
                                             <span class="mx-1">&bull;</span>
-                                            3-6 Months
+                                            12 days left
                                         </div>
                                     </div>
                                 </div>
@@ -748,36 +786,35 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
-                                    <div class="img_box">
-                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
-                                    </div>
                                     <div class="university_box">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
                                         </div>
                                         <div class="right light_text">
+                                            <div class="light_text">Offered By</div>
                                             Boston University
                                         </div>
                                     </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
                                     <div class="bottom">
-                                        <div class="review_line">
-                                            <span class="star">
-                                                <i class="fi fi-rr-star me-1"></i>
-                                                4.8
-                                            </span>
-                                            <span class="light_text">
-                                                <span class="mx-1">&bull;</span>
-                                                2K reviews
-                                            </span>
+                                        <div class="my-3 date_time">
+                                            <div>
+                                                <i class="fi fi-rr-calendar-clock"></i>
+                                                13 Dec 2025, 4:45 PM
+                                            </div>
+                                            <div>
+                                                <i class="fi fi-rr-land-layer-location"></i>
+                                                Massachusetts, United States
+                                            </div>
                                         </div>
-                                        <div class="light_text">
-                                            Lorem
+                                        <div class="bold_text">
+                                            2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            Ipsum
+                                            <span class="simpl_bdg">Online</span>
                                             <span class="mx-1">&bull;</span>
-                                            3-6 Months
+                                            12 days left
                                         </div>
                                     </div>
                                 </div>
@@ -786,36 +823,72 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
-                                    <div class="img_box">
-                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
-                                    </div>
                                     <div class="university_box">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
                                         </div>
                                         <div class="right light_text">
+                                            <div class="light_text">Offered By</div>
                                             Boston University
                                         </div>
                                     </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <p>Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="bold_text">What you will learn</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
                                     <div class="bottom">
-                                        <div class="review_line">
-                                            <span class="star">
-                                                <i class="fi fi-rr-star me-1"></i>
-                                                4.8
-                                            </span>
-                                            <span class="light_text">
-                                                <span class="mx-1">&bull;</span>
-                                                2K reviews
-                                            </span>
+                                        <div class="my-3 date_time">
+                                            <div>
+                                                <i class="fi fi-rr-calendar-clock"></i>
+                                                13 Dec 2025, 4:45 PM
+                                            </div>
+                                            <div>
+                                                <i class="fi fi-rr-land-layer-location"></i>
+                                                Massachusetts, United States
+                                            </div>
                                         </div>
-                                        <div class="light_text">
-                                            Lorem
+                                        <div class="bold_text">
+                                            2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            Ipsum
+                                            <span class="simpl_bdg">Online</span>
                                             <span class="mx-1">&bull;</span>
-                                            3-6 Months
+                                            12 days left
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="university_box">
+                                        <div class="left">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                        <div class="right light_text">
+                                            <div class="light_text">Offered By</div>
+                                            Boston University
+                                        </div>
+                                    </div>
+                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="bold_text">What you will learn</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="my-3 date_time">
+                                            <div>
+                                                <i class="fi fi-rr-calendar-clock"></i>
+                                                13 Dec 2025, 4:45 PM
+                                            </div>
+                                            <div>
+                                                <i class="fi fi-rr-land-layer-location"></i>
+                                                Massachusetts, United States
+                                            </div>
+                                        </div>
+                                        <div class="bold_text">
+                                            2 Hours
+                                            <span class="mx-1">&bull;</span>
+                                            <span class="simpl_bdg">Online</span>
+                                            <span class="mx-1">&bull;</span>
+                                            12 days left
                                         </div>
                                     </div>
                                 </div>
@@ -868,9 +941,15 @@
                                 </div> --}}
                                 <div class="card_box">
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3">
-                                        <div>13 Dec 2025, 4:45 PM</div>
-                                        <div>Massachusetts, United States</div>
+                                    <div class="mb-3 date_time">
+                                        <div>
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Dec 2025, 4:45 PM
+                                        </div>
+                                        <div>
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Massachusetts, United States
+                                        </div>
                                     </div>
                                     <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
@@ -892,9 +971,15 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3">
-                                        <div>13 Dec 2025, 4:45 PM</div>
-                                        <div>Massachusetts, United States</div>
+                                    <div class="mb-3 date_time">
+                                        <div>
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Dec 2025, 4:45 PM
+                                        </div>
+                                        <div>
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Massachusetts, United States
+                                        </div>
                                     </div>
                                     <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
@@ -916,9 +1001,15 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3">
-                                        <div>13 Dec 2025, 4:45 PM</div>
-                                        <div>Massachusetts, United States</div>
+                                    <div class="mb-3 date_time">
+                                        <div>
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Dec 2025, 4:45 PM
+                                        </div>
+                                        <div>
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Massachusetts, United States
+                                        </div>
                                     </div>
                                     <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
@@ -940,9 +1031,15 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3">
-                                        <div>13 Dec 2025, 4:45 PM</div>
-                                        <div>Massachusetts, United States</div>
+                                    <div class="mb-3 date_time">
+                                        <div>
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Dec 2025, 4:45 PM
+                                        </div>
+                                        <div>
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Massachusetts, United States
+                                        </div>
                                     </div>
                                     <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>

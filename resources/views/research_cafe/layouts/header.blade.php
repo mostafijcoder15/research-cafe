@@ -112,19 +112,19 @@
                 </div><!--end col-->
                 <div class="col-6 text-end">                        
                     <ul class="list-inline mb-0">
-                        <li class="list-inline-item mb-0">
+                        {{-- <li class="list-inline-item mb-0">
                             <a href="{{ url('cafe/profile') }}">
                                 <i class="fi fi-rr-user"></i>
                                 My Profile
                             </a>
-                        </li>
+                        </li> --}}
                         <li class="list-inline-item mb-0">
                             <a href="javascript:void()" class="my_profile_toggle">
                                 <i class="fi fi-rr-user"></i>
                                 My Profile
                             </a>
                         </li>
-                        <li class="list-inline-item mb-0">
+                        {{-- <li class="list-inline-item mb-0">
                             <div class="dropdown">
                                 <a href="javascript:void(0)" class="dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <i class="fi fi-rr-time-twenty-four"></i>
@@ -156,7 +156,7 @@
                                     </a>
                                 </div>
                             </div>
-                        </li>
+                        </li> --}}
                         <li class="list-inline-item mb-0">
                             <a href="{{ url('cafe/cafe-logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 <i class="fi fi-rr-sign-out-alt"></i>
