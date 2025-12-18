@@ -2,6 +2,27 @@
 @push('title') Question Category @endpush
 @push('css')
 <style>
+    .question_answer .ask_question_form .inner{
+        display: flex;
+        width: 100%;
+        margin-top: 1rem;
+        background: #ddd2db;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    .question_answer .ask_question_form .inner .left{
+        width: calc(100% - 9rem);
+        padding-right: 1.5rem;
+    }
+    .question_answer .ask_question_form .inner .right{
+        width: 9rem;
+        align-self: center;
+    }
+    .question_answer .ask_question_form .icon_line .fi{
+        top: .125rem;
+        position: relative;
+        color: #737578ab;
+    }
     .question_answer .flex_item{
         display: flex;
         width: 100%;
@@ -48,6 +69,33 @@
                     <i class="fi fi-rr-comments-question"></i>
                     Question Category
                 </h6>
+                <div class="ask_question_form mb-4">
+                    <div class="inner">
+                        <div class="left">
+                            <div class="row">
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control" placeholder="If you have any research related questions, please submit them. An expert will review and responed">
+                                </div>
+                                <div class="col-md-3">
+                                    <select name="" class="form-control" id="">
+                                        <option value="" selected disabled>Select one</option>
+                                        <option value="">Opt one</option>
+                                        <option value="">Opt two</option>
+                                        <option value="">Opt three</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="right">
+                            <button type="button" class="btn gen_btn_cl ask_question_form_close">Cancel</button>
+                            <button type="button" class="btn gen_btn">Submit</button>
+                        </div>
+                    </div>
+                    <span class="icon_line d-block mt-2 light_text">
+                        <i class="fi fi-rr-square-info me-1"></i>
+                        Limit 1 Question's monthly
+                    </span>
+                </div>
                 <div class="white_box pb-0">
                     <div class="row">
                         <div class="col-md-3">

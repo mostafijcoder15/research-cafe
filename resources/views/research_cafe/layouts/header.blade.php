@@ -382,7 +382,6 @@
                                         <i class="fi fi-rr-calendar-image"></i>
                                     </div>
                                     <div class="right">
-                                        <span class="sub_line">Search by</span>
                                         My Event
                                     </div>
                                 </div>
@@ -395,7 +394,6 @@
                                         <i class="fi fi-rr-calendar-image"></i>
                                     </div>
                                     <div class="right">
-                                        <span class="sub_line">Search by</span>
                                         My Workshop
                                     </div>
                                 </div>
@@ -408,7 +406,6 @@
                                         <i class="fi fi-rr-department"></i>
                                     </div>
                                     <div class="right">
-                                        <span class="sub_line">Search by</span>
                                         My Course
                                     </div>
                                 </div>
@@ -421,7 +418,6 @@
                                         <i class="fi fi-rr-time-twenty-four"></i>
                                     </div>
                                     <div class="right">
-                                        <span class="sub_line">Search by</span>
                                         My Services
                                     </div>
                                 </div>

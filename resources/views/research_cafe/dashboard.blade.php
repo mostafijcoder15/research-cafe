@@ -840,7 +840,7 @@
                     <div class="row">
                         <div class="col-md-3">
                             <a href="javacript:void()">
-                                <div class="card_box">
+                                {{-- <div class="card_box">
                                     <div class="university_box mt-0">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
@@ -865,22 +865,14 @@
                                         <div>Consultant</div>
                                         <div>Nutinghum University</div>
                                     </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
+                                </div> --}}
                                 <div class="card_box">
-                                    <div class="university_box mt-0">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <span class="bold_text d-block">Host</span>
-                                            Boston University
-                                        </div>
-                                    </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="mb-3">
+                                        <div>13 Dec 2025, 4:45 PM</div>
+                                        <div>Massachusetts, United States</div>
+                                    </div>
+                                    <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
                                     <div class="bottom">
                                         <div class="bold_text">
@@ -890,10 +882,8 @@
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
-                                        <div class="light_text mt-3">Session Speaker</div>
-                                        <div class="speaker">John Doe</div>
-                                        <div>Consultant</div>
-                                        <div>Nutinghum University</div>
+                                        <div class="light_text mt-3">Workshop by</div>
+                                        <div class="speaker">Research Admission</div>
                                     </div>
                                 </div>
                             </a>
@@ -901,16 +891,12 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
-                                    <div class="university_box mt-0">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <span class="bold_text d-block">Host</span>
-                                            Boston University
-                                        </div>
-                                    </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="mb-3">
+                                        <div>13 Dec 2025, 4:45 PM</div>
+                                        <div>Massachusetts, United States</div>
+                                    </div>
+                                    <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
                                     <div class="bottom">
                                         <div class="bold_text">
@@ -920,10 +906,8 @@
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
-                                        <div class="light_text mt-3">Session Speaker</div>
-                                        <div class="speaker">John Doe</div>
-                                        <div>Consultant</div>
-                                        <div>Nutinghum University</div>
+                                        <div class="light_text mt-3">Workshop by</div>
+                                        <div class="speaker">Research Admission</div>
                                     </div>
                                 </div>
                             </a>
@@ -931,16 +915,12 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
-                                    <div class="university_box mt-0">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <span class="bold_text d-block">Host</span>
-                                            Boston University
-                                        </div>
-                                    </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="mb-3">
+                                        <div>13 Dec 2025, 4:45 PM</div>
+                                        <div>Massachusetts, United States</div>
+                                    </div>
+                                    <div class="bold_text">What you will learn</div>
                                     <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
                                     <div class="bottom">
                                         <div class="bold_text">
@@ -950,10 +930,32 @@
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
-                                        <div class="light_text mt-3">Session Speaker</div>
-                                        <div class="speaker">John Doe</div>
-                                        <div>Consultant</div>
-                                        <div>Nutinghum University</div>
+                                        <div class="light_text mt-3">Workshop by</div>
+                                        <div class="speaker">Research Admission</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="javacript:void()">
+                                <div class="card_box">
+                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                    <div class="mb-3">
+                                        <div>13 Dec 2025, 4:45 PM</div>
+                                        <div>Massachusetts, United States</div>
+                                    </div>
+                                    <div class="bold_text">What you will learn</div>
+                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                    <div class="bottom">
+                                        <div class="bold_text">
+                                            Beginner
+                                            <span class="mx-1">&bull;</span>
+                                            <span class="simpl_bdg">Online</span>
+                                            <span class="mx-1">&bull;</span>
+                                            2 Hours
+                                        </div>
+                                        <div class="light_text mt-3">Workshop by</div>
+                                        <div class="speaker">Research Admission</div>
                                     </div>
                                 </div>
                             </a>
