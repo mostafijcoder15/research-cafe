@@ -86,8 +86,15 @@
                                             </div>
                                         </div>
                                         <div class="right">
-                                            <span class="bold_text d-block">Jemi Anderson</span>
-                                            <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="bold_text d-block">Jemi Anderson</span>
+                                                </div>
+                                                <div class="col-md-6 text-end">
+                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                                </div>
+                                            </div>
+                                            <span class="light_text">Professor, University of Nottingham</span>
                                         </div>
                                     </div>
                                     <div class="main_line mb-1 mt-3">Edited an answer</div>
@@ -98,8 +105,15 @@
                                             </div>
                                         </div>
                                         <div class="right">
-                                            <span class="bold_text d-block">John Doe</span>
-                                            <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="bold_text d-block">John Doe</span>
+                                                </div>
+                                                <div class="col-md-6 text-end">
+                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                                </div>
+                                            </div>
+                                            <span class="light_text">Consultant, Aston University</span>
                                         </div>
                                     </div>
                                 </div>
@@ -125,8 +139,15 @@
                                             </div>
                                         </div>
                                         <div class="right">
-                                            <span class="bold_text d-block">Jemi Anderson</span>
-                                            <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="bold_text d-block">Jemi Anderson</span>
+                                                </div>
+                                                <div class="col-md-6 text-end">
+                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                                </div>
+                                            </div>
+                                            <span class="light_text">Professor, University of Nottingham</span>
                                         </div>
                                     </div>
                                     <div class="main_line mb-1 mt-3">Edited an answer</div>
@@ -137,8 +158,15 @@
                                             </div>
                                         </div>
                                         <div class="right">
-                                            <span class="bold_text d-block">John Doe</span>
-                                            <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="bold_text d-block">John Doe</span>
+                                                </div>
+                                                <div class="col-md-6 text-end">
+                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                                </div>
+                                            </div>
+                                            <span class="light_text">Consultant, Aston University</span>
                                         </div>
                                     </div>
                                 </div>
@@ -164,8 +192,15 @@
                                             </div>
                                         </div>
                                         <div class="right">
-                                            <span class="bold_text d-block">Jemi Anderson</span>
-                                            <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="bold_text d-block">Jemi Anderson</span>
+                                                </div>
+                                                <div class="col-md-6 text-end">
+                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                                </div>
+                                            </div>
+                                            <span class="light_text">Professor, University of Nottingham</span>
                                         </div>
                                     </div>
                                     <div class="main_line mb-1 mt-3">Edited an answer</div>
@@ -176,8 +211,15 @@
                                             </div>
                                         </div>
                                         <div class="right">
-                                            <span class="bold_text d-block">John Doe</span>
-                                            <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="bold_text d-block">John Doe</span>
+                                                </div>
+                                                <div class="col-md-6 text-end">
+                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                                </div>
+                                            </div>
+                                            <span class="light_text">Consultant, Aston University</span>
                                         </div>
                                     </div>
                                 </div>

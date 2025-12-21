@@ -92,6 +92,15 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="javascript:void()">Home</a></li>
+                        <li class="breadcrumb-item"><a href="javascript:void()">Page Name</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Question with Answer</li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-12">
                 <h6 class="page_title">
                     <i class="fi fi-rr-comments-question"></i>
                     Question with Answer

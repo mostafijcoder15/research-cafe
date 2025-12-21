@@ -230,12 +230,37 @@
         top: .1rem;
         position: relative;
     }
-    .research_course .card_box .bottom .speaker{
-        line-height: 1.25;
-        font-size: .85rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #585757;
+    .research_course .card_box .bottom .workshop_by {
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+    }
+    .research_course .card_box .bottom .workshop_by .left {
+        width: 2rem;
+        height: 2rem;
+        background: #fff;
+        padding: .25rem;
+        border: 1px solid #afaad65e;
+        border-radius: .375rem;
+        z-index: 1;
+        align-content: center;
+        line-height: 1rem;
+        margin-top: .15rem;
+    }
+    .research_course .card_box .bottom .workshop_by .left.text {
+        text-align: center;
+    }
+    .research_course .card_box .bottom .workshop_by .left img {
+        border-radius: .375rem;
+    }
+    .research_course .card_box .bottom .workshop_by .right{
+        width: calc(100% - 2rem);
+        align-self: center;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+    .research_course .card_box .bottom .workshop_by .right .light_text {
+        font-weight: 300;
     }
     .flex_item {
         display: flex;
@@ -961,8 +986,18 @@
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
-                                        <div class="light_text mt-3">Workshop by</div>
-                                        <div class="speaker">Research Admission</div>
+                                        <div class="workshop_by mt-3">
+                                            <div class="left">
+                                                <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
+                                            </div>
+                                            {{-- <div class="left text">
+                                                RA
+                                            </div> --}}
+                                            <div class="right light_text">
+                                                <div class="light_text">Workshop by</div>
+                                                <div class="speaker">Research Admission</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </a>
@@ -991,8 +1026,15 @@
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
-                                        <div class="light_text mt-3">Workshop by</div>
-                                        <div class="speaker">Research Admission</div>
+                                        <div class="workshop_by mt-3">
+                                            <div class="left text">
+                                                RA
+                                            </div>
+                                            <div class="right light_text">
+                                                <div class="light_text">Workshop by</div>
+                                                <div class="speaker">Research Admission</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </a>
@@ -1021,8 +1063,15 @@
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
-                                        <div class="light_text mt-3">Workshop by</div>
-                                        <div class="speaker">Research Admission</div>
+                                        <div class="workshop_by mt-3">
+                                            <div class="left">
+                                                <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
+                                            </div>
+                                            <div class="right light_text">
+                                                <div class="light_text">Workshop by</div>
+                                                <div class="speaker">Research Admission</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </a>
@@ -1051,8 +1100,15 @@
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
-                                        <div class="light_text mt-3">Workshop by</div>
-                                        <div class="speaker">Research Admission</div>
+                                        <div class="workshop_by mt-3">
+                                            <div class="left text">
+                                                RA
+                                            </div>
+                                            <div class="right light_text">
+                                                <div class="light_text">Workshop by</div>
+                                                <div class="speaker">Research Admission</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </a>
