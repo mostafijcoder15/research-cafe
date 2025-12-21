@@ -2645,7 +2645,7 @@ class AjaxController extends Controller
                     'current_level'=> $req->current_level
                 ]
             ]);
-        }elseif($name=="onboard_cafe_signup"){
+        }elseif($name=="cafe_personal_information"){
             $new_rules=[
                 'first_name'=>[
                     'required',
@@ -2664,23 +2664,56 @@ class AjaxController extends Controller
                 'gender'=>'required',
             ];
 
-            $validator=\Validator::make($req->all(),$new_rules, [
-                'first_name.required'=>'First name field is required.',
-                'last_name.required'=>'Last name field is required.',
-                'nationality.required'=>'Nationality field is required',
-                'dob.required'=>'Date of birth field is required.',
-                'gender.required'=>'Gender field is required',
-            ], [ 
-                'first_name.required' => 'The first name field is required.',
-                'first_name.regex' => 'The first name may only contain letters, spaces, hyphens, and apostrophes.',
-                'last_name.required' => 'The last name field is required.',
-                'last_name.regex' => 'The last name may only contain letters, spaces, hyphens, and apostrophes.',
+            $validator=\Validator::make($req->all(), $new_rules, [ 
+                'first_name.required' => 'The Given name field is required.',
+                'first_name.regex' => 'The Given name may only contain letters, spaces, hyphens, and apostrophes.',
+                'last_name.required' => 'The Family name field is required.',
+                'last_name.regex' => 'The Family name may only contain letters, spaces, hyphens, and apostrophes.',
                 'email.required' => 'The email field is required.',
                 'email.email' => 'Please provide a valid email address.',
                 'dob.required' => 'The Date of Birth field is required.',
                 'nationality.required' => 'The nationality field is required.',
                 'nationality.integer' => 'The nationality field must be a valid integer.',
+                'current_location.required' => 'Personal location field is required.',
+                'current_location.integer' => 'Personal location field must be a valid integer.',
                 'gender.required' => 'The gender field is required.',
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            } 
+
+            return response()->json([
+                'msg' => 'Personal information successfully saved.',
+                'data' => [
+                    'current_level'=> $req->current_level,
+                    'email'      => $req->email,
+                    'password'   => $req->password, 
+                    'first_name' => $req->first_name,
+                    'last_name'  => $req->last_name,
+                    'nationality'=> $req->nationality,
+                    'current_location'=> $req->current_location,
+                    'dob'        => $req->dob,
+                    'gender'     => $req->gender,
+                ]
+            ]);
+
+        }elseif($name=="onboard_cafe_signup"){
+
+            $new_rules=[ 
+                'university'    => 'required|string|max:50',
+                'academic_level'=>'required',
+                //'joining_purpose'=>'required',
+            ];
+
+            $validator=\Validator::make($req->all(), $new_rules, [ 
+                'university.required'      => 'The Institute field is required.',
+                'university.string'        => 'The Institute name must be a valid string.',
+                'university.max'           => 'The Institute name may not be greater than 50 characters.',
+
+                'academic_level.required'  => 'The academic level field is required.',
+                'academic_level.string'    => 'The academic level must be a valid value.',
             ]);
 
             if($validator->fails()){
@@ -2705,11 +2738,11 @@ class AjaxController extends Controller
            // $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
             $cafeData->save();
 
-            Mail::to($req->email)
-                    ->bcc("hadiur@researchadmission.com")
-                    ->send(new \App\Mail\CafeSignupPasswordResetLink($cafeData));
+            // Mail::to($req->email)
+            //         ->bcc("hadiur@researchadmission.com")
+            //         ->send(new \App\Mail\CafeSignupPasswordResetLink($cafeData));
 
-            \Auth::login($user_data);
+            // \Auth::login($user_data);
 
             return response()->json([
                 'msg' => 'Thank you! Your information has been successfully saved.',
