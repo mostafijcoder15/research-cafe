@@ -247,8 +247,9 @@
         line-height: 1rem;
         margin-top: .15rem;
     }
-    .research_course .card_box .bottom .workshop_by .left.text {
+    .research_course .card_box .bottom .workshop_by .left.icon {
         text-align: center;
+        line-height: 1.65;
     }
     .research_course .card_box .bottom .workshop_by .left img {
         border-radius: .375rem;
@@ -774,6 +775,9 @@
                                     </div>
                                 </div> --}}
                                 <div class="card_box">
+                                    <div class="img_box mb-4">
+                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="university_box">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
@@ -811,6 +815,9 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
+                                    <div class="img_box mb-4">
+                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="university_box">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
@@ -848,6 +855,9 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
+                                    <div class="img_box mb-4">
+                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="university_box">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
@@ -885,6 +895,9 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
+                                    <div class="img_box mb-4">
+                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="university_box">
                                         <div class="left">
                                             <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
@@ -990,8 +1003,8 @@
                                             <div class="left">
                                                 <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
                                             </div>
-                                            {{-- <div class="left text">
-                                                RA
+                                            {{-- <div class="left icon">
+                                                <i class="fi fi-rr-user"></i>
                                             </div> --}}
                                             <div class="right light_text">
                                                 <div class="light_text">Workshop by</div>
@@ -1027,8 +1040,8 @@
                                             2 Hours
                                         </div>
                                         <div class="workshop_by mt-3">
-                                            <div class="left text">
-                                                RA
+                                            <div class="left icon">
+                                                <i class="fi fi-rr-user"></i>
                                             </div>
                                             <div class="right light_text">
                                                 <div class="light_text">Workshop by</div>
@@ -1101,8 +1114,8 @@
                                             2 Hours
                                         </div>
                                         <div class="workshop_by mt-3">
-                                            <div class="left text">
-                                                RA
+                                            <div class="left icon">
+                                                <i class="fi fi-rr-user"></i>
                                             </div>
                                             <div class="right light_text">
                                                 <div class="light_text">Workshop by</div>
