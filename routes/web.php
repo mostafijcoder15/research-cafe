@@ -61,6 +61,21 @@ Route::get('question-list',
 Route::get('question-answer',
         [App\Http\Controllers\ResearchCafeController::class,'researchQuestionAnswer'])
         ->name('cafe-question-answer');
+Route::get('my-event',
+        [App\Http\Controllers\ResearchCafeController::class,'researchMyEvent'])
+        ->name('cafe-my-event');
+Route::get('my-workshop',
+        [App\Http\Controllers\ResearchCafeController::class,'researchMyWorkshop'])
+        ->name('cafe-my-workshop');
+Route::get('my-course',
+        [App\Http\Controllers\ResearchCafeController::class,'researchMyCourse'])
+        ->name('cafe-my-course');
+Route::get('my-service',
+        [App\Http\Controllers\ResearchCafeController::class,'researchMyService'])
+        ->name('cafe-my-service');
+Route::get('moderator',
+        [App\Http\Controllers\ResearchCafeController::class,'researchModerator'])
+        ->name('cafe-moderator');
 
 // Research Cafe
 Route::group(['prefix'=>'cafe'], function(){

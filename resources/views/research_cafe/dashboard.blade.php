@@ -136,7 +136,7 @@
         text-align: right;
     }
     .event_list{
-        height: 14.75rem;
+        height: 12.35rem;
     }
     .event_list .flex_item {
         border: none;
@@ -173,7 +173,7 @@
     .research_course .card_box .img_box img{
         border-radius: .375rem;
         width: 100%;
-        aspect-ratio: 12/6;
+        aspect-ratio: 12/5;
         object-fit: cover;
     }
     .research_course .card_box .university_box{
@@ -586,7 +586,6 @@
                         </div>
                     </div>
                     <div class="description">
-                        <div class="light_text">Description</div>
                         <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</span>
                         {{-- <div class="row my-2">
                             <div class="col-md-12">
@@ -775,7 +774,7 @@
                                     </div>
                                 </div> --}}
                                 <div class="card_box">
-                                    <div class="img_box mb-4">
+                                    <div class="img_box mb-3">
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -815,7 +814,7 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
-                                    <div class="img_box mb-4">
+                                    <div class="img_box mb-3">
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -855,7 +854,7 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
-                                    <div class="img_box mb-4">
+                                    <div class="img_box mb-3">
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -895,7 +894,7 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
-                                    <div class="img_box mb-4">
+                                    <div class="img_box mb-3">
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">

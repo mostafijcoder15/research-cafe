@@ -267,6 +267,9 @@
                     <div class="row">
                         <div class="col-md-8">
                             <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div>
+                            <div class="light_text">Description</div>
+                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</p>
+                            <div class="light_text mt-3">Event Details</div>
                             <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt nihil aliquam deserunt ut dolore quidem id est neque, voluptatum maiores amet facilis repellendus totam porro eius architecto ea eveniet libero veniam quaerat nostrum cumque error doloremque repellat. Quod veniam optio corrupti, voluptate molestias facere, recusandae veritatis obcaecati laboriosam, dolore ipsum!</p>
                             <div class="row mt-3">
                                 <div class="col-md-6">

@@ -119,6 +119,12 @@
                             </a>
                         </li> --}}
                         <li class="list-inline-item mb-0">
+                            <a href="{{ url('moderator') }}">
+                                <i class="fi fi-rr-member-list"></i>
+                                Moderator
+                            </a>
+                        </li>
+                        <li class="list-inline-item mb-0">
                             <a href="javascript:void()" class="my_profile_toggle">
                                 <i class="fi fi-rr-user"></i>
                                 My Profile
@@ -370,13 +376,20 @@
         <div id="navigation">
             <!-- Navigation Menu-->   
             <ul class="navigation-menu nav-light">
+                @if (Request::is('moderator'))
+                <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Back to Home</a></li>
+                <li><a href="{{ url('my-event') }}" class="sub-menu-item">My Event</a></li>
+                <li><a href="{{ url('my-workshop') }}" class="sub-menu-item">My Workshop</a></li>
+                <li><a href="{{ url('my-course') }}" class="sub-menu-item">My Course</a></li>
+                <li><a href="{{ url('my-service') }}" class="sub-menu-item">My Services</a></li>
+                @else
                 <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Dashboard</a></li>
                 <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
                 <li class="has-submenu parent-menu-item">
                     <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
                     <ul class="submenu">
                         <li>
-                            <a href="javascript:void()" class="sub-menu-item">
+                            <a href="{{ url('my-event') }}" class="sub-menu-item">
                                 <div class="menu_item">
                                     <div class="left">
                                         <i class="fi fi-rr-calendar-image"></i>
@@ -388,7 +401,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="javascript:void()" class="sub-menu-item">
+                            <a href="{{ url('my-workshop') }}" class="sub-menu-item">
                                 <div class="menu_item">
                                     <div class="left">
                                         <i class="fi fi-rr-calendar-image"></i>
@@ -400,7 +413,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="javascript:void()" class="sub-menu-item">
+                            <a href="{{ url('my-course') }}" class="sub-menu-item">
                                 <div class="menu_item">
                                     <div class="left">
                                         <i class="fi fi-rr-department"></i>
@@ -412,7 +425,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="javascript:void()" class="sub-menu-item">
+                            <a href="{{ url('my-service') }}" class="sub-menu-item">
                                 <div class="menu_item">
                                     <div class="left">
                                         <i class="fi fi-rr-time-twenty-four"></i>
@@ -427,6 +440,7 @@
                 </li>
                 <li><a href="javascript:void()" class="sub-menu-item">My Community</a></li>
                 <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
+                @endif
             </ul><!--end navigation menu-->
         </div><!--end navigation-->
     </div><!--end container-->

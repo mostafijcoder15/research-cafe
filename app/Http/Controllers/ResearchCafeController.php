@@ -59,6 +59,26 @@ class ResearchCafeController extends Controller
         return view('research_cafe.question_answer');
     }
 
+    public function researchMyEvent(){ 
+        return view('research_cafe.my_event');
+    }
+
+    public function researchMyWorkshop(){ 
+        return view('research_cafe.my_workshop');
+    }
+
+    public function researchMyCourse(){ 
+        return view('research_cafe.my_course');
+    }
+
+    public function researchMyService(){ 
+        return view('research_cafe.my_service');
+    }
+
+    public function researchModerator(){ 
+        return view('research_cafe.moderator');
+    }
+
     public function cafeLogout(){
         Auth::guard('researchcafe')->logout();
         request()->session()->invalidate();
