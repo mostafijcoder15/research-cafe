@@ -1536,7 +1536,7 @@
                 event.preventDefault();
                 ajax_form(this, function(form, res){  
                     if(res.data.already_exists == 'yes') {
-                        //$("#step4").addClass('d-none');
+                        $("#step4").addClass('d-none');
                         nextStep(5);
                         $('#request_email_step_5').html(res.data.req_email); 
                         $('#request_email_hidden_5').val(res.data.req_email); 
