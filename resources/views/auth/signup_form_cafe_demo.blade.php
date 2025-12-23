@@ -1479,11 +1479,38 @@
                 });
             });
 
+            
+
+            $('#email_verification_form').on('submit', function(event){ 
+                event.preventDefault();
+                ajax_form(this, function(form, res){  
+                    $("#step2").addClass('d-none');
+                    nextStep(4);
+                    $('#request_email_step_4').html(res.data.req_email);
+                    $("#request_email_hidden_4").val(res.data.req_email);
+                    $('#current_level_4').val(res.data.current_level);
+                // window.location.replace(res.data.redirect_url);
+                });
+            });
+
+
+            $('#password_set_form').on('submit', function(event){ 
+                event.preventDefault();
+                ajax_form(this, function(form, res){  
+                   // $("#step2").addClass('d-none');
+                    nextStep(5);
+                    $('#request_email_step_5').html(res.data.req_email); 
+                    $('#request_email_hidden_5').val(res.data.req_email); 
+                    $("#request_pw_hidden_5").val(res.data.req_pw); 
+                    $('#current_level_5').val(res.data.current_level); 
+                });
+            }); 
+
             $('#existing_email_address_form').on('submit', function(event){
                 event.preventDefault();
                 ajax_form(this, function(form, res){   
                     if(res.data.already_exists == 'yes'){  
-                        $("#step3").addClass('d-none');
+                       // $("#step3").addClass('d-none');
                         nextStep(3); 
                         $('#request_email_step').html(res.data.req_email); 
                         $('#request_email_hidden').val(res.data.req_email);  
@@ -1505,31 +1532,6 @@
                 }); 
             });
 
-            $('#email_verification_form').on('submit', function(event){ 
-                event.preventDefault();
-                ajax_form(this, function(form, res){  
-                    $("#step2").addClass('d-none');
-                    nextStep(4);
-                    $('#request_email_step_4').html(res.data.req_email);
-                    $("#request_email_hidden_4").val(res.data.req_email);
-                    $('#current_level_4').val(res.data.current_level);
-                // window.location.replace(res.data.redirect_url);
-                });
-            });
-
-
-            $('#password_set_form').on('submit', function(event){ 
-                event.preventDefault();
-                ajax_form(this, function(form, res){  
-                    $("#step2").addClass('d-none');
-                    nextStep(5);
-                    $('#request_email_step_5').html(res.data.req_email); 
-                    $('#request_email_hidden_5').val(res.data.req_email); 
-                    $("#request_pw_hidden_5").val(res.data.req_pw); 
-                    $('#current_level_5').val(res.data.current_level); 
-                });
-            }); 
-
             $('#password_matching_check_form').on('submit', function(event){ 
                 event.preventDefault();
                 ajax_form(this, function(form, res){  
@@ -1547,7 +1549,7 @@
                         $('#current_location').val(res.data.current_location).trigger('change');
                         $('input[name="gender"][value="' + res.data.gender + '"]').prop('checked', true);
                     }else if(res.data.already_exists == 'no'){  
-                        goToStep(2);
+                        goToStep(3);
                         $('#request_email_step_3').html(res.data.req_email);
                         $("#request_email_hidden_3").val(res.data.req_email);
                         $('#current_level_3').val(res.data.current_level);
