@@ -896,7 +896,7 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
+                                        <span class="simpl_bdg fees_bdg">Free</span>
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -1151,7 +1151,7 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
+                                        <span class="simpl_bdg fees_bdg">Free</span>
                                         <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
