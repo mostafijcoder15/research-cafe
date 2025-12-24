@@ -119,7 +119,7 @@
                             </a>
                         </li> --}}
                         <li class="list-inline-item mb-0">
-                            <a href="{{ url('moderator') }}">
+                            <a href="{{ url('moderator') }}" class="{{ request()->is('moderator') ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Moderator
                             </a>
@@ -354,9 +354,15 @@
             <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" height="24" class="logo-dark-mode" alt="">
         </a>
 
+        @if (Request::is('moderator'))
+        <div class="mod_dash">
+            Moderator Dashboard
+        </div>
+        @else
         <div class="membership_no">
             Membership Number: &nbsp;<strong>XXXX XXXX XXXX XX</strong>
         </div>
+        @endif
 
         <!-- End Logo container-->
         <div class="menu-extras">
@@ -377,11 +383,11 @@
             <!-- Navigation Menu-->   
             <ul class="navigation-menu nav-light">
                 @if (Request::is('moderator'))
-                <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Back to Home</a></li>
-                <li><a href="{{ url('my-event') }}" class="sub-menu-item">My Event</a></li>
-                <li><a href="{{ url('my-workshop') }}" class="sub-menu-item">My Workshop</a></li>
-                <li><a href="{{ url('my-course') }}" class="sub-menu-item">My Course</a></li>
-                <li><a href="{{ url('my-service') }}" class="sub-menu-item">My Services</a></li>
+                <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Back to Dashboard</a></li>
+                <li><a href="{{ url('my-event') }}" class="sub-menu-item">Manage Event</a></li>
+                <li><a href="{{ url('my-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
+                <li><a href="{{ url('my-course') }}" class="sub-menu-item">Manage Course</a></li>
+                <li><a href="{{ url('my-service') }}" class="sub-menu-item">Manage Services</a></li>
                 @else
                 <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Dashboard</a></li>
                 <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>

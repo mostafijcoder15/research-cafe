@@ -341,7 +341,7 @@
                         <div class="col-md-3">
                             <div class="flex_item">
                                 <div class="left">
-                                    <i class="fi fi-rr-site-alt"></i>
+                                    <i class="fi fi-rr-video-camera-alt"></i>
                                 </div>
                                 <div class="right">
                                     <span class="light_text">Session Format </span>

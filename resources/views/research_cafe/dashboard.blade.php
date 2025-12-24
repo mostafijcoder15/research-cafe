@@ -135,6 +135,18 @@
     .event_box .bottom .col-md-4{
         text-align: right;
     }
+    .event_box{
+        position: relative;
+    }
+    .event_box .type_bdg{
+        position: absolute;
+        top: 1.25rem;
+        padding: 0.25rem 1rem;
+        font-size: .85rem;
+        font-weight: 500;
+        background: #ddd2db;
+        right: 1.5rem;
+    }
     .event_list{
         height: 12.35rem;
     }
@@ -157,6 +169,21 @@
         font-size: .9rem;
         font-weight: 300;
     }
+    .event_list .flex_item .online_icon, .event_list .flex_item .in_person_icon{
+        position: relative;
+        top: .1rem;
+        font-size: .85rem;
+        margin-right: .25rem;
+    }
+    .event_list .flex_item .right{
+        width: 100%;
+    }
+    .event_list .flex_item .right .fi-rr-calendar-clock{
+        top: 0.05rem;
+        position: relative;
+        font-size: .75rem;
+        margin-right: .25rem;
+    }
     .research_course .card_box{
         padding: .75rem;
         border: 1px solid #afaad62e;
@@ -175,6 +202,14 @@
         width: 100%;
         aspect-ratio: 12/5;
         object-fit: cover;
+    }
+    .research_course .card_box .img_box .fees_bdg{
+        position: absolute;
+        top: 1.5rem;
+        right: 2.25rem;
+        font-weight: 600;
+        background: #ddd2db85;
+        color: #fff;
     }
     .research_course .card_box .university_box{
         display: flex;
@@ -215,6 +250,11 @@
     }
     .research_course .card_box .bottom{
         line-height: 1.25;
+    }
+    .research_course .card_box .bottom .online_icon, .research_course .card_box .bottom .in_person_icon{
+        position: relative;
+        top: .2rem;
+        font-size: .85rem;
     }
     .research_course .card_box .date_time .fi{
         color: #737578;
@@ -433,6 +473,14 @@
         position: relative;
         color: #737578ab;
     }
+    .text_btn{
+        font-weight: 600;
+    }
+    .text_btn .fi{
+        position: relative;
+        top: .2rem;
+    }
+    
 </style>
 @endpush
 @section('content')
@@ -526,6 +574,7 @@
             </div>
             <div class="col-md-8">
                 <div class="white_box event_box">
+                    <span class="simpl_bdg type_bdg">Event</span>
                     <div class="event_top">
                         <div class="title"><a href="{{ url('/event-details-new') }}">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</a></div>
                         {{-- <div class="left">
@@ -640,7 +689,18 @@
                                 <div class="bottom_items">
                                     <div class="item">
                                         <div class="left">
-                                            <i class="fi fi-rr-site-alt"></i>
+                                            <i class="fi fi-rr-video-camera-alt"></i>
+                                        </div>
+                                        <div class="right">
+                                            <span class="light_text">Session Format </span>
+                                            <span class="bold_text d-block">
+                                                <span class="light_text">Online</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    {{-- <div class="item">
+                                        <div class="left">
+                                            <i class="fi fi-rr-video-camera-alt"></i>
                                         </div>
                                         <div class="right">
                                             <span class="light_text">Online </span>
@@ -651,7 +711,7 @@
                                                 </a>
                                             </span>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     {{-- <div class="item">
                                         <div class="left">
                                             <i class="fi fi-rr-street-view"></i>
@@ -687,38 +747,54 @@
                     </h6>
                     <div class="event_list scroll_bar">
                         <div class="flex_item">
-                            <div class="left">
+                            {{-- <div class="left">
                                 <i class="fi fi-rr-calendar-image"></i>
-                            </div>
+                            </div> --}}
                             <div class="right">
-                                <div class="bold_text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto, pariatur?</div>
-                                <span class="light_text">13 Dec 2025, 4:45 PM</span> <br>
-                                <span class="light_text">Online</span>
+                                <div class="bold_text mb-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto, pariatur?</div>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-calendar-clock"></i>
+                                    13 Dec 2025, 4:45 PM
+                                </span> <br>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                    Online
+                                </span>
                             </div>
                         </div>
                         <div class="flex_item">
-                            <div class="left">
-                                <i class="fi fi-rr-calendar-image"></i>
-                            </div>
                             <div class="right">
-                                <div class="bold_text">Lorem ipsum dolor sit amet.</div>
-                                <span class="light_text">13 Dec 2025, 4:45 PM</span> <br>
-                                <span class="light_text">Online</span>
+                                <div class="bold_text mb-1">Lorem ipsum dolor sit amet.</div>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-calendar-clock"></i>
+                                    13 Dec 2025, 4:45 PM
+                                </span> <br>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-marker in_person_icon"></i>
+                                    In Person
+                                </span>
                             </div>
                         </div>
                         <div class="flex_item">
-                            <div class="left">
-                                <i class="fi fi-rr-calendar-image"></i>
-                            </div>
                             <div class="right">
-                                <div class="bold_text">Lorem ipsum dolor, sit amet consectetur adipisicing.</div>
-                                <span class="light_text">13 Dec 2025, 4:45 PM</span> <br>
-                                <span class="light_text">Online</span>
+                                <div class="bold_text mb-1">Lorem ipsum dolor, sit amet consectetur adipisicing.</div>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-calendar-clock"></i>
+                                    13 Dec 2025, 4:45 PM
+                                </span> <br>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                    Online
+                                </span>
                             </div>
                         </div>
                     </div>
                     <div class="text-end mt-1">
-                        <a href="{{ url('/all-event') }}" type="button" class="btn gen_btn">View More</a>
+                        <a href="{{ url('/all-event') }}" type="button" class="text_btn">
+                            View More
+                            <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                        </a>
+                        {{-- <a href="{{ url('/all-event') }}" type="button" class="btn gen_btn">View More</a> --}}
                     </div>
                 </div>
             </div>
@@ -733,7 +809,11 @@
                             <span class="light_text d-block mb-3 white_box_title_sub">Offered by academics and expert</span>
                         </div>
                         <div class="col-md-4 text-end">
-                            <a href="{{ url('/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a>
+                            {{-- <a href="{{ url('/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a> --}}
+                            <a href="{{ url('/all-course') }}" type="button" class="text_btn mb-3">
+                                View More
+                                <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                            </a>
                         </div>
                     </div>
                     <div class="row">
@@ -775,6 +855,7 @@
                                 </div> --}}
                                 <div class="card_box">
                                     <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -803,7 +884,7 @@
                                         <div class="bold_text">
                                             2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
+                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             12 days left
                                         </div>
@@ -815,6 +896,7 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -843,7 +925,7 @@
                                         <div class="bold_text">
                                             2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
+                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
                                             <span class="mx-1">&bull;</span>
                                             12 days left
                                         </div>
@@ -855,6 +937,7 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -883,7 +966,7 @@
                                         <div class="bold_text">
                                             2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
+                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             12 days left
                                         </div>
@@ -895,6 +978,7 @@
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
                                         <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="university_box">
@@ -923,7 +1007,7 @@
                                         <div class="bold_text">
                                             2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
+                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
                                             <span class="mx-1">&bull;</span>
                                             12 days left
                                         </div>
@@ -944,7 +1028,11 @@
                             </h6>
                         </div>
                         <div class="col-md-4 text-end">
-                            <a href="{{ url('/all-workshop') }}" type="button" class="btn gen_btn mb-3">View More</a>
+                            <a href="{{ url('/all-workshop') }}" type="button" class="text_btn mb-3">
+                                View More
+                                <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                            </a>
+                            {{-- <a href="{{ url('/all-workshop') }}" type="button" class="btn gen_btn mb-3">View More</a> --}}
                         </div>
                     </div>
                     <div class="row">
@@ -977,6 +1065,10 @@
                                     </div>
                                 </div> --}}
                                 <div class="card_box">
+                                    <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
+                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
                                     <div class="mb-3 date_time">
                                         <div>
@@ -994,7 +1086,7 @@
                                         <div class="bold_text">
                                             Beginner
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
+                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
@@ -1017,6 +1109,10 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
+                                    <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
+                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
                                     <div class="mb-3 date_time">
                                         <div>
@@ -1034,7 +1130,7 @@
                                         <div class="bold_text">
                                             Beginner
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">In Person</span>
+                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
@@ -1054,6 +1150,10 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
+                                    <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
+                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
                                     <div class="mb-3 date_time">
                                         <div>
@@ -1071,7 +1171,7 @@
                                         <div class="bold_text">
                                             Beginner
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
+                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
@@ -1091,6 +1191,10 @@
                         <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
+                                    <div class="img_box mb-3">
+                                        <span class="simpl_bdg fees_bdg">£50</span>
+                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
                                     <div class="mb-3 date_time">
                                         <div>
@@ -1108,7 +1212,7 @@
                                         <div class="bold_text">
                                             Beginner
                                             <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
+                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
