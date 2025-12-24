@@ -234,7 +234,7 @@
             border-color: #f57629 !important;
         }
         #topnav .navigation-menu .has-submenu .menu-arrow{
-            top: 11px;
+            top: 11px !important;
             right: 14px;
             border-width: 0 1px 1px 0;
         }

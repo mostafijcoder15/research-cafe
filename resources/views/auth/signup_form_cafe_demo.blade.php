@@ -753,6 +753,14 @@
             color: #fff;
         }
 
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+
+
         
       </style>
    </head>
@@ -782,7 +790,7 @@
         <div class="order_left centered">
 
             <!-- STEP 1 -->
-            <div class="form_box active" id="step1">
+            <div class="form_box step active" id="step1">
 
                 <div class="title_box mt-0">
                     <div class="left">
@@ -797,171 +805,90 @@
                 <p class="title_line">Please choose the option that best describes your current academic or professional status. This helps us personalize your experience.</p>
 
                 {{-- <form action="#" method="get"> --}}
-                    <div class="select_dropdown">
-                        <button href="#" role="button" data-value="" class="select_dropdown_toggle mt-0">
-                            <span>Select your current level</span> 
-                            <i class="zmdi zmdi-chevron-down"></i>
-                        </button>
-                        <ul class="select_dropdown_list">
-                            <li data-value="1" class="select_dropdown_list_item">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Student (Undergraduate/Graduate)</span>
-                                        <span class="sub_line">Below bachelor’s, bachelor’s, or master’s level</span>
-                                    </div>
+                <div class="select_dropdown">
+                    <button href="#" role="button" data-value="" class="select_dropdown_toggle mt-0">
+                        <span>Select your current level</span> 
+                        <i class="zmdi zmdi-chevron-down"></i>
+                    </button>
+                    <ul class="select_dropdown_list">
+                        <li data-value="1" class="select_dropdown_list_item">
+                            <div class="flex_item">
+                                <div class="left">
+                                    <i class="fi fi-rr-user"></i>
                                 </div>
-                            </li>
-                            <li data-value="2" class="select_dropdown_list_item">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">PhD Applicant</span>
-                                        <span class="sub_line">Preparing to apply for a PhD</span>
-                                    </div>
+                                <div class="right">
+                                    <span class="main_line">Student (Undergraduate/Graduate)</span>
+                                    <span class="sub_line">Below bachelor’s, bachelor’s, or master’s level</span>
                                 </div>
-                            </li>
-                            <li data-value="3" class="select_dropdown_list_item">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">PhD Student</span>
-                                        <span class="sub_line">Currently enrolled in a PhD program</span>
-                                    </div>
+                            </div>
+                        </li>
+                        <li data-value="2" class="select_dropdown_list_item">
+                            <div class="flex_item">
+                                <div class="left">
+                                    <i class="fi fi-rr-user"></i>
                                 </div>
-                            </li>
-                            <li data-value="4" class="select_dropdown_list_item">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Postdoctoral Researcher</span>
-                                        <span class="sub_line">Completed a PhD</span>
-                                    </div>
+                                <div class="right">
+                                    <span class="main_line">PhD Applicant</span>
+                                    <span class="sub_line">Preparing to apply for a PhD</span>
                                 </div>
-                            </li>
-                            <li data-value="5" class="select_dropdown_list_item">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Academic Faculty</span>
-                                        <span class="sub_line">Teaching or research staff</span>
-                                    </div>
+                            </div>
+                        </li>
+                        <li data-value="3" class="select_dropdown_list_item">
+                            <div class="flex_item">
+                                <div class="left">
+                                    <i class="fi fi-rr-user"></i>
                                 </div>
-                            </li>
-                            <li data-value="6" class="select_dropdown_list_item">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Research Professional</span>
-                                        <span class="sub_line">Working researcher (freelance or employed)</span>
-                                    </div>
+                                <div class="right">
+                                    <span class="main_line">PhD Student</span>
+                                    <span class="sub_line">Currently enrolled in a PhD program</span>
                                 </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <form id="cafe_email_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
-                         {{ csrf_field() }}
-                        <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
-                        <input type="hidden" class="current_level_1" name="current_level" value="">
-                        <button class="login_button my-3">Get Started</button>
-                    </form>
-                
-                {{-- <div class="portion_title">
-                    <div class="main">Select user type</div>
+                            </div>
+                        </li>
+                        <li data-value="4" class="select_dropdown_list_item">
+                            <div class="flex_item">
+                                <div class="left">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <div class="right">
+                                    <span class="main_line">Postdoctoral Researcher</span>
+                                    <span class="sub_line">Completed a PhD</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li data-value="5" class="select_dropdown_list_item">
+                            <div class="flex_item">
+                                <div class="left">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <div class="right">
+                                    <span class="main_line">Academic Faculty</span>
+                                    <span class="sub_line">Teaching or research staff</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li data-value="6" class="select_dropdown_list_item">
+                            <div class="flex_item">
+                                <div class="left">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <div class="right">
+                                    <span class="main_line">Research Professional</span>
+                                    <span class="sub_line">Working researcher (freelance or employed)</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="row">
-                    <div class="col-md-6 mb-2">
-                        <div class="login_option" id="student_login">
-                            <i class="fi fi-rr-user me-1"></i>
-                            <div>
-                                <h3>Student</h3>
-                                <p>If you are Bachelor / Masters level student</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-2">
-                        <div class="login_option" id="academic_login">
-                            <i class="fi fi-rr-user me-1"></i>
-                            <div>
-                                <h3>Academic</h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-2">
-                        <div class="login_option" id="php_applicant_login">
-                            <i class="fi fi-rr-user me-1"></i>
-                            <div>
-                                <h3>PhD Applicant</h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-2">
-                        <div class="login_option" id="phd_student_login">
-                            <i class="fi fi-rr-user me-1"></i>
-                            <div>
-                                <h3>PhD Student</h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="login_option" id="professional_login">
-                            <i class="fi fi-rr-user me-1"></i>
-                            <div>
-                                <h3>Professional</h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="portion_title mt-3">
-                    <div class="main">Register as Consultant</div>
-                    <div class="sub">If you wish to offer services to our members.</div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="login_option" id="consultant_login">
-                            <i class="fi fi-rr-man-scientist me-1"></i>
-                            <div>
-                                <h3>Freelancing Consultant</h3>
-                                <p>For individuals</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="login_option" id="institute_login">
-                            <i class="fi fi-rr-man-scientist me-1"></i>
-                            <div>
-                                <h3>Institute</h3>
-                                <p>For institutes / organisation</p>
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
-
-                {{-- <p class="title_line">Thanks for your interest in joining our community! <br> Membership will be open to everyone.</p>
-                <p class="title_line">Starting <strong>1st January 2026</strong>.</p> --}}
-
-                {{-- <form id="email_form" method="POST" action="">
+                <form id="cafe_email_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
+                        {{ csrf_field() }}
                     <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
+                    <input type="hidden" class="current_level_1" name="current_level" value="">
                     <button class="login_button my-3">Get Started</button>
-                </form> --}}
-                {{-- <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p> --}}
+                </form> 
             </div>
 
-            <!-- STEP 2 -->
-            <div class="form_box" id="step2">
+            <!-- STEP 2 OTP 1-->
+            <div class="form_box step" id="step2">
                 <div class="title_box mt-0">
                     <div class="left">
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
@@ -1006,8 +933,8 @@
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
             </div>
 
-            <!-- STEP 3 -->
-            <div class="form_box" id="step3">
+            <!-- STEP 3 Existing Email Check 2-->
+            <div class="form_box step" id="step3">
                 <div class="title_box mt-0">
                     <div class="left">
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
@@ -1025,7 +952,7 @@
                         <input type="hidden" id="request_email_hidden_3" name="email" value="">
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" id="" name="check_exists" value="1" checked="">
+                                <input type="radio" name="check_exists_email" value="1" checked="">
                                 <div class="radio-circle"></div>
                                 <div class="radio-content">
                                     <div class="radio-title">Use your existing email address</div>
@@ -1035,7 +962,7 @@
                                 </div>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" class="" id="" name="check_exists" value="0">
+                                <input type="radio" name="check_exists_email" value="2">
                                 <div class="radio-circle"></div>
                                 <div class="radio-content">
                                     <div class="radio-title">Use a new email address</div>
@@ -1043,13 +970,43 @@
                             </label>
                         </div>
                     </div> 
+                    <button class="login_button next_step_btn my-3">Continue</button>
                 </form>
-                <button class="login_button next_step_btn my-3">Continue</button>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
             </div>
 
-            <!-- STEP 4 -->
-            <div class="form_box" id="step4">
+            <!-- STEP 4 Password Match 3 -->
+            <div class="form_box step" id="step4">
+                <div class="title_box mt-0">
+                    <div class="left">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                    </div>
+                    <div class="right">
+                        <span class="light_text">Be part of Research Café</span>
+                        <h5 class="mb-0">Sign up and join the community</h5>
+                    </div>
+                </div>
+
+                <div class="email_line">
+                    <span id="request_email_step"></span>
+                </div>
+
+                <p class="title_line">Set a password to match your account setup. You will need it to access your account in the future.</p>
+                <form id="password_matching_check_form" method="POST" action="{{ route('ajax-post',['name'=>'verified_password_matching_form'])}}">
+                    {{ csrf_field() }}
+                    <input type="hidden" id="current_level" name="current_level" value="">
+                    <input type="hidden" id="request_email_hidden" name="email"> 
+                    <div class="email_line">
+                        <span id="request_email_step_v2"></span>
+                    </div>
+                    <input type="password" id="password_check" name="password" placeholder="Enter Password" autocomplete="off">  
+                    <button  class="login_button my-3">Continue</button>
+                </form>
+                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+            </div>
+
+            <!-- STEP 5 Password 4-->
+            <div class="form_box step" id="step5">
                 <div class="title_box mt-0">
                     <div class="left">
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
@@ -1143,8 +1100,8 @@
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
             </div>
 
-            <!-- STEP 5 -->
-            <div class="form_box" id="step5">
+            <!-- STEP 6 Personal Information 5-->
+            <div class="form_box step" id="step6">
                 <div class="title_box mt-0">
                     <div class="left">
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
@@ -1165,15 +1122,15 @@
                     <input type="hidden" id="request_email_hidden_5" name="email" value="">
                     <input type="hidden" id="request_pw_hidden_5" name="password" value="">
                     <input type="hidden" id="current_level_5" name="current_level" value="">
-                    <input type="text" id="given_name" name="first_name" placeholder="Given Name" autocomplete="off">
-                    <input type="text" id="family_name" name="last_name" placeholder="Family Name" autocomplete="off">
+                    <input type="text" id="given_name" name="first_name" value="" placeholder="Given Name" autocomplete="off">
+                    <input type="text" id="family_name" name="last_name" value="" placeholder="Family Name" autocomplete="off">
                     <select name="nationality" id="nationality">
                         <option disabled="" selected="" value="">Nationality</option>
                         @foreach($countries as $country)
                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                         @endforeach
                     </select> 
-                    <input name="dob" type="text" class="birth_date" placeholder="Birth Date" autocomplete="off"> 
+                    <input name="dob" value="" type="text" class="birth_date" id="birth_date" placeholder="Birth Date" autocomplete="off"> 
                     <div class="gender_box mt-1">
                         <div class="pretty p-default p-round">
                             <input type="radio" class="gender" name="gender" value="male">
@@ -1203,11 +1160,10 @@
                     <button class="login_button my-3">Complete</button>
                 </form>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
-            </div>
+            </div> 
 
-
-             <!-- STEP 6 -->
-            <div class="form_box" id="step6">
+             <!-- STEP 7 Onboard 6-->
+            <div class="form_box step" id="step7">
                 <div class="title_box mt-0">
                     <div class="left">
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
@@ -1502,6 +1458,7 @@
 
         } //End of ajax form definition 
        
+       
 
         $(document).ready(function() {
 
@@ -1522,11 +1479,13 @@
                 });
             });
 
+            
+
             $('#email_verification_form').on('submit', function(event){ 
                 event.preventDefault();
                 ajax_form(this, function(form, res){  
                     $("#step2").addClass('d-none');
-                    nextStep(3);
+                    nextStep(4);
                     $('#request_email_step_4').html(res.data.req_email);
                     $("#request_email_hidden_4").val(res.data.req_email);
                     $('#current_level_4').val(res.data.current_level);
@@ -1538,12 +1497,64 @@
             $('#password_set_form').on('submit', function(event){ 
                 event.preventDefault();
                 ajax_form(this, function(form, res){  
-                    $("#step2").addClass('d-none');
-                    nextStep(4);
+                   // $("#step2").addClass('d-none');
+                    nextStep(5);
                     $('#request_email_step_5').html(res.data.req_email); 
                     $('#request_email_hidden_5').val(res.data.req_email); 
                     $("#request_pw_hidden_5").val(res.data.req_pw); 
                     $('#current_level_5').val(res.data.current_level); 
+                });
+            }); 
+
+            $('#existing_email_address_form').on('submit', function(event){
+                event.preventDefault();
+                ajax_form(this, function(form, res){   
+                    if(res.data.already_exists == 'yes'){  
+                       // $("#step3").addClass('d-none');
+                        nextStep(3); 
+                        $('#request_email_step').html(res.data.req_email); 
+                        $('#request_email_hidden').val(res.data.req_email);  
+                        $('#request_email_step_v2').html(res.data.req_email);  
+                        $('#current_level').val(res.data.current_level);
+                        // $('#given_name').val(res.data.first_name);
+                        // $('#family_name').val(res.data.last_name);
+                        // $('#birth_date').val(res.data.dob);
+                        // $('#nationality').val(res.data.nationality).trigger('change');
+                        // $('#current_location').val(res.data.current_location).trigger('change');
+                        // $('input[name="gender"][value="' + res.data.gender + '"]').prop('checked', true);
+
+                    }else if(res.data.already_exists == 'no'){
+                        $("#step3").addClass('d-none');
+                        nextStep(1);
+                        $("#request_email_step_2").html(res.data.req_email);
+                        $('#current_level_2').val(res.data.current_level);
+                    }
+                }); 
+            });
+
+            $('#password_matching_check_form').on('submit', function(event){ 
+                event.preventDefault();
+                ajax_form(this, function(form, res){  
+                    if(res.data.already_exists == 'yes') {
+                        $("#step4").addClass('d-none');
+                        nextStep(5);
+                        $('#request_email_step_5').html(res.data.req_email); 
+                        $('#request_email_hidden_5').val(res.data.req_email); 
+                        $("#request_pw_hidden_5").val(res.data.req_pw); 
+                        $('#current_level_5').val(res.data.current_level); 
+                        $('#given_name').val(res.data.first_name);
+                        $('#family_name').val(res.data.last_name);
+                        $('#birth_date').val(res.data.dob);
+                        $('#nationality').val(res.data.nationality).trigger('change');
+                        $('#current_location').val(res.data.current_location).trigger('change');
+                        $('input[name="gender"][value="' + res.data.gender + '"]').prop('checked', true);
+                    }else if(res.data.already_exists == 'no'){  
+                        goToStep(3);
+                        $('#request_email_step_3').html(res.data.req_email);
+                        $("#request_email_hidden_3").val(res.data.req_email);
+                        $('#current_level_3').val(res.data.current_level);
+                    }
+                    
                 });
             });
 
@@ -1552,7 +1563,7 @@
                 event.preventDefault();
                 ajax_form(this, function(form, res){   
                    //$("#step2").addClass('d-none');
-                    nextStep(5);
+                    nextStep(6);
                     $('#request_email_step_6').html(res.data.email); 
                     $('#request_email_hidden_6').val(res.data.email); 
                     $("#request_pw_hidden_6").val(res.data.password); 
@@ -1773,50 +1784,87 @@
       </script>
 
       <script>
+        
+
+            // function nextStep(currentStep) {
+            //     // Hide current step
+            //     const current = document.getElementById('step' + currentStep);
+            //     if (current) {
+            //     current.classList.remove('active');
+            //     }
+
+            //     // Show next step
+            //     const next = document.getElementById('step' + (currentStep + 1));
+            //     if (next) {
+            //     next.classList.add('active');
+            //     }
+            // }
+
+
+            function goToStep(stepNumber) {
+                // Hide all steps
+                const steps = document.querySelectorAll('.step');
+                steps.forEach(step => {
+                    step.classList.remove('active');
+                });
+
+                // Show the specific step
+                const targetStep = document.getElementById('step' + stepNumber);
+                if (targetStep) {
+                    targetStep.classList.add('active');
+                }
+            }
+
             function nextStep(currentStep) {
                 // Hide current step
                 const current = document.getElementById('step' + currentStep);
                 if (current) {
-                current.classList.remove('active');
+                    current.classList.remove('active');
                 }
 
                 // Show next step
                 const next = document.getElementById('step' + (currentStep + 1));
                 if (next) {
-                next.classList.add('active');
+                    next.classList.add('active');
                 }
             }
+
+           
+
+
+           
+
       </script>
 
       <script>
-        let currentSlide = 0;
-        const slides = document.querySelectorAll(".slide_item");
-        const dots = document.querySelectorAll(".dot");
+        // let currentSlide = 0;
+        // const slides = document.querySelectorAll(".slide_item");
+        // const dots = document.querySelectorAll(".dot");
 
-        function showSlide(index) {
-                slides[currentSlide].classList.remove("active");
-                dots[currentSlide].classList.remove("active");
+        // function showSlide(index) {
+        //         slides[currentSlide].classList.remove("active");
+        //         dots[currentSlide].classList.remove("active");
 
-                currentSlide = index;
-                slides[currentSlide].classList.add("active");
-                dots[currentSlide].classList.add("active");
-        }
+        //         currentSlide = index;
+        //         slides[currentSlide].classList.add("active");
+        //         dots[currentSlide].classList.add("active");
+        // }
 
-        function nextSlide() {
-                let nextIndex = (currentSlide + 1) % slides.length;
-                showSlide(nextIndex);
-        }
+        // function nextSlide() {
+        //         let nextIndex = (currentSlide + 1) % slides.length;
+        //         showSlide(nextIndex);
+        // }
 
-        let slideInterval = setInterval(nextSlide, 4000); // Auto-slide every 4 seconds
+        // let slideInterval = setInterval(nextSlide, 4000); // Auto-slide every 4 seconds
 
-        // Manual control resets auto-slide timer
-        dots.forEach((dot, index) => {
-                dot.addEventListener("click", () => {
-                    clearInterval(slideInterval);
-                    showSlide(index);
-                    slideInterval = setInterval(nextSlide, 4000);
-                });
-        });
+        // // Manual control resets auto-slide timer
+        // dots.forEach((dot, index) => {
+        //         dot.addEventListener("click", () => {
+        //             clearInterval(slideInterval);
+        //             showSlide(index);
+        //             slideInterval = setInterval(nextSlide, 4000);
+        //         });
+        // });
         </script>
 
         {{-- For Custom Tooltip --}}
