@@ -75,6 +75,22 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_service');
     }
 
+    public function researchManageEvent(){ 
+        return view('research_cafe.manage_event');
+    }
+
+    public function researchManageWorkshop(){ 
+        return view('research_cafe.manage_workshop');
+    }
+
+    public function researchManageCourse(){ 
+        return view('research_cafe.manage_course');
+    }
+
+    public function researchManageService(){ 
+        return view('research_cafe.manage_service');
+    }
+
     public function researchModerator(){ 
         return view('research_cafe.moderator');
     }

@@ -73,6 +73,18 @@ Route::get('my-course',
 Route::get('my-service',
         [App\Http\Controllers\ResearchCafeController::class,'researchMyService'])
         ->name('cafe-my-service');
+Route::get('manage-event',
+        [App\Http\Controllers\ResearchCafeController::class,'researchManageEvent'])
+        ->name('cafe-manage-event');
+Route::get('manage-workshop',
+        [App\Http\Controllers\ResearchCafeController::class,'researchManageWorkshop'])
+        ->name('cafe-manage-workshop');
+Route::get('manage-course',
+        [App\Http\Controllers\ResearchCafeController::class,'researchManageCourse'])
+        ->name('cafe-manage-course');
+Route::get('manage-service',
+        [App\Http\Controllers\ResearchCafeController::class,'researchManageService'])
+        ->name('cafe-manage-service');
 Route::get('moderator',
         [App\Http\Controllers\ResearchCafeController::class,'researchModerator'])
         ->name('cafe-moderator');

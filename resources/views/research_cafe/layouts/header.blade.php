@@ -119,7 +119,7 @@
                             </a>
                         </li> --}}
                         <li class="list-inline-item mb-0">
-                            <a href="{{ url('moderator') }}" class="{{ request()->is('moderator') ? 'current' : '' }}">
+                            <a href="{{ url('moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Moderator
                             </a>
@@ -382,12 +382,12 @@
         <div id="navigation">
             <!-- Navigation Menu-->   
             <ul class="navigation-menu nav-light">
-                @if (Request::is('moderator'))
+                @if (Request::is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service']))
                 <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Back to Dashboard</a></li>
-                <li><a href="{{ url('my-event') }}" class="sub-menu-item">Manage Event</a></li>
-                <li><a href="{{ url('my-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
-                <li><a href="{{ url('my-course') }}" class="sub-menu-item">Manage Course</a></li>
-                <li><a href="{{ url('my-service') }}" class="sub-menu-item">Manage Services</a></li>
+                <li><a href="{{ url('manage-event') }}" class="sub-menu-item">Manage Event</a></li>
+                <li><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
+                <li><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
+                <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
                 @else
                 <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Dashboard</a></li>
                 <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
