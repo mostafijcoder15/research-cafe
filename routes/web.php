@@ -23,23 +23,23 @@ Route::get('/clear-all', function() {
     Artisan::call('config:cache');
     Artisan::call('config:clear');
     return "All is cleared";
-});  
+});
 
 Route::get('/', function () {
     return redirect('https://researchadmission.com/login');
     // return redirect('http://research_applicant.test/login');
 });
- 
+
 Route::get('/register-cafe', [App\Http\Controllers\HomeController::class,'signupFormCafe'])->name('signup-form-cafe');
-Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'signupFormCafeDemo'])->name('signup-form-cafe'); 
- 
+Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'signupFormCafeDemo'])->name('signup-form-cafe');
+
 
 Route::get('dashboard-demo',
         [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
-        ->name('cafe-dashboard'); 
+        ->name('cafe-dashboard');
 Route::get('event-details',
         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])
-        ->name('cafe-event-details');  
+        ->name('cafe-event-details');
 Route::get('event-details-new',
         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetailsNew'])
         ->name('cafe-event-details-new');
@@ -87,8 +87,9 @@ Route::group(['prefix'=>'cafe'], function(){
     Route::get('password/reset/{token}', [App\Http\Controllers\Auth\ResearchCafePasswordResetController::class,'passwordResetForm']);
     Route::post('password/reset',[App\Http\Controllers\Auth\ResearchCafePasswordResetController::class,'resetPassword']);
     Route::get('/login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'showCafeLoginForm'])->name('cafe-login');
-    Route::post('/research-cafe-login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('research-cafe-login');
 });
+
+Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
 
 Route::group(['middleware' => ['researchcafe']], function() {
     Route::get('/profile',
