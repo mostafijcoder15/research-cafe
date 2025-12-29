@@ -15,88 +15,68 @@ class ResearchCafeController extends Controller
          //$this->middleware('researchcafe');
     }
 
-    public function researchCafeProfile(){  
+    public function researchCafeProfile(){
 
-        $cafeUser = Auth::guard('researchcafe')->user(); 
-        $data['cafeUser'] = $cafeUser; 
-        
+        $cafeUser = Auth::guard('researchcafe')->user();
+        $data['cafeUser'] = $cafeUser;
+
         return view('research_cafe.cafe_profile',$data);
     }
 
-    public function researchDashboard(){ 
+    public function researchDashboard(){
         return view('research_cafe.dashboard');
     }
 
-    public function researchEventDetails(){ 
+    public function researchEventDetails(){
         return view('research_cafe.event_details');
     }
 
-    public function researchAllEvent(){ 
+    public function researchAllEvent(){
         return view('research_cafe.all_event');
     }
 
-    public function researchAllCourse(){ 
+    public function researchAllCourse(){
         return view('research_cafe.all_course');
     }
 
-    public function researchAllWorkshop(){ 
+    public function researchAllWorkshop(){
         return view('research_cafe.all_workshop');
     }
 
-    public function researchEventDetailsNew(){ 
+    public function researchEventDetailsNew(){
         return view('research_cafe.event_details_new');
     }
 
-    public function researchQuestionCategory(){ 
+    public function researchQuestionCategory(){
         return view('research_cafe.question_category');
     }
 
-    public function researchQuestionList(){ 
+    public function researchQuestionList(){
         return view('research_cafe.question_list');
     }
 
-    public function researchQuestionAnswer(){ 
+    public function researchQuestionAnswer(){
         return view('research_cafe.question_answer');
     }
 
-    public function researchMyEvent(){ 
+    public function researchMyEvent(){
         return view('research_cafe.my_event');
     }
 
-    public function researchMyWorkshop(){ 
+    public function researchMyWorkshop(){
         return view('research_cafe.my_workshop');
     }
 
-    public function researchMyCourse(){ 
+    public function researchMyCourse(){
         return view('research_cafe.my_course');
     }
 
-    public function researchMyService(){ 
+    public function researchMyService(){
         return view('research_cafe.my_service');
     }
 
-    public function researchManageEvent(){ 
-        return view('research_cafe.manage_event');
-    }
-
-    public function researchManageWorkshop(){ 
-        return view('research_cafe.manage_workshop');
-    }
-
-    public function researchManageCourse(){ 
-        return view('research_cafe.manage_course');
-    }
-
-    public function researchManageService(){ 
-        return view('research_cafe.manage_service');
-    }
-
-    public function researchModerator(){ 
+    public function researchModerator(){
         return view('research_cafe.moderator');
-    }
-
-    public function researchReserveSeat(){ 
-        return view('research_cafe.reserve_a_seat');
     }
 
     public function cafeLogout(){

@@ -83,7 +83,7 @@
     .blur_profile.blur_active {
         filter: blur(5px);
         transition: 0.3s;
-        background: rgb(0 0 0 / 20%);   
+        background: rgb(0 0 0 / 20%);
     }
     .my_profile_toggle_part .my_profile_toggle_close{
         position: absolute;
@@ -101,16 +101,16 @@
 <header id="topnav" class="defaultscroll sticky tagline-height" style="background: url('{{ asset('website/banner/ra-bg-banner.png') }}');">
     <!-- TAGLINE START-->
     <div class="tagline">
-        <div class="container">                
+        <div class="container">
             <div class="row">
-                <div class="col-6">                        
+                <div class="col-6">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item mb-0">
                             <span class="hi_user">Hello John Doe</span>
                         </li>
                     </ul>
                 </div><!--end col-->
-                <div class="col-6 text-end">                        
+                <div class="col-6 text-end">
                     <ul class="list-inline mb-0">
                         {{-- <li class="list-inline-item mb-0">
                             <a href="{{ url('cafe/profile') }}">
@@ -164,11 +164,11 @@
                             </div>
                         </li> --}}
                         <li class="list-inline-item mb-0">
-                            <a href="{{ url('cafe/cafe-logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <a href="{{ url('/cafe-logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 <i class="fi fi-rr-sign-out-alt"></i>
                                 Logout
                             </a>
-                            <form id="logout-form" action="{{ url('cafe/cafe-logout') }}" method="POST" class="d-none">
+                            <form id="logout-form" action="{{ url('/cafe-logout') }}" method="POST" class="d-none">
                                 @csrf
                             </form>
                         </li>
@@ -343,7 +343,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="container">
         <!-- Logo container-->
         <a class="logo" href="index.html">
@@ -380,7 +380,7 @@
         </div>
 
         <div id="navigation">
-            <!-- Navigation Menu-->   
+            <!-- Navigation Menu-->
             <ul class="navigation-menu nav-light">
                 @if (Request::is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service']))
                 <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Back to Dashboard</a></li>
