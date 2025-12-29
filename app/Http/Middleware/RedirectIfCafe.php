@@ -17,8 +17,8 @@ class RedirectIfCafe
 	 */
 	public function handle($request, Closure $next, $guard = 'researchcafe')
 	{
-	    if (Auth::guard($guard)->check()) { 
-	        return redirect('cafe/profile');
+	    if (Auth::guard($guard)->check()) {
+	        return redirect('/dashboard');
 	    }
 
 	    return $next($request);

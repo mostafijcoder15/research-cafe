@@ -241,7 +241,7 @@ class AjaxController extends Controller
             }
 
 		}elseif($name=="cafe_email_verification_code_sent"){
-            
+
             $validator=\Validator::make($req->all(), [
                 'current_level' => 'required',
                 'email' => [
@@ -250,7 +250,7 @@ class AjaxController extends Controller
                     'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
                     'max:255',
                 ],
-                
+
             ],
                 [
                     'current_level.required' =>  'Please select a current level.',
@@ -267,7 +267,7 @@ class AjaxController extends Controller
 
             if($cafeUser){
                 return response(['msg'=>'This email is already registered in cafe portal.'], 403);
-            }  
+            }
 
             if($req->current_level == 2 || $req->current_level == 3){ //PhD Applicant || Student
 
@@ -284,7 +284,7 @@ class AjaxController extends Controller
                     ]);
                 }
             }
-            
+
             if($req->current_level == 5){ //Academic / Supervisor
 
                 $existsSupervisor = Supervisor::where('email', $req->email)->exists();
@@ -301,15 +301,15 @@ class AjaxController extends Controller
                 }
             }
 
-            $otp = random_int(10000, 99999); 
-            $expiry = Carbon::now()->addMinutes(15); // OTP valid for 15 minutes 
+            $otp = random_int(10000, 99999);
+            $expiry = Carbon::now()->addMinutes(15); // OTP valid for 15 minutes
 
             EmailVerificationOtp::updateOrCreate(
                 ['email' => $req->email, 'user_type' => 'cafe_user'],
                 ['otp' => $otp, 'expires_at' => $expiry]
             );
 
-            $data['otp'] = $otp; 
+            $data['otp'] = $otp;
             $request_email = $req->email;
             $from = 'notification@researchadmission.com';
 
@@ -326,7 +326,7 @@ class AjaxController extends Controller
                     'current_level'=> $req->current_level
                 ]
             ]);
-           
+
 
         }elseif($name=="cafe_email_verification_code_verify"){
 
@@ -426,35 +426,35 @@ class AjaxController extends Controller
                     'current_level'=> $req->current_level
                 ]
             ]);
-        }elseif($name=="cafe_email_existing_account"){ 
+        }elseif($name=="cafe_email_existing_account"){
 
             if($req->check_exists_email == 1){
 
-                if($req->current_level == 2 || $req->current_level == 3 || $req->current_level == 5){ //PhD Applicant / Student 
+                if($req->current_level == 2 || $req->current_level == 3 || $req->current_level == 5){ //PhD Applicant / Student
 
                     return response()->json([
                         'msg'=>'Successfully complete this step. Please setup your existing password',
                         'data' => [
                             'req_email' => $req->email,
                             'current_level'=> $req->current_level,
-                            'already_exists' => 'yes', 
+                            'already_exists' => 'yes',
                         ]
-                    ]); 
-                } 
+                    ]);
+                }
             }
-            
+
             if($req->check_exists_email == 2){
 
-                $otp = random_int(10000, 99999); 
+                $otp = random_int(10000, 99999);
 
-                $expiry = Carbon::now()->addMinutes(15); // OTP valid for 15 minutes 
+                $expiry = Carbon::now()->addMinutes(15); // OTP valid for 15 minutes
 
                 EmailVerificationOtp::updateOrCreate(
                     ['email' => $req->email, 'user_type' => 'cafe_user'],
                     ['otp' => $otp, 'expires_at' => $expiry]
                 );
 
-                $data['otp'] = $otp; 
+                $data['otp'] = $otp;
                 $request_email = $req->email;
                 $from = 'notification@researchadmission.com';
 
@@ -478,7 +478,7 @@ class AjaxController extends Controller
 
                 $userData = User::where('email', $req->email)->firstOrFail();
 
-                if(Hash::check($req->password, $userData->password)) {  
+                if(Hash::check($req->password, $userData->password)) {
                     return response()->json([
                         'msg'=>'This password is matching successfully.',
                         'data' => [
@@ -493,24 +493,24 @@ class AjaxController extends Controller
                             'gender'=> $userData->gender,
                             'current_location'=> $userData->current_location,
                         ]
-                    ]); 
+                    ]);
                 }else{
                     return response()->json([
                         'msg'=>'This password is not matching',
                         'data' => [
                             'req_email' => $req->email,
                             'current_level'=> $req->current_level,
-                            'already_exists' => 'no', 
+                            'already_exists' => 'no',
                         ]
-                    ]); 
+                    ]);
                 }
             }
-                
+
             if($req->current_level == 5){// Academic / Supervisor
 
                 $userData = Supervisor::where('email', $req->email)->firstOrFail();
 
-                if(Hash::check($req->password, $userData->password)) {  
+                if(Hash::check($req->password, $userData->password)) {
                     return response()->json([
                         'msg'=>'This password is matching successfully.',
                         'data' => [
@@ -525,19 +525,19 @@ class AjaxController extends Controller
                             'gender'=> null,
                             'current_location'=> null,
                         ]
-                    ],); 
+                    ],);
                 }else{
                     return response()->json([
                         'msg'=>'This password is not matching',
                         'data' => [
                             'req_email' => $req->email,
                             'current_level'=> $req->current_level,
-                            'already_exists' => 'no', 
+                            'already_exists' => 'no',
                         ]
-                    ], 403); 
-                }  
-            }  
-            
+                    ], 403);
+                }
+            }
+
         }elseif($name=="cafe_personal_information"){
             $new_rules=[
                 'first_name'=>[
@@ -557,32 +557,32 @@ class AjaxController extends Controller
                 'gender'=>'required',
             ];
 
-            $validator=\Validator::make($req->all(), $new_rules, [ 
+            $validator=\Validator::make($req->all(), $new_rules, [
                 'first_name.required' => 'The Given name field is required.',
                 'first_name.regex' => 'The Given name may only contain letters, spaces, hyphens, and apostrophes.',
                 'last_name.required' => 'The Family name field is required.',
                 'last_name.regex' => 'The Family name may only contain letters, spaces, hyphens, and apostrophes.',
                 'email.required' => 'The email field is required.',
                 'email.email' => 'Please provide a valid email address.',
-                'dob.required' => 'The Date of Birth field is required.',
                 'nationality.required' => 'The nationality field is required.',
                 'nationality.integer' => 'The nationality field must be a valid integer.',
+                'dob.required' => 'The Date of Birth field is required.',
+                'gender.required' => 'The gender field is required.',
                 'current_location.required' => 'Personal location field is required.',
                 'current_location.integer' => 'Personal location field must be a valid integer.',
-                'gender.required' => 'The gender field is required.',
             ]);
 
             if($validator->fails()){
                 $errors=$validator->errors()->all();
                 return response(['msg'=>$errors[0]], 422);
-            } 
+            }
 
             return response()->json([
                 'msg' => 'Personal information successfully saved.',
                 'data' => [
                     'current_level'=> $req->current_level,
                     'email'      => $req->email,
-                    'password'   => $req->password, 
+                    'password'   => $req->password,
                     'first_name' => $req->first_name,
                     'last_name'  => $req->last_name,
                     'nationality'=> $req->nationality,
@@ -594,19 +594,22 @@ class AjaxController extends Controller
 
         }elseif($name=="onboard_cafe_signup"){
 
-            $new_rules=[ 
-                'university'    => 'required|string|max:50',
-                'academic_level'=>'required',
-                //'joining_purpose'=>'required',
+            $rules = [
+                'height_academic_level' => 'required|in:00,01,02,03,04,05',
             ];
 
-            $validator=\Validator::make($req->all(), $new_rules, [ 
+            // university required only for level 1,3,5
+            if (in_array($req->current_level, [1, 3, 5])) {
+                $rules['university'] = 'required|string|max:50';
+            }
+
+            $validator=\Validator::make($req->all(), $rules, [
                 'university.required'      => 'The Institute field is required.',
                 'university.string'        => 'The Institute name must be a valid string.',
                 'university.max'           => 'The Institute name may not be greater than 50 characters.',
 
-                'academic_level.required'  => 'The academic level field is required.',
-                'academic_level.string'    => 'The academic level must be a valid value.',
+                'height_academic_level.required'  => 'The academic level field is required.',
+                'height_academic_level.string'    => 'The academic level must be a valid value.',
             ]);
 
             if($validator->fails()){
@@ -619,16 +622,17 @@ class AjaxController extends Controller
             $cafeData->first_name = $req->first_name;
             $cafeData->last_name = $req->last_name;
             $cafeData->email = $req->email;
+            $cafeData->password = Hash::make($req->password);
             $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
             $cafeData->nationality = $req->nationality;
             $cafeData->gender = $req->gender;
-            $cafeData->present_location = $req->present_location; 
-           // $cafeData->university  = $req->university;
-           // $cafeData->academic_level = $req->academic_level;
+            $cafeData->present_location = $req->current_location;
+            $cafeData->university  = $req->university;
+            $cafeData->academic_level = $req->height_academic_level;
             //$cafeData->is_academic = $req->is_academic;
-           // $cafeData->is_research_professional = $req->is_research_professional;
-            //$cafeData->membership_number = membershipNumber($req->academic_level, $req->is_academic, $req->is_research_professional);
-           // $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+            $cafeData->is_research_professional = $req->is_research_professional;
+            $cafeData->membership_number = membershipNumber($req->height_academic_level, $req->is_academic, $req->is_research_professional);
+            $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
             $cafeData->save();
 
             // Mail::to($req->email)
@@ -639,9 +643,9 @@ class AjaxController extends Controller
 
             return response()->json([
                 'msg' => 'Thank you! Your information has been successfully saved.',
-                'data' => [
-                    'redirect_url' => route('home'),
-                ]
+                // 'data' => [
+                //     'redirect_url' => route('home'),
+                // ]
             ]);
 
         }

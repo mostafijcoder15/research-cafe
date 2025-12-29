@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
-use App\Models\ResearchCafe; 
+use App\Models\ResearchCafe;
 use Auth;
 use Illuminate\Support\Facades\Hash;
+use Session;
+use DB;
 
 class ResearchCafLoginController extends Controller
 {
@@ -31,7 +33,7 @@ class ResearchCafLoginController extends Controller
      * @var string
      */
     //protected $redirectTo = RouteServiceProvider::HOME;
-    public $redirectTo = '/cafe/profile';
+    public $redirectTo = '/dashboard';
 
     /**
      * Create a new controller instance.
@@ -45,44 +47,44 @@ class ResearchCafLoginController extends Controller
 
 
     public function showCafeLoginForm()
-    {    
+    {
 
         return view('auth.cafe_login');
     }
 
 
 
-    public function cafeLogin232(Request $request)
+    public function cafeLogin(Request $request)
     {
         $cafeUser = ResearchCafe::where('email',$request->email)
                 ->where('status',1)
                 ->first();
 
-        if($cafeUser){ 
-            if($cafeUser->status == 0){
-                return redirect('/cafe/login')->with('error', 'This account is not verified!. Please check your email.');
-            }else{
-                $cafeCredentials = [
-                    'email' => $request->email,
-                    'password' => $request->password,
-                    'status' => '1', 
-                ];  
-               
-                if (Auth::guard('researchcafe')->attempt($cafeCredentials)) {
-                  
-                    $cafeUser->last_logged_timezone=$request->last_logged_timezone;
-                    $cafeUser->last_logged_at=now();
-                    $cafeUser->update();  
 
-                    return redirect('cafe/profile'); 
-                     
-                }else{
-                    return redirect('/cafe/login')->with('error','Wrong Email/Password combination');
+        if($cafeUser){
+
+            $cafeCredentials = [
+                'email' => $request->email,
+                'password' => $request->password,
+                'status' => '1',
+            ];
+
+            if (Auth::guard('researchcafe')->attempt($cafeCredentials)) {
+
+                if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
+                    DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
                 }
+
+                $cafeUser->last_session_id = Session::getId();
+
+                $cafeUser->last_logged_timezone=$request->last_logged_timezone;
+                $cafeUser->last_logged_at = now();
+                $cafeUser->update();
+
+                return redirect('http://cafe.test/dashboard');
+
             }
-        }else{
-            return redirect('/cafe/login')->with('error','Wrong Email/Password combination');
         }
-        
-    } 
+
+    }
 }

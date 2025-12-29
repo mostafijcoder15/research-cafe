@@ -32,18 +32,18 @@
         <link href="{{ asset('css/flatpickr/dist/flatpickr.min.css') }}" rel="stylesheet" type="text/css">
         <link href="{{ asset('css/pretty-checkbox/pretty-checkbox.min.css')}}"  rel="stylesheet" type="text/css">
         <script src="{{ asset('css/jquery.min.js') }}"></script>
-        <script src="{{ asset('css/jquery-ui.min.js') }}"></script> 
+        <script src="{{ asset('css/jquery-ui.min.js') }}"></script>
 
-        <!-- Google tag (gtag.js) --> 
-         <script async src="https://www.googletagmanager.com/gtag/js?id=G-00ED5742H3"></script> 
-         <script>   
-            window.dataLayer = window.dataLayer || [];   
-            function gtag(){dataLayer.push(arguments);}   
-            gtag('js', new Date());   
-            
-            gtag('config', 'G-00ED5742H3'); 
+        <!-- Google tag (gtag.js) -->
+         <script async src="https://www.googletagmanager.com/gtag/js?id=G-00ED5742H3"></script>
+         <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-00ED5742H3');
          </script>
-      
+
       <style>
         * {
             margin: 0;
@@ -529,13 +529,13 @@
             opacity: 1;
             transform: translateY(0);
             color: #fff;
-        }     
+        }
         .full_body .order_right .box.bg:hover i {
             color: #50519e;
         }
         .full_body .order_right .box.bg:hover span {
             color: #50519e;
-        }     
+        }
 
         @media only screen and (max-width:  800px) {
             .full_body {
@@ -550,7 +550,7 @@
             }
             .full_body .centered {
                 align-items: flex-start;
-            }      
+            }
             .full_body .no_overflow {
                 align-items: flex-start;
             }
@@ -753,10 +753,10 @@
             color: #fff;
         }
 
-        
+
       </style>
    </head>
-   
+
    <body>
       <div class="full_body">
         <div class="menu_btn">
@@ -797,7 +797,7 @@
                 {{-- <form action="#" method="get">
                     <div class="select_dropdown">
                         <button href="#" role="button" data-value="" class="select_dropdown_toggle">
-                            <span>Select your current level</span> 
+                            <span>Select your current level</span>
                             <i class="zmdi zmdi-chevron-down"></i>
                         </button>
                         <ul class="select_dropdown_list">
@@ -869,10 +869,10 @@
                             </li>
                         </ul>
                     </div>
-                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
+                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off">
                     <button class="login_button my-3">Get Started</button>
                 </form> --}}
-                
+
                 {{-- <div class="portion_title">
                     <div class="main">Select user type</div>
                 </div>
@@ -946,10 +946,10 @@
                 </div> --}}
 
                 <p class="title_line">Thanks for your interest in joining our community! <br> Membership will be open to everyone.</p>
-                <p class="title_line">Starting <strong>1st January 2026</strong>.</p>
+                <p class="title_line">Starting <strong>15 January 2026</strong>.</p>
 
                 {{-- <form id="email_form" method="POST" action="">
-                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off"> 
+                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off">
                     <button class="login_button my-3">Get Started</button>
                 </form> --}}
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
@@ -1196,10 +1196,10 @@
             </div>
         </div><!-- order__right centered no__overflow -->
 
-      </div> 
-      
+      </div>
+
       <script src="{{asset('web/js/bootstrap.bundle.min.js')}}"></script>
-      
+
       <script src="{{ asset('css/jquery-form/dist/jquery.form.min.js') }}"></script>
       <script src="{{ asset('css/noty/lib/noty.min.js') }}"></script>
       <script src="{{ asset('css/wait-me/waitMe.min.js') }}"></script>
@@ -1207,7 +1207,7 @@
       <script src="{{ asset('css/moment/min/moment-with-locales.min.js') }}"></script>
       <script src="{{ asset('css/moment-timezone/builds/moment-timezone-with-data.min.js') }}"></script>
       <script src="{{asset('web/js/feather.min.js')}}"></script>
-      <script src="{{asset('web/js/app.js')}}"></script> 
+      <script src="{{asset('web/js/app.js')}}"></script>
 
       <script src="{{asset('web/js/tiny-slider.js')}}"></script>
       <script src="{{ asset('css/flatpickr/dist/flatpickr.min.js') }}"></script>
@@ -1263,7 +1263,7 @@
 
                 selector.waitMe(config);
 
-            }else{ 
+            }else{
                 selector.waitMe({
                     effect: 'facebook',
                     //color: '#000',
@@ -1293,7 +1293,7 @@
                 msg=err.responseJSON.msg;
             }
 
-            return msg; 
+            return msg;
         }
 
         function ajax_form(form, cllback=null, config={spinner: true}){
@@ -1308,7 +1308,7 @@
             }
 
             $(form).ajaxSubmit({
-                success:function(res){ 
+                success:function(res){
                     wait_me($(form), 'hide');
 
                     if(res.msg){
@@ -1320,8 +1320,8 @@
                             if(redirect) window.location.replace(redirect);
                             else if(typeof cllback=='function'){
                             cllback(form, res);
-                            } 
-                        }); 
+                            }
+                        });
                     }
 
                 //$.notify(res.msg, 'success');
@@ -1343,24 +1343,24 @@
 
             });
 
-        } //End of ajax form definition 
-       
+        } //End of ajax form definition
+
 
         $(document).ready(function() {
 
-            $('#email_form').on('submit', function(event){ 
+            $('#email_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){  
+                ajax_form(this, function(form, res){
                     nextStep(1);
                     $('#request_email').html(res.data.req_email);
-                    
+
                 // window.location.replace(res.data.redirect_url);
                 });
             });
 
-            $('#email_verification_form').on('submit', function(event){ 
+            $('#email_verification_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){  
+                ajax_form(this, function(form, res){
                     nextStep(2);
                     $('#request_email_step_3').html(res.data.req_email);
                     $("#request_email_hidden_3").val(res.data.req_email);
@@ -1369,20 +1369,20 @@
             });
 
 
-            $('#applicant_password_set_form').on('submit', function(event){ 
+            $('#applicant_password_set_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){  
+                ajax_form(this, function(form, res){
                     nextStep(3);
-                    $('#request_email_step_4').html(res.data.req_email); 
-                    $('#request_email_hidden_4').val(res.data.req_email); 
-                    $("#request_pw_hidden_4").val(res.data.req_pw); 
+                    $('#request_email_step_4').html(res.data.req_email);
+                    $('#request_email_hidden_4').val(res.data.req_email);
+                    $("#request_pw_hidden_4").val(res.data.req_pw);
                 });
             });
 
 
-            $('#onboard_applicant_form').on('submit', function(event){ 
+            $('#onboard_applicant_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){   
+                ajax_form(this, function(form, res){
                   window.location.href = res.data.redirect_url;
                 });
             });
@@ -1540,7 +1540,7 @@
         });
 
         $(".birth_date").flatpickr({
-            dateFormat: 'd-m-Y', 
+            dateFormat: 'd-m-Y',
         });
 
 
