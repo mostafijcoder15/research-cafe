@@ -513,11 +513,12 @@
     }
     .custom_popup .inner{
         position: relative;
+        min-height: 31rem;
     }
     .custom_popup .inner .cancel_btn{
         position: absolute;
-        right: -1.5rem;
-        top: -1rem;
+        right: 0.25rem;
+        top: .75rem;
         border-radius: 50%;
         padding: 0;
         font-size: .7rem;
@@ -786,7 +787,7 @@
                                 </div>
                             </div>
                             <div class="col-md-4">
-                                <button type="button" class="btn gen_btn mt-3 call_custom_pop">Reserve a Seat</button>
+                                <a href="{{ url('reserve-a-seat') }}" type="button" class="btn gen_btn mt-3">Reserve a Seat</a>
                             </div>
                         </div>
                     </div>
@@ -1457,131 +1458,11 @@
     </div>
 </div>
 
-<style>
-    .custom_popup .inner .box_top{
-        border-bottom: 1px solid #afaad652;
-        padding: 2rem;
-    }
-    .custom_popup .inner .box_top .title{
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        line-height: 1.25;
-    }
-    .custom_popup .inner .box_top .icon_text{
-        font-weight: 400;
-    }
-    .custom_popup .inner .box_top .icon_text .fi{
-        position: relative;
-        top: .1rem;
-        margin-right: .5rem;
-    }
-    .custom_popup .inner .left_box{
-        padding: 2rem;
-    }
-    .custom_popup .inner .left_box .limit_box{
-        border: 1px solid #2f55d4;
-        border-radius: .375rem;
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #585757;
-    }
-    .custom_popup .inner .left_box .limit_box table{
-        margin-bottom: 0;
-    }
-    .custom_popup .inner .left_box .limit_box table tr:last-child td{
-        border-bottom: none;
-    }
-    .custom_popup .inner .left_box .limit_box table tr td{
-        padding: 0.75rem 1rem;
-    }
-    .custom_popup .inner .box_bottom{
-        border-top: 1px solid #afaad652;
-        padding: 2rem;
-    }
-    .custom_popup .inner .right_box{
-        background: #afaad626;
-        padding: 2rem 1rem;
-        height: 100%;
-    }
-    .custom_popup .inner .right_box table tr td{
-        padding: 0.75rem 0;
-    }
-    .custom_popup .inner .right_box table tr:last-child td{
-        border-bottom: none;
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-    }
-    .custom_popup .inner .right_box .title{
-        font-weight: 600;
-        font-size: .8rem;
-        margin-bottom: 1rem;
-    }
-</style>
 <div class="custom_popup" id="reserveSeat">
     <div class="inner">
         <div class="row">
-            <div class="col-md-8">
-                <div class="box_top">
-                    <div class="title">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</div>
-                    <div class="icon_text mb-1">
-                        <i class="fi fi-rr-calendar-clock"></i>
-                        13 Feb 2025 - 10.00am to 5.00pm
-                    </div>
-                    <div class="icon_text">
-                        <i class="fi fi-rr-fee-receipt"></i>
-                        £50
-                    </div>
-                </div>
-                <div class="left_box">
-                    <div class="limit_box">
-                        <table class="table">
-                            <tbody>
-                                <tr>
-                                    <td>General Admission</td>
-                                    <td>1</td>
-                                </tr>
-                                <tr>
-                                    <td>Free</td>
-                                    <td>-</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="light_text mt-3">Details</div>
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam laboriosam non itaque ipsam culpa dolore.
-                </div>
-                <div class="box_bottom">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <span class="simpl_bdg">Few tickets left</span>
-                        </div>
-                        <div class="col-md-6 text-end">
-                            <button type="button" class="btn gen_btn">Register</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="right_box">
-                    <div class="title">Order Summary</div>
-                    <table class="table">
-                        <tbody>
-                            <tr>
-                                <td>1 x General Admission</td>
-                                <td>£0.00</td>
-                            </tr>
-                            <tr>
-                                <td>Total</td>
-                                <td>£0.00</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="col-md-12">
+                <h5>Popup here</h5>
             </div>
         </div>
         <button type="button" class="btn gen_btn_cl cancel_btn">

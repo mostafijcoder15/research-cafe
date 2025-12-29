@@ -95,6 +95,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.moderator');
     }
 
+    public function researchReserveSeat(){ 
+        return view('research_cafe.reserve_a_seat');
+    }
+
     public function cafeLogout(){
         Auth::guard('researchcafe')->logout();
         request()->session()->invalidate();
