@@ -119,6 +119,12 @@
                             </a>
                         </li> --}}
                         <li class="list-inline-item mb-0">
+                            <a href="{{ url('registered-member-list') }}" class="{{ request()->is(['registered-member-list']) ? 'current' : '' }}">
+                                <i class="fi fi-rr-member-list"></i>
+                                Manage Members
+                            </a>
+                        </li>
+                        <li class="list-inline-item mb-0">
                             <a href="{{ url('moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Moderator
@@ -358,9 +364,13 @@
         <div class="mod_dash">
             Moderator Dashboard
         </div>
+        @elseif (Request::is('registered-member-list'))
+        <div class="mod_dash">
+            Manage Members
+        </div>
         @else
         <div class="membership_no">
-            Membership Number: &nbsp;<strong>2600 0005 01</strong>
+            Membership Number: &nbsp;<strong>2600-0005-01</strong>
         </div>
         @endif
 

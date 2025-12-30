@@ -91,6 +91,12 @@ Route::get('moderator',
 Route::get('reserve-a-seat',
         [App\Http\Controllers\ResearchCafeController::class,'researchReserveSeat'])
         ->name('cafe-reserve-a-seat');
+Route::get('registered-member-list',
+        [App\Http\Controllers\ResearchCafeController::class,'researchRegisteredMemberList'])
+        ->name('cafe-registered-member-list');
+Route::get('member-profile',
+        [App\Http\Controllers\ResearchCafeController::class,'researchMemberProfile'])
+        ->name('cafe-member-profile');
 
 // Research Cafe
 Route::group(['prefix'=>'cafe'], function(){
