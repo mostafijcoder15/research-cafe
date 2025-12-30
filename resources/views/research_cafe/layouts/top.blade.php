@@ -208,6 +208,10 @@
             float: right;
             margin-top: 2.5rem;
             margin-right: .25rem;
+            font-size: 1rem;
+        }
+        #topnav .membership_no strong {
+            font-weight: 800;
         }
         #topnav .mod_dash {
             color: #fff;

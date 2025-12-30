@@ -360,7 +360,7 @@
         </div>
         @else
         <div class="membership_no">
-            Membership Number: &nbsp;<strong>XXXX XXXX XXXX XX</strong>
+            Membership Number: &nbsp;<strong>2600 0005 01</strong>
         </div>
         @endif
 

@@ -245,6 +245,9 @@
         background: #ddd2db;
         right: 2rem;
     }
+    .details_page .details_top .speaker{
+        align-self: end;
+    }
     
 </style>
 @endpush
@@ -267,7 +270,6 @@
                     <div class="row">
                         <div class="col-md-8">
                             <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div>
-                            <div class="light_text">Description</div>
                             <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</p>
                             <div class="light_text mt-3">Event Details</div>
                             <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt nihil aliquam deserunt ut dolore quidem id est neque, voluptatum maiores amet facilis repellendus totam porro eius architecto ea eveniet libero veniam quaerat nostrum cumque error doloremque repellat. Quod veniam optio corrupti, voluptate molestias facere, recusandae veritatis obcaecati laboriosam, dolore ipsum!</p>
@@ -275,7 +277,7 @@
                                 <div class="col-md-6">
                                     <span class="icon_line d-block mb-1">
                                         <i class="fi fi-rr-shield-trust me-1"></i>
-                                        <span>Taught in:</span> English, Bangla
+                                        <span>Language:</span> English, Bangla
                                     </span>
                                     <span class="icon_line d-block">
                                         <i class="fi fi-rr-shield-trust me-1"></i>
@@ -298,14 +300,14 @@
                         </div>
                         <div class="col-md-4 speaker">
                             {{-- <div class="main_line">Offered By</div> --}}
-                            <div class="flex_item host">
+                            <div class="flex_item host mb-0">
                                 <div class="left">
                                     <div class="host_logo">
                                         <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
                                     </div>
                                 </div>
                                 <div class="right">
-                                    <span class="light_text">Offered By </span>
+                                    <span class="light_text">Event By </span>
                                     <span class="bold_text d-block">Research Admission</span>
                                 </div>
                             </div>
