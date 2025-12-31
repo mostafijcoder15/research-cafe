@@ -13,8 +13,8 @@
     }
 
     .line_tbl .consultant_bdg{
-        background: #edd1ae8c;
-        color: #835924;
+        background: #ddd2db;
+        color: #973d86;
     }
     .line_tbl .ambassador_bdg{
         background: #a5c1f56b;

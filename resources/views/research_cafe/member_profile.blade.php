@@ -24,28 +24,36 @@
         line-height: 1.25;
     }
     .profile_top .flex_box .right .consultant_bdg{
-        background: #edd1ae8c;
-        color: #835924;
+        background: #ddd2db;
+        color: #973d86;
     }
     .profile_top .email{
         font-size: 1rem;
         font-weight: 600;
         color: #585757;
     }
-    .profile_information .info_box{
-        padding: .75rem;
-        background: #afaad626;
-        border-radius: 0.375rem;
+    .profile_information .white_box table{
+        width: 100%;
     }
-    .profile_information .info_box .bold_line{
-        font-weight: 500;
-        font-size: 1rem;
-        color: #585757;
+    .profile_information .white_box table tr td{
+        /* border-bottom: 1px solid #afaad62e; */
+        padding: 0.25rem 0;
     }
-    .profile_information .info_box img{
-        width: 1.5rem;
-        margin-right: .5rem;
-        border-radius: .25rem;
+    .profile_information .white_box table tr:last-child td{
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .profile_information .white_box table tr td:first-child{
+        color: #737578;
+        font-size: .85rem;
+        width: 11rem;
+    }
+    .profile_information .white_box hr {
+        background-color: #afaad6;
+        margin: 1.75rem 0 1.25rem;
+    }
+    .profile_information .white_box{
+        min-height: 21.5rem;
     }
 </style>
 @endpush
@@ -71,47 +79,92 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-3">
                             <div class="email">arahman@gmail.com</div>
                             <span class="light_text">Last Login : 30 Dec 2024 1:11 AM</span>
                             <br>
                             <span class="light_text">From : Bangladesh</span>
                         </div>
+                        <div class="col-md-3">
+                            <span class="light_text">Date of Birth : 13 Dec 2015</span>
+                            <br>
+                            <span class="light_text">Nationality : Bangladeshi</span>
+                            <br>
+                            <span class="light_text">Gender : Male</span>
+                        </div>
                     </div>
                 </div>
-                <div class="white_box profile_information mt-4">
-                    <h6 class="white_box_title">
-                        <i class="fi fi-rr-square-info"></i>
-                        Membership Information
-                    </h6>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="info_box">
-                                <div class="light_text">Membership Number</div>
-                                <div class="bold_line">2503-1006-01</div>
-                            </div>
+                <div class="row profile_information mt-4">
+                    <div class="col-md-6">
+                        <div class="white_box">
+                            <h6 class="white_box_title">
+                                <i class="fi fi-rr-school"></i>
+                                Institute currently associated with
+                            </h6>
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td>Name</td>
+                                        <td>Nutinghum University</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Location</td>
+                                        <td>United Kingdom</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Current Status</td>
+                                        <td>PhD Applicant</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Highest Academic Level</td>
+                                        <td>Masters</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <hr>
+                            <div class="light_text">Purpose of Joining</div>
+                            <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, ad?</div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="info_box">
-                                <div class="light_text">University</div>
-                                <div class="bold_line">
-                                    <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" data-tooltip="Bangladesh" alt="Flag">
-                                    Dhaka University
+                    </div>
+                    <div class="col-md-6">
+                        <div class="white_box">
+                            <h6 class="white_box_title">
+                                <i class="fi fi-rr-membership-vip"></i>
+                                Membership Details
+                            </h6>
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td>Joining Date</td>
+                                        <td>13 Dec 2020</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Membership Type</td>
+                                        <td>Basic</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <hr>
+                            <div class="row mb-3">
+                                <div class="col-md-10">
+                                    Are you member of Research Admission?
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mt-4">
-                            <div class="info_box">
-                                <div class="light_text">User Type</div>
-                                <div class="bold_line">Postdoctoral Researcher</div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mt-4">
-                            <div class="info_box">
-                                <div class="light_text">Moderator</div>
-                                <div class="bold_line">
+                                <div class="col-md-2 text-end">
                                     <span class="simpl_bdg green_bdg">Yes</span>
                                 </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-10">
+                                    Are you consultant of Research Admission?
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <span class="simpl_bdg red_bdg">No</span>
+                                </div>
+                            </div>
+                            <hr>
+                            <div>
+                                <div class="light_text">Moderator</div>
+                                <span class="simpl_bdg green_bdg">Yes</span>
                             </div>
                         </div>
                     </div>
