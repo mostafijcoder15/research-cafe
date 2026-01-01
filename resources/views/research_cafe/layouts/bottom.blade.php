@@ -23,16 +23,42 @@
 <script>
     $(document).ready(function () {
         $(".my_profile_toggle_part").hide();
+
         $(".my_profile_toggle").click(function () {
-            $(".my_profile_toggle_part").slideToggle(300);
-            // Toggle blur class on body
-            $(".blur_profile").toggleClass("blur_active");
+            const $panel = $(".my_profile_toggle_part");
+            const $btn = $(this);
+
+            $panel.slideToggle(300, function () {
+                // after animation completes
+                if ($panel.is(":visible")) {
+                    $btn.addClass("current");
+                    $(".blur_profile").addClass("blur_active");
+                } else {
+                    $btn.removeClass("current");
+                    $(".blur_profile").removeClass("blur_active");
+                }
+            });
         });
+
         $(".my_profile_toggle_close").click(function () {
             $(".my_profile_toggle_part").slideUp(300);
+            $(".my_profile_toggle").removeClass("current");
             $(".blur_profile").removeClass("blur_active");
         });
     });
+
+    // $(document).ready(function () {
+    //     $(".my_profile_toggle_part").hide();
+    //     $(".my_profile_toggle").click(function () {
+    //         $(".my_profile_toggle_part").slideToggle(300);
+    //         // Toggle blur class on body
+    //         $(".blur_profile").toggleClass("blur_active");
+    //     });
+    //     $(".my_profile_toggle_close").click(function () {
+    //         $(".my_profile_toggle_part").slideUp(300);
+    //         $(".blur_profile").removeClass("blur_active");
+    //     });
+    // });
 </script>
 
 {{-- For Custom Tooltip --}}
