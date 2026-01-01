@@ -65,9 +65,12 @@
         color: #f57629;
     }
     .event_box .description, .event_box .bottom{
-        border-top: 1px solid #afaad62e;
+        border-top: 1px solid #d5cece82;
         padding-top: .5rem;
         margin-top: .75rem;
+    }
+    .event_box .bottom{
+        border-top: 1px solid #c1b8b882;
     }
     .event_box .description .col_right_div{
         float: right;
@@ -95,7 +98,7 @@
         width: calc(100% - 2rem);
     }
     .event_box .item .left .fi{
-        background: #afaad626;
+        background: #e7e0e7;
         font-size: .85rem;
         width: 1.75rem;
         height: 1.75rem;
@@ -137,6 +140,7 @@
     }
     .event_box{
         position: relative;
+        background: linear-gradient(180deg, #fafafe 30%, #ddd2db 70%);
     }
     .event_box .type_bdg{
         position: absolute;
@@ -148,7 +152,7 @@
         right: 1.5rem;
     }
     .event_list{
-        height: 12.35rem;
+        height: 12.75rem;
     }
     .event_list .flex_item {
         border: none;

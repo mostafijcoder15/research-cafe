@@ -125,7 +125,7 @@
                             </a>
                         </li>
                         <li class="list-inline-item mb-0">
-                            <a href="{{ url('moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service']) ? 'current' : '' }}">
+                            <a href="{{ url('moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Moderator
                             </a>
@@ -368,6 +368,10 @@
         <div class="mod_dash">
             Manage Members
         </div>
+        @elseif (Request::is('member-profile'))
+        <div class="mod_dash">
+            Member Profile
+        </div>
         @else
         <div class="membership_no">
             Membership Number: &nbsp;<strong>2600-0005-01</strong>
@@ -392,11 +396,11 @@
         <div id="navigation">
             <!-- Navigation Menu-->
             <ul class="navigation-menu nav-light">
-                @if (Request::is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service']))
+                @if (Request::is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course']))
                 <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Back to Dashboard</a></li>
-                <li><a href="{{ url('manage-event') }}" class="sub-menu-item">Manage Event</a></li>
-                <li><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
-                <li><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
+                <li class="{{ request()->is(['create-event']) ? 'active' : '' }}"><a href="{{ url('manage-event') }}" class="sub-menu-item">Manage Event</a></li>
+                <li class="{{ request()->is(['create-workshop']) ? 'active' : '' }}"><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
+                <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                 <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
                 @else
                 <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Dashboard</a></li>

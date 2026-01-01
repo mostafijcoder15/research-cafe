@@ -11,6 +11,8 @@
 <script src="{{asset('web/js/feather.min.js')}}"></script>
 <!-- Main Js -->
 <script src="{{asset('web/js/plugins.init.js')}}"></script><!--Note: All init js like tiny slider, counter, countdown, maintenance, lightbox, gallery, swiper slider, aos animation etc.-->
+<script src="{{ asset('css/flatpickr/dist/flatpickr.min.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="{{asset('web/js/app.js')}}"></script><!--Note: All important javascript like page loader, menu, sticky menu, menu-toggler, one page menu etc. -->
 <script>
     document.querySelectorAll('.tagline .dropdown-toggle').forEach(function(drop){

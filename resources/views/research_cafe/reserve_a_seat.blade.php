@@ -42,7 +42,7 @@
         padding: 2rem;
     }
     .reserve_a_seat .left_box .limit_box{
-        border: 1px solid #2f55d4;
+        border: 1px solid #afaad652;
         border-radius: .375rem;
         line-height: 1.25;
         font-size: .9rem;
@@ -237,7 +237,12 @@
                                 </div>
                             </div>
                             <div class="left_box">
-                                <div class="limit_box">
+                                <div class="light_text">Details</div>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam laboriosam non itaque ipsam culpa dolore.
+                                <div class="light_text mt-3">User Details</div>
+                                <div class="user_name">John Philip</div>
+                                <div>johnphilip@gmail.com</div>
+                                <div class="limit_box mt-4">
                                     <table class="table">
                                         <tbody>
                                             <tr>
@@ -267,6 +272,7 @@
                                         </span>
                                     </div>
                                     <div class="col-md-6 text-end">
+                                        <a href="{{ url('event-details-new') }}" type="button" class="btn gen_btn_cl">Cancel</a>
                                         <button type="button" class="btn gen_btn step_1_btn">Register</button>
                                     </div>
                                 </div>
@@ -319,76 +325,6 @@
                                     </div>
                                 </div>
                                 <div class="action_btn step_2_back back_btn" data-tooltip="Back">
-                                    <a href="javascript:void()">
-                                        <i class="fi fi-rr-arrow-left"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="left_box">
-                                <div class="light_text">Details</div>
-                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam laboriosam non itaque ipsam culpa dolore.
-                                <div class="light_text mt-4">User Details</div>
-                                <div class="user_name">John Philip</div>
-                                <div>johnphilip@gmail.com</div>
-                            </div>
-                            <div class="box_bottom">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        
-                                    </div>
-                                    <div class="col-md-6 text-end">
-                                        <button type="button" class="btn gen_btn step_2_btn">Register</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="right_box">
-                                <img src="{{ asset('/web/images/ra-cafe-logo.png') }}" class="l-light mb-4" height="30" alt="">
-                                <div class="title">Order Summary</div>
-                                <table class="table">
-                                    <tbody>
-                                        <tr>
-                                            <td>1 x Registration Fee</td>
-                                            <td>£0.00</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Total</td>
-                                            <td>£0.00</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row step_3">
-                        <div class="col-md-8">
-                            <div class="box_top">
-                                <div class="title">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="icon_text mb-1">
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Feb 2025 - 10.00am to 5.00pm
-                                        </div>
-                                        <div class="icon_text mb-1">
-                                            <i class="fi fi-rr-video-camera-alt"></i>
-                                            Online
-                                        </div>
-                                        {{-- <div class="icon_text mb-1">
-                                            <i class="fi fi-rr-marker"></i>
-                                            In Person
-                                        </div> --}}
-                                        <div class="icon_text">
-                                            <i class="fi fi-rr-fee-receipt"></i>
-                                            £50
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 text-end">
-                                        <span class="simpl_bdg type_bdg">Event</span>
-                                    </div>
-                                </div>
-                                <div class="action_btn step_3_back back_btn" data-tooltip="Back">
                                     <a href="javascript:void()">
                                         <i class="fi fi-rr-arrow-left"></i>
                                     </a>
@@ -482,7 +418,8 @@
                                         
                                     </div>
                                     <div class="col-md-6 text-end">
-                                        <button type="button" class="btn gen_btn step_3_btn">Register</button>
+                                        <a href="{{ url('event-details-new') }}" type="button" class="btn gen_btn_cl">Cancel</a>
+                                        <button type="button" class="btn gen_btn step_2_btn">Register</button>
                                     </div>
                                 </div>
                             </div>
@@ -545,23 +482,14 @@
 
     $(document).ready(function(){
 
-        $('.step_2, .step_3').hide();
+        $('.step_2').hide();
 
         function showStep(step) {
-            $('.step_1, .step_2, .step_3').stop(true, true).hide();
+            $('.step_1, .step_2').stop(true, true).hide();
             $(step).fadeIn(300);
         }
 
         $('.step_1_btn').on('click', function () {
-            showStep('.step_2');
-        });
-
-        $('.step_2_btn').on('click', function () {
-            showStep('.step_3');
-        });
-        
-        // BACK buttons
-        $('.step_3_back').on('click', function () {
             showStep('.step_2');
         });
 

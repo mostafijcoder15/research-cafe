@@ -97,6 +97,15 @@ Route::get('registered-member-list',
 Route::get('member-profile',
         [App\Http\Controllers\ResearchCafeController::class,'researchMemberProfile'])
         ->name('cafe-member-profile');
+Route::get('create-event',
+        [App\Http\Controllers\ResearchCafeController::class,'researchCreateEvent'])
+        ->name('cafe-create-event');
+Route::get('create-workshop',
+        [App\Http\Controllers\ResearchCafeController::class,'researchCreateWorkshop'])
+        ->name('cafe-create-workshop');
+Route::get('create-course',
+        [App\Http\Controllers\ResearchCafeController::class,'researchCreateCourse'])
+        ->name('cafe-create-course');
 
 // Research Cafe
 Route::group(['prefix'=>'cafe'], function(){

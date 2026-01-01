@@ -18,11 +18,16 @@
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-10">
                 <h6 class="page_title">
                     <i class="fi fi-rr-calendar-image"></i>
                     Manage Workshop
                 </h6>
+            </div>
+            <div class="col-md-2 text-end">
+                <a href="{{ ('create-workshop') }}" type="button" class="btn gen_btn">Create New Workshop</a>
+            </div>
+            <div class="col-md-12">
                 <div class="no_info_box">No Workshop available</div>
             </div>
         </div>

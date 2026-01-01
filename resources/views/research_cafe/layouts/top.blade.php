@@ -20,6 +20,12 @@
     <!-- Main Css -->
     <link href="{{ asset('web/css/style.css') }}" rel="stylesheet" type="text/css" id="theme-opt" />
     <link href="{{ asset('web/css/colors/default.css') }}" rel="stylesheet" id="color-opt">
+
+    <link href="{{ asset('css/flatpickr/dist/flatpickr.min.css') }}" rel="stylesheet" type="text/css">
+    <!--Select 2 add-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -440,6 +446,21 @@
             margin-right: 0.5rem;
             top: .075rem;
             position: relative;
+        }
+        .form-control{
+            font-size: .8rem;
+            line-height: 16px;
+        }
+        .form-control:focus{
+            border-color: #afaad6 !important;
+        }
+        .form-control:disabled {
+            background-color: #f3f2f9;
+        }
+        .form-label {
+            font-size: .75rem;
+            font-weight: 500;
+            display: block;
         }
         /* Custom Tooltip */
         .tooltip-popup {
