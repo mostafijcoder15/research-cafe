@@ -184,6 +184,37 @@
         color: inherit;
         background-color: #e5e4f2;
     }
+    #append_speaker .speaker_div{
+        background: #afaad626;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    #append_speaker .speaker_div .remove_speaker_div .fi{
+        font-size: 0.6rem;
+    }
+    .speaker_list .item{
+        border: 1px solid #afaad62e;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        margin-bottom: 0.75rem;
+    }
+    .speaker_list .item .table>:not(caption)>*>* {
+        border-bottom: none;
+        padding: 0;
+        align-content: space-evenly;
+    }
+    .speaker_list .item .table tr td:nth-child(1) {
+        width: 25%;
+    }
+    .speaker_list .item .table tr td:nth-child(2) {
+        width: 15%;
+    }
+    .speaker_list .item .table tr td:nth-child(3) {
+        width: 25%;
+    }
+    .speaker_list .item .table tr td:nth-child(4) {
+        width: 25%;
+    }
 </style>
 @endpush
 @section('content')
@@ -294,7 +325,96 @@
                                     </div>                          
                                 </div>
                             </div>
-                            <div class="row" id="append_speaker"></div>
+                            <div class="row">
+                                <div class="col-md-12" id="append_speaker">
+
+                                </div>
+                                <div class="col-md-12 mt-3">
+                                    <div class="speaker_list">
+                                        <div class="item">
+                                            <table class="table mb-0">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            Jemi Anderson
+                                                        </td>
+                                                        <td>
+                                                            Professor
+                                                        </td>
+                                                        <td>
+                                                            University of Nottingham
+                                                        </td>
+                                                        <td>
+                                                            United Kingdom
+                                                        </td>
+                                                        <td>
+                                                            <div class="action_btn ms-auto">
+                                                                <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                    <i class="fi fi-rr-trash"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="item">
+                                            <table class="table mb-0">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            John Doe
+                                                        </td>
+                                                        <td>
+                                                            Consultant
+                                                        </td>
+                                                        <td>
+                                                            Aston University
+                                                        </td>
+                                                        <td>
+                                                            United Kingdom
+                                                        </td>
+                                                        <td>
+                                                            <div class="action_btn ms-auto">
+                                                                <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                    <i class="fi fi-rr-trash"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="item">
+                                            <table class="table mb-0">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            Jemi Anderson
+                                                        </td>
+                                                        <td>
+                                                            Professor
+                                                        </td>
+                                                        <td>
+                                                            University of Nottingham
+                                                        </td>
+                                                        <td>
+                                                            United Kingdom
+                                                        </td>
+                                                        <td>
+                                                            <div class="action_btn ms-auto">
+                                                                <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                    <i class="fi fi-rr-trash"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-4">
                             <div class="row">
@@ -402,7 +522,12 @@
                                 </div>
                                 <div class="col-md-12 form-group mb-3">
                                     <label class="form-label" for="currency">Add Currency</label>
-                                    <input type="text" name="currency" class="form-control" placeholder="Add Currency">
+                                    <select name="level" class="form-control" id="">
+                                        <option value="" selected disabled>Select one</option>
+                                        <option value="">$</option>
+                                        <option value="">£</option>
+                                        <option value="">€</option>
+                                    </select>
                                 </div>
                                 <div class="col-md-12 form-group mb-3">
                                     <label class="form-label" for="certificate_completion">Certificate of Completion</label>
@@ -435,15 +560,27 @@
                                 <div class="col-md-12 form-group mb-3 mt-2"> 
                                     <h6 class="white_box_title mb-0">
                                         <i class="fi fi-rr-target-audience"></i>
-                                        Need Audience
+                                        Audience
                                     </h6>
                                     <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
                                     <select class="form-control select2-multiple" multiple="multiple">
-                                        <option value="one">Opt one</option>
-                                        <option value="two">Opt two</option>
-                                        <option value="three">Opt three</option>
-                                        <option value="four">Opt four</option>
-                                        <option value="five">Opt five</option>
+                                        <option value="one">Student</option>
+                                        <option value="two">PhD Applicant</option>
+                                        <option value="three">PhD Candidate</option>
+                                        <option value="four">Post Doctoral Researcher</option>
+                                        <option value="five">Academic Faculty</option>
+                                        <option value="five">Research Professional</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12 form-group mb-3 mt-2"> 
+                                    <label class="form-label" for="aud_country">Audience Country</label>
+                                    <select class="form-control select2-multiple" multiple="multiple">
+                                        <option value="one">Bangladesh</option>
+                                        <option value="two">United Kingdom</option>
+                                        <option value="three">Finland</option>
+                                        <option value="four">Spain</option>
+                                        <option value="five">Germany</option>
+                                        <option value="five">Switzerland</option>
                                     </select>
                                 </div>
                             </div>
@@ -596,18 +733,18 @@
         // Add new Speaker
         $(".add_more_speaker_div").on('click', function() {
         var html = `    
-            <div class="speaker_div col-md-12">
+            <div class="speaker_div mt-3">
                 <div class="row">
-                    <div class="col-md-3 mt-3">
+                    <div class="col-md-6 mb-3">
                         <input type="text" class="form-control" placeholder="Speaker Name" name="speaker_name">
                     </div>
-                    <div class="col-md-3 mt-3">
+                    <div class="col-md-6 mb-3">
                         <input type="text" class="form-control" placeholder="Speaker Designation" name="speaker_designation">
                     </div>
-                    <div class="col-md-3 mt-3">
+                    <div class="col-md-6 mb-3">
                         <input type="text" class="form-control" placeholder="Speaker University" name="speaker_university">
                     </div>
-                    <div class="col-md-2 mt-3">
+                    <div class="col-md-6 mb-3">
                         <select name="speaker_country" class="form-control" id="">
                             <option value="" selected disabled>Select one</option>
                             <option value="">Opt one</option>
@@ -615,12 +752,11 @@
                             <option value="">Opt three</option>
                         </select>
                     </div>
-                    <div class="col-md-1 mb-2 mt-3">
-                        <div class="action_btn remove_speaker_div mx-auto">
-                            <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                <i class="fi fi-rr-trash"></i>
-                            </a>
-                        </div>
+                    <div class="col-md-12 text-end">
+                        <button type="button" class="btn gen_btn_cl remove_speaker_div">
+                            <i class="fi fi-rr-cross"></i>    
+                        </button>
+                        <button class="btn gen_btn" type="button">Save</button>
                     </div>
                 </div> 
             </div>

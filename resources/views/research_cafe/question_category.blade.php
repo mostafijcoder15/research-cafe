@@ -255,10 +255,29 @@
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
+                                <div class="main_line mb-1 mt-3">Asked by</div>
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <div class="user_img">
+                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <span class="bold_text d-block">Jemi Anderson</span>
+                                            </div>
+                                            <div class="col-md-6 text-end">
+                                                <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            </div>
+                                        </div>
+                                        <span class="light_text">Professor, University of Nottingham</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
-                                    <div class="main_line mb-1">Added by</div>
+                                    {{-- <div class="main_line mb-1">Added by</div>
                                     <div class="flex_item">
                                         <div class="left">
                                             <div class="user_img">
@@ -276,8 +295,8 @@
                                             </div>
                                             <span class="light_text">Professor, University of Nottingham</span>
                                         </div>
-                                    </div>
-                                    <div class="main_line mb-1 mt-3">Edited an answer</div>
+                                    </div> --}}
+                                    <div class="main_line mb-1">Edited by</div>
                                     <div class="flex_item">
                                         <div class="left">
                                             <div class="user_img">
@@ -308,29 +327,29 @@
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
+                                <div class="main_line mb-1 mt-3">Asked by</div>
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <div class="user_img">
+                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <span class="bold_text d-block">Jemi Anderson</span>
+                                            </div>
+                                            <div class="col-md-6 text-end">
+                                                <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            </div>
+                                        </div>
+                                        <span class="light_text">Professor, University of Nottingham</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
-                                    <div class="main_line mb-1">Added by</div>
-                                    <div class="flex_item">
-                                        <div class="left">
-                                            <div class="user_img">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                            </div>
-                                        </div>
-                                        <div class="right">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <span class="bold_text d-block">Jemi Anderson</span>
-                                                </div>
-                                                <div class="col-md-6 text-end">
-                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                                </div>
-                                            </div>
-                                            <span class="light_text">Professor, University of Nottingham</span>
-                                        </div>
-                                    </div>
-                                    <div class="main_line mb-1 mt-3">Edited an answer</div>
+                                    <div class="main_line mb-1">Edited by</div>
                                     <div class="flex_item">
                                         <div class="left">
                                             <div class="user_img">
@@ -361,29 +380,29 @@
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
+                                <div class="main_line mb-1 mt-3">Asked by</div>
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <div class="user_img">
+                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <span class="bold_text d-block">Jemi Anderson</span>
+                                            </div>
+                                            <div class="col-md-6 text-end">
+                                                <span class="light_text">13 Dec 2025, 4:45 PM</span>
+                                            </div>
+                                        </div>
+                                        <span class="light_text">Professor, University of Nottingham</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
-                                    <div class="main_line mb-1">Added by</div>
-                                    <div class="flex_item">
-                                        <div class="left">
-                                            <div class="user_img">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                            </div>
-                                        </div>
-                                        <div class="right">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <span class="bold_text d-block">Jemi Anderson</span>
-                                                </div>
-                                                <div class="col-md-6 text-end">
-                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                                </div>
-                                            </div>
-                                            <span class="light_text">Professor, University of Nottingham</span>
-                                        </div>
-                                    </div>
-                                    <div class="main_line mb-1 mt-3">Edited an answer</div>
+                                    <div class="main_line mb-1">Edited by</div>
                                     <div class="flex_item">
                                         <div class="left">
                                             <div class="user_img">

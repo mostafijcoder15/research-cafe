@@ -539,6 +539,38 @@
         color: #372580;
         background: #fff;
     }
+    .msg_box{
+        background: #ffd70082;
+        border-radius: .375rem;
+        padding: .75rem 1rem;
+        display: flex;
+        width: 100%;
+        margin-bottom: 1.5rem;
+        gap: 0.85rem;
+        margin-top: -1.5rem;
+    }
+    .msg_box .left .fi-rr-hand-wave {
+        display: inline-block;
+        transform-origin: 70% 70%;
+        animation: wave-hand 1.6s infinite;
+        font-size: 1.5rem;
+        color: #c3a400;
+        top: .35rem;
+        position: relative;
+    }
+    @keyframes wave-hand {
+        0% { transform: rotate(0deg); }
+        10% { transform: rotate(14deg); }
+        20% { transform: rotate(-8deg); }
+        30% { transform: rotate(14deg); }
+        40% { transform: rotate(-4deg); }
+        50% { transform: rotate(10deg); }
+        60% { transform: rotate(0deg); }
+        100% { transform: rotate(0deg); }
+    }
+    .msg_box .right .main_line {
+        font-weight: 400;
+    }
 </style>
 @endpush
 @section('content')
@@ -546,6 +578,15 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12 mb-4">
+                <div class="msg_box">
+                    <div class="left">
+                        <i class="fi fi-rr-hand-wave"></i>
+                    </div>
+                    <div class="right">
+                        <span class="main_line">Welcome to Research Cafe !</span>
+                        <span class="light_text d-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, atque.</span>
+                    </div>
+                </div>
                 <div class="white_box top_flex_menu_box">
                     <div class="row">
                         <div class="col-md-3">
