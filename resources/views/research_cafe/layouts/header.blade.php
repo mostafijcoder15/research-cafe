@@ -501,7 +501,16 @@
                                     </div>
                                     <div class="col-md-12 form-group mb-3">
                                         <label class="form-label" for="joining_purpose">Purpose of Joining</label>
-                                        <textarea name="joining_purpose" class="form-control" id="" rows="2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa, nemo!</textarea>
+                                        <div class="radio_box">
+                                            <label>
+                                                <input type="radio" name="joining_purpose" checked/>
+                                                <span>Lorem one</span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="joining_purpose"/>
+                                                <span>Lorem two</span>
+                                            </label>
+                                        </div>
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_institute_box_close">
