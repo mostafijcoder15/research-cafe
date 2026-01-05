@@ -12,7 +12,7 @@ class ResearchCafeController extends Controller
 {
     public function __construct()
     {
-         //$this->middleware('researchcafe');
+        $this->middleware('researchcafe');
     }
 
     public function researchCafeProfile(){  

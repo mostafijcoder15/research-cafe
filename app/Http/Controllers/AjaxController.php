@@ -313,10 +313,10 @@ class AjaxController extends Controller
             $request_email = $req->email;
             $from = 'notification@researchadmission.com';
 
-            // Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
-            //     $message->from($from);
-            //     $message->to($request_email)->subject('Your One-Time Verification Code');
-            // });
+            Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
+                $message->from($from);
+                $message->to($request_email)->subject('Your One-Time Verification Code');
+            });
 
             return response()->json([
                 'msg'=>'Please check your email. We have sent you a verification code your email address.',
@@ -349,6 +349,29 @@ class AjaxController extends Controller
                 $errors=$validator->errors()->all();
                 return response(['msg'=>$errors[0]], 422);
             }
+
+            //  // Active OTP exists check
+            // $activeOtp = EmailVerificationOtp::where('email', $email)
+            //     ->where('user_type', 'new_supervisor')
+            //     ->where('expires_at', '>', now())
+            //     ->first();
+
+            // if ($activeOtp) {
+            //     return response([
+            //         'msg' => 'OTP already sent. Please wait before requesting again.'
+            //     ], 429);
+            // }
+
+            // // ⏱ Hourly limit (max 3)
+            // $hourlyCount = EmailVerificationOtp::where('email', $email)
+            //     ->where('created_at', '>=', now()->subHour())
+            //     ->count();
+
+            // if ($hourlyCount >= 2) {
+            //     return response([
+            //         'msg' => 'Too many OTP requests. Try again after 1 hour.'
+            //     ], 429);
+            // }
 
             $otp = $req->otp1 . $req->otp2 . $req->otp3 . $req->otp4 . $req->otp5;
 
@@ -599,7 +622,7 @@ class AjaxController extends Controller
             ];
 
             // university required only for level 1,3,5
-            if (in_array($req->current_level, [1, 3, 5])) {
+            if (in_array($req->current_level, [1, 3, 4, 5, 6])) {
                 $rules['university'] = 'required|string|max:50';
             }
 
@@ -628,10 +651,11 @@ class AjaxController extends Controller
             $cafeData->gender = $req->gender;
             $cafeData->present_location = $req->current_location;
             $cafeData->university  = $req->university;
-            $cafeData->academic_level = $req->height_academic_level;
+            $cafeData->institute_country  = $req->institute_country;
+            $cafeData->height_academic_level = $req->height_academic_level;
             //$cafeData->is_academic = $req->is_academic;
             $cafeData->is_research_professional = $req->is_research_professional;
-            $cafeData->membership_number = membershipNumber($req->height_academic_level, $req->is_academic, $req->is_research_professional);
+            $cafeData->membership_number = membershipNumber($req->current_level, null);
             $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
             $cafeData->save();
 

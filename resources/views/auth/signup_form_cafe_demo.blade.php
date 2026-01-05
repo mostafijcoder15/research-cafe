@@ -1194,6 +1194,13 @@
 
                     <input type="text" class="form-control d-none" name="university" id="university" placeholder="Write the name of your institute" autocomplete="off">
 
+                    <select class="d-none" name="institute_country" id="institute_country">
+                        <option disabled="" selected="" value="">Country where your institute is located</option>
+                        @foreach($countries as $country)
+                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                        @endforeach
+                    </select>
+
                     <select class="height_academic_level" name="height_academic_level" id="academic_level">
                         <option selected disabled>Select your highest academic level</option>
                         <option value="00">Below Undergraduate</option>
@@ -1249,9 +1256,23 @@
                             </div>
                             <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To gain research skills for a non-academic career.</label>
                         </div>
-                        <div style="display: flex; text-align:center;" id="others">
+                        <div class="d-none" style="display: flex; text-align:center;" id="advance_freelancing_work">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="7" style="width: 13px;opacity:1;"/>
+                                <div class="state p-danger-o"></div>
+                            </div>
+                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To advance my research skills for freelancing work.</label>
+                        </div>
+                        <div class="d-none" style="display: flex; text-align:center;" id="career_growth">
+                            <div class="pretty p-default p-curve p-thick">
+                                <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="8" style="width: 13px;opacity:1;"/>
+                                <div class="state p-danger-o"></div>
+                            </div>
+                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To gain research skills for my career growth.</label>
+                        </div>
+                        <div style="display: flex; text-align:center;" id="others">
+                            <div class="pretty p-default p-curve p-thick">
+                                <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="9" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
                             <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">Others - Pls write the reason</label>
@@ -1575,8 +1596,9 @@
                     $('#dob_6').val(res.data.dob);
                     $('#gender_6').val(res.data.gender);
 
-                    if(res.data.current_level == 1){
-                        $("#university").removeClass('d-none');
+                    if(res.data.current_level == 1){ // Student
+                        $("#university").removeClass('d-none').attr('placeholder', 'Name of your institute'); 
+                        $("#institute_country").removeClass('d-none');
                         $("#joining_purpose_cafe").removeClass('d-none');
                         $("#advance_research_skill").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
@@ -1590,7 +1612,8 @@
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
                     }else if(res.data.current_level == 3){ // PhD student)
-                        $("#university").removeClass('d-none');
+                        $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with'); 
+                        $("#institute_country").removeClass('d-none');
                         $("#PhD_Journey").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
@@ -1598,10 +1621,30 @@
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
                     }else if(res.data.current_level == 5){ // Academic
-                        $("#university").removeClass('d-none');
+                        $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
+                        $("#institute_country").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
+                    }else if(res.data.current_level == 4){ // Postdoctoral
+                        $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
+                        $("#institute_country").removeClass('d-none');
+                        $("#advance_freelancing_work").removeClass('d-none');
+                        $("#freelancing_work").addClass('d-none');
+                        $("#career_growth").removeClass('d-none');
+                        var academicSelect = $('#academic_level');
+                        var defaultOption = academicSelect.find('option:first');
+                        defaultOption.text('Your highest academic level');
+                    }else if(res.data.current_level == 6){ // professional
+                        $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
+                        $("#institute_country").removeClass('d-none');
+                        $("#insights_and_guidance").removeClass('d-none');
+                        $("#advance_freelancing_work").removeClass('d-none');
+                        $("#freelancing_work").addClass('d-none');
+                        $("#career_growth").removeClass('d-none');
+                        var academicSelect = $('#academic_level');
+                        var defaultOption = academicSelect.find('option:first');
+                        defaultOption.text('Your highest academic level');
                     }
                 });
             });
@@ -1609,9 +1652,9 @@
 
             $('#onboard_cafe_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){
-                  //window.location.href = res.data.redirect_url;
+                ajax_form(this, function(form, res){   
                   window.location.href = "https://researchadmission.com/login";
+                //   window.location.href = "http://research_applicant.test/login";
                 });
             });
 

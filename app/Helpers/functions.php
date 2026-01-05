@@ -481,7 +481,7 @@ if(!function_exists('tmp_aws_media')){
 
 
 
- function membershipNumber($selectedLevel, $isAcademic =NULL, $isProfessional =NULL){ 
+ function membershipNumberOLD($selectedLevel, $isAcademic =NULL, $isProfessional =NULL){ 
    
     $year = \Carbon\Carbon::now()->format('Y');
     $yearPrefix = substr($year, 2, 2); // Last two digits of the year  
@@ -504,6 +504,23 @@ if(!function_exists('tmp_aws_media')){
 
     $formattedSequence = str_pad($newSequence, 4, '0', STR_PAD_LEFT);
     $membershipNumber = "{$yearPrefix}{$selectedLevel}-{$formattedSequence}{$subType}";  
+
+    return $membershipNumber;
+}
+
+function membershipNumber($selectedLevel, $isProfessional =NULL){ 
+   
+    $year = \Carbon\Carbon::now()->format('Y');
+    $yearPrefix = substr($year, 2, 2); // Last two digits of the year   
+    
+    $totalMemberships = DB::table('research_cafes')
+		->whereNotNull('membership_number')
+		->count();  
+    
+    $newSequence = 000 + $totalMemberships + 1; 
+
+    $formattedSequence = str_pad($newSequence, 4, '0', STR_PAD_LEFT);
+    $membershipNumber = "{$yearPrefix}0{$selectedLevel}-{$formattedSequence}";  
 
     return $membershipNumber;
 }

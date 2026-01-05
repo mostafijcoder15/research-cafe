@@ -23,6 +23,7 @@ class ResearchCafe extends Authenticatable
         'nationality',
         'gender',
         'university',
+        'institute_country',
         'height_academic_level',
         'present_location',
         'is_academic',
