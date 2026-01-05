@@ -81,8 +81,8 @@ class ResearchCafLoginController extends Controller
                 $cafeUser->last_logged_at = now();
                 $cafeUser->update();
 
-                // return redirect('http://cafe.test/dashboard');
-                return redirect('https://researchadmission.com/cafe/dashboard');
+                return redirect('http://research-cafe.test/cafe/dashboard');
+                // return redirect('https://researchadmission.com/cafe/dashboard');
 
             }
         }

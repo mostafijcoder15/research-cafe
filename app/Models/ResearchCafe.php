@@ -41,7 +41,15 @@ class ResearchCafe extends Authenticatable
         'password', 'remember_token',
     ];
 
-    public function get_country(){
+    public function country(){
         return $this->belongsTo('App\Country', 'nationality');
+    }
+
+    public function presentLocation(){
+        return $this->belongsTo('App\Country', 'present_location');
+    }
+
+    public function instituteCountry(){
+        return $this->belongsTo('App\Country', 'institute_country');
     }
 }
