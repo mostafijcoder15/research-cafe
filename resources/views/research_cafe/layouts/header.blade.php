@@ -106,7 +106,7 @@
                 <div class="col-6">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item mb-0">
-                            <span class="hi_user">Hello John Doe</span>
+                            <span class="hi_user">{{ $cafeProfile->first_name }} {{ $cafeProfile->last_name }}</span>
                         </li>
                     </ul>
                 </div><!--end col-->
@@ -214,31 +214,31 @@
                             <tbody>
                                 <tr>
                                     <td>Name</td>
-                                    <td>John Doe</td>
+                                    <td>{{ $cafeProfile->first_name }} {{ $cafeProfile->last_name }}</td>
                                 </tr>
                                 <tr>
                                     <td>Date of Birth</td>
-                                    <td>13 Dec 2015</td>
+                                    <td>{{ dDate($cafeProfile->dob) }}</td>
                                 </tr>
                                 <tr>
                                     <td>Nationality</td>
-                                    <td>Bangladeshi</td>
+                                    <td>{{ optional($cafeProfile->country)->name ?? ''}}</td>
                                 </tr>
                                 <tr>
                                     <td>Gender</td>
-                                    <td>Male</td>
+                                    <td>{{ $cafeProfile->gender =='male' ? 'Male' : 'Female' }}</td>
                                 </tr>
                             </tbody>
                         </table>
                         <div class="my-3">
                             <div class="light_text">Present Location</div>
-                            <div>Bangladesh</div>
+                            <div>{{ optional($cafeProfile->presentLocation)->name ?? ''}}</div>
                         </div>
                         <hr>
                         <div class="row">
                             <div class="col-md-10">
                                 <div class="light_text">Email Address</div>
-                                <div>johndoe@gmail.com</div>
+                                <div>{{ $cafeProfile->email }}</div>
                             </div>
                             <div class="col-md-2">
                                 <div class="action_btn" data-tooltip="Edit">
@@ -271,26 +271,78 @@
                             <tbody>
                                 <tr>
                                     <td>Name</td>
-                                    <td>Nutinghum University</td>
+                                    <td>{{ $cafeProfile->university }}</td>
                                 </tr>
                                 <tr>
                                     <td>Location</td>
-                                    <td>United Kingdom</td>
+                                    <td>{{ optional($cafeProfile->instituteCountry)->name ?? ''}}</td>
                                 </tr>
                                 <tr>
                                     <td>Current Status</td>
-                                    <td>PhD Applicant</td>
+                                    <td>
+                                        @if($cafeProfile->current_level == 1)
+                                            Student (Undergraduate/Graduate)
+                                        @elseif($cafeProfile->current_level == 2)
+                                            PhD Applicant
+                                        @elseif($cafeProfile->current_level == 3)
+                                            PhD Student
+                                        @elseif($cafeProfile->current_level == 4)
+                                            Postdoctoral Researcher
+                                        @elseif($cafeProfile->current_level == 5)
+                                            Academic Faculty
+                                        @elseif($cafeProfile->current_level == 6)
+                                            Research Professional
+                                        @endif
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Highest Academic Level</td>
-                                    <td>Masters</td>
+                                    <td>
+                                        @if($cafeProfile->height_academic_level == 00)
+                                            Below Undergraduate
+                                        @elseif($cafeProfile->height_academic_level == 01)
+                                            Undergraduate
+                                        @elseif($cafeProfile->height_academic_level == 02)
+                                           PostGraduate
+                                        @elseif($cafeProfile->height_academic_level == 03)
+                                            PhD Student
+                                        @elseif($cafeProfile->height_academic_level == 04)
+                                            PhD Candidate
+                                        @elseif($cafeProfile->height_academic_level == 05)
+                                            Post PhD or Higher
+                                        @endif
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                         <hr>
                         <div>
                             <div class="light_text">Purpose of Joining</div>
-                            <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, ad?</div>
+                            <div>
+                                @php
+                                    $purposeTexts = [
+                                        1 => 'To advance research skill for my dissertation',
+                                        2 => 'To prepare for a PhD with insights and guidance',
+                                        3 => 'To learn research skills for freelancing work',
+                                        4 => 'To support my PhD Journey',
+                                        5 => 'To support my academic career as a teacher',
+                                        6 => 'To gain research skills for a non-academic career.',
+                                        7 => 'To advance my research skills for freelancing work.',
+                                        8 => 'To gain research skills for my career growth.',
+                                        9 => 'Others - Pls write the reason',
+                                    ];
+                                    $purposes = json_decode($cafeProfile->joining_purpose, true); 
+                                @endphp
+                                @if(!empty($purposes))
+                                    <ul class="list-disc pl-5">
+                                        @foreach($purposes as $purpose)
+                                            @if(isset($purposeTexts[$purpose]))
+                                                <li>{{ $purposeTexts[$purpose] }}</li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -304,7 +356,7 @@
                             <tbody>
                                 <tr>
                                     <td>Joining Date</td>
-                                    <td>13 Dec 2020</td>
+                                    <td>{{ dDate($cafeProfile->created_at) }}</td>
                                 </tr>
                                 <tr>
                                     <td>Membership Type</td>
