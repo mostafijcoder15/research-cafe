@@ -21,7 +21,41 @@
 </script> 
 
 <script>
+    
     $(document).ready(function () {
+
+        $(".dob").flatpickr({
+            dateFormat: 'd-m-Y',
+        });
+
+        $(".edit_email_box").hide();
+        $(".edit_email").click(function () {
+            $(".edit_email_box").slideToggle(300);
+        });
+        $(".edit_email_box_close").click(function () {
+            $(".edit_email_box").slideUp(300);
+        });
+
+        $(".edit_institute_box").hide();
+        $(".edit_institute").click(function () {
+            $(".institute_box").slideToggle(300);
+            $(".edit_institute_box").slideToggle(300);
+        });
+        $(".edit_institute_box_close").click(function () {
+            $(".edit_institute_box").slideUp(300);
+            $(".institute_box").slideToggle(300);
+        });
+
+        $(".edit_personal_box").hide();
+        $(".edit_personal").click(function () {
+            $(".personal_box").slideToggle(300);
+            $(".edit_personal_box").slideToggle(300);
+        });
+        $(".edit_personal_box_close").click(function () {
+            $(".edit_personal_box").slideUp(300);
+            $(".personal_box").slideToggle(300);
+        });
+
         $(".my_profile_toggle_part").hide();
 
         $(".my_profile_toggle").click(function () {

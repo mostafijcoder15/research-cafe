@@ -377,6 +377,9 @@
             background: #fff;
             color: #ffc107;
         }
+        .gen_btn_cl .fi {
+            font-size: 0.6rem;
+        }
         .simpl_bdg {
             background: #e5e4f2;
             border-radius: 0.25rem;

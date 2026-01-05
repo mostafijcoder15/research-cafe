@@ -95,6 +95,33 @@
         line-height: 32px;
     }
 
+    .my_profile_toggle_part .edit_email_box .otp_box {
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+    }
+    .my_profile_toggle_part .edit_email_box .otp_box .item input {
+        width: 2rem;
+        height: 2rem;
+        text-align: center;
+        font-size: .85rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .my_profile_toggle_part .edit_email_box .otp_box .item input:focus {
+        border-color: #afaad6;
+    }
+    .my_profile_toggle_part .edit_email_box .otp_box .item input::-webkit-outer-spin-button,
+    .my_profile_toggle_part .edit_email_box .otp_box .item input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    .my_profile_toggle_part .edit_email_box .otp_box .item input[type=number] {
+        -moz-appearance: textfield; /* Firefox */
+    }
+
 </style>
 
 <!-- Navbar STart -->
@@ -203,36 +230,85 @@
                                 </h6>
                             </div>
                             <div class="col-md-2">
-                                <div class="action_btn" data-tooltip="Edit">
+                                <div class="action_btn edit_personal" data-tooltip="Edit">
                                     <a href="javascript:void()">
                                         <i class="fi fi-rr-pencil"></i>
                                     </a>
                                 </div>
                             </div>
                         </div>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td>Name</td>
-                                    <td>{{ $cafeProfile->first_name }} {{ $cafeProfile->last_name }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Date of Birth</td>
-                                    <td>{{ dDate($cafeProfile->dob) }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Nationality</td>
-                                    <td>{{ optional($cafeProfile->country)->name ?? ''}}</td>
-                                </tr>
-                                <tr>
-                                    <td>Gender</td>
-                                    <td>{{ $cafeProfile->gender =='male' ? 'Male' : 'Female' }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div class="my-3">
-                            <div class="light_text">Present Location</div>
-                            <div>{{ optional($cafeProfile->presentLocation)->name ?? ''}}</div>
+                        <div class="personal_box">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td>Name</td>
+                                        <td>{{ $cafeProfile->first_name }} {{ $cafeProfile->last_name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Date of Birth</td>
+                                        <td>{{ dDate($cafeProfile->dob) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nationality</td>
+                                        <td>{{ optional($cafeProfile->country)->name ?? ''}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gender</td>
+                                        <td>{{ $cafeProfile->gender =='male' ? 'Male' : 'Female' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="my-3">
+                                <div class="light_text">Present Location</div>
+                                <div>{{ optional($cafeProfile->presentLocation)->name ?? ''}}</div>
+                            </div>
+                        </div>
+                        <div class="edit_personal_box">
+                            <form action="">
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="name">Name</label>
+                                        <input type="text" class="form-control" name="name" value="Helo Cafe" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="dob">Dafe of Birth</label>
+                                        <input type="text" class="form-control dob" name="dob" value="07 Dec 2016" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="nationality">Nationality</label>
+                                        <select name="nationality" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">Opt one</option>
+                                            <option value="">Opt two</option>
+                                            <option value="">Opt three</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="gender">Gender</label>
+                                        <select name="gender" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">Opt one</option>
+                                            <option value="">Opt two</option>
+                                            <option value="">Opt three</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="present_location">Present Location</label>
+                                        <select name="present_location" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">Opt one</option>
+                                            <option value="">Opt two</option>
+                                            <option value="">Opt three</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group text-end">
+                                        <button type="button" class="btn gen_btn_cl edit_personal_box_close">
+                                            <i class="fi fi-rr-cross"></i>    
+                                        </button>
+                                        <button type="button" class="btn gen_btn">Update</button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                         <hr>
                         <div class="row">
@@ -241,12 +317,55 @@
                                 <div>{{ $cafeProfile->email }}</div>
                             </div>
                             <div class="col-md-2">
-                                <div class="action_btn" data-tooltip="Edit">
+                                <div class="action_btn edit_email" data-tooltip="Edit">
                                     <a href="javascript:void()">
                                         <i class="fi fi-rr-pencil"></i>
                                     </a>
                                 </div>
                             </div>
+                        </div>
+                        <div class="edit_email_box mt-3">
+                            <form action="">
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="new_email">Write your new email</label>
+                                        <input type="text" class="form-control" name="new_email" placeholder="Write your new email" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-12 form-group text-end">
+                                        <button type="button" class="btn gen_btn_cl edit_email_box_close">
+                                            <i class="fi fi-rr-cross"></i>    
+                                        </button>
+                                        <button type="button" class="btn gen_btn">Update</button>
+                                    </div>
+                                </div>
+                            </form>
+                            <form action="">
+                                <div class="row mt-3">
+                                    <div class="col-md-8">
+                                        <label for="" class="form-label">We've sent a 5-digit OTP code to your email. Please check your inbox, enter the code below, and click the Confirm button to verify your email.</label>
+                                        <div class="otp_box">
+                                            <div class="item">
+                                                <input type="text" name="otp1" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                            </div>
+                                            <div class="item">
+                                                <input type="text" name="otp2" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                            </div>
+                                            <div class="item">
+                                                <input type="text" name="otp3" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                            </div>
+                                            <div class="item">
+                                                <input type="text" name="otp4" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                            </div>
+                                            <div class="item">
+                                                <input type="text" name="otp5" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <button class="btn gen_btn confirm_btn disabled">Confirm</button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -260,89 +379,138 @@
                                 </h6>
                             </div>
                             <div class="col-md-2">
-                                <div class="action_btn" data-tooltip="Edit">
+                                <div class="action_btn edit_institute" data-tooltip="Edit">
                                     <a href="javascript:void()">
                                         <i class="fi fi-rr-pencil"></i>
                                     </a>
                                 </div>
                             </div>
                         </div>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td>Name</td>
-                                    <td>{{ $cafeProfile->university }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Location</td>
-                                    <td>{{ optional($cafeProfile->instituteCountry)->name ?? ''}}</td>
-                                </tr>
-                                <tr>
-                                    <td>Current Status</td>
-                                    <td>
-                                        @if($cafeProfile->current_level == 1)
-                                            Student (Undergraduate/Graduate)
-                                        @elseif($cafeProfile->current_level == 2)
-                                            PhD Applicant
-                                        @elseif($cafeProfile->current_level == 3)
-                                            PhD Student
-                                        @elseif($cafeProfile->current_level == 4)
-                                            Postdoctoral Researcher
-                                        @elseif($cafeProfile->current_level == 5)
-                                            Academic Faculty
-                                        @elseif($cafeProfile->current_level == 6)
-                                            Research Professional
-                                        @endif
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Highest Academic Level</td>
-                                    <td>
-                                        @if($cafeProfile->height_academic_level == 00)
-                                            Below Undergraduate
-                                        @elseif($cafeProfile->height_academic_level == 01)
-                                            Undergraduate
-                                        @elseif($cafeProfile->height_academic_level == 02)
-                                           PostGraduate
-                                        @elseif($cafeProfile->height_academic_level == 03)
-                                            PhD Student
-                                        @elseif($cafeProfile->height_academic_level == 04)
-                                            PhD Candidate
-                                        @elseif($cafeProfile->height_academic_level == 05)
-                                            Post PhD or Higher
-                                        @endif
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <hr>
-                        <div>
-                            <div class="light_text">Purpose of Joining</div>
-                            <div>
-                                @php
-                                    $purposeTexts = [
-                                        1 => 'To advance research skill for my dissertation',
-                                        2 => 'To prepare for a PhD with insights and guidance',
-                                        3 => 'To learn research skills for freelancing work',
-                                        4 => 'To support my PhD Journey',
-                                        5 => 'To support my academic career as a teacher',
-                                        6 => 'To gain research skills for a non-academic career.',
-                                        7 => 'To advance my research skills for freelancing work.',
-                                        8 => 'To gain research skills for my career growth.',
-                                        9 => 'Others - Pls write the reason',
-                                    ];
-                                    $purposes = json_decode($cafeProfile->joining_purpose, true); 
-                                @endphp
-                                @if(!empty($purposes))
-                                    <ul class="list-disc pl-5">
-                                        @foreach($purposes as $purpose)
-                                            @if(isset($purposeTexts[$purpose]))
-                                                <li>{{ $purposeTexts[$purpose] }}</li>
+                        <div class="institute_box">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td>Name</td>
+                                        <td>{{ $cafeProfile->university }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Location</td>
+                                        <td>{{ optional($cafeProfile->instituteCountry)->name ?? ''}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Current Status</td>
+                                        <td>
+                                            @if($cafeProfile->current_level == 1)
+                                                Student (Undergraduate/Graduate)
+                                            @elseif($cafeProfile->current_level == 2)
+                                                PhD Applicant
+                                            @elseif($cafeProfile->current_level == 3)
+                                                PhD Student
+                                            @elseif($cafeProfile->current_level == 4)
+                                                Postdoctoral Researcher
+                                            @elseif($cafeProfile->current_level == 5)
+                                                Academic Faculty
+                                            @elseif($cafeProfile->current_level == 6)
+                                                Research Professional
                                             @endif
-                                        @endforeach
-                                    </ul>
-                                @endif
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Highest Academic Level</td>
+                                        <td>
+                                            @if($cafeProfile->height_academic_level == 00)
+                                                Below Undergraduate
+                                            @elseif($cafeProfile->height_academic_level == 01)
+                                                Undergraduate
+                                            @elseif($cafeProfile->height_academic_level == 02)
+                                               PostGraduate
+                                            @elseif($cafeProfile->height_academic_level == 03)
+                                                PhD Student
+                                            @elseif($cafeProfile->height_academic_level == 04)
+                                                PhD Candidate
+                                            @elseif($cafeProfile->height_academic_level == 05)
+                                                Post PhD or Higher
+                                            @endif
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <hr>
+                            <div>
+                                <div class="light_text">Purpose of Joining</div>
+                                <div>
+                                    @php
+                                        $purposeTexts = [
+                                            1 => 'To advance research skill for my dissertation',
+                                            2 => 'To prepare for a PhD with insights and guidance',
+                                            3 => 'To learn research skills for freelancing work',
+                                            4 => 'To support my PhD Journey',
+                                            5 => 'To support my academic career as a teacher',
+                                            6 => 'To gain research skills for a non-academic career.',
+                                            7 => 'To advance my research skills for freelancing work.',
+                                            8 => 'To gain research skills for my career growth.',
+                                            9 => 'Others - Pls write the reason',
+                                        ];
+                                        $purposes = json_decode($cafeProfile->joining_purpose, true); 
+                                    @endphp
+                                    @if(!empty($purposes))
+                                        <ul class="list-disc pl-5">
+                                            @foreach($purposes as $purpose)
+                                                @if(isset($purposeTexts[$purpose]))
+                                                    <li>{{ $purposeTexts[$purpose] }}</li>
+                                                @endif
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </div>
                             </div>
+                        </div>
+                        <div class="edit_institute_box">
+                            <form action="">
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="institute_name">Name</label>
+                                        <input type="text" class="form-control" name="institute_name" value="Notinghum University" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="location">Location</label>
+                                        <select name="location" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">Opt one</option>
+                                            <option value="">Opt two</option>
+                                            <option value="">Opt three</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="current_status">Current Status</label>
+                                        <select name="current_status" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">Opt one</option>
+                                            <option value="">Opt two</option>
+                                            <option value="">Opt three</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="highest_level">Highest Academic Level</label>
+                                        <select name="highest_level" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">Opt one</option>
+                                            <option value="">Opt two</option>
+                                            <option value="">Opt three</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="joining_purpose">Purpose of Joining</label>
+                                        <textarea name="joining_purpose" class="form-control" id="" rows="2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa, nemo!</textarea>
+                                    </div>
+                                    <div class="col-md-12 form-group text-end">
+                                        <button type="button" class="btn gen_btn_cl edit_institute_box_close">
+                                            <i class="fi fi-rr-cross"></i>    
+                                        </button>
+                                        <button type="button" class="btn gen_btn">Update</button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -518,3 +686,4 @@
     </div><!--end container-->
 </header><!--end header-->
 <!-- Navbar End -->
+
