@@ -540,7 +540,7 @@
         background: #fff;
     }
     .msg_box{
-        background: #ffd70082;
+        background: #afaad659;
         border-radius: .375rem;
         padding: .75rem 1rem;
         display: flex;
@@ -554,7 +554,7 @@
         transform-origin: 70% 70%;
         animation: wave-hand 1.6s infinite;
         font-size: 1.5rem;
-        color: #c3a400;
+        color: #50519e;
         top: .35rem;
         position: relative;
     }
@@ -569,7 +569,8 @@
         100% { transform: rotate(0deg); }
     }
     .msg_box .right .main_line {
-        font-weight: 400;
+        font-weight: 500;
+        color: #50519e;
     }
 </style>
 @endpush
@@ -584,7 +585,7 @@
                     </div>
                     <div class="right">
                         <span class="main_line">Welcome to Research Cafe !</span>
-                        <span class="light_text d-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, atque.</span>
+                        <span class="d-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, atque.</span>
                     </div>
                 </div>
                 <div class="white_box top_flex_menu_box">
