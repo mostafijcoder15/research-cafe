@@ -1241,11 +1241,11 @@
                     </select>
 
                     <select class="height_academic_level d-none" name="height_academic_level" id="academic_level_2">
-                        <option selected disabled>Select your highest academic level</option>
-                        <option value="00">Degree</option>
-                        <option value="01">Bachelor</option>
-                        <option value="02">Masters</option>
-                        <option value="04">MPhil</option> 
+                        <option selected disabled>Select your highest academic level</option> 
+                        <option value="06">Degree</option>
+                        <option value="07">Bachelor</option>
+                        <option value="08">Masters</option>
+                        <option value="09">MPhil</option>  
                     </select>
 
                     <div class="col-md-12 mt-2" id="joining_purpose_cafe">

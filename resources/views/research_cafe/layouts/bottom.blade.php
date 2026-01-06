@@ -10,14 +10,148 @@
 <!-- Icons -->
 <script src="{{asset('web/js/feather.min.js')}}"></script>
 <!-- Main Js -->
+
+ <script src="{{ asset('css/jquery-form/dist/jquery.form.min.js') }}"></script>
+<script src="{{ asset('css/noty/lib/noty.min.js') }}"></script> 
+<script src="{{ asset('css/wait-me/waitMe.min.js')}}"></script> 
 <script src="{{asset('web/js/plugins.init.js')}}"></script><!--Note: All init js like tiny slider, counter, countdown, maintenance, lightbox, gallery, swiper slider, aos animation etc.-->
 <script src="{{ asset('css/flatpickr/dist/flatpickr.min.js') }}"></script>
+<script src="{{asset('web/css/sweetalert/sweetalert.min.js')}}"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="{{asset('web/js/app.js')}}"></script><!--Note: All important javascript like page loader, menu, sticky menu, menu-toggler, one page menu etc. -->
 <script>
     document.querySelectorAll('.tagline .dropdown-toggle').forEach(function(drop){
         drop.removeAttribute('data-bs-toggle');
     });
+
+    function fetch_sub_content(selector, url, args=null){
+
+        var config={
+        spinner: true
+        }
+
+        if(typeof args=='object'){
+        config=Object.assign(config, args);
+        }
+
+        if(config.spinner){
+
+        $(selector).waitMe({
+            effect: 'facebook',
+            text: 'Please! Wait ...'
+        }); 
+    }
+
+    $(selector).load(url, null, function(){
+    $(selector).waitMe('hide');
+    if(typeof args=='function') args();
+    });
+
+    }
+
+    function wait_me(selector, config=null){
+
+        if(config){
+
+            selector.waitMe(config);
+
+        }else{
+
+            selector.waitMe({
+                effect: 'facebook',
+                //color: '#000',
+                text: 'Please! Wait ...'
+            });
+        }
+    }
+
+    function pop_up_msg(msg='No message specified', type='success', callback=null){ 
+        new Noty({
+        theme:'sunset',
+        text: msg,
+        type: type,
+        timeout:1500,
+        callbacks:{
+            afterClose: callback
+        }
+        }).show(); 
+    }
+
+    function err_msg(err){
+
+        var msg="Request failed to process, try again later.";
+
+        if(err.responseJSON && err.responseJSON.msg){
+        msg=err.responseJSON.msg;
+        }
+
+        return msg;
+
+    }
+
+    function pop_up_error_msg(msg='No message specified', type='error', callback=null){ 
+        new Noty({
+        theme:'sunset',
+        text: msg,
+        type: type,
+        timeout:1500,
+        callbacks:{
+            afterClose: callback
+        }
+        }).show(); 
+    }
+
+    function ajax_form(form, cllback=null, config={spinner: true}){
+
+        $('.btn-submit').prop('disabled', true);
+            var redirect=$(form).data('redirect');
+
+            if(typeof config=='object'){
+
+             if(config.spinner) wait_me($(form));
+
+            }
+
+        $(form).ajaxSubmit({
+        success:function(res){
+
+            wait_me($(form), 'hide');
+
+            if(res.msg){
+
+            pop_up_msg(res.msg, 'success', function(){
+
+                $('.btn-submit').prop('disabled', false);
+
+                if(redirect) window.location.replace(redirect);
+                else if(typeof cllback=='function'){
+                cllback(form, res);
+                }
+
+            });
+
+            }
+
+            //$.notify(res.msg, 'success');
+        },
+        error:function(res){
+
+            wait_me($(form), 'hide');
+
+            var msg="Request failed to process, try again later.";
+
+            if(res.responseJSON && res.responseJSON.msg){
+            msg=res.responseJSON.msg;
+            }
+
+            pop_up_msg(msg, 'error');
+            $('.btn-submit').prop('disabled', false);
+
+        }
+
+        });
+
+        } //End of ajax form definition
 </script> 
 
 <script>
@@ -93,6 +227,19 @@
     //         $(".blur_profile").removeClass("blur_active");
     //     });
     // });
+    
+</script>
+
+<script>
+    $(document).ready(function() {
+        $('.personal_information_update_form').on('submit', function(event){
+            event.preventDefault();
+            ajax_form(this, function(form, res){
+                window.location.reload();
+                 
+            });
+        });
+    });
 </script>
 
 {{-- For Custom Tooltip --}}
