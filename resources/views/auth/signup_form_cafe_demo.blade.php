@@ -906,10 +906,10 @@
                     </div>
                 </div>
 
-                {{-- <div class="user_info">
+                <div class="user_info">
                     <span class="light_text">User Type: </span>
-                    <span class="bold">Café Members</span>
-                </div> --}}
+                    <span class="bold" id="user_type_2"></span>
+                </div>
 
                 <div class="email_line mb-0">
                     <span id="request_email_step_2"></span>
@@ -956,6 +956,10 @@
                         <h5 class="mb-0">Sign up and join the community</h5>
                     </div>
                 </div>
+                <div class="user_info">
+                    <span class="light_text">User Type: </span>
+                    <span class="bold" id="user_type_3"></span>
+                </div>
                 <form id="existing_email_address_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_existing_account'])}}">
                     {{ csrf_field() }}
                     <div class="check_existing">
@@ -999,6 +1003,11 @@
                     </div>
                 </div>
 
+                <div class="user_info">
+                    <span class="light_text">User Type: </span>
+                    <span class="bold" id="user_type"></span>
+                </div>
+
                 <div class="email_line">
                     <span id="request_email_step"></span>
                 </div>
@@ -1027,12 +1036,12 @@
                         <span class="light_text">Be part of Research Café</span>
                         <h5 class="mb-0">Sign up and join the community</h5>
                     </div>
-                </div>
+                </div> 
 
-                {{-- <div class="user_info">
+                <div class="user_info">
                     <span class="light_text">User Type: </span>
-                    <span class="bold">Café Members</span>
-                </div> --}}
+                    <span class="bold" id="user_type_4"></span>
+                </div>
 
                 <div class="email_line">
                     <span id="request_email_step_4"></span>
@@ -1044,17 +1053,7 @@
                     <input type="hidden" id="request_email_hidden_4" name="email" value="">
                     <input type="hidden" id="current_level_4" name="current_level" value="">
                     <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="off">
-                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off">
-                    {{-- <div class="password_instruction">
-                        <ul>
-                            <li class="text-success"><i class="fi fi-rr-octagon-check"></i>Minimum 8 characters</li>
-                            <li class="text-success"><i class="fi fi-rr-octagon-check"></i>At least one special character (e.g. !, @, #, $ etc)</li>
-                            <li class="text-danger"><i class="fi fi-rr-octagon-check"></i>At least one uppercase letter (A-Z)</li>
-                            <li><i class="fi fi-rr-octagon-check"></i>At least one lowercase letter (a-z)</li>
-                            <li><i class="fi fi-rr-octagon-check"></i>At least one number (0-9)</li>
-                        </ul>
-                    </div> --}}
-
+                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off"> 
                     <div class="row mb-4 d-none" id="sugg_div">
                         <span>
                             <span class="text-success character-success">
@@ -1129,10 +1128,10 @@
                     </div>
                 </div>
 
-                {{-- <div class="user_info">
+                <div class="user_info">
                     <span class="light_text">User Type: </span>
-                    <span class="bold">Café Members</span>
-                </div> --}}
+                    <span class="bold" id="user_type_5"></span>
+                </div>
 
                 <div class="email_line">
                      <span id="request_email_step_5"></span>
@@ -1196,12 +1195,13 @@
                     </div>
                 </div>
 
-                {{-- <div class="user_info">
+                <div class="user_info">
                     <span class="light_text">User Type: </span>
-                    <span class="bold">Café Members</span> <br>
+                    <span class="bold" id="user_type_6"></span> <br>
                     <span class="light_text">User Name: </span>
-                    <span class="bold">Test Cafe</span>
-                </div> --}}
+                    <span class="bold" id="user_name_6_1"></span>
+                    <span class="bold" id="user_name_6_2"></span>
+                </div>
 
                 <div class="email_line">
                      <span id="request_email_step_6"></span>
@@ -1319,13 +1319,9 @@
                             <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">Others - Pls write the reason</label>
                         </div>
                     </div>
-                     <textarea class="form-control d-none mt-1"
-                        rows="3"
-                        name="others_joining_purpose_reaseons"
-                        id="others_reaseons"
-                        placeholder="Write the reason"
-                        autocomplete="off">
-                    </textarea>
+
+                    <input type="text" class="form-control d-none mt-2" name="others_joining_purpose_reaseons" id="others_reaseons" placeholder="Write the reason" autocomplete="off" maxlength="30">
+                      
                     <button class="login_button my-3">Complete</button>
                 </form>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
@@ -1537,6 +1533,20 @@
                     if(res.data.already_exists == 'no'){
                         nextStep(1);
                         $("#request_email_step_2").html(res.data.req_email);
+
+                        var levelMap = {
+                            1: 'Student (Undergraduate/Graduate)',
+                            2: 'PhD Applicant',
+                            3: 'PhD Student',
+                            4: 'Postdoctoral Researcher',
+                            5: 'Academic Faculty',
+                            6: 'Research Professional'
+                        };
+
+                        $('#user_type_2').html(
+                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        );
+
                         $('#current_level_2').val(res.data.current_level);
                     }else{
                         $("#step1").addClass('d-none');
@@ -1558,45 +1568,85 @@
                     $('#request_email_step_4').html(res.data.req_email);
                     $("#request_email_hidden_4").val(res.data.req_email);
                     $('#current_level_4').val(res.data.current_level);
-                // window.location.replace(res.data.redirect_url);
+                    var levelMap = {
+                        1: 'Student (Undergraduate/Graduate)',
+                        2: 'PhD Applicant',
+                        3: 'PhD Student',
+                        4: 'Postdoctoral Researcher',
+                        5: 'Academic Faculty',
+                        6: 'Research Professional'
+                    };
+
+                    $('#user_type_4').html(
+                        levelMap[res.data.current_level] ?? 'Unknown User Type'
+                    );
+               
                 });
             });
 
 
             $('#password_set_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){
-                   // $("#step2").addClass('d-none');
+                ajax_form(this, function(form, res){ 
                     nextStep(5);
                     $('#request_email_step_5').html(res.data.req_email);
                     $('#request_email_hidden_5').val(res.data.req_email);
                     $("#request_pw_hidden_5").val(res.data.req_pw);
                     $('#current_level_5').val(res.data.current_level);
+                    var levelMap = {
+                        1: 'Student (Undergraduate/Graduate)',
+                        2: 'PhD Applicant',
+                        3: 'PhD Student',
+                        4: 'Postdoctoral Researcher',
+                        5: 'Academic Faculty',
+                        6: 'Research Professional'
+                    };
+
+                    $('#user_type_5').html(
+                        levelMap[res.data.current_level] ?? 'Unknown User Type'
+                    );
                 });
             });
 
             $('#existing_email_address_form').on('submit', function(event){
                 event.preventDefault();
                 ajax_form(this, function(form, res){
-                    if(res.data.already_exists == 'yes'){
-                       // $("#step3").addClass('d-none');
+                    if(res.data.already_exists == 'yes'){ 
                         nextStep(3);
                         $('#request_email_step').html(res.data.req_email);
                         $('#request_email_hidden').val(res.data.req_email);
                         $('#request_email_step_v2').html(res.data.req_email);
-                        $('#current_level').val(res.data.current_level);
-                        // $('#given_name').val(res.data.first_name);
-                        // $('#family_name').val(res.data.last_name);
-                        // $('#birth_date').val(res.data.dob);
-                        // $('#nationality').val(res.data.nationality).trigger('change');
-                        // $('#current_location').val(res.data.current_location).trigger('change');
-                        // $('input[name="gender"][value="' + res.data.gender + '"]').prop('checked', true);
+                        $('#current_level').val(res.data.current_level); 
+                        var levelMap = {
+                            1: 'Student (Undergraduate/Graduate)',
+                            2: 'PhD Applicant',
+                            3: 'PhD Student',
+                            4: 'Postdoctoral Researcher',
+                            5: 'Academic Faculty',
+                            6: 'Research Professional'
+                        };
+
+                        $('#user_type').html(
+                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        );
 
                     }else if(res.data.already_exists == 'no'){
                         $("#step3").addClass('d-none');
                         nextStep(1);
                         $("#request_email_step_2").html(res.data.req_email);
                         $('#current_level_2').val(res.data.current_level);
+                        var levelMap = {
+                            1: 'Student (Undergraduate/Graduate)',
+                            2: 'PhD Applicant',
+                            3: 'PhD Student',
+                            4: 'Postdoctoral Researcher',
+                            5: 'Academic Faculty',
+                            6: 'Research Professional'
+                        };
+
+                        $('#user_type_2').html(
+                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        );
                     }
                 });
             });
@@ -1617,11 +1667,35 @@
                         $('#nationality').val(res.data.nationality).trigger('change');
                         $('#current_location').val(res.data.current_location).trigger('change');
                         $('input[name="gender"][value="' + res.data.gender + '"]').prop('checked', true);
+                        var levelMap = {
+                            1: 'Student (Undergraduate/Graduate)',
+                            2: 'PhD Applicant',
+                            3: 'PhD Student',
+                            4: 'Postdoctoral Researcher',
+                            5: 'Academic Faculty',
+                            6: 'Research Professional'
+                        };
+
+                        $('#user_type_5').html(
+                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        );
                     }else if(res.data.already_exists == 'no'){
                         goToStep(3);
                         $('#request_email_step_3').html(res.data.req_email);
                         $("#request_email_hidden_3").val(res.data.req_email);
                         $('#current_level_3').val(res.data.current_level);
+                        var levelMap = {
+                            1: 'Student (Undergraduate/Graduate)',
+                            2: 'PhD Applicant',
+                            3: 'PhD Student',
+                            4: 'Postdoctoral Researcher',
+                            5: 'Academic Faculty',
+                            6: 'Research Professional'
+                        };
+
+                        $('#user_type_3').html(
+                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        );
                     }
 
                 });
@@ -1638,11 +1712,26 @@
                     $("#request_pw_hidden_6").val(res.data.password);
                     $('#current_level_6').val(res.data.current_level);
                     $('#first_name_6').val(res.data.first_name);
+                    $('#user_name_6_1').html(res.data.first_name);
                     $('#last_name_6').val(res.data.last_name);
+                    $('#user_name_6_2').html(res.data.last_name);
                     $('#nationality_6').val(res.data.nationality);
                     $('#current_location_6').val(res.data.current_location);
                     $('#dob_6').val(res.data.dob);
                     $('#gender_6').val(res.data.gender);
+
+                    var levelMap = {
+                        1: 'Student (Undergraduate/Graduate)',
+                        2: 'PhD Applicant',
+                        3: 'PhD Student',
+                        4: 'Postdoctoral Researcher',
+                        5: 'Academic Faculty',
+                        6: 'Research Professional'
+                    };
+
+                    $('#user_type_6').html(
+                        levelMap[res.data.current_level] ?? 'Unknown User Type'
+                    );
 
                     if(res.data.current_level == 1){ // Student
                         $("#university").removeClass('d-none').attr('placeholder', 'Name of your institute'); 
@@ -1900,23 +1989,7 @@
             });
       </script>
 
-      <script>
-
-
-            // function nextStep(currentStep) {
-            //     // Hide current step
-            //     const current = document.getElementById('step' + currentStep);
-            //     if (current) {
-            //     current.classList.remove('active');
-            //     }
-
-            //     // Show next step
-            //     const next = document.getElementById('step' + (currentStep + 1));
-            //     if (next) {
-            //     next.classList.add('active');
-            //     }
-            // }
-
+      <script> 
 
             function goToStep(stepNumber) {
                 // Hide all steps
@@ -1944,45 +2017,10 @@
                 if (next) {
                     next.classList.add('active');
                 }
-            }
-
-
-
-
-
-
+            } 
       </script>
 
-      <script>
-        // let currentSlide = 0;
-        // const slides = document.querySelectorAll(".slide_item");
-        // const dots = document.querySelectorAll(".dot");
-
-        // function showSlide(index) {
-        //         slides[currentSlide].classList.remove("active");
-        //         dots[currentSlide].classList.remove("active");
-
-        //         currentSlide = index;
-        //         slides[currentSlide].classList.add("active");
-        //         dots[currentSlide].classList.add("active");
-        // }
-
-        // function nextSlide() {
-        //         let nextIndex = (currentSlide + 1) % slides.length;
-        //         showSlide(nextIndex);
-        // }
-
-        // let slideInterval = setInterval(nextSlide, 4000); // Auto-slide every 4 seconds
-
-        // // Manual control resets auto-slide timer
-        // dots.forEach((dot, index) => {
-        //         dot.addEventListener("click", () => {
-        //             clearInterval(slideInterval);
-        //             showSlide(index);
-        //             slideInterval = setInterval(nextSlide, 4000);
-        //         });
-        // });
-        </script>
+       
 
         {{-- For Custom Tooltip --}}
         <script>
