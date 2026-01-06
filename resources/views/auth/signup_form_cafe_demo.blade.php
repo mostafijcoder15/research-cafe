@@ -2,19 +2,19 @@
 <html lang="en">
    <head>
         <meta charset="utf-8" />
-        <title>Sign Up &bull; Research Admission</title>
+        <title>Registering as User Type &bull; Research Café</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
         <meta name="keywords" content="" />
         <!-- facebook tags -->
         <meta property="og:url" content="http://www.facebook.com/researchadmission" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Research Admission" />
+        <meta property="og:title" content="Research Café" />
         <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
         <!-- Linkedin tags -->
         <meta property="og:url" content="https://www.linkedin.com/company/researchadmission" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Research Admission" />
+        <meta property="og:title" content="Research Café" />
         <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
         <link rel="shortcut icon" href="{{asset('web/images/ra-square-logo.png') }}">
         <link href="{{ asset('web/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
@@ -1157,7 +1157,7 @@
                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                         @endforeach
                     </select>
-                    <button class="login_button my-3">Complete</button>
+                    <button class="login_button my-3">Next</button>
                 </form>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
             </div>
@@ -1201,7 +1201,7 @@
                         @endforeach
                     </select>
 
-                    <select class="height_academic_level" name="height_academic_level" id="academic_level">
+                    <select class="height_academic_level d-none" name="height_academic_level" id="academic_level">
                         <option selected disabled>Select your highest academic level</option>
                         <option value="00">Below Undergraduate</option>
                         <option value="01">Undergraduate</option>
@@ -1209,6 +1209,14 @@
                         <option value="04">PhD Student</option>
                         <option value="03">PhD Candidate</option>
                         <option value="05">Post PhD or Higher</option>
+                    </select>
+
+                    <select class="height_academic_level d-none" name="height_academic_level" id="academic_level_2">
+                        <option selected disabled>Select your highest academic level</option>
+                        <option value="00">Degree</option>
+                        <option value="01">Bachelor</option>
+                        <option value="02">Masters</option>
+                        <option value="04">MPhil</option> 
                     </select>
 
                     <div class="col-md-12 mt-2" id="joining_purpose_cafe">
@@ -1272,12 +1280,23 @@
                         </div>
                         <div style="display: flex; text-align:center;" id="others">
                             <div class="pretty p-default p-curve p-thick">
-                                <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="9" style="width: 13px;opacity:1;"/>
+                                <input type="checkbox" 
+                                    class="joining_purpose_cafe joining-purpose-others" 
+                                    name="joining_purpose[]" 
+                                    value="9" 
+                                    style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
                             <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">Others - Pls write the reason</label>
                         </div>
                     </div>
+                     <textarea class="form-control d-none mt-1"
+                        rows="3"
+                        name="others_joining_purpose_reaseons"
+                        id="others_reaseons"
+                        placeholder="Write the reason"
+                        autocomplete="off">
+                    </textarea>
                     <button class="login_button my-3">Complete</button>
                 </form>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
@@ -1602,12 +1621,14 @@
                         $("#joining_purpose_cafe").removeClass('d-none');
                         $("#advance_research_skill").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
+                        $("#academic_level_2").removeClass('d-none'); 
                         var academicSelect = $('#academic_level');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your current academic level');
                     }else if(res.data.current_level == 2){  // PhD Applicant
                         $("#PhD_Journey").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
+                        $("#academic_level").removeClass('d-none'); 
                         var academicSelect = $('#academic_level');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
@@ -1617,7 +1638,8 @@
                         $("#PhD_Journey").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
-                        var academicSelect = $('#academic_level');
+                        $("#academic_level_2").removeClass('d-none'); 
+                        var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
                     }else if(res.data.current_level == 5){ // Academic
@@ -1626,12 +1648,14 @@
                         $("#insights_and_guidance").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
+                        $("#academic_level").removeClass('d-none'); 
                     }else if(res.data.current_level == 4){ // Postdoctoral
                         $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
                         $("#advance_freelancing_work").removeClass('d-none');
                         $("#freelancing_work").addClass('d-none');
                         $("#career_growth").removeClass('d-none');
+                        $("#academic_level").removeClass('d-none'); 
                         var academicSelect = $('#academic_level');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
@@ -1642,11 +1666,22 @@
                         $("#advance_freelancing_work").removeClass('d-none');
                         $("#freelancing_work").addClass('d-none');
                         $("#career_growth").removeClass('d-none');
+                        $("#academic_level").removeClass('d-none'); 
                         var academicSelect = $('#academic_level');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
                     }
                 });
+            });
+
+            $(document).on('change', '.joining-purpose-others', function () {
+
+                if ($(this).is(':checked') && $(this).val() == 9) {
+                    $('#others_reaseons').removeClass('d-none').focus();
+                } else {
+                    $('#others_reaseons').addClass('d-none').val('');
+                }
+
             });
 
 
