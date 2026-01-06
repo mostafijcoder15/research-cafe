@@ -382,6 +382,13 @@
             margin-right: 0.5rem;
             font-size: .8rem;
         }
+        .full_body .order_left .user_info{
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .full_body .order_left .user_info .bold{
+            color: #372580;
+        }
         .full_body .order_left .otp_box {
             display: flex;
             gap: .5rem;
@@ -899,6 +906,11 @@
                     </div>
                 </div>
 
+                {{-- <div class="user_info">
+                    <span class="light_text">User Type: </span>
+                    <span class="bold">Café Members</span>
+                </div> --}}
+
                 <div class="email_line mb-0">
                     <span id="request_email_step_2"></span>
                 </div>
@@ -1017,6 +1029,11 @@
                     </div>
                 </div>
 
+                {{-- <div class="user_info">
+                    <span class="light_text">User Type: </span>
+                    <span class="bold">Café Members</span>
+                </div> --}}
+
                 <div class="email_line">
                     <span id="request_email_step_4"></span>
                 </div>
@@ -1112,11 +1129,16 @@
                     </div>
                 </div>
 
+                {{-- <div class="user_info">
+                    <span class="light_text">User Type: </span>
+                    <span class="bold">Café Members</span>
+                </div> --}}
+
                 <div class="email_line">
                      <span id="request_email_step_5"></span>
                 </div>
 
-                <p class="title_line">Provide below information to complete your account. Your email will never be shared with any.</p>
+                <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
                 <form id="cafe_information_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_personal_information'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_5" name="email" value="">
@@ -1174,11 +1196,18 @@
                     </div>
                 </div>
 
+                {{-- <div class="user_info">
+                    <span class="light_text">User Type: </span>
+                    <span class="bold">Café Members</span> <br>
+                    <span class="light_text">User Name: </span>
+                    <span class="bold">Test Cafe</span>
+                </div> --}}
+
                 <div class="email_line">
                      <span id="request_email_step_6"></span>
                 </div>
 
-                <p class="title_line">Provide below information to complete your account. Your email will never be shared with any.</p>
+                <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
                 <form id="onboard_cafe_form" method="POST" action="{{ route('ajax-post',['name'=>'onboard_cafe_signup'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_6" name="email" value="">
