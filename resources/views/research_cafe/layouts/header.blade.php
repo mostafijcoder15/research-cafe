@@ -264,48 +264,53 @@
                             </div>
                         </div>
                         <div class="edit_personal_box">
-                            <form action="">
+                            <form class="personal_information_update_form" method="POST" action="{{ route('ajax-post',['name'=>'personal_information_update'])}}">
+                                {{ csrf_field() }}
                                 <div class="row">
-                                    <div class="col-md-12 form-group mb-3">
-                                        <label class="form-label" for="name">Name</label>
-                                        <input type="text" class="form-control" name="name" value="Helo Cafe" autocomplete="off">
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="name">First Name</label>
+                                        <input type="text" class="form-control" name="first_name" value="{{ $cafeProfile->first_name }}" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="name">Last Name</label>
+                                        <input type="text" class="form-control" name="last_name" value="{{ $cafeProfile->last_name }}" autocomplete="off">
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="dob">Dafe of Birth</label>
-                                        <input type="text" class="form-control dob" name="dob" value="07 Dec 2016" autocomplete="off">
+                                        <input type="text" class="form-control dob" name="dob" value="{{ dDate($cafeProfile->dob) }}" autocomplete="off">
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="nationality">Nationality</label>
                                         <select name="nationality" class="form-control" id="">
                                             <option value="" selected disabled>Select one</option>
-                                            <option value="">Opt one</option>
-                                            <option value="">Opt two</option>
-                                            <option value="">Opt three</option>
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}" {{ $country->id == $cafeProfile->nationality ? 'selected' : ''}}>{{ $country->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="gender">Gender</label>
                                         <select name="gender" class="form-control" id="">
                                             <option value="" selected disabled>Select one</option>
-                                            <option value="">Opt one</option>
-                                            <option value="">Opt two</option>
-                                            <option value="">Opt three</option>
+                                            <option value="male" {{ $cafeProfile->gender == 'male' ? 'selected' : ''}}>Male</option>
+                                            <option value="female" {{ $cafeProfile->gender == 'female' ? 'selected' : ''}}>Female</option>
+                                            <option value="other" {{ $cafeProfile->gender == 'other' ? 'selected' : ''}}>Other</option>
                                         </select>
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="present_location">Present Location</label>
                                         <select name="present_location" class="form-control" id="">
                                             <option value="" selected disabled>Select one</option>
-                                            <option value="">Opt one</option>
-                                            <option value="">Opt two</option>
-                                            <option value="">Opt three</option>
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}" {{ $country->id == $cafeProfile->present_location ? 'selected' : ''}}>{{ $country->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_personal_box_close">
                                             <i class="fi fi-rr-cross"></i>    
                                         </button>
-                                        <button type="button" class="btn gen_btn">Update</button>
+                                        <button class="btn gen_btn">Update</button>
                                     </div>
                                 </div>
                             </form>
@@ -603,7 +608,7 @@
         </div>
         @else
         <div class="membership_no">
-            Membership Number: &nbsp;<strong>2600-0005-01</strong>
+            Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
         </div>
         @endif
 
@@ -695,4 +700,6 @@
     </div><!--end container-->
 </header><!--end header-->
 <!-- Navbar End -->
+
+
 

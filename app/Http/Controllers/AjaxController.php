@@ -54,14 +54,11 @@ class AjaxController extends Controller
 	{
         $carbon=new \Carbon\Carbon;
 
-		if($name=="update_profile"){
+		if($name=="personal_information_update"){
 
             $validator=\Validator::make($req->all(), [
                 'first_name'=>'required',
-                'last_name'=>'required',
-                'university_id'=>'required',
-                'department'=>'required',
-                'designation'=>'required',
+                'last_name'=>'required', 
             ]);
 
             if($validator->fails()){
@@ -69,19 +66,24 @@ class AjaxController extends Controller
                 return response(['msg'=>$errors[0]], 422);
             }
 
-            $data = User::find($req->id);
-            $data->first_name =$req->first_name;
-            $data->last_name =$req->last_name;
-            $data->university_id =$req->university_id;
-            $data->university_name =NULL;
-            $data->department =$req->department;
-            $data->others_department =NULL;
-            $data->designation =$req->designation;
+            $user = Auth::guard('researchcafe')->user();
+
+            $cafeData = ResearchCafe::find($user->id);
+            $cafeData->first_name =$req->first_name;
+            $cafeData->last_name =$req->last_name; 
+            $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
+            $cafeData->nationality = $req->nationality;
+            $cafeData->gender = $req->gender;
+            $cafeData->present_location = $req->current_location;
             $data->update();
 
-            return response(
-                ['msg'=>'Saved successfully.']
-            );
+            return response([
+                'msg'=>'Personal Information Saved successfully.',
+                // 'data'=>[
+                //     'first_name' => $req->first_name,
+                //     'last_name' => $req->last_name, 
+                // ]
+            ]);
         }elseif($name=="update_password_reset_info"){
 
             $applicant =User::find($req->id);
@@ -657,6 +659,7 @@ class AjaxController extends Controller
             $cafeData->is_research_professional = $req->is_research_professional;
             $cafeData->membership_number = membershipNumber($req->current_level, null);
             $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+            $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons;
             $cafeData->save();
 
             // Mail::to($req->email)

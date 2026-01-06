@@ -27,16 +27,16 @@ Route::get('/clear-all', function() {
 
 Route::get('/', function () {
     return redirect('https://researchadmission.com/login');
-    // return redirect('http://research_applicant.test/login');
+//      return redirect('http://research_applicant.test/login');
 });
 
 Route::get('/register-cafe', [App\Http\Controllers\HomeController::class,'signupFormCafe'])->name('signup-form-cafe');
 Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'signupFormCafeDemo'])->name('signup-form-cafe');
 
 
-Route::get('dashboard-demo',
-        [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
-        ->name('cafe-dashboard');
+// Route::get('dashboard-demo',
+//         [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
+//         ->name('cafe-dashboard');
 // Route::get('event-details',
 //         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])
 //         ->name('cafe-event-details');

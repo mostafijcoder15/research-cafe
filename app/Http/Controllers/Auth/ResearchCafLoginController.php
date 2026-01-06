@@ -79,9 +79,9 @@ class ResearchCafLoginController extends Controller
 
                 $cafeUser->last_logged_timezone=$request->last_logged_timezone;
                 $cafeUser->last_logged_at = now();
-                $cafeUser->update();
+                $cafeUser->update(); 
 
-                return redirect('http://research-cafe.test/cafe/dashboard');
+                return redirect('dashboard');
                 // return redirect('https://researchadmission.com/cafe/dashboard');
 
             }

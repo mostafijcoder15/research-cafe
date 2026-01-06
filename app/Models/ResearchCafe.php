@@ -29,6 +29,7 @@ class ResearchCafe extends Authenticatable
         'is_academic',
         'is_research_professional',
         'joining_purpose',
+        'others_joining_purpose_reaseons',
         'status',
         'last_logged_timezone',
         'last_logged_at',
