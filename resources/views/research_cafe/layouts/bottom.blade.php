@@ -239,6 +239,13 @@
                  
             });
         });
+
+        $('.institut_currently_update_form').on('submit', function(event){
+            event.preventDefault();
+            ajax_form(this, function(form, res){
+                window.location.reload(); 
+            });
+        });
     });
 </script>
 

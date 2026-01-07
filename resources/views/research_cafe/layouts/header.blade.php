@@ -423,18 +423,26 @@
                                     <tr>
                                         <td>Highest Academic Level</td>
                                         <td>
-                                            @if($cafeProfile->height_academic_level == 00)
+                                            @if($cafeProfile->height_academic_level == '00')
                                                 Below Undergraduate
-                                            @elseif($cafeProfile->height_academic_level == 01)
+                                            @elseif($cafeProfile->height_academic_level ==' 01')
                                                 Undergraduate
-                                            @elseif($cafeProfile->height_academic_level == 02)
+                                            @elseif($cafeProfile->height_academic_level == '02')
                                                PostGraduate
-                                            @elseif($cafeProfile->height_academic_level == 03)
+                                            @elseif($cafeProfile->height_academic_level == '03')
                                                 PhD Student
-                                            @elseif($cafeProfile->height_academic_level == 04)
+                                            @elseif($cafeProfile->height_academic_level =='04')
                                                 PhD Candidate
-                                            @elseif($cafeProfile->height_academic_level == 05)
+                                            @elseif($cafeProfile->height_academic_level == '05')
                                                 Post PhD or Higher
+                                            @elseif($cafeProfile->height_academic_level == '06')
+                                                Degree
+                                            @elseif($cafeProfile->height_academic_level == '07')
+                                               Bachelor
+                                            @elseif($cafeProfile->height_academic_level == '08')
+                                                Masters
+                                            @elseif($cafeProfile->height_academic_level == '09')
+                                               MPhil 
                                             @endif
                                         </td>
                                     </tr>
@@ -471,57 +479,154 @@
                             </div>
                         </div>
                         <div class="edit_institute_box">
-                            <form action="">
+                            <form class="institut_currently_update_form" method="POST" action="{{ route('ajax-post',['name'=>'institut_currently_updated'])}}">
+                                {{ csrf_field() }}
                                 <div class="row">
                                     <div class="col-md-12 form-group mb-3">
                                         <label class="form-label" for="institute_name">Name</label>
-                                        <input type="text" class="form-control" name="institute_name" value="Notinghum University" autocomplete="off">
+                                        <input type="text" class="form-control" name="institute_name" value="{{ $cafeProfile->university }}" autocomplete="off">
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="location">Location</label>
-                                        <select name="location" class="form-control" id="">
+                                        <select name="institute_country" class="form-control">
                                             <option value="" selected disabled>Select one</option>
-                                            <option value="">Opt one</option>
-                                            <option value="">Opt two</option>
-                                            <option value="">Opt three</option>
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}" {{ $country->id == $cafeProfile->institute_country ? 'selected' : ''}}>{{ $country->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label" for="current_status">Current Status</label>
-                                        <select name="current_status" class="form-control" id="">
-                                            <option value="" selected disabled>Select one</option>
-                                            <option value="">Opt one</option>
-                                            <option value="">Opt two</option>
-                                            <option value="">Opt three</option>
+                                        <label class="form-label" for="current_level">Current Status</label>
+                                        <select name="current_level" class="form-control">
+                                            <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>
+                                                Student (Undergraduate/Graduate)
+                                            </option>
+
+                                            <option value="2" {{ $cafeProfile->current_level == 2 ? 'selected' : '' }}>
+                                                PhD Applicant
+                                            </option>
+
+                                            <option value="3" {{ $cafeProfile->current_level == 3 ? 'selected' : '' }}>
+                                                PhD Student
+                                            </option>
+
+                                            <option value="4" {{ $cafeProfile->current_level == 4 ? 'selected' : '' }}>
+                                                Postdoctoral Researcher
+                                            </option>
+
+                                            <option value="5" {{ $cafeProfile->current_level == 5 ? 'selected' : '' }}>
+                                                Academic Faculty
+                                            </option>
+
+                                            <option value="6" {{ $cafeProfile->current_level == 6 ? 'selected' : '' }}>
+                                                Research Professional
+                                            </option>
                                         </select>
+
                                     </div>
+                                    @php
+                                        $academicLevels = [
+                                            '00' => 'Below Undergraduate',
+                                            '01' => 'Undergraduate',
+                                            '02' => 'PostGraduate',
+                                            '03' => 'PhD Student',
+                                            '04' => 'PhD Candidate',
+                                            '05' => 'Post PhD or Higher',
+                                            '06' => 'Degree',
+                                            '07' => 'Bachelor',
+                                            '08' => 'Masters',
+                                            '09' => 'MPhil',
+                                        ];
+                                    @endphp
+
                                     <div class="col-md-12 form-group mb-3">
-                                        <label class="form-label" for="highest_level">Highest Academic Level</label>
-                                        <select name="highest_level" class="form-control" id="">
-                                            <option value="" selected disabled>Select one</option>
-                                            <option value="">Opt one</option>
-                                            <option value="">Opt two</option>
-                                            <option value="">Opt three</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="height_academic_level">Highest Academic Level</label>
+                                        @if(in_array($cafeProfile->current_level, [1, 3]))
+                                            {{-- Degree / Bachelor Group --}}
+                                            <select name="height_academic_level" class="form-control">
+                                                <option disabled>Select your highest academic level</option>
+                                                <option value="06" {{ $cafeProfile->height_academic_level == '06' ? 'selected' : '' }}>Degree</option>
+                                                <option value="07" {{ $cafeProfile->height_academic_level == '07' ? 'selected' : '' }}>Bachelor</option>
+                                                <option value="08" {{ $cafeProfile->height_academic_level == '08' ? 'selected' : '' }}>Masters</option>
+                                                <option value="09" {{ $cafeProfile->height_academic_level == '09' ? 'selected' : '' }}>MPhil</option>
+                                            </select>
+                                        @else
+                                            {{-- Higher Academic Group --}}
+                                            <select name="height_academic_level" class="form-control">
+                                                <option disabled>Select your highest academic level</option>
+                                                <option value="00" {{ $cafeProfile->height_academic_level == '00' ? 'selected' : '' }}>Below Undergraduate</option>
+                                                <option value="01" {{ $cafeProfile->height_academic_level == '01' ? 'selected' : '' }}>Undergraduate</option>
+                                                <option value="02" {{ $cafeProfile->height_academic_level == '02' ? 'selected' : '' }}>PostGraduate</option>
+                                                <option value="03" {{ $cafeProfile->height_academic_level == '03' ? 'selected' : '' }}>PhD Student</option>
+                                                <option value="04" {{ $cafeProfile->height_academic_level == '04' ? 'selected' : '' }}>PhD Candidate</option>
+                                                <option value="05" {{ $cafeProfile->height_academic_level == '05' ? 'selected' : '' }}>Post PhD or Higher</option>
+                                            </select>
+                                        @endif
+
+                                    </div> 
+                                    <div class="col-md-12 form-group mb-3"> 
                                         <label class="form-label" for="joining_purpose">Purpose of Joining</label>
                                         <div class="radio_box">
-                                            <label>
-                                                <input type="radio" name="joining_purpose" checked/>
-                                                <span>Lorem one</span>
-                                            </label>
-                                            <label>
-                                                <input type="radio" name="joining_purpose"/>
-                                                <span>Lorem two</span>
-                                            </label>
+                                            @if(in_array($cafeProfile->current_level, [1]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="1" {{ in_array(1, $purposes) ? 'checked' : '' }} id="advance_research_skill"/>
+                                                    <span>To advance research skill for my dissertation</span>
+                                                </label>
+                                            @endif
+                                            @if(in_array($cafeProfile->current_level, [1,5,6]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="2" {{ in_array(2, $purposes) ? 'checked' : '' }} id="insights_and_guidance"/>
+                                                    <span>To prepare for a PhD with insights and guidance</span>
+                                                </label>
+                                            @endif
+                                            @if(in_array($cafeProfile->current_level, [1,2,3,5]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="3" {{ in_array(3, $purposes) ? 'checked' : '' }} id="freelancing_work"/>
+                                                    <span>To learn research skills for freelancing work</span>
+                                                </label>
+                                            @endif
+                                            @if(in_array($cafeProfile->current_level, [2,3]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="4" {{ in_array(4, $purposes) ? 'checked' : '' }} id="PhD_Journey"/>
+                                                    <span>To support my PhD Journey</span>
+                                                </label>
+                                            @endif
+                                            @if(in_array($cafeProfile->current_level, [3,5]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="5" {{ in_array(5, $purposes) ? 'checked' : '' }} id="academic_career"/>
+                                                    <span>To support my academic career as a teacher</span>
+                                                </label>
+                                            @endif
+                                            @if(in_array($cafeProfile->current_level, [2,3,5]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="6" {{ in_array(6, $purposes) ? 'checked' : '' }} id="non_academic_career"/>
+                                                    <span>To gain research skills for a non-academic career.</span>
+                                                </label>
+                                            @endif
+                                            @if(in_array($cafeProfile->current_level, [4,6]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="7" {{ in_array(7, $purposes) ? 'checked' : '' }} id="advance_freelancing_work"/>
+                                                    <span>To advance my research skills for freelancing work.</span>
+                                                </label>
+                                            
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="8" {{ in_array(8, $purposes) ? 'checked' : '' }} id="career_growth"/>
+                                                    <span>To gain research skills for my career growth.</span>
+                                                </label>
+                                            @endif
+                                            @if(in_array($cafeProfile->current_level, [1,2,3,4,5,6]))
+                                                <label>
+                                                    <input type="checkbox" name="joining_purpose[]" value="9" {{ in_array(9, $purposes) ? 'checked' : '' }} id="others"/>
+                                                    <span>Others - Pls write the reason</span>
+                                                </label>
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_institute_box_close">
                                             <i class="fi fi-rr-cross"></i>    
                                         </button>
-                                        <button type="button" class="btn gen_btn">Update</button>
+                                        <button class="btn gen_btn">Update</button>
                                     </div>
                                 </div>
                             </form>
