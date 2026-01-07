@@ -385,9 +385,17 @@
         .full_body .order_left .user_info{
             margin-bottom: 2rem;
             font-weight: 400;
+            color: #50519e;
+            font-size: .85rem;
         }
-        .full_body .order_left .user_info .bold{
-            color: #372580;
+        .full_body .order_left .user_info .fi{
+            position: relative;
+            top: .1rem;
+            margin-right: .25rem;
+        }
+        .full_body .order_left .user_info.name_part{
+            font-weight: 600;
+            font-size: .9rem;
         }
         .full_body .order_left .otp_box {
             display: flex;
@@ -907,8 +915,8 @@
                 </div>
 
                 <div class="user_info">
-                    <span class="light_text">User Type: </span>
-                    <span class="bold" id="user_type_2"></span>
+                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                    <span id="user_type_2">User Type</span>
                 </div>
 
                 <div class="email_line mb-0">
@@ -957,8 +965,8 @@
                     </div>
                 </div>
                 <div class="user_info">
-                    <span class="light_text">User Type: </span>
-                    <span class="bold" id="user_type_3"></span>
+                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                    <span id="user_type_3"></span>
                 </div>
                 <form id="existing_email_address_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_existing_account'])}}">
                     {{ csrf_field() }}
@@ -1004,8 +1012,8 @@
                 </div>
 
                 <div class="user_info">
-                    <span class="light_text">User Type: </span>
-                    <span class="bold" id="user_type"></span>
+                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                    <span id="user_type">User Type</span>
                 </div>
 
                 <div class="email_line">
@@ -1039,8 +1047,8 @@
                 </div> 
 
                 <div class="user_info">
-                    <span class="light_text">User Type: </span>
-                    <span class="bold" id="user_type_4"></span>
+                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                    <span id="user_type_4">User Type</span>
                 </div>
 
                 <div class="email_line">
@@ -1129,8 +1137,8 @@
                 </div>
 
                 <div class="user_info">
-                    <span class="light_text">User Type: </span>
-                    <span class="bold" id="user_type_5"></span>
+                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                    <span id="user_type_5">User Type</span>
                 </div>
 
                 <div class="email_line">
@@ -1195,13 +1203,16 @@
                     </div>
                 </div>
 
-                <div class="user_info">
-                    <span class="light_text">User Type: </span>
-                    <span class="bold" id="user_type_6"></span> <br>
-                    <span class="light_text">User Name: </span>
-                    <span class="bold" id="user_name_6_1"></span>
-                    <span class="bold" id="user_name_6_2"></span>
+                <div class="user_info mb-1 name_part">
+                    <i class="fi fi-rr-user" data-tooltip="User Name"></i>
+                    <span id="user_name_6_1"></span>
+                    <span id="user_name_6_2"></span>
                 </div>
+                <div class="user_info">
+                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                    <span id="user_type_6">User Type</span>
+                </div>
+
 
                 <div class="email_line">
                      <span id="request_email_step_6"></span>
