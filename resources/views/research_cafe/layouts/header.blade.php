@@ -85,7 +85,7 @@
         transition: 0.3s;
         background: rgb(0 0 0 / 20%);
     }
-    .my_profile_toggle_part .my_profile_toggle_close{
+    /* .my_profile_toggle_part .my_profile_toggle_close{
         position: absolute;
         right: .75rem;
         bottom: 1.25rem;
@@ -93,7 +93,7 @@
     .my_profile_toggle_part .my_profile_toggle_close a{
         color: #f57629;
         line-height: 32px;
-    }
+    } */
 
     .my_profile_toggle_part .edit_email_box .otp_box {
         display: flex;
@@ -213,11 +213,6 @@
     <!-- TAGLINE END-->
 
     <div class="my_profile_toggle_part">
-        <div class="action_btn my_profile_toggle_close" data-tooltip="Close">
-            <a href="javascript:void()">
-                <i class="fi fi-rr-cross"></i>
-            </a>
-        </div>
         <div class="container">
             <div class="row">
                 <div class="col-md-4">
@@ -579,6 +574,16 @@
                             <span class="simpl_bdg consultant_bdg">Consultant</span>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-end mb-3">
+                    <button type="button" class="btn gen_btn_cl my_profile_toggle_close me-0">Close</button>
+                    {{-- <div class="action_btn my_profile_toggle_close" data-tooltip="Close">
+                        <a href="javascript:void()">
+                            <i class="fi fi-rr-cross"></i>
+                        </a>
+                    </div> --}}
                 </div>
             </div>
         </div>

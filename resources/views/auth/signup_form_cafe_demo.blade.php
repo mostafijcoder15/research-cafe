@@ -384,18 +384,31 @@
         }
         .full_body .order_left .user_info{
             margin-bottom: 2rem;
-            font-weight: 400;
-            color: #50519e;
+            border: 1px solid #c2bedf52;
+            border-radius: .375rem;
+        }
+        .full_body .order_left .user_info .item{
+            border-bottom: 1px solid #c2bedf52;
+            padding: .5rem 1rem;
+            font-weight: 500;
+            color: #372580;
             font-size: .85rem;
+            background: #afaad626;
+        }
+        .full_body .order_left .user_info .item:first-child{
+            border-top-left-radius: .375rem;
+            border-top-right-radius: .375rem;
+        }
+        .full_body .order_left .user_info .item:last-child{
+            border-bottom: none;
+            border-bottom-left-radius: .375rem;
+            border-bottom-right-radius: .375rem;
         }
         .full_body .order_left .user_info .fi{
             position: relative;
-            top: .1rem;
-            margin-right: .25rem;
-        }
-        .full_body .order_left .user_info.name_part{
-            font-weight: 600;
-            font-size: .9rem;
+            top: .15rem;
+            margin-right: .5rem;
+            color: #50519e;
         }
         .full_body .order_left .otp_box {
             display: flex;
@@ -812,8 +825,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Be part of Research Café</span>
-                        <h5 class="mb-0">Sign up and join the community</h5>
+                        <span class="light_text">Research Café</span>
+                        <h5 class="mb-0">Create account to join our community</h5>
                     </div>
                 </div>
 
@@ -909,19 +922,25 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">If you are a PhD Applicant</span>
-                        <h5 class="mb-0">Create your account to start</h5>
+                        <span class="light_text">Research Café</span>
+                        <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div>
 
                 <div class="user_info">
-                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
-                    <span id="user_type_2">User Type</span>
+                    <div class="item">
+                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <span id="request_email_step_2"></span>
+                    </div>
+                    <div class="item">
+                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <span id="user_type_2"></span>
+                    </div>
                 </div>
 
-                <div class="email_line mb-0">
+                {{-- <div class="email_line mb-0">
                     <span id="request_email_step_2"></span>
-                </div>
+                </div> --}}
                 {{-- <div class="try_other_email">
                     <a href="{{ url('/applicant/sign-up') }}">Try a different email</a>
                 </div> --}}
@@ -960,13 +979,15 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Be part of Research Café</span>
-                        <h5 class="mb-0">Sign up and join the community</h5>
+                        <span class="light_text">Research Café</span>
+                        <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div>
                 <div class="user_info">
-                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
-                    <span id="user_type_3"></span>
+                    <div class="item">
+                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <span id="user_type_3"></span>
+                    </div>
                 </div>
                 <form id="existing_email_address_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_existing_account'])}}">
                     {{ csrf_field() }}
@@ -1006,19 +1027,25 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Be part of Research Café</span>
-                        <h5 class="mb-0">Sign up and join the community</h5>
+                        <span class="light_text">Research Café</span>
+                        <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div>
 
                 <div class="user_info">
-                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
-                    <span id="user_type">User Type</span>
+                    <div class="item">
+                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <span id="request_email_step"></span>
+                    </div>
+                    <div class="item">
+                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <span id="user_type"></span>
+                    </div>
                 </div>
 
-                <div class="email_line">
+                {{-- <div class="email_line">
                     <span id="request_email_step"></span>
-                </div>
+                </div> --}}
 
                 <p class="title_line">Set a password to match your account setup. You will need it to access your account in the future.</p>
                 <form id="password_matching_check_form" method="POST" action="{{ route('ajax-post',['name'=>'verified_password_matching_form'])}}">
@@ -1041,19 +1068,25 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Be part of Research Café</span>
-                        <h5 class="mb-0">Sign up and join the community</h5>
+                        <span class="light_text">Research Café</span>
+                        <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div> 
 
                 <div class="user_info">
-                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
-                    <span id="user_type_4">User Type</span>
+                    <div class="item">
+                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <span id="request_email_step_4"></span>
+                    </div>
+                    <div class="item">
+                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <span id="user_type_4"></span>
+                    </div>
                 </div>
 
-                <div class="email_line">
+                {{-- <div class="email_line">
                     <span id="request_email_step_4"></span>
-                </div>
+                </div> --}}
 
                 <p class="title_line">Set a password to finish your account setup. You will need it to access your account in the future.</p>
                 <form id="password_set_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_password_set'])}}">
@@ -1131,19 +1164,25 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Be part of Research Café</span>
-                        <h5 class="mb-0">Sign up and join the community</h5>
+                        <span class="light_text">Research Café</span>
+                        <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div>
 
                 <div class="user_info">
-                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
-                    <span id="user_type_5">User Type</span>
+                    <div class="item">
+                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <span id="request_email_step_5"></span>
+                    </div>
+                    <div class="item">
+                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <span id="user_type_5"></span>
+                    </div>
                 </div>
 
-                <div class="email_line">
+                {{-- <div class="email_line">
                      <span id="request_email_step_5"></span>
-                </div>
+                </div> --}}
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
                 <form id="cafe_information_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_personal_information'])}}">
@@ -1198,25 +1237,31 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Be part of Research Café</span>
-                        <h5 class="mb-0">Sign up and join the community</h5>
+                        <span class="light_text">Research Café</span>
+                        <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div>
 
-                <div class="user_info mb-1 name_part">
-                    <i class="fi fi-rr-user" data-tooltip="User Name"></i>
-                    <span id="user_name_6_1"></span>
-                    <span id="user_name_6_2"></span>
-                </div>
                 <div class="user_info">
-                    <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
-                    <span id="user_type_6">User Type</span>
+                    <div class="item">
+                        <i class="fi fi-rr-user" data-tooltip="User Name"></i>
+                        <span id="user_name_6_1"></span>
+                        <span id="user_name_6_2"></span>
+                    </div>
+                    <div class="item">
+                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <span id="request_email_step_6"></span>
+                    </div>
+                    <div class="item">
+                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <span id="user_type_6"></span>
+                    </div>
                 </div>
 
 
-                <div class="email_line">
+                {{-- <div class="email_line">
                      <span id="request_email_step_6"></span>
-                </div>
+                </div> --}}
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
                 <form id="onboard_cafe_form" method="POST" action="{{ route('ajax-post',['name'=>'onboard_cafe_signup'])}}">
@@ -1259,66 +1304,66 @@
                         <option value="09">MPhil</option>  
                     </select>
 
-                    <div class="col-md-12 mt-2" id="joining_purpose_cafe">
-                        <label class="form-label" style="display: contents; font-weight: 700;">What is the main purpose for becoming a member of the cafe?</label>
-                        <div class="d-none" style="display: flex; text-align:center; margin-top:5px;" id="advance_research_skill">
+                    <div class="col-md-12 mt-4 mb-3" id="joining_purpose_cafe">
+                        <label class="form-label" style="font-weight: 600;color: #585757;margin-bottom: 1rem;">What is the main purpose for becoming a member of the cafe?</label>
+                        <div class="d-none" style="display: flex; text-align:center; margin-top:5px; margin-bottom: .25rem;" id="advance_research_skill">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="1" style="width: 12px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To advance research skill for my dissertation</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To advance research skill for my dissertation</label>
                         </div>
-                        <div class="d-none" style="display: flex; text-align:center;" id="insights_and_guidance">
+                        <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="insights_and_guidance">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="2" style="width: 13px; opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To prepare for a PhD with insights and guidance</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To prepare for a PhD with insights and guidance</label>
                         </div>
-                        <div style="display: flex; text-align:center;" id="freelancing_work">
+                        <div style="display: flex; text-align:center; margin-bottom: .25rem;" id="freelancing_work">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="3" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To learn research skills for freelancing work</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To learn research skills for freelancing work</label>
                         </div>
 
-                        <div class="d-none" style="display: flex; text-align:center;" id="PhD_Journey">
+                        <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="PhD_Journey">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="4" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To support my PhD Journey</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To support my PhD Journey</label>
                         </div>
-                        <div class="d-none" style="display: flex; text-align:center;" id="academic_career">
+                        <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="academic_career">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="5" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To support my academic career as a teacher</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To support my academic career as a teacher</label>
                         </div>
-                        <div class="d-none" style="display: flex; text-align:center;" id="non_academic_career">
+                        <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="non_academic_career">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="6" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To gain research skills for a non-academic career.</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To gain research skills for a non-academic career.</label>
                         </div>
-                        <div class="d-none" style="display: flex; text-align:center;" id="advance_freelancing_work">
+                        <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="advance_freelancing_work">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="7" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To advance my research skills for freelancing work.</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To advance my research skills for freelancing work.</label>
                         </div>
-                        <div class="d-none" style="display: flex; text-align:center;" id="career_growth">
+                        <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="career_growth">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="8" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">To gain research skills for my career growth.</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To gain research skills for my career growth.</label>
                         </div>
-                        <div style="display: flex; text-align:center;" id="others">
+                        <div style="display: flex; text-align:center; margin-bottom: .25rem;" id="others">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" 
                                     class="joining_purpose_cafe joining-purpose-others" 
@@ -1327,7 +1372,7 @@
                                     style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-size: 13px; margin-top: -1px;">Others - Pls write the reason</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">Others - Pls write the reason</label>
                         </div>
                     </div>
 

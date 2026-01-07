@@ -234,6 +234,7 @@
         padding: 1.5rem;
         border-top-right-radius: .375rem;
         border-bottom-right-radius: .375rem;
+        height: 100%;
     }
 </style>
 @endpush
@@ -442,10 +443,6 @@
                             <div class="right_box">
                                 <div class="row">
                                     <div class="col-md-12 form-group mb-3">
-                                        <label class="form-label" for="event_type">Type</label>
-                                        <input type="text" class="form-control" name="event_type" value="Workshop" autocomplete="off" readonly>
-                                    </div>
-                                    <div class="col-md-12 form-group mb-3">
                                         <label class="form-label" for="session_format">Session Format</label>
                                         <div class="radio_box">
                                             <label>
@@ -456,6 +453,35 @@
                                                 <input type="radio" name="session_format" value="in_person"/>
                                                 <span>In Person</span>
                                             </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3" id="online_part">
+                                        <label class="form-label" for="venue">Vennue / Session Link</label>
+                                        <input type="text" class="form-control" placeholder="Vennue / Session Link" name="venue" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
+                                        <div class="row">
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label class="form-label" for="venue_address">Venue Address</label>
+                                                <input type="text" class="form-control" placeholder="Venue Address" name="venue_address" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="form-label" for="venue_city">City</label>
+                                                <input type="text" class="form-control" placeholder="City" name="venue_city" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label class="form-label" for="venue_post_code">Post Code</label>
+                                                <input type="text" class="form-control" placeholder="Post Code" name="venue_post_code" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-12 form-group">
+                                                <label class="form-label" for="venue_country">Country</label>
+                                                <select name="venue_country" class="form-control" id="">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    <option value="">Opt one</option>
+                                                    <option value="">Opt two</option>
+                                                    <option value="">Opt three</option>
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12 form-group mb-3">
@@ -522,11 +548,11 @@
                                         <label class="form-label" for="level">Language</label>
                                         <input type="text" class="form-control language" id="language" placeholder="Add Language" name="language" data-role="tagsinput">
                                     </div>
-                                    <div class="col-md-12 form-group mb-3">
+                                    <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="capacity">Participant Capacity</label>
                                         <input type="number" name="capacity" class="form-control" placeholder="Participant Capacity">
                                     </div>
-                                    <div class="col-md-12 form-group mb-3">
+                                    <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="currency">Add Currency</label>
                                         <select name="level" class="form-control" id="">
                                             <option value="" selected disabled>Select one</option>
@@ -548,53 +574,16 @@
                                             </label>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 form-group mb-3" id="online_part">
-                                        <label class="form-label" for="venue">Vennue / Session Link</label>
-                                        <input type="text" class="form-control" placeholder="Vennue / Session Link" name="venue" autocomplete="off">
-                                    </div>
-                                    <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
-                                        <div class="row">
-                                            <div class="col-md-12 form-group mb-3">
-                                                <label class="form-label" for="venue_address">Venue Address</label>
-                                                <input type="text" class="form-control" placeholder="Venue Address" name="venue_address" autocomplete="off">
-                                            </div>
-                                            <div class="col-md-12 form-group mb-3">
-                                                <label class="form-label" for="venue_city">Venue City</label>
-                                                <input type="text" class="form-control" placeholder="Venue City" name="venue_city" autocomplete="off">
-                                            </div>
-                                            <div class="col-md-6 form-group">
-                                                <label class="form-label" for="venue_post_code">Venue Post Code</label>
-                                                <input type="text" class="form-control" placeholder="Venue Post Code" name="venue_post_code" autocomplete="off">
-                                            </div>
-                                            <div class="col-md-6 form-group">
-                                                <label class="form-label" for="venue_country">Venue Country</label>
-                                                <select name="venue_country" class="form-control" id="">
-                                                    <option value="" selected disabled>Select one</option>
-                                                    <option value="">Opt one</option>
-                                                    <option value="">Opt two</option>
-                                                    <option value="">Opt three</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12 form-group mb-3 mt-2"> 
-                                        <h6 class="white_box_title mb-0">
-                                            <i class="fi fi-rr-corporate"></i>
-                                            Host
-                                        </h6>
-                                        <span class="light_text d-block mb-1">Lorem ipsum dolor sit amet.</span>
-                                        <div class="host_search mt-3">
+                                    <div class="col-md-12 form-group mb-3"> 
+                                        <label class="form-label" for="host">Host</label>
+                                        <div class="host_search">
                                             <input type="text" class="form-control" placeholder="Search one" name="host" autocomplete="off">
                                             <i class="fi fi-rr-search"></i>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 form-group mb-3 mt-2"> 
-                                        <h6 class="white_box_title mb-0">
-                                            <i class="fi fi-rr-target-audience"></i>
-                                            Audience
-                                        </h6>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                        <select class="form-control select2-multiple" multiple="multiple">
+                                    <div class="col-md-12 form-group mb-3"> 
+                                        <label class="form-label" for="audience">Audience</label>
+                                        <select class="form-control select2-multiple" name="audience" multiple="multiple">
                                             <option value="one">Student</option>
                                             <option value="two">PhD Applicant</option>
                                             <option value="three">PhD Candidate</option>
@@ -603,7 +592,7 @@
                                             <option value="five">Research Professional</option>
                                         </select>
                                     </div>
-                                    <div class="col-md-12 form-group mb-3 mt-2"> 
+                                    <div class="col-md-12 form-group mb-3"> 
                                         <label class="form-label" for="aud_country">Audience Country</label>
                                         <select class="form-control select2-multiple" multiple="multiple">
                                             <option value="one">Bangladesh</option>
