@@ -354,6 +354,11 @@
             color: #4F4659;
             outline: none;
             transition: box-shadow 0.25s ease-in-out,  background-image 0.25s;
+
+            border: none;
+            border-bottom: 1px solid #dee2e6;
+            border-radius: 0;
+            background: #fff;
         }
         .full_body .order_left input[type=text]:focus, .full_body .order_left input[type=password]:focus, .full_body .order_left select:focus {
             border-color: #afaad6;
@@ -394,6 +399,11 @@
             color: #372580;
             font-size: .85rem;
             background: #afaad626;
+        }
+        .full_body .order_left .user_info .item .fi-rr-check-circle{
+            color: #0fbf6d;
+            float: right;
+            margin-right: 0;
         }
         .full_body .order_left .user_info .item:first-child{
             border-top-left-radius: .375rem;
@@ -468,6 +478,11 @@
             font-weight: 300;
             line-height: 1.1rem;
             border: 1px solid #dee2e6;
+
+            border: none;
+            border-bottom: 1px solid #dee2e6;
+            background: #fff;
+            border-radius: 0;
         }
         .full_body .order_left .gender_box .pretty .state label:after, .full_body .order_left .gender_box .pretty .state label:before {
             left: .5rem;
@@ -663,6 +678,11 @@
             font-weight: 600;
             color: #585757;
             text-align: left;
+
+            border: none;
+            border-bottom: 1px solid #dee2e6;
+            background: #fff;
+            border-radius: 0;
         }
         .full_body .order_left .form_box .select_dropdown_toggle::focus {
             outline: none;
@@ -931,6 +951,7 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
                         <span id="request_email_step_2"></span>
+                        <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
@@ -1036,6 +1057,7 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
                         <span id="request_email_step"></span>
+                        <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
@@ -1077,6 +1099,7 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
                         <span id="request_email_step_4"></span>
+                        <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
@@ -1173,6 +1196,7 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
                         <span id="request_email_step_5"></span>
+                        <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
@@ -1251,6 +1275,7 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
                         <span id="request_email_step_6"></span>
+                        <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
