@@ -54,37 +54,7 @@ class AjaxController extends Controller
 	{
         $carbon=new \Carbon\Carbon;
 
-		if($name=="personal_information_update"){
-
-            $validator=\Validator::make($req->all(), [
-                'first_name'=>'required',
-                'last_name'=>'required', 
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $user = Auth::guard('researchcafe')->user();
-
-            $cafeData = ResearchCafe::find($user->id);
-            $cafeData->first_name =$req->first_name;
-            $cafeData->last_name =$req->last_name; 
-            $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
-            $cafeData->nationality = $req->nationality;
-            $cafeData->gender = $req->gender;
-            $cafeData->present_location = $req->current_location;
-            $data->update();
-
-            return response([
-                'msg'=>'Personal Information Saved successfully.',
-                // 'data'=>[
-                //     'first_name' => $req->first_name,
-                //     'last_name' => $req->last_name, 
-                // ]
-            ]);
-        }elseif($name=="update_password_reset_info"){
+		if($name=="update_password_reset_info"){
 
             $applicant =User::find($req->id);
             $validator=\Validator::make($req->all(), [
@@ -675,6 +645,63 @@ class AjaxController extends Controller
                 // ]
             ]);
 
+        }elseif($name=="personal_information_update"){
+
+            $validator=\Validator::make($req->all(), [
+                'first_name'=>'required',
+                'last_name'=>'required', 
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $cafeData = ResearchCafe::find($user->id);
+            $cafeData->first_name =$req->first_name;
+            $cafeData->last_name =$req->last_name; 
+            $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
+            $cafeData->nationality = $req->nationality;
+            $cafeData->gender = $req->gender;
+            $cafeData->present_location = $req->present_location;
+            $cafeData->update();
+
+            return response([
+                'msg'=>'Personal Information Saved successfully.',
+                // 'data'=>[
+                //     'first_name' => $req->first_name,
+                //     'last_name' => $req->last_name, 
+                // ]
+            ]);
+        }elseif($name=="institut_currently_updated"){
+
+            $validator=\Validator::make($req->all(), [
+                'institute_name'=>'required',
+                'institute_country'=>'required', 
+                'current_level'=>'required', 
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $cafeData = ResearchCafe::find($user->id);
+            $cafeData->university = $req->institute_name;
+            $cafeData->institute_country = $req->institute_country; 
+            $cafeData->current_level = $req->current_level;
+            $cafeData->height_academic_level = $req->height_academic_level;
+            $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+            $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons; 
+            $cafeData->update();
+
+            return response([
+                'msg'=>'Personal Information Saved successfully.' 
+            ]);
         }
     }
 }

@@ -1817,7 +1817,7 @@
                     if(res.data.current_level == 1){ // Student
                         $("#university").removeClass('d-none').attr('placeholder', 'Name of your institute'); 
                         $("#institute_country").removeClass('d-none');
-                        $("#joining_purpose_cafe").removeClass('d-none');
+                        //$("#joining_purpose_cafe").removeClass('d-none');
                         $("#advance_research_skill").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
                         $("#academic_level_2").removeClass('d-none'); 
