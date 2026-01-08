@@ -203,11 +203,20 @@
         padding: 1rem;
         border-radius: .375rem;
     }
-    .list_item .item{
+    .list_item{
         border: 1px solid #afaad62e;
+        border-radius: .375rem;
+        background: #afaad626;
+    }
+    .list_item .item{
+        border-bottom: 1px solid #afaad62e;
         padding: 0.25rem 0.5rem;
-        border-radius: 0.375rem;
-        margin-bottom: 0.75rem;
+    }
+    .list_item .item:last-child{
+        border-bottom: none;
+    }
+    .list_item .item .action_btn{
+        border: 1px solid #d7d6dd;
     }
     .list_item .item .table>:not(caption)>*>* {
         border-bottom: none;
