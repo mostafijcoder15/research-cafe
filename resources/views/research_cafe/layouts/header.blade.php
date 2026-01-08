@@ -325,47 +325,50 @@
                             </div>
                         </div>
                         <div class="edit_email_box mt-3">
-                            <form action="">
+                            <form class="new_email_update_form" method="POST" action="{{ route('ajax-post',['name'=>'profile_new_email_otp_send'])}}">
+                                 {{ csrf_field() }}
                                 <div class="row">
                                     <div class="col-md-12 form-group mb-3">
                                         <label class="form-label" for="new_email">Write your new email</label>
-                                        <input type="text" class="form-control" name="new_email" placeholder="Write your new email" autocomplete="off">
+                                        <input type="email" class="form-control new_email" name="new_email" value="{{ $newEmail }}" placeholder="Write your new email" autocomplete="off" @if($pendingVerifiyOtp) disabled @endif>
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_email_box_close">
                                             <i class="fi fi-rr-cross"></i>    
                                         </button>
-                                        <button type="button" class="btn gen_btn">Update</button>
+                                        <button class="btn gen_btn update_btn_disabled" @if($pendingVerifiyOtp) disabled @endif>Update</button>
                                     </div>
                                 </div>
                             </form>
-                            <form action="">
-                                <div class="row mt-3">
-                                    <div class="col-md-8">
-                                        <label for="" class="form-label">We've sent a 5-digit OTP code to your email. Please check your inbox, enter the code below, and click the Confirm button to verify your email.</label>
-                                        <div class="otp_box">
-                                            <div class="item">
-                                                <input type="text" name="otp1" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
-                                            </div>
-                                            <div class="item">
-                                                <input type="text" name="otp2" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
-                                            </div>
-                                            <div class="item">
-                                                <input type="text" name="otp3" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
-                                            </div>
-                                            <div class="item">
-                                                <input type="text" name="otp4" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
-                                            </div>
-                                            <div class="item">
-                                                <input type="text" name="otp5" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                            <div class="@if(!$pendingVerifiyOtp) d-none @endif" id="otp_verify">
+                                <form class="form_submit_conf" action="{{ route('ajax-post', ['name'=>'cafe_email_otp_verification']) }}" method="POST">
+                                    <div class="row mt-3">
+                                        <div class="col-md-8">
+                                            <label for="" class="form-label">We've sent a 5-digit OTP code to your email. Please check your inbox, enter the code below, and click the Confirm button to verify your email.</label>
+                                            <div class="otp_box">
+                                                <div class="item">
+                                                    <input type="text" name="otp1" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                                </div>
+                                                <div class="item">
+                                                    <input type="text" name="otp2" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                                </div>
+                                                <div class="item">
+                                                    <input type="text" name="otp3" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                                </div>
+                                                <div class="item">
+                                                    <input type="text" name="otp4" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                                </div>
+                                                <div class="item">
+                                                    <input type="text" name="otp5" inputmode="numeric" pattern="[0-9]*" maxlength="1" required>
+                                                </div>
                                             </div>
                                         </div>
+                                        <div class="col-md-4 text-end">
+                                            <button class="btn gen_btn confirm_btn disabled">Confirm</button>
+                                        </div>
                                     </div>
-                                    <div class="col-md-4 text-end">
-                                        <button class="btn gen_btn confirm_btn disabled">Confirm</button>
-                                    </div>
-                                </div>
-                            </form>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -492,7 +495,7 @@
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="current_level">Current Status</label>
-                                        <select name="current_level" class="form-control">
+                                        <select class="form-control" disabled>
                                             <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>
                                                 Student (Undergraduate/Graduate)
                                             </option>
@@ -517,6 +520,8 @@
                                                 Research Professional
                                             </option>
                                         </select>
+
+                                        <input type="hidden" name="current_level" value="{{ $cafeProfile->current_level }}">
 
                                     </div>
                                     @php
@@ -741,13 +746,13 @@
             <!-- Navigation Menu-->
             <ul class="navigation-menu nav-light">
                 @if (Request::is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course']))
-                <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Back to Dashboard</a></li>
+                <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
                 <li class="{{ request()->is(['create-event']) ? 'active' : '' }}"><a href="{{ url('manage-event') }}" class="sub-menu-item">Manage Event</a></li>
                 <li class="{{ request()->is(['create-workshop']) ? 'active' : '' }}"><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
                 <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                 <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
                 @else
-                <li><a href="{{ url('/dashboard-demo') }}" class="sub-menu-item">Dashboard</a></li>
+                <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                 <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
                 <li class="has-submenu parent-menu-item">
                     <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>

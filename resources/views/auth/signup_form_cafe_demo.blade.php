@@ -1004,7 +1004,13 @@
                         <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div>
+                
                 <div class="user_info">
+                    {{-- <div class="item">
+                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <span id="request_email_step"></span>
+                        <i class="fi fi-rr-check-circle"></i>
+                    </div> --}}
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
                         <span id="user_type_3"></span>
@@ -1013,7 +1019,7 @@
                 <form id="existing_email_address_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_existing_account'])}}">
                     {{ csrf_field() }}
                     <div class="check_existing">
-                        <p class="title_line">Check existing account with email (Supervisor Account)</p>
+                        <p class="title_line">It looks like you already have an account with Research Admission. You can sign in using your existing account, or create a new account with a different email address.</p>
                         <input type="hidden" id="current_level_3" name="current_level" value="">
                         <input type="hidden" id="request_email_hidden_3" name="email" value="">
                         <div class="radio-group">
@@ -1069,14 +1075,14 @@
                     <span id="request_email_step"></span>
                 </div> --}}
 
-                <p class="title_line">Set a password to match your account setup. You will need it to access your account in the future.</p>
+                <p class="title_line">Enter your password to access your account</p>
                 <form id="password_matching_check_form" method="POST" action="{{ route('ajax-post',['name'=>'verified_password_matching_form'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="current_level" name="current_level" value="">
                     <input type="hidden" id="request_email_hidden" name="email">
-                    <div class="email_line">
+                    {{-- <div class="email_line">
                         <span id="request_email_step_v2"></span>
-                    </div>
+                    </div> --}}
                     <input type="password" id="password_check" name="password" placeholder="Enter Password" autocomplete="off">
                     <button  class="login_button my-3">Continue</button>
                 </form>
@@ -1635,6 +1641,19 @@
                         $('#request_email_step_3').html(res.data.req_email);
                         $("#request_email_hidden_3").val(res.data.req_email);
                         $('#current_level_3').val(res.data.current_level);
+                        
+                        var levelMap = {
+                            1: 'Student (Undergraduate/Graduate)',
+                            2: 'PhD Applicant',
+                            3: 'PhD Student',
+                            4: 'Postdoctoral Researcher',
+                            5: 'Academic Faculty',
+                            6: 'Research Professional'
+                        };
+
+                        $('#user_type_3').html(
+                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        );
                     }
                 });
             });

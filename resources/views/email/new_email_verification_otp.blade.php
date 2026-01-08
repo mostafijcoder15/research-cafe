@@ -124,7 +124,7 @@
                                     <tbody>
                                       <tr>
                                         <td style="width:250px;">
-                                          <img alt="Reasearch Admission" height="auto" src="https://researchadmission.com/supervisor/web/images/ra-logo-new.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="250">
+                                          <img alt="Reasearch Admission" height="auto" src="https://researchadmission.com/cafe/web/images/ra-cafe-logo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="250">
                                         </td>
                                       </tr>
                                     </tbody>
@@ -152,7 +152,7 @@
                             <tbody>
                               <tr>
                                 <td align="left" style="font-size:0px;padding:0px;word-break:break-word;">
-                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;text-align:left;color:#333e49;">Hi {{$student->first_name}} {{$student->last_name}}, <br><br> Please use the following One Time Password (OTP) to access the form: <br><br> <b>{{$otp}}</b> <br><br> Do not share this OTP with anyone.</div>
+                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;text-align:left;color:#333e49;">Hi {{$cafe_user->first_name}} {{$cafe_user->last_name}}, <br><br> Please use the following One Time Password (OTP) to access the form: <br><br> <b>{{$otp}}</b> <br><br> Do not share this OTP with anyone.</div>
                                 </td>
                               </tr>
                             </tbody>
