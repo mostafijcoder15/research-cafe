@@ -642,6 +642,63 @@
                                 </div>
                             </a>
                         </div>
+                        <style>
+                            .ask_question_answer .inner{
+                                margin-top: 1rem;
+                                background: #f3f2f9;
+                                padding: 1rem;
+                                border-radius: .375rem;
+                            }
+                            .ask_question_answer .inner .item{
+                                display: flex;
+                                width: 100%;
+                                gap: .75rem;
+                            }
+                            .ask_question_answer .inner .item .left{
+                                width: 2rem;
+                                height: 2rem;
+                                background: #fff;
+                                padding: .25rem;
+                                border: 1px solid #afaad65e;
+                                border-radius: .375rem;
+                                z-index: 1;
+                                align-content: center;
+                                margin-top: .15rem;
+                                text-align: center;
+                                line-height: 1.8;
+                            }
+                            .ask_question_answer .inner .item .right{
+                                width: calc(100% - 2rem);
+                                align-self: center;
+                            }
+                            .ask_question_answer .inner .item.question .right{
+                                line-height: 1.25;
+                                font-size: .9rem;
+                                letter-spacing: .25px;
+                                font-weight: 600;
+                                color: #585757;
+                            }
+                        </style>
+                        <div class="col-md-12 ask_question_answer">
+                            <div class="inner">
+                                <div class="item question mb-2">
+                                    <div class="left">
+                                        <i class="fi fi-rr-message-question"></i>
+                                    </div>
+                                    <div class="right">
+                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?
+                                    </div>
+                                </div>
+                                <div class="item answer">
+                                    <div class="left">
+                                        <i class="fi fi-rr-answer-alt"></i>
+                                    </div>
+                                    <div class="right">
+                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptates asperiores beatae repellat hic minima, vero illum aliquam nihil. Laboriosam quas in maiores repellendus quia ex?
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="col-md-12 ask_question_form">
                             <div class="inner">
                                 <div class="left">
