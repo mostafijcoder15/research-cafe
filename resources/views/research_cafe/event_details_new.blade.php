@@ -63,11 +63,14 @@
         width: calc(100% - 3rem);
         align-self: center;
     }
+    .details_page .flex_item.host .right .bold_text {
+        color: #d3d0d0;
+    }
     .details_page .flex_item .left .host_logo{
         width: 2.75rem;
         height: 2.75rem;
-        background: #fff;
-        padding: .1rem;
+        background: transparent;
+        padding: 0;
         border: 1px solid #afaad62e;
         border-radius: .375rem;
         align-content: center;
@@ -213,16 +216,21 @@
         font-weight: 500;
         font-size: .9rem;
     }
-    /* .details_page .details_top{
-        background-image: linear-gradient(to bottom, rgb(220 243 249 / 24%) 0%, rgb(251 254 255 / 95%) 0%), url('/web/images/event-1.jpg');
+    .details_page .details_top{
+        background-image: url('web/images/event-bg.png');
         background-size: cover;
-        background-position: center 39%;
-    } */
+        background-position: center 100%;
+        background-repeat: no-repeat;
+        color: #d3d0d0;
+    }
     .details_page .details_top .main_title{
-        font-size: 1.5rem;
+        font-size: 1.1rem;
         font-weight: 600;
-        margin-bottom: 2rem;
+        margin-bottom: 1.25rem;
         line-height: 1.25;
+    }
+    .details_page .details_top .light_text{
+        color: #8f9193;
     }
     .details_page .details_top .bottom .flex_item{
         padding: .75rem;
@@ -240,6 +248,7 @@
         font-weight: 500;
         background: #ddd2db;
         right: 2rem;
+        color: #161c2d;
     }
     /* .details_page .details_top .speaker{
         align-self: end;
@@ -263,6 +272,9 @@
      .details_page .details_top .right_info .item .bold{
         font-weight: 500;
         font-size: .85rem;
+     }
+     .details_page .details_top .bottom_row .col-md-4{
+        align-self: center;
      }
     
 </style>
@@ -292,6 +304,17 @@
                         </div>
                         <div class="col-md-4 speaker">
                             <div class="right_info">
+                                <div class="flex_item host mb-4">
+                                    <div class="left">
+                                        <div class="host_logo">
+                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <span class="light_text">Event By </span>
+                                        <span class="bold_text d-block">Research Admission</span>
+                                    </div>
+                                </div>
                                 <div class="item">
                                     <i class="fi fi-rr-calendar"></i>
                                     Date: <span class="bold">13 Dec 2025</span>
@@ -308,19 +331,14 @@
                                     <i class="fi fi-rr-fee-receipt"></i>
                                     Admission Fees: <span class="bold">£50</span>
                                 </div>
-                                <div class="reserve_btn_box">
-                                    <button type="button" class="btn gen_btn reserve_btn">
-                                        Reserve a Seat
-                                    </button>
-                                    <div class="btn_bottom">
-                                        <span>Deadline</span> <br>
-                                        10 Days left
-                                    </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-calendar-exclamation"></i>
+                                    Deadline: <span class="bold">10 Days left</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-4">
+                    <div class="row mt-3 bottom_row">
                         <div class="col-md-4">
                             <span class="icon_line d-block mb-1">
                                 <i class="fi fi-rr-shield-trust me-1"></i>
@@ -342,16 +360,14 @@
                             </span>
                         </div>
                         <div class="col-md-4">
-                            <div class="flex_item host mb-0">
-                                <div class="left">
-                                    <div class="host_logo">
-                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
-                                    </div>
-                                </div>
-                                <div class="right">
-                                    <span class="light_text">Event By </span>
-                                    <span class="bold_text d-block">Research Admission</span>
-                                </div>
+                            <div class="reserve_btn_box">
+                                <a href="{{ url('reserve-a-seat') }}" type="button" class="btn gen_btn reserve_btn">
+                                    Reserve a Seat
+                                </a>
+                                {{-- <div class="btn_bottom">
+                                    <span>Deadline</span> <br>
+                                    10 Days left
+                                </div> --}}
                             </div>
                         </div>
                     </div>
@@ -514,7 +530,7 @@
                             10 Days left
                         </div>
                     </div> --}}
-                    <div class="enroll_line mt-3">
+                    <div class="enroll_line">
                         <span>Session Duration:</span> 60 minutes
                     </div>
                     <div class="speaker mt-4">

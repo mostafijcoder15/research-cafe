@@ -652,7 +652,16 @@
                             </tbody>
                         </table>
                         <hr>
-                        <div class="row mb-3">
+                        <div class="row">
+                            <div class="col-md-10">
+                                Are you consultant of Research Admission?
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <span class="simpl_bdg red_bdg">No</span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row mb-2">
                             <div class="col-md-10">
                                 Are you member of Research Admission?
                             </div>
@@ -670,15 +679,6 @@
                                 <span class="simpl_bdg green_bdg">Yes</span>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10">
-                                Are you consultant of Research Admission?
-                            </div>
-                            <div class="col-md-2 text-end">
-                                <span class="simpl_bdg red_bdg">No</span>
-                            </div>
-                        </div>
-                        <hr>
                         <div>
                             <div class="light_text">Research Admission Role</div>
                             <span class="simpl_bdg consultant_bdg">Consultant</span>

@@ -198,13 +198,27 @@
     #append_speaker .speaker_div .remove_speaker_div .fi{
         font-size: 0.6rem;
     }
-    .speaker_list .item{
-        border: 1px solid #afaad62e;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.375rem;
-        margin-bottom: 0.75rem;
+    #append_requirement .requirement_div {
+        background: #afaad626;
+        padding: 1rem;
+        border-radius: .375rem;
     }
-    .speaker_list .item .table>:not(caption)>*>* {
+    .list_item{
+        border: 1px solid #afaad62e;
+        border-radius: .375rem;
+        background: #afaad626;
+    }
+    .list_item .item{
+        border-bottom: 1px solid #afaad62e;
+        padding: 0.25rem 0.5rem;
+    }
+    .list_item .item:last-child{
+        border-bottom: none;
+    }
+    .list_item .item .action_btn{
+        border: 1px solid #d7d6dd;
+    }
+    .list_item .item .table>:not(caption)>*>* {
         border-bottom: none;
         padding: 0;
         align-content: space-evenly;
@@ -220,6 +234,9 @@
     }
     .speaker_list .item .table tr td:nth-child(4) {
         width: 25%;
+    }
+    .requirement_list .item .table tr td:nth-child(1) {
+        width: 90%;
     }
     .create_event .total_box{
         background: #fff;
@@ -306,14 +323,88 @@
                                         <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
                                     </div>
                                     <div class="col-md-1 text-center">
-                                        <div class="action_btn add_more_requirement_div mx-auto">
+                                        <div class="action_btn add_requirement_btn mx-auto">
                                             <a href="javascript:void(0)" class="" data-tooltip="Add Requirement">
                                                 <i class="fi fi-rr-plus"></i>
                                             </a>
                                         </div>                          
                                     </div>
                                 </div>
-                                <div class="row" id="append_requirement"></div>
+                                <div class="row">
+                                    <div class="col-md-12 add_requirement" id="append_requirement">
+                                        <div class="requirement_div">
+                                            <div class="row">
+                                                <div class="col-md-10">
+                                                    <input type="text" class="form-control" placeholder="Add Requirement" name="requirement">
+                                                </div>
+                                                <div class="col-md-2 text-end ps-0">
+                                                    <button type="button" class="btn gen_btn_cl remove_requirement_btn">
+                                                        <i class="fi fi-rr-cross"></i>    
+                                                    </button>
+                                                    <button class="btn gen_btn" type="button">Save</button>
+                                                </div>
+                                            </div> 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mt-3">
+                                        <div class="list_item requirement">
+                                            <div class="item">
+                                                <table class="table mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ab, amet.
+                                                            </td>
+                                                            <td>
+                                                                <div class="action_btn ms-auto">
+                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                        <i class="fi fi-rr-trash"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="item">
+                                                <table class="table mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                Lorem ipsum dolor sit amet.
+                                                            </td>
+                                                            <td>
+                                                                <div class="action_btn ms-auto">
+                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                        <i class="fi fi-rr-trash"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="item">
+                                                <table class="table mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                Lorem ipsum dolor sit amet consectetur adipisicing.
+                                                            </td>
+                                                            <td>
+                                                                <div class="action_btn ms-auto">
+                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                        <i class="fi fi-rr-trash"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="row mt-4">
                                     <div class="col-md-11"> 
                                         <h6 class="white_box_title mb-0">
@@ -340,19 +431,45 @@
                                         <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
                                     </div>
                                     <div class="col-md-1 text-center">
-                                        <div class="action_btn add_more_speaker_div mx-auto">
-                                            <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                        <div class="action_btn add_speaker_btn mx-auto">
+                                            <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
                                                 <i class="fi fi-rr-plus"></i>
                                             </a>
                                         </div>                          
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-12" id="append_speaker">
-    
+                                    <div class="col-md-12 add_speaker" id="append_speaker">
+                                        <div class="speaker_div mt-3">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <input type="text" class="form-control" placeholder="Speaker Name" name="speaker_name">
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <input type="text" class="form-control" placeholder="Speaker Designation" name="speaker_designation">
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <input type="text" class="form-control" placeholder="Speaker University" name="speaker_university">
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <select name="speaker_country" class="form-control" id="">
+                                                        <option value="" selected disabled>Select one</option>
+                                                        <option value="">Opt one</option>
+                                                        <option value="">Opt two</option>
+                                                        <option value="">Opt three</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-12 text-end">
+                                                    <button type="button" class="btn gen_btn_cl remove_speaker_btn">
+                                                        <i class="fi fi-rr-cross"></i>    
+                                                    </button>
+                                                    <button class="btn gen_btn" type="button">Save</button>
+                                                </div>
+                                            </div> 
+                                        </div>
                                     </div>
                                     <div class="col-md-12 mt-3">
-                                        <div class="speaker_list">
+                                        <div class="list_item speaker_list">
                                             <div class="item">
                                                 <table class="table mb-0">
                                                     <tbody>
@@ -757,6 +874,14 @@
             $(this).closest('.learn_div').remove();
         });
 
+        $(".add_requirement").hide();
+        $(".add_requirement_btn").click(function () {
+            $(".add_requirement").toggle();
+        });
+        $(".remove_requirement_btn").click(function () {
+            $(".add_requirement").hide();
+        });
+
         // Add new Requrement
         $(".add_more_requirement_div").on('click', function() {
         var html = `    
@@ -811,6 +936,14 @@
         // Remove Requrement
         $('#append_session').on('click', '.remove_session_div', function() {
             $(this).closest('.session_div').remove();
+        });
+
+        $(".add_speaker").hide();
+        $(".add_speaker_btn").click(function () {
+            $(".add_speaker").toggle();
+        });
+        $(".remove_speaker_btn").click(function () {
+            $(".add_speaker").hide();
         });
 
         // Add new Speaker
