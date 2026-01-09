@@ -22,6 +22,10 @@
     <link href="{{ asset('web/css/colors/default.css') }}" rel="stylesheet" id="color-opt">
 
     <link href="{{ asset('css/flatpickr/dist/flatpickr.min.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ asset('css/noty/lib/noty.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ asset('css/noty/lib/themes/sunset.css') }}" rel="stylesheet" type="text/css"> 
+    <link href="{{ asset('css/wait-me/waitMe.min.css')}}"  rel="stylesheet" type="text/css">
+    <link href="{{ asset('css/pretty-checkbox/pretty-checkbox.min.css')}}"  rel="stylesheet" type="text/css">
     <!--Select 2 add-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
@@ -376,6 +380,9 @@
         .gen_btn_cl:hover {
             background: #fff;
             color: #ffc107;
+        }
+        .gen_btn_cl .fi {
+            font-size: 0.6rem;
         }
         .simpl_bdg {
             background: #e5e4f2;

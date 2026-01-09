@@ -232,10 +232,6 @@
     .details_page .details_top .bottom .flex_item .left .fi{
         background: #fff;
     }
-    .details_page .details_top .col_right_div{
-        float: right;
-        margin-right: 1rem;
-    }
     .details_page .details_top .type_bdg{
         position: absolute;
         top: -.75rem;
@@ -245,9 +241,29 @@
         background: #ddd2db;
         right: 2rem;
     }
-    .details_page .details_top .speaker{
+    /* .details_page .details_top .speaker{
         align-self: end;
-    }
+    } */
+     .details_page .details_top .right_info{
+        border: 1px solid #afaad652;
+        border-radius: .375rem;
+        padding: 1.5rem;
+     }
+     .details_page .details_top .right_info .item{
+        padding-bottom: .5rem;
+     }
+     .details_page .details_top .right_info .item:last-child{
+        padding-bottom: 0;
+     }
+     .details_page .details_top .right_info .item .fi{
+        position: relative;
+        top: 0.15rem;
+        margin-right: .75rem;
+     }
+     .details_page .details_top .right_info .item .bold{
+        font-weight: 500;
+        font-size: .85rem;
+     }
     
 </style>
 @endpush
@@ -273,33 +289,59 @@
                             <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</p>
                             <div class="light_text mt-3">Event Details</div>
                             <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt nihil aliquam deserunt ut dolore quidem id est neque, voluptatum maiores amet facilis repellendus totam porro eius architecto ea eveniet libero veniam quaerat nostrum cumque error doloremque repellat. Quod veniam optio corrupti, voluptate molestias facere, recusandae veritatis obcaecati laboriosam, dolore ipsum!</p>
-                            <div class="row mt-3">
-                                <div class="col-md-6">
-                                    <span class="icon_line d-block mb-1">
-                                        <i class="fi fi-rr-shield-trust me-1"></i>
-                                        <span>Language:</span> English, Bangla
-                                    </span>
-                                    <span class="icon_line d-block">
-                                        <i class="fi fi-rr-shield-trust me-1"></i>
-                                        <span>Suitable for:</span> PhD Applicant
-                                    </span>
+                        </div>
+                        <div class="col-md-4 speaker">
+                            <div class="right_info">
+                                <div class="item">
+                                    <i class="fi fi-rr-calendar"></i>
+                                    Date: <span class="bold">13 Dec 2025</span>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="col_right_div">
-                                        <span class="icon_line d-block mb-1">
-                                            <i class="fi fi-rr-shield-trust me-1"></i>
-                                            Certificate after completion
-                                        </span>
-                                        <span class="icon_line d-block">
-                                            <i class="fi fi-rr-shield-trust me-1"></i>
-                                            <span>Level:</span> Beginner
-                                        </span>
+                                <div class="item">
+                                    <i class="fi fi-rr-clock"></i>
+                                    Time: <span class="bold">4:45 PM</span>
+                                </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-video-camera-alt"></i>
+                                    Session Format: <span class="bold">Online</span>
+                                </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-fee-receipt"></i>
+                                    Admission Fees: <span class="bold">£50</span>
+                                </div>
+                                <div class="reserve_btn_box">
+                                    <button type="button" class="btn gen_btn reserve_btn">
+                                        Reserve a Seat
+                                    </button>
+                                    <div class="btn_bottom">
+                                        <span>Deadline</span> <br>
+                                        10 Days left
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4 speaker">
-                            {{-- <div class="main_line">Offered By</div> --}}
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <span class="icon_line d-block mb-1">
+                                <i class="fi fi-rr-shield-trust me-1"></i>
+                                <span>Language:</span> English, Bangla
+                            </span>
+                            <span class="icon_line d-block">
+                                <i class="fi fi-rr-shield-trust me-1"></i>
+                                <span>Suitable for:</span> PhD Applicant
+                            </span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="icon_line d-block mb-1">
+                                <i class="fi fi-rr-shield-trust me-1"></i>
+                                Certificate after completion
+                            </span>
+                            <span class="icon_line d-block">
+                                <i class="fi fi-rr-shield-trust me-1"></i>
+                                <span>Level:</span> Beginner
+                            </span>
+                        </div>
+                        <div class="col-md-4">
                             <div class="flex_item host mb-0">
                                 <div class="left">
                                     <div class="host_logo">
@@ -313,7 +355,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-4 bottom">
+                    {{-- <div class="row mt-4 bottom">
                         <div class="col-md-3">
                             <div class="flex_item">
                                 <div class="left">
@@ -364,7 +406,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
             <div class="col-md-8">
@@ -463,7 +505,7 @@
             </div>
             <div class="col-md-4">
                 <div class="white_box">
-                    <div class="reserve_btn_box">
+                    {{-- <div class="reserve_btn_box">
                         <button type="button" class="btn gen_btn reserve_btn">
                             Reserve a Seat
                         </button>
@@ -471,7 +513,7 @@
                             <span>Deadline</span> <br>
                             10 Days left
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="enroll_line mt-3">
                         <span>Session Duration:</span> 60 minutes
                     </div>

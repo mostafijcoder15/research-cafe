@@ -23,11 +23,13 @@ class ResearchCafe extends Authenticatable
         'nationality',
         'gender',
         'university',
+        'institute_country',
         'height_academic_level',
         'present_location',
         'is_academic',
         'is_research_professional',
         'joining_purpose',
+        'others_joining_purpose_reaseons',
         'status',
         'last_logged_timezone',
         'last_logged_at',
@@ -40,7 +42,15 @@ class ResearchCafe extends Authenticatable
         'password', 'remember_token',
     ];
 
-    public function get_country(){
+    public function country(){
         return $this->belongsTo('App\Country', 'nationality');
+    }
+
+    public function presentLocation(){
+        return $this->belongsTo('App\Country', 'present_location');
+    }
+
+    public function instituteCountry(){
+        return $this->belongsTo('App\Country', 'institute_country');
     }
 }

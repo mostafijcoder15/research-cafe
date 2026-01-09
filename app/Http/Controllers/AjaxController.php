@@ -54,35 +54,7 @@ class AjaxController extends Controller
 	{
         $carbon=new \Carbon\Carbon;
 
-		if($name=="update_profile"){
-
-            $validator=\Validator::make($req->all(), [
-                'first_name'=>'required',
-                'last_name'=>'required',
-                'university_id'=>'required',
-                'department'=>'required',
-                'designation'=>'required',
-            ]);
-
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-            }
-
-            $data = User::find($req->id);
-            $data->first_name =$req->first_name;
-            $data->last_name =$req->last_name;
-            $data->university_id =$req->university_id;
-            $data->university_name =NULL;
-            $data->department =$req->department;
-            $data->others_department =NULL;
-            $data->designation =$req->designation;
-            $data->update();
-
-            return response(
-                ['msg'=>'Saved successfully.']
-            );
-        }elseif($name=="update_password_reset_info"){
+		if($name=="update_password_reset_info"){
 
             $applicant =User::find($req->id);
             $validator=\Validator::make($req->all(), [
@@ -313,10 +285,10 @@ class AjaxController extends Controller
             $request_email = $req->email;
             $from = 'notification@researchadmission.com';
 
-            // Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
-            //     $message->from($from);
-            //     $message->to($request_email)->subject('Your One-Time Verification Code');
-            // });
+            Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
+                $message->from($from);
+                $message->to($request_email)->subject('Your One-Time Verification Code');
+            });
 
             return response()->json([
                 'msg'=>'Please check your email. We have sent you a verification code your email address.',
@@ -349,6 +321,29 @@ class AjaxController extends Controller
                 $errors=$validator->errors()->all();
                 return response(['msg'=>$errors[0]], 422);
             }
+
+            //  // Active OTP exists check
+            // $activeOtp = EmailVerificationOtp::where('email', $email)
+            //     ->where('user_type', 'new_supervisor')
+            //     ->where('expires_at', '>', now())
+            //     ->first();
+
+            // if ($activeOtp) {
+            //     return response([
+            //         'msg' => 'OTP already sent. Please wait before requesting again.'
+            //     ], 429);
+            // }
+
+            // // ⏱ Hourly limit (max 3)
+            // $hourlyCount = EmailVerificationOtp::where('email', $email)
+            //     ->where('created_at', '>=', now()->subHour())
+            //     ->count();
+
+            // if ($hourlyCount >= 2) {
+            //     return response([
+            //         'msg' => 'Too many OTP requests. Try again after 1 hour.'
+            //     ], 429);
+            // }
 
             $otp = $req->otp1 . $req->otp2 . $req->otp3 . $req->otp4 . $req->otp5;
 
@@ -458,10 +453,10 @@ class AjaxController extends Controller
                 $request_email = $req->email;
                 $from = 'notification@researchadmission.com';
 
-                // Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
-                //     $message->from($from);
-                //     $message->to($request_email)->subject('Your One-Time Verification Code');
-                // });
+                Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
+                    $message->from($from);
+                    $message->to($request_email)->subject('Your One-Time Verification Code');
+                });
 
                 return response()->json([
                     'msg'=>'Please check your email. We have sent you a verification code your email address.',
@@ -595,11 +590,11 @@ class AjaxController extends Controller
         }elseif($name=="onboard_cafe_signup"){
 
             $rules = [
-                'height_academic_level' => 'required|in:00,01,02,03,04,05',
+                'height_academic_level' => 'required|in:00,01,02,03,04,05,06,07,08,09',
             ];
 
             // university required only for level 1,3,5
-            if (in_array($req->current_level, [1, 3, 5])) {
+            if (in_array($req->current_level, [1, 3, 4, 5, 6])) {
                 $rules['university'] = 'required|string|max:50';
             }
 
@@ -618,7 +613,7 @@ class AjaxController extends Controller
             }
 
             $cafeData = new ResearchCafe;
-            $cafeData->current_level = $req->current_level;
+            //$cafeData->current_level = $req->current_level;
             $cafeData->first_name = $req->first_name;
             $cafeData->last_name = $req->last_name;
             $cafeData->email = $req->email;
@@ -628,11 +623,13 @@ class AjaxController extends Controller
             $cafeData->gender = $req->gender;
             $cafeData->present_location = $req->current_location;
             $cafeData->university  = $req->university;
-            $cafeData->academic_level = $req->height_academic_level;
+            $cafeData->institute_country  = $req->institute_country;
+            $cafeData->height_academic_level = $req->height_academic_level;
             //$cafeData->is_academic = $req->is_academic;
             $cafeData->is_research_professional = $req->is_research_professional;
-            $cafeData->membership_number = membershipNumber($req->height_academic_level, $req->is_academic, $req->is_research_professional);
+            $cafeData->membership_number = membershipNumber($req->current_level, null);
             $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+            $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons;
             $cafeData->save();
 
             // Mail::to($req->email)
@@ -648,6 +645,171 @@ class AjaxController extends Controller
                 // ]
             ]);
 
+        }elseif($name=="personal_information_update"){
+
+            $validator=\Validator::make($req->all(), [
+                'first_name'=>'required',
+                'last_name'=>'required', 
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $cafeData = ResearchCafe::find($user->id);
+            $cafeData->first_name =$req->first_name;
+            $cafeData->last_name =$req->last_name; 
+            $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
+            $cafeData->nationality = $req->nationality;
+            $cafeData->gender = $req->gender;
+            $cafeData->present_location = $req->present_location;
+            $cafeData->update();
+
+            return response([
+                'msg'=>'Personal Information Saved successfully.',
+                // 'data'=>[
+                //     'first_name' => $req->first_name,
+                //     'last_name' => $req->last_name, 
+                // ]
+            ]);
+        }elseif($name=="institut_currently_updated"){
+
+            $validator=\Validator::make($req->all(), [
+                'institute_name'=>'required',
+                'institute_country'=>'required', 
+                'current_level'=>'required', 
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $cafeData = ResearchCafe::find($user->id);
+            $cafeData->university = $req->institute_name;
+            $cafeData->institute_country = $req->institute_country; 
+            $cafeData->current_level = $req->current_level;
+            $cafeData->height_academic_level = $req->height_academic_level;
+            $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+            $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons; 
+            $cafeData->update();
+
+            return response([
+                'msg'=>'Personal Information Saved successfully.' 
+            ]);
+        }elseif($name=="profile_new_email_otp_send"){
+
+            $validator=\Validator::make($req->all(), [
+                'new_email' => [
+                    'required',
+                    'email',
+                    'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
+                    'max:255',
+                ],
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $cafe = ResearchCafe::find($user->id);
+
+            $otp = rand(10000, 99999);
+
+            $expiry = Carbon::now()->addDays(7); // OTP valid for 7 days
+
+            EmailVerificationOtp::create([
+                'email' => $req->new_email,
+                'otp' => $otp,
+                'expires_at' => $expiry,
+                'user_id' => $cafe->id,
+                'user_type' => 'cafe',
+            ]);
+
+            $data['cafe_user'] = $cafe;
+            $data['otp'] = $otp;
+            $user_new_mail = $req->new_email;
+            $from = 'notification@researchadmission.com';
+
+            Mail::send('email.new_email_verification_otp',$data, function ($message) use ($user_new_mail,$from) {
+                $message->from($from);
+                $message->to($user_new_mail)->subject("OTP Verification");
+            });
+
+            return response(
+                ['msg'=>'Please check your email. We have sent you an email to OTP your new email address.']
+            );
+        }elseif($name=="cafe_email_otp_verification"){
+
+            $validator=\Validator::make($req->all(), [
+                'otp1' =>'required',
+                'otp2' =>'required',
+                'otp3' =>'required',
+                'otp4' =>'required',
+                'otp4' =>'required',
+            ],
+            [
+                'otp1.required'=>'Each Otp field is required',
+                'otp2.required'=>'Each Otp field is required',
+                'otp3.required'=>'Each Otp field is required',
+                'otp4.required'=>'Each Otp field is required',
+                'otp5.required'=>'Each Otp field is required',
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $otp = $req->otp1 . $req->otp2 . $req->otp3 . $req->otp4 . $req->otp5;
+
+            $verify_otp = EmailVerificationOtp::where('otp', $otp)->first();
+
+            if (!$verify_otp) {
+                return response([
+                    'msg' => 'Invalid OTP'
+                ], 403);
+            }
+
+            if ($otp == $verify_otp->otp) {
+                // Check if OTP is expired
+                if (Carbon::now()->lt($verify_otp->expires_at)) {
+                    $cafe = ResearchCafe::find($user->id);
+                    $cafe->email = $verify_otp->email;
+                    $cafe->update();
+
+                    $verify_otp->update([
+                        'is_verified' => 1,
+                    ]);
+
+                    $data['user'] = $user;
+                    $user_new_mail = $verify_otp->email;
+                    $from = 'notification@researchadmission.com';
+
+                    Mail::send('email.cafe_email_change_confirmation',$data, function ($message) use ($user_new_mail,$from) {
+                        $message->from($from);
+                        $message->to($user_new_mail)->subject("Research Cafe - Email Change Confirmation");
+                    });
+
+                    return response([
+                        'msg' => 'OTP verified successfully',
+                    ]);
+                } else {
+                    return response([
+                        'msg' => 'OTP has expired'
+                    ], 403);
+                }
+            }
         }
     }
 }

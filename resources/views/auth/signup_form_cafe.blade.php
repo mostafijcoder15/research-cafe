@@ -946,7 +946,7 @@
                 </div> --}}
 
                 <p class="title_line">Thanks for your interest in joining our community! <br> Membership will be open to everyone.</p>
-                <p class="title_line">Starting <strong>15 January 2026</strong>.</p>
+                <p class="title_line">Starting <strong>1st February 2026</strong>.</p>
 
                 {{-- <form id="email_form" method="POST" action="">
                     <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off">

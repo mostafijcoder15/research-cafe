@@ -41,6 +41,24 @@
     .reserve_a_seat .left_box{
         padding: 2rem;
     }
+    .reserve_a_seat .left_box .user_info .icon_text{
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+    }
+    .reserve_a_seat .left_box .user_info .icon_text .fi{
+        background: #afaad626;
+        font-size: .85rem;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 30px;
+        color: #50519e;
+        display: block;
+        margin-top: 0.25rem;
+    }
     .reserve_a_seat .left_box .limit_box{
         border: 1px solid #afaad652;
         border-radius: .375rem;
@@ -239,9 +257,23 @@
                             <div class="left_box">
                                 <div class="light_text">Details</div>
                                 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam laboriosam non itaque ipsam culpa dolore.
-                                <div class="light_text mt-3">User Details</div>
-                                <div class="user_name">John Philip</div>
-                                <div>johnphilip@gmail.com</div>
+                                <div class="user_info mt-3">
+                                    <div class="light_text">User Details</div>
+                                    <div class="row mt-1">
+                                        <div class="col-md-6">
+                                            <div class="icon_text">
+                                                <i class="fi fi-rr-user"></i>
+                                                John Philip
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="icon_text">
+                                                <i class="fi fi-rr-envelope"></i>
+                                                johnphilip@gmail.com
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="limit_box mt-4">
                                     <table class="table">
                                         <tbody>

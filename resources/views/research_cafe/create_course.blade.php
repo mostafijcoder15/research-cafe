@@ -19,12 +19,12 @@
         left: -9999px;
     }
     .create_event .white_box .radio_box label input:checked + span:before {
-        box-shadow: inset 0 0 0 0.3em #ddd2db;
+        box-shadow: inset 0 0 0 0.3em #50519e99;
     }
     .create_event .white_box .radio_box label span {
         display: flex;
         align-items: center;
-        padding: 0 0.35em;
+        padding: 0 0.35em 0 0;
         border-radius: .375rem;
         transition: 0.25s ease;
     }
@@ -38,7 +38,7 @@
         border-radius: .25rem;
         margin-right: 0.375em;
         transition: 0.25s ease;
-        box-shadow: inset 0 0 0 0.125em #ddd2db;
+        box-shadow: inset 0 0 0 0.125em #50519e61;
     }
     .create_event .white_box  h6.white_box_title {
         font-size: .9rem !important;
@@ -184,6 +184,58 @@
         color: inherit;
         background-color: #e5e4f2;
     }
+    #append_session .session_time{
+        top: .325rem;
+        right: 1.5rem;
+        position: absolute;
+        font-size: .8rem;
+    }
+    #append_speaker .speaker_div{
+        background: #afaad626;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    #append_speaker .speaker_div .remove_speaker_div .fi{
+        font-size: 0.6rem;
+    }
+    .speaker_list .item{
+        border: 1px solid #afaad62e;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        margin-bottom: 0.75rem;
+    }
+    .speaker_list .item .table>:not(caption)>*>* {
+        border-bottom: none;
+        padding: 0;
+        align-content: space-evenly;
+    }
+    .speaker_list .item .table tr td:nth-child(1) {
+        width: 25%;
+    }
+    .speaker_list .item .table tr td:nth-child(2) {
+        width: 15%;
+    }
+    .speaker_list .item .table tr td:nth-child(3) {
+        width: 25%;
+    }
+    .speaker_list .item .table tr td:nth-child(4) {
+        width: 25%;
+    }
+    .create_event .total_box{
+        background: #fff;
+        border-radius: 0.375rem;
+        padding: 0;
+    }
+    .create_event .total_box .left_box{
+        padding: 1.5rem;
+    }
+    .create_event .total_box .right_box{
+        background: #afaad659;
+        padding: 1.5rem;
+        border-top-right-radius: .375rem;
+        border-bottom-right-radius: .375rem;
+        height: 100%;
+    }
 </style>
 @endpush
 @section('content')
@@ -197,254 +249,394 @@
                 </h6>
             </div>
             <div class="col-md-12">
-                <div class="white_box">
+                <div class="white_box total_box">
                     <div class="row">
                         <div class="col-md-8">
-                            <div class="row">
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="title">Title</label>
-                                    <input type="text" class="form-control" placeholder="Title" name="title" autocomplete="off">
+                            <div class="left_box">
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="title">Title</label>
+                                        <input type="text" class="form-control" placeholder="Title" name="title" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="description">
+                                            Summary
+                                            <span class="light_text ms-1">Word Limit 150</span>
+                                        </label>
+                                        <textarea name="description" class="form-control" rows="3" placeholder="Summary"></textarea>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="details">Description</label>
+                                        <textarea name="details" class="form-control summernote" placeholder="Description"></textarea>
+                                    </div>
                                 </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="description">
-                                        Summary
-                                        <span class="light_text ms-1">Word Limit 150</span>
-                                    </label>
-                                    <textarea name="description" class="form-control" rows="3" placeholder="Summary"></textarea>
+                                <div class="row mt-2">
+                                    <div class="col-md-11"> 
+                                        <h6 class="white_box_title mb-0">
+                                            <i class="fi fi-rr-e-learning"></i>
+                                            What you'll learn
+                                        </h6>
+                                        <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                                    </div>
+                                    <div class="col-md-1 text-center">
+                                        <div class="action_btn add_more_learn_div mx-auto">
+                                            <a href="javascript:void(0)" class="" data-tooltip="Add Learning">
+                                                <i class="fi fi-rr-plus"></i>
+                                            </a>
+                                        </div>                          
+                                    </div>
                                 </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="details">Description</label>
-                                    <textarea name="details" class="form-control summernote" placeholder="Description"></textarea>
+                                <div class="row" id="append_learn"></div>
+                                <div class="row">
+                                    <div class="col-md-12 mt-4">
+                                        <h6 class="white_box_title mb-0">
+                                            <i class="fi fi-rr-skill-alt"></i>
+                                            Skills you'll gain
+                                        </h6>
+                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, dignissimos.</span>
+                                        <input type="text" class="form-control skills" id="skills" placeholder="Add Skills" name="skills" data-role="tagsinput">
+                                    </div>
+                                </div>
+                                <div class="row mt-4">
+                                    <div class="col-md-11"> 
+                                        <h6 class="white_box_title mb-0">
+                                            <i class="fi fi-rr-clip-file"></i>
+                                            Requirements
+                                        </h6>
+                                        <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                                    </div>
+                                    <div class="col-md-1 text-center">
+                                        <div class="action_btn add_more_requirement_div mx-auto">
+                                            <a href="javascript:void(0)" class="" data-tooltip="Add Requirement">
+                                                <i class="fi fi-rr-plus"></i>
+                                            </a>
+                                        </div>                          
+                                    </div>
+                                </div>
+                                <div class="row" id="append_requirement"></div>
+                                <div class="row mt-4">
+                                    <div class="col-md-11"> 
+                                        <h6 class="white_box_title mb-0">
+                                            <i class="fi fi-rr-time-fast"></i>
+                                            Session Breakdown
+                                        </h6>
+                                        <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                                    </div>
+                                    <div class="col-md-1 text-center">
+                                        <div class="action_btn add_more_session_div mx-auto">
+                                            <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                                <i class="fi fi-rr-plus"></i>
+                                            </a>
+                                        </div>                          
+                                    </div>
+                                </div>
+                                <div class="row" id="append_session"></div>
+                                <div class="row mt-4">
+                                    <div class="col-md-11"> 
+                                        <h6 class="white_box_title mb-0">
+                                            <i class="fi fi-rr-speaker"></i>
+                                            Session Speaker
+                                        </h6>
+                                        <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                                    </div>
+                                    <div class="col-md-1 text-center">
+                                        <div class="action_btn add_more_speaker_div mx-auto">
+                                            <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                                <i class="fi fi-rr-plus"></i>
+                                            </a>
+                                        </div>                          
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12" id="append_speaker">
+    
+                                    </div>
+                                    <div class="col-md-12 mt-3">
+                                        <div class="speaker_list">
+                                            <div class="item">
+                                                <table class="table mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                Jemi Anderson
+                                                            </td>
+                                                            <td>
+                                                                Professor
+                                                            </td>
+                                                            <td>
+                                                                University of Nottingham
+                                                            </td>
+                                                            <td>
+                                                                United Kingdom
+                                                            </td>
+                                                            <td>
+                                                                <div class="action_btn ms-auto">
+                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                        <i class="fi fi-rr-trash"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="item">
+                                                <table class="table mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                John Doe
+                                                            </td>
+                                                            <td>
+                                                                Consultant
+                                                            </td>
+                                                            <td>
+                                                                Aston University
+                                                            </td>
+                                                            <td>
+                                                                United Kingdom
+                                                            </td>
+                                                            <td>
+                                                                <div class="action_btn ms-auto">
+                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                        <i class="fi fi-rr-trash"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="item">
+                                                <table class="table mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                Jemi Anderson
+                                                            </td>
+                                                            <td>
+                                                                Professor
+                                                            </td>
+                                                            <td>
+                                                                University of Nottingham
+                                                            </td>
+                                                            <td>
+                                                                United Kingdom
+                                                            </td>
+                                                            <td>
+                                                                <div class="action_btn ms-auto">
+                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                                        <i class="fi fi-rr-trash"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="row mt-2">
-                                <div class="col-md-11"> 
-                                    <h6 class="white_box_title mb-0">
-                                        <i class="fi fi-rr-e-learning"></i>
-                                        What you'll learn
-                                    </h6>
-                                    <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                                </div>
-                                <div class="col-md-1 text-center">
-                                    <div class="action_btn add_more_learn_div mx-auto">
-                                        <a href="javascript:void(0)" class="" data-tooltip="Add Learning">
-                                            <i class="fi fi-rr-plus"></i>
-                                        </a>
-                                    </div>                          
-                                </div>
-                            </div>
-                            <div class="row" id="append_learn"></div>
-                            <div class="row">
-                                <div class="col-md-12 mt-4">
-                                    <h6 class="white_box_title mb-0">
-                                        <i class="fi fi-rr-skill-alt"></i>
-                                        Skills you'll gain
-                                    </h6>
-                                    <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, dignissimos.</span>
-                                    <input type="text" class="form-control skills" id="skills" placeholder="Add Skills" name="skills" data-role="tagsinput">
-                                </div>
-                            </div>
-                            <div class="row mt-4">
-                                <div class="col-md-11"> 
-                                    <h6 class="white_box_title mb-0">
-                                        <i class="fi fi-rr-clip-file"></i>
-                                        Requirements
-                                    </h6>
-                                    <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                                </div>
-                                <div class="col-md-1 text-center">
-                                    <div class="action_btn add_more_requirement_div mx-auto">
-                                        <a href="javascript:void(0)" class="" data-tooltip="Add Requirement">
-                                            <i class="fi fi-rr-plus"></i>
-                                        </a>
-                                    </div>                          
-                                </div>
-                            </div>
-                            <div class="row" id="append_requirement"></div>
-                            <div class="row mt-4">
-                                <div class="col-md-11"> 
-                                    <h6 class="white_box_title mb-0">
-                                        <i class="fi fi-rr-time-fast"></i>
-                                        Session Breakdown
-                                    </h6>
-                                    <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                                </div>
-                                <div class="col-md-1 text-center">
-                                    <div class="action_btn add_more_session_div mx-auto">
-                                        <a href="javascript:void(0)" class="" data-tooltip="Add Session">
-                                            <i class="fi fi-rr-plus"></i>
-                                        </a>
-                                    </div>                          
-                                </div>
-                            </div>
-                            <div class="row" id="append_session"></div>
-                            <div class="row mt-4">
-                                <div class="col-md-11"> 
-                                    <h6 class="white_box_title mb-0">
-                                        <i class="fi fi-rr-speaker"></i>
-                                        Session Speaker
-                                    </h6>
-                                    <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                                </div>
-                                <div class="col-md-1 text-center">
-                                    <div class="action_btn add_more_speaker_div mx-auto">
-                                        <a href="javascript:void(0)" class="" data-tooltip="Add Session">
-                                            <i class="fi fi-rr-plus"></i>
-                                        </a>
-                                    </div>                          
-                                </div>
-                            </div>
-                            <div class="row" id="append_speaker"></div>
                         </div>
                         <div class="col-md-4">
-                            <div class="row">
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="event_type">Type</label>
-                                    <input type="text" class="form-control" name="event_type" value="Course" autocomplete="off" readonly>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="user_type">User Type</label>
-                                    <div class="radio_box">
-                                        <label>
-                                            <input type="radio" name="user_type" checked/>
-                                            <span>PhD Student</span>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="user_type"/>
-                                            <span>Supervisor</span>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="user_type"/>
-                                            <span>Café Members</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="session_format">Session Format</label>
-                                    <div class="radio_box">
-                                        <label>
-                                            <input type="radio" name="session_format" checked/>
-                                            <span>Online</span>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="session_format"/>
-                                            <span>In Person</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <label class="form-label" for="start_date">Start Date</label>
-                                            <input type="text" class="form-control start_date" name="start_date" value="" placeholder="Start Date" autocomplete="off" readonly="readonly">
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="form-label" for="start_time">Start Time</label>
-                                            <select name="start_time" class="form-control" id="">
-                                                <option value="" selected disabled>Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
+                            <div class="right_box">
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="session_format">Session Format</label>
+                                        <div class="radio_box">
+                                            <label>
+                                                <input type="radio" name="session_format" value="online" checked/>
+                                                <span>Online</span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="session_format" value="in_person"/>
+                                                <span>In Person</span>
+                                            </label>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <label class="form-label" for="end_date">End Date</label>
-                                            <input type="text" class="form-control end_date" name="end_date" value="" placeholder="End Date" autocomplete="off" readonly="readonly">
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="form-label" for="end_time">End Time</label>
-                                            <select name="end_time" class="form-control" id="">
-                                                <option value="" selected disabled>Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
-                                        </div>
+                                    <div class="col-md-12 form-group mb-3" id="online_part">
+                                        <label class="form-label" for="venue">Vennue / Session Link</label>
+                                        <input type="text" class="form-control" placeholder="Vennue / Session Link" name="venue" autocomplete="off">
                                     </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <label class="form-label" for="reg_deadline">Registration Deadline</label>
-                                            <input type="text" class="form-control reg_deadline" name="reg_deadline" value="" placeholder="Registration Deadline" autocomplete="off" readonly="readonly">
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="form-label" for="reg_deadline_time">Time</label>
-                                            <select name="reg_deadline_time" class="form-control" id="">
-                                                <option value="" selected disabled>Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
+                                    <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
+                                        <div class="row">
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label class="form-label" for="venue_address">Venue Address</label>
+                                                <input type="text" class="form-control" placeholder="Venue Address" name="venue_address" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="form-label" for="venue_city">City</label>
+                                                <input type="text" class="form-control" placeholder="City" name="venue_city" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label class="form-label" for="venue_post_code">Post Code</label>
+                                                <input type="text" class="form-control" placeholder="Post Code" name="venue_post_code" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-12 form-group">
+                                                <label class="form-label" for="venue_country">Country</label>
+                                                <select name="venue_country" class="form-control" id="">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    <option value="">Opt one</option>
+                                                    <option value="">Opt two</option>
+                                                    <option value="">Opt three</option>
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="level">Level</label>
-                                    <select name="level" class="form-control" id="">
-                                        <option value="" selected disabled>Select one</option>
-                                        <option value="">Beginner</option>
-                                        <option value="">Intermediate</option>
-                                        <option value="">Advanced</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="level">Language</label>
-                                    <input type="text" class="form-control language" id="language" placeholder="Add Language" name="language" data-role="tagsinput">
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="capacity">Participant Capacity</label>
-                                    <input type="number" name="capacity" class="form-control" placeholder="Participant Capacity">
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="currency">Add Currency</label>
-                                    <input type="text" name="currency" class="form-control" placeholder="Add Currency">
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="certificate_completion">Certificate of Completion</label>
-                                    <div class="radio_box">
-                                        <label>
-                                            <input type="radio" name="certificate_completion" checked/>
-                                            <span>Yes</span>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="certificate_completion"/>
-                                            <span>No</span>
-                                        </label>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="start_date">Start Date</label>
+                                                <input type="text" class="form-control start_date" name="start_date" value="" placeholder="Start Date" autocomplete="off" readonly="readonly">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="start_time">Start Time</label>
+                                                <select name="start_time" class="form-control" id="">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    <option value="">Opt one</option>
+                                                    <option value="">Opt two</option>
+                                                    <option value="">Opt three</option>
+                                                </select>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label" for="venue">Vennue / Session Link</label>
-                                    <input type="text" class="form-control" placeholder="Vennue / Session Link" name="venue" autocomplete="off">
-                                </div>
-                                <div class="col-md-12 form-group mb-3 mt-2"> 
-                                    <h6 class="white_box_title mb-0">
-                                        <i class="fi fi-rr-corporate"></i>
-                                        Host
-                                    </h6>
-                                    <span class="light_text d-block mb-1">Lorem ipsum dolor sit amet.</span>
-                                    <div class="host_search mt-3">
-                                        <input type="text" class="form-control" placeholder="Search one" name="host" autocomplete="off">
-                                        <i class="fi fi-rr-search"></i>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="end_date">End Date</label>
+                                                <input type="text" class="form-control end_date" name="end_date" value="" placeholder="End Date" autocomplete="off" readonly="readonly">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="end_time">End Time</label>
+                                                <select name="end_time" class="form-control" id="">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    <option value="">Opt one</option>
+                                                    <option value="">Opt two</option>
+                                                    <option value="">Opt three</option>
+                                                </select>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3 mt-2"> 
-                                    <h6 class="white_box_title mb-0">
-                                        <i class="fi fi-rr-target-audience"></i>
-                                        Need Audience
-                                    </h6>
-                                    <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    <select class="form-control select2-multiple" multiple="multiple">
-                                        <option value="one">Opt one</option>
-                                        <option value="two">Opt two</option>
-                                        <option value="three">Opt three</option>
-                                        <option value="four">Opt four</option>
-                                        <option value="five">Opt five</option>
-                                    </select>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="reg_deadline">Registration Deadline</label>
+                                                <input type="text" class="form-control reg_deadline" name="reg_deadline" value="" placeholder="Registration Deadline" autocomplete="off" readonly="readonly">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="reg_deadline_time">Time</label>
+                                                <select name="reg_deadline_time" class="form-control" id="">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    <option value="">Opt one</option>
+                                                    <option value="">Opt two</option>
+                                                    <option value="">Opt three</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="level">Level</label>
+                                        <select name="level" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">Beginner</option>
+                                            <option value="">Intermediate</option>
+                                            <option value="">Advanced</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="level">Language</label>
+                                        <input type="text" class="form-control language" id="language" placeholder="Add Language" name="language" data-role="tagsinput">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="capacity">Participant Capacity</label>
+                                        <input type="number" name="capacity" class="form-control" placeholder="Participant Capacity">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="currency">Add Currency</label>
+                                        <select name="level" class="form-control" id="">
+                                            <option value="" selected disabled>Select one</option>
+                                            <option value="">$</option>
+                                            <option value="">£</option>
+                                            <option value="">€</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label" for="certificate_completion">Certificate of Completion</label>
+                                        <div class="radio_box">
+                                            <label>
+                                                <input type="radio" name="certificate_completion" checked/>
+                                                <span>Yes</span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="certificate_completion"/>
+                                                <span>No</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3"> 
+                                        <label class="form-label" for="host">Host</label>
+                                        <div class="host_search">
+                                            <input type="text" class="form-control" placeholder="Search one" name="host" autocomplete="off">
+                                            <i class="fi fi-rr-search"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3"> 
+                                        <label class="form-label" for="audience">Audience</label>
+                                        <select class="form-control select2-multiple" name="audience" multiple="multiple">
+                                            <option value="one">Student</option>
+                                            <option value="two">PhD Applicant</option>
+                                            <option value="three">PhD Candidate</option>
+                                            <option value="four">Post Doctoral Researcher</option>
+                                            <option value="five">Academic Faculty</option>
+                                            <option value="five">Research Professional</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3"> 
+                                        <label class="form-label" for="aud_country">Audience Country</label>
+                                        <select class="form-control select2-multiple" multiple="multiple">
+                                            <option value="one">Bangladesh</option>
+                                            <option value="two">United Kingdom</option>
+                                            <option value="three">Finland</option>
+                                            <option value="four">Spain</option>
+                                            <option value="five">Germany</option>
+                                            <option value="five">Switzerland</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group">
+                                        <label class="form-label" for="admission_type">Admission Type</label>
+                                        <div class="radio_box">
+                                            <label>
+                                                <input type="radio" name="admission_type" value="free" checked/>
+                                                <span>Free</span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="admission_type" value="paid"/>
+                                                <span>Paid</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 form-group mt-3" id="paid_part">
+                                        <div class="row">
+                                            <div class="col-md-4 form-group">
+                                                <label class="form-label" for="admission_currency">Currency</label>
+                                                <select name="admission_currency" class="form-control" id="">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    <option value="">$</option>
+                                                    <option value="">£</option>
+                                                    <option value="">€</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4 form-group">
+                                                <label class="form-label" for="admission_amount">Amount</label>
+                                                <input type="number" class="form-control" placeholder="Amount" name="admission_amount" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-4 form-group">
+                                                <label class="form-label" for="max_reservation">Reg. Limit</label>
+                                                <input type="number" class="form-control" placeholder="Limit" name="max_reservation" step="1" autocomplete="off">
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -461,6 +653,30 @@
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
 <script>
     $(function(){
+
+        $(document).ready(function () {
+            $('#paid_part').hide();
+
+            $('input[name="admission_type"]').on('change', function () {
+                if ($(this).val() === 'paid') {
+                    $('#paid_part').show();
+                } else {
+                    $('#paid_part').hide();
+                }
+            });
+        });
+
+        document.querySelectorAll('input[name="session_format"]').forEach((radio) => {
+            radio.addEventListener('change', function () {
+                if (this.value === 'in_person') {
+                    document.getElementById('in_person_part').style.display = 'block';
+                    document.getElementById('online_part').style.display = 'none';
+                } else {
+                    document.getElementById('online_part').style.display = 'block';
+                    document.getElementById('in_person_part').style.display = 'none';
+                }
+            });
+        });
 
         $(document).ready(function () {
             $('.select2-multiple').select2({
@@ -572,8 +788,12 @@
         var html = `    
             <div class="session_div col-md-12">
                 <div class="row">
-                    <div class="col-md-11 mt-3">
+                    <div class="col-md-8 mt-3">
                         <input type="text" class="form-control" placeholder="Add Session" name="session">
+                    </div>
+                    <div class="col-md-3 mt-3">
+                        <input type="text" class="form-control" placeholder="Set time" name="session_time">
+                        <span class="session_time">minutes</span>
                     </div>
                     <div class="col-md-1 mb-2 mt-3">
                         <div class="action_btn remove_session_div mx-auto">
@@ -596,18 +816,18 @@
         // Add new Speaker
         $(".add_more_speaker_div").on('click', function() {
         var html = `    
-            <div class="speaker_div col-md-12">
+            <div class="speaker_div mt-3">
                 <div class="row">
-                    <div class="col-md-3 mt-3">
+                    <div class="col-md-6 mb-3">
                         <input type="text" class="form-control" placeholder="Speaker Name" name="speaker_name">
                     </div>
-                    <div class="col-md-3 mt-3">
+                    <div class="col-md-6 mb-3">
                         <input type="text" class="form-control" placeholder="Speaker Designation" name="speaker_designation">
                     </div>
-                    <div class="col-md-3 mt-3">
+                    <div class="col-md-6 mb-3">
                         <input type="text" class="form-control" placeholder="Speaker University" name="speaker_university">
                     </div>
-                    <div class="col-md-2 mt-3">
+                    <div class="col-md-6 mb-3">
                         <select name="speaker_country" class="form-control" id="">
                             <option value="" selected disabled>Select one</option>
                             <option value="">Opt one</option>
@@ -615,12 +835,11 @@
                             <option value="">Opt three</option>
                         </select>
                     </div>
-                    <div class="col-md-1 mb-2 mt-3">
-                        <div class="action_btn remove_speaker_div mx-auto">
-                            <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                <i class="fi fi-rr-trash"></i>
-                            </a>
-                        </div>
+                    <div class="col-md-12 text-end">
+                        <button type="button" class="btn gen_btn_cl remove_speaker_div">
+                            <i class="fi fi-rr-cross"></i>    
+                        </button>
+                        <button class="btn gen_btn" type="button">Save</button>
                     </div>
                 </div> 
             </div>
