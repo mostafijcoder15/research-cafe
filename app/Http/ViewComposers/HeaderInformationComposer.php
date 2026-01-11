@@ -5,6 +5,7 @@ use Auth;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Notification;
 use App\Models\ResearchCafe;
+use App\Models\EmailVerificationOtp;
 use App\Country;
 use Carbon\Carbon;
  
