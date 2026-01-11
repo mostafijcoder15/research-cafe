@@ -392,14 +392,18 @@
                         <div class="institute_box">
                             <table>
                                 <tbody>
-                                    <tr>
-                                        <td>Name</td>
-                                        <td>{{ $cafeProfile->university }}</td>
-                                    </tr>
+                                    @if(!empty($cafeProfile->university))
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>{{ $cafeProfile->university }}</td>
+                                        </tr>
+                                    @endif
+                                    @if(!empty($cafeProfile->institute_country))
                                     <tr>
                                         <td>Location</td>
                                         <td>{{ optional($cafeProfile->instituteCountry)->name ?? ''}}</td>
                                     </tr>
+                                    @endif
                                     <tr>
                                         <td>Current Status</td>
                                         <td>
@@ -480,24 +484,28 @@
                             <form class="institut_currently_update_form" method="POST" action="{{ route('ajax-post',['name'=>'institut_currently_updated'])}}">
                                 {{ csrf_field() }}
                                 <div class="row">
-                                    <div class="col-md-12 form-group mb-3">
-                                        <label class="form-label" for="institute_name">Name</label>
-                                        <input type="text" class="form-control" name="institute_name" value="{{ $cafeProfile->university }}" autocomplete="off">
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label" for="location">Location</label>
-                                        <select name="institute_country" class="form-control">
-                                            <option value="" selected disabled>Select one</option>
-                                            @foreach($countries as $country)
-                                                <option value="{{ $country->id }}" {{ $country->id == $cafeProfile->institute_country ? 'selected' : ''}}>{{ $country->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+                                    @if(!empty($cafeProfile->university))
+                                        <div class="col-md-12 form-group mb-3">
+                                            <label class="form-label" for="institute_name">Name</label>
+                                            <input type="text" class="form-control" name="institute_name" value="{{ $cafeProfile->university }}" autocomplete="off">
+                                        </div>
+                                    @endif
+                                    @if(!empty($cafeProfile->institute_country))
+                                        <div class="col-md-6 form-group mb-3">
+                                            <label class="form-label" for="location">Location</label>
+                                            <select name="institute_country" class="form-control">
+                                                <option value="" selected disabled>Select one</option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{ $country->id }}" {{ $country->id == $cafeProfile->institute_country ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    @endif
                                     <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="current_level">Current Status</label>
                                         <select class="form-control" disabled>
                                             <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>
-                                                Student (Undergraduate/Graduate)
+                                                Student
                                             </option>
 
                                             <option value="2" {{ $cafeProfile->current_level == 2 ? 'selected' : '' }}>
@@ -621,6 +629,15 @@
                                                 </label>
                                             @endif
                                         </div>
+
+                                        <input type="text"
+                                            class="form-control mt-2 {{ in_array(9, $purposes) ? '' : 'd-none' }}"
+                                            name="others_joining_purpose_reaseons"
+                                            id="others_reaseons"
+                                            placeholder="Write the reason"
+                                            autocomplete="off"
+                                            maxlength="30"
+                                            value="{{ old('others_joining_purpose_reaseons', $cafeProfile->others_joining_purpose_reaseons ?? '') }}">
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_institute_box_close">
