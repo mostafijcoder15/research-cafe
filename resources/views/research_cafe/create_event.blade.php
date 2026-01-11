@@ -356,10 +356,14 @@
                                                                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ab, amet.
                                                             </td>
                                                             <td>
-                                                                <div class="action_btn ms-auto">
-                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                                                        <i class="fi fi-rr-trash"></i>
+                                                                <div class="dropdown action_btn custom_drop ms-auto">
+                                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                                        <i class="fi fi-rr-menu-dots-vertical"></i>
                                                                     </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <li><a class="dropdown-item">Edit</a></li>
+                                                                        <li><a class="dropdown-item">Delete</a></li>
+                                                                    </ul>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -374,10 +378,14 @@
                                                                 Lorem ipsum dolor sit amet.
                                                             </td>
                                                             <td>
-                                                                <div class="action_btn ms-auto">
-                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                                                        <i class="fi fi-rr-trash"></i>
+                                                                <div class="dropdown action_btn custom_drop ms-auto">
+                                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                                        <i class="fi fi-rr-menu-dots-vertical"></i>
                                                                     </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <li><a class="dropdown-item">Edit</a></li>
+                                                                        <li><a class="dropdown-item">Delete</a></li>
+                                                                    </ul>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -392,10 +400,14 @@
                                                                 Lorem ipsum dolor sit amet consectetur adipisicing.
                                                             </td>
                                                             <td>
-                                                                <div class="action_btn ms-auto">
-                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                                                        <i class="fi fi-rr-trash"></i>
+                                                                <div class="dropdown action_btn custom_drop ms-auto">
+                                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                                        <i class="fi fi-rr-menu-dots-vertical"></i>
                                                                     </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <li><a class="dropdown-item">Edit</a></li>
+                                                                        <li><a class="dropdown-item">Delete</a></li>
+                                                                    </ul>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -487,10 +499,14 @@
                                                                 United Kingdom
                                                             </td>
                                                             <td>
-                                                                <div class="action_btn ms-auto">
-                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                                                        <i class="fi fi-rr-trash"></i>
+                                                                <div class="dropdown action_btn custom_drop ms-auto">
+                                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                                        <i class="fi fi-rr-menu-dots-vertical"></i>
                                                                     </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <li><a class="dropdown-item">Edit</a></li>
+                                                                        <li><a class="dropdown-item">Delete</a></li>
+                                                                    </ul>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -514,10 +530,14 @@
                                                                 United Kingdom
                                                             </td>
                                                             <td>
-                                                                <div class="action_btn ms-auto">
-                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                                                        <i class="fi fi-rr-trash"></i>
+                                                                <div class="dropdown action_btn custom_drop ms-auto">
+                                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                                        <i class="fi fi-rr-menu-dots-vertical"></i>
                                                                     </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <li><a class="dropdown-item">Edit</a></li>
+                                                                        <li><a class="dropdown-item">Delete</a></li>
+                                                                    </ul>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -541,10 +561,14 @@
                                                                 United Kingdom
                                                             </td>
                                                             <td>
-                                                                <div class="action_btn ms-auto">
-                                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
-                                                                        <i class="fi fi-rr-trash"></i>
+                                                                <div class="dropdown action_btn custom_drop ms-auto">
+                                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                                        <i class="fi fi-rr-menu-dots-vertical"></i>
                                                                     </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <li><a class="dropdown-item">Edit</a></li>
+                                                                        <li><a class="dropdown-item">Delete</a></li>
+                                                                    </ul>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -687,6 +711,10 @@
                                         <input type="number" name="capacity" class="form-control" placeholder="Participant Capacity">
                                     </div>
                                     <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label" for="max_reservation">Reg. Limit</label>
+                                        <input type="number" class="form-control" placeholder="Limit" name="max_reservation" step="1" autocomplete="off">
+                                    </div>
+                                    {{-- <div class="col-md-6 form-group mb-3">
                                         <label class="form-label" for="currency">Add Currency</label>
                                         <select name="level" class="form-control" id="">
                                             <option value="" selected disabled>Select one</option>
@@ -694,7 +722,7 @@
                                             <option value="">£</option>
                                             <option value="">€</option>
                                         </select>
-                                    </div>
+                                    </div> --}}
                                     <div class="col-md-12 form-group mb-3">
                                         <label class="form-label" for="certificate_completion">Certificate of Completion</label>
                                         <div class="radio_box">
@@ -752,7 +780,7 @@
                                     </div>
                                     <div class="col-md-12 form-group mt-3" id="paid_part">
                                         <div class="row">
-                                            <div class="col-md-4 form-group">
+                                            <div class="col-md-6 form-group">
                                                 <label class="form-label" for="admission_currency">Currency</label>
                                                 <select name="admission_currency" class="form-control" id="">
                                                     <option value="" selected disabled>Select one</option>
@@ -761,13 +789,9 @@
                                                     <option value="">€</option>
                                                 </select>
                                             </div>
-                                            <div class="col-md-4 form-group">
+                                            <div class="col-md-6 form-group">
                                                 <label class="form-label" for="admission_amount">Amount</label>
                                                 <input type="number" class="form-control" placeholder="Amount" name="admission_amount" autocomplete="off">
-                                            </div>
-                                            <div class="col-md-4 form-group">
-                                                <label class="form-label" for="max_reservation">Reg. Limit</label>
-                                                <input type="number" class="form-control" placeholder="Limit" name="max_reservation" step="1" autocomplete="off">
                                             </div>
                                         </div>
                                     </div>
@@ -776,6 +800,10 @@
                         </div>
                     </div>
                 </div>
+            </div>
+            <div class="col-md-12 text-end mt-4">
+                <a type="button" class="btn gen_btn_cl">Cancel</a>
+                <button class="btn gen_btn" type="button">Save</button>
             </div>
         </div>
     </div>

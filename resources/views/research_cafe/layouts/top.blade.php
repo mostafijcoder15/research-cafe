@@ -428,6 +428,36 @@
         .action_btn:hover a {
             color: #f57629;
         }
+        .custom_drop {
+            position: relative;
+        }
+        .custom_drop .dropdown-menu {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            left: auto !important;
+            transform: none !important;
+            margin-top: 8px;
+            z-index: 1;
+        }
+        .action_btn.custom_drop .dropdown-menu.show{
+            background: #fff;
+            border: none;
+            box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+            border-radius: 0.375rem;
+            padding: 1rem;
+        }
+        .action_btn.custom_drop .dropdown-menu.show li a{
+            width: 100%;
+            font-size: .85rem;
+            padding: .5rem;
+            color: #3c3d5b;
+            border-radius: 0.375rem;
+            line-height: normal;
+        }
+        .action_btn.custom_drop .dropdown-menu.show li .dropdown-item:active {
+            background-color: #e9ecef;
+        }
         .breadcrumb .breadcrumb-item {
             font-size: .85rem;
             font-weight: 400;

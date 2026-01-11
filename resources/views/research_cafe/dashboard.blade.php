@@ -572,6 +572,53 @@
         font-weight: 500;
         color: #50519e;
     }
+    .ask_question_answer .inner{
+        margin-top: 1rem;
+        background: #f3f2f9;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    .ask_question_answer .inner .item{
+        display: flex;
+        width: 100%;
+        gap: .75rem;
+    }
+    .ask_question_answer .inner .item .left{
+        width: 2rem;
+        height: 2rem;
+        background: #fff;
+        padding: .25rem;
+        border: 1px solid #afaad65e;
+        border-radius: .375rem;
+        z-index: 1;
+        align-content: center;
+        margin-top: .15rem;
+        text-align: center;
+        line-height: 1.8;
+    }
+    .ask_question_answer .inner .item .right{
+        width: calc(100% - 2rem);
+        align-self: center;
+    }
+    .ask_question_answer .inner .item.question .right .question_line{
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+    }
+    .ask_question_answer .inner .item.answer .left{
+        visibility: hidden;
+    }
+    .ask_question_answer .inner .item.answer .right{
+        border-top: 1px solid #dbdbdb;
+        padding-top: .25rem;
+    }
+    .ask_question_answer .inner .item .right .light_text .fi{
+        position: relative;
+        top: .125rem;
+        margin-right: .25rem;
+    }
 </style>
 @endpush
 @section('content')
@@ -642,43 +689,6 @@
                                 </div>
                             </a>
                         </div>
-                        <style>
-                            .ask_question_answer .inner{
-                                margin-top: 1rem;
-                                background: #f3f2f9;
-                                padding: 1rem;
-                                border-radius: .375rem;
-                            }
-                            .ask_question_answer .inner .item{
-                                display: flex;
-                                width: 100%;
-                                gap: .75rem;
-                            }
-                            .ask_question_answer .inner .item .left{
-                                width: 2rem;
-                                height: 2rem;
-                                background: #fff;
-                                padding: .25rem;
-                                border: 1px solid #afaad65e;
-                                border-radius: .375rem;
-                                z-index: 1;
-                                align-content: center;
-                                margin-top: .15rem;
-                                text-align: center;
-                                line-height: 1.8;
-                            }
-                            .ask_question_answer .inner .item .right{
-                                width: calc(100% - 2rem);
-                                align-self: center;
-                            }
-                            .ask_question_answer .inner .item.question .right{
-                                line-height: 1.25;
-                                font-size: .9rem;
-                                letter-spacing: .25px;
-                                font-weight: 600;
-                                color: #585757;
-                            }
-                        </style>
                         <div class="col-md-12 ask_question_answer">
                             <div class="inner">
                                 <div class="item question mb-2">
@@ -686,7 +696,13 @@
                                         <i class="fi fi-rr-message-question"></i>
                                     </div>
                                     <div class="right">
-                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?
+                                        <div class="question_line mb-1">
+                                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?
+                                        </div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Dec 2025, 4:45 PM
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="item answer">
@@ -695,6 +711,16 @@
                                     </div>
                                     <div class="right">
                                         Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptates asperiores beatae repellat hic minima, vero illum aliquam nihil. Laboriosam quas in maiores repellendus quia ex?
+                                        <span class="light_text d-block mt-1">
+                                            <span data-tooltip="Comments by">
+                                                <i class="fi fi-rr-user"></i>
+                                                John Doe, Aston University, United Kingdom
+                                            </span>
+                                            <span class="ms-3">
+                                                <i class="fi fi-rr-calendar-clock"></i>
+                                                13 Dec 2025, 4:45 PM
+                                            </span>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
