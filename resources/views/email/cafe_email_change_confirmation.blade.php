@@ -97,18 +97,6 @@
         padding: 6px !important;
       }
     }
-
-    @media only screen and (max-width:480px) {
-      .stack-table td {
-        display: block !important;
-        width: 100% !important;
-      }
-
-      .stack-table td:first-child {
-        font-weight: bold;
-        margin-top: 8px;
-      }
-    }
   </style>
 </head>
 
@@ -135,8 +123,8 @@
                                   <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
                                     <tbody>
                                       <tr>
-                                        <td style="width:250px;">
-                                          <img alt="Reasearch Admission" height="auto" src="https://researchadmission.com/supervisor/web/images/ra-supervisor-logo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="250">
+                                        <td style="width:250px;"> 
+                                          <img alt="Reasearch Admission" height="auto" src="https://researchadmission.com/cafe/web/images/ra-cafe-logo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="250">
                                         </td>
                                       </tr>
                                     </tbody>
@@ -164,78 +152,13 @@
                             <tbody>
                               <tr>
                                 <td align="left" style="font-size:0px;padding:0px;word-break:break-word;">
-                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;text-align:left;color:#333e49;">Dear {{ $supervisor }}, <br><br> This is to notify you that <b>{{ $std_name }}</b> (Apply Ref: {{ $student_apply_ref }}) has submitted the following information / document. 
-                                    <br><br> 
-                                    <ul style="padding-left: 20px; margin: 0;">
-                                      <li style="padding-left: 8px; margin-bottom: 7px;">{{ $requirement_title }}</li> 
-                                    </ul> 
-                                  </div>
+                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;text-align:left;color:#333e49;">Dear {{$cafe->first_name }} {{$cafe->last_name }}, <br><br> 
+                                    <p>We wanted to let you know that your account email has been successfully updated.</p>
+                                    <p>If you made this change, you’re all set.</p>
+                                    <p>If this wasn’t you, please reset your password right away and reach out to our support team at support@researchadmission.com, so we can help secure your account.</p>
+                                </div>
                                 </td>
                               </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                        <!--[if mso | IE]></td></tr></table><![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div style="background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0;text-align:center;">
-                        <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody>
-                              <tr>
-                                <td align="left" style="font-size:0px;padding:0 25px 5px;word-break:break-word;">
-                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4;text-align:left;color:#333e49;"><strong>Proposal Details:</strong></div>
-                                </td>
-                              </tr>
-                              <tr>
-                                <td align="left" class="stack-table" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                  <table cellpadding="0" cellspacing="0" width="100%" border="0" style="color:#555555;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;table-layout:auto;width:100%;border:none;">
-                                    <tr>
-                                      <td width="20%" style="font-weight: bold; font-size: 13px; vertical-align: top;" valign="top"> Title: </td>
-                                      <td width="80%"> {{ $proposal_title }} </td>
-                                    </tr>
-                                    <tr>
-                                      <td width="20%" style="font-weight: bold; font-size: 13px; vertical-align: top;" valign="top"> Submitted On: </td>
-                                      <td width="80%"> {{ $submission_date }} </td>
-                                    </tr>
-                                  </table>
-                                </td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                        <!--[if mso | IE]></td></tr></table><![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div style="background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
-                        <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody>
-                              <tr>
-                                <td align="left" style="font-size:0px;padding:0 25px 5px;word-break:break-word;">
-                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4;text-align:left;color:#333e49;">
-                                    Please <a href="https://researchadmission.com/login/">login</a> to your account to review them and change the requirement status from "Pending" to "Received" if you are satisfied with them to notify the applicant.
-                                  </div>
-                                </td>
-                              </tr> 
                             </tbody>
                           </table>
                         </div>
@@ -250,7 +173,7 @@
                 <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;">
                   <tbody>
                     <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0 25px 20px;text-align:center;">
+                      <td style="direction:ltr;font-size:0px;padding:20px 25px;text-align:center;">
                         <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:550px;" ><![endif]-->
                         <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
                           <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
@@ -279,16 +202,6 @@
                         <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
                           <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
                             <tbody>
-                              <tr>
-                                <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.4;text-align:center;color:#555555;">This email was sent to {{$receive_email}} <br>{{$supervisor}} <span>&bull;</span> {{ $university }} </div>
-                                </td>
-                              </tr>
-                              <tr>
-                                <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                  <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.4;text-align:center;color:#555555;">Research Admission Platform provides a pre-screening process to enhance the efficiency of the<br>doctoral admission procedure before submitting a formal application.</div>
-                                </td>
-                              </tr>
                               <tr>
                                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                   <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.4;text-align:center;color:#555555;">Copyright © {{date('Y')}} Research Admission</div>

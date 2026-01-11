@@ -246,6 +246,24 @@
                 window.location.reload(); 
             });
         });
+
+        $('.new_email_update_form').on('submit', function(event){
+            event.preventDefault();
+            ajax_form(this, function(form, res){
+                var emailValue = $('.new_email').val();
+                $('.new_email').val(emailValue).prop('disabled', true);
+                $('.update_btn_disabled').prop('disabled', true);
+                $('#otp_verify').removeClass('d-none');
+            });
+        });
+
+        $('.form_submit_conf').on('submit', function(event){ 
+            event.preventDefault(); 
+            var self = $(this); 
+            ajax_form(self, function(self){ 
+                window.location.reload();
+            });
+        });
     });
 </script>
 
