@@ -1329,7 +1329,7 @@
 
                     <select class="height_academic_level d-none" name="height_academic_level" id="academic_level_2">
                         <option selected disabled>Select your highest academic level</option> 
-                        <option value="06">Degree</option>
+                        <option value="06">Below Degree</option>
                         <option value="07">Bachelor</option>
                         <option value="08">Masters</option>
                         <option value="09">MPhil</option>  
