@@ -156,11 +156,15 @@
 
 <script>
     
-    $(document).ready(function () {
+    $(document).ready(function () { 
 
         $(".dob").flatpickr({
             dateFormat: 'd-m-Y',
+            maxDate: "today",
+            allowInput: false
         });
+
+
 
         $(".edit_email_box").hide();
         $(".edit_email").click(function () {
@@ -263,7 +267,27 @@
             ajax_form(self, function(self){ 
                 window.location.reload();
             });
-        });
+        }); 
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const othersCheckbox = document.getElementById('others');
+        const othersReason = document.getElementById('others_reaseons');
+
+        function toggleOthersReason() {
+            if (othersCheckbox.checked) {
+                othersReason.classList.remove('d-none');
+            } else {
+                othersReason.classList.add('d-none');
+                othersReason.value = '';
+            }
+        }
+
+        // Initial load (edit mode)
+        toggleOthersReason();
+
+        // On click
+        othersCheckbox.addEventListener('change', toggleOthersReason);
     });
 </script>
 

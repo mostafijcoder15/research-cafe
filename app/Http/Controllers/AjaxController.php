@@ -520,7 +520,7 @@ class AjaxController extends Controller
                             'gender'=> null,
                             'current_location'=> null,
                         ]
-                    ],);
+                    ]);
                 }else{
                     return response()->json([
                         'msg'=>'This password is not matching',
@@ -613,7 +613,7 @@ class AjaxController extends Controller
             }
 
             $cafeData = new ResearchCafe;
-            //$cafeData->current_level = $req->current_level;
+            $cafeData->current_level = $req->current_level;
             $cafeData->first_name = $req->first_name;
             $cafeData->last_name = $req->last_name;
             $cafeData->email = $req->email;
@@ -678,8 +678,8 @@ class AjaxController extends Controller
         }elseif($name=="institut_currently_updated"){
 
             $validator=\Validator::make($req->all(), [
-                'institute_name'=>'required',
-                'institute_country'=>'required', 
+                //'institute_name'=>'required',
+                //'institute_country'=>'required', 
                 'current_level'=>'required', 
             ]);
 
