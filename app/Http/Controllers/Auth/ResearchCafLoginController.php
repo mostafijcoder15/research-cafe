@@ -71,9 +71,11 @@ class ResearchCafLoginController extends Controller
 
             if (Auth::guard('researchcafe')->attempt($cafeCredentials)) {
 
-                if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
-                    DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
-                }
+                $request->session()->regenerate();
+
+                // if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
+                //     DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
+                // }
 
                 $cafeUser->last_session_id = Session::getId();
 
@@ -81,11 +83,18 @@ class ResearchCafLoginController extends Controller
                 $cafeUser->last_logged_at = now();
                 $cafeUser->update(); 
 
-                return redirect('dashboard');
-                // return redirect('https://researchadmission.com/cafe/dashboard');
+                return redirect()->route('cafe-dashboard'); 
 
             }
         }
 
+    }
+
+
+    public function cafeLogout(){
+        Auth::guard('researchcafe')->logout();
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+        return redirect('https://researchadmission.com/login'); 
     }
 }

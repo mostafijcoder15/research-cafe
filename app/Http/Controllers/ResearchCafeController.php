@@ -7,6 +7,7 @@ use App\Models\ResearchCafe;
 use Auth;
 use DB;
 use Carbon\Carbon;
+use \App\Helpers\PageSL;
 
 class ResearchCafeController extends Controller
 {
@@ -100,11 +101,24 @@ class ResearchCafeController extends Controller
     }
 
     public function researchRegisteredMemberList(){ 
-        return view('research_cafe.registered_member_list'); 
+        $cafeUser = Auth::guard('researchcafe')->user();
+        $registeredMemberList = ResearchCafe::where('status',1)
+         ->orderBy('created_at','DESC')
+         ->paginate(30);
+        $page_sl = new PageSL($registeredMemberList);
+
+        $data = [
+            'cafeUser' => $cafeUser,
+            'registeredMemberList' => $registeredMemberList,
+            'page_sl' => $page_sl
+        ];
+        return view('research_cafe.registered_member_list', $data); 
     }
 
-    public function researchMemberProfile(){ 
-        return view('research_cafe.member_profile'); 
+    public function researchMemberProfile($id){ 
+        $data['cafeUser'] = Auth::guard('researchcafe')->user();
+        $data['registeredMember'] = ResearchCafe::find($id);
+        return view('research_cafe.member_profile', $data); 
     }
 
     public function researchCreateEvent(){ 
@@ -117,12 +131,6 @@ class ResearchCafeController extends Controller
 
     public function researchCreateCourse(){ 
         return view('research_cafe.create_course'); 
-    }
-
-    public function cafeLogout(){
-        Auth::guard('researchcafe')->logout();
-        request()->session()->invalidate();
-        return redirect('/login');
-
-    }
+    } 
+    
 }

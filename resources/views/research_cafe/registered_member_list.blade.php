@@ -49,100 +49,91 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="text-center">1</td>
-                                    <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" data-tooltip="Bangladesh" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">Md Abdur Rahman</span>
-                                                <br>
-                                                <span class="simpl_bdg consultant_bdg">Consultant</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span>arahman@gmail.com</span>
-                                        <span class="light_text d-block">Last Login : 30 Dec 2024 1:11 AM</span>
-                                        <span class="light_text d-block">From : Bangladesh</span>
-                                    </td>
-                                    <td>
-                                        <span class="bold_text">2503-1006-01</span>
-                                    </td>
-                                    <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" data-tooltip="Bangladesh" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">Dhaka University</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        Postdoctoral Researcher
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="simpl_bdg green_bdg">Yes</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                            <a href="{{ url('member-profile') }}">
-                                                <i class="fi fi-rr-eye"></i>
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">2</td>
-                                    <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" data-tooltip="Austria" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">John Doe</span>
-                                                <br>
-                                                <span class="simpl_bdg ambassador_bdg">Ambassador</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span>johndoee@gmail.com</span>
-                                        <span class="light_text d-block">Last Login : 30 Dec 2024 1:11 AM</span>
-                                        <span class="light_text d-block">From : Austria</span>
-                                    </td>
-                                    <td>
-                                        <span class="bold_text">2503-1006-01</span>
-                                    </td>
-                                    <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" data-tooltip="Austria" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">University of applied sciences</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        Academic Faculty
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="simpl_bdg red_bdg">No</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                            <a href="{{ url('member-profile') }}">
-                                                <i class="fi fi-rr-eye"></i>
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
+                                @if(count($registeredMemberList) > 0)
+                                    @foreach($registeredMemberList as $key=>$row)
+                                        <tr>
+                                            <td class="text-center">{{ $page_sl->sl($key) }}</td>
+                                            <td>
+                                                <div class="img_content">
+                                                    <div class="left">
+                                                       @if(cn($row,'natinality'))
+                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" alt="">
+                                                        @endif
+                                                    </div>
+                                                    <div class="right">
+                                                        <span class="bold_text">{{$row->first_name }} {{$row->last_name }}</span>
+                                                        <br>
+                                                        <span class="simpl_bdg consultant_bdg">Consultant</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span>{{$row->email }}</span>
+                                                @if($row->last_logged_at)
+                                                    <span class="light_text d-block">Last Login : {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}</span>
+                                                @endif
+                                                
+                                                @if($row->presentLocation)
+                                                    <span class="light_text d-block">From : {{cn($row,'presentLocation.name','')}}</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($row->membership_number) 
+                                                    <span class="bold_text" data-tooltip="Membership Number">{{$row->membership_number}}</span>
+                                                @endif
+                                                 
+                                            </td>
+                                            <td>
+                                                <div class="img_content">
+                                                    <div class="left"> 
+                                                        @if(cn($row,'instituteCountry'))
+                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.onerror=null;this.src='web/images/default.png';">
+                                                        @endif
+                                                    </div>
+                                                    <div class="right">
+                                                        @if($row->university)
+                                                            <span class="bold_text">{{$row->university}}</span>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @php
+                                                  $levelMap = [
+                                                        1 => 'Student',
+                                                        2 => 'PhD Applicant',
+                                                        3 => 'PhD Student',
+                                                        4 => 'Postdoctoral Researcher',
+                                                        5 => 'Academic Faculty',
+                                                        6 => 'Research Professional',
+                                                    ];  
+                                                @endphp
+
+                                                {{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}
+                                                 
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="simpl_bdg green_bdg">Yes</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="action_btn mx-auto" data-tooltip="View Profile">
+                                                    <a href="{{ url('member-profile/'.$row->id) }}">
+                                                        <i class="fi fi-rr-eye"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr> 
+                                    @endforeach
+                                    @else
+                                    <tr>
+                                        <td colspan="8" class="text-center text-danger">No data found!</td>
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
+                        <div class="pag_box mt-4">
+                            {{ $registeredMemberList->appends(request()->all())->links() }}
+                        </div>
                     </div>
                 </div>
                 {{-- <div class="no_info_box">No information available</div> --}}
