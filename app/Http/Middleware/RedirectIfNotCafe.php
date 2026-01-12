@@ -14,11 +14,10 @@ class RedirectIfNotCafe
      * @param  string|null  $guard
      * @return mixed
      */
-    public function handle($request, Closure $next, $guard = 'researchcafe')
+    public function handle($request, Closure $next)
     {
-        if (!Auth::guard($guard)->check()) {
-	        // return redirect('/cafe/login');
-	        return redirect('/login');
+        if (!Auth::guard('researchcafe')->check()) { 
+	        return redirect('/');
 	    }
 
 	    return $next($request);

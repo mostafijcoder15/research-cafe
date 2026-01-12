@@ -71,26 +71,37 @@
                         <div class="col-md-6">
                             <div class="flex_box">
                                 <div class="left">
-                                    <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" data-tooltip="Bangladesh" alt="Flag">
+                                    @if(cn($registeredMember,'country'))
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'country.name','')}}" alt="">
+                                    @endif 
                                 </div>
                                 <div class="right">
-                                    <div class="name">Md Abdur Rahman</div>
+                                    <div class="name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
                                     <span class="simpl_bdg consultant_bdg">Consultant</span>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-3">
-                            <div class="email">arahman@gmail.com</div>
-                            <span class="light_text">Last Login : 30 Dec 2024 1:11 AM</span>
-                            <br>
-                            <span class="light_text">From : Bangladesh</span>
+                            <div class="email">{{$registeredMember->email }}</div>
+                            @if($registeredMember->last_logged_at)
+                                <span class="light_text">Last Login : {{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}</span>
+                                <br>
+                            @endif 
+                            @if($registeredMember->presentLocation) 
+                                <span class="light_text">From : {{cn($registeredMember,'presentLocation.name','')}}</span>
+                            @endif 
                         </div>
                         <div class="col-md-3">
-                            <span class="light_text">Date of Birth : 13 Dec 2015</span>
+                            <span class="light_text">Date of Birth : {{date('d M Y', strtotime($registeredMember->dob))}}</span>
                             <br>
-                            <span class="light_text">Nationality : Bangladeshi</span>
+                            <span class="light_text">Nationality : @if(cn($registeredMember,'country')) {{cn($registeredMember,'country.name')}} @endif</span>
                             <br>
-                            <span class="light_text">Gender : Male</span>
+                            <span class="light_text">Gender : {{ 
+                                $registeredMember->gender === 'male' 
+                                    ? 'Male' 
+                                    : ($registeredMember->gender === 'female' ? 'Female' : 'Not Specified') 
+                            }}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -103,27 +114,96 @@
                             </h6>
                             <table>
                                 <tbody>
+                                    @if($registeredMember->university)
                                     <tr>
                                         <td>Name</td>
-                                        <td>Nutinghum University</td>
+                                        <td> 
+                                            {{$registeredMember->university}} 
+                                       </td>
                                     </tr>
+                                    @endif
+                                    @if(cn($registeredMember,'instituteCountry'))
                                     <tr>
                                         <td>Location</td>
-                                        <td>United Kingdom</td>
+                                        <td>{{cn($registeredMember,'instituteCountry.name')}}</td>
                                     </tr>
+                                    @endif
                                     <tr>
                                         <td>Current Status</td>
-                                        <td>PhD Applicant</td>
+                                        <td>
+                                            @php
+                                                $levelMap = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Student',
+                                                    4 => 'Postdoctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];  
+                                            @endphp
+
+                                            {{ in_array($registeredMember->current_level, array_keys($levelMap)) ? $levelMap[$registeredMember->current_level] : '' }}
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td>Highest Academic Level</td>
-                                        <td>Masters</td>
+                                        <td>
+                                            @php
+                                                $academicLevels = [
+                                                    '00' => 'Below Undergraduate',
+                                                    '01' => 'Undergraduate',
+                                                    '02' => 'PostGraduate',
+                                                    '03' => 'PhD Student',
+                                                    '04' => 'PhD Candidate',
+                                                    '05' => 'Post PhD or Higher',
+                                                    '06' => 'Degree',
+                                                    '07' => 'Bachelor',
+                                                    '08' => 'Masters',
+                                                    '09' => 'MPhil',
+                                                ];
+                                            @endphp
+                                            {{ in_array($registeredMember->height_academic_level, array_keys($academicLevels)) ? $academicLevels[$registeredMember->height_academic_level] : '' }}
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
                             <hr>
                             <div class="light_text">Purpose of Joining</div>
-                            <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, ad?</div>
+                            <div>
+                                @php
+                                    $purposeTexts = [
+                                        1 => 'To advance research skill for my dissertation',
+                                        2 => 'To prepare for a PhD with insights and guidance',
+                                        3 => 'To learn research skills for freelancing work',
+                                        4 => 'To support my PhD Journey',
+                                        5 => 'To support my academic career as a teacher',
+                                        6 => 'To gain research skills for a non-academic career.',
+                                        7 => 'To advance my research skills for freelancing work.',
+                                        8 => 'To gain research skills for my career growth.',
+                                        9 => 'Others - Pls write the reason',
+                                    ];
+                                    $purposes = json_decode($registeredMember->joining_purpose, true); 
+                                    if (!is_array($purposes)) {
+                                        $purposes = $purposes ? [$purposes] : [];
+                                    }
+                                @endphp
+                                @if(!empty($purposes))
+                                    <ul class="list-disc pl-5">
+                                        @foreach($purposes as $purpose)
+                                            @if(isset($purposeTexts[$purpose]))
+                                                <li>{{ $purposeTexts[$purpose] }}</li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    <span class="light_text">No purpose selected</span>
+                                @endif 
+                            </div>
+                            <div>
+                                <span class="mt-2 {{ in_array(9, $purposes) ? '' : 'd-none' }}" >
+                                   <span class="text-danger">Others Reaseon : </span>  {{  $registeredMember->others_joining_purpose_reaseons  }}
+                                </span>
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -136,7 +216,7 @@
                                 <tbody>
                                     <tr>
                                         <td>Joining Date</td>
-                                        <td>13 Dec 2020</td>
+                                        <td>{{ date('d M Y', strtotime($registeredMember->created_at))}}</td>
                                     </tr>
                                     <tr>
                                         <td>Membership Type</td>

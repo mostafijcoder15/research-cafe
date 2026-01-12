@@ -721,7 +721,7 @@
 
     <div class="container">
         <!-- Logo container-->
-        <a class="logo" href="index.html">
+        <a class="logo" href="{{ url('dashboard')}}">
             <span class="logo-light-mode">
                 <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" class="l-dark" height="34" alt="">
                 <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" class="l-light" height="34" alt="">

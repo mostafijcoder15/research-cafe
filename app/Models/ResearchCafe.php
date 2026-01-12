@@ -53,4 +53,5 @@ class ResearchCafe extends Authenticatable
     public function instituteCountry(){
         return $this->belongsTo('App\Country', 'institute_country');
     }
+    
 }
