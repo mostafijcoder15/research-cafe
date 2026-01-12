@@ -119,6 +119,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.create_course'); 
     }
 
+    public function researchManageEventDetails(){ 
+        return view('research_cafe.manage_event_details'); 
+    }
+
     public function cafeLogout(){
         Auth::guard('researchcafe')->logout();
         request()->session()->invalidate();

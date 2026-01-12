@@ -466,7 +466,10 @@
                                             8 => 'To gain research skills for my career growth.',
                                             9 => 'Others - Pls write the reason',
                                         ];
-                                        $purposes = json_decode($cafeProfile->joining_purpose, true); 
+                                        $purposes = json_decode($cafeProfile->joining_purpose, true);
+                                        if (!is_array($purposes)) {
+                                            $purposes = $purposes ? [$purposes] : [];
+                                        } 
                                     @endphp
                                     @if(!empty($purposes))
                                         <ul class="list-disc pl-5">

@@ -356,6 +356,9 @@
         .light_text {
             color: #737578;
         }
+        .hov_clr:hover{
+            color: #f57629 !important;
+        }
         .gen_btn {
             background: #372580;
             color: #fff;
@@ -400,6 +403,10 @@
         .simpl_bdg.red_bdg {
             background-color: #fceaea;
             color: #ea5455;
+        }
+        .simpl_bdg.gold_bdg {
+            background: #ffe03a4f;
+            color: #b19501;
         }
         .action_btn {
             width: 1.75rem;

@@ -2,6 +2,11 @@
 @push('title') Manage Event @endpush
 @push('css')
 <style>
+    .line_tbl .light_text .fi{
+        position: relative;
+        top: .125rem;
+        margin-right: .25rem;
+    }
     .no_info_box {
         color: #e43f52;
         border: 1px solid #afaad62e;
@@ -34,12 +39,12 @@
                             <thead>
                                 <tr>
                                     <th class="text-center">SL</th>
-                                    <th>Member Name</th>
-                                    <th>Member Email</th>
-                                    <th>Membership Number</th>
-                                    <th>University Name</th>
-                                    <th>User Type</th>
-                                    <th class="text-center">Moderator</th>
+                                    <th>Event Title</th>
+                                    <th>Date Time</th>
+                                    <th>Host</th>
+                                    <th>Admission Type</th>
+                                    <th>Registered</th>
+                                    <th class="text-center">Status</th>
                                     <th class="text-center">Action</th>
                                 </tr>
                             </thead>
@@ -47,92 +52,135 @@
                                 <tr>
                                     <td class="text-center">1</td>
                                     <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" data-tooltip="Bangladesh" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">Md Abdur Rahman</span>
-                                                <br>
-                                                <span class="simpl_bdg consultant_bdg">Consultant</span>
-                                            </div>
-                                        </div>
+                                        <a href="{{ url('manage-event-details') }}" class="bold_text hov_clr d-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta, modi?</a>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Dhaka, Bangladesh
+                                        </span> <br>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-video-camera-alt"></i>
+                                            Online
+                                        </span>
+                                        {{-- <span class="light_text">
+                                            <i class="fi fi-rr-marker"></i>
+                                            In Person
+                                        </span> --}}
+                                        <span class="simpl_bdg ms-2">Beginner</span>
                                     </td>
                                     <td>
-                                        <span>arahman@gmail.com</span>
-                                        <span class="light_text d-block">Last Login : 30 Dec 2024 1:11 AM</span>
-                                        <span class="light_text d-block">From : Bangladesh</span>
+                                        13 Dec 2025, 4:45 PM
+                                        <br>
+                                        <span class="text-warning">7 days left</span>
                                     </td>
                                     <td>
-                                        <span class="bold_text">2503-1006-01</span>
+                                        Research Admission
                                     </td>
                                     <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" data-tooltip="Bangladesh" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">Dhaka University</span>
-                                            </div>
-                                        </div>
+                                        <span class="simpl_bdg green_bdg">Paid</span> <br>
+                                        £50
                                     </td>
                                     <td>
-                                        Postdoctoral Researcher
+                                        10-6
                                     </td>
                                     <td class="text-center">
-                                        <span class="simpl_bdg green_bdg">Yes</span>
+                                        <span class="simpl_bdg green_bdg">Active</span>
                                     </td>
                                     <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                            <a href="{{ url('member-profile') }}">
-                                                <i class="fi fi-rr-eye"></i>
+                                        <div class="dropdown action_btn custom_drop mx-auto">
+                                            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                <i class="fi fi-rr-menu-dots-vertical"></i>
                                             </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item">Edit</a></li>
+                                                <li><a class="dropdown-item">Delete</a></li>
+                                            </ul>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="text-center">2</td>
                                     <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" data-tooltip="Austria" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">John Doe</span>
-                                                <br>
-                                                <span class="simpl_bdg ambassador_bdg">Ambassador</span>
-                                            </div>
-                                        </div>
+                                        <a href="{{ url('manage-event-details') }}" class="bold_text hov_clr d-block">Lorem ipsum dolor sit amet consectetur adipisicing.</a>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Sheffield, United Kingdom
+                                        </span> <br>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-marker"></i>
+                                            In Person
+                                        </span>
+                                        <span class="simpl_bdg ms-2">Beginner</span>
                                     </td>
                                     <td>
-                                        <span>johndoee@gmail.com</span>
-                                        <span class="light_text d-block">Last Login : 30 Dec 2024 1:11 AM</span>
-                                        <span class="light_text d-block">From : Austria</span>
+                                        13 Dec 2025, 4:45 PM
+                                        <br>
+                                        <span class="text-warning">7 days left</span>
                                     </td>
                                     <td>
-                                        <span class="bold_text">2503-1006-01</span>
+                                        Research Admission
                                     </td>
                                     <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" data-tooltip="Austria" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">University of applied sciences</span>
-                                            </div>
-                                        </div>
+                                        <span class="simpl_bdg">Free</span>
                                     </td>
                                     <td>
-                                        Academic Faculty
+                                        10-3
                                     </td>
                                     <td class="text-center">
-                                        <span class="simpl_bdg red_bdg">No</span>
+                                        <span class="simpl_bdg gold_bdg">Draft</span>
                                     </td>
                                     <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                            <a href="{{ url('member-profile') }}">
-                                                <i class="fi fi-rr-eye"></i>
+                                        <div class="dropdown action_btn custom_drop mx-auto">
+                                            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                <i class="fi fi-rr-menu-dots-vertical"></i>
                                             </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item">Edit</a></li>
+                                                <li><a class="dropdown-item">Delete</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">3</td>
+                                    <td>
+                                        <a href="{{ url('manage-event-details') }}" class="bold_text hov_clr d-block">Lorem ipsum dolor sit amet consectetur adipisicing.</a>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Sheffield, United Kingdom
+                                        </span> <br>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-marker"></i>
+                                            In Person
+                                        </span>
+                                        <span class="simpl_bdg ms-2">Beginner</span>
+                                    </td>
+                                    <td>
+                                        13 Dec 2025, 4:45 PM
+                                        <br>
+                                        <span class="text-warning">7 days left</span>
+                                    </td>
+                                    <td>
+                                        Research Admission
+                                    </td>
+                                    <td>
+                                        <span class="simpl_bdg green_bdg">Paid</span> <br>
+                                        £50
+                                    </td>
+                                    <td>
+                                        10-3
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="simpl_bdg red_bdg">Expired</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="dropdown action_btn custom_drop mx-auto">
+                                            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                <i class="fi fi-rr-menu-dots-vertical"></i>
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item">Edit</a></li>
+                                                <li><a class="dropdown-item">Delete</a></li>
+                                            </ul>
                                         </div>
                                     </td>
                                 </tr>

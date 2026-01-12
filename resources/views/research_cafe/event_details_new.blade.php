@@ -209,8 +209,8 @@
         font-size: .95rem;
         padding: 1rem;
         width: 100%;
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
+        /* border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0; */
     }
     .details_page .enroll_line span{
         font-weight: 500;
