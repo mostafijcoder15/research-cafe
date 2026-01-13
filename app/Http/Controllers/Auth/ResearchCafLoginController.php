@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use App\Models\ResearchCafe;
+use App\Models\Admin;
 use Auth;
 use Illuminate\Support\Facades\Hash;
 use Session;
@@ -58,8 +59,19 @@ class ResearchCafLoginController extends Controller
     {
         $cafeUser = ResearchCafe::where('email',$request->email)
                 ->where('status',1)
-                ->first();
+                ->first(); 
 
+        // Both user (Admin + Cafe)
+        $adminUser = Admin::where('email', $request->email)
+            ->where('type', 2)
+            ->where('status', 1)
+            ->first();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Cafe User Login
+        |--------------------------------------------------------------------------
+        */
 
         if($cafeUser){
 
@@ -71,7 +83,7 @@ class ResearchCafLoginController extends Controller
 
             if (Auth::guard('researchcafe')->attempt($cafeCredentials)) {
 
-                $request->session()->regenerate();
+                //$request->session()->regenerate();
 
                 // if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
                 //     DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
@@ -86,15 +98,54 @@ class ResearchCafLoginController extends Controller
                 return redirect()->route('cafe-dashboard'); 
 
             }
+        } 
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Both User Login (Admin + Cafe)
+        |--------------------------------------------------------------------------
+        */
+        if ($adminUser) {
+
+            $credentials = [
+                'email'    => $request->email,
+                'password' => $request->password,
+                'status'   => 1,
+            ];
+
+            if (Auth::guard('web')->attempt($credentials)) {
+
+               // $request->session()->regenerate();
+
+                $adminUser->update([
+                    'last_session_id'       => Session::getId(),
+                    'last_logged_timezone'  => $request->last_logged_timezone,
+                    'last_logged_at'        => now(),
+                ]);
+
+                // redirect wherever BOTH user should go
+                return redirect()->route('cafe-dashboard');
+            }
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | Login Failed
+        |--------------------------------------------------------------------------
+        */
+        return back()->withErrors([
+            'email' => 'Invalid credentials or account inactive.',
+        ]);
+
     }
 
 
-    public function cafeLogout(){
-        Auth::guard('researchcafe')->logout();
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
-        return redirect('https://researchadmission.com/login'); 
-    }
+    // public function cafeLogout(){
+    //     Auth::guard('researchcafe')->logout();
+    //     request()->session()->invalidate();
+    //     //request()->session()->regenerateToken();
+    //     // return redirect('https://researchadmission.com/login'); 
+    //     return redirect('http://research_applicant.test/login'); 
+    // }
 }

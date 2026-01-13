@@ -47,9 +47,11 @@ Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'s
 // });
 
 Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
-Route::post('cafe-logout', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogout'])->name('cafe-logout');
+
 
 Route::group(['middleware' => ['researchcafe']], function() {
+        Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe-logout');
+
         Route::get('/profile',
                 [App\Http\Controllers\ResearchCafeController::class,'researchCafeProfile'])
                 ->name('cafe-profile');
