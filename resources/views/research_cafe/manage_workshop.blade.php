@@ -52,7 +52,7 @@
                                 <tr>
                                     <td class="text-center">1</td>
                                     <td>
-                                        <a href="{{ url('event-details-new') }}" class="bold_text hov_clr d-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta, modi?</a>
+                                        <a href="{{ url('manage-event-details') }}" class="bold_text hov_clr d-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta, modi?</a>
                                         <span class="light_text">
                                             <i class="fi fi-rr-land-layer-location"></i>
                                             Dhaka, Bangladesh
