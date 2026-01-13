@@ -129,6 +129,9 @@ Route::group(['middleware' => ['researchcafe']], function() {
         Route::get('manage-event-details',
                 [App\Http\Controllers\ResearchCafeController::class,'researchManageEventDetails'])
                 ->name('cafe-manage-event-details');
+        Route::get('my-community',
+                [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunity'])
+                ->name('cafe-my-community');
 
 });
 

@@ -289,9 +289,9 @@
                                         30 Dec 2024
                                     </td>
                                     <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                            <a href="{{ url('member-profile') }}">
-                                                <i class="fi fi-rr-eye"></i>
+                                        <div class="action_btn mx-auto" data-tooltip="Delete">
+                                            <a href="javascript:void()">
+                                                <i class="fi fi-rr-trash"></i>
                                             </a>
                                         </div>
                                     </td>
@@ -315,9 +315,9 @@
                                         30 Dec 2024
                                     </td>
                                     <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                            <a href="{{ url('member-profile') }}">
-                                                <i class="fi fi-rr-eye"></i>
+                                        <div class="action_btn mx-auto" data-tooltip="Delete">
+                                            <a href="javascript:void()">
+                                                <i class="fi fi-rr-trash"></i>
                                             </a>
                                         </div>
                                     </td>
