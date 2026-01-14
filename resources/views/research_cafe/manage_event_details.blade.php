@@ -233,15 +233,15 @@
                             </span>
                         </div>
                         <div class="col-md-4">
-                            <div class="reserve_btn_box">
+                            {{-- <div class="reserve_btn_box">
                                 <a href="{{ url('reserve-a-seat') }}" type="button" class="btn gen_btn reserve_btn">
                                     Reserve a Seat
                                 </a>
-                                {{-- <div class="btn_bottom">
+                                <div class="btn_bottom">
                                     <span>Deadline</span> <br>
                                     10 Days left
-                                </div> --}}
-                            </div>
+                                </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>

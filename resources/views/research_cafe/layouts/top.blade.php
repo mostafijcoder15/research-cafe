@@ -387,6 +387,18 @@
         .gen_btn_cl .fi {
             font-size: 0.6rem;
         }
+        .gen_btn_sm {
+            background: #372580;
+            color: #fff;
+            border: 1px solid #372580;
+            border-radius: 0.25rem;
+            padding: .05rem .5rem;
+            font-size: .7rem;
+        }
+        .gen_btn_sm:hover {
+            background: #fff;
+            color: #372580;
+        }
         .simpl_bdg {
             background: #e5e4f2;
             border-radius: 0.25rem;
