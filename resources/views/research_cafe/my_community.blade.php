@@ -12,12 +12,13 @@
         display: flex;
         gap: .5rem;
         margin-top: 1rem;
-        border-bottom: 1px solid #afaad66b;
-        padding-bottom: 1rem;
+        border: 1px solid #afaad66b;
+        padding: 1rem;
+        border-radius: .375rem;
     }
     .community .left .community_item .community_flex:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
+        /* border-bottom: none;
+        padding-bottom: 0; */
     }
     .community .left .community_item .community_flex:first-child {
         margin-top: 2rem;

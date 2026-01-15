@@ -827,7 +827,7 @@
                         </li>
                     </ul>
                 </li>
-                <li><a href="{{ url('my-community') }}" class="sub-menu-item">My Community</a></li>
+                <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">My Community</a></li>
                 <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
                 @endif
             </ul><!--end navigation menu-->
