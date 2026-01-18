@@ -255,7 +255,7 @@
                                 </div>
                                 <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Recusandae placeat nisi atque odio. Debitis in voluptate, suscipit tenetur nam commodi. Voluptatibus corrupti dignissimos ut officiis vitae omnis repudiandae animi eum maxime ullam tenetur aliquam aperiam illum ipsum, dicta natus, beatae reiciendis ipsam eos consequatur neque necessitatibus aliquid? Molestias, quas enim!</p>
 
-                                <div class="event_box">
+                                {{-- <div class="event_box">
                                     <div class="uni_box">
                                         <div class="left">
                                             <div class="inner">
@@ -270,9 +270,7 @@
                                             </div>
                                         </div>
                                         <div class="right">
-                                            {{-- <div class="uni_logo">
-                                                <img class="img-fluid" data-tooltip="er" src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" >
-                                            </div> --}}
+                                            
                                         </div>
                                     </div>
                                     <div class="flex_box project_part">
@@ -336,6 +334,180 @@
                                 </div>
                                 <div class="note_box">
                                     <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Qui nisi aspernatur vel non veniam suscipit cumque ab minima recusandae ducimus quos assumenda labore voluptatem nobis laboriosam dolorem, officia impedit? Odio?</p>
+                                </div> --}}
+                            </div>
+                            <style>
+                                .event_pack{
+                                    background: #fff;
+                                    padding: 1.5rem;
+                                    border-radius: 0.375rem;
+                                    margin-top: 1.5rem;
+                                }
+                                .event_pack .event_flex {
+                                    display: flex;
+                                    width: 100%;
+                                }
+                                .event_pack .event_flex .left {
+                                    width: 60%;
+                                }
+                                .event_pack .event_flex .right {
+                                    width: 40%;
+                                }
+                                .event_pack .event_flex .right img {
+                                    border-radius: .375rem;
+                                    width: 100%;
+                                    aspect-ratio: 12/5;
+                                    object-fit: cover;
+                                }
+                                .event_pack .event_flex .left .type_bdg {
+                                    padding: 0.25rem 1rem;
+                                    font-size: .85rem;
+                                    font-weight: 500;
+                                    background: #ddd2db;
+                                    right: 1.5rem;
+                                }
+                                .event_pack .event_flex .left .name {
+                                    line-height: 1.25;
+                                    font-size: 1rem;
+                                    letter-spacing: .25px;
+                                    font-weight: 600;
+                                    color: #17a2b8;
+                                    margin-bottom: .5rem;
+                                    margin-top: .5rem;
+                                }
+                                .event_pack .event_flex .left .icon_item {
+                                    font-weight: 500;
+                                    font-size: .85rem;
+                                    color: #737578;
+                                }
+                                .event_pack .event_flex .left .icon_item .fi {
+                                    position: relative;
+                                    top: 0.15rem;
+                                    margin-right: .5rem;
+                                    color: #161c2d;
+                                }
+                                .event_pack .join_box .participants {
+                                    display: flex;
+                                    align-items: center;
+                                    font-family: Arial, sans-serif;
+                                }
+                                .event_pack .join_box .participants .avatars {
+                                    display: flex;
+                                    align-items: center;
+                                }
+                                .event_pack .join_box .participants .avatars img {
+                                    width: 36px;
+                                    height: 36px;
+                                    border-radius: 50%;
+                                    border: 2px solid #fff;
+                                    object-fit: cover;
+                                    margin-left: -12px;
+                                    background: #eee;
+                                }
+                                .event_pack .join_box .participants .avatars img:first-child {
+                                    margin-left: 0;
+                                }
+                                .event_pack .join_box .participants .count-text {
+                                    margin-left: 10px;
+                                    font-size: 14px;
+                                    color: #666;
+                                    white-space: nowrap;
+                                }
+                                .event_pack .join_box .like {
+                                    font-size: 1rem;
+                                    font-weight: 400;
+                                    margin-top: .5rem;
+                                    cursor: pointer;
+                                }
+                                .event_pack .join_box .like .fi {
+                                    position: relative;
+                                    top: .15rem;
+                                    margin-right: .5rem;
+                                }
+
+                            </style>
+                            <div class="event_pack">
+                                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, dolor. Perspiciatis ut odit ducimus minima debitis nesciunt iste est dolorum quibusdam natus sit accusamus, quam reiciendis eveniet amet! Ratione eaque quia, fugiat expedita totam eos!</p>
+                                <div class="event_flex">
+                                    <div class="left">
+                                        <span class="simpl_bdg type_bdg">Event</span>
+                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Lorem ipsum dolor sit amet consectetur adipisicing.</a>
+                                        <div class="icon_item">
+                                            <i class="fi fi-rr-calendar"></i>
+                                            13 Dec 2025 | 4:45 PM
+                                        </div>
+                                        <div class="icon_item">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Massachusetts, United States
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <img src="{{ asset('web/images/event-1.jpg') }}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                                <div class="row join_box mt-3">
+                                    <div class="col-md-4">
+                                        <div class="like">
+                                            <i class="fi fi-rr-social-network"></i>
+                                            Like
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="participants">
+                                            <div class="avatars">
+                                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                                                <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="">
+                                            </div>
+                                            <span class="count-text">+123 already joined</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <button type="button" class="btn gen_btn">Join Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="event_pack">
+                                <p class="mb-0">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, dolor. Perspiciatis ut odit ducimus minima debitis nesciunt iste est dolorum quibusdam natus sit accusamus, quam reiciendis eveniet amet! Ratione eaque quia, fugiat expedita totam eos!</p>
+                            </div>
+                            <div class="event_pack">
+                                <div class="event_flex">
+                                    <div class="left">
+                                        <span class="simpl_bdg type_bdg">Event</span>
+                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, neque?</a>
+                                        <div class="icon_item">
+                                            <i class="fi fi-rr-calendar"></i>
+                                            13 Dec 2025 | 4:45 PM
+                                        </div>
+                                        <div class="icon_item">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Massachusetts, United States
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                                <div class="row join_box mt-3">
+                                    <div class="col-md-4">
+                                        <div class="like">
+                                            <i class="fi fi-rr-social-network"></i>
+                                            Like
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="participants">
+                                            <div class="avatars">
+                                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                                                <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="">
+                                            </div>
+                                            <span class="count-text">+123 already joined</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <button type="button" class="btn gen_btn">Join Now</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
