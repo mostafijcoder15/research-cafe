@@ -49,7 +49,7 @@ Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'s
 Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
 
 
-Route::group(['middleware' => ['researchcafe']], function() {
+Route::group(['middleware' => ['cafe.or.admin']], function() {
         Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe-logout');
 
         Route::get('/profile',

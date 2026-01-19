@@ -13,18 +13,19 @@ class ResearchCafeController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('researchcafe');
+        $this->middleware('cafe.or.admin');
     }
 
     public function researchCafeProfile(){  
 
-        $cafeUser = Auth::guard('researchcafe')->user(); 
+        $cafeUser = auth_user();
         $data['cafeUser'] = $cafeUser; 
         
         return view('research_cafe.cafe_profile',$data);
     }
 
     public function researchDashboard(){ 
+        
         return view('research_cafe.dashboard');
     }
 
@@ -101,10 +102,13 @@ class ResearchCafeController extends Controller
     }
 
     public function researchRegisteredMemberList(){ 
-        $cafeUser = Auth::guard('researchcafe')->user();
+        
+        $cafeUser = auth_user(); 
+
         $registeredMemberList = ResearchCafe::where('status',1)
          ->orderBy('created_at','DESC')
          ->paginate(30);
+
         $page_sl = new PageSL($registeredMemberList);
 
         $data = [
@@ -116,7 +120,7 @@ class ResearchCafeController extends Controller
     }
 
     public function researchMemberProfile($id){ 
-        $data['cafeUser'] = Auth::guard('researchcafe')->user();
+        $data['cafeUser'] = auth_user();
         $data['registeredMember'] = ResearchCafe::find($id);
         return view('research_cafe.member_profile', $data); 
     }
@@ -131,7 +135,6 @@ class ResearchCafeController extends Controller
 
     public function researchCreateCourse(){ 
         return view('research_cafe.create_course'); 
- 
     }
 
     public function researchManageEventDetails(){ 
@@ -146,11 +149,16 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_details'); 
     }
 
-    public function cafeLogout(){
+    public function cafeLogout(Request $request)
+    {
+        // Logout from both guards
         Auth::guard('researchcafe')->logout();
-        request()->session()->invalidate();
-        return redirect('/login');
+        Auth::guard('admin')->logout();
+        
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
+        return redirect('https://researchadmission.com/login');
     }
- 
+
 }
