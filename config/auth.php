@@ -46,6 +46,11 @@ return [
             'provider' => 'researchcafes',
         ],
 
+        'admin' => [ // Add admin guard
+            'driver' => 'session',
+            'provider' => 'admins',
+        ],
+
         'api' => [
             'driver' => 'token',
             'provider' => 'users',
@@ -81,6 +86,11 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\ResearchCafe::class,
         ], 
+
+        'admins' => [ // Add admin provider
+            'driver' => 'eloquent',
+            'model' => App\Models\Admin::class,
+        ],
     ],
 
     /*

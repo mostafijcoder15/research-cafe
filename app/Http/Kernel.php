@@ -56,8 +56,7 @@ class Kernel extends HttpKernel
     protected $routeMiddleware = [
         'researchcafe' => \App\Http\Middleware\RedirectIfNotCafe::class,
         'researchcafe.guest' => \App\Http\Middleware\RedirectIfCafe::class,
-        'teacher' => \App\Http\Middleware\RedirectIfNotTeacher::class,
-        'teacher.guest' => \App\Http\Middleware\RedirectIfTeacher::class,
+        'cafe.or.admin' => \App\Http\Middleware\CheckCafeOrAdmin::class, 
         'admin' => \App\Http\Middleware\RedirectIfNotAdmin::class,
         'admin.guest' => \App\Http\Middleware\RedirectIfAdmin::class,
         'auth' => \App\Http\Middleware\Authenticate::class,
