@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Event extends Model
+{
+    protected $fillable = [
+        'title',
+        'summary',
+        'description',
+
+        'session_format',
+
+        'venue',
+        'venue_address',
+        'venue_city',
+        'venue_post_code',
+        'venue_country',
+
+        'start_date',
+        'start_time',
+        'end_date',
+        'end_time',
+
+        'registration_deadline',
+        'registration_deadline_time',
+
+        'level',
+        'capacity',
+        'max_reservation',
+
+        'certificate_completion',
+
+        'admission_type',
+        'admission_currency',
+        'admission_amount',
+
+        'event_host_id',
+        'status',
+        'created_by',
+    ];
+
+    /* ================= Relationships ================= */
+
+    public function host()
+    {
+        return $this->belongsTo(Host::class);
+    }
+
+    public function learnings()
+    {
+        return $this->hasMany(EventLearning::class);
+    }
+
+    public function skills()
+    {
+        return $this->hasMany(EventSkill::class);
+    }
+
+    public function requirements()
+    {
+        return $this->hasMany(EventRequirement::class);
+    }
+
+    public function sessions()
+    {
+        return $this->hasMany(EventSession::class);
+    }
+
+    public function speakers()
+    {
+        return $this->hasMany(EventSpeaker::class);
+    }
+
+    public function languages()
+    {
+        return $this->hasMany(EventLanguage::class);
+    }
+
+    public function audiences()
+    {
+        return $this->hasMany(EventAudience::class);
+    }
+
+    public function audienceCountries()
+    {
+        return $this->hasMany(EventAudienceCountry::class);
+    }
+
+    public function host()
+    {
+        return $this->belongsTo(EventHost::class, 'event_host_id');
+    }
+
+}

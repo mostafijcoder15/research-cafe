@@ -335,3 +335,179 @@ ALTER TABLE `email_verification_otps`
 ALTER TABLE `my_projects`
 	ADD COLUMN `student_id` INT(10) UNSIGNED NULL DEFAULT NULL AFTER `teacher_id`;
 
+
+
+// Event Start
+
+CREATE TABLE `events` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`title` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`summary` TEXT(16383) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`description` LONGTEXT NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`session_format` ENUM('online','in_person') NULL DEFAULT 'online' COLLATE 'utf32_general_ci',
+	`venue` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`venue_address` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`venue_city` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`venue_post_code` VARCHAR(50) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`venue_country` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`start_date` DATE NULL DEFAULT NULL,
+	`start_time` TIME NULL DEFAULT NULL,
+	`end_date` DATE NULL DEFAULT NULL,
+	`end_time` TIME NULL DEFAULT NULL,
+	`registration_deadline` DATE NULL DEFAULT NULL,
+	`registration_deadline_time` TIME NULL DEFAULT NULL,
+	`level` ENUM('beginner','intermediate','advanced') NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`capacity` INT(10) NULL DEFAULT NULL,
+	`max_reservation` INT(10) NULL DEFAULT NULL,
+	`certificate_completion` TINYINT(1) NULL DEFAULT '1',
+	`admission_type` ENUM('free','paid') NULL DEFAULT 'free' COLLATE 'utf32_general_ci',
+	`admission_currency` VARCHAR(10) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`admission_amount` DECIMAL(10,2) NULL DEFAULT NULL,
+	`host` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`created_by` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`status` TINYINT(3) NULL DEFAULT '1',
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	`event_host_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+
+CREATE TABLE `event_audiences` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`audience` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_audiences_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_audience_countries` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`country` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_audience_countries_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_hosts` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`host_type` ENUM('member','company') NOT NULL COLLATE 'utf32_general_ci',
+	`ref_id` BIGINT(20) UNSIGNED NOT NULL,
+	`status` TINYINT(1) NULL DEFAULT '1',
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_languages` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`language` VARCHAR(50) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_languages_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_learnings` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`learning` TEXT(16383) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_learnings_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_requirements` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`requirement` TEXT(16383) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_requirements_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_sessions` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`title` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`duration_minutes` INT(10) NULL DEFAULT NULL,
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_sessions_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_skills` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`skill` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_skills_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+CREATE TABLE `event_speakers` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	`name` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`designation` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`university` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`country` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `event_id` (`event_id`) USING BTREE,
+	CONSTRAINT `event_speakers_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
+
+CREATE TABLE `event_hosts` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`host_type` ENUM('member','company') NOT NULL COLLATE 'utf32_general_ci',
+	`ref_id` BIGINT(20) UNSIGNED NOT NULL,
+	`status` TINYINT(1) NULL DEFAULT '1',
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB
+;
+
