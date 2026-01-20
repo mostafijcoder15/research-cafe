@@ -11,9 +11,9 @@ class Event extends Model
         'summary',
         'description',
 
-        'session_format',
-
-        'venue',
+        'session_format', 
+         
+        'venue_session_link',
         'venue_address',
         'venue_city',
         'venue_post_code',
@@ -32,12 +32,13 @@ class Event extends Model
         'max_reservation',
 
         'certificate_completion',
+        'certificate_participation',
 
         'admission_type',
         'admission_currency',
         'admission_amount',
 
-        'event_host_id',
+        'host_type',
         'status',
         'created_by',
     ];
