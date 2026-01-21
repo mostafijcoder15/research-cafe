@@ -11,7 +11,7 @@ class EventSpeaker extends Model
         'name',
         'designation',
         'university',
-        'country'
+        'country_id'
     ];
 
 }
