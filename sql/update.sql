@@ -380,7 +380,7 @@ ENGINE=InnoDB
 CREATE TABLE `event_audiences` (
 	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
-	`audience` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`audience` IN(10) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	PRIMARY KEY (`id`) USING BTREE,
 	INDEX `event_id` (`event_id`) USING BTREE,
 	CONSTRAINT `event_audiences_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
@@ -392,7 +392,7 @@ ENGINE=InnoDB
 CREATE TABLE `event_audience_countries` (
 	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 	`event_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
-	`country` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`country` IN(10) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	PRIMARY KEY (`id`) USING BTREE,
 	INDEX `event_id` (`event_id`) USING BTREE,
 	CONSTRAINT `event_audience_countries_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
@@ -487,7 +487,7 @@ CREATE TABLE `event_speakers` (
 	`name` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	`designation` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	`university` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
-	`country` VARCHAR(100) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`country_id` INT(10) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	`created_at` TIMESTAMP NULL DEFAULT NULL,
 	`updated_at` TIMESTAMP NULL DEFAULT NULL,
 	PRIMARY KEY (`id`) USING BTREE,

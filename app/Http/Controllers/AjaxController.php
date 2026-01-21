@@ -27,6 +27,16 @@ use App\Proposal;
 use App\Institution;
 use App\Score;
 use App\Workexperience;
+use App\Models\Event;
+use App\Models\EventAudience;
+use App\Models\EventAudienceCountry;
+use App\Models\EventHost;
+use App\Models\EventLanguage;
+use App\Models\EventLearning;
+use App\Models\EventRequirement;
+use App\Models\EventSession;
+use App\Models\EventSkill;
+use App\Models\EventSpeaker; 
 use Carbon\Carbon;
 use Session;
 use Mail;
@@ -810,6 +820,277 @@ class AjaxController extends Controller
                     ], 403);
                 }
             }
+        }elseif($name=="create_event"){
+
+            $validator=\Validator::make($req->all(), [
+
+                // Basic info
+                'title'       => 'required|string|max:255',
+                'summary'     => 'required|string',
+                'description' => 'required|string',
+
+                // Event format & venue
+                'session_format' => 'required|in:in_person,online',
+
+                'venue_session_link'=> 'nullable|string|max:255',
+                'venue_address'  => 'required_if:session_format,in_person|string|max:255',
+                'venue_city'     => 'required_if:session_format,in_person|string|max:100',
+                'venue_post_code'=> 'nullable|string|max:20',
+                'venue_country'  => 'required|integer',
+
+                // Date & time
+                'start_date' => 'required|date_format:d-m-Y',
+                'start_time' => 'required|date_format:H:i',
+
+                'end_date'   => 'required|date_format:d-m-Y|after_or_equal:start_date',
+                'end_time'   => 'required|date_format:H:i',
+
+                'registration_deadline'       => 'required|date_format:d-m-Y|before_or_equal:start_date',
+                'registration_deadline_time'  => 'required|date_format:H:i',
+
+                // Event properties
+                'level'    => 'required|in:beginner,intermediate,advanced',
+                'capacity' => 'required|integer|min:1',
+                'max_reservation' => 'required|integer|gte:capacity',
+
+                // Language
+                'language'   => 'required|array|min:1',
+                'language.*' => 'string|max:50',
+
+                // Audience
+                'audience'      => 'required|array|min:1',
+                'audience.*'    => 'integer',
+
+                'aud_country'   => 'required|array|min:1',
+                'aud_country.*' => 'integer|exists:countries,id',
+
+                // Admission
+                'admission_type' => 'required|in:free,paid',
+                'admission_currency' => 'required_if:admission_type,paid|string|max:5',
+                'admission_amount'   => 'required_if:admission_type,paid|numeric|min:0',
+
+                // Learning & skills
+                'learning'   => 'required|array|min:1',
+                'learning.*' => 'string|max:255',
+
+                'skills'     => 'required|array|min:1',
+                'skills.*'   => 'string|max:255',
+
+                // Requirements
+                'requirements'   => 'nullable|array',
+                'requirements.*' => 'string',
+
+                // Session info
+                'session'      => 'required|array|min:1',
+                'session.*'    => 'string|max:20',
+
+                'session_time'   => 'required|array|min:1',
+                'session_time.*' => 'date_format:H:i',
+
+                // Speakers
+                'speakers.name'        => 'required|array|min:1',
+                'speakers.name.*'      => 'required|string|max:255',
+
+                'speakers.designation' => 'required|array|min:1',
+                'speakers.designation.*' => 'required|string|max:255',
+
+                'speakers.university'  => 'required|array|min:1',
+                'speakers.university.*'=> 'required|string|max:255',
+
+                'speakers.country_id'  => 'required|array|min:1',
+                'speakers.country_id.*'=> 'required|integer|exists:countries,id',
+
+                // Certificates
+                'certificate_completion'   => 'nullable|boolean',
+                'certificate_participation'=> 'nullable|boolean',
+
+                // Host
+                'host_type' => 'required|in:company,member',
+                'ref_id'    => 'required|integer',
+
+            ], [ 
+
+                'title.required' => 'Event title is required.',
+                'title.max'      => 'Event title must not exceed 255 characters.',
+
+                'summary.required' => 'Event summary is required.',
+                'description.required' => 'Event description is required.',
+
+                'session_format.required' => 'Please select a session format.',
+                'session_format.in'       => 'Invalid session format selected.',
+
+                'venue_address.required_if' => 'Venue address is required for in-person events.',
+                'venue_city.required_if'    => 'Venue city is required for in-person events.',
+
+                'venue_country.required' => 'Venue country is required.',
+
+                'start_date.required' => 'Start date is required.',
+                'start_date.date_format' => 'Start date must be in DD-MM-YYYY format.',
+
+                'start_time.required' => 'Start time is required.',
+                'start_time.date_format' => 'Start time must be in HH:MM format.',
+
+                'end_date.required' => 'End date is required.',
+                'end_date.after_or_equal' => 'End date cannot be before start date.',
+
+                'registration_deadline.before_or_equal' =>
+                    'Registration deadline must be on or before the event start date.',
+
+                'level.required' => 'Please select an event level.',
+
+                'capacity.required' => 'Event capacity is required.',
+                'capacity.min'      => 'Event capacity must be at least 1.',
+
+                'max_reservation.gte' =>
+                    'Maximum reservation must be greater than or equal to capacity.',
+
+                'language.required' => 'Please select at least one language.',
+
+                'audience.required' => 'Please select at least one audience type.',
+
+                'aud_country.required' => 'Please select at least one audience country.',
+
+                'admission_type.required' => 'Please select admission type.',
+                'admission_currency.required_if' =>
+                    'Admission currency is required for paid events.',
+                'admission_amount.required_if' =>
+                    'Admission amount is required for paid events.',
+
+                'learning.required' => 'Please add at least one learning outcome.',
+                'skills.required'   => 'Please add at least one skill.',
+
+                'session.required' => 'Please select at least one session year.',
+                'session_time.required' => 'Please provide session time.',
+
+                'speakers.name.required' => 'At least one speaker is required.',
+                'speakers.name.*.required' => 'Speaker name is required.',
+
+                'host_type.required' => 'Host type is required.',
+                'ref_id.required' => 'Host reference is required.',
+
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $user = auth_user();
+
+            $event = Event::create([
+                'title'        => $req->title,
+                'summary'      => $req->summary,
+                'description'  => $req->description,
+
+                'session_format' => $req->session_format,
+
+                'venue_session_link'=> $req->venue_session_link,
+                'venue_address' => $req->venue_address,
+                'venue_city'    => $req->venue_city,
+                'venue_post_code'=> $req->venue_post_code,
+                'venue_country' => $req->venue_country,
+
+                'start_date' => \Carbon\Carbon::createFromFormat('d-m-Y', $req->start_date)->format('Y-m-d'),
+                'start_time' => $req->start_time,
+
+                'end_date'   => \Carbon\Carbon::createFromFormat('d-m-Y', $req->end_date)->format('Y-m-d'),
+                'end_time'   => $req->end_time,
+
+                'registration_deadline' =>
+                    \Carbon\Carbon::createFromFormat('d-m-Y', $req->registration_deadline)->format('Y-m-d'),
+                'registration_deadline_time' => $req->registration_deadline_time,
+
+                'level' => $req->level,
+                'capacity' => $req->capacity,
+                'max_reservation' => $req->max_reservation,
+
+                'admission_type' => $req->admission_type,
+                'admission_currency' => $req->admission_currency,
+                'admission_amount' => $req->admission_amount,
+
+                'certificate_completion' => $req->certificate_completion ?? 0,
+                'certificate_participation' => $req->certificate_participation ?? 0,
+
+                'host_type' => $req->host_type,
+                'ref_id'    => $req->ref_id,
+                'created_by'=> $user->id,
+            ]); 
+
+            
+            $languages = array_filter(array_map('trim', explode(',', $req->language))); 
+         
+            foreach ($languages as $lang) {
+                EventLanguage::create([
+                    'event_id' => $event->id,
+                    'language' => $lang,
+                ]);
+            } 
+
+            foreach ($req->audience as $aud) {
+                EventAudience::create([
+                    'event_id' => $event->id,
+                    'audience' => $aud,
+                ]);
+            }
+
+            foreach ($req->aud_country as $country) {
+                EventAudienceCountry::create([
+                    'event_id' => $event->id,
+                    'country' => $country,
+                ]);
+            }
+
+            foreach ($req->learning as $learn) {
+                EventLearning::create([
+                    'event_id' => $event->id,
+                    'learning' => $learn,
+                ]);
+            }
+
+         
+            $skills = array_filter(array_map('trim', explode(',', $req->skills)));
+         
+            foreach ($skills as $skill) {
+                EventSkill::create([
+                    'event_id' => $event->id,
+                    'skill' => $skill,
+                ]);
+            } 
+            
+
+            if ($req->requirements) {
+                foreach ($req->requirements as $reqItem) {
+                    EventRequirement::create([
+                        'event_id' => $event->id,
+                        'requirement' => $reqItem,
+                    ]);
+                }
+            }
+
+
+            foreach ($req->session as $key => $session) {
+                EventSession::create([
+                    'event_id' => $event->id,
+                    'session'  => $session,
+                    'session_time'=> $req->session_time[$key] ?? null,
+                ]);
+            }
+
+
+            foreach ($req->speakers['name'] as $key => $name) {
+                EventSpeaker::create([
+                    'event_id'    => $event->id,
+                    'name'        => $name,
+                    'designation' => $req->speakers['designation'][$key],
+                    'university'  => $req->speakers['university'][$key],
+                    'country_id'  => $req->speakers['country_id'][$key],
+                ]);
+            }
+
+
+
+
+
         }
     }
 }

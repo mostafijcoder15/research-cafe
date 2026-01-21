@@ -265,7 +265,8 @@
                     Event Create
                 </h6>
             </div>
-            <form action="" method="">
+            <form method="POST" action="{{route('ajax-post', ['name'=>'create_event'])}}" class="event_form">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <div class="step_1">
                     <div class="col-md-12">
                         <div class="white_box total_box">
@@ -280,9 +281,12 @@
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="summary">
                                                     Summary
-                                                    <span class="light_text ms-1">Word Limit 150</span>
+                                                    <small class="text-muted">
+                                                    Words Limit: <span id="wordCount">0</span>/150
+                                                </small>
                                                 </label>
-                                                <textarea name="summary" class="form-control" rows="3" placeholder="Summary"></textarea>
+                                                <textarea name="summary" class="form-control" id="summary" rows="3" placeholder="Summary"></textarea>
+                                                
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="description">Description</label>
@@ -309,7 +313,7 @@
                                             </div>
                                             <div class="col-md-12 form-group mb-3" id="online_part">
                                                 <label class="form-label" for="venue">Vennue / Session Link</label>
-                                                <input type="text" class="form-control" placeholder="Vennue / Session Link" name="venue" autocomplete="off">
+                                                <input type="text" class="form-control" placeholder="Vennue / Session Link" name="venue_session_link" autocomplete="off">
                                             </div>
                                             <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
                                                 <div class="row">
@@ -401,12 +405,12 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="form-label" for="level">Language</label>
+                                                <label class="form-label" for="language">Language</label>
                                                 <input type="text" class="form-control language" id="language" placeholder="Add More Language" name="language" data-role="tagsinput">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="capacity">Participant Capacity</label>
-                                                <input type="number" name="capacity" class="form-control" placeholder="Participant Capacity">
+                                                <input type="number" name="capacity" class="form-control" step="1" placeholder="Participant Capacity">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="max_reservation">Reg. Limit</label>
@@ -498,15 +502,15 @@
                                                     <div class="col-md-6 form-group">
                                                         <label class="form-label" for="admission_currency">Currency</label>
                                                         <select name="admission_currency" class="form-control" id="">
-                                                            <option value="" selected disabled>Select one</option>
-                                                            <option value="">$</option>
-                                                            <option value="">£</option>
-                                                            <option value="">€</option>
+                                                            <option selected disabled>Select one</option>
+                                                            <option value="$">$</option>
+                                                            <option value="£">£</option>
+                                                            <option value="€">€</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-6 form-group">
                                                         <label class="form-label" for="admission_amount">Amount</label>
-                                                        <input type="number" class="form-control" placeholder="Amount" name="admission_amount" autocomplete="off">
+                                                        <input type="number" min="0" class="form-control" placeholder="Amount" name="admission_amount" autocomplete="off">
                                                     </div>
                                                 </div>
                                             </div>
@@ -520,8 +524,7 @@
                         <a type="button" class="btn gen_btn_cl">Cancel</a>
                         <button class="btn gen_btn next_btn" type="button">Next</button>
                     </div>
-                </div>
-                 
+                </div> 
                 <div class="col-md-12 step_2">
                     <div class="row step_2_title">
                         <div class="col-md-12">
@@ -556,7 +559,7 @@
                                     Skills you'll gain
                                 </h6>
                                 <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, dignissimos.</span>
-                                <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills[]" data-role="tagsinput">
+                                <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" data-role="tagsinput">
                             </div>
                         </div>
                         <div class="row mt-4">
@@ -628,7 +631,7 @@
                     </div>
                     <div class="col-md-12 text-end mt-4">
                     
-                        <button class="btn gen_btn next_btn" type="button">Save</button>
+                        <button class="btn gen_btn next_btn">Save</button>
                     </div>  
                 </div>  
            </form>  
@@ -641,6 +644,22 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.min.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
 <script>
+    document.getElementById('summary').addEventListener('input', function () {
+        let text = this.value.trim();
+
+        let words = text.length ? text.split(/\s+/) : [];
+
+        if (words.length > 150) {
+            this.value = words.slice(0, 150).join(" ");
+            words = words.slice(0, 150);
+        }
+
+        document.getElementById('wordCount').innerText = words.length;
+    });
+</script>
+
+<script>
+     
     $(function(){
 
         $('.step_2').hide();
@@ -695,6 +714,8 @@
         $(".reg_deadline").flatpickr({
             dateFormat: 'd-m-Y',
         });
+
+        
 
         $(document).ready(function() {
             $('.summernote').summernote({
@@ -1057,19 +1078,10 @@
             $(this).closest('.speaker_div').remove();
         });
 
-        $(document).on('click', '.update_cancel_speaker', function () {
-
-            const oldItem = $('#append_speaker').data('oldItem');
-
-            if(oldItem){
-                $('.speaker_div.edit_mode').replaceWith(oldItem);
-                $('#append_speaker').removeData('oldItem');
-            }
-        });
-
+         
 
         // Edit Speaker
-       $(document).on('click', '.edit_speaker_btn', function () {
+        $(document).on('click', '.edit_speaker_btn', function () {
 
             const itemDiv = $(this).closest('.item');
 
@@ -1081,9 +1093,22 @@
             };
 
             
-            $('#append_speaker').data('editTarget', itemDiv);
-
+            // Show form in place of this item
             showSpeakerForm(data, itemDiv);
+
+            // Save old item inside the form div AFTER replacing
+            const formDiv = $('.speaker_div.edit_mode');
+            formDiv.data('oldItem', itemDiv); // store jQuery object of original
+        }); 
+
+
+        $(document).on('click', '.update_cancel_speaker', function () {
+            const formDiv = $(this).closest('.speaker_div.edit_mode');
+
+            const oldItem = formDiv.data('oldItem'); // retrieve original item
+            if(oldItem){
+                formDiv.replaceWith(oldItem); // put back old HTML
+            }
         });
 
 
@@ -1092,6 +1117,15 @@
         $(document).on('click', '.delete_speaker_btn', function () {
             $(this).closest('.item').remove();
         }); 
+
+
+        $('.event_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(self){
+               window.location.reload();
+            });
+        });
 
     });
 </script>

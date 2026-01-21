@@ -6,6 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class EventAudienceCountry extends Model
 {
-    protected $fillable = ['event_id', 'country'];
+    protected $fillable = ['event_id', 'country_id'];
 
 }
