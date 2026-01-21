@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\ResearchCafe;
+use App\Country;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -126,7 +127,11 @@ class ResearchCafeController extends Controller
     }
 
     public function researchCreateEvent(){ 
-        return view('research_cafe.create_event'); 
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.create_event', $data); 
     }
 
     public function researchCreateWorkshop(){ 

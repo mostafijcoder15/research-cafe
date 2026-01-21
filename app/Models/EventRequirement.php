@@ -6,6 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class EventRequirement extends Model
 {
-    protected $fillable = ['event_id', 'requirement'];
+    protected $fillable = ['event_id', 'requirements'];
 
 }
