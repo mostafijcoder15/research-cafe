@@ -135,10 +135,10 @@
                         <li class="list-inline-item mb-0">
                             Hello,
                             @if(Auth::guard('researchcafe')->check())
-                                <span class="hi_user">{{ $cafeProfile->first_name }} {{ $cafeProfile->last_name }}</span>
+                                <span class="hi_user">{{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}</span>
                             @endif
                             @if(Auth::guard('admin')->check())
-                                <span class="hi_user">{{ $cafeProfile->name }}</span>
+                                <span class="hi_user">{{ Auth::guard('admin')->user()->name }}</span>
                             @endif
                         </li>
                     </ul>

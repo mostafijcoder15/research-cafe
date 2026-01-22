@@ -665,10 +665,10 @@
                     <div class="right">
                         <span class="main_line">Welcome to your Research Café community,  
                             @if(Auth::guard('researchcafe')->check())
-                                {{ auth_user()->first_name }} {{ auth_user()->last_name }}
+                                {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}
                             @endif
                             @if(Auth::guard('admin')->check())
-                                {{ auth_user()->name }}
+                                {{ Auth::guard('admin')->user()->name }}
                             @endif 
                             !
                         </span>
