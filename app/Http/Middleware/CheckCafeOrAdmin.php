@@ -27,7 +27,8 @@ class CheckCafeOrAdmin
         }
 
         // If neither guard has a valid user, redirect to login
-        return redirect('https://researchadmission.com/login')->withErrors([
+        // return redirect('https://researchadmission.com/login')->withErrors([
+        return redirect('http://research_applicant.test/login')->withErrors([
             'email' => 'Please login to access this page.',
         ]);
     }

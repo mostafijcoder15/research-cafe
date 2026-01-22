@@ -133,6 +133,7 @@
                 <div class="col-6">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item mb-0">
+                            Hello,
                             @if(Auth::guard('researchcafe')->check())
                                 <span class="hi_user">{{ $cafeProfile->first_name }} {{ $cafeProfile->last_name }}</span>
                             @endif
@@ -150,18 +151,20 @@
                                 My Profile
                             </a>
                         </li> --}}
-                        <li class="list-inline-item mb-0">
-                            <a href="{{ url('registered-member-list') }}" class="{{ request()->is(['registered-member-list']) ? 'current' : '' }}">
-                                <i class="fi fi-rr-member-list"></i>
-                                Manage Members
-                            </a>
-                        </li>
-                        <li class="list-inline-item mb-0">
-                            <a href="{{ url('moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']) ? 'current' : '' }}">
-                                <i class="fi fi-rr-member-list"></i>
-                                Moderator
-                            </a>
-                        </li>
+                        @if(Auth::guard('admin')->check())
+                            <li class="list-inline-item mb-0">
+                                <a href="{{ url('registered-member-list') }}" class="{{ request()->is(['registered-member-list']) ? 'current' : '' }}">
+                                    <i class="fi fi-rr-member-list"></i>
+                                    Manage Members
+                                </a>
+                            </li>
+                            <li class="list-inline-item mb-0">
+                                <a href="{{ url('moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']) ? 'current' : '' }}">
+                                    <i class="fi fi-rr-member-list"></i>
+                                    Moderator
+                                </a>
+                            </li>
+                        @endif
                         <li class="list-inline-item mb-0">
                             <a href="javascript:void()" class="my_profile_toggle">
                                 <i class="fi fi-rr-user"></i>
@@ -451,7 +454,7 @@
                                                 @elseif($cafeProfile->height_academic_level == '08')
                                                     Masters
                                                 @elseif($cafeProfile->height_academic_level == '09')
-                                                MPhil 
+                                                    MPhil 
                                                 @endif
                                             </td>
                                         </tr>
@@ -471,7 +474,7 @@
                                                 6 => 'To gain research skills for a non-academic career.',
                                                 7 => 'To advance my research skills for freelancing work.',
                                                 8 => 'To gain research skills for my career growth.',
-                                                9 => 'Others - Pls write the reason',
+                                                9 => 'Others',
                                             ];
                                             $purposes = json_decode($cafeProfile->joining_purpose, true);
                                             if (!is_array($purposes)) {
@@ -482,7 +485,12 @@
                                             <ul class="list-disc pl-5">
                                                 @foreach($purposes as $purpose)
                                                     @if(isset($purposeTexts[$purpose]))
-                                                        <li>{{ $purposeTexts[$purpose] }}</li>
+                                                        <li>
+                                                            {{ $purposeTexts[$purpose] }}
+                                                            @if($purpose == 9 && !empty($cafeProfile->others_joining_purpose_reaseons))
+                                                                – {{ $cafeProfile->others_joining_purpose_reaseons }}
+                                                            @endif
+                                                        </li>
                                                     @endif
                                                 @endforeach
                                             </ul>
@@ -635,7 +643,7 @@
                                                 @if(in_array($cafeProfile->current_level, [1,2,3,4,5,6]))
                                                     <label>
                                                         <input type="checkbox" name="joining_purpose[]" value="9" {{ in_array(9, $purposes) ? 'checked' : '' }} id="others"/>
-                                                        <span>Others - Pls write the reason</span>
+                                                        <span>Others -{{ $cafeProfile->others_joining_purpose_reaseons ?? 'Pls write the reason'}} </span>
                                                     </label>
                                                 @endif
                                             </div>

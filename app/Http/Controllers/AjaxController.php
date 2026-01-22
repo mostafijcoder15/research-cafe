@@ -37,6 +37,7 @@ use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker; 
+use App\Country; 
 use Carbon\Carbon;
 use Session;
 use Mail;
@@ -582,6 +583,13 @@ class AjaxController extends Controller
                 return response(['msg'=>$errors[0]], 422);
             }
 
+            $location_name = NULL;
+
+             if($req->current_location){
+               $location = Country::find($req->current_location);
+               $location_name = $location->name;
+             }
+
             return response()->json([
                 'msg' => 'Personal information successfully saved.',
                 'data' => [
@@ -592,6 +600,7 @@ class AjaxController extends Controller
                     'last_name'  => $req->last_name,
                     'nationality'=> $req->nationality,
                     'current_location'=> $req->current_location,
+                    'pregent_location'=> $location_name,
                     'dob'        => $req->dob,
                     'gender'     => $req->gender,
                 ]
@@ -1088,7 +1097,9 @@ class AjaxController extends Controller
             }
 
 
-
+        return response(
+                ['msg'=>'Saved successfully.']
+            );
 
 
         }

@@ -663,7 +663,15 @@
                         <i class="fi fi-rr-hand-wave"></i>
                     </div>
                     <div class="right">
-                        <span class="main_line">Welcome to your Research Café community, {member name}!</span>
+                        <span class="main_line">Welcome to your Research Café community,  
+                            @if(Auth::guard('researchcafe')->check())
+                                {{ auth_user()->first_name }} {{ auth_user()->last_name }}
+                            @endif
+                            @if(Auth::guard('admin')->check())
+                                {{ auth_user()->name }}
+                            @endif 
+                            !
+                        </span>
                         <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
                     </div>
                 </div>

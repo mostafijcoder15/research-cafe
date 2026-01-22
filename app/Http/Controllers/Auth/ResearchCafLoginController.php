@@ -72,9 +72,9 @@ class ResearchCafLoginController extends Controller
 
                 $request->session()->regenerate();
 
-                // if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
-                //     DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
-                // }
+                if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
+                    DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
+                }
 
                 $cafeUser->last_session_id = Session::getId();
 
@@ -144,12 +144,12 @@ class ResearchCafLoginController extends Controller
             // Login using researchcafe guard
             Auth::guard('researchcafe')->login($cafeUser);
             
-            $request->session()->regenerate();
+            //$request->session()->regenerate();
             
             // Remove old session if exists
-            if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
-                DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
-            }
+            // if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
+            //     DB::table('sessions')->where('id', $cafeUser->last_session_id)->delete();
+            // }
 
             $cafeUser->last_session_id = Session::getId();
             $cafeUser->last_logged_timezone = $request->last_logged_timezone;
@@ -173,12 +173,12 @@ class ResearchCafLoginController extends Controller
             // Login using admin guard
             Auth::guard('admin')->login($adminUser);
             
-            $request->session()->regenerate();
+            //$request->session()->regenerate();
             
             // Remove old session if exists
-            if ($adminUser->last_session_id && $adminUser->last_session_id !== Session::getId()) {
-                DB::table('sessions')->where('id', $adminUser->last_session_id)->delete();
-            }
+            // if ($adminUser->last_session_id && $adminUser->last_session_id !== Session::getId()) {
+            //     DB::table('sessions')->where('id', $adminUser->last_session_id)->delete();
+            // }
 
             $adminUser->last_session_id = Session::getId();
             $adminUser->last_logged_timezone = $request->last_logged_timezone;
