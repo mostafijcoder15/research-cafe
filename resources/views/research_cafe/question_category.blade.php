@@ -28,14 +28,14 @@
         width: 100%;
         gap: .5rem;
         padding: .75rem;
-        /* background: #afaad626; */
+        background: #afaad626;
         border-radius: 0.375rem;
-        border: 1px solid #afaad652;
+        /* border: 1px solid #afaad652; */
         cursor: pointer;
         margin-bottom: 1.5rem;
     }
     .question_answer .flex_item:hover{
-        background: #afaad626;
+        background: #afaad659;
     }
     .question_answer .flex_item .left{
         width: 2rem;
@@ -54,6 +54,7 @@
         text-align: center;
         line-height: 1.75rem;
         color: #50519e;
+        border: 1px solid #afaad62e;
     }
     .question_answer .flex_item .right .bold_text{
         font-size: .825rem;
@@ -87,37 +88,20 @@
     .question_list .question_item .answer_line {
         color: chocolate;
     }
-    .question_list .question_item  .flex_item{
-        display: flex;
-        width: 100%;
-        gap: .25rem;
-        padding: 0;
-        border: none;
-        margin-bottom: 0;
-        cursor: default;
+    .question_list .question_item .asked_by {
+        color: #737578;
+        font-size: .85rem;
+        margin-top: .75rem;
     }
-    .question_list .question_item  .flex_item:hover{
-        background: none;
+    .question_list .question_item .asked_by .bold {
+        font-weight: 500;
     }
-    .question_list .question_item  .flex_item .left{
-        width: 2rem;
-    }
-    .question_list .question_item  .flex_item .right{
-        width: calc(100% - 2rem);
-        align-self: center;
-        line-height: 1.15;
-    }
-    .question_list .question_item  .flex_item .left .user_img {
-        width: 1.85rem;
-        height: 1.85rem;
-        background: #fff;
-        padding: .1rem;
-        border: 1px solid #afaad62e;
-        border-radius: .375rem;
-        align-content: center;
-    }
-    .question_list .question_item  .flex_item .left .user_img img {
-        border-radius: .375rem;
+    .question_list .question_item .asked_by .fi {
+        color: #737578;
+        top: 0.05rem;
+        position: relative;
+        font-size: .75rem;
+        margin-right: .25rem;
     }
 </style>
 @endpush
@@ -126,38 +110,11 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
-                <h6 class="page_title">
-                    <i class="fi fi-rr-comments-question"></i>
-                    Question Category
-                </h6>
-                <div class="ask_question_form mb-4">
-                    <div class="inner">
-                        <div class="left">
-                            <div class="row">
-                                <div class="col-md-9">
-                                    <input type="text" class="form-control" placeholder="If you have any research related questions, please submit them. An expert will review and responed">
-                                </div>
-                                <div class="col-md-3">
-                                    <select name="" class="form-control" id="">
-                                        <option value="" selected disabled>Select one</option>
-                                        <option value="">Opt one</option>
-                                        <option value="">Opt two</option>
-                                        <option value="">Opt three</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="right">
-                            <button type="button" class="btn gen_btn_cl ask_question_form_close">Cancel</button>
-                            <button type="button" class="btn gen_btn">Submit</button>
-                        </div>
-                    </div>
-                    <span class="icon_line d-block mt-2 light_text">
-                        <i class="fi fi-rr-square-info me-1"></i>
-                        Limit 1 Question's monthly
-                    </span>
-                </div>
                 <div class="white_box pb-0">
+                    <h6 class="page_title">
+                        <i class="fi fi-rr-comments-question"></i>
+                        Question Categories
+                    </h6>
                     <div class="row">
                         <div class="col-md-3">
                             <a href="{{ url('question-list') }}">
@@ -246,6 +203,42 @@
                     </div>
                 </div>
 
+                <div class="ask_question_form mt-4 white_box">
+                    <h6 class="page_title">
+                        <i class="fi fi-rr-message-question"></i>
+                        Ask a Question
+                    </h6>
+                    <div class="inner">
+                        <div class="left">
+                            <div class="row">
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control" placeholder="If you have any research related questions, please submit them. An expert will review and responed">
+                                </div>
+                                <div class="col-md-3">
+                                    <select name="" class="form-control" id="">
+                                        <option value="" selected disabled>Select one</option>
+                                        <option value="">Opt one</option>
+                                        <option value="">Opt two</option>
+                                        <option value="">Opt three</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="right">
+                            <button type="button" class="btn gen_btn_cl ask_question_form_close">Cancel</button>
+                            <button type="button" class="btn gen_btn">Submit</button>
+                        </div>
+                    </div>
+                    <span class="icon_line d-block mt-2 light_text">
+                        <i class="fi fi-rr-square-info me-1"></i>
+                        Limit 1 Question's monthly
+                    </span>
+                </div>
+
+                <h6 class="page_title mt-4">
+                    <i class="fi fi-rr-message-question"></i>
+                    My Questions
+                </h6>
                 <div class="white_box pb-0 question_list mt-4">
                     <div class="question_item">
                         <div class="row">
@@ -255,70 +248,23 @@
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
-                                <div class="main_line mb-1 mt-3">Asked by</div>
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <div class="user_img">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                        </div>
-                                    </div>
-                                    <div class="right">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <span class="bold_text d-block">Jemi Anderson</span>
-                                            </div>
-                                            <div class="col-md-6 text-end">
-                                                <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                            </div>
-                                        </div>
-                                        <span class="light_text">Professor, University of Nottingham</span>
-                                    </div>
+                                <div class="asked_by">
+                                    <i class="fi fi-rr-user-pen"></i>
+                                    <span class="bold">Jemi Anderson</span> asked this question on 13 Dec 2025, 4:45 PM
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
-                                    {{-- <div class="main_line mb-1">Added by</div>
-                                    <div class="flex_item">
-                                        <div class="left">
-                                            <div class="user_img">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                            </div>
-                                        </div>
-                                        <div class="right">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <span class="bold_text d-block">Jemi Anderson</span>
-                                                </div>
-                                                <div class="col-md-6 text-end">
-                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                                </div>
-                                            </div>
-                                            <span class="light_text">Professor, University of Nottingham</span>
-                                        </div>
-                                    </div> --}}
-                                    <div class="main_line mb-1">Edited by</div>
-                                    <div class="flex_item">
-                                        <div class="left">
-                                            <div class="user_img">
-                                                <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="User">
-                                            </div>
-                                        </div>
-                                        <div class="right">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <span class="bold_text d-block">John Doe</span>
-                                                </div>
-                                                <div class="col-md-6 text-end">
-                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                                </div>
-                                            </div>
-                                            <span class="light_text">Consultant, Aston University</span>
-                                        </div>
+                                    <div class="asked_by mt-0">
+                                        <i class="fi fi-rr-user-pen"></i>
+                                        <span class="bold">John Doe</span> <br>Consultant, Aston University <br>answered on 13 Dec 2025, 4:45 PM
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="white_box pb-0 question_list mt-4">
                     <div class="question_item">
                         <div class="row">
                             <div class="col-md-8">
@@ -327,51 +273,23 @@
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
-                                <div class="main_line mb-1 mt-3">Asked by</div>
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <div class="user_img">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                        </div>
-                                    </div>
-                                    <div class="right">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <span class="bold_text d-block">Jemi Anderson</span>
-                                            </div>
-                                            <div class="col-md-6 text-end">
-                                                <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                            </div>
-                                        </div>
-                                        <span class="light_text">Professor, University of Nottingham</span>
-                                    </div>
+                                <div class="asked_by">
+                                    <i class="fi fi-rr-user-pen"></i>
+                                    <span class="bold">Jemi Anderson</span> asked this question on 13 Dec 2025, 4:45 PM
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
-                                    <div class="main_line mb-1">Edited by</div>
-                                    <div class="flex_item">
-                                        <div class="left">
-                                            <div class="user_img">
-                                                <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="User">
-                                            </div>
-                                        </div>
-                                        <div class="right">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <span class="bold_text d-block">John Doe</span>
-                                                </div>
-                                                <div class="col-md-6 text-end">
-                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                                </div>
-                                            </div>
-                                            <span class="light_text">Consultant, Aston University</span>
-                                        </div>
+                                    <div class="asked_by mt-0">
+                                        <i class="fi fi-rr-user-pen"></i>
+                                        <span class="bold">John Doe</span> <br>Consultant, Aston University <br>answered on 13 Dec 2025, 4:45 PM
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="white_box pb-0 question_list mt-4">
                     <div class="question_item">
                         <div class="row">
                             <div class="col-md-8">
@@ -380,46 +298,16 @@
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
-                                <div class="main_line mb-1 mt-3">Asked by</div>
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <div class="user_img">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                        </div>
-                                    </div>
-                                    <div class="right">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <span class="bold_text d-block">Jemi Anderson</span>
-                                            </div>
-                                            <div class="col-md-6 text-end">
-                                                <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                            </div>
-                                        </div>
-                                        <span class="light_text">Professor, University of Nottingham</span>
-                                    </div>
+                                <div class="asked_by">
+                                    <i class="fi fi-rr-user-pen"></i>
+                                    <span class="bold">Jemi Anderson</span> asked this question on 13 Dec 2025, 4:45 PM
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
-                                    <div class="main_line mb-1">Edited by</div>
-                                    <div class="flex_item">
-                                        <div class="left">
-                                            <div class="user_img">
-                                                <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="User">
-                                            </div>
-                                        </div>
-                                        <div class="right">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <span class="bold_text d-block">John Doe</span>
-                                                </div>
-                                                <div class="col-md-6 text-end">
-                                                    <span class="light_text">13 Dec 2025, 4:45 PM</span>
-                                                </div>
-                                            </div>
-                                            <span class="light_text">Consultant, Aston University</span>
-                                        </div>
+                                    <div class="asked_by mt-0">
+                                        <i class="fi fi-rr-user-pen"></i>
+                                        <span class="bold">John Doe</span> <br>Consultant, Aston University <br>answered on 13 Dec 2025, 4:45 PM
                                     </div>
                                 </div>
                             </div>

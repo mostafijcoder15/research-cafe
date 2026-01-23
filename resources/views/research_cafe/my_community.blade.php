@@ -102,10 +102,13 @@
         right: 1rem;
     }
     .community .left .community_item.already .community_flex {
-        background: #afaad626;
-        border: none;
+        /* background: #afaad626;
+        border: none; */
     }
 
+    .community .right .community_boxes {
+        height: 18.5rem;
+    }
     .community .right .community_boxes .community_box {
         display: flex;
         gap: .5rem;
@@ -149,13 +152,19 @@
     }
 
     .community .left.browse_more{
-        background: #f3f2f9;
-        border: 1px solid #d6d3eb;
+        /* background: #f3f2f9;
+        border: 1px solid #d6d3eb; */
+    }
+    .community .left.browse_more .community_item .community_item_flex{
+        width: calc(33.8% - 1rem);
+        border: 1px solid #afaad66b;
+        padding: .75rem 1rem .5rem;
+        border-radius: .375rem;
     }
     .community .left.browse_more .community_item .community_flex{
-        width: calc(33.8% - 1rem);
-        background: #fff;
         gap: .5rem;
+        border: none;
+        padding: 0;
     }
     .community .left.browse_more .community_item .community_flex .left{
         width: 2rem;
@@ -163,6 +172,9 @@
     .community .left.browse_more .community_item .community_flex .left img{
         width: 1.75rem;
         margin-top: .2rem;
+    }
+    .community .left.browse_more .community_item .community_flex .gen_btn_sm{
+        right: 0;
     }
 
 </style>
@@ -220,16 +232,10 @@
                                                     <span class="bold">06</span>
                                                 </div>
                                             </div>
-                                            <div class="col-md-3 text-end">
-                                                <div class="line_item text-info">
+                                            <div class="col-md-6 text-end">
+                                                <div class="line_item">
                                                     <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
                                                     <span class="bold">1 upcoming event</span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3 text-end">
-                                                <div class="line_item text-info">
-                                                    <i class="fi fi-rr-pending" data-tooltip="Last Post"></i>
-                                                    <span class="bold">1 hour ago</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -274,17 +280,13 @@
                                 <i class="fi fi-rr-network-user"></i>
                                 My Community
                             </h6>
-                            <div class="community_boxes">
+                            <div class="community_boxes scroll_bar">
                                 <div class="community_box">
                                     <div class="left">
                                         <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
                                     </div>
                                     <div class="right">
                                         <a href="javascript:void()" class="bold_text mb-1 d-block hov_clr">UK Community</a>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                            <span class="bold">Birmingham, United Kingdom</span>
-                                        </div>
                                         <div class="line_item">
                                             <i class="fi fi-rr-user" data-tooltip="Members"></i>
                                             <span class="bold">06</span>
@@ -298,10 +300,6 @@
                                     <div class="right">
                                         <a href="javascript:void()" class="bold_text mb-1 d-block hov_clr">Azerbaijan Community</a>
                                         <div class="line_item">
-                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                            <span class="bold">Astara, Azerbaijan</span>
-                                        </div>
-                                        <div class="line_item">
                                             <i class="fi fi-rr-user" data-tooltip="Members"></i>
                                             <span class="bold">06</span>
                                         </div>
@@ -313,10 +311,6 @@
                                     </div>
                                     <div class="right">
                                         <a href="javascript:void()" class="bold_text mb-1 d-block hov_clr">Austria Community</a>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                            <span class="bold">Vienna, Austria</span>
-                                        </div>
                                         <div class="line_item">
                                             <i class="fi fi-rr-user" data-tooltip="Members"></i>
                                             <span class="bold">06</span>
@@ -341,60 +335,69 @@
                                 </div>
                             </div>
                             <div class="community_item">
-                                <div class="community_flex">
-                                    <div class="left">
-                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="right">
-                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">UK Community</a>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                            <span class="bold">Birmingham, United Kingdom</span>
+                                <div class="community_item_flex">
+                                    <div class="community_flex">
+                                        <div class="left">
+                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
                                         </div>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                            <span class="bold">06</span>
+                                        <div class="right">
+                                            <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Research Café - UK Community</a>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                                <span class="bold">Birmingham, United Kingdom</span>
+                                            </div>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                                <span class="bold">06</span>
+                                            </div>
                                         </div>
+                                        <button type="button" class="btn gen_btn_sm ms-1">Join</button>
                                     </div>
-                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                    <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
                                 </div>
-                                <div class="community_flex">
-                                    <div class="left">
-                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="right">
-                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Azerbaijan Community</a>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                            <span class="bold">Astara, Azerbaijan</span>
+                                <div class="community_item_flex">
+                                    <div class="community_flex">
+                                        <div class="left">
+                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
                                         </div>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                            <span class="bold">06</span>
+                                        <div class="right">
+                                            <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Azerbaijan Community</a>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                                <span class="bold">Astara, Azerbaijan</span>
+                                            </div>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                                <span class="bold">06</span>
+                                            </div>
                                         </div>
+                                        <button type="button" class="btn gen_btn_sm ms-1">Join</button>
                                     </div>
-                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                    <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
                                 </div>
-                                <div class="community_flex">
-                                    <div class="left">
-                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                <div class="community_item_flex">
+                                    <div class="community_flex">
+                                        <div class="left">
+                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="right">
+                                            <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Austria Community</a>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                                <span class="bold">Vienna, Austria</span>
+                                            </div>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                                <span class="bold">06</span>
+                                            </div>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
+                                                <span class="bold">1 upcoming event</span>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn gen_btn_sm ms-1">Join</button>
                                     </div>
-                                    <div class="right">
-                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Austria Community</a>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                            <span class="bold">Vienna, Austria</span>
-                                        </div>
-                                        <div class="line_item">
-                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                            <span class="bold">06</span>
-                                        </div>
-                                        <div class="line_item text-info">
-                                            <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
-                                            <span class="bold">1 upcoming event</span>
-                                        </div>
-                                    </div>
-                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                    <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
                                 </div>
                             </div>
                         </div>

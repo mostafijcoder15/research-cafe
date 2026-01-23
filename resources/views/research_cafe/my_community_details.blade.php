@@ -11,13 +11,24 @@
         color: #e43f52;
     }
 
+    .community .left .top_box .page_title img{
+        width: 2.5rem;
+        border-radius: .375rem;
+        margin-right: .75rem;
+        top: .5rem;
+        position: relative;
+    }
     .community .left .top_box p {
         border-top: 1px solid #afaad647;
         padding-top: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 0;
     }
     .community .left .line_item_box {
         display: flex;
         flex-flow: wrap;
+        margin-left: 3.45rem;
+        margin-top: -0.25rem;
     }
     .community .left .line_item {
         padding-bottom: .15rem;
@@ -77,6 +88,9 @@
         margin-right: .5rem;
         color: #161c2d;
     }
+    .community .left .post_box .join_box .col-md-8 {
+        align-self: center;
+    }
     .community .left .post_box .join_box .participants {
         display: flex;
         align-items: center;
@@ -115,16 +129,40 @@
         top: .15rem;
         margin-right: .5rem;
     }
+    .community .left .post_box .author .bold_text {
+        font-size: .825rem;
+    }
+    .community .left .post_box .author .icon_item {
+        font-size: .85rem;
+        color: #737578;
+    }
+    .community .left .post_box .author .icon_item .fi {
+        position: relative;
+        top: 0.15rem;
+        margin-right: .5rem;
+        color: #737578;
+    }
 
     .community .right .community_contact .item{
-        border-bottom: 1px solid #afaad647;
-        padding: .5rem 0;
+        display: flex;
+        width: 100%;
+        gap: .75rem;
     }
-    .community .right .community_contact .item:last-child{
-        padding-bottom: 0;
-        border-bottom: none;
+    .community .right .community_contact .item .left{
+        width: 2.15rem;
+        height: 2rem;
+        padding: .25rem;
+        border: 1px solid #afaad65e;
+        border-radius: .375rem;
+        text-align: center;
+        margin-top: .15rem;
+        font-weight: 400;
     }
-    .community .right .community_contact .item .name{
+    .community .right .community_contact .item .right{
+        width: calc(100% - 2.15rem);
+        align-self: center;
+    }
+    .community .right .community_contact .item .right .name{
         line-height: 1.25;
         font-size: .9rem;
         letter-spacing: .25px;
@@ -136,16 +174,13 @@
         list-style-type: none;
         padding-left: 0;
         margin-bottom: 0;
-        display: flex;
-        gap: 1rem;
     }
     .community .right .manage_community ul li{
         color: #17a2b8;
-        width: 50%;
         cursor: pointer;
         background: #afaad659;
         padding: .25rem .75rem;
-        border-radius: .375rem;
+        border-radius: .25rem;
         font-size: .85rem;
         font-weight: 400;
     }
@@ -155,6 +190,11 @@
         float: right;
     }
 
+    .community .right .event_list {
+        background: #afaad626;
+        padding: .75rem 1rem;
+        border-radius: .375rem;
+    }
     .community .right .event_list .flex_item {
         border: none;
         border-bottom: 1px solid #afaad647;
@@ -190,32 +230,6 @@
         margin-right: .25rem;
     }
 
-    .community .right .research_freelance, .community .right .research_intern {
-        padding: 1rem;
-        border-radius: 0.375rem;
-        background: #17a2b81a;
-        min-height: 9rem;
-        background: linear-gradient(180deg, #e5e4f2 0%, #fafafe 100%);
-    }
-    .community .right .research_freelance .freelance_logo, .community .right .research_intern .intern_logo {
-        width: 9.35rem;
-    }
-    .community .right .research_freelance .freelance_logo img, .community .right .research_intern .intern_logo img {
-        width: 100%;
-    }
-    .community .right .research_freelance p, .community .right .research_intern p {
-        font-size: .8rem;
-    }
-    .community .right .soon_bdg {
-        background: #fff;
-        color: #372580;
-        border: 1px solid #58499385;
-        border-radius: 0.25rem;
-        padding: 0.1rem .5rem 0.2rem;
-        font-size: .7rem;
-        font-weight: 600;
-    }
-
 </style>
 @endpush
 @section('content')
@@ -240,32 +254,32 @@
                         <div class="col-md-8 left">
                             <div class="white_box top_box">
                                 <div class="row">
-                                    <div class="col-md-6">
-                                        <h6 class="page_title">
-                                            <i class="fi fi-rr-network-user"></i>
+                                    <div class="col-md-8">
+                                        <h6 class="page_title mb-0">
+                                            <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="">
                                             Azerbaijan Community
                                         </h6>
+                                        <div class="line_item_box">
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                                <span class="bold">Birmingham, United Kingdom</span>
+                                            </div>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                                <span class="bold">06</span>
+                                            </div>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-pending" data-tooltip="Member Since"></i>
+                                                <span class="bold">13 Dec 2025</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="col-md-6 text-end">
+                                    <div class="col-md-4 text-end">
                                         <button type="button" class="btn gen_btn">Create Event</button>
-                                        <button type="button" class="btn gen_btn ms-2">Add Note</button>
+                                        <button type="button" class="btn gen_btn ms-2">Create Note</button>
                                     </div>
                                 </div>
                                 <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Recusandae placeat nisi atque odio. Debitis in voluptate, suscipit tenetur nam commodi. Voluptatibus corrupti dignissimos ut officiis vitae omnis repudiandae animi eum maxime ullam tenetur aliquam aperiam illum ipsum, dicta natus, beatae reiciendis ipsam eos consequatur neque necessitatibus aliquid? Molestias, quas enim!</p>
-                                <div class="line_item_box">
-                                    <div class="line_item">
-                                        <i class="fi fi-rr-land-layer-location"></i>
-                                        Country: <span class="bold">United Kingdom</span>
-                                    </div>
-                                    <div class="line_item">
-                                        <i class="fi fi-rr-user"></i>
-                                        Members: <span class="bold">06</span>
-                                    </div>
-                                    <div class="line_item">
-                                        <i class="fi fi-rr-pending"></i>
-                                        Member Since: <span class="bold">13 Dec 2025</span>
-                                    </div>
-                                </div>
                             </div>
 
                             <div class="post_box">
@@ -292,21 +306,42 @@
                                         </div>
                                     </div> --}}
                                     <div class="col-md-8">
-                                        <div class="participants">
+                                        <div class="line_item_box">
+                                            <div class="line_item pb-0">
+                                                <i class="fi fi-rr-calendar-exclamation" data-tooltip="Deadline"></i>
+                                                <span class="bold">10 Days left</span>
+                                            </div>
+                                            <div class="line_item pb-0">
+                                                <i class="fi fi-rr-video-camera-alt" data-tooltip="Session Format"></i>
+                                                <span class="bold">Online</span>
+                                            </div>
+                                            <div class="line_item pb-0">
+                                                <i class="fi fi-rr-fee-receipt" data-tooltip="Admission Fees"></i>
+                                                <span class="bold">£50</span>
+                                            </div>
+                                        </div>
+                                        {{-- <div class="participants">
                                             <div class="avatars">
                                                 <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
                                                 <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
                                                 <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="">
                                             </div>
                                             <span class="count-text">+123 already joined</span>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                     <div class="col-md-4 text-end">
-                                        <button type="button" class="btn gen_btn">Join Now</button>
+                                        <button type="button" class="btn gen_btn">Reserve a Seat</button>
                                     </div>
                                 </div>
                             </div>
                             <div class="post_box">
+                                <div class="author mb-2">
+                                    <div class="bold_text">Jemi Anderson</div>
+                                    <div class="icon_item">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        13 Dec 2025 | 4:45 PM
+                                    </div>
+                                </div>
                                 <p class="mb-0">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, dolor. Perspiciatis ut odit ducimus minima debitis nesciunt iste est dolorum quibusdam natus sit accusamus, quam reiciendis eveniet amet! Ratione eaque quia, fugiat expedita totam eos!</p>
                             </div>
                             <div class="post_box">
@@ -333,17 +368,31 @@
                                         </div>
                                     </div> --}}
                                     <div class="col-md-8">
-                                        <div class="participants">
+                                        <div class="line_item_box">
+                                            <div class="line_item pb-0">
+                                                <i class="fi fi-rr-calendar-exclamation" data-tooltip="Deadline"></i>
+                                                <span class="bold">10 Days left</span>
+                                            </div>
+                                            <div class="line_item pb-0">
+                                                <i class="fi fi-rr-video-camera-alt" data-tooltip="Session Format"></i>
+                                                <span class="bold">Online</span>
+                                            </div>
+                                            <div class="line_item pb-0">
+                                                <i class="fi fi-rr-fee-receipt" data-tooltip="Admission Fees"></i>
+                                                <span class="bold">£50</span>
+                                            </div>
+                                        </div>
+                                        {{-- <div class="participants">
                                             <div class="avatars">
                                                 <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
                                                 <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
                                                 <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="">
                                             </div>
                                             <span class="count-text">+123 already joined</span>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                     <div class="col-md-4 text-end">
-                                        <button type="button" class="btn gen_btn">Join Now</button>
+                                        <button type="button" class="btn gen_btn">Reserve a Seat</button>
                                     </div>
                                 </div>
                             </div>
@@ -352,15 +401,29 @@
                             <div class="white_box community_contact">
                                 <h6 class="white_box_title">
                                     <i class="fi fi-rr-admin-alt"></i>
-                                    Community Contact
+                                    Community Advisor
                                 </h6>
-                                <div class="item pt-0">
-                                    <div class="name">Jemi Anderson</div>
-                                    <span class="light_text">Professor</span>
-                                </div>
                                 <div class="item">
-                                    <div class="name">John Doe</div>
-                                    <span class="light_text">Consultant</span>
+                                    <div class="left">
+                                        JD
+                                    </div>
+                                    <div class="right">
+                                        <div class="name">John Doe</div>
+                                        <span class="light_text">Consultant</span>
+                                    </div>
+                                </div>
+                                <h6 class="white_box_title mt-3">
+                                    <i class="fi fi-rr-admin-alt"></i>
+                                    Community Ambassador
+                                </h6>
+                                <div class="item">
+                                    <div class="left">
+                                        JA
+                                    </div>
+                                    <div class="right">
+                                        <div class="name">Jemi Anderson</div>
+                                        <span class="light_text">Professor</span>
+                                    </div>
                                 </div>
                             </div>
 
@@ -370,7 +433,7 @@
                                     Manage Community
                                 </h6>
                                 <ul>
-                                    <li>
+                                    <li class="mb-2">
                                         Approval Awaiting
                                         <i class="fi fi-rr-angle-double-small-right"></i>
                                     </li>
@@ -403,6 +466,13 @@
                                             </span>
                                         </div>
                                     </div>
+                                </div>
+
+                                <h6 class="white_box_title mt-4">
+                                    <i class="fi fi-rr-calendar-image"></i>
+                                    Upcoming Workshop
+                                </h6>
+                                <div class="event_list">
                                     <div class="flex_item">
                                         <div class="right">
                                             <div class="bold_text mb-1">Lorem ipsum dolor sit amet.</div>
@@ -416,6 +486,13 @@
                                             </span>
                                         </div>
                                     </div>
+                                </div>
+
+                                <h6 class="white_box_title mt-4">
+                                    <i class="fi fi-rr-department"></i>
+                                    Upcoming Course
+                                </h6>
+                                <div class="event_list">
                                     <div class="flex_item">
                                         <div class="right">
                                             <div class="bold_text mb-1">Lorem ipsum dolor, sit amet consectetur adipisicing.</div>
@@ -429,23 +506,6 @@
                                             </span>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-
-                            <div class="white_box mt-4">
-                                <div class="research_freelance">
-                                    <div class="freelance_logo">
-                                        <img src="http://research_applicant.test/web/images/ra-freelance-logo-text.png" class="logo-light-mode" alt="">
-                                    </div>
-                                    <p class="my-2">We are launching freelance opportunities for qualified professionals seeking part-time or full-time research assignments, available exclusively to Research Café Members.</p>
-                                    <span class="soon_bdg">Launching Soon</span>
-                                </div>
-                                <div class="research_intern mt-4">
-                                    <div class="intern_logo">
-                                        <img src="http://research_applicant.test/web/images/ra-intern-logo-text.png" class="logo-light-mode" alt="">
-                                    </div>
-                                    <p class="my-2">3-Month Internships with PhD Mentors — For Research Café Members Only.</p>
-                                    <span class="soon_bdg">Coming Soon</span>
                                 </div>
                             </div>
                         </div>
