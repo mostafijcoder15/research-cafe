@@ -24,11 +24,13 @@
         margin-top: 1rem;
         margin-bottom: 0;
     }
+    .community .left .top_box .line_item_box {
+        margin-left: 3.45rem;
+        margin-top: -0.25rem;
+    }
     .community .left .line_item_box {
         display: flex;
         flex-flow: wrap;
-        margin-left: 3.45rem;
-        margin-top: -0.25rem;
     }
     .community .left .line_item {
         padding-bottom: .15rem;

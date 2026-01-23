@@ -10,6 +10,9 @@
         display: flex;
         margin-top: 1rem;
     }
+    .info_box.top{
+        background: #ddd2db;
+    }
     .info_box .left {
         width: 1.5rem;
         padding-top: .175rem;
@@ -184,7 +187,7 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
-                <div class="info_box mb-4">
+                <div class="info_box mb-4 top">
                     <div class="left">
                         <i class="fi fi-rr-network-user"></i>
                     </div>
