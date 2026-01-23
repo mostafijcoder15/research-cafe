@@ -1,0 +1,407 @@
+@extends('research_cafe.layouts.master')
+@push('title') My Community @endpush
+@push('css')
+<style>
+    .info_box {
+        padding: .5rem 1rem;
+        border-radius: 0.375rem;
+        font-size: .8rem;
+        background: #afaad659;
+        display: flex;
+        margin-top: 1rem;
+    }
+    .info_box .left {
+        width: 1.5rem;
+        padding-top: .175rem;
+    }
+    .info_box .left .fi{
+        position: relative;
+        top: .2rem;
+    }
+    .info_box .right {
+        width: calc(100% - 1.5rem);
+        align-self: center;
+        line-height: 1.3;
+        font-weight: 400;
+    }
+    .info_box .right .bold_text.text-info {
+        margin-top: .15rem;
+    }
+    .info_box .right .bold_text{
+        font-weight: 700;
+        color: #737578;
+    }
+    .community .info_box .left .fi{
+        color: #50519e;
+    }
+    .community .left .main_title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+        line-height: 1.25;
+    }
+    .community .left .community_item {
+        flex-flow: wrap;
+        display: flex;
+        gap: 1rem;
+    }
+    .community .left .community_item .community_flex {
+        display: flex;
+        gap: .75rem;
+        border: 1px solid #afaad66b;
+        padding: .75rem 1rem .5rem;
+        border-radius: .375rem;
+        /* background: #afaad626; */
+        /* width: calc(51% - 1rem); */
+        width: 100%;
+        position: relative;
+    }
+    .community .left .community_item .community_flex:last-child {
+        /* border-bottom: none;
+        padding-bottom: 0; */
+    }
+    .community .left .community_item .community_flex:first-child {
+        /* margin-top: 1rem; */
+    }
+    .community .left .community_item .community_flex .left {
+        width: 3rem;
+    }
+    .community .left .community_item .community_flex .right {
+        width: calc(100% - 3rem);
+    }
+    .community .left .community_item .community_flex .left img {
+        width: 2.5rem;
+        border-radius: .375rem;
+        margin-top: 0.25rem;
+    }
+    .community .left .community_item .community_flex .right .name {
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+        margin-bottom: .25rem;
+    }
+    .community .left .community_item .community_flex .right .line_item {
+        /* padding-bottom: .15rem; */
+        color: #737578;
+        font-size: .825rem;
+    }
+    .community .left .community_item .community_flex .right .line_item .fi {
+        position: relative;
+        top: 0.05rem;
+        margin-right: .5rem;
+        font-size: 0.75rem;
+    }
+    .community .left .community_item .community_flex .right .line_item .bold {
+        font-weight: 500;
+        font-size: .825rem;
+    }
+    .community .left .community_item .community_flex .gen_btn_sm {
+        position: absolute;
+        right: 1rem;
+    }
+    .community .left .community_item.already .community_flex {
+        background: #afaad626;
+        border: none;
+    }
+
+    .community .right .community_boxes .community_box {
+        display: flex;
+        gap: .5rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #afaad66b;
+        padding-bottom: 1rem;
+    }
+    .community .right .community_boxes .community_box:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    .community .right .community_boxes .community_box:first-child {
+        /* margin-top: 2rem; */
+    }
+    .community .right .community_boxes .community_box .left {
+        width: 2rem;
+    }
+    .community .right .community_boxes .community_box .left img {
+        width: 1.75rem;
+        margin-top: .2rem;
+        border-radius: .375rem;
+    }
+    .community .right .community_boxes .community_box .right {
+        width: calc(100% - 3rem);
+    }
+    .community .right .community_boxes .community_box .right .line_item {
+        padding-bottom: .15rem;
+        color: #737578;
+        font-size: .825rem;
+    }
+    .community .right .community_boxes .community_box .right .line_item .fi {
+        position: relative;
+        top: 0.05rem;
+        margin-right: .5rem;
+        font-size: 0.75rem;
+    }
+    .community .right .community_boxes .community_box .right .line_item .bold {
+        /* font-weight: 500; */
+        font-size: .825rem;
+    }
+
+    .community .left.browse_more{
+        background: #f3f2f9;
+        border: 1px solid #d6d3eb;
+    }
+    .community .left.browse_more .community_item .community_flex{
+        width: calc(33.8% - 1rem);
+        background: #fff;
+        gap: .5rem;
+    }
+    .community .left.browse_more .community_item .community_flex .left{
+        width: 2rem;
+    }
+    .community .left.browse_more .community_item .community_flex .left img{
+        width: 1.75rem;
+        margin-top: .2rem;
+    }
+
+</style>
+@endpush
+@section('content')
+<div class="row">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="info_box mb-4">
+                    <div class="left">
+                        <i class="fi fi-rr-network-user"></i>
+                    </div>
+                    <div class="right">
+                        <h6 class="page_title mb-2">
+                            Research Café Communities
+                        </h6>
+                        <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt nihil quisquam illum fugiat sit adipisci, aperiam dolore consectetur libero voluptates recusandae maiores delectus ullam quas autem perspiciatis unde eveniet omnis quam, ipsam saepe itaque neque!</p>
+                    </div>
+                </div>
+                <div class="row community">
+                    <div class="col-md-8">
+                        <div class="white_box left">
+                            {{-- <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div> --}}
+                            <div class="info_box mb-4 mt-0">
+                                <div class="left">
+                                    <i class="fi fi-rr-population-globe"></i>
+                                </div>
+                                <div class="right">
+                                    <h6 class="white_box_title mb-1">
+                                        Join our community in your country
+                                    </h6>
+                                    <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro corrupti culpa eaque incidunt officia ipsa.</p>
+                                </div>
+                            </div>
+                            {{-- <h6 class="white_box_title mb-0">
+                                <i class="fi fi-rr-population-globe"></i>
+                                Join our Community in your country
+                            </h6> --}}
+                            <div class="community_item">
+                                <div class="community_flex">
+                                    <div class="left">
+                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">UK Community</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Birmingham, United Kingdom</span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="line_item">
+                                                    <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                                    <span class="bold">06</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 text-end">
+                                                <div class="line_item text-info">
+                                                    <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
+                                                    <span class="bold">1 upcoming event</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 text-end">
+                                                <div class="line_item text-info">
+                                                    <i class="fi fi-rr-pending" data-tooltip="Last Post"></i>
+                                                    <span class="bold">1 hour ago</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                </div>
+                            </div>
+                            <div class="info_box mb-4 mt-4">
+                                <div class="left">
+                                    <i class="fi fi-rr-users-medical"></i>
+                                </div>
+                                <div class="right">
+                                    <h6 class="white_box_title mb-1">
+                                        We're already on your campus - Join us!
+                                    </h6>
+                                    <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro corrupti culpa eaque incidunt officia ipsa.</p>
+                                </div>
+                            </div>
+                            {{-- <h6 class="white_box_title mt-4">
+                                <i class="fi fi-rr-users-medical"></i>
+                                We're already on your campus - Join us!
+                            </h6> --}}
+                            <div class="community_item already">
+                                <div class="community_flex">
+                                    <div class="left">
+                                        <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">University of Applied Sciences</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                            <span class="bold">06</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="white_box right">
+                            <h6 class="white_box_title mb-4">
+                                <i class="fi fi-rr-network-user"></i>
+                                My Community
+                            </h6>
+                            <div class="community_boxes">
+                                <div class="community_box">
+                                    <div class="left">
+                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="javascript:void()" class="bold_text mb-1 d-block hov_clr">UK Community</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Birmingham, United Kingdom</span>
+                                        </div>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                            <span class="bold">06</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="community_box">
+                                    <div class="left">
+                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="javascript:void()" class="bold_text mb-1 d-block hov_clr">Azerbaijan Community</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Astara, Azerbaijan</span>
+                                        </div>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                            <span class="bold">06</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="community_box">
+                                    <div class="left">
+                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="javascript:void()" class="bold_text mb-1 d-block hov_clr">Austria Community</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Vienna, Austria</span>
+                                        </div>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                            <span class="bold">06</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mt-4">
+                        <div class="white_box left browse_more">
+                            <div class="info_box mb-4 mt-0">
+                                <div class="left">
+                                    <i class="fi fi-rr-globe-user"></i>
+                                </div>
+                                <div class="right">
+                                    <h6 class="white_box_title mb-1">
+                                        Browse other community
+                                    </h6>
+                                    <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro corrupti culpa eaque incidunt officia ipsa.</p>
+                                </div>
+                            </div>
+                            <div class="community_item">
+                                <div class="community_flex">
+                                    <div class="left">
+                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">UK Community</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Birmingham, United Kingdom</span>
+                                        </div>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                            <span class="bold">06</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                </div>
+                                <div class="community_flex">
+                                    <div class="left">
+                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Azerbaijan Community</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Astara, Azerbaijan</span>
+                                        </div>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                            <span class="bold">06</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                </div>
+                                <div class="community_flex">
+                                    <div class="left">
+                                        <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="right">
+                                        <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Austria Community</a>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Vienna, Austria</span>
+                                        </div>
+                                        <div class="line_item">
+                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
+                                            <span class="bold">06</span>
+                                        </div>
+                                        <div class="line_item text-info">
+                                            <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
+                                            <span class="bold">1 upcoming event</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

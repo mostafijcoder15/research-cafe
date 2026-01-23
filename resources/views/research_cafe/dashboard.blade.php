@@ -459,6 +459,38 @@
         background: #fff;
         color: #372580;
     }
+    .ask_question_answer_box .box_inner {
+        padding: .5rem 1rem;
+        border-radius: 0.375rem;
+        font-size: .8rem;
+        background: #afaad659;
+        display: flex;
+        margin-top: 1rem;
+    }
+    .ask_question_answer_box .box_inner .left {
+        width: 1.5rem;
+        padding-top: .175rem;
+    }
+    .ask_question_answer_box .box_inner .right {
+        width: calc(100% - 1.5rem);
+        align-self: center;
+        line-height: 1.3;
+        font-weight: 400;
+    }
+    .ask_question_answer_box .box_inner .right .bold_text.text-info {
+        margin-top: .15rem;
+    }
+    .ask_question_answer_box .box_inner .right .bold_text{
+        font-weight: 700;
+        color: #737578;
+    }
+    .ask_question_answer_box .box_inner .right .see_reply{
+        text-decoration: underline;
+        cursor: pointer;
+    }
+    .ask_question_answer_box .box_inner .right .bold_text.text-info .light_text {
+        font-weight: 300;
+    }
     .ask_question_form .inner{
         display: flex;
         width: 100%;
@@ -572,6 +604,53 @@
         font-weight: 500;
         color: #50519e;
     }
+    .ask_question_answer .inner{
+        margin-top: 1rem;
+        background: #f3f2f9;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    .ask_question_answer .inner .item{
+        display: flex;
+        width: 100%;
+        gap: .75rem;
+    }
+    .ask_question_answer .inner .item .left{
+        width: 2rem;
+        height: 2rem;
+        background: #fff;
+        padding: .25rem;
+        border: 1px solid #afaad65e;
+        border-radius: .375rem;
+        z-index: 1;
+        align-content: center;
+        margin-top: .15rem;
+        text-align: center;
+        line-height: 1.8;
+    }
+    .ask_question_answer .inner .item .right{
+        width: calc(100% - 2rem);
+        align-self: center;
+    }
+    .ask_question_answer .inner .item.question .right .question_line{
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+    }
+    .ask_question_answer .inner .item.answer .left{
+        visibility: hidden;
+    }
+    .ask_question_answer .inner .item.answer .right{
+        border-top: 1px solid #dbdbdb;
+        padding-top: .25rem;
+    }
+    .ask_question_answer .inner .item .right .light_text .fi{
+        position: relative;
+        top: .125rem;
+        margin-right: .25rem;
+    }
 </style>
 @endpush
 @section('content')
@@ -584,8 +663,16 @@
                         <i class="fi fi-rr-hand-wave"></i>
                     </div>
                     <div class="right">
-                        <span class="main_line">Welcome to Research Cafe !</span>
-                        <span class="d-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, atque.</span>
+                        <span class="main_line">Welcome to your Research Café community,  
+                            @if(Auth::guard('researchcafe')->check())
+                                {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}
+                            @endif
+                            @if(Auth::guard('admin')->check())
+                                {{ Auth::guard('admin')->user()->name }}
+                            @endif 
+                            !
+                        </span>
+                        <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
                     </div>
                 </div>
                 <div class="white_box top_flex_menu_box">
@@ -594,7 +681,7 @@
                             <a href="javacript:void()" class="ask_question">
                                 <div class="top_flex_menu">
                                     <div class="left">
-                                        <i class="fi fi-rr-question"></i>
+                                        <i class="fi fi-rr-message-question"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Have a query on Research?</span>
@@ -642,51 +729,34 @@
                                 </div>
                             </a>
                         </div>
-                        <style>
-                            .ask_question_answer .inner{
-                                margin-top: 1rem;
-                                background: #f3f2f9;
-                                padding: 1rem;
-                                border-radius: .375rem;
-                            }
-                            .ask_question_answer .inner .item{
-                                display: flex;
-                                width: 100%;
-                                gap: .75rem;
-                            }
-                            .ask_question_answer .inner .item .left{
-                                width: 2rem;
-                                height: 2rem;
-                                background: #fff;
-                                padding: .25rem;
-                                border: 1px solid #afaad65e;
-                                border-radius: .375rem;
-                                z-index: 1;
-                                align-content: center;
-                                margin-top: .15rem;
-                                text-align: center;
-                                line-height: 1.8;
-                            }
-                            .ask_question_answer .inner .item .right{
-                                width: calc(100% - 2rem);
-                                align-self: center;
-                            }
-                            .ask_question_answer .inner .item.question .right{
-                                line-height: 1.25;
-                                font-size: .9rem;
-                                letter-spacing: .25px;
-                                font-weight: 600;
-                                color: #585757;
-                            }
-                        </style>
-                        <div class="col-md-12 ask_question_answer">
+                        <div class="col-md-12 ask_question_answer_box">
+                            <div class="box_inner">
+                                <div class="left">
+                                    <i class="fi fi-rr-message-question"></i>
+                                </div>
+                                <div class="right">
+                                    <span class="bold_text mb-2 d-block text-info">You asked the following question <span class="light_text">on 13 Dec 2025, 4:45 PM</span></span>
+                                    <p class="mb-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?</p>
+                                    {{-- <p class="mb-0 light_text">Your question is awaiting an answer</p>
+                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> has answered your question. <span class="see_reply">See the reply.</span></p> --}}
+                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> and 2 others have answered your question. <span class="see_reply">See all replies.</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        {{-- <div class="col-md-12 ask_question_answer">
                             <div class="inner">
                                 <div class="item question mb-2">
                                     <div class="left">
                                         <i class="fi fi-rr-message-question"></i>
                                     </div>
                                     <div class="right">
-                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?
+                                        <div class="question_line mb-1">
+                                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?
+                                        </div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-calendar-clock"></i>
+                                            13 Dec 2025, 4:45 PM
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="item answer">
@@ -695,10 +765,20 @@
                                     </div>
                                     <div class="right">
                                         Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptates asperiores beatae repellat hic minima, vero illum aliquam nihil. Laboriosam quas in maiores repellendus quia ex?
+                                        <span class="light_text d-block mt-1">
+                                            <span data-tooltip="Comments by">
+                                                <i class="fi fi-rr-user"></i>
+                                                John Doe, Aston University, United Kingdom
+                                            </span>
+                                            <span class="ms-3">
+                                                <i class="fi fi-rr-calendar-clock"></i>
+                                                13 Dec 2025, 4:45 PM
+                                            </span>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="col-md-12 ask_question_form">
                             <div class="inner">
                                 <div class="left">

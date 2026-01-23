@@ -64,7 +64,7 @@
         align-self: center;
     }
     .details_page .flex_item.host .right .bold_text {
-        color: #d3d0d0;
+        /* color: #d3d0d0; */
     }
     .details_page .flex_item .left .host_logo{
         width: 2.75rem;
@@ -209,19 +209,22 @@
         font-size: .95rem;
         padding: 1rem;
         width: 100%;
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
+        /* border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0; */
     }
     .details_page .enroll_line span{
         font-weight: 500;
         font-size: .9rem;
     }
     .details_page .details_top{
-        background-image: url('web/images/event-bg.png');
+        /* background-image: url('web/images/event-bg.png');
         background-size: cover;
         background-position: center 100%;
         background-repeat: no-repeat;
-        color: #d3d0d0;
+        color: #d3d0d0; */
+
+        background: #ddd2db36;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     }
     .details_page .details_top .main_title{
         font-size: 1.1rem;
@@ -334,6 +337,10 @@
                                 <div class="item">
                                     <i class="fi fi-rr-calendar-exclamation"></i>
                                     Deadline: <span class="bold">10 Days left</span>
+                                </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-duration-alt"></i>
+                                    Session Duration: <span class="bold">60 minutes</span>
                                 </div>
                             </div>
                         </div>
@@ -530,10 +537,7 @@
                             10 Days left
                         </div>
                     </div> --}}
-                    <div class="enroll_line">
-                        <span>Session Duration:</span> 60 minutes
-                    </div>
-                    <div class="speaker mt-4">
+                    <div class="speaker">
                         <div class="main_line">Session Speakers</div>
                         <div class="flex_item speaker_flex">
                             <div class="left">

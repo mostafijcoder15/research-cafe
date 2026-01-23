@@ -14,7 +14,7 @@ return [
     */
 
     'defaults' => [
-        'guard' => 'researchcafe',
+        'guard' => 'web',
         'passwords' => 'users',
     ],
 
@@ -36,14 +36,19 @@ return [
     */
 
     'guards' => [
-        // 'web' => [
-        //     'driver' => 'session',
-        //     'provider' => 'users',
-        // ],
+        'web' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
 
         'researchcafe' => [
             'driver' => 'session',
             'provider' => 'researchcafes',
+        ],
+
+        'admin' => [ // Add admin guard
+            'driver' => 'session',
+            'provider' => 'admins',
         ],
 
         'api' => [
@@ -72,15 +77,20 @@ return [
     */
 
     'providers' => [  
-        // 'users' => [
-        //     'driver' => 'eloquent',
-        //     'model' => App\User::class,
-        // ],
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => App\User::class,
+        ],
 
         'researchcafes' => [
             'driver' => 'eloquent',
             'model' => App\Models\ResearchCafe::class,
         ], 
+
+        'admins' => [ // Add admin provider
+            'driver' => 'eloquent',
+            'model' => App\Models\Admin::class,
+        ],
     ],
 
     /*

@@ -356,6 +356,9 @@
         .light_text {
             color: #737578;
         }
+        .hov_clr:hover{
+            color: #f57629 !important;
+        }
         .gen_btn {
             background: #372580;
             color: #fff;
@@ -384,6 +387,18 @@
         .gen_btn_cl .fi {
             font-size: 0.6rem;
         }
+        .gen_btn_sm {
+            background: #372580;
+            color: #fff;
+            border: 1px solid #372580;
+            border-radius: 0.25rem;
+            padding: .05rem .5rem;
+            font-size: .7rem;
+        }
+        .gen_btn_sm:hover {
+            background: #fff;
+            color: #372580;
+        }
         .simpl_bdg {
             background: #e5e4f2;
             border-radius: 0.25rem;
@@ -400,6 +415,10 @@
         .simpl_bdg.red_bdg {
             background-color: #fceaea;
             color: #ea5455;
+        }
+        .simpl_bdg.gold_bdg {
+            background: #ffe03a4f;
+            color: #b19501;
         }
         .action_btn {
             width: 1.75rem;
@@ -427,6 +446,36 @@
         }
         .action_btn:hover a {
             color: #f57629;
+        }
+        .custom_drop {
+            position: relative;
+        }
+        .custom_drop .dropdown-menu {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            left: auto !important;
+            transform: none !important;
+            margin-top: 8px;
+            z-index: 1;
+        }
+        .action_btn.custom_drop .dropdown-menu.show{
+            background: #fff;
+            border: none;
+            box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+            border-radius: 0.375rem;
+            padding: 1rem;
+        }
+        .action_btn.custom_drop .dropdown-menu.show li a{
+            width: 100%;
+            font-size: .85rem;
+            padding: .5rem;
+            color: #3c3d5b;
+            border-radius: 0.375rem;
+            line-height: normal;
+        }
+        .action_btn.custom_drop .dropdown-menu.show li .dropdown-item:active {
+            background-color: #e9ecef;
         }
         .breadcrumb .breadcrumb-item {
             font-size: .85rem;

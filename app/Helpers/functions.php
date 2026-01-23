@@ -39,13 +39,9 @@ function model($name){
 
 }
 
-function default_avatar($path="assets/img/avatar-2-64.png"){
-
-	return asset($path);
-
-}
-
-
+function default_avatar($path="assets/img/avatar-2-64.png"){ 
+	return asset($path); 
+} 
 
 function nf($value, $decimal=2){
     if(empty($value)) $value=0.00;
@@ -60,124 +56,9 @@ function die_log($value){
 function fDate($date, $format='d-m-Y'){
 	if(empty($date)) return '';
 	return \Carbon\Carbon::parse($date)->format($format);
-}
-
-// function auth_user(){
-// 	return \Auth::user();
-// }
-
-function auth_user($guard='teacher'){
-	return \Auth::guard($guard)->user();
-}
-
-
-if(!function_exists('teacherRefNoGenerate')){
-
-	function teacherRefNoGenerate(){
-	    $currentId = \DB::table('users')->where('user_type',2)->count();
-
-	    do{
-	    	++$currentId;
-	    	$currentIdExist =\DB::table('users')->where('user_type',2)->where('id',$currentId)->exists();
-	    }while($currentIdExist);
-
-	    return date('y').intval(date('m')).str_pad($currentId, 3, "0", STR_PAD_LEFT).'R';
-	}
-
-}
-
-
-// if(!function_exists('studentRefNoGenerate')){
-
-// 	function studentRefNoGenerate(){
-// 	    $currentId = \DB::table('student_proposals')->count();  
-// 	    do{
-// 	    	++$currentId;
-// 	    	$currentIdExist =\DB::table('student_proposals')->where('id',$currentId)->exists();
-// 	    }while($currentIdExist); 
-	 
-// 	    return date('y').intval(date('m')).str_pad($currentId, 2, "0", STR_PAD_LEFT);
-// 	}
-
-// }
-
-if (!function_exists('studentRefNoGenerate')) {
-    function studentRefNoGenerate() {
-        $year = date('Y');
-        $month = date('n'); // 1 to 12 without leading 0
-        $prefix = substr($year, -2) . $month; // e.g. '255'
-
-        // Get all refs starting with prefix
-        $refs = \DB::table('student_proposals')
-            ->where('student_apply_ref', 'like', $prefix . '%')
-            ->pluck('student_apply_ref')
-            ->toArray();
-
-        $maxCounter = 0;
-
-        foreach ($refs as $ref) {
-            $counter = (int) substr($ref, strlen($prefix)); // numeric part after prefix
-            if ($counter > $maxCounter) {
-                $maxCounter = $counter;
-            }
-        }
-
-        $newCounter = $maxCounter + 1;
-
-        return $prefix . str_pad($newCounter, 2, '0', STR_PAD_LEFT);
-    }
-}
-
-
-
-// if(!function_exists('proposalRefNoGenerate')){
-
-// 	function proposalRefNoGenerate($student_id){
-// 	    $currentId = \DB::table('proposal')->where('student_id',$student_id)->count();
-
-// 	    do{
-// 	    	++$currentId;
-// 	    	$currentIdExist =\DB::table('proposal')->where('id',$currentId)->exists();
-// 	    }while($currentIdExist);
-
-// 	    return str_pad($currentId, 3, "10", STR_PAD_LEFT);
-// 	}
-
-// }
-
-if (!function_exists('proposalRefNoGenerate')) {
-
-    function proposalRefNoGenerate($student_id) {
-        
-        $refList = \DB::table('proposal')
-            ->where('student_id', $student_id)
-            ->orderBy('proposal_ref', 'asc')
-            ->pluck('proposal_ref')
-            ->toArray();
-
-        
-        if (empty($refList)) {
-            return 101;
-        }
-
-        $lastRef = max($refList); // highest number
-
-         
-        for ($i = 101; $i <= $lastRef; $i++) {
-            if (!in_array($i, $refList)) {
-                return $lastRef + 1; // return first missing number
-            }
-        }
-
-		if (!in_array($lastRef, $refList)) {
-            return $lastRef;
-        } 
-        
-        return $lastRef + 1;
-    }
-}
-
-
+} 
+  
+ 
 
 
 if(!function_exists('name_initials')){
@@ -186,20 +67,7 @@ if(!function_exists('name_initials')){
 	}
 }
 
-
-if(!function_exists('student_proposal')){
-	function student_proposal($std_id,$pro_id){
-
-		$apply_checked = \App\StudentProposal::where('student_id',$std_id)->where('proposal_id',$pro_id)->exists();
-
-		if($apply_checked){
-			return FALSE;
-		}
-
-		return TRUE;
-
-	}
-}
+ 
 
 if(!function_exists('profile_permission')){
 	function profile_permission($std_id){
@@ -253,15 +121,7 @@ if(!function_exists('age_calculator')){
 	}
 	// %y years, %m months and %d days
 }
-
-if(!function_exists('work_experience')){
-	function work_experience($start_date =NULL,$end_date =NULL){
-		$start_date = new DateTime($start_date);
-		$end_date = new DateTime($end_date);
-		$interval = $start_date->diff($end_date);
-		return $interval->format('%y years');
-	}
-}
+ 
 
 if(!function_exists('diff_in_days')){
 
@@ -523,6 +383,37 @@ function membershipNumber($selectedLevel, $isProfessional =NULL){
     $membershipNumber = "{$yearPrefix}0{$selectedLevel}-{$formattedSequence}";  
 
     return $membershipNumber;
+}
+
+
+if (!function_exists('auth_user')) {
+    function auth_user()
+    {
+        if (\Auth::guard('researchcafe')->check()) {
+            return \Auth::guard('researchcafe')->user();
+        }
+
+        if (\Auth::guard('admin')->check()) {
+            return \Auth::guard('admin')->user();
+        }
+
+        return null;
+    }
+}
+
+if (!function_exists('auth_guard')) {
+    function auth_guard()
+    {
+        if (\Auth::guard('researchcafe')->check()) {
+            return 'researchcafe';
+        }
+
+        if (\Auth::guard('admin')->check()) {
+            return 'admin';
+        }
+
+        return null;
+    }
 }
 
 

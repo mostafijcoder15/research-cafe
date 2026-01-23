@@ -35,7 +35,7 @@ Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'s
  
 
 // Research Cafe
-Route::group(['prefix'=>'cafe'], function(){
+// Route::group(['prefix'=>'cafe'], function(){
     Route::get('become-a-member', [App\Http\Controllers\HomeController::class,'becomeMemberSignup'] )->name('become-a-member');
     Route::get('sign-up', [App\Http\Controllers\HomeController::class,'sign_up'] )->name('sign-up');
     Route::get('welcome-portal', [App\Http\Controllers\HomeController::class,'welcomeResearchCafe'] )->name('welcome-portal');
@@ -44,18 +44,21 @@ Route::group(['prefix'=>'cafe'], function(){
     Route::get('password/reset/{token}', [App\Http\Controllers\Auth\ResearchCafePasswordResetController::class,'passwordResetForm']);
     Route::post('password/reset',[App\Http\Controllers\Auth\ResearchCafePasswordResetController::class,'resetPassword']);
 //     Route::get('/login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'showCafeLoginForm'])->name('cafe-login');
-});
+// });
 
 Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
 
-Route::group(['middleware' => ['researchcafe']], function() {
+
+Route::group(['middleware' => ['cafe.or.admin']], function() {
+        Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe-logout');
+
         Route::get('/profile',
                 [App\Http\Controllers\ResearchCafeController::class,'researchCafeProfile'])
                 ->name('cafe-profile');
         Route::get('/dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
                 ->name('cafe-dashboard');
-        Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe-logout');
+        
         Route::get('event-details',
                 [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])
                 ->name('cafe-event-details');
@@ -113,7 +116,7 @@ Route::group(['middleware' => ['researchcafe']], function() {
         Route::get('registered-member-list',
                 [App\Http\Controllers\ResearchCafeController::class,'researchRegisteredMemberList'])
                 ->name('cafe-registered-member-list');
-        Route::get('member-profile',
+        Route::get('member-profile/{id}',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMemberProfile'])
                 ->name('cafe-member-profile');
         Route::get('create-event',
@@ -125,6 +128,15 @@ Route::group(['middleware' => ['researchcafe']], function() {
         Route::get('create-course',
                 [App\Http\Controllers\ResearchCafeController::class,'researchCreateCourse'])
                 ->name('cafe-create-course');
+        Route::get('manage-event-details',
+                [App\Http\Controllers\ResearchCafeController::class,'researchManageEventDetails'])
+                ->name('cafe-manage-event-details');
+        Route::get('my-community',
+                [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunity'])
+                ->name('cafe-my-community');
+        Route::get('my-community-details',
+                [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
+                ->name('cafe-my-community-details');
 
 });
 

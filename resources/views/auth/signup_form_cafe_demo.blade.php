@@ -2,7 +2,7 @@
 <html lang="en">
    <head>
         <meta charset="utf-8" />
-        <title>Registering as User Type &bull; Research Café</title>
+        <title></title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
         <meta name="keywords" content="" />
@@ -949,12 +949,12 @@
 
                 <div class="user_info">
                     <div class="item">
-                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_2"></span>
-                        <i class="fi fi-rr-check-circle"></i>
+                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <span id="user_type_2"></span>
                     </div>
                 </div>
@@ -1012,7 +1012,7 @@
                         <i class="fi fi-rr-check-circle"></i>
                     </div> --}}
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <span id="user_type_3"></span>
                     </div>
                 </div>
@@ -1061,12 +1061,12 @@
 
                 <div class="user_info">
                     <div class="item">
-                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step"></span>
                         <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <span id="user_type"></span>
                     </div>
                 </div>
@@ -1103,19 +1103,15 @@
 
                 <div class="user_info">
                     <div class="item">
-                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_4"></span>
                         <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <span id="user_type_4"></span>
                     </div>
-                </div>
-
-                {{-- <div class="email_line">
-                    <span id="request_email_step_4"></span>
-                </div> --}}
+                </div> 
 
                 <p class="title_line">Set a password to finish your account setup. You will need it to access your account in the future.</p>
                 <form id="password_set_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_password_set'])}}">
@@ -1200,12 +1196,12 @@
 
                 <div class="user_info">
                     <div class="item">
-                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_5"></span>
                         <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <span id="user_type_5"></span>
                     </div>
                 </div>
@@ -1274,17 +1270,21 @@
 
                 <div class="user_info">
                     <div class="item">
-                        <i class="fi fi-rr-user" data-tooltip="User Name"></i>
+                        <i class="fi fi-rr-user" data-tooltip="Member Name"></i>
                         <span id="user_name_6_1"></span>
                         <span id="user_name_6_2"></span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
+                        <i class="fi fi-rr-map-marker" data-tooltip="Present Location"></i>
+                        <span id="present_location_6"></span> 
+                    </div>
+                    <div class="item">
+                        <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_6"></span>
                         <i class="fi fi-rr-check-circle"></i>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="User Type"></i>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <span id="user_type_6"></span>
                     </div>
                 </div>
@@ -1329,14 +1329,14 @@
 
                     <select class="height_academic_level d-none" name="height_academic_level" id="academic_level_2">
                         <option selected disabled>Select your highest academic level</option> 
-                        <option value="06">Degree</option>
+                        <option value="06" id="below_degree_hide_for_faculty">Below Degree</option>
                         <option value="07">Bachelor</option>
                         <option value="08">Masters</option>
                         <option value="09">MPhil</option>  
                     </select>
 
                     <div class="col-md-12 mt-4 mb-3" id="joining_purpose_cafe">
-                        <label class="form-label" style="font-weight: 600;color: #585757;margin-bottom: 1rem;">What is the main purpose for becoming a member of the cafe?</label>
+                        <label class="form-label" style="font-weight: 600;color: #585757;margin-bottom: 1rem;">What is the main purpose for becoming a member of Research Café?</label>
                         <div class="d-none" style="display: flex; text-align:center; margin-top:5px; margin-bottom: .25rem;" id="advance_research_skill">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="1" style="width: 12px;opacity:1;"/>
@@ -1458,12 +1458,20 @@
 
       <script>
 
+        document.addEventListener('DOMContentLoaded', function () {
+            document.title = 'Registering as Member Type • Research Café';
+        });
+
+
 
         document.addEventListener('DOMContentLoaded', function () {
 
             const dropdownToggle = document.querySelector('.select_dropdown_toggle span');
             const dropdownItems = document.querySelectorAll('.select_dropdown_list_item');
             const levelInput = document.querySelector('.current_level_1');
+
+            // Default title
+            document.title = 'Registering as Member Type • Research Café';
 
             dropdownItems.forEach(item => {
                 item.addEventListener('click', function () {
@@ -1477,10 +1485,14 @@
                     // Set hidden/text input value
                     levelInput.value = value;
 
+                    document.title = `Registering as ${text} • Research Café`;
+
                 });
             });
 
         });
+
+         
         // $('.select_dropdown_toggle').on('click', function(){
         //     $('.select_dropdown_list').toggleClass('active');
         // });
@@ -1631,7 +1643,7 @@
                         };
 
                         $('#user_type_2').html(
-                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                            levelMap[res.data.current_level] ?? 'Unknown Member Type'
                         );
 
                         $('#current_level_2').val(res.data.current_level);
@@ -1652,7 +1664,7 @@
                         };
 
                         $('#user_type_3').html(
-                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                            levelMap[res.data.current_level] ?? 'Unknown Member Type'
                         );
                     }
                 });
@@ -1678,7 +1690,7 @@
                     };
 
                     $('#user_type_4').html(
-                        levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        levelMap[res.data.current_level] ?? 'Unknown Member Type'
                     );
                
                 });
@@ -1703,7 +1715,7 @@
                     };
 
                     $('#user_type_5').html(
-                        levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        levelMap[res.data.current_level] ?? 'Unknown Member Type'
                     );
                 });
             });
@@ -1727,7 +1739,7 @@
                         };
 
                         $('#user_type').html(
-                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                            levelMap[res.data.current_level] ?? 'Unknown Member Type'
                         );
 
                     }else if(res.data.already_exists == 'no'){
@@ -1745,7 +1757,7 @@
                         };
 
                         $('#user_type_2').html(
-                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                            levelMap[res.data.current_level] ?? 'Unknown Member Type'
                         );
                     }
                 });
@@ -1777,7 +1789,7 @@
                         };
 
                         $('#user_type_5').html(
-                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                            levelMap[res.data.current_level] ?? 'Unknown Member Type'
                         );
                     }else if(res.data.already_exists == 'no'){
                         goToStep(3);
@@ -1794,7 +1806,7 @@
                         };
 
                         $('#user_type_3').html(
-                            levelMap[res.data.current_level] ?? 'Unknown User Type'
+                            levelMap[res.data.current_level] ?? 'Unknown Member Type'
                         );
                     }
 
@@ -1817,6 +1829,7 @@
                     $('#user_name_6_2').html(res.data.last_name);
                     $('#nationality_6').val(res.data.nationality);
                     $('#current_location_6').val(res.data.current_location);
+                    $('#present_location_6').html(res.data.pregent_location);
                     $('#dob_6').val(res.data.dob);
                     $('#gender_6').val(res.data.gender);
 
@@ -1830,7 +1843,7 @@
                     };
 
                     $('#user_type_6').html(
-                        levelMap[res.data.current_level] ?? 'Unknown User Type'
+                        levelMap[res.data.current_level] ?? 'Unknown Member Type'
                     );
 
                     if(res.data.current_level == 1){ // Student
@@ -1859,14 +1872,16 @@
                         $("#academic_level_2").removeClass('d-none'); 
                         var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
-                        defaultOption.text('Your highest academic level');
+                        defaultOption.text('Your highest academic level'); 
                     }else if(res.data.current_level == 5){ // Academic
                         $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
-                        $("#academic_level").removeClass('d-none'); 
+                        $("#academic_level_2").removeClass('d-none');  
+                        $("#below_degree_hide_for_faculty").addClass('d-none');
+                        
                     }else if(res.data.current_level == 4){ // Postdoctoral
                         $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
