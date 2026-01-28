@@ -62,7 +62,6 @@
 
     .question_list .question_item{
         border-bottom: 1px solid #afaad62e;
-        padding: 1rem 0;
     }
     .question_list .question_item:first-child{
         padding-top: 0;
@@ -91,7 +90,7 @@
     .question_list .question_item .asked_by {
         color: #737578;
         font-size: .85rem;
-        margin-top: .75rem;
+        margin-bottom: .75rem;
     }
     .question_list .question_item .asked_by .bold {
         font-weight: 500;
@@ -239,19 +238,19 @@
                     <i class="fi fi-rr-message-question"></i>
                     My Questions
                 </h6>
-                <div class="white_box pb-0 question_list mt-4">
+                <div class="white_box question_list mt-4">
                     <div class="question_item">
                         <div class="row">
                             <div class="col-md-8">
+                                <div class="asked_by">
+                                    <i class="fi fi-rr-user-pen"></i>
+                                    You asked this question on 13 Dec 2025, 4:45 PM
+                                </div>
                                 <div class="question">
                                     <a href="{{ url('question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod quia ducimus rem. Voluptatum, doloremque nulla!</a>
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
-                                <div class="asked_by">
-                                    <i class="fi fi-rr-user-pen"></i>
-                                    <span class="bold">Jemi Anderson</span> asked this question on 13 Dec 2025, 4:45 PM
-                                </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
@@ -264,19 +263,19 @@
                         </div>
                     </div>
                 </div>
-                <div class="white_box pb-0 question_list mt-4">
+                <div class="white_box question_list mt-4">
                     <div class="question_item">
                         <div class="row">
                             <div class="col-md-8">
+                                <div class="asked_by">
+                                    <i class="fi fi-rr-user-pen"></i>
+                                    You asked this question on 13 Dec 2025, 4:45 PM
+                                </div>
                                 <div class="question">
                                     <a href="{{ url('question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere a, quo deleniti consequuntur aspernatur ex corporis facilis quasi cum id eaque dolor, rem harum. Architecto autem esse dolor, quod nobis nemo molestiae alias unde voluptatum!</a>
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
-                                <div class="asked_by">
-                                    <i class="fi fi-rr-user-pen"></i>
-                                    <span class="bold">Jemi Anderson</span> asked this question on 13 Dec 2025, 4:45 PM
-                                </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
@@ -289,19 +288,19 @@
                         </div>
                     </div>
                 </div>
-                <div class="white_box pb-0 question_list mt-4">
+                <div class="white_box question_list mt-4">
                     <div class="question_item">
                         <div class="row">
                             <div class="col-md-8">
+                                <div class="asked_by">
+                                    <i class="fi fi-rr-user-pen"></i>
+                                    You asked this question on 13 Dec 2025, 4:45 PM
+                                </div>
                                 <div class="question">
                                     <a href="{{ url('question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius aperiam sunt perferendis quasi ab, impedit vel provident quae cum! Consequuntur?</a>
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
-                                <div class="asked_by">
-                                    <i class="fi fi-rr-user-pen"></i>
-                                    <span class="bold">Jemi Anderson</span> asked this question on 13 Dec 2025, 4:45 PM
-                                </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="activity">
