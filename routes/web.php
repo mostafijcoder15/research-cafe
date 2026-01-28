@@ -49,12 +49,14 @@ Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'s
 Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
 
 
-Route::group(['middleware' => ['cafe.or.admin']], function() {
-        Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe-logout');
+Route::group(['middleware' => ['cafe.auth']], function() {
+
+        Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe.logout');
 
         Route::get('/profile',
                 [App\Http\Controllers\ResearchCafeController::class,'researchCafeProfile'])
                 ->name('cafe-profile');
+
         Route::get('/dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
                 ->name('cafe-dashboard');
@@ -107,21 +109,10 @@ Route::group(['middleware' => ['cafe.or.admin']], function() {
         Route::get('manage-service',
                 [App\Http\Controllers\ResearchCafeController::class,'researchManageService'])
                 ->name('cafe-manage-service');
-        Route::get('moderator',
-                [App\Http\Controllers\ResearchCafeController::class,'researchModerator'])
-                ->name('cafe-moderator');
+       
         Route::get('reserve-a-seat',
                 [App\Http\Controllers\ResearchCafeController::class,'researchReserveSeat'])
-                ->name('cafe-reserve-a-seat');
-        Route::get('registered-member-list',
-                [App\Http\Controllers\ResearchCafeController::class,'researchRegisteredMemberList'])
-                ->name('cafe-registered-member-list');
-        Route::get('member-profile/{id}',
-                [App\Http\Controllers\ResearchCafeController::class,'researchMemberProfile'])
-                ->name('cafe-member-profile');
-        Route::get('create-event',
-                [App\Http\Controllers\ResearchCafeController::class,'researchCreateEvent'])
-                ->name('cafe-create-event');
+                ->name('cafe-reserve-a-seat'); 
         Route::get('create-workshop',
                 [App\Http\Controllers\ResearchCafeController::class,'researchCreateWorkshop'])
                 ->name('cafe-create-workshop');
@@ -137,6 +128,97 @@ Route::group(['middleware' => ['cafe.or.admin']], function() {
         Route::get('my-community-details',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
                 ->name('cafe-my-community-details');
+
+});
+
+
+Route::group([
+    'middleware' => ['admin.auth'],
+    'prefix' => 'admin',
+], function () {
+        Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeAdminController::class,'cafeAdminLogout'])->name('admin.logout');
+ 
+        Route::get('/dashboard',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchCafeDashboardAdmin'])
+                ->name('cafe-admin-dashboard'); 
+        Route::get('event-details',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchEventDetailsAdmin'])
+                ->name('admin-cafe-event-details');
+        Route::get('event-details-new',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchEventDetailsNewAdmin'])
+                ->name('admin-cafe-event-details-new');
+        Route::get('all-event',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchAllEventAdmin'])
+                ->name('admin-cafe-all-event');
+        Route::get('all-course',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchAllCourseAdmin'])
+                ->name('admin-cafe-all-course');
+        Route::get('all-workshop',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchAllWorkshopAdmin'])
+                ->name('admin-cafe-all-workshop');
+        Route::get('question-category',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchQuestionCategoryAdmin'])
+                ->name('admin-cafe-question-category');
+        Route::get('question-list',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchQuestionListAdmin'])
+                ->name('admin-cafe-question-list');
+        Route::get('question-answer',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchQuestionAnswerAdmin'])
+                ->name('admin-cafe-question-answer');
+        Route::get('my-event',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyEventAdmin'])
+                ->name('admin-cafe-my-event');
+        Route::get('my-workshop',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyWorkshopAdmin'])
+                ->name('admin-cafe-my-workshop');
+        Route::get('my-course',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyCourseAdmin'])
+                ->name('admin-cafe-my-course');
+        Route::get('my-service',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyServiceAdmin'])
+                ->name('admin-cafe-my-service');
+        Route::get('manage-event',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageEventAdmin'])
+                ->name('admin-cafe-manage-event');
+        Route::get('manage-workshop',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageWorkshopAdmin'])
+                ->name('admin-cafe-manage-workshop');
+        Route::get('manage-course',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageCourseAdmin'])
+                ->name('admin-cafe-manage-course');
+        Route::get('manage-service',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageServiceAdmin'])
+                ->name('admin-cafe-manage-service');
+        Route::get('moderator',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchModeratorAdmin'])
+                ->name('admin-cafe-moderator');
+        Route::get('reserve-a-seat',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchReserveSeatAdmin'])
+                ->name('admin-cafe-reserve-a-seat');
+        Route::get('registered-member-list',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchRegisteredMemberListAdmin'])
+                ->name('admin-cafe-registered-member-list');
+        Route::get('member-profile/{id}',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMemberProfileAdmin'])
+                ->name('admin-cafe-member-profile');
+        Route::get('create-event',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateEventAdmin'])
+                ->name('admin-cafe-create-event');
+        Route::get('create-workshop',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateWorkshopAdmin'])
+                ->name('admin-cafe-create-workshop');
+        Route::get('create-course',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateCourseAdmin'])
+                ->name('admin-cafe-create-course');
+        Route::get('manage-event-details',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageEventDetailsAdmin'])
+                ->name('admin-cafe-manage-event-details');
+        Route::get('my-community',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyCommunityAdmin'])
+                ->name('admin-cafe-my-community');
+        Route::get('my-community-details',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
+                ->name('admin-cafe-my-community-details');
 
 });
 

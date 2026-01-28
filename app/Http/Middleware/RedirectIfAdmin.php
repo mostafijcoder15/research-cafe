@@ -15,10 +15,10 @@ class RedirectIfAdmin
 	 * @param  string|null  $guard
 	 * @return mixed
 	 */
-	public function handle($request, Closure $next, $guard = 'admin')
+	public function handle($request, Closure $next)
 	{
-	    if (Auth::guard($guard)->check()) {
-	        return redirect('admin/dashboard');
+	    if (Auth::guard('admin')->check()) {
+	        return redirect()->route('cafe-admin-dashboard');
 	    }
 
 	    return $next($request);

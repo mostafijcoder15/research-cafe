@@ -153,13 +153,13 @@
                         </li> --}}
                         @if(Auth::guard('admin')->check())
                             <li class="list-inline-item mb-0">
-                                <a href="{{ url('registered-member-list') }}" class="{{ request()->is(['registered-member-list']) ? 'current' : '' }}">
+                                <a href="{{ url('admin/registered-member-list') }}" class="{{ request()->is(['registered-member-list']) ? 'current' : '' }}">
                                     <i class="fi fi-rr-member-list"></i>
                                     Manage Members
                                 </a>
                             </li>
                             <li class="list-inline-item mb-0">
-                                <a href="{{ url('moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']) ? 'current' : '' }}">
+                                <a href="{{ url('admin/moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']) ? 'current' : '' }}">
                                     <i class="fi fi-rr-member-list"></i>
                                     Moderator
                                 </a>
@@ -204,15 +204,29 @@
                                 </div>
                             </div>
                         </li> --}}
-                        <li class="list-inline-item mb-0">
-                            <a href="{{ url('/cafe-logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                <i class="fi fi-rr-sign-out-alt"></i>
-                                Logout
-                            </a>
-                            <form id="logout-form" action="{{ url('/cafe-logout') }}" method="POST" class="d-none">
-                                @csrf
-                            </form>
-                        </li>
+                        @if(Auth::guard('researchcafe')->check())
+                            <li class="list-inline-item mb-0">
+                                <a href="{{ route('cafe.logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    <i class="fi fi-rr-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                                <form id="logout-form" action="{{ route('cafe.logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </li>
+                        @endif
+
+                        @if(Auth::guard('admin')->check())
+                            <li class="list-inline-item mb-0">
+                                <a href="{{ route('admin.logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    <i class="fi fi-rr-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                                <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </li>
+                        @endif
                     </ul>
                 </div><!--end col-->
             </div><!--end row-->
@@ -776,33 +790,35 @@
 
     <div class="container">
         <!-- Logo container-->
-        <a class="logo" href="{{ url('dashboard')}}">
+        <a class="logo" href="@if(Auth::guard('admin')->check()) {{ url('admin/dashboard')}} @else {{ url('dashboard') }} @endif">
             <span class="logo-light-mode">
                 <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" class="l-dark" height="34" alt="">
                 <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" class="l-light" height="34" alt="">
             </span>
             <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" height="24" class="logo-dark-mode" alt="">
         </a>
-
-        @if (Request::is('moderator'))
-        <div class="mod_dash">
-            Moderator Dashboard
-        </div>
-        @elseif (Request::is('registered-member-list'))
-        <div class="mod_dash">
-            Manage Members
-        </div>
-        @elseif (Request::is('member-profile'))
-        <div class="mod_dash">
-            Member Profile
-        </div>
+        @if(Auth::guard('admin')->check())
+            @if (Request::is('admin/moderator')) 
+                <div class="mod_dash">
+                    Moderator Dashboard
+                </div>
+            
+            @elseif (Request::is('admin/registered-member-list')) 
+                <div class="mod_dash">
+                    Manage Members
+                </div> 
+            @elseif (Request::is('member-profile')) 
+                <div class="mod_dash">
+                    Member Profile
+                </div>
+            @endif
         @else
             @if(!empty($cafeProfile->membership_number))
                 <div class="membership_no">
                     Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
                 </div>
             @endif
-        @endif
+        @endif 
 
         <!-- End Logo container-->
         <div class="menu-extras">
@@ -822,70 +838,139 @@
         <div id="navigation">
             <!-- Navigation Menu-->
             <ul class="navigation-menu nav-light">
-                @if (Request::is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']))
-                <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
-                <li class="{{ request()->is(['create-event', 'manage-event-details']) ? 'active' : '' }}"><a href="{{ url('manage-event') }}" class="sub-menu-item">Manage Event</a></li>
-                <li class="{{ request()->is(['create-workshop']) ? 'active' : '' }}"><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
-                <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
-                <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
-                @else
-                <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
-                <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
-                <li class="has-submenu parent-menu-item">
-                    <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
-                    <ul class="submenu">
-                        <li>
-                            <a href="{{ url('my-event') }}" class="sub-menu-item">
-                                <div class="menu_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-calendar-image"></i>
-                                    </div>
-                                    <div class="right">
-                                        My Event
-                                    </div>
-                                </div>
-                            </a>
+                @if(Auth::guard('researchcafe')->check())
+                    @if (Request::is(['manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']))
+                        <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li> 
+                        <li class="{{ request()->is(['create-workshop']) ? 'active' : '' }}"><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
+                        <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
+                        <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
+                    @else
+                        <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
+                        <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
+                        <li class="has-submenu parent-menu-item">
+                            <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
+                            <ul class="submenu">
+                                <li>
+                                    <a href="{{ url('my-event') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-calendar-image"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Event
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('my-workshop') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-calendar-image"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Workshop
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('my-course') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-department"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Course
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('my-service') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-time-twenty-four"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Services
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li>
-                            <a href="{{ url('my-workshop') }}" class="sub-menu-item">
-                                <div class="menu_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-calendar-image"></i>
-                                    </div>
-                                    <div class="right">
-                                        My Workshop
-                                    </div>
-                                </div>
-                            </a>
+                        <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Community</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
+                    @endif
+                @endif
+
+                @if(Auth::guard('admin')->check())
+                    @if (Request::is(['admin/moderator', 'admin/moderator/*', 'admin/manage-event', 'admin/manage-workshop', 'admin/manage-course', 'admin/manage-service', 'admin/create-event', 'admin/create-workshop', 'admin/create-course', 'admin/manage-event-details']))
+                        <li><a href="{{ url('admin/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
+                        <li class="{{ request()->is(['admin/create-event', 'admin/manage-event-details']) ? 'active' : '' }}"><a href="{{ url('admin/manage-event') }}" class="sub-menu-item">Manage Event</a></li>
+                        <li class="{{ request()->is(['admin/create-workshop']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
+                        <li class="{{ request()->is(['admin/create-course']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-course') }}" class="sub-menu-item">Manage Course</a></li>
+                        <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li>
+                    @else
+                        <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
+                        <li><a href="{{ url('/admin/question-category') }}" class="sub-menu-item">Q&A</a></li>
+                        <li class="has-submenu parent-menu-item">
+                            <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
+                            <ul class="submenu">
+                                <li>
+                                    <a href="{{ url('/admin/my-event') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-calendar-image"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Event
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('/admin/my-workshop') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-calendar-image"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Workshop
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('/admin/my-course') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-department"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Course
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('/admin/my-service') }}" class="sub-menu-item">
+                                        <div class="menu_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-time-twenty-four"></i>
+                                            </div>
+                                            <div class="right">
+                                                My Services
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li>
-                            <a href="{{ url('my-course') }}" class="sub-menu-item">
-                                <div class="menu_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-department"></i>
-                                    </div>
-                                    <div class="right">
-                                        My Course
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ url('my-service') }}" class="sub-menu-item">
-                                <div class="menu_item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-time-twenty-four"></i>
-                                    </div>
-                                    <div class="right">
-                                        My Services
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Community</a></li>
-                <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
+                        <li class="{{ request()->is(['admin/my-community', 'admin/my-community-details']) ? 'active' : '' }}"><a href="{{ url('/admin/my-community') }}" class="sub-menu-item">Community</a></li>
+                        <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
+                    @endif
                 @endif
             </ul><!--end navigation menu-->
         </div><!--end navigation-->

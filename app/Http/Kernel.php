@@ -54,11 +54,12 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $routeMiddleware = [
-        'researchcafe' => \App\Http\Middleware\RedirectIfNotCafe::class,
-        'researchcafe.guest' => \App\Http\Middleware\RedirectIfCafe::class,
-        'cafe.or.admin' => \App\Http\Middleware\CheckCafeOrAdmin::class, 
-        'admin' => \App\Http\Middleware\RedirectIfNotAdmin::class,
-        'admin.guest' => \App\Http\Middleware\RedirectIfAdmin::class,
+        'admin.guest' => \App\Http\Middleware\RedirectIfAdminAuthenticated::class,
+        'cafe.guest' => \App\Http\Middleware\RedirectIfCafeAuthenticated::class, 
+        
+        'admin.auth' => \App\Http\Middleware\AdminAuth::class,
+        'cafe.auth' => \App\Http\Middleware\CafeAuth::class,
+        
         'auth' => \App\Http\Middleware\Authenticate::class,
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'bindings' => \Illuminate\Routing\Middleware\SubstituteBindings::class,

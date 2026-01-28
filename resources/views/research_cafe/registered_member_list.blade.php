@@ -117,9 +117,10 @@
                                             </td>
                                             <td class="text-center">
                                                 <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                                    <a href="{{ url('member-profile/'.$row->id) }}">
+                                                    <a href="{{ route('admin-cafe-member-profile', $row->id) }}">
                                                         <i class="fi fi-rr-eye"></i>
                                                     </a>
+
                                                 </div>
                                             </td>
                                         </tr> 
