@@ -245,7 +245,7 @@
             padding: 4px 12px;
             font-family: "Assistant", serif;
             letter-spacing: .5px;
-            width: 9rem;
+            width: 10.5rem;
             text-align: center;
         }
         #topnav .navigation-menu.nav-light > li:hover > a{

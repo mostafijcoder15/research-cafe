@@ -839,12 +839,12 @@
             <!-- Navigation Menu-->
             <ul class="navigation-menu nav-light">
                 @if(Auth::guard('researchcafe')->check())
-                    @if (Request::is(['manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']))
+                    {{-- @if (Request::is(['manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']))
                         <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li> 
                         <li class="{{ request()->is(['create-workshop']) ? 'active' : '' }}"><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
                         <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                         <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
-                    @else
+                    @else --}}
                         <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                         <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
                         <li class="has-submenu parent-menu-item">
@@ -900,9 +900,24 @@
                                 </li>
                             </ul>
                         </li>
-                        <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Community</a></li>
+                        <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">My Community</a></li>
                         <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
-                    @endif
+                        @php
+                            $cafeUser = \Auth::guard('researchcafe')->user();
+                        @endphp
+
+                        @if($cafeUser)
+
+                            @if(in_array($cafeUser->current_level, [3,4]))
+                                <li><a href="javascript:void(0)" class="sub-menu-item">Become P2P Consultant</a></li>
+                            @endif
+
+                            @if(in_array($cafeUser->current_level, [5,6]))
+                                <li><a href="javascript:void(0)" class="sub-menu-item">Become a Consultant</a></li>
+                            @endif 
+                        @endif
+
+                    {{-- @endif --}}
                 @endif
 
                 @if(Auth::guard('admin')->check())
