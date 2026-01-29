@@ -10,5 +10,6 @@
         </section>
         @include('research_cafe.layouts.footer')
         @include('research_cafe.layouts.bottom')
+        @include('research_cafe.layouts.sidebar_modal')
     </body>
 </html>

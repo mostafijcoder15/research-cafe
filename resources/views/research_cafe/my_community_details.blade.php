@@ -435,7 +435,7 @@
                                     Manage Community
                                 </h6>
                                 <ul>
-                                    <li class="mb-2">
+                                    <li class="mb-2 open_sidebar_modal" data-url="{{route('modal-get',['name'=>'community_approval'])}}" data-title="Approval Awaiting">
                                         Approval Awaiting
                                         <i class="fi fi-rr-angle-double-small-right"></i>
                                     </li>

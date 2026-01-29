@@ -518,6 +518,30 @@
             font-weight: 500;
             display: block;
         }
+
+        .offcanvas-header{
+            padding: .5rem 1rem;
+        }
+        .offcanvas-header h5{
+            font-size: 1.25rem !important;
+            font-weight: 500;
+            position: relative;
+            color: #50519e;
+            margin-bottom: 0;
+        }
+        .offcanvas-header .sidebar-sub_title{
+            font-size: .825rem;
+        }
+        .offcanvas-header .btn-close {
+            margin-right: 0.5rem;
+        }
+        .offcanvas-body {
+            font-size: .8rem;
+        }
+        .offcanvas-body p {
+            margin-bottom: 0;
+        }
+
         /* Custom Tooltip */
         .tooltip-popup {
             position: fixed;
