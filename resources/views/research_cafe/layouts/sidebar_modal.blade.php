@@ -1,3 +1,12 @@
+<style>
+  .offcanvas.offcanvas-end {
+      width: 450px;
+  }
+  /* .offcanvas.offcanvas-end .sidebar-modal-body {
+      overflow-y: auto;
+  } */
+</style>
+
 <!-- Offcanvas Start -->
 <div class="offcanvas offcanvas-end bg-white shadow" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
   <div class="offcanvas-header border-bottom">
@@ -13,7 +22,7 @@
     
   </div>
 
-  <div class="offcanvas-footer p-4 border-top text-center">
+  <div class="offcanvas-footer p-4 border-top text-center d-none">
     <ul class="list-unstyled social-icon social mb-0">
       <li class="list-inline-item mb-0"><a href="https://1.envato.market/4n73n" target="_blank" class="rounded"><i class="uil uil-shopping-cart align-middle" title="Buy Now"></i></a></li>
       <li class="list-inline-item mb-0"><a href="https://dribbble.com/shreethemes" target="_blank" class="rounded"><i class="uil uil-dribbble align-middle" title="dribbble"></i></a></li>

@@ -46,7 +46,7 @@ class ModalController extends Controller{
         if($name=="apply_student_proposal"){
            
         }elseif($name=="community_approval"){
-            info("ok");
+            
         }else $name='default';
 
 
