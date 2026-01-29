@@ -10,6 +10,7 @@ class ResearchCafe extends Authenticatable
 {
     use Notifiable; 
 
+    //protected $guard_name = 'researchcafe';
     protected $table = 'research_cafes';
 
     protected $fillable = [

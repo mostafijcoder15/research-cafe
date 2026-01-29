@@ -29,8 +29,8 @@ class ResearchCafLoginController extends Controller
      * @return void
      */
     public function __construct()
-    {
-        $this->middleware('researchcafe.guest')->except('logout');
+    {    
+        $this->middleware('cafe.guest')->except('logout'); 
     }
 
 
@@ -144,7 +144,7 @@ class ResearchCafLoginController extends Controller
             // Login using researchcafe guard
             Auth::guard('researchcafe')->login($cafeUser);
             
-            //$request->session()->regenerate();
+            $request->session()->regenerate();
             
             // Remove old session if exists
             // if ($cafeUser->last_session_id && $cafeUser->last_session_id !== Session::getId()) {
@@ -171,9 +171,9 @@ class ResearchCafLoginController extends Controller
 
         if ($adminUser && Hash::check($password, $adminUser->password)) {
             // Login using admin guard
-            Auth::guard('admin')->login($adminUser);
+            Auth::guard('admin')->login($adminUser, true);
             
-            //$request->session()->regenerate();
+            $request->session()->regenerate();
             
             // Remove old session if exists
             // if ($adminUser->last_session_id && $adminUser->last_session_id !== Session::getId()) {
@@ -185,7 +185,7 @@ class ResearchCafLoginController extends Controller
             $adminUser->last_logged_at = now();
             $adminUser->save();
 
-            return redirect()->route('cafe-dashboard');
+            return redirect()->route('cafe-admin-dashboard');
         }
 
         /*

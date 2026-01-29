@@ -14,19 +14,19 @@ class ResearchCafeController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('cafe.or.admin');
+       $this->middleware('cafe.auth');
     }
 
     public function researchCafeProfile(){  
 
-        $cafeUser = auth_user();
+        $cafeUser = Auth::guard('researchcafe')->user();
         $data['cafeUser'] = $cafeUser; 
         
         return view('research_cafe.cafe_profile',$data);
     }
 
     public function researchDashboard(){ 
-        
+       $cafeUser = Auth::guard('researchcafe')->user();
         return view('research_cafe.dashboard');
     }
 
@@ -92,72 +92,12 @@ class ResearchCafeController extends Controller
 
     public function researchManageService(){ 
         return view('research_cafe.manage_service');
-    }
-
-    public function researchModerator(){ 
-        return view('research_cafe.moderator');
-    }
+    }  
 
     public function researchReserveSeat(){ 
         return view('research_cafe.reserve_a_seat'); 
     }
-
-    public function researchRegisteredMemberList(){ 
-
-        if (
-            Auth::guard('admin')->check() &&
-            Auth::guard('admin')->user()->type == 2
-        ) {
-            $cafeUser = auth_user(); 
-
-            $registeredMemberList = ResearchCafe::where('status',1)
-            ->orderBy('created_at','DESC')
-            ->paginate(30);
-
-            $page_sl = new PageSL($registeredMemberList);
-
-            $data = [
-                'cafeUser' => $cafeUser,
-                'registeredMemberList' => $registeredMemberList,
-                'page_sl' => $page_sl
-            ];
-            return view('research_cafe.registered_member_list', $data);  
-        }
-        
-        abort(403);
-        
-    }
-
-    public function researchMemberProfile($id){ 
-
-        if (
-            Auth::guard('admin')->check() &&
-            Auth::guard('admin')->user()->type == 2
-        ) {
-            $data['cafeUser'] = auth_user();
-            $data['registeredMember'] = ResearchCafe::find($id);
-            return view('research_cafe.member_profile', $data); 
-        }
-
-        abort(403);
-    }
-
-    public function researchCreateEvent(){ 
-        if (
-            Auth::guard('admin')->check() &&
-            Auth::guard('admin')->user()->type == 2
-        ) {
-            $countries = Country::where('status',1)->orderBy('name','ASC')->get();
-            $data = [
-                'countries'=> $countries,
-            ];
-            return view('research_cafe.create_event', $data); 
-        }
-
-        abort(403);
-       
-    }
-
+  
     public function researchCreateWorkshop(){ 
         return view('research_cafe.create_workshop'); 
     }
@@ -181,17 +121,13 @@ class ResearchCafeController extends Controller
     public function cafeLogout(Request $request)
     {
         // Logout from both guards
-        if (Auth::guard('researchcafe')->check()) {
-            Auth::guard('researchcafe')->logout();
-        }
-
-        if (Auth::guard('admin')->check()) {
-            Auth::guard('admin')->logout();
-        }
         
+        Auth::guard('researchcafe')->logout();
         $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $request->session()->regenerateToken(); 
 
+        cookie()->queue(cookie()->forget(Auth::guard('researchcafe')->getRecallerName()));
+        
         return redirect('https://researchadmission.com/login');
     }
 

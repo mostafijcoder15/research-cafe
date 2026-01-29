@@ -12,7 +12,7 @@ class Admin extends Authenticatable
      
     use Notifiable; 
 
-    protected $guard_name = 'admin';
+    //protected $guard_name = 'admin';
     protected $table = 'admins';
 
     protected $fillable = [
