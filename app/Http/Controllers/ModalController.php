@@ -47,6 +47,8 @@ class ModalController extends Controller{
            
         }elseif($name=="community_approval"){
             
+        }elseif($name=="manage_user"){
+            
         }else $name='default';
 
 

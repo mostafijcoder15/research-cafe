@@ -30,11 +30,21 @@
         font-size: .9rem;
         letter-spacing: .25px;
         font-weight: 600;
-        color: #585757;
         margin-bottom: 0.1rem;
     }
-    .list_item .top_flex .custom_drop{
-        width: 2.15rem;
+    .list_item .top_flex .right .bold_line a{
+        color: #585757;
+    }
+    .list_item .top_flex .right .bold_line:hover a{
+        color: #f57629;
+    }
+    .list_item .top_flex .btn-group{
+        height: fit-content;
+    }
+    .list_item .top_flex .btn-group .btn{
+        padding: .05rem .5rem;
+        font-size: .8rem;
+        border-color: #afaad66b;
     }
 </style>
 @section('main')
@@ -46,18 +56,13 @@
                     <img src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" alt="Flag" data-tooltip="Bangladesh" alt="">
                 </div>
                 <div class="right">
-                    <div class="bold_line">Md Abdur Rahman</div>
+                    <div class="bold_line"><a href="javascript:void()">Md Abdur Rahman</a></div>
                     <span>2503-1006-01</span> <br>
                     <span>Dhaka University</span>
                 </div>
-                <div class="dropdown action_btn custom_drop mx-auto">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
-                        <i class="fi fi-rr-menu-dots-vertical"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item">Approve</a></li>
-                        <li><a class="dropdown-item">Reject</a></li>
-                    </ul>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Basic mixed styles example">
+                    <button type="button" class="btn btn-outline-danger">Reject</button>
+                    <button type="button" class="btn btn-outline-success">Approve</button>
                 </div>
             </div>
         </div>
@@ -67,18 +72,13 @@
                     <img src="{{ asset('/assets/img/flags/4x3/at.svg') }}" alt="Flag" data-tooltip="Austria" alt="">
                 </div>
                 <div class="right">
-                    <div class="bold_line">Test Cafe Account</div>
+                    <div class="bold_line"><a href="javascript:void()">Test Cafe Account</a></div>
                     <span>2503-1006-01</span> <br>
                     <span>Dhaka University</span>
                 </div>
-                <div class="dropdown action_btn custom_drop mx-auto">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
-                        <i class="fi fi-rr-menu-dots-vertical"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item">Approve</a></li>
-                        <li><a class="dropdown-item">Reject</a></li>
-                    </ul>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Basic mixed styles example">
+                    <button type="button" class="btn btn-outline-danger">Reject</button>
+                    <button type="button" class="btn btn-outline-success">Approve</button>
                 </div>
             </div>
         </div>
@@ -88,18 +88,13 @@
                     <img src="{{ asset('/assets/img/flags/4x3/dz.svg') }}" alt="Flag" data-tooltip="Algeria" alt="">
                 </div>
                 <div class="right">
-                    <div class="bold_line">Cafe Five</div>
+                    <div class="bold_line"><a href="javascript:void()">Cafe Five</a></div>
                     <span>2503-1006-01</span> <br>
                     <span>Dhaka University</span>
                 </div>
-                <div class="dropdown action_btn custom_drop mx-auto">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
-                        <i class="fi fi-rr-menu-dots-vertical"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item">Approve</a></li>
-                        <li><a class="dropdown-item">Reject</a></li>
-                    </ul>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Basic mixed styles example">
+                    <button type="button" class="btn btn-outline-danger">Reject</button>
+                    <button type="button" class="btn btn-outline-success">Approve</button>
                 </div>
             </div>
         </div>

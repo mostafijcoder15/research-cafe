@@ -223,8 +223,9 @@
         background-repeat: no-repeat;
         color: #d3d0d0; */
 
-        background: #ddd2db36;
-        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        /* background: #ddd2db36;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px; */
+        background: linear-gradient(180deg, #fafafe 30%, #ddd2db 70%);
     }
     .details_page .details_top .main_title{
         font-size: 1.1rem;
@@ -566,7 +567,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="other_items mt-4">
+                    {{-- <div class="other_items mt-4">
                         <div class="flex_item">
                             <div class="left">
                                 <i class="fi fi-rr-site-alt"></i>
@@ -580,7 +581,7 @@
                                 </span>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </div>

@@ -439,7 +439,7 @@
                                         Approval Awaiting
                                         <i class="fi fi-rr-angle-double-small-right"></i>
                                     </li>
-                                    <li>
+                                    <li class=" open_sidebar_modal" data-url="{{route('modal-get',['name'=>'manage_user'])}}" data-title="Manage User">
                                         Manage User
                                         <i class="fi fi-rr-angle-double-small-right"></i>
                                     </li>

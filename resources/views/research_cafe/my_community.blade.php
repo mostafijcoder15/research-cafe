@@ -3,14 +3,36 @@
 @push('css')
 <style>
     .info_box {
-        padding: .5rem 1rem;
-        border-radius: 0.375rem;
         font-size: .8rem;
-        background: #afaad659;
         display: flex;
         margin-top: 1rem;
+        position: relative;
+    }
+    .info_box.line {
+        padding-bottom: 0.75rem;
+    }
+    .info_box.line:before {
+        content: "";
+        position: absolute;
+        left: 1.5rem;
+        bottom: 0;
+        height: 0.313rem;
+        width: 4rem;
+        background-color: #afaad6a8;
+    }
+    .info_box.line:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0.125rem;
+        height: 0.063rem;
+        width: 80%;
+        max-width: 15rem;
+        background-color: #afaad6a8;
     }
     .info_box.top{
+        padding: .5rem 1rem;
+        border-radius: 0.375rem;
         background: #ddd2db;
     }
     .info_box .left {
@@ -179,6 +201,10 @@
     .community .left.browse_more .community_item .community_flex .gen_btn_sm{
         right: 0;
     }
+    .community .left.browse_more .community_item p{
+        font-size: .85rem;
+        color: #737578;
+    }
 
 </style>
 @endpush
@@ -202,7 +228,7 @@
                     <div class="col-md-8">
                         <div class="white_box left">
                             {{-- <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div> --}}
-                            <div class="info_box mb-4 mt-0">
+                            <div class="info_box line mb-4 mt-0">
                                 <div class="left">
                                     <i class="fi fi-rr-population-globe"></i>
                                 </div>
@@ -246,7 +272,7 @@
                                     <button type="button" class="btn gen_btn_sm ms-1">Join</button>
                                 </div>
                             </div>
-                            <div class="info_box mb-4 mt-4">
+                            <div class="info_box line mb-4 mt-4">
                                 <div class="left">
                                     <i class="fi fi-rr-users-medical"></i>
                                 </div>
@@ -326,7 +352,7 @@
 
                     <div class="col-md-12 mt-4">
                         <div class="white_box left browse_more">
-                            <div class="info_box mb-4 mt-0">
+                            <div class="info_box line mb-4 mt-0">
                                 <div class="left">
                                     <i class="fi fi-rr-globe-user"></i>
                                 </div>
@@ -346,17 +372,13 @@
                                         <div class="right">
                                             <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Research Café - UK Community</a>
                                             <div class="line_item">
-                                                <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                                <span class="bold">Birmingham, United Kingdom</span>
-                                            </div>
-                                            <div class="line_item">
-                                                <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                                <span class="bold">06</span>
+                                                <i class="fi fi-rr-user"></i>
+                                                <span class="bold">06 Members</span>
                                             </div>
                                         </div>
-                                        <button type="button" class="btn gen_btn_sm ms-1">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm mt-1">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -366,17 +388,13 @@
                                         <div class="right">
                                             <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Azerbaijan Community</a>
                                             <div class="line_item">
-                                                <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                                <span class="bold">Astara, Azerbaijan</span>
-                                            </div>
-                                            <div class="line_item">
-                                                <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                                <span class="bold">06</span>
+                                                <i class="fi fi-rr-user"></i>
+                                                <span class="bold">06 Members</span>
                                             </div>
                                         </div>
-                                        <button type="button" class="btn gen_btn_sm ms-1">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm mt-1">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -385,22 +403,24 @@
                                         </div>
                                         <div class="right">
                                             <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Austria Community</a>
-                                            <div class="line_item">
-                                                <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
-                                                <span class="bold">Vienna, Austria</span>
-                                            </div>
-                                            <div class="line_item">
-                                                <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                                <span class="bold">06</span>
-                                            </div>
-                                            <div class="line_item">
-                                                <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
-                                                <span class="bold">1 upcoming event</span>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="line_item">
+                                                        <i class="fi fi-rr-user"></i>
+                                                        <span class="bold">06 Members</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 ps-0">
+                                                    <div class="line_item">
+                                                        <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
+                                                        <span class="bold">1 upcoming event</span>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                        <button type="button" class="btn gen_btn_sm ms-1">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm mt-1">Join</button>
                                 </div>
                             </div>
                         </div>
