@@ -28,6 +28,12 @@
         margin-left: 3.45rem;
         margin-top: -0.25rem;
     }
+    .community .left .top_box .create_note_box {
+        margin-top: 1rem;
+        background: #f3f2f9;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
     .community .left .line_item_box {
         display: flex;
         flex-flow: wrap;
@@ -277,8 +283,21 @@
                                         </div>
                                     </div>
                                     <div class="col-md-4 text-end">
-                                        <button type="button" class="btn gen_btn">Create Event</button>
-                                        <button type="button" class="btn gen_btn ms-2">Create Note</button>
+                                        <button type="button" class="btn gen_btn open_sidebar_modal" data-url="{{route('modal-get',['name'=>'event_create'])}}" data-title="Create Event">Create Event</button>
+                                        <button type="button" class="btn gen_btn ms-2 create_note">Create Note</button>
+                                    </div>
+                                </div>
+                                <div class="create_note_box">
+                                    <div class="row">
+                                        <div class="col-md-10">
+                                            <input type="text" class="form-control" placeholder="Write note here ...">
+                                        </div>
+                                        <div class="col-md-2 text-end ps-0">
+                                            <button type="button" class="btn gen_btn_cl create_note_box_close">
+                                                <i class="fi fi-rr-cross"></i>
+                                            </button>
+                                            <button type="button" class="btn gen_btn">Save</button>
+                                        </div>
                                     </div>
                                 </div>
                                 <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Recusandae placeat nisi atque odio. Debitis in voluptate, suscipit tenetur nam commodi. Voluptatibus corrupti dignissimos ut officiis vitae omnis repudiandae animi eum maxime ullam tenetur aliquam aperiam illum ipsum, dicta natus, beatae reiciendis ipsam eos consequatur neque necessitatibus aliquid? Molestias, quas enim!</p>
@@ -518,3 +537,17 @@
     </div>
 </div>
 @endsection
+
+@push('js')
+<script>
+    $(document).ready(function () {
+        $(".create_note_box").hide();
+        $(".create_note").click(function () {
+            $(".create_note_box").slideToggle(300);
+        });
+        $(".create_note_box_close").click(function () {
+            $(".create_note_box").slideUp(300);
+        });
+    });
+</script>
+@endpush

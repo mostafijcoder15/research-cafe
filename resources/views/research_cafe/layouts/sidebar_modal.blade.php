@@ -18,7 +18,7 @@
       <button type="button" class="btn-close d-flex align-items-center text-dark" data-bs-dismiss="offcanvas" aria-label="Close"><i class="uil uil-times fs-4"></i></button>
     </div>
   </div>
-  <div class="offcanvas-body p-4">
+  <div class="offcanvas-body">
     
   </div>
 

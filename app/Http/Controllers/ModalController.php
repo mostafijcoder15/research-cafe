@@ -49,6 +49,8 @@ class ModalController extends Controller{
             
         }elseif($name=="manage_user"){
             
+        }elseif($name=="event_create"){
+            
         }else $name='default';
 
 
