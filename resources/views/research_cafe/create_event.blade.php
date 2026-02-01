@@ -3,6 +3,7 @@
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 <style>
     .create_event .white_box .radio_box {
         display: flex;
@@ -253,6 +254,65 @@
         border-bottom-right-radius: .375rem;
         height: 100%;
     }
+
+    /* ------------------------------------------------------------------------------
+  *
+  *  # Twiter Typeahead
+  *
+  *  Styles for typeahead.bundle.min.js - input suggestion engine
+  *
+  * ---------------------------------------------------------------------------- */
+    .twitter-typeahead {
+        width: 100%; 
+    }
+    .tt-hint {
+        color: #999; 
+    }
+    .tt-menu {
+        width: 100%;
+        margin-top: 0.125rem;
+        min-width: 11.25rem;
+        padding: 0.5rem 0;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        max-height: 350px;
+        overflow-y: auto;
+        border-radius: 0.1875rem;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+    .typeahead-scrollable .tt-menu {
+        max-height: 250px; 
+    }
+    .tt-suggestion {
+        color: #333;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: all ease-in-out 0.15s; 
+    }
+    @media screen and (prefers-reduced-motion: reduce) {
+        .tt-suggestion {
+        transition: none; 
+        } 
+    }
+    .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
+        color: #333;
+        background-color: #f5f5f5; 
+    }
+    .tt-heading {
+        padding: 0.5rem 1rem;
+        display: block;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem; 
+    }
+    .tt-dataset-group:first-child .tt-heading:first-child {
+        margin-top: 0;
+    }
+    .typeahead-template .empty-message {
+        padding: 0.5rem 1rem;
+        text-align: center; 
+    }
+
 </style>
 @endpush
 @section('content')
@@ -276,7 +336,7 @@
                                         <div class="row">
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="title">Title</label>
-                                                <input type="text" class="form-control" placeholder="Title" name="title" autocomplete="off">
+                                                <input type="text" class="form-control required-field" placeholder="Title" name="title" autocomplete="off">
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="summary">
@@ -285,7 +345,7 @@
                                                     Words Limit: <span id="wordCount">0</span>/150
                                                 </small>
                                                 </label>
-                                                <textarea name="summary" class="form-control" id="summary" rows="3" placeholder="Summary"></textarea>
+                                                <textarea name="summary" class="form-control required-field" id="summary" rows="3" placeholder="Summary"></textarea>
                                                 
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
@@ -456,10 +516,12 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-3 form-group mb-3"> 
-                                                <label class="form-label" for="host">Host</label>
+                                                <label class="form-label" for="host">Manage Host</label>
                                                 <div class="host_search mt-3">
-                                                    <input type="text" class="form-control" placeholder="Search one" name="ref_id" autocomplete="off">
+                                                    <input type="text" id="typeahead" class="form-control" placeholder="Search one" autocomplete="off">
                                                     <i class="fi fi-rr-search"></i>
+                                                    <input type="hidden" name="host_member_id" id="host_member_id" value="{{ old('host_member_id') }}">
+                                                    <input type="hidden" name="host_company_id" id="host_company_id" value="{{ old('host_company_id') }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-6 form-group mb-3"> 
@@ -630,7 +692,7 @@
                         <div class="list_item speaker_list"></div>
                     </div>
                     <div class="col-md-12 text-end mt-4">
-                    
+                        <button type="button" class="btn gen_btn_cl back_btn">Back</button>
                         <button class="btn gen_btn next_btn">Save</button>
                     </div>  
                 </div>  
@@ -643,6 +705,112 @@
 @push('js')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.min.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+<!-- typeahead -->
+<script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+
+
+<script>
+    $(function(){
+
+        // Member Bloodhound
+        var memberBH = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                'first_name', 'last_name', 'email', 'membership_number'
+            ),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-member/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
+
+        // Company Bloodhound
+        var companyBH = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                'first_name', 'last_name', 'email', 'membership_number'
+            ),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-company/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
+
+        function initTypeahead(sourceType) {
+
+            $('#typeahead').typeahead('destroy'); // VERY IMPORTANT
+
+            let source = sourceType === 'company' ? companyBH : memberBH;
+
+            $('#typeahead').typeahead(
+                {
+                    hint: true,
+                    highlight: true,
+                    minLength: 1
+                },
+                {
+                    name: sourceType,
+                    source: source,
+                    display: function (item) {
+                        // return item.email;
+                        return item.first_name + ' ' + item.last_name + ' '+ "(" +item.email + ")";
+                    },
+                    limit: 10,
+                    templates: {
+                        suggestion: function (row) {
+
+                            if (sourceType === 'company') {
+                                return `
+                                    <div class="text-left">
+                                        ${row.first_name} ${row.last_name ?? ''}
+                                        <strong>(${row.email})</strong>
+                                    </div>
+                                `;
+                            }
+
+                            return `
+                                <div class="text-left">
+                                    ${row.first_name} ${row.last_name ?? ''}
+                                    <strong>(${row.email})</strong>
+                                </div>
+                            `;
+                        }
+                    }
+                }
+            ).on('typeahead:selected', function (event, suggestion) {
+
+                if (sourceType === 'company') {
+                    $('#host_company_id').val(suggestion.id);
+                    $('#host_member_id').val('');
+                } else {
+                    $('#host_member_id').val(suggestion.id);
+                    $('#host_company_id').val('');
+                }
+
+                $('#typeahead').val(suggestion.email);
+            });
+        }
+
+        $('.host_type_select').on('change', function () {
+            let type = $(this).val();
+
+            // clear fields
+            $('#typeahead').val('');
+            $('#host_member_id').val('');
+            $('#host_company_id').val('');
+
+            initTypeahead(type);
+        }); 
+
+        $(document).ready(function () {
+            initTypeahead('member');
+        });  
+    });
+</script>
+
+
+
 <script>
     document.getElementById('summary').addEventListener('input', function () {
         let text = this.value.trim();
@@ -656,6 +824,7 @@
 
         document.getElementById('wordCount').innerText = words.length;
     });
+    
 </script>
 
 <script>
@@ -664,11 +833,50 @@
 
         $('.step_2').hide();
         $('.step_2_title').hide();
-        $('.next_btn').on('click', function () {
+        // $('.next_btn').on('click', function () {
+        //     $('.step_1_title').hide();
+        //     $('.step_1').hide();
+        //     $('.step_2').show();
+        //     $('.step_2_title').show();
+        // });
+
+        $(document).on('click', '.next_btn', function () {
+
+            let isValid = true;
+
+            $('.step_1 .required-field').each(function () {
+                if ($(this).is(':radio') || $(this).is(':checkbox')) {
+                    let name = $(this).attr('name');
+                    if ($('input[name="'+name+'"]:checked').length === 0) {
+                        isValid = false;
+                    }
+                } else if (!$(this).val()) {
+                    isValid = false;
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            if (!isValid) {
+              //  alert('Please fill all required fields before proceeding.');
+                pop_up_msg('Please fill all required fields before proceeding.', 'error'); 
+
+                return false;
+            }
+
+            // If valid → go to step 2
             $('.step_1_title').hide();
             $('.step_1').hide();
             $('.step_2').show();
             $('.step_2_title').show();
+        });
+
+        $(document).on('click', '.back_btn', function () {
+            $('.step_2_title').hide()
+            $('.step_2').hide();
+            $('.step_1').show();
+            $('.step_1_title').show();
         });
 
         $(document).ready(function () {
@@ -713,9 +921,7 @@
 
         $(".reg_deadline").flatpickr({
             dateFormat: 'd-m-Y',
-        });
-
-        
+        }); 
 
         $(document).ready(function() {
             $('.summernote').summernote({

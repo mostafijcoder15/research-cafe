@@ -8,4 +8,6 @@ class EventAudienceCountry extends Model
 {
     protected $fillable = ['event_id', 'country_id'];
 
+    public $timestamps = false;
+
 }

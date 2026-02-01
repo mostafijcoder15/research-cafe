@@ -14,4 +14,6 @@ class EventSpeaker extends Model
         'country_id'
     ];
 
+    public $timestamps = false;
+
 }

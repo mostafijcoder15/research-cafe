@@ -39,16 +39,18 @@ class Event extends Model
         'admission_amount',
 
         'host_type',
+        'host_member_id',
+        'host_company_id',
         'status',
         'created_by',
     ];
 
     /* ================= Relationships ================= */
 
-    public function host()
-    {
-        return $this->belongsTo(Host::class);
-    }
+    // public function host()
+    // {
+    //     return $this->belongsTo(Host::class);
+    // }
 
     public function learnings()
     {
@@ -90,9 +92,13 @@ class Event extends Model
         return $this->hasMany(EventAudienceCountry::class);
     }
 
-    public function host()
+    public function hostMember()
     {
-        return $this->belongsTo(EventHost::class, 'event_host_id');
+        return $this->belongsTo(ResearchCafe::class, 'host_member_id','id');
+    }
+    public function hostCompany()
+    {
+        return $this->belongsTo(ResearchCafe::class, 'host_company_id', 'id');
     }
 
 }

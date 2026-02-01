@@ -5,6 +5,16 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\ResearchCafe;
 use App\Country;
+use App\Models\Event;
+use App\Models\EventAudience;
+use App\Models\EventAudienceCountry;
+use App\Models\EventHost;
+use App\Models\EventLanguage;
+use App\Models\EventLearning;
+use App\Models\EventRequirement;
+use App\Models\EventSession;
+use App\Models\EventSkill;
+use App\Models\EventSpeaker; 
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -56,6 +66,99 @@ class ResearchCafeAdminController extends Controller
         ];
         return view('research_cafe.create_event', $data);  
     }
+
+    //     use App\Models\Event;
+// use App\Models\EventAudience;
+// use App\Models\EventAudienceCountry;
+// use App\Models\EventHost;
+// use App\Models\EventLanguage;
+// use App\Models\EventLearning;
+// use App\Models\EventRequirement;
+// use App\Models\EventSession;
+// use App\Models\EventSkill;
+// use App\Models\EventSpeaker; 
+
+    public function editEventAdmin($id){ 
+
+        $editEvent = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+        ])->findOrFail($id);
+
+        $languageList = $editEvent->languages->pluck('language')->implode(',') ?? ''; 
+        $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
+        $selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
+        $learningList = $editEvent->learnings->pluck('learning')->toArray();
+
+        
+        $countries = Country::where('status',1)
+            ->orderBy('name','ASC')
+            ->get();
+
+        $data = [
+            'editEvent' => $editEvent,
+            'languageList' => $languageList,
+            'countries' => $countries,
+            'selectedAudiences' => $selectedAudiences,
+            'selectedCountries' => $selectedCountries,
+            'learningList' => $learningList,
+        ];
+        
+        return view('research_cafe.edit_event', $data);
+    }
+
+    // Typeahead Search Member
+    public function searchMember(Request $request){ 
+
+        $search = trim($request->search_terms);
+
+        return ResearchCafe::where('status', 1)
+            ->where(function ($query) use ($search) {
+
+                // First name
+                $query->where('first_name', 'LIKE', "%{$search}%")
+
+                    // Last name
+                    ->orWhere('last_name', 'LIKE', "%{$search}%")
+
+                    // Full name (first + last)
+                    ->orWhereRaw(
+                        "CONCAT(first_name, ' ', last_name) LIKE ?",
+                        ["%{$search}%"]
+                    );
+            })
+            ->select('id', 'first_name', 'last_name', 'email', 'membership_number')  
+            ->get(); 
+    }
+
+    // Typeahead Search Company
+    public function searchCompany(Request $request)
+    {
+        $search = trim($request->search_terms);
+
+        return ResearchCafe::where('status', 1)
+            ->where(function ($query) use ($search) {
+
+                // First name
+                $query->where('first_name', 'LIKE', "%{$search}%")
+
+                    // Last name
+                    ->orWhere('last_name', 'LIKE', "%{$search}%")
+
+                    // Full name (first + last)
+                    ->orWhereRaw(
+                        "CONCAT(first_name, ' ', last_name) LIKE ?",
+                        ["%{$search}%"]
+                    );
+            })
+            ->select('id', 'first_name', 'last_name', 'email', 'membership_number')  
+            ->get(); 
+    }
+
 
     public function researchModeratorAdmin(){ 
         return view('research_cafe.moderator');
@@ -118,11 +221,25 @@ class ResearchCafeAdminController extends Controller
 
     public function researchMyServiceAdmin(){ 
         return view('research_cafe.my_service');
-    }
+    } 
 
     public function researchManageEventAdmin(){ 
-        return view('research_cafe.manage_event');
+
+        $events = Event::where('status', 1)
+            ->orderBy('created_at','DESC')
+            ->paginate(20);
+
+        $page_sl = new PageSL($events);
+
+        $data = [
+            'events'  => $events,
+            'page_sl' => $page_sl,
+        ];
+
+        return view('research_cafe.manage_event', $data);
     }
+
+    
 
     public function researchManageWorkshopAdmin(){ 
         return view('research_cafe.manage_workshop');

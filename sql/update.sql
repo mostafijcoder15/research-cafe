@@ -512,3 +512,9 @@ COLLATE='utf32_general_ci'
 ENGINE=InnoDB
 ;
 
+
+ALTER TABLE `events`
+	ADD COLUMN `host_member_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL AFTER `host_type`,
+	ADD COLUMN `host_company_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL AFTER `host_member_id`,
+	CHANGE COLUMN `created_by` `created_by` BIGINT(20) NULL DEFAULT NULL AFTER `host_company_id`;
+

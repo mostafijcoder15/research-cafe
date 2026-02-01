@@ -177,9 +177,10 @@ Route::group([
         Route::get('my-service',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyServiceAdmin'])
                 ->name('admin-cafe-my-service');
+
         Route::get('manage-event',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageEventAdmin'])
-                ->name('admin-cafe-manage-event');
+                ->name('admin-cafe-manage-event');  
         Route::get('manage-workshop',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageWorkshopAdmin'])
                 ->name('admin-cafe-manage-workshop');
@@ -201,9 +202,23 @@ Route::group([
         Route::get('member-profile/{id}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchMemberProfileAdmin'])
                 ->name('admin-cafe-member-profile');
+        //Event
         Route::get('create-event',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateEventAdmin'])
-                ->name('admin-cafe-create-event');
+                ->name('admin.create-event');
+
+        Route::get('event/edit/{id}',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'editEventAdmin'])
+                ->name('admin.edit-event');
+
+        Route::get('/search-member/{search_terms}', 
+                [App\Http\Controllers\ResearchCafeAdminController::class,'searchMember']);
+
+        Route::get('/search-company/{search_terms}', 
+                [App\Http\Controllers\ResearchCafeAdminController::class,'searchCompany']);
+
+        
+
         Route::get('create-workshop',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateWorkshopAdmin'])
                 ->name('admin-cafe-create-workshop');
