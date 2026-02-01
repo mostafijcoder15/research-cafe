@@ -984,7 +984,7 @@
                             </ul>
                         </li>
                         <li class="{{ request()->is(['admin/my-community', 'admin/my-community-details']) ? 'active' : '' }}"><a href="{{ url('/admin/my-community') }}" class="sub-menu-item">Community</a></li>
-                        <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li>
+                        {{-- <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li> --}}
                     @endif
                 @endif
             </ul><!--end navigation menu-->

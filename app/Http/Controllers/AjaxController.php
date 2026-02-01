@@ -841,11 +841,11 @@ class AjaxController extends Controller
                 // Event format & venue
                 'session_format' => 'required|in:in_person,online',
 
-                'venue_session_link'=> 'nullable|string|max:255',
-                'venue_address'  => 'required_if:session_format,in_person|string|max:255',
-                'venue_city'     => 'required_if:session_format,in_person|string|max:100',
+                'venue_session_link'=> 'nullable|string|',
+                // 'venue_address'  => 'required_if:session_format,in_person|string|max:255',
+                // 'venue_city'     => 'required_if:session_format,in_person|string|max:100',
                 'venue_post_code'=> 'nullable|string|max:20',
-                'venue_country'  => 'required|integer',
+                // 'venue_country'  => 'required|integer',
 
                 // Date & time
                 'start_date' => 'required|date_format:d-m-Y',
@@ -860,18 +860,18 @@ class AjaxController extends Controller
                 // Event properties
                 'level'    => 'required|in:beginner,intermediate,advanced',
                 'capacity' => 'required|integer|min:1',
-                'max_reservation' => 'required|integer|gte:capacity',
+                'max_reservation' => 'required|integer',
 
                 // Language
-                'language'   => 'required|array|min:1',
-                'language.*' => 'string|max:50',
+                //'language'   => 'required|array|min:1',
+                //'language.*' => 'string|max:50',
 
                 // Audience
-                'audience'      => 'required|array|min:1',
-                'audience.*'    => 'integer',
+                //'audience'      => 'required|array|min:1',
+                //'audience.*'    => 'integer',
 
-                'aud_country'   => 'required|array|min:1',
-                'aud_country.*' => 'integer|exists:countries,id',
+               // 'aud_country'   => 'required|array|min:1',
+               // 'aud_country.*' => 'integer|exists:countries,id',
 
                 // Admission
                 'admission_type' => 'required|in:free,paid',
@@ -882,8 +882,8 @@ class AjaxController extends Controller
                 'learning'   => 'required|array|min:1',
                 'learning.*' => 'string|max:255',
 
-                'skills'     => 'required|array|min:1',
-                'skills.*'   => 'string|max:255',
+                //'skills'     => 'required|array|min:1',
+                //'skills.*'   => 'string|max:255',
 
                 // Requirements
                 'requirements'   => 'nullable|array',
@@ -914,8 +914,8 @@ class AjaxController extends Controller
                 'certificate_participation'=> 'nullable|boolean',
 
                 // Host
-                'host_type' => 'required|in:company,member',
-                'ref_id'    => 'required|integer',
+               // 'host_type' => 'required|in:company,member',
+               // 'ref_id'    => 'required|integer',
 
             ], [ 
 
@@ -953,11 +953,11 @@ class AjaxController extends Controller
                 'max_reservation.gte' =>
                     'Maximum reservation must be greater than or equal to capacity.',
 
-                'language.required' => 'Please select at least one language.',
+               // 'language.required' => 'Please select at least one language.',
 
-                'audience.required' => 'Please select at least one audience type.',
+                //'audience.required' => 'Please select at least one audience type.',
 
-                'aud_country.required' => 'Please select at least one audience country.',
+                //'aud_country.required' => 'Please select at least one audience country.',
 
                 'admission_type.required' => 'Please select admission type.',
                 'admission_currency.required_if' =>
@@ -966,7 +966,7 @@ class AjaxController extends Controller
                     'Admission amount is required for paid events.',
 
                 'learning.required' => 'Please add at least one learning outcome.',
-                'skills.required'   => 'Please add at least one skill.',
+                //'skills.required'   => 'Please add at least one skill.',
 
                 'session.required' => 'Please select at least one session year.',
                 'session_time.required' => 'Please provide session time.',
@@ -974,8 +974,8 @@ class AjaxController extends Controller
                 'speakers.name.required' => 'At least one speaker is required.',
                 'speakers.name.*.required' => 'Speaker name is required.',
 
-                'host_type.required' => 'Host type is required.',
-                'ref_id.required' => 'Host reference is required.',
+                //'host_type.required' => 'Host type is required.',
+                //'ref_id.required' => 'Host reference is required.',
 
             ]);
 
@@ -984,7 +984,7 @@ class AjaxController extends Controller
                 return response(['msg'=>$errors[0]], 422);
             }
 
-            $user = auth_user();
+            $user = Auth::guard('admin')->user();
 
             $event = Event::create([
                 'title'        => $req->title,
@@ -1021,12 +1021,13 @@ class AjaxController extends Controller
                 'certificate_participation' => $req->certificate_participation ?? 0,
 
                 'host_type' => $req->host_type,
-                'ref_id'    => $req->ref_id,
+                'host_member_id'  => $req->host_member_id,
+                'host_company_id' => $req->host_company_id,
                 'created_by'=> $user->id,
             ]); 
 
             
-            $languages = array_filter(array_map('trim', explode(',', $req->language))); 
+            $languages = array_filter(array_map('trim', explode(',', $req->language)));  
          
             foreach ($languages as $lang) {
                 EventLanguage::create([
@@ -1045,7 +1046,7 @@ class AjaxController extends Controller
             foreach ($req->aud_country as $country) {
                 EventAudienceCountry::create([
                     'event_id' => $event->id,
-                    'country' => $country,
+                    'country_id' => $country,
                 ]);
             }
 
@@ -1099,9 +1100,7 @@ class AjaxController extends Controller
 
         return response(
                 ['msg'=>'Saved successfully.']
-            );
-
-
+            ); 
         }
     }
 }

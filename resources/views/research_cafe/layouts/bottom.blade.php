@@ -70,7 +70,7 @@
         theme:'sunset',
         text: msg,
         type: type,
-        timeout:1500,
+        timeout:6000,
         callbacks:{
             afterClose: callback
         }

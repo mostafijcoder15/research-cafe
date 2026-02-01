@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class EventLanguage extends Model
 {
+    public $timestamps = false;
     protected $fillable = ['event_id', 'language'];
 
 }
