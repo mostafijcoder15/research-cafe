@@ -59,6 +59,9 @@
     .community .info_box .left .fi{
         color: #50519e;
     }
+    .community .white_box.left.top{
+        min-height: 27.15rem;
+    }
     .community .left .main_title {
         font-size: 1.1rem;
         font-weight: 600;
@@ -131,7 +134,7 @@
         border: none; */
     }
 
-    .community .right .community_boxes {
+    /* .community .right .community_boxes {
         height: 18.5rem;
     }
     .community .right .community_boxes .community_box {
@@ -172,8 +175,44 @@
         font-size: 0.75rem;
     }
     .community .right .community_boxes .community_box .right .line_item .bold {
-        /* font-weight: 500; */
         font-size: .825rem;
+    } */
+    .community .right .research_freelance{
+        position: relative;
+    }
+    .community .right .research_freelance, .community .right .research_intern{
+        padding: 1rem;
+        border-radius: 0.375rem;
+        background: #17a2b81a;
+        min-height: 9rem;
+        background: linear-gradient(180deg, #e5e4f2 0%, #fafafe 100%);
+    }
+    .community .right .research_freelance p, .community .right .research_intern p{
+        font-size: .8rem;
+    }
+    .community .right .research_freelance .exclusive_line{
+        font-size: .8rem;
+    }
+    .community .right .research_freelance .exclusive_line .fi{
+        position: relative;
+        top: .15rem;
+        color: #737578;
+        margin-right: .5rem;
+    }
+    .community .right .soon_bdg {
+        background: #fff;
+        color: #372580;
+        border: 1px solid #58499385;
+        border-radius: 0.25rem;
+        padding: 0.1rem .5rem 0.2rem;
+        font-size: .7rem;
+        font-weight: 600;
+    }
+    .community .right .research_freelance .freelance_logo, .community .right .research_intern .intern_logo{
+        width: 9.35rem;
+    }
+    .community .right .research_freelance .freelance_logo img, .community .right .research_intern .intern_logo img{
+        width: 100%;
     }
 
     .community .left.browse_more{
@@ -226,7 +265,7 @@
                 </div>
                 <div class="row community">
                     <div class="col-md-8">
-                        <div class="white_box left">
+                        <div class="white_box left top">
                             {{-- <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div> --}}
                             <div class="info_box line mb-4 mt-0">
                                 <div class="left">
@@ -295,8 +334,8 @@
                                     <div class="right">
                                         <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">University of Applied Sciences</a>
                                         <div class="line_item">
-                                            <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                            <span class="bold">06</span>
+                                            <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
+                                            <span class="bold">Lankaran, Azerbaijan</span>
                                         </div>
                                     </div>
                                 </div>
@@ -309,7 +348,21 @@
                                 <i class="fi fi-rr-network-user"></i>
                                 My Community
                             </h6>
-                            <div class="community_boxes scroll_bar">
+                            <div class="research_freelance">
+                                <div class="freelance_logo">
+                                    <img src="{{ asset('/web/images/ra-freelance-logo-text.png') }}" class="logo-light-mode" alt="">
+                                </div>
+                                <p class="my-2">We are launching freelance opportunities for qualified professionals seeking part-time or full-time research assignments, available exclusively to Research Café Members.</p>
+                                <span class="soon_bdg">Launching Soon</span>
+                            </div>
+                            <div class="research_intern mt-4">
+                                <div class="intern_logo">
+                                    <img src="{{ asset('/web/images/ra-intern-logo-text.png') }}" class="logo-light-mode" alt="">
+                                </div>
+                                <p class="my-2">3-Month Internships with PhD Mentors — For Research Café Members Only.</p>
+                                <span class="soon_bdg">Coming Soon</span>
+                            </div>
+                            {{-- <div class="community_boxes scroll_bar">
                                 <div class="community_box">
                                     <div class="left">
                                         <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
@@ -346,7 +399,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
 
@@ -376,9 +429,9 @@
                                                 <span class="bold">06 Members</span>
                                             </div>
                                         </div>
+                                        <button type="button" class="btn gen_btn_sm">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm mt-1">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -392,9 +445,9 @@
                                                 <span class="bold">06 Members</span>
                                             </div>
                                         </div>
+                                        <button type="button" class="btn gen_btn_sm">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm mt-1">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -418,9 +471,9 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <button type="button" class="btn gen_btn_sm">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm mt-1">Join</button>
                                 </div>
                             </div>
                         </div>
