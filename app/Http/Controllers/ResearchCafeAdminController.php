@@ -65,18 +65,7 @@ class ResearchCafeAdminController extends Controller
             'countries'=> $countries,
         ];
         return view('research_cafe.create_event', $data);  
-    }
-
-    //     use App\Models\Event;
-// use App\Models\EventAudience;
-// use App\Models\EventAudienceCountry;
-// use App\Models\EventHost;
-// use App\Models\EventLanguage;
-// use App\Models\EventLearning;
-// use App\Models\EventRequirement;
-// use App\Models\EventSession;
-// use App\Models\EventSkill;
-// use App\Models\EventSpeaker; 
+    } 
 
     public function editEventAdmin($id){ 
 
@@ -87,13 +76,21 @@ class ResearchCafeAdminController extends Controller
             'hostMember',
             'hostCompany',
             'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
         ])->findOrFail($id);
 
         $languageList = $editEvent->languages->pluck('language')->implode(',') ?? ''; 
         $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
         $selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
-        $learningList = $editEvent->learnings->pluck('learning')->toArray();
 
+        $learningList = $editEvent->learnings
+            ->pluck('learning', 'id')
+            ->toArray();
+
+        $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? ''; 
         
         $countries = Country::where('status',1)
             ->orderBy('name','ASC')
@@ -106,6 +103,8 @@ class ResearchCafeAdminController extends Controller
             'selectedAudiences' => $selectedAudiences,
             'selectedCountries' => $selectedCountries,
             'learningList' => $learningList,
+            'skillList'    => $skillList,
+             
         ];
         
         return view('research_cafe.edit_event', $data);
