@@ -327,6 +327,7 @@
             </div>
             <form method="POST" action="{{route('ajax-post', ['name'=>'update_event'])}}" class="event_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="id" value="{{ $editEvent->id }}" /> 
                 <div class="step_1">
                     <div class="col-md-12">
                         <div class="white_box total_box">
@@ -659,11 +660,11 @@
                         </div>
                         <div class="row" id="append_learn">
                             @if(!empty($learningList))
-                                @foreach($learningList as $learning)
+                                @foreach($learningList as $key=>$learning)
                                     <div class="learn_div col-md-12">
                                         <div class="row">
                                             <div class="col-md-11 mt-3">
-                                                <input type="text" class="form-control" placeholder="Add learning" name="learning[]" value="{{ $learning }}">
+                                                <input type="text" class="form-control" placeholder="Add learning" name="learning[{{$key}}]" value="{{ $learning }}">
                                             </div>
                                             <div class="col-md-1 mb-2 mt-3">
                                                 <div class="action_btn remove_learn_div mx-auto">
@@ -684,7 +685,7 @@
                                     Skills you'll gain
                                 </h6>
                                 <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, dignissimos.</span>
-                                <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" data-role="tagsinput">
+                                <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" value="{{ old('skills', $skillList ?? '') }}" data-role="tagsinput">
                             </div>
                         </div>
                         <div class="row mt-4">
@@ -704,17 +705,47 @@
                             </div>
                         </div>
                         <!-- Requirements Input Area -->
-                        <div class="row" id="append_requirement"></div>
+                        <div class="row" id="append_requirement">
+
+                            {{-- Existing requirements --}}
+                            @if($editEvent->requirements->count())
+                                @foreach($editEvent->requirements as $req)
+                                    <div class="requirement_div mt-2">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <input
+                                                    type="text"
+                                                    class="form-control req_input"
+                                                    name="requirements[{{ $req->id }}]"
+                                                    value="{{ $req->requirement }}"
+                                                    placeholder="Add Requirement"
+                                                >
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <button type="button" class="btn gen_btn_cl remove_requirement_btn">
+                                                    <i class="fi fi-rr-cross"></i>
+                                                </button>
+
+                                                {{-- track deleted items --}}
+                                                <input type="hidden" name="existing_requirement_ids[]" value="{{ $req->id }}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @endif
+
+                        </div>
+
 
                         <!-- Saved Requirement List -->
-                        {{-- <div class="row mt-3"> --}}
+                        
                         <div class="col-md-12 mt-3">
                             <div class="list_item requirement"></div>
-                        </div>
-                        {{-- </div> --}}
+                        </div> 
 
                         <!-- Hidden inputs (must be inside form) -->
                         <div id="requirement_hidden_inputs"></div>  
+
                     </div>
                     <div class="row mt-4">
                         <div class="col-md-11"> 
@@ -732,7 +763,45 @@
                             </div>                          
                         </div>
                     </div>
-                    <div class="row" id="append_session"></div>
+                    
+                    <div class="row" id="append_session"> 
+                        {{-- Existing sessions (Edit mode) --}}
+                        @if($editEvent->sessions->count())
+                            @foreach($editEvent->sessions as $session)
+                                <div class="session_div col-md-12">
+                                    <input type="hidden" name="session_id[]" value="{{ $session->id }}">
+
+                                    <div class="row">
+                                        <div class="col-md-8 mt-3">
+                                            <input type="text"
+                                                class="form-control"
+                                                name="session[]"
+                                                value="{{ $session->session }}"
+                                                placeholder="Add Session">
+                                        </div>
+
+                                        <div class="col-md-3 mt-3">
+                                            <input type="text"
+                                                class="form-control session_time_picker"
+                                                name="session_time[]"
+                                                value="{{ $session->session_time }}"
+                                                placeholder="Set time">
+                                            <span class="session_time">minutes</span>
+                                        </div>
+
+                                        <div class="col-md-1 mb-2 mt-3">
+                                            <div class="action_btn remove_session_div mx-auto">
+                                                <a href="javascript:void(0)">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif 
+                    </div>
+
                     <div class="row mt-4">
                         <div class="col-md-11"> 
                             <h6 class="white_box_title mb-0">
@@ -749,14 +818,46 @@
                             </div>                          
                         </div>
                     </div>
-                    <div class="row" id="append_speaker"></div>
+                    <div class="row" id="append_speaker">
+                        @if($editEvent->speakers->count())
+                            @foreach($editEvent->speakers as $speaker)
+                                <div class="speaker_div mt-3 edit_mode">
+                                    <input type="hidden" name="speaker_id[]" value="{{ $speaker->id }}">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <input type="text" class="form-control" name="speaker_name" placeholder="Speaker Name" value="{{ $speaker->name }}">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <input type="text" class="form-control speaker_designation" placeholder="Speaker Designation" value="{{ $speaker->designation }}">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <input type="text" class="form-control speaker_university" placeholder="Speaker University" value="{{ $speaker->university }}">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <select class="form-control speaker_country">
+                                                <option value="">Select Country</option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{ $country->id }}" {{ $speaker->country_id == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12 text-end">
+                                            <button type="button" class="btn gen_btn_cl cancel_speaker">
+                                                <i class="fi fi-rr-cross"></i>
+                                            </button> 
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif 
+                    </div>
 
                     <div class="col-md-12 mt-3">
                         <div class="list_item speaker_list"></div>
                     </div>
                     <div class="col-md-12 text-end mt-4">
                         <button type="button" class="btn gen_btn_cl back_btn">Back</button>
-                        <button class="btn gen_btn next_btn">Save</button>
+                        <button class="btn gen_btn next_btn">Update</button>
                     </div>  
                 </div>  
            </form>  
@@ -1061,7 +1162,7 @@
 
         // Add new Requrement 
         $('.add_requirement_btn').on('click', function () {
-            $('#append_requirement').append(`
+            $('#append_requirement').prepend(`
                 <div class="requirement_div mt-2">
                     <div class="row">
                         <div class="col-md-10">
@@ -1096,9 +1197,11 @@
                 return;
             }
 
+            let uid = Date.now(); // unique id 
+
             // Show in list
             $('.list_item.requirement').append(`
-                <div class="item">
+                <div class="item" data-id="${uid}">
                     <table class="table mb-0">
                         <tr>
                             <td class="req_text">${value}</td>
@@ -1120,31 +1223,36 @@
 
             // Hidden input for backend
             $('#requirement_hidden_inputs').append(`
-                <input type="hidden" name="requirements[]" value="${value}">
+                <input type="hidden" name="requirements[]" data-id="${uid}" value="${value}">
             `);
 
             wrapper.remove();
-        });
+        }); 
 
         $(document).on('click', '.delete_requirement', function () {
 
             let item = $(this).closest('.item');
-            let text = item.find('.req_text').text().trim();
+            let id = item.data('id');
 
-            // Remove hidden input
-            $('#requirement_hidden_inputs input').filter(function () {
-                return $(this).val() === text;
-            }).remove();
-
+            $('#requirement_hidden_inputs input[data-id="' + id + '"]').remove();
             item.remove();
         });
 
+
         $(document).on('click', '.edit_requirement', function () {
+
             let item = $(this).closest('.item');
+            let id   = item.data('id');
             let text = item.find('.req_text').text().trim();
 
-            $('#append_requirement').html(`
-                <div class="requirement_div mt-2 edit_mode">
+            // remove old edit box if exists
+            $('.edit_mode').remove();
+            $('.item').show();
+
+            item.hide();
+
+            $('#append_requirement').append(`
+                <div class="requirement_div mt-2 edit_mode" data-id="${id}">
                     <div class="row">
                         <div class="col-md-10">
                             <input type="text" class="form-control req_input" value="${text}">
@@ -1160,39 +1268,40 @@
                     </div>
                 </div>
             `);
-
-            // store old value
-            $('#append_requirement').data('old', text);
-            $('#append_requirement').data('item', item);
-        });
-
+        }); 
+         
 
         $(document).on('click', '.update_requirement', function () {
-            let wrapper = $('#append_requirement');
-            let newVal = wrapper.find('.req_input').val().trim();
-            let oldVal = wrapper.data('old');
-            let item = wrapper.data('item');
+
+            let editBox = $(this).closest('.edit_mode');
+            let id      = editBox.data('id');
+            let newVal  = editBox.find('.req_input').val().trim();
 
             if (newVal === '') {
                 alert('Requirement cannot be empty');
                 return;
             }
 
-            // Update list text
-            item.find('.req_text').text(newVal);
+            // update list text
+            $('.item[data-id="' + id + '"] .req_text').text(newVal);
+            $('.item[data-id="' + id + '"]').show();
 
-            // Update hidden input
-            $('#requirement_hidden_inputs input').filter(function () {
-                return $(this).val() === oldVal;
-            }).val(newVal);
+            // update hidden input
+            $('#requirement_hidden_inputs input[data-id="' + id + '"]').val(newVal);
 
-            wrapper.html('');
+            editBox.remove();
         });
+ 
 
         $(document).on('click', '.cancel_edit', function () {
-            let wrapper = $('#append_requirement');
-            wrapper.html('');  
+
+            let editBox = $(this).closest('.edit_mode');
+            let id = editBox.data('id');
+
+            $('.item[data-id="' + id + '"]').show();
+            editBox.remove();
         });
+
 
         // End new Requrement 
 
@@ -1251,13 +1360,18 @@
 
         const countries = @json($countries); // Laravel JSON countries
 
-        // Add Speaker
-        $('.add_speaker_btn').on('click', function () {
-            showSpeakerForm(); // function defined below
+       
+
+        $('.add_speaker_btn').on('click', function () { 
+
+            showSpeakerForm(); // new add form
         });
 
-        // Show speaker form
+
+         
+
         function showSpeakerForm(data = null, itemDiv = null) {
+
             let countryOptions = `<option value="" disabled>Select one</option>`;
             countries.forEach(c => {
                 const selected = data && data.country_id == c.id ? 'selected' : '';
@@ -1291,15 +1405,92 @@
                 </div>
             `;
 
-            if(itemDiv){
-                itemDiv.replaceWith(html); // edit mode
+            
+            const formDiv = $(html);
+
+            if (itemDiv) {
+                // EDIT mode → insert form **after clicked item**
+                formDiv.insertAfter(itemDiv);
+                formDiv.data('oldItem', itemDiv); // store original item for cancel
+                itemDiv.hide();
             } else {
-                $('#append_speaker').html(html); // new add
+                // ADD mode → prepend at top
+                $('#append_speaker').prepend(formDiv);
             }
+
+            // 👉 ADD MODE
+            // if(!itemDiv){
+            //     $('#append_speaker').prepend(html);
+            //     return;
+            // }
+
+            // // 👉 EDIT MODE
+            // itemDiv.hide();
+            // $('#append_speaker').append(html);
+            // $('#append_speaker .speaker_div.edit_mode:last').data('edit-item', itemDiv);
         }
 
+
             // Save Speaker
+        // $(document).on('click', '.save_speaker', function () {
+        //     const div = $(this).closest('.speaker_div');
+        //     const name = div.find('.speaker_name').val();
+        //     const designation = div.find('.speaker_designation').val();
+        //     const university = div.find('.speaker_university').val();
+        //     const countryId = div.find('.speaker_country').val();
+        //     const countryText = div.find('.speaker_country option:selected').text();
+
+        //     if(!name || !designation || !university || !countryId){
+        //         alert('All fields are required');
+        //         return;
+        //     }
+
+        //     // If editing, remove old hidden inputs
+        //     const existingItem = div.data('edit-item');
+        //     if(existingItem){
+        //         existingItem.remove();
+        //     }
+
+        //     // Append new speaker to list
+        //     const html = `
+        //         <div class="item speaker_item" data-country="${countryId}">
+        //             <table class="table mb-0">
+        //                 <tbody>
+        //                     <tr>
+        //                         <td>${name}</td>
+        //                         <td>${designation}</td>
+        //                         <td>${university}</td>
+        //                         <td>${countryText}</td>
+        //                         <td>
+        //                             <div class="dropdown action_btn custom_drop ms-auto">
+        //                                 <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+        //                                     <i class="fi fi-rr-menu-dots-vertical"></i>
+        //                                 </a>
+        //                                 <ul class="dropdown-menu">
+        //                                     <li><a class="dropdown-item edit_speaker_btn" href="javascript:void(0)">Edit</a></li>
+        //                                     <li><a class="dropdown-item delete_speaker_btn" href="javascript:void(0)">Delete</a></li>
+        //                                 </ul>
+        //                             </div>
+        //                         </td>
+        //                     </tr>
+        //                 </tbody>
+        //             </table>
+
+        //             <!-- hidden inputs -->
+        //             <input type="hidden" name="speakers[name][]" value="${name}">
+        //             <input type="hidden" name="speakers[designation][]" value="${designation}">
+        //             <input type="hidden" name="speakers[university][]" value="${university}">
+        //             <input type="hidden" name="speakers[country_id][]" value="${countryId}">
+        //         </div>
+        //     `;
+
+        //     const newItem = $(html);
+        //     $('.speaker_list').append(newItem);
+        //         div.remove(); // remove form after save
+        // });
+
         $(document).on('click', '.save_speaker', function () {
+
             const div = $(this).closest('.speaker_div');
             const name = div.find('.speaker_name').val();
             const designation = div.find('.speaker_designation').val();
@@ -1312,38 +1503,47 @@
                 return;
             }
 
-            // If editing, remove old hidden inputs
-            const existingItem = div.data('edit-item');
-            if(existingItem){
-                existingItem.remove();
+            const editItem = div.data('edit-item'); 
+            
+            if(editItem){
+                editItem.find('td:eq(0)').text(name);
+                editItem.find('td:eq(1)').text(designation);
+                editItem.find('td:eq(2)').text(university);
+                editItem.find('td:eq(3)').text(countryText);
+
+                editItem.find('input[name="speakers[name][]"]').val(name);
+                editItem.find('input[name="speakers[designation][]"]').val(designation);
+                editItem.find('input[name="speakers[university][]"]').val(university);
+                editItem.find('input[name="speakers[country_id][]"]').val(countryId);
+
+                editItem.show();
+                div.remove();
+                return;
             }
 
-            // Append new speaker to list
+            // 🆕 ADD MODE
             const html = `
-                <div class="item speaker_item" data-country="${countryId}">
+                <div class="item speaker_item">
                     <table class="table mb-0">
-                        <tbody>
-                            <tr>
-                                <td>${name}</td>
-                                <td>${designation}</td>
-                                <td>${university}</td>
-                                <td>${countryText}</td>
-                                <td>
-                                    <div class="dropdown action_btn custom_drop ms-auto">
-                                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
-                                            <i class="fi fi-rr-menu-dots-vertical"></i>
-                                        </a>
-                                        <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item edit_speaker_btn" href="javascript:void(0)">Edit</a></li>
-                                            <li><a class="dropdown-item delete_speaker_btn" href="javascript:void(0)">Delete</a></li>
-                                        </ul>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tr>
+                            <td>${name}</td>
+                            <td>${designation}</td>
+                            <td>${university}</td>
+                            <td>${countryText}</td>
+                            <td>
+                                <div class="dropdown action_btn custom_drop ms-auto">
+                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fi fi-rr-menu-dots-vertical"></i>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item edit_speaker_btn">Edit</a></li>
+                                        <li><a class="dropdown-item delete_speaker_btn">Delete</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
                     </table>
 
-                    <!-- hidden inputs -->
                     <input type="hidden" name="speakers[name][]" value="${name}">
                     <input type="hidden" name="speakers[designation][]" value="${designation}">
                     <input type="hidden" name="speakers[university][]" value="${university}">
@@ -1351,10 +1551,10 @@
                 </div>
             `;
 
-            const newItem = $(html);
-            $('.speaker_list').append(newItem);
-                div.remove(); // remove form after save
+            $('.speaker_list').append(html);
+            div.remove();
         });
+
 
         // Cancel Speaker
         $(document).on('click', '.cancel_speaker', function () {
@@ -1364,6 +1564,26 @@
          
 
         // Edit Speaker
+        // $(document).on('click', '.edit_speaker_btn', function () {
+
+        //     const itemDiv = $(this).closest('.item');
+
+        //     const data = {
+        //         name: itemDiv.find('input[name="speakers[name][]"]').val(),
+        //         designation: itemDiv.find('input[name="speakers[designation][]"]').val(),
+        //         university: itemDiv.find('input[name="speakers[university][]"]').val(),
+        //         country_id: itemDiv.find('input[name="speakers[country_id][]"]').val(),
+        //     };
+
+            
+        //     // Show form in place of this item
+        //     showSpeakerForm(data, itemDiv);
+
+        //     // Save old item inside the form div AFTER replacing
+        //     const formDiv = $('.speaker_div.edit_mode');
+        //     formDiv.data('oldItem', itemDiv); // store jQuery object of original
+        // }); 
+
         $(document).on('click', '.edit_speaker_btn', function () {
 
             const itemDiv = $(this).closest('.item');
@@ -1375,23 +1595,23 @@
                 country_id: itemDiv.find('input[name="speakers[country_id][]"]').val(),
             };
 
-            
-            // Show form in place of this item
-            showSpeakerForm(data, itemDiv);
+            itemDiv.hide();
 
-            // Save old item inside the form div AFTER replacing
-            const formDiv = $('.speaker_div.edit_mode');
-            formDiv.data('oldItem', itemDiv); // store jQuery object of original
-        }); 
+            showSpeakerForm(data, itemDiv);
+        });
+
 
 
         $(document).on('click', '.update_cancel_speaker', function () {
-            const formDiv = $(this).closest('.speaker_div.edit_mode');
+             const formDiv = $(this).closest('.speaker_div.edit_mode');
 
-            const oldItem = formDiv.data('oldItem'); // retrieve original item
-            if(oldItem){
-                formDiv.replaceWith(oldItem); // put back old HTML
+            const oldItem = formDiv.data('oldItem');
+
+            if (oldItem) {
+                oldItem.show(); // restore the original item in list
             }
+
+            formDiv.remove(); // remove add/edit form
         });
 
 
