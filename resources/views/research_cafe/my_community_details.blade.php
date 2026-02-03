@@ -57,6 +57,12 @@
         font-weight: 500;
         font-size: .825rem;
     }
+    .community .left .line_item.days_left {
+        background: bisque;
+        font-weight: 500;
+        font-size: .8rem;
+        color: inherit;
+    }
     .community .left .post_box{
         background: #fff;
         padding: 1.5rem;
@@ -328,7 +334,7 @@
                                     </div> --}}
                                     <div class="col-md-8">
                                         <div class="line_item_box">
-                                            <div class="line_item pb-0">
+                                            <div class="line_item pb-0 simpl_bdg days_left">
                                                 <i class="fi fi-rr-calendar-exclamation" data-tooltip="Deadline"></i>
                                                 <span class="bold">10 Days left</span>
                                             </div>
@@ -390,7 +396,7 @@
                                     </div> --}}
                                     <div class="col-md-8">
                                         <div class="line_item_box">
-                                            <div class="line_item pb-0">
+                                            <div class="line_item pb-0 simpl_bdg days_left">
                                                 <i class="fi fi-rr-calendar-exclamation" data-tooltip="Deadline"></i>
                                                 <span class="bold">10 Days left</span>
                                             </div>

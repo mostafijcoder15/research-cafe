@@ -60,7 +60,7 @@
         color: #50519e;
     }
     .community .white_box.left.top{
-        min-height: 27.15rem;
+        min-height: 24.35rem;
     }
     .community .left .main_title {
         font-size: 1.1rem;
@@ -244,6 +244,21 @@
         font-size: .85rem;
         color: #737578;
     }
+    .community .left.browse_more .community_item .community_item_flex .gen_btn_sm{
+        float: right;
+    }
+    .community .left.browse_more .text_btn{
+        font-weight: 600;
+        color: #50519e;
+        font-size: .9rem;
+    }
+    .community .left.browse_more .text_btn:hover{
+        color: #f57629;
+    }
+    .community .left.browse_more .text_btn .fi{
+        position: relative;
+        top: .2rem;
+    }
 
 </style>
 @endpush
@@ -260,7 +275,7 @@
                         <h6 class="page_title mb-2">
                             Research Café Communities
                         </h6>
-                        <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt nihil quisquam illum fugiat sit adipisci, aperiam dolore consectetur libero voluptates recusandae maiores delectus ullam quas autem perspiciatis unde eveniet omnis quam, ipsam saepe itaque neque!</p>
+                        <p class="mb-0">Research Café Communities bring people together to learn and strengthen research skills. Members share knowledge, practice together, and support one another’s growth. It’s a space for curiosity, collaboration, and collective learning.</p>
                     </div>
                 </div>
                 <div class="row community">
@@ -273,9 +288,9 @@
                                 </div>
                                 <div class="right">
                                     <h6 class="white_box_title mb-1">
-                                        Join our community in your country
+                                        Our community in your country
                                     </h6>
-                                    <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro corrupti culpa eaque incidunt officia ipsa.</p>
+                                    <p class="mb-0">Join members in your country who are learning, sharing, and growing their research skills together.</p>
                                 </div>
                             </div>
                             {{-- <h6 class="white_box_title mb-0">
@@ -308,7 +323,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <button type="button" class="btn gen_btn_sm ms-1">Join</button>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                             </div>
                             <div class="info_box line mb-4 mt-4">
@@ -319,7 +334,7 @@
                                     <h6 class="white_box_title mb-1">
                                         We're already on your campus - Join us!
                                     </h6>
-                                    <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro corrupti culpa eaque incidunt officia ipsa.</p>
+                                    <p class="mb-0">Learn research skills, meet like-minded students, and grow together — right here on your campus.</p>
                                 </div>
                             </div>
                             {{-- <h6 class="white_box_title mt-4">
@@ -338,16 +353,13 @@
                                             <span class="bold">Lankaran, Azerbaijan</span>
                                         </div>
                                     </div>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="white_box right">
-                            <h6 class="white_box_title mb-4">
-                                <i class="fi fi-rr-network-user"></i>
-                                My Community
-                            </h6>
                             <div class="research_freelance">
                                 <div class="freelance_logo">
                                     <img src="{{ asset('/web/images/ra-freelance-logo-text.png') }}" class="logo-light-mode" alt="">
@@ -405,15 +417,25 @@
 
                     <div class="col-md-12 mt-4">
                         <div class="white_box left browse_more">
-                            <div class="info_box line mb-4 mt-0">
-                                <div class="left">
-                                    <i class="fi fi-rr-globe-user"></i>
+                            <div class="row">
+                                <div class="col-md-9">
+                                    <div class="info_box line mb-4 mt-0">
+                                        <div class="left">
+                                            <i class="fi fi-rr-globe-user"></i>
+                                        </div>
+                                        <div class="right">
+                                            <h6 class="white_box_title mb-1">
+                                                Browse other community
+                                            </h6>
+                                            <p class="mb-0">Browse other Research Café communities to learn, practice, and advance your research skills.</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="right">
-                                    <h6 class="white_box_title mb-1">
-                                        Browse other community
-                                    </h6>
-                                    <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro corrupti culpa eaque incidunt officia ipsa.</p>
+                                <div class="col-md-3 text-end">
+                                    <a href="javascript:void()" type="button" class="text_btn mb-3">
+                                        View More
+                                        <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                    </a>
                                 </div>
                             </div>
                             <div class="community_item">
@@ -429,9 +451,9 @@
                                                 <span class="bold">06 Members</span>
                                             </div>
                                         </div>
-                                        <button type="button" class="btn gen_btn_sm">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -445,9 +467,9 @@
                                                 <span class="bold">06 Members</span>
                                             </div>
                                         </div>
-                                        <button type="button" class="btn gen_btn_sm">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -471,9 +493,57 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <button type="button" class="btn gen_btn_sm">Join</button>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                </div>
+                                <div class="community_item_flex">
+                                    <div class="community_flex">
+                                        <div class="left">
+                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="right">
+                                            <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Research Café - UK Community</a>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-user"></i>
+                                                <span class="bold">06 Members</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                </div>
+                                <div class="community_item_flex">
+                                    <div class="community_flex">
+                                        <div class="left">
+                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="right">
+                                            <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Research Café - UK Community</a>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-user"></i>
+                                                <span class="bold">06 Members</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                </div>
+                                <div class="community_item_flex">
+                                    <div class="community_flex">
+                                        <div class="left">
+                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="right">
+                                            <a href="{{ url('my-community-details') }}" class="name d-block hov_clr">Research Café - UK Community</a>
+                                            <div class="line_item">
+                                                <i class="fi fi-rr-user"></i>
+                                                <span class="bold">06 Members</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                             </div>
                         </div>
