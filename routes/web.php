@@ -180,7 +180,7 @@ Route::group([
 
         Route::get('manage-event',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageEventAdmin'])
-                ->name('admin-cafe-manage-event');  
+                ->name('admin.manage-event');  
         Route::get('manage-workshop',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageWorkshopAdmin'])
                 ->name('admin-cafe-manage-workshop');
@@ -225,7 +225,7 @@ Route::group([
         Route::get('create-course',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateCourseAdmin'])
                 ->name('admin-cafe-create-course');
-        Route::get('manage-event-details',
+        Route::get('manage-event-details/{id}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageEventDetailsAdmin'])
                 ->name('admin-cafe-manage-event-details');
         Route::get('my-community',

@@ -166,10 +166,10 @@
                     <span class="simpl_bdg type_bdg">Event</span>
                     <div class="row">
                         <div class="col-md-8">
-                            <a href="{{ url('event-details-new') }}" class="main_title d-block hov_clr">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</a>
-                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</p>
+                            <a href="{{ url('event-details-new') }}" class="main_title d-block hov_clr">{{ $eventDetails->title }}</a>
+                            <p class="mb-0">{{ $eventDetails->summary }}</p>
                             <div class="light_text mt-3">Event Details</div>
-                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt nihil aliquam deserunt ut dolore quidem id est neque, voluptatum maiores amet facilis repellendus totam porro eius architecto ea eveniet libero veniam quaerat nostrum cumque error doloremque repellat. Quod veniam optio corrupti, voluptate molestias facere, recusandae veritatis obcaecati laboriosam, dolore ipsum!</p>
+                            <p class="mb-0">{!! $eventDetails->description !!}</p>
                         </div>
                         <div class="col-md-4 speaker">
                             <div class="right_info">
@@ -181,55 +181,148 @@
                                     </div>
                                     <div class="right">
                                         <span class="light_text">Event By </span>
-                                        <span class="bold_text d-block">Research Admission</span>
+                                        <span class="bold_text d-block">
+                                            @if(!empty($eventDetails->host_member_id))
+                                                {{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}
+                                            @elseif(!empty($eventDetails->host_company_id))
+                                                {{ $eventDetails->hostCompany->first_name ?? '' }} {{ $eventDetails->hostCompany->last_name ?? '' }}
+                                            @endif 
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-calendar"></i>
-                                    Date: <span class="bold">13 Dec 2025</span>
+                                    Date: <span class="bold">
+                                        {{-- 13 Dec 2025 --}}
+                                        {{ $eventDetails->start_date ?  date('d M Y', strtotime($eventDetails->start_date)) : ''}}
+                                    </span>
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-clock"></i>
-                                    Time: <span class="bold">4:45 PM</span>
+                                    Time: <span class="bold">
+                                        {{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}
+                                    </span>
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format: <span class="bold">Online</span>
+                                    Session Format: 
+                                    @if($eventDetails->session_format == 'online')
+                                        <span class="bold">Online</span>
+                                    @endif
+                                    @if($eventDetails->session_format == 'in_person')
+                                        <span class="bold">In Person</span> 
+                                    @endif 
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-fee-receipt"></i>
-                                    Admission Fees: <span class="bold">£50</span>
+                                    Admission Fees: 
+                                    <span class="bold">
+                                        {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }}
+
+                                    </span>
                                 </div>
                                 <div class="item">
+                                     @php 
+                                        // $date_time = $event->start_date . ' ' . $event->start_time;
+
+                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
+
+                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                        $now = \Carbon\Carbon::now();
+
+                                        $daysRemaining  = $now->diffInDays($deadline, false);
+                                    @endphp 
+                                    
                                     <i class="fi fi-rr-calendar-exclamation"></i>
-                                    Deadline: <span class="bold">10 Days left</span>
+                                    Deadline: 
+                                    @if($deadline->isFuture())
+                                        <span class="bold">
+                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                        </span>
+                                    @elseif($deadline->isToday())
+                                        <span class="bold">Deadline is today</span>
+                                    @else
+                                        <span class="bold">Registration closed</span>
+                                    @endif
+                                    {{-- <span class="bold">10 Days left</span> --}}
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-duration-alt"></i>
-                                    Session Duration: <span class="bold">60 minutes</span>
+                                    Session Duration:
+                                    @php
+                                        $start = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
+                                        $end = \Carbon\Carbon::parse($eventDetails->end_date.' '.$eventDetails->end_time);
+                                        $now = \Carbon\Carbon::now();
+                                    @endphp
+
+                                    @if($now->greaterThan($end))
+                                        Event ended
+                                    @else
+                                        @php
+                                            $totalMinutes = $start->diffInMinutes($end);
+                                            $hours = intdiv($totalMinutes, 60);
+                                            $minutes = $totalMinutes % 60;
+                                        @endphp 
+                                        <span class="bold"> 
+                                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
+                                        </span> 
+                                    @endif 
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="row mt-3 bottom_row">
-                        <div class="col-md-4">
-                            <span class="icon_line d-block mb-1">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Language:</span> English, Bangla
-                            </span>
+                        <div class="col-md-4"> 
+                            @if($eventDetails->languages && $eventDetails->languages->count())
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Language:</span>
+                                    {{ $eventDetails->languages->pluck('language')->implode(', ') }}
+                                </span>
+                            @endif
                             <span class="icon_line d-block">
                                 <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Suitable for:</span> PhD Applicant
+                                <span>Suitable for:</span> 
+                               @php
+                                    $audienceList = [
+                                        1 => 'Student',
+                                        2 => 'PhD Applicant',
+                                        3 => 'PhD Candidate',
+                                        4 => 'Post Doctoral Researcher',
+                                        5 => 'Academic Faculty',
+                                        6 => 'Research Professional',
+                                    ];
+                                @endphp
+
+                                {{ 
+                                    $eventDetails->audiences
+                                        ->pluck('audience')
+                                        ->map(fn ($id) => $audienceList[$id] ?? '')
+                                        ->implode(', ')
+                                }}
+ 
                             </span>
                         </div>
                         <div class="col-md-4">
                             <span class="icon_line d-block mb-1">
                                 <i class="fi fi-rr-shield-trust me-1"></i>
-                                Certificate after completion
+                                @if($eventDetails->certificate_completion == 1)
+                                   {{ 'Certificate of Completion' }}
+                                @endif
+                                 @if($eventDetails->certificate_participation == 1)
+                                   {{ 'Certificate of Participation' }}
+                                @endif
                             </span>
                             <span class="icon_line d-block">
                                 <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Level:</span> Beginner
+                                <span>Level:</span> 
+                                @if($eventDetails->level == 'beginner')
+                                    Beginner
+                                @elseif($eventDetails->level == 'intermediate')
+                                    Intermediate
+                                @elseif($eventDetails->level == 'advanced')
+                                    Advanced
+                                @endif
                             </span>
                         </div>
                         <div class="col-md-4">

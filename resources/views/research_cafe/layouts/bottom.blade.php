@@ -19,6 +19,7 @@
 <script src="{{asset('web/css/sweetalert/sweetalert.min.js')}}"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="{{asset('web/js/app.js')}}"></script><!--Note: All important javascript like page loader, menu, sticky menu, menu-toggler, one page menu etc. -->
+<script src="{{asset('web/css/sweetalert/sweetalert.min.js')}}"></script>
 <script>
     document.querySelectorAll('.tagline .dropdown-toggle').forEach(function(drop){
         drop.removeAttribute('data-bs-toggle');

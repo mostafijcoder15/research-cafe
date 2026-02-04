@@ -223,8 +223,9 @@ class ResearchCafeAdminController extends Controller
     } 
 
     public function researchManageEventAdmin(){ 
-
+        $adminUser = Auth::guard('admin')->user();
         $events = Event::where('status', 1)
+            ->where('create_type', 1)
             ->orderBy('created_at','DESC')
             ->paginate(20);
 
@@ -233,6 +234,7 @@ class ResearchCafeAdminController extends Controller
         $data = [
             'events'  => $events,
             'page_sl' => $page_sl,
+            'adminUser' => $adminUser,
         ];
 
         return view('research_cafe.manage_event', $data);
@@ -264,8 +266,21 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.create_course'); 
     }
 
-    public function researchManageEventDetailsAdmin(){ 
-        return view('research_cafe.manage_event_details'); 
+    public function researchManageEventDetailsAdmin($id){
+        $adminUser = Auth::guard('admin')->user();
+        $eventDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+        return view('research_cafe.manage_event_details', compact('eventDetails','adminUser')); 
     }
 
     public function researchMyCommunityAdmin(){ 
