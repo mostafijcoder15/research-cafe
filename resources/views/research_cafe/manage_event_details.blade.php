@@ -145,6 +145,13 @@
      .details_page .details_top .bottom_row .col-md-4{
         align-self: center;
      }
+
+     .details_page .create_member_box {
+        background: #f3f2f9;
+        padding: 1rem;
+        border-radius: .375rem;
+        margin-bottom: 1.5rem;
+    }
     
 </style>
 @endpush
@@ -340,17 +347,42 @@
                 </div>
             </div>
 
-            <div class="col-md-10 mt-4">
-                <h6 class="page_title">
-                    <i class="fi fi-rr-membership"></i>
-                    Registered Members List (2)
-                </h6>
-            </div>
-            <div class="col-md-2 mt-4 text-end">
-                <a href="javascript:void()" type="button" class="btn gen_btn">Add New</a>
-            </div>
             <div class="col-md-12">
                 <div class="white_box">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <h6 class="page_title">
+                                <i class="fi fi-rr-membership"></i>
+                                Registered Members List (2)
+                            </h6>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <a href="javascript:void()" type="button" class="btn gen_btn create_member">Add New</a>
+                        </div>
+                    </div>
+                    <div class="create_member_box">
+                        <div class="row">
+                            <div class="col-md-10 pe-0">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" placeholder="Membership Number">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" placeholder="Member Name">
+                                    </div>
+                                    <div class="col-md-6 pe-0">
+                                        <input type="text" class="form-control" placeholder="Comment">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 text-end ps-0">
+                                <button type="button" class="btn gen_btn_cl create_member_box_close">
+                                    <i class="fi fi-rr-cross"></i>
+                                </button>
+                                <button type="button" class="btn gen_btn">Save</button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="radius_tbl_box">
                         <table class="table line_tbl">
                             <thead>
@@ -425,3 +457,17 @@
     </div>
 </div>
 @endsection
+
+@push('js')
+<script>
+    $(document).ready(function () {
+        $(".create_member_box").hide();
+        $(".create_member").click(function () {
+            $(".create_member_box").slideToggle(300);
+        });
+        $(".create_member_box_close").click(function () {
+            $(".create_member_box").slideUp(300);
+        });
+    });
+</script>
+@endpush
