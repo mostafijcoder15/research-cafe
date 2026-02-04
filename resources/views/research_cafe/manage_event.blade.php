@@ -54,11 +54,15 @@
                                         <tr>
                                             <td class="text-center">{{ $page_sl->sl($key)}}</td>
                                             <td>
-                                                <a href="{{ url('manage-event-details') }}" class="bold_text hov_clr d-block">{{ $event->title }}</a>
-                                                <span class="light_text">
-                                                    <i class="fi fi-rr-land-layer-location"></i> 
-                                                    Dhaka, Bangladesh
-                                                </span> <br>
+                                                <a href="{{ url('admin/manage-event-details/'.$event->id) }}" class="bold_text hov_clr d-block">{{ $event->title }}</a>
+                                                @if($event->venue_city != '' && $event->venue_country != '')
+                                                    <span class="light_text">
+                                                        <i class="fi fi-rr-land-layer-location"></i> 
+                                                        {{ $event->venue_city }}, {{ optional($event->venueCountry)->name ?? '' }}
+                                                    </span>
+                                                    <br>
+                                                @endif
+                                                
                                                 @if($event->session_format == 'online')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-video-camera-alt"></i>
@@ -80,9 +84,31 @@
                                                  @endif
                                             </td>
                                             <td>
-                                                13 Dec 2025, 4:45 PM
+                                               @php 
+                                                    $date_time = $event->start_date . ' ' . $event->start_time;
+
+                                                    $deadlineDateTime = $event->registration_deadline . ' ' . $event->registration_deadline_time;
+
+                                                    $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                                    $now = \Carbon\Carbon::now();
+
+                                                    $daysRemaining  = $now->diffInDays($deadline, false);
+                                                @endphp
+
+                                                {{ utc_to_ltz($date_time, 'd M Y, g:i A', local_tz($adminUser)) }}
+
                                                 <br>
-                                                <span class="text-warning">7 days left</span>
+
+                                                @if($deadline->isFuture())
+                                                    <span class="text-warning">
+                                                        {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                                    </span>
+                                                @elseif($deadline->isToday())
+                                                    <span class="text-info">Deadline is today</span>
+                                                @else
+                                                    <span class="text-danger">Registration closed</span>
+                                                @endif
+
                                             </td>
                                             <td>
                                                 {{ $event->host_type == 'member' ? 'Member' : 'Company'}}
@@ -105,7 +131,7 @@
                                                     </a>
                                                     <ul class="dropdown-menu">
                                                         <li><a href="{{ url('/admin/event/edit/'.$event->id)}}" class="dropdown-item">Edit</a></li>
-                                                        <li><a class="dropdown-item">Delete</a></li>
+                                                        <li><a class="dropdown-item delete_event" data-id="{{$event->id}}">Delete</a></li>
                                                     </ul>
                                                 </div>
                                             </td>
@@ -126,3 +152,38 @@
     </div>
 </div>
 @endsection
+ 
+@push('js')
+ <script>
+    $(function(){ 
+        
+        $('.delete_event').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!", 
+            }, function(isConfirm){ 
+                if(isConfirm){
+                    $.post("{{ route('ajax-post', ['name'=>'delete_event']) }}",form_data
+                    ).done(function(res){ 
+                        pop_up_msg(res.msg);
+                        window.location.reload(); 
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            }); 
+        });
+    });
+ </script>
+@endpush

@@ -325,8 +325,9 @@
                     Event Create
                 </h6>
             </div>
-            <form method="POST" action="{{route('ajax-post', ['name'=>'create_event'])}}" class="event_form">
+            <form method="POST" action="{{route('ajax-post', ['name'=>'create_event'])}}" data-redirect="{{route('admin.manage-event')}}" class="event_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="create_type" value="1" /> <!--1 = event-->
                 <div class="step_1">
                     <div class="col-md-12">
                         <div class="white_box total_box">
@@ -1329,7 +1330,8 @@
             event.preventDefault();
             var self = $(this);
             ajax_form(self, function(self){
-               window.location.reload();
+               //window.location.reload();
+               window.location.replace(res.data.redirect_url);
             });
         });
 

@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Country;
 
 class Event extends Model
 {
     protected $fillable = [
+        'create_type',
         'title',
         'summary',
         'description',
@@ -99,6 +101,11 @@ class Event extends Model
     public function hostCompany()
     {
         return $this->belongsTo(ResearchCafe::class, 'host_company_id', 'id');
+    }
+
+    public function venueCountry()
+    {
+        return $this->belongsTo(Country::class, 'venue_country');
     }
 
 }

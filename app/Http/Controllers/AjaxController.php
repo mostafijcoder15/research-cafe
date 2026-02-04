@@ -29,8 +29,7 @@ use App\Score;
 use App\Workexperience;
 use App\Models\Event;
 use App\Models\EventAudience;
-use App\Models\EventAudienceCountry;
-use App\Models\EventHost;
+use App\Models\EventAudienceCountry; 
 use App\Models\EventLanguage;
 use App\Models\EventLearning;
 use App\Models\EventRequirement;
@@ -854,7 +853,7 @@ class AjaxController extends Controller
                 'end_date'   => 'required|date_format:d-m-Y|after_or_equal:start_date',
                 'end_time'   => 'required|date_format:H:i',
 
-                'registration_deadline'       => 'required|date_format:d-m-Y|before_or_equal:start_date',
+                'registration_deadline'       => 'required|date_format:d-m-Y',
                 'registration_deadline_time'  => 'required|date_format:H:i',
 
                 // Event properties
@@ -942,8 +941,8 @@ class AjaxController extends Controller
                 'end_date.required' => 'End date is required.',
                 'end_date.after_or_equal' => 'End date cannot be before start date.',
 
-                'registration_deadline.before_or_equal' =>
-                    'Registration deadline must be on or before the event start date.',
+                //'registration_deadline.before_or_equal' =>
+                    //'Registration deadline must be on or before the event start date.',
 
                 'level.required' => 'Please select an event level.',
 
@@ -987,6 +986,7 @@ class AjaxController extends Controller
             $user = Auth::guard('admin')->user();
 
             $event = Event::create([
+                'create_type'  => $req->create_type,
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
@@ -1126,7 +1126,7 @@ class AjaxController extends Controller
                 'end_date'   => 'required|date_format:d-m-Y|after_or_equal:start_date',
                 'end_time'   => 'required|date_format:H:i',
 
-                'registration_deadline'       => 'required|date_format:d-m-Y|before_or_equal:start_date',
+                'registration_deadline'       => 'required|date_format:d-m-Y',
                 'registration_deadline_time'  => 'required|date_format:H:i',
 
                 // Event properties
@@ -1135,8 +1135,8 @@ class AjaxController extends Controller
                 'max_reservation' => 'required|integer',
 
                 // Language
-                //'language'   => 'required|array|min:1',
-                //'language.*' => 'string|max:50',
+                'language'   => 'required|array|min:1',
+                'language.*' => 'string|max:50',
 
                 // Audience
                 //'audience'      => 'required|array|min:1',
@@ -1154,12 +1154,12 @@ class AjaxController extends Controller
                 'learning'   => 'required|array|min:1',
                 'learning.*' => 'string|max:255',
 
-                //'skills'     => 'required|array|min:1',
-                //'skills.*'   => 'string|max:255',
+                'skills'     => 'required|array|min:1',
+                'skills.*'   => 'string|max:255',
 
                 // Requirements
-                'requirements'   => 'nullable|array',
-                'requirements.*' => 'string',
+                //'requirements'   => 'nullable|array',
+               // 'requirements.*' => 'string',
 
                 // Session info
                 'session'      => 'required|array|min:1',
@@ -1214,8 +1214,8 @@ class AjaxController extends Controller
                 'end_date.required' => 'End date is required.',
                 'end_date.after_or_equal' => 'End date cannot be before start date.',
 
-                'registration_deadline.before_or_equal' =>
-                    'Registration deadline must be on or before the event start date.',
+                // 'registration_deadline.before_or_equal' =>
+                //     'Registration deadline must be on or before the event start date.',
 
                 'level.required' => 'Please select an event level.',
 
@@ -1225,7 +1225,7 @@ class AjaxController extends Controller
                 'max_reservation.gte' =>
                     'Maximum reservation must be greater than or equal to capacity.',
 
-               // 'language.required' => 'Please select at least one language.',
+               'language.required' => 'Please select at least one language.',
 
                 //'audience.required' => 'Please select at least one audience type.',
 
@@ -1238,7 +1238,7 @@ class AjaxController extends Controller
                     'Admission amount is required for paid events.',
 
                 'learning.required' => 'Please add at least one learning outcome.',
-                //'skills.required'   => 'Please add at least one skill.',
+                'skills.required'   => 'Please add at least one skill.',
 
                 'session.required' => 'Please select at least one session year.',
                 'session_time.required' => 'Please provide session time.',
@@ -1246,8 +1246,8 @@ class AjaxController extends Controller
                 'speakers.name.required' => 'At least one speaker is required.',
                 'speakers.name.*.required' => 'Speaker name is required.',
 
-                //'host_type.required' => 'Host type is required.',
-                //'ref_id.required' => 'Host reference is required.',
+                // 'host_type.required' => 'Host type is required.',
+                 
 
             ]);
 
@@ -1260,7 +1260,7 @@ class AjaxController extends Controller
 
             $editEvent = Event::findOrFail($req->id);
 
-            $event = Event::create([
+            $editEvent->update([
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
@@ -1296,9 +1296,126 @@ class AjaxController extends Controller
 
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
-                'host_company_id' => $req->host_company_id,
-                'created_by'=> $user->id,
-            ]); 
+                'host_company_id' => $req->host_company_id, 
+            ]);
+
+            // Update Languages
+            $languages = array_filter(array_map('trim', explode(',', $req->language)));
+
+            // Remove existing languages first
+            EventLanguage::where('event_id', $editEvent->id)->delete();
+
+            // Insert new languages
+            foreach ($languages as $lang) {
+                EventLanguage::create([
+                    'event_id' => $editEvent->id,
+                    'language' => $lang,
+                ]);
+            }
+
+            // Update Audience
+            EventAudience::where('event_id', $editEvent->id)->delete();
+
+            foreach ($req->audience as $aud) {
+                EventAudience::create([
+                    'event_id' => $editEvent->id,
+                    'audience' => $aud,
+                ]);
+            }
+
+            // Update Audience Countries
+            EventAudienceCountry::where('event_id', $editEvent->id)->delete();
+
+            foreach ($req->aud_country as $country) {
+                EventAudienceCountry::create([
+                    'event_id' => $editEvent->id,
+                    'country_id' => $country,
+                ]);
+            }
+
+            // Update Learning
+            EventLearning::where('event_id', $editEvent->id)->delete();
+
+            foreach ($req->learning as $learn) {
+                EventLearning::create([
+                    'event_id' => $editEvent->id,
+                    'learning' => $learn,
+                ]);
+            }
+
+            // Update Skills
+            $skills = array_filter(array_map('trim', explode(',', $req->skills)));
+
+            EventSkill::where('event_id', $editEvent->id)->delete();
+
+            foreach ($skills as $skill) {
+                EventSkill::create([
+                    'event_id' => $editEvent->id,
+                    'skill' => $skill,
+                ]);
+            }
+
+            // Update Sessions
+            EventSession::where('event_id', $editEvent->id)->delete();
+
+            foreach ($req->session as $key => $session) {
+                EventSession::create([
+                    'event_id'    => $editEvent->id,
+                    'session'     => $session,
+                    'session_time'=> $req->session_time[$key] ?? null,
+                ]);
+            }
+
+            // Update requirements
+            EventRequirement::where('event_id', $editEvent->id)->delete(); 
+
+            foreach ($req->requirements as $reqItem) {
+                EventRequirement::create([
+                    'event_id' => $editEvent->id,
+                    'requirement' => $reqItem,
+                ]);
+            }
+
+
+            // Update requirements
+            EventSpeaker::where('event_id', $editEvent->id)->delete(); 
+
+            foreach ($req->speakers['name'] as $key => $name) {
+                EventSpeaker::create([
+                    'event_id'    => $editEvent->id,
+                    'name'        => $name,
+                    'designation' => $req->speakers['designation'][$key],
+                    'university'  => $req->speakers['university'][$key],
+                    'country_id'  => $req->speakers['country_id'][$key],
+                ]);
+            } 
+
+
+            return response(
+                ['msg'=>'Updated successfully.']
+            );
+
+
+        }elseif($name=="delete_event"){
+
+            $event = Event::findOrFail($req->delete_id);
+
+            // Delete related data first
+            $event->audiences()->delete();
+            $event->audienceCountries()->delete();
+            $event->languages()->delete();
+            $event->learnings()->delete();
+            $event->requirements()->delete();
+            $event->sessions()->delete();
+            $event->skills()->delete();
+            $event->speakers()->delete();
+
+            // Finally delete event
+            $event->delete();
+
+            return response(
+                ['msg'=>'Deleted successfully.']
+            );
         }
     }
 }

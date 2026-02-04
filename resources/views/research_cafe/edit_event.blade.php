@@ -325,7 +325,7 @@
                     Event Edit
                 </h6>
             </div>
-            <form method="POST" action="{{route('ajax-post', ['name'=>'update_event'])}}" class="event_form">
+            <form method="POST" action="{{route('ajax-post', ['name'=>'update_event'])}}" data-redirect="{{route('admin.manage-event')}}" class="event_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <input type="hidden" name="id" value="{{ $editEvent->id }}" /> 
                 <div class="step_1">
@@ -716,7 +716,7 @@
                                                 <input
                                                     type="text"
                                                     class="form-control req_input"
-                                                    name="requirements[{{ $req->id }}]"
+                                                    name="requirements[]"
                                                     value="{{ $req->requirement }}"
                                                     placeholder="Add Requirement"
                                                 >
@@ -784,7 +784,7 @@
                                             <input type="text"
                                                 class="form-control session_time_picker"
                                                 name="session_time[]"
-                                                value="{{ $session->session_time }}"
+                                                value="{{ \Carbon\Carbon::parse($session->session_time)->format('H:i') }}"
                                                 placeholder="Set time">
                                             <span class="session_time">minutes</span>
                                         </div>
@@ -821,20 +821,19 @@
                     <div class="row" id="append_speaker">
                         @if($editEvent->speakers->count())
                             @foreach($editEvent->speakers as $speaker)
-                                <div class="speaker_div mt-3 edit_mode">
-                                    <input type="hidden" name="speaker_id[]" value="{{ $speaker->id }}">
+                                <div class="speaker_div mt-3 edit_mode"> 
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
-                                            <input type="text" class="form-control" name="speaker_name" placeholder="Speaker Name" value="{{ $speaker->name }}">
+                                            <input type="text" class="form-control" placeholder="Speaker Name" name="speakers[name][]" value="{{ $speaker->name }}">
                                         </div>
                                         <div class="col-md-6 mb-3">
-                                            <input type="text" class="form-control speaker_designation" placeholder="Speaker Designation" value="{{ $speaker->designation }}">
+                                            <input type="text" class="form-control speaker_designation" placeholder="Speaker Designation" name="speakers[designation][]" value="{{ $speaker->designation }}">
                                         </div>
                                         <div class="col-md-6 mb-3">
-                                            <input type="text" class="form-control speaker_university" placeholder="Speaker University" value="{{ $speaker->university }}">
+                                            <input type="text" class="form-control speaker_university" placeholder="Speaker University" name="speakers[university][]" value="{{ $speaker->university }}">
                                         </div>
                                         <div class="col-md-6 mb-3">
-                                            <select class="form-control speaker_country">
+                                            <select class="form-control speaker_country" name="speakers[country_id][]">
                                                 <option value="">Select Country</option>
                                                 @foreach($countries as $country)
                                                     <option value="{{ $country->id }}" {{ $speaker->country_id == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
@@ -1626,7 +1625,8 @@
             event.preventDefault();
             var self = $(this);
             ajax_form(self, function(self){
-               window.location.reload();
+              // window.location.reload();
+              window.location.replace(res.data.redirect_url);
             });
         });
 

@@ -36,7 +36,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
 
     <link href="{{asset('assets/flaticon-2.6-0/css/uicons-regular-rounded.css')}}" rel="stylesheet" type="text/css" />
-
+    <link rel="stylesheet" href="{{asset('web/css/sweetalert/sweetalert.css')}}">
 
     <style>
         body {
