@@ -69,6 +69,9 @@
         border-radius: 0.375rem;
         margin-top: 1.5rem;
     }
+    .community .left .post_box .event_info {
+        position: relative;
+    }
     .community .left .post_box .event_info .flex_info {
         display: flex;
         gap: 1.5rem;
@@ -80,6 +83,18 @@
         font-weight: 500;
         background: #ddd2db;
         right: 1.5rem;
+    }
+    .community .left .post_box .event_info .icon_item.date_time {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: inherit;
+    }
+    .community .left .post_box .event_info .event_banner {
+        border-radius: .375rem;
+        width: 100%;
+        aspect-ratio: 12 / 6;
+        object-fit: cover;
     }
     .community .left .post_box .event_info .name {
         line-height: 1.25;
@@ -314,16 +329,33 @@
                                     <div class="flex_info">
                                         <span class="simpl_bdg type_bdg">Event</span>
                                         <div class="icon_item">
-                                            <i class="fi fi-rr-calendar"></i>
-                                            13 Dec 2025 | 4:45 PM
-                                        </div>
-                                        <div class="icon_item">
                                             <i class="fi fi-rr-land-layer-location"></i>
                                             Massachusetts, United States
                                         </div>
                                     </div>
-                                    <div class="name">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, dolor. Perspiciatis ut odit ducimus minima debitis nesciunt iste est dolorum quibusdam natus sit accusamus, quam reiciendis eveniet amet! Ratione eaque quia, fugiat expedita totam eos!</p>
+                                    <div class="icon_item date_time">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        13 Dec 2025 | 4:45 PM
+                                    </div>
+                                    <div class="name">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur sit temporibus libero, consequatur sed non!</div>
+                                    <div class="line_item_box mb-3">
+                                        <div class="line_item pb-0">
+                                            <i class="fi fi-rr-video-camera-alt" data-tooltip="Session Format"></i>
+                                            <span class="bold">Online</span>
+                                        </div>
+                                        <div class="line_item pb-0">
+                                            <i class="fi fi-rr-fee-receipt" data-tooltip="Admission Fees"></i>
+                                            <span class="bold">£50</span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, dolor. Perspiciatis ut odit ducimus minima debitis nesciunt iste est dolorum quibusdam natus sit accusamus, quam reiciendis eveniet amet! Ratione eaque quia, fugiat expedita totam eos!</p>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <img src="{{ asset('web/images/event-1.jpg') }}" class="img-fluid event_banner" alt="">
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="row join_box mt-3">
                                     {{-- <div class="col-md-4">
@@ -337,14 +369,6 @@
                                             <div class="line_item pb-0 simpl_bdg days_left">
                                                 <i class="fi fi-rr-calendar-exclamation" data-tooltip="Deadline"></i>
                                                 <span class="bold">10 Days left</span>
-                                            </div>
-                                            <div class="line_item pb-0">
-                                                <i class="fi fi-rr-video-camera-alt" data-tooltip="Session Format"></i>
-                                                <span class="bold">Online</span>
-                                            </div>
-                                            <div class="line_item pb-0">
-                                                <i class="fi fi-rr-fee-receipt" data-tooltip="Admission Fees"></i>
-                                                <span class="bold">£50</span>
                                             </div>
                                         </div>
                                         {{-- <div class="participants">
@@ -376,16 +400,33 @@
                                     <div class="flex_info">
                                         <span class="simpl_bdg type_bdg">Event</span>
                                         <div class="icon_item">
-                                            <i class="fi fi-rr-calendar"></i>
-                                            13 Dec 2025 | 4:45 PM
-                                        </div>
-                                        <div class="icon_item">
                                             <i class="fi fi-rr-land-layer-location"></i>
                                             Massachusetts, United States
                                         </div>
                                     </div>
-                                    <div class="name">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, dolor. Perspiciatis ut odit ducimus minima debitis nesciunt iste est dolorum quibusdam natus sit accusamus, quam reiciendis eveniet amet! Ratione eaque quia, fugiat expedita totam eos!</p>
+                                    <div class="icon_item date_time">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        13 Dec 2025 | 4:45 PM
+                                    </div>
+                                    <div class="name">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur sit temporibus libero, consequatur sed non!</div>
+                                    <div class="line_item_box mb-3">
+                                        <div class="line_item pb-0">
+                                            <i class="fi fi-rr-video-camera-alt" data-tooltip="Session Format"></i>
+                                            <span class="bold">Online</span>
+                                        </div>
+                                        <div class="line_item pb-0">
+                                            <i class="fi fi-rr-fee-receipt" data-tooltip="Admission Fees"></i>
+                                            <span class="bold">£50</span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, dolor. Perspiciatis ut odit ducimus minima debitis nesciunt iste est dolorum quibusdam natus sit accusamus, quam reiciendis eveniet amet! Ratione eaque quia, fugiat expedita totam eos!</p>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <img src="{{ asset('web/images/background-Qapply.jpg') }}" class="img-fluid event_banner" alt="">
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="row join_box mt-3">
                                     {{-- <div class="col-md-4">
@@ -399,14 +440,6 @@
                                             <div class="line_item pb-0 simpl_bdg days_left">
                                                 <i class="fi fi-rr-calendar-exclamation" data-tooltip="Deadline"></i>
                                                 <span class="bold">10 Days left</span>
-                                            </div>
-                                            <div class="line_item pb-0">
-                                                <i class="fi fi-rr-video-camera-alt" data-tooltip="Session Format"></i>
-                                                <span class="bold">Online</span>
-                                            </div>
-                                            <div class="line_item pb-0">
-                                                <i class="fi fi-rr-fee-receipt" data-tooltip="Admission Fees"></i>
-                                                <span class="bold">£50</span>
                                             </div>
                                         </div>
                                         {{-- <div class="participants">
