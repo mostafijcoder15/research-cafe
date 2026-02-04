@@ -153,13 +153,13 @@
                         </li> --}}
                         @if(Auth::guard('admin')->check())
                             <li class="list-inline-item mb-0">
-                                <a href="{{ url('admin/registered-member-list') }}" class="{{ request()->is(['registered-member-list']) ? 'current' : '' }}">
+                                <a href="{{ url('admin/registered-member-list') }}" class="{{ request()->is(['admin/registered-member-list']) ? 'current' : '' }}">
                                     <i class="fi fi-rr-member-list"></i>
                                     Manage Members
                                 </a>
                             </li>
                             <li class="list-inline-item mb-0">
-                                <a href="{{ url('admin/moderator') }}" class="{{ request()->is(['moderator', 'moderator/*', 'manage-event', 'manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']) ? 'current' : '' }}">
+                                <a href="{{ url('admin/moderator') }}" class="{{ request()->is(['admin/moderator', 'admin/moderator/*', 'admin/manage-event', 'admin/manage-workshop', 'admin/manage-course', 'admin/manage-service', 'admin/create-event', 'admin/create-workshop', 'admin/create-course', 'admin/manage-event-details']) ? 'current' : '' }}">
                                     <i class="fi fi-rr-member-list"></i>
                                     Moderator
                                 </a>

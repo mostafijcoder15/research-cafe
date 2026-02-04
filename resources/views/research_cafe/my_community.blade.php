@@ -110,6 +110,14 @@
         color: #585757;
         margin-bottom: .25rem;
     }
+    .community .left .bold_line {
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+        margin-bottom: .75rem;
+    }
     .community .left .community_item .community_flex .right .line_item {
         /* padding-bottom: .15rem; */
         color: #737578;
@@ -337,11 +345,7 @@
                                     <p class="mb-0">Learn research skills, meet like-minded students, and grow together — right here on your campus.</p>
                                 </div>
                             </div>
-                            {{-- <h6 class="white_box_title mt-4">
-                                <i class="fi fi-rr-users-medical"></i>
-                                We're already on your campus - Join us!
-                            </h6> --}}
-                            <div class="community_item already">
+                            {{-- <div class="community_item already">
                                 <div class="community_flex">
                                     <div class="left">
                                         <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="">
@@ -355,6 +359,11 @@
                                     </div>
                                     <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
+                            </div> --}}
+                            <div>
+                                <div class="bold_line">Launch Your Campus Community with Us</div>
+                                <p class="mb-2">We invite you to bring our platform to your campus and build a vibrant community of learners. Our team will provide full support, including resources and expertise, to help you succeed.</p>
+                                <p class="mb-0">To get started, simply gather a group of 10 students who are eager to develop research skills, and we will guide you every step of the way. Contact us to explore how we can collaborate and bring this initiative to your campus.</p>
                             </div>
                         </div>
                     </div>
