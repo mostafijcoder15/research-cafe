@@ -380,7 +380,7 @@ function membershipNumber($selectedLevel, $isProfessional =NULL){
     $newSequence = 000 + $totalMemberships + 1; 
 
     $formattedSequence = str_pad($newSequence, 4, '0', STR_PAD_LEFT);
-    $membershipNumber = "{$yearPrefix}0{$selectedLevel}-{$formattedSequence}";  
+    $membershipNumber = "{$yearPrefix} 0{$selectedLevel} {$formattedSequence}";  
 
     return $membershipNumber;
 }

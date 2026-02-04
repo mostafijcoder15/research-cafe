@@ -152,6 +152,64 @@
         border-radius: .375rem;
         margin-bottom: 1.5rem;
     }
+
+    /* ------------------------------------------------------------------------------
+  *
+  *  # Twiter Typeahead
+  *
+  *  Styles for typeahead.bundle.min.js - input suggestion engine
+  *
+  * ---------------------------------------------------------------------------- */
+    .twitter-typeahead {
+        width: 100%; 
+    }
+    .tt-hint {
+        color: #999; 
+    }
+    .tt-menu {
+        width: 100%;
+        margin-top: 0.125rem;
+        min-width: 11.25rem;
+        padding: 0.5rem 0;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        max-height: 350px;
+        overflow-y: auto;
+        border-radius: 0.1875rem;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+    .typeahead-scrollable .tt-menu {
+        max-height: 250px; 
+    }
+    .tt-suggestion {
+        color: #333;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: all ease-in-out 0.15s; 
+    }
+    @media screen and (prefers-reduced-motion: reduce) {
+        .tt-suggestion {
+        transition: none; 
+        } 
+    }
+    .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
+        color: #333;
+        background-color: #f5f5f5; 
+    }
+    .tt-heading {
+        padding: 0.5rem 1rem;
+        display: block;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem; 
+    }
+    .tt-dataset-group:first-child .tt-heading:first-child {
+        margin-top: 0;
+    }
+    .typeahead-template .empty-message {
+        padding: 0.5rem 1rem;
+        text-align: center; 
+    }
     
 </style>
 @endpush
@@ -353,7 +411,8 @@
                         <div class="col-md-10">
                             <h6 class="page_title">
                                 <i class="fi fi-rr-membership"></i>
-                                Registered Members List (2)
+                                Registered Members List
+                                @if($eventMemberList->count() > 0) ({{ $eventMemberList->count()}}) @endif
                             </h6>
                         </div>
                         <div class="col-md-2 text-end">
@@ -361,95 +420,101 @@
                         </div>
                     </div>
                     <div class="create_member_box">
-                        <div class="row">
-                            <div class="col-md-10 pe-0">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <input type="text" class="form-control" placeholder="Membership Number">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <input type="text" class="form-control" placeholder="Member Name">
-                                    </div>
-                                    <div class="col-md-6 pe-0">
-                                        <input type="text" class="form-control" placeholder="Comment">
+                        <form method="POST" action="{{route('ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                            <input type="hidden" name="event_id" value="{{ $eventDetails->id }}" />
+                            <div class="row">
+                                <div class="col-md-10 pe-0">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <input type="text" id="typeahead" class="form-control" placeholder="Membership Number">
+                                            <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id') }}">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="text" class="form-control member_name" placeholder="Member Name" disabled>
+                                        </div>
+                                        <div class="col-md-6 pe-0">
+                                            <input type="text" name="comments" class="form-control" placeholder="Comment">
+                                        </div>
                                     </div>
                                 </div>
+                                <div class="col-md-2 text-end ps-0">
+                                    <button type="button" class="btn gen_btn_cl create_member_box_close">
+                                        <i class="fi fi-rr-cross"></i>
+                                    </button>
+                                    <button class="btn gen_btn">Save</button>
+                                </div>
                             </div>
-                            <div class="col-md-2 text-end ps-0">
-                                <button type="button" class="btn gen_btn_cl create_member_box_close">
-                                    <i class="fi fi-rr-cross"></i>
-                                </button>
-                                <button type="button" class="btn gen_btn">Save</button>
-                            </div>
+                        </form>
+                    </div>
+                   
+                        <div class="radius_tbl_box">
+                            <table class="table line_tbl">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">SL</th>
+                                        <th>Member Name</th>
+                                        <th>Membership Number</th>
+                                        <th>Register Date</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if($eventMemberList->count() > 0)
+                                        @foreach($eventMemberList as $key => $eventMember)
+                                            @php
+                                                $member = $eventMember->member;
+                                            @endphp
+
+                                            @if($member)
+                                                <tr>
+                                                    <td class="text-center">{{ $key + 1 }}</td> 
+                                                    <td>
+                                                        <div class="img_content">
+                                                            <div class="left">
+                                                                @if(cn($member,'natinality'))
+                                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'country.iso_3166_2','')).'.svg' }}"
+                                                                        class="tooltips"
+                                                                        data-tooltip="{{ cn($member,'country.name','') }}"
+                                                                        alt="Flag">
+                                                                @endif
+                                                            </div>
+
+                                                            <div class="right">
+                                                                <span class="bold_text">
+                                                                    {{ $member->first_name }} {{ $member->last_name }}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+
+                                                    <td>
+                                                        <span class="bold_text">{{ $member->membership_number }}</span>
+                                                    </td>
+
+                                                    <td>
+                                                        {{ $eventMember->created_at->format('d M Y') }}
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        <div class="action_btn mx-auto"  data-tooltip="Delete">
+                                                            <a class="delete_member" data-id="{{$eventMember->id}}">
+                                                                <i class="fi fi-rr-trash"></i>
+                                                            </a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        @endforeach
+                                    @else
+                                        <tr>
+                                            <td colspan="5" class="text-center">No Member available</td>
+                                        </tr>
+                                    @endif 
+                                </tbody>
+                            </table>
                         </div>
-                    </div>
-                    <div class="radius_tbl_box">
-                        <table class="table line_tbl">
-                            <thead>
-                                <tr>
-                                    <th class="text-center">SL</th>
-                                    <th>Member Name</th>
-                                    <th>Membership Number</th>
-                                    <th>Register Date</th>
-                                    <th class="text-center">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-center">1</td>
-                                    <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" data-tooltip="Bangladesh" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">Md Abdur Rahman</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span class="bold_text">2503-1006-01</span>
-                                    </td>
-                                    <td>
-                                        30 Dec 2024
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="Delete">
-                                            <a href="javascript:void()">
-                                                <i class="fi fi-rr-trash"></i>
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">2</td>
-                                    <td>
-                                        <div class="img_content">
-                                            <div class="left">
-                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" data-tooltip="Austria" alt="Flag">
-                                            </div>
-                                            <div class="right">
-                                                <span class="bold_text">John Doe</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span class="bold_text">2503-1006-01</span>
-                                    </td>
-                                    <td>
-                                        30 Dec 2024
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="action_btn mx-auto" data-tooltip="Delete">
-                                            <a href="javascript:void()">
-                                                <i class="fi fi-rr-trash"></i>
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    
                 </div>
                 {{-- <div class="no_info_box">No Member available</div> --}}
             </div>
@@ -459,6 +524,9 @@
 @endsection
 
 @push('js')
+<!-- typeahead -->
+<script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 <script>
     $(document).ready(function () {
         $(".create_member_box").hide();
@@ -467,6 +535,78 @@
         });
         $(".create_member_box_close").click(function () {
             $(".create_member_box").slideUp(300);
+        });
+
+
+        // Bloodhound Configuration
+        var states = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace('first_name', 'last_name','membership_number'),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-member-number/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
+
+        // Typeahead Initialization
+        $('#typeahead').typeahead({
+            hint: true,
+            highlight: true,
+            minLength: 1
+        }, 
+        {
+            name: 'states',
+            source: states,
+            display: function(item) { 
+                return item.membership_number; 
+            },
+            limit: 10,
+            templates: {  
+                suggestion: function(row){   
+                    return "<div class='text-left'>" + row.membership_number  + "</div>";
+                } 
+            }
+        }).on('typeahead:selected', function(event, suggestion) { 
+            $('#typeahead').val(suggestion.membership_number);
+            $('#member_id').val(suggestion.id); 
+            $('.member_name').val(suggestion.first_name + (suggestion.last_name ? ' ' + suggestion.last_name : ''));
+        });
+
+
+        $('.member_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(self){
+               window.location.reload(); 
+            });
+        });
+
+        $('.delete_member').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!", 
+            }, function(isConfirm){ 
+                if(isConfirm){
+                    $.post("{{ route('ajax-post', ['name'=>'delete_event_membership']) }}",form_data
+                    ).done(function(res){ 
+                        pop_up_msg(res.msg);
+                        window.location.reload(); 
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            }); 
         });
     });
 </script>

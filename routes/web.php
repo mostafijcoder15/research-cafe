@@ -217,6 +217,9 @@ Route::group([
         Route::get('/search-company/{search_terms}', 
                 [App\Http\Controllers\ResearchCafeAdminController::class,'searchCompany']);
 
+        Route::get('/search-member-number/{search_terms}', 
+                [App\Http\Controllers\ResearchCafeAdminController::class,'searchByMemberNo']);
+
         
 
         Route::get('create-workshop',
