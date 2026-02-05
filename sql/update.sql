@@ -488,14 +488,22 @@ CREATE TABLE `event_speakers` (
 )
 COLLATE='utf32_general_ci'
 ENGINE=InnoDB
-;
-
-
- 
+; 
 
 
 ALTER TABLE `events`
 	ADD COLUMN `host_member_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL AFTER `host_type`,
 	ADD COLUMN `host_company_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL AFTER `host_member_id`,
 	CHANGE COLUMN `created_by` `created_by` BIGINT(20) NULL DEFAULT NULL AFTER `host_company_id`;
+
+
+CREATE TABLE event_memberships (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    event_id BIGINT UNSIGNED NOT NULL,
+    member_id BIGINT UNSIGNED NOT NULL,
+    created_by BIGINT UNSIGNED NULL,
+    created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 

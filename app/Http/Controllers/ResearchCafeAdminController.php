@@ -15,6 +15,7 @@ use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker; 
+use App\Models\EventMembership; 
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -156,6 +157,20 @@ class ResearchCafeAdminController extends Controller
             })
             ->select('id', 'first_name', 'last_name', 'email', 'membership_number')  
             ->get(); 
+    } 
+
+    // Typeahead Search Company
+    public function searchByMemberNo(Request $request)
+    {
+        $search = trim($request->search_terms);
+
+        return ResearchCafe::where('status', 1)
+            ->where(function ($query) use ($search) { 
+                // Membership Number
+                $query->where('membership_number', 'LIKE', "%{$search}%"); 
+            })
+            ->select('id', 'first_name', 'last_name', 'membership_number')  
+            ->get(); 
     }
 
 
@@ -223,6 +238,7 @@ class ResearchCafeAdminController extends Controller
     } 
 
     public function researchManageEventAdmin(){ 
+
         $adminUser = Auth::guard('admin')->user();
         $events = Event::where('status', 1)
             ->where('create_type', 1)
@@ -267,7 +283,9 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function researchManageEventDetailsAdmin($id){
+
         $adminUser = Auth::guard('admin')->user();
+
         $eventDetails = Event::with([
             'languages',
             'audiences',
@@ -280,7 +298,18 @@ class ResearchCafeAdminController extends Controller
             'sessions',
             'speakers',
         ])->findOrFail($id);
-        return view('research_cafe.manage_event_details', compact('eventDetails','adminUser')); 
+
+        $eventMemberList = EventMembership::with('member')
+            ->where('event_id', $id)
+            ->get();
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'eventDetails' => $eventDetails,
+            'eventMemberList' => $eventMemberList,
+        ];
+
+        return view('research_cafe.manage_event_details', $data); 
     }
 
     public function researchMyCommunityAdmin(){ 

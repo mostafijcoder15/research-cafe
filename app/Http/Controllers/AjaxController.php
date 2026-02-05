@@ -36,6 +36,7 @@ use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker; 
+use App\Models\EventMembership; 
 use App\Country; 
 use Carbon\Carbon;
 use Session;
@@ -1415,6 +1416,48 @@ class AjaxController extends Controller
 
             return response(
                 ['msg'=>'Deleted successfully.']
+            );
+        }elseif($name=="create_membership_event"){
+            $validator=\Validator::make($req->all(), [
+                'member_id' =>'required', 
+            ],[
+                'member_id.required'=>'Membership No field is required',
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $adminUser = Auth::guard('admin')->user();
+
+            EventMembership::create([
+                'event_id'=> $req->event_id,
+                'member_id'=> $req->member_id,
+                'comments'=> $req->comments,
+                'created_by'=> $adminUser->id,
+            ]);
+
+            return response(
+                ['msg'=>'Member created successfully.']
+            );
+        }elseif($name=="delete_event_membership"){
+            
+            $eventMembership = EventMembership::findOrFail($req->delete_id);
+
+            $eventMembership->delete();
+
+            return response(
+                ['msg'=>'Member deleted successfully.']
+            );
+        }elseif($name=="delete_membership"){
+
+            $membership = ResearchCafe::findOrFail($req->delete_id);
+
+            $membership->delete();
+
+            return response(
+                ['msg'=>'Member deleted successfully.']
             );
         }
     }

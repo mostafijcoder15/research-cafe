@@ -116,11 +116,25 @@
                                                 <span class="simpl_bdg green_bdg">Yes</span>
                                             </td>
                                             <td class="text-center">
-                                                <div class="action_btn mx-auto" data-tooltip="View Profile">
+                                                {{-- <div class="action_btn mx-auto" data-tooltip="View Profile">
                                                     <a href="{{ route('admin-cafe-member-profile', $row->id) }}">
                                                         <i class="fi fi-rr-eye"></i>
                                                     </a>
 
+                                                </div>
+                                                <div class="action_btn mx-auto"  data-tooltip="Delete">
+                                                    <a class="delete_member" data-id="{{$row->id}}">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div> --}}
+                                                <div class="dropdown action_btn custom_drop mx-auto">
+                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                        <i class="fi fi-rr-menu-dots-vertical"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a  href="{{ route('admin-cafe-member-profile', $row->id) }}" class="dropdown-item">View</a></li>
+                                                        <li><a class="dropdown-item delete_member" data-id="{{$row->id}}">Delete</a></li>
+                                                    </ul>
                                                 </div>
                                             </td>
                                         </tr> 
@@ -143,3 +157,37 @@
     </div>
 </div>
 @endsection
+
+@push('js')
+<script>
+    $(document).ready(function () {
+        $('.delete_member').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!", 
+            }, function(isConfirm){ 
+                if(isConfirm){
+                    $.post("{{ route('ajax-post', ['name'=>'delete_membership']) }}",form_data
+                    ).done(function(res){ 
+                        pop_up_msg(res.msg);
+                        window.location.reload(); 
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            }); 
+        });
+    });
+</script>
+@endpush
