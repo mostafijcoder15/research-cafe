@@ -254,9 +254,7 @@ class ResearchCafeAdminController extends Controller
         ];
 
         return view('research_cafe.manage_event', $data);
-    }
-
-    
+    } 
 
     public function researchManageWorkshopAdmin(){ 
         return view('research_cafe.manage_workshop');

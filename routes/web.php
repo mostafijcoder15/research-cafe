@@ -201,7 +201,7 @@ Route::group([
                 ->name('admin-cafe-registered-member-list');
         Route::get('member-profile/{id}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchMemberProfileAdmin'])
-                ->name('admin-cafe-member-profile');
+                ->name('admin.cafe-member-profile');
         //Event
         Route::get('create-event',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateEventAdmin'])
@@ -218,9 +218,7 @@ Route::group([
                 [App\Http\Controllers\ResearchCafeAdminController::class,'searchCompany']);
 
         Route::get('/search-member-number/{search_terms}', 
-                [App\Http\Controllers\ResearchCafeAdminController::class,'searchByMemberNo']);
-
-        
+                [App\Http\Controllers\ResearchCafeAdminController::class,'searchByMemberNo']); 
 
         Route::get('create-workshop',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateWorkshopAdmin'])
@@ -237,6 +235,9 @@ Route::group([
         Route::get('my-community-details',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
                 ->name('admin-cafe-my-community-details');
+
+        Route::get('ajax/{name}','AjaxCafeAdminController@get')->name('admin.ajax-get');
+        Route::post('ajax/{name}','AjaxCafeAdminController@post')->name('admin.ajax-post');
 
 });
 

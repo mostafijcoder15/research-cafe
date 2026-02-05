@@ -325,7 +325,7 @@
                     Event Edit
                 </h6>
             </div>
-            <form method="POST" action="{{route('ajax-post', ['name'=>'update_event'])}}" data-redirect="{{route('admin.manage-event')}}" class="event_form">
+            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_event'])}}" data-redirect="{{route('admin.manage-event')}}" class="event_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <input type="hidden" name="id" value="{{ $editEvent->id }}" /> 
                 <div class="step_1">
