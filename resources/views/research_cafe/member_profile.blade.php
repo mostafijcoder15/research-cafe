@@ -77,7 +77,7 @@
                                 </div>
                                 <div class="right">
                                     <div class="name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
-                                    <span class="simpl_bdg consultant_bdg">Consultant</span>
+                                    {{-- <span class="simpl_bdg consultant_bdg">Consultant</span> --}}
                                 </div>
                             </div>
                         </div>
@@ -94,8 +94,8 @@
                         <div class="col-md-3">
                             <span class="light_text">Date of Birth : {{date('d M Y', strtotime($registeredMember->dob))}}</span>
                             <br>
-                            <span class="light_text">Nationality : @if(cn($registeredMember,'country')) {{cn($registeredMember,'country.name')}} @endif</span>
-                            <br>
+                            {{-- <span class="light_text">Nationality : @if(cn($registeredMember,'country')) {{cn($registeredMember,'country.name')}} @endif</span>
+                            <br> --}}
                             <span class="light_text">Gender : {{ 
                                 $registeredMember->gender === 'male' 
                                     ? 'Male' 
@@ -230,7 +230,7 @@
                                     Are you member of Research Admission?
                                 </div>
                                 <div class="col-md-2 text-end">
-                                    <span class="simpl_bdg green_bdg">Yes</span>
+                                    <span class="simpl_bdg green_bdg">No</span>
                                 </div>
                             </div>
                             <div class="row">
@@ -244,7 +244,7 @@
                             <hr>
                             <div>
                                 <div class="light_text">Moderator</div>
-                                <span class="simpl_bdg green_bdg">Yes</span>
+                                <span class="simpl_bdg green_bdg">No</span>
                             </div>
                         </div>
                     </div>

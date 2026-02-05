@@ -30,9 +30,50 @@ class ResearchCafeAdminController extends Controller
 
     public function researchCafeDashboardAdmin(){ 
 
-        $cafeUser = Auth::guard('admin')->user(); 
+        $adminUser = Auth::guard('admin')->user(); 
 
-        return view('research_cafe.dashboard');
+        $latestEvent = Event::with([
+                'languages',
+                'audiences',
+                'audienceCountries',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])->where('status', 1)
+            ->where('create_type', 1) 
+            ->orderBy('created_at', 'desc') // sort by newest first
+            ->first(); 
+
+        $upcomingEvents = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type', 1)
+        ->whereDate('start_date', '>=', Carbon::today()) // only future events
+        ->orderBy('start_date', 'asc') // earliest upcoming first
+        ->get();
+
+
+        $data = [
+            'adminUser' => $adminUser,
+            'latestEvent' => $latestEvent,
+            'upcomingEvents' => $upcomingEvents,
+        ];
+
+        return view('research_cafe.cafe_admin.admin_dashboard', $data);
     }
 
     public function researchRegisteredMemberListAdmin(){  
@@ -50,14 +91,23 @@ class ResearchCafeAdminController extends Controller
             'registeredMemberList' => $registeredMemberList,
             'page_sl' => $page_sl
         ];
-        return view('research_cafe.registered_member_list', $data);  
+        return view('research_cafe.cafe_admin.registered_member_list', $data);  
     }
 
-    public function researchMemberProfileAdmin($id){
+    public function deleteRegMember(Request $request)
+    {
+        $adminUser = Auth::guard('admin')->check(); 
+        ResearchCafe::findOrFail($request->delete_id)->delete();
 
+        return redirect()->route('admin.cafe-registered-member-list')
+            ->with('success', 'Member deleted successfully');
+    }
+
+
+    public function researchMemberProfileAdmin($id){ 
         $data['cafeUser'] = Auth::guard('admin')->user();
         $data['registeredMember'] = ResearchCafe::find($id);
-        return view('research_cafe.member_profile', $data);  
+        return view('research_cafe.cafe_admin.member_profile', $data);  
     }
     public function researchCreateEventAdmin(){ 
          
@@ -65,7 +115,7 @@ class ResearchCafeAdminController extends Controller
         $data = [
             'countries'=> $countries,
         ];
-        return view('research_cafe.create_event', $data);  
+        return view('research_cafe.cafe_admin.create_event', $data);  
     } 
 
     public function editEventAdmin($id){ 
@@ -108,7 +158,7 @@ class ResearchCafeAdminController extends Controller
              
         ];
         
-        return view('research_cafe.edit_event', $data);
+        return view('research_cafe.cafe_admin.edit_event', $data);
     }
 
     // Typeahead Search Member
@@ -175,7 +225,7 @@ class ResearchCafeAdminController extends Controller
 
 
     public function researchModeratorAdmin(){ 
-        return view('research_cafe.moderator');
+        return view('research_cafe.cafe_admin.moderator');
     }
 
     public function cafeAdminLogout(Request $request)
@@ -190,51 +240,51 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function researchEventDetailsAdmin(){ 
-        return view('research_cafe.event_details');
+        return view('research_cafe.cafe_admin.event_details');
     }
 
     public function researchAllEventAdmin(){ 
-        return view('research_cafe.all_event');
+        return view('research_cafe.cafe_admin.all_event');
     }
 
     public function researchAllCourseAdmin(){ 
-        return view('research_cafe.all_course');
+        return view('research_cafe.cafe_admin.all_course');
     }
 
     public function researchAllWorkshopAdmin(){ 
-        return view('research_cafe.all_workshop');
+        return view('research_cafe.cafe_admin.all_workshop');
     }
 
     public function researchEventDetailsNewAdmin(){ 
-        return view('research_cafe.event_details_new');
+        return view('research_cafe.cafe_admin.event_details_new');
     }
 
     public function researchQuestionCategoryAdmin(){ 
-        return view('research_cafe.question_category');
+        return view('research_cafe.cafe_admin.question_category');
     }
 
     public function researchQuestionListAdmin(){ 
-        return view('research_cafe.question_list');
+        return view('research_cafe.cafe_admin.question_list');
     }
 
     public function researchQuestionAnswerAdmin(){ 
-        return view('research_cafe.question_answer');
+        return view('research_cafe.cafe_admin.question_answer');
     }
 
     public function researchMyEventAdmin(){ 
-        return view('research_cafe.my_event');
+        return view('research_cafe.cafe_admin.my_event');
     }
 
     public function researchMyWorkshopAdmin(){ 
-        return view('research_cafe.my_workshop');
+        return view('research_cafe.cafe_admin.my_workshop');
     }
 
     public function researchMyCourseAdmin(){ 
-        return view('research_cafe.my_course');
+        return view('research_cafe.cafe_admin.my_course');
     }
 
     public function researchMyServiceAdmin(){ 
-        return view('research_cafe.my_service');
+        return view('research_cafe.cafe_admin.my_service');
     } 
 
     public function researchManageEventAdmin(){ 
@@ -253,33 +303,31 @@ class ResearchCafeAdminController extends Controller
             'adminUser' => $adminUser,
         ];
 
-        return view('research_cafe.manage_event', $data);
-    }
-
-    
+        return view('research_cafe.cafe_admin.manage_event', $data);
+    } 
 
     public function researchManageWorkshopAdmin(){ 
-        return view('research_cafe.manage_workshop');
+        return view('research_cafe.cafe_admin.manage_workshop');
     }
 
     public function researchManageCourseAdmin(){ 
-        return view('research_cafe.manage_course');
+        return view('research_cafe.cafe_admin.manage_course');
     }
 
     public function researchManageServiceAdmin(){ 
-        return view('research_cafe.manage_service');
+        return view('research_cafe.cafe_admin.manage_service');
     } 
 
     public function researchReserveSeatAdmin(){ 
-        return view('research_cafe.reserve_a_seat'); 
+        return view('research_cafe.cafe_admin.reserve_a_seat'); 
     } 
 
     public function researchCreateWorkshopAdmin(){ 
-        return view('research_cafe.create_workshop'); 
+        return view('research_cafe.cafe_admin.create_workshop'); 
     }
 
     public function researchCreateCourseAdmin(){ 
-        return view('research_cafe.create_course'); 
+        return view('research_cafe.cafe_admin.create_course'); 
     }
 
     public function researchManageEventDetailsAdmin($id){
@@ -309,11 +357,11 @@ class ResearchCafeAdminController extends Controller
             'eventMemberList' => $eventMemberList,
         ];
 
-        return view('research_cafe.manage_event_details', $data); 
+        return view('research_cafe.cafe_admin.manage_event_details', $data); 
     }
 
     public function researchMyCommunityAdmin(){ 
-        return view('research_cafe.my_community'); 
+        return view('research_cafe.cafe_admin.my_community'); 
     }
 
     public function researchMyCommunityDetailsAdmin(){ 

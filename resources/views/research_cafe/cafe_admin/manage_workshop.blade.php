@@ -1,4 +1,4 @@
-@extends('research_cafe.layouts.master')
+@extends('research_cafe.cafe_admin.layouts.master')
 @push('title') Manage Workshop @endpush
 @push('css')
 <style>

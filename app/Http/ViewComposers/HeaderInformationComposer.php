@@ -42,14 +42,7 @@ class HeaderInformationComposer{
             } else {
                 $pendingVerifiyOtp = false;
             }
-        }
-        elseif (Auth::guard('admin')->check()) {
-            $adminUser = Auth::guard('admin')->user();
-            if ($adminUser->type == 2) { 
-                $cafeProfile = $adminUser;
-                $pendingVerifiyOtp = false;
-            }
-        }
+        } 
         
         // Get countries
         $countries = Country::where('status', 1)->orderBy('name', 'asc')->get();
