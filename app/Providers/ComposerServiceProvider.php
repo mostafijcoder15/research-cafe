@@ -24,6 +24,7 @@ class ComposerServiceProvider extends ServiceProvider
     public function boot()
     {
         View::composer('research_cafe.layouts.header','App\Http\ViewComposers\HeaderInformationComposer');
+        View::composer('research_cafe.cafe_admin.layouts.header','App\Http\ViewComposers\AdminCafeHeaderInformationComposer');
         
 
     }

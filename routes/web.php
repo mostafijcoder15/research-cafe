@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AjaxCafeAdminController;
 
 
 /*
@@ -198,7 +199,12 @@ Route::group([
                 ->name('admin-cafe-reserve-a-seat');
         Route::get('registered-member-list',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchRegisteredMemberListAdmin'])
-                ->name('admin-cafe-registered-member-list');
+                ->name('admin.cafe-registered-member-list');
+
+        Route::delete('delete-reg-member', 
+                [App\Http\Controllers\ResearchCafeAdminController::class,'deleteRegMember'])
+                ->name('admin.delete_reg_member');
+
         Route::get('member-profile/{id}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchMemberProfileAdmin'])
                 ->name('admin.cafe-member-profile');
@@ -236,17 +242,41 @@ Route::group([
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
                 ->name('admin-cafe-my-community-details');
 
-        Route::get('ajax/{name}','AjaxCafeAdminController@get')->name('admin.ajax-get');
-        Route::post('ajax/{name}','AjaxCafeAdminController@post')->name('admin.ajax-post');
+        Route::get('my-community-details',
+                [App\Http\Controllers\AjaxCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
+                ->name('admin-cafe-my-community-details'); 
 
 });
 
+// Cafe Ajax
+Route::get('ajax/{name}',[
+        App\Http\Controllers\AjaxController::class,'get'
+])->name('ajax-get');
 
-Route::get('modal/{name}','ModalController@get')->name('modal-get');
-Route::post('modal/{name}','ModalController@post')->name('modal-post');
-Route::get('ajax/{name}','AjaxController@get')->name('ajax-get');
-Route::post('ajax/{name}','AjaxController@post')->name('ajax-post');
-Route::get('sub-content/{name}', [App\Http\Controllers\Applicant\SubContentController::class, 'get'])->name('sub-content');
+Route::post('ajax/{name}',[
+        App\Http\Controllers\AjaxController::class,'post'
+])->name('ajax-post');
+
+// Both Ajax
+Route::get('admin/ajax-admin/{name}',[
+        AjaxCafeAdminController::class,'get'
+])->name('admin.ajax-get');
+
+Route::post('admin/ajax-admin/{name}',[
+       AjaxCafeAdminController::class,'post'
+])->name('admin.ajax-post');
+
+Route::get('modal/{name}',[
+        App\Http\Controllers\ModalController::class,'get'
+])->name('modal-get');
+Route::post('modal/{name}',[
+        App\Http\Controllers\ModalController::class,'post'
+])->name('modal-post');
+//Route::get('ajax/{name}','AjaxController@get')->name('ajax-get');
+//Route::post('ajax/{name}','AjaxController@post')->name('ajax-post');
+Route::get('sub-content/{name}', [
+        App\Http\Controllers\Applicant\SubContentController::class, 'get'
+])->name('sub-content');
 
 // Cron Jobs
 Route::group([

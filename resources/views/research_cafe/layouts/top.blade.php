@@ -36,7 +36,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
 
     <link href="{{asset('assets/flaticon-2.6-0/css/uicons-regular-rounded.css')}}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.6.15/sweetalert2.min.css">
     <link rel="stylesheet" href="{{asset('web/css/sweetalert/sweetalert.css')}}">
+    <script src="{{ asset('css/jquery.min.js') }}"></script>
+    <script src="{{ asset('css/jquery-ui.min.js') }}"></script>
 
     <style>
         body {

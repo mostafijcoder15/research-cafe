@@ -63,7 +63,8 @@ class AjaxCafeAdminController extends Controller
 
 	public function post($name, Request $req)
 	{
-        $carbon=new \Carbon\Carbon;
+         
+        $carbon= new \Carbon\Carbon;
 
 		if($name=="update_password_reset_info"){
 
@@ -417,8 +418,8 @@ class AjaxCafeAdminController extends Controller
                 'max_reservation' => 'required|integer',
 
                 // Language
-                'language'   => 'required|array|min:1',
-                'language.*' => 'string|max:50',
+                //'language'   => 'required|array|min:1',
+                //'language.*' => 'string|max:50',
 
                 // Audience
                 //'audience'      => 'required|array|min:1',
@@ -436,7 +437,7 @@ class AjaxCafeAdminController extends Controller
                 'learning'   => 'required|array|min:1',
                 'learning.*' => 'string|max:255',
 
-                'skills'     => 'required|array|min:1',
+                'skills'     => 'required',
                 'skills.*'   => 'string|max:255',
 
                 // Requirements
@@ -504,10 +505,10 @@ class AjaxCafeAdminController extends Controller
                 'capacity.required' => 'Event capacity is required.',
                 'capacity.min'      => 'Event capacity must be at least 1.',
 
-                'max_reservation.gte' =>
-                    'Maximum reservation must be greater than or equal to capacity.',
+                // 'max_reservation.gte' =>
+                //     'Maximum reservation must be greater than or equal to capacity.',
 
-               'language.required' => 'Please select at least one language.',
+               //'language.required' => 'Please select at least one language.',
 
                 //'audience.required' => 'Please select at least one audience type.',
 
@@ -693,11 +694,24 @@ class AjaxCafeAdminController extends Controller
             $event->speakers()->delete();
 
             // Finally delete event
-            $event->delete();
-
+            $event->delete(); 
             return response(
                 ['msg'=>'Deleted successfully.']
             );
+
+        }elseif($name=="delete_reg_member"){
+
+            $membership = ResearchCafe::find($req->delete_id);
+
+            if (!$membership) {
+                return response()->json(['msg' => 'Data not found'], 404);
+            }
+
+            $membership->delete(); 
+            return response(
+                ['msg'=>'Deleted successfully.']
+            );
+
         }elseif($name=="create_membership_event"){
             $validator=\Validator::make($req->all(), [
                 'member_id' =>'required', 
@@ -724,22 +738,12 @@ class AjaxCafeAdminController extends Controller
             );
         }elseif($name=="delete_event_membership"){
             
-            $eventMembership = EventMembership::findOrFail($req->delete_id);
+            $eventMembership = EventMembership::find($req->delete_id);
 
-            $eventMembership->delete();
-
+            $eventMembership->delete(); 
             return response(
                 ['msg'=>'Member deleted successfully.']
             );
-        }elseif($name=="delete_membership"){
-
-            $membership = ResearchCafe::findOrFail($req->delete_id);
-
-            $membership->delete();
-
-            return response(
-                ['msg'=>'Member deleted successfully.']
-            );
-        }
+        } 
     }
 }

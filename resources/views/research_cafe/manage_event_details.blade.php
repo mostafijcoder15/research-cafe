@@ -448,72 +448,72 @@
                         </form>
                     </div>
                    
-                        <div class="radius_tbl_box">
-                            <table class="table line_tbl">
-                                <thead>
+                    <div class="radius_tbl_box">
+                        <table class="table line_tbl">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">SL</th>
+                                    <th>Member Name</th>
+                                    <th>Membership Number</th>
+                                    <th>Register Date</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if($eventMemberList->count() > 0)
+                                    @foreach($eventMemberList as $key => $eventMember)
+                                        @php
+                                            $member = $eventMember->member;
+                                        @endphp
+
+                                        @if($member)
+                                            <tr>
+                                                <td class="text-center">{{ $key + 1 }}</td> 
+                                                <td>
+                                                    <div class="img_content">
+                                                        <div class="left">
+                                                            @if(cn($member,'natinality'))
+                                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'country.iso_3166_2','')).'.svg' }}"
+                                                                    class="tooltips"
+                                                                    data-tooltip="{{ cn($member,'country.name','') }}"
+                                                                    alt="Flag">
+                                                            @endif
+                                                        </div>
+
+                                                        <div class="right">
+                                                            <span class="bold_text">
+                                                                {{ $member->first_name }} {{ $member->last_name }}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <span class="bold_text">{{ $member->membership_number }}</span>
+                                                </td>
+
+                                                <td>
+                                                    {{ $eventMember->created_at->format('d M Y') }}
+                                                </td>
+
+                                                <td class="text-center">
+                                                    <div class="action_btn mx-auto"  data-tooltip="Delete">
+                                                        <a class="delete_member" data-id="{{$eventMember->id}}">
+                                                            <i class="fi fi-rr-trash"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                    @endforeach
+                                @else
                                     <tr>
-                                        <th class="text-center">SL</th>
-                                        <th>Member Name</th>
-                                        <th>Membership Number</th>
-                                        <th>Register Date</th>
-                                        <th class="text-center">Action</th>
+                                        <td colspan="5" class="text-center text-danger">No Member available</td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @if($eventMemberList->count() > 0)
-                                        @foreach($eventMemberList as $key => $eventMember)
-                                            @php
-                                                $member = $eventMember->member;
-                                            @endphp
-
-                                            @if($member)
-                                                <tr>
-                                                    <td class="text-center">{{ $key + 1 }}</td> 
-                                                    <td>
-                                                        <div class="img_content">
-                                                            <div class="left">
-                                                                @if(cn($member,'natinality'))
-                                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'country.iso_3166_2','')).'.svg' }}"
-                                                                        class="tooltips"
-                                                                        data-tooltip="{{ cn($member,'country.name','') }}"
-                                                                        alt="Flag">
-                                                                @endif
-                                                            </div>
-
-                                                            <div class="right">
-                                                                <span class="bold_text">
-                                                                    {{ $member->first_name }} {{ $member->last_name }}
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-
-                                                    <td>
-                                                        <span class="bold_text">{{ $member->membership_number }}</span>
-                                                    </td>
-
-                                                    <td>
-                                                        {{ $eventMember->created_at->format('d M Y') }}
-                                                    </td>
-
-                                                    <td class="text-center">
-                                                        <div class="action_btn mx-auto"  data-tooltip="Delete">
-                                                            <a class="delete_member" data-id="{{$eventMember->id}}">
-                                                                <i class="fi fi-rr-trash"></i>
-                                                            </a>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endif
-                                        @endforeach
-                                    @else
-                                        <tr>
-                                            <td colspan="5" class="text-center">No Member available</td>
-                                        </tr>
-                                    @endif 
-                                </tbody>
-                            </table>
-                        </div>
+                                @endif 
+                            </tbody>
+                        </table>
+                    </div>
                     
                 </div>
                 {{-- <div class="no_info_box">No Member available</div> --}}

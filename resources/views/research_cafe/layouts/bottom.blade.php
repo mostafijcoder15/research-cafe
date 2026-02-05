@@ -1,7 +1,5 @@
 <!-- javascript -->
-<script src="{{asset('web/js/bootstrap.bundle.min.js')}}"></script>
-
-<script src="{{ asset('css/jquery.min.js') }}"></script>
+<script src="{{asset('web/js/bootstrap.bundle.min.js')}}"></script> 
 
 <!-- SLIDER -->
 <script src="{{asset('web/js/tiny-slider.js')}}"></script>
@@ -16,10 +14,11 @@
 <script src="{{ asset('css/wait-me/waitMe.min.js')}}"></script> 
 <script src="{{asset('web/js/plugins.init.js')}}"></script><!--Note: All init js like tiny slider, counter, countdown, maintenance, lightbox, gallery, swiper slider, aos animation etc.-->
 <script src="{{ asset('css/flatpickr/dist/flatpickr.min.js') }}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.6.15/sweetalert2.min.js"></script>
 <script src="{{asset('web/css/sweetalert/sweetalert.min.js')}}"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="{{asset('web/js/app.js')}}"></script><!--Note: All important javascript like page loader, menu, sticky menu, menu-toggler, one page menu etc. -->
-<script src="{{asset('web/css/sweetalert/sweetalert.min.js')}}"></script>
+ 
 <script>
     document.querySelectorAll('.tagline .dropdown-toggle').forEach(function(drop){
         drop.removeAttribute('data-bs-toggle');
@@ -233,9 +232,7 @@
     //     });
     // });
     
-</script>
-
-<script>
+ 
     $(document).ready(function() {
         $('.personal_information_update_form').on('submit', function(event){
             event.preventDefault();
@@ -290,10 +287,9 @@
         // On click
         othersCheckbox.addEventListener('change', toggleOthersReason);
     });
-</script>
 
-{{-- For Custom Tooltip --}}
-<script>
+
+ 
     let tooltip;
 
     document.addEventListener('mouseover', function (e) {
