@@ -267,6 +267,12 @@
         position: relative;
         top: .2rem;
     }
+    .community .left.browse_more .info_box.line:before{
+        display: none;
+    }
+    .community .left.browse_more .info_box.line:after{
+        display: none;
+    }
 
 </style>
 @endpush
@@ -361,7 +367,7 @@
                                 </div>
                             </div> --}}
                             <div>
-                                <div class="bold_line">Launch Your Campus Community with Us</div>
+                                <div class="bold_line">Launch your campus community with us</div>
                                 <p class="mb-2">We invite you to bring our platform to your campus and build a vibrant community of learners. Our team will provide full support, including resources and expertise, to help you succeed.</p>
                                 <p class="mb-0">To get started, simply gather a group of 10 students who are eager to develop research skills, and we will guide you every step of the way. Contact us to explore how we can collaborate and bring this initiative to your campus.</p>
                             </div>
@@ -428,7 +434,7 @@
                         <div class="white_box left browse_more">
                             <div class="row">
                                 <div class="col-md-9">
-                                    <div class="info_box line mb-4 mt-0">
+                                    <div class="info_box line mb-2 mt-0">
                                         <div class="left">
                                             <i class="fi fi-rr-globe-user"></i>
                                         </div>
