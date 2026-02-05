@@ -545,6 +545,56 @@
             margin-bottom: 0;
         }
 
+        .sweet-alert{
+            width: 350px !important;
+            padding: 1.5rem !important;
+            border-radius: .375rem !important;
+            margin-left: -175px !important;
+            margin-top: -150px !important;
+        }
+        .sweet-alert .sa-icon{
+            border: 2px solid #8b83cf4d !important;
+            border-radius: .375rem !important;
+            width: 3rem !important;
+            height: 3rem !important;
+        }
+        .sweet-alert .sa-icon.sa-warning .sa-body{
+            background: #afaad6 !important;
+            height: 1.5rem !important;
+            top: 8px !important;
+        }
+        .sweet-alert .sa-icon.sa-warning .sa-dot{
+            background: #afaad6 !important;
+            bottom: 6px !important;
+        }
+        .sweet-alert h2{
+            font-size: 1.25rem !important;
+            color: #50519e;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        .sweet-alert .lead.text-muted{
+            color: #737578 !important;
+            font-size: 1rem;
+        }
+        .sweet-alert .sa-button-container .btn{
+            border-radius: 0.375rem;
+            padding: .25rem .75rem;
+            font-size: .8rem;
+            box-shadow: none;
+            margin: 0 .15rem;
+        }
+        .sweet-alert .sa-button-container .btn.confirm{
+            background: #372580 !important;
+            color: #fff !important;
+            border: 1px solid #372580 !important;
+        }
+        .sweet-alert .sa-button-container .btn.cancel{
+            background: #ffc107 !important;
+            color: #fff !important;
+            border: 1px solid #ffc107 !important;
+        }
+
         /* Custom Tooltip */
         .tooltip-popup {
             position: fixed;
