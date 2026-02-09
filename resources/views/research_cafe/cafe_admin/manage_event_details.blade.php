@@ -161,10 +161,10 @@
   *
   * ---------------------------------------------------------------------------- */
     .twitter-typeahead {
-        width: 100%; 
+        width: 100%;
     }
     .tt-hint {
-        color: #999; 
+        color: #999;
     }
     .tt-menu {
         width: 100%;
@@ -179,38 +179,38 @@
         box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
     }
     .typeahead-scrollable .tt-menu {
-        max-height: 250px; 
+        max-height: 250px;
     }
     .tt-suggestion {
         color: #333;
         padding: 0.5rem 1rem;
         cursor: pointer;
-        transition: all ease-in-out 0.15s; 
+        transition: all ease-in-out 0.15s;
     }
     @media screen and (prefers-reduced-motion: reduce) {
         .tt-suggestion {
-        transition: none; 
-        } 
+        transition: none;
+        }
     }
     .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
         color: #333;
-        background-color: #f5f5f5; 
+        background-color: #f5f5f5;
     }
     .tt-heading {
         padding: 0.5rem 1rem;
         display: block;
         font-weight: 700;
         margin-top: 0.5rem;
-        margin-bottom: 0.5rem; 
+        margin-bottom: 0.5rem;
     }
     .tt-dataset-group:first-child .tt-heading:first-child {
         margin-top: 0;
     }
     .typeahead-template .empty-message {
         padding: 0.5rem 1rem;
-        text-align: center; 
+        text-align: center;
     }
-    
+
 </style>
 @endpush
 @section('content')
@@ -251,7 +251,7 @@
                                                 {{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}
                                             @elseif(!empty($eventDetails->host_company_id))
                                                 {{ $eventDetails->hostCompany->first_name ?? '' }} {{ $eventDetails->hostCompany->last_name ?? '' }}
-                                            @endif 
+                                            @endif
                                         </span>
                                     </div>
                                 </div>
@@ -270,24 +270,26 @@
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format: 
+                                    Session Format:
                                     @if($eventDetails->session_format == 'online')
                                         <span class="bold">Online</span>
                                     @endif
                                     @if($eventDetails->session_format == 'in_person')
-                                        <span class="bold">In Person</span> 
-                                    @endif 
+                                        <span class="bold">In Person</span>
+                                    @endif
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-fee-receipt"></i>
-                                    Admission Fees: 
-                                    <span class="bold">
-                                        {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                    <div class="item">
+                                        <i class="fi fi-rr-fee-receipt"></i>
+                                        Admission Fees:
+                                        <span class="bold">
+                                            {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }}
 
-                                    </span>
-                                </div>
+                                        </span>
+                                    </div>
+                                @endif
                                 <div class="item">
-                                     @php 
+                                     @php
                                         // $date_time = $event->start_date . ' ' . $event->start_time;
 
                                         $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
@@ -296,10 +298,10 @@
                                         $now = \Carbon\Carbon::now();
 
                                         $daysRemaining  = $now->diffInDays($deadline, false);
-                                    @endphp 
-                                    
+                                    @endphp
+
                                     <i class="fi fi-rr-calendar-exclamation"></i>
-                                    Deadline: 
+                                    Deadline:
                                     @if($deadline->isFuture())
                                         <span class="bold">
                                             {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
@@ -327,17 +329,17 @@
                                             $totalMinutes = $start->diffInMinutes($end);
                                             $hours = intdiv($totalMinutes, 60);
                                             $minutes = $totalMinutes % 60;
-                                        @endphp 
-                                        <span class="bold"> 
+                                        @endphp
+                                        <span class="bold">
                                             {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
-                                        </span> 
-                                    @endif 
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="row mt-3 bottom_row">
-                        <div class="col-md-4"> 
+                        <div class="col-md-4">
                             @if($eventDetails->languages && $eventDetails->languages->count())
                                 <span class="icon_line d-block mb-1">
                                     <i class="fi fi-rr-shield-trust me-1"></i>
@@ -347,7 +349,7 @@
                             @endif
                             <span class="icon_line d-block">
                                 <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Suitable for:</span> 
+                                <span>Suitable for:</span>
                                @php
                                     $audienceList = [
                                         1 => 'Student',
@@ -359,13 +361,13 @@
                                     ];
                                 @endphp
 
-                                {{ 
+                                {{
                                     $eventDetails->audiences
                                         ->pluck('audience')
                                         ->map(fn ($id) => $audienceList[$id] ?? '')
                                         ->implode(', ')
                                 }}
- 
+
                             </span>
                         </div>
                         <div class="col-md-4">
@@ -380,7 +382,7 @@
                             </span>
                             <span class="icon_line d-block">
                                 <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Level:</span> 
+                                <span>Level:</span>
                                 @if($eventDetails->level == 'beginner')
                                     Beginner
                                 @elseif($eventDetails->level == 'intermediate')
@@ -447,7 +449,7 @@
                             </div>
                         </form>
                     </div>
-                   
+
                     <div class="radius_tbl_box">
                         <table class="table line_tbl">
                             <thead>
@@ -468,7 +470,7 @@
 
                                         @if($member)
                                             <tr>
-                                                <td class="text-center">{{ $key + 1 }}</td> 
+                                                <td class="text-center">{{ $key + 1 }}</td>
                                                 <td>
                                                     <div class="img_content">
                                                         <div class="left">
@@ -510,11 +512,11 @@
                                     <tr>
                                         <td colspan="5" class="text-center text-danger">No Member available</td>
                                     </tr>
-                                @endif 
+                                @endif
                             </tbody>
                         </table>
                     </div>
-                    
+
                 </div>
                 {{-- <div class="no_info_box">No Member available</div> --}}
             </div>
@@ -553,22 +555,22 @@
             hint: true,
             highlight: true,
             minLength: 1
-        }, 
+        },
         {
             name: 'states',
             source: states,
-            display: function(item) { 
-                return item.membership_number; 
+            display: function(item) {
+                return item.membership_number;
             },
             limit: 10,
-            templates: {  
-                suggestion: function(row){   
+            templates: {
+                suggestion: function(row){
                     return "<div class='text-left'>" + row.membership_number  + "</div>";
-                } 
+                }
             }
-        }).on('typeahead:selected', function(event, suggestion) { 
+        }).on('typeahead:selected', function(event, suggestion) {
             $('#typeahead').val(suggestion.membership_number);
-            $('#member_id').val(suggestion.id); 
+            $('#member_id').val(suggestion.id);
             $('.member_name').val(suggestion.first_name + (suggestion.last_name ? ' ' + suggestion.last_name : ''));
         });
 
@@ -577,7 +579,7 @@
             event.preventDefault();
             var self = $(this);
             ajax_form(self, function(self){
-               window.location.reload(); 
+               window.location.reload();
             });
         });
 
@@ -595,18 +597,18 @@
                 confirmButtonClass: "btn-danger",
                 cancelButtonClass: "btn-info",
                 confirmButtonText: "Yes, delete!",
-                cancelButtonText: "No, cancel!", 
-            }, function(isConfirm){ 
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
                 if(isConfirm){
                     $.post("{{ route('admin.ajax-post', ['name'=>'delete_event_membership']) }}",form_data
-                    ).done(function(res){ 
+                    ).done(function(res){
                         pop_up_msg(res.msg);
-                        window.location.reload(); 
+                        window.location.reload();
                     }).fail(function(err){
                         pop_up_msg(err_msg(err), 'error');
                     });
                 }
-            }); 
+            });
         });
     });
 </script>

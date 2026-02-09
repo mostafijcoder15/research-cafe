@@ -29,15 +29,15 @@ use App\Score;
 use App\Workexperience;
 use App\Models\Event;
 use App\Models\EventAudience;
-use App\Models\EventAudienceCountry; 
+use App\Models\EventAudienceCountry;
 use App\Models\EventLanguage;
 use App\Models\EventLearning;
 use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
-use App\Models\EventSpeaker; 
-use App\Models\EventMembership; 
-use App\Country; 
+use App\Models\EventSpeaker;
+use App\Models\EventMembership;
+use App\Country;
 use Carbon\Carbon;
 use Session;
 use Mail;
@@ -63,7 +63,7 @@ class AjaxCafeAdminController extends Controller
 
 	public function post($name, Request $req)
 	{
-         
+
         $carbon= new \Carbon\Carbon;
 
 		if($name=="update_password_reset_info"){
@@ -123,10 +123,10 @@ class AjaxCafeAdminController extends Controller
                 // Event format & venue
                 'session_format' => 'required|in:in_person,online',
 
-                'venue_session_link'=> 'nullable|string|',
+                //'venue_session_link'=> 'nullable|string|',
                 // 'venue_address'  => 'required_if:session_format,in_person|string|max:255',
                 // 'venue_city'     => 'required_if:session_format,in_person|string|max:100',
-                'venue_post_code'=> 'nullable|string|max:20',
+                //'venue_post_code'=> 'nullable|string|max:20',
                 // 'venue_country'  => 'required|integer',
 
                 // Date & time
@@ -136,13 +136,13 @@ class AjaxCafeAdminController extends Controller
                 'end_date'   => 'required|date_format:d-m-Y|after_or_equal:start_date',
                 'end_time'   => 'required|date_format:H:i',
 
-                'registration_deadline'       => 'required|date_format:d-m-Y',
-                'registration_deadline_time'  => 'required|date_format:H:i',
+                //'registration_deadline'       => 'required|date_format:d-m-Y',
+                //'registration_deadline_time'  => 'required|date_format:H:i',
 
                 // Event properties
-                'level'    => 'required|in:beginner,intermediate,advanced',
-                'capacity' => 'required|integer|min:1',
-                'max_reservation' => 'required|integer',
+                //'level'    => 'required|in:beginner,intermediate,advanced',
+                //'capacity' => 'required|integer|min:1',
+                //'max_reservation' => 'required|integer',
 
                 // Language
                 //'language'   => 'required|array|min:1',
@@ -156,50 +156,50 @@ class AjaxCafeAdminController extends Controller
                // 'aud_country.*' => 'integer|exists:countries,id',
 
                 // Admission
-                'admission_type' => 'required|in:free,paid',
-                'admission_currency' => 'required_if:admission_type,paid|string|max:5',
-                'admission_amount'   => 'required_if:admission_type,paid|numeric|min:0',
+                //'admission_type' => 'required|in:free,paid',
+                //'admission_currency' => 'required_if:admission_type,paid|string|max:5',
+                //'admission_amount'   => 'required_if:admission_type,paid|numeric|min:0',
 
                 // Learning & skills
-                'learning'   => 'required|array|min:1',
-                'learning.*' => 'string|max:255',
+                //'learning'   => 'required|array|min:1',
+                //'learning.*' => 'string|max:255',
 
                 //'skills'     => 'required|array|min:1',
                 //'skills.*'   => 'string|max:255',
 
                 // Requirements
-                'requirements'   => 'nullable|array',
-                'requirements.*' => 'string',
+                // 'requirements'   => 'nullable|array',
+                // 'requirements.*' => 'string',
 
                 // Session info
-                'session'      => 'required|array|min:1',
-                'session.*'    => 'string|max:20',
+                // 'session'      => 'required|array|min:1',
+                // 'session.*'    => 'string|max:20',
 
-                'session_time'   => 'required|array|min:1',
-                'session_time.*' => 'date_format:H:i',
+                // 'session_time'   => 'required|array|min:1',
+                // 'session_time.*' => 'date_format:H:i',
 
                 // Speakers
-                'speakers.name'        => 'required|array|min:1',
-                'speakers.name.*'      => 'required|string|max:255',
+                // 'speakers.name'        => 'required|array|min:1',
+                // 'speakers.name.*'      => 'required|string|max:255',
 
-                'speakers.designation' => 'required|array|min:1',
-                'speakers.designation.*' => 'required|string|max:255',
+                // 'speakers.designation' => 'required|array|min:1',
+                // 'speakers.designation.*' => 'required|string|max:255',
 
-                'speakers.university'  => 'required|array|min:1',
-                'speakers.university.*'=> 'required|string|max:255',
+                // 'speakers.university'  => 'required|array|min:1',
+                // 'speakers.university.*'=> 'required|string|max:255',
 
-                'speakers.country_id'  => 'required|array|min:1',
-                'speakers.country_id.*'=> 'required|integer|exists:countries,id',
+                // 'speakers.country_id'  => 'required|array|min:1',
+                // 'speakers.country_id.*'=> 'required|integer|exists:countries,id',
 
-                // Certificates
-                'certificate_completion'   => 'nullable|boolean',
-                'certificate_participation'=> 'nullable|boolean',
+                // // Certificates
+                // 'certificate_completion'   => 'nullable|boolean',
+                // 'certificate_participation'=> 'nullable|boolean',
 
                 // Host
                // 'host_type' => 'required|in:company,member',
                // 'ref_id'    => 'required|integer',
 
-            ], [ 
+            ], [
 
                 'title.required' => 'Event title is required.',
                 'title.max'      => 'Event title must not exceed 255 characters.',
@@ -210,10 +210,10 @@ class AjaxCafeAdminController extends Controller
                 'session_format.required' => 'Please select a session format.',
                 'session_format.in'       => 'Invalid session format selected.',
 
-                'venue_address.required_if' => 'Venue address is required for in-person events.',
-                'venue_city.required_if'    => 'Venue city is required for in-person events.',
+                // 'venue_address.required_if' => 'Venue address is required for in-person events.',
+                // 'venue_city.required_if'    => 'Venue city is required for in-person events.',
 
-                'venue_country.required' => 'Venue country is required.',
+                // 'venue_country.required' => 'Venue country is required.',
 
                 'start_date.required' => 'Start date is required.',
                 'start_date.date_format' => 'Start date must be in DD-MM-YYYY format.',
@@ -227,13 +227,13 @@ class AjaxCafeAdminController extends Controller
                 //'registration_deadline.before_or_equal' =>
                     //'Registration deadline must be on or before the event start date.',
 
-                'level.required' => 'Please select an event level.',
+                // 'level.required' => 'Please select an event level.',
 
-                'capacity.required' => 'Event capacity is required.',
-                'capacity.min'      => 'Event capacity must be at least 1.',
+                // 'capacity.required' => 'Event capacity is required.',
+                // 'capacity.min'      => 'Event capacity must be at least 1.',
 
-                'max_reservation.gte' =>
-                    'Maximum reservation must be greater than or equal to capacity.',
+                // 'max_reservation.gte' =>
+                //     'Maximum reservation must be greater than or equal to capacity.',
 
                // 'language.required' => 'Please select at least one language.',
 
@@ -241,20 +241,20 @@ class AjaxCafeAdminController extends Controller
 
                 //'aud_country.required' => 'Please select at least one audience country.',
 
-                'admission_type.required' => 'Please select admission type.',
-                'admission_currency.required_if' =>
-                    'Admission currency is required for paid events.',
-                'admission_amount.required_if' =>
-                    'Admission amount is required for paid events.',
+                // 'admission_type.required' => 'Please select admission type.',
+                // 'admission_currency.required_if' =>
+                //     'Admission currency is required for paid events.',
+                // 'admission_amount.required_if' =>
+                //     'Admission amount is required for paid events.',
 
-                'learning.required' => 'Please add at least one learning outcome.',
+                // 'learning.required' => 'Please add at least one learning outcome.',
                 //'skills.required'   => 'Please add at least one skill.',
 
-                'session.required' => 'Please select at least one session year.',
-                'session_time.required' => 'Please provide session time.',
+                // 'session.required' => 'Please select at least one session year.',
+                // 'session_time.required' => 'Please provide session time.',
 
-                'speakers.name.required' => 'At least one speaker is required.',
-                'speakers.name.*.required' => 'Speaker name is required.',
+                // 'speakers.name.required' => 'At least one speaker is required.',
+                // 'speakers.name.*.required' => 'Speaker name is required.',
 
                 //'host_type.required' => 'Host type is required.',
                 //'ref_id.required' => 'Host reference is required.',
@@ -307,17 +307,17 @@ class AjaxCafeAdminController extends Controller
                 'host_member_id'  => $req->host_member_id,
                 'host_company_id' => $req->host_company_id,
                 'created_by'=> $user->id,
-            ]); 
+            ]);
 
-            
-            $languages = array_filter(array_map('trim', explode(',', $req->language)));  
-         
+
+            $languages = array_filter(array_map('trim', explode(',', $req->language)));
+
             foreach ($languages as $lang) {
                 EventLanguage::create([
                     'event_id' => $event->id,
                     'language' => $lang,
                 ]);
-            } 
+            }
 
             foreach ($req->audience as $aud) {
                 EventAudience::create([
@@ -340,16 +340,16 @@ class AjaxCafeAdminController extends Controller
                 ]);
             }
 
-         
+
             $skills = array_filter(array_map('trim', explode(',', $req->skills)));
-         
+
             foreach ($skills as $skill) {
                 EventSkill::create([
                     'event_id' => $event->id,
                     'skill' => $skill,
                 ]);
-            } 
-            
+            }
+
 
             if ($req->requirements) {
                 foreach ($req->requirements as $reqItem) {
@@ -383,7 +383,7 @@ class AjaxCafeAdminController extends Controller
 
             return response(
                     ['msg'=>'Saved successfully.']
-                ); 
+                );
         }elseif($name=="update_event"){
 
             $validator=\Validator::make($req->all(), [
@@ -396,10 +396,10 @@ class AjaxCafeAdminController extends Controller
                 // Event format & venue
                 'session_format' => 'required|in:in_person,online',
 
-                'venue_session_link'=> 'nullable|string|',
+                // 'venue_session_link'=> 'nullable|string|',
                 // 'venue_address'  => 'required_if:session_format,in_person|string|max:255',
                 // 'venue_city'     => 'required_if:session_format,in_person|string|max:100',
-                'venue_post_code'=> 'nullable|string|max:20',
+                //'venue_post_code'=> 'nullable|string|max:20',
                 // 'venue_country'  => 'required|integer',
 
                 // Date & time
@@ -409,13 +409,13 @@ class AjaxCafeAdminController extends Controller
                 'end_date'   => 'required|date_format:d-m-Y|after_or_equal:start_date',
                 'end_time'   => 'required|date_format:H:i',
 
-                'registration_deadline'       => 'required|date_format:d-m-Y',
-                'registration_deadline_time'  => 'required|date_format:H:i',
+                // 'registration_deadline'       => 'required|date_format:d-m-Y',
+                // 'registration_deadline_time'  => 'required|date_format:H:i',
 
                 // Event properties
-                'level'    => 'required|in:beginner,intermediate,advanced',
-                'capacity' => 'required|integer|min:1',
-                'max_reservation' => 'required|integer',
+                // 'level'    => 'required|in:beginner,intermediate,advanced',
+                // 'capacity' => 'required|integer|min:1',
+                // 'max_reservation' => 'required|integer',
 
                 // Language
                 //'language'   => 'required|array|min:1',
@@ -429,50 +429,50 @@ class AjaxCafeAdminController extends Controller
                // 'aud_country.*' => 'integer|exists:countries,id',
 
                 // Admission
-                'admission_type' => 'required|in:free,paid',
-                'admission_currency' => 'required_if:admission_type,paid|string|max:5',
-                'admission_amount'   => 'required_if:admission_type,paid|numeric|min:0',
+                // 'admission_type' => 'required|in:free,paid',
+                // 'admission_currency' => 'required_if:admission_type,paid|string|max:5',
+                // 'admission_amount'   => 'required_if:admission_type,paid|numeric|min:0',
 
                 // Learning & skills
-                'learning'   => 'required|array|min:1',
-                'learning.*' => 'string|max:255',
+                // 'learning'   => 'required|array|min:1',
+                // 'learning.*' => 'string|max:255',
 
-                'skills'     => 'required',
-                'skills.*'   => 'string|max:255',
+                // 'skills'     => 'required',
+                // 'skills.*'   => 'string|max:255',
 
                 // Requirements
                 //'requirements'   => 'nullable|array',
                // 'requirements.*' => 'string',
 
                 // Session info
-                'session'      => 'required|array|min:1',
-                'session.*'    => 'string|max:20',
+                // 'session'      => 'required|array|min:1',
+                // 'session.*'    => 'string|max:20',
 
-                'session_time'   => 'required|array|min:1',
-                'session_time.*' => 'date_format:H:i',
+                // 'session_time'   => 'required|array|min:1',
+                // 'session_time.*' => 'date_format:H:i',
 
-                // Speakers
-                'speakers.name'        => 'required|array|min:1',
-                'speakers.name.*'      => 'required|string|max:255',
+                // // Speakers
+                // 'speakers.name'        => 'required|array|min:1',
+                // 'speakers.name.*'      => 'required|string|max:255',
 
-                'speakers.designation' => 'required|array|min:1',
-                'speakers.designation.*' => 'required|string|max:255',
+                // 'speakers.designation' => 'required|array|min:1',
+                // 'speakers.designation.*' => 'required|string|max:255',
 
-                'speakers.university'  => 'required|array|min:1',
-                'speakers.university.*'=> 'required|string|max:255',
+                // 'speakers.university'  => 'required|array|min:1',
+                // 'speakers.university.*'=> 'required|string|max:255',
 
-                'speakers.country_id'  => 'required|array|min:1',
-                'speakers.country_id.*'=> 'required|integer|exists:countries,id',
+                // 'speakers.country_id'  => 'required|array|min:1',
+                // 'speakers.country_id.*'=> 'required|integer|exists:countries,id',
 
                 // Certificates
-                'certificate_completion'   => 'nullable|boolean',
-                'certificate_participation'=> 'nullable|boolean',
+                // 'certificate_completion'   => 'nullable|boolean',
+                // 'certificate_participation'=> 'nullable|boolean',
 
                 // Host
                // 'host_type' => 'required|in:company,member',
                // 'ref_id'    => 'required|integer',
 
-            ], [ 
+            ], [
 
                 'title.required' => 'Event title is required.',
                 'title.max'      => 'Event title must not exceed 255 characters.',
@@ -483,10 +483,10 @@ class AjaxCafeAdminController extends Controller
                 'session_format.required' => 'Please select a session format.',
                 'session_format.in'       => 'Invalid session format selected.',
 
-                'venue_address.required_if' => 'Venue address is required for in-person events.',
-                'venue_city.required_if'    => 'Venue city is required for in-person events.',
+                // 'venue_address.required_if' => 'Venue address is required for in-person events.',
+                // 'venue_city.required_if'    => 'Venue city is required for in-person events.',
 
-                'venue_country.required' => 'Venue country is required.',
+                // 'venue_country.required' => 'Venue country is required.',
 
                 'start_date.required' => 'Start date is required.',
                 'start_date.date_format' => 'Start date must be in DD-MM-YYYY format.',
@@ -500,10 +500,10 @@ class AjaxCafeAdminController extends Controller
                 // 'registration_deadline.before_or_equal' =>
                 //     'Registration deadline must be on or before the event start date.',
 
-                'level.required' => 'Please select an event level.',
+                // 'level.required' => 'Please select an event level.',
 
-                'capacity.required' => 'Event capacity is required.',
-                'capacity.min'      => 'Event capacity must be at least 1.',
+                // 'capacity.required' => 'Event capacity is required.',
+                // 'capacity.min'      => 'Event capacity must be at least 1.',
 
                 // 'max_reservation.gte' =>
                 //     'Maximum reservation must be greater than or equal to capacity.',
@@ -514,23 +514,23 @@ class AjaxCafeAdminController extends Controller
 
                 //'aud_country.required' => 'Please select at least one audience country.',
 
-                'admission_type.required' => 'Please select admission type.',
-                'admission_currency.required_if' =>
-                    'Admission currency is required for paid events.',
-                'admission_amount.required_if' =>
-                    'Admission amount is required for paid events.',
+                // 'admission_type.required' => 'Please select admission type.',
+                // 'admission_currency.required_if' =>
+                //     'Admission currency is required for paid events.',
+                // 'admission_amount.required_if' =>
+                //     'Admission amount is required for paid events.',
 
-                'learning.required' => 'Please add at least one learning outcome.',
-                'skills.required'   => 'Please add at least one skill.',
+                // 'learning.required' => 'Please add at least one learning outcome.',
+                // 'skills.required'   => 'Please add at least one skill.',
 
-                'session.required' => 'Please select at least one session year.',
-                'session_time.required' => 'Please provide session time.',
+                // 'session.required' => 'Please select at least one session year.',
+                // 'session_time.required' => 'Please provide session time.',
 
-                'speakers.name.required' => 'At least one speaker is required.',
-                'speakers.name.*.required' => 'Speaker name is required.',
+                // 'speakers.name.required' => 'At least one speaker is required.',
+                // 'speakers.name.*.required' => 'Speaker name is required.',
 
                 // 'host_type.required' => 'Host type is required.',
-                 
+
 
             ]);
 
@@ -579,7 +579,7 @@ class AjaxCafeAdminController extends Controller
 
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
-                'host_company_id' => $req->host_company_id, 
+                'host_company_id' => $req->host_company_id,
             ]);
 
             // Update Languages
@@ -650,7 +650,7 @@ class AjaxCafeAdminController extends Controller
             }
 
             // Update requirements
-            EventRequirement::where('event_id', $editEvent->id)->delete(); 
+            EventRequirement::where('event_id', $editEvent->id)->delete();
 
             foreach ($req->requirements as $reqItem) {
                 EventRequirement::create([
@@ -661,7 +661,7 @@ class AjaxCafeAdminController extends Controller
 
 
             // Update requirements
-            EventSpeaker::where('event_id', $editEvent->id)->delete(); 
+            EventSpeaker::where('event_id', $editEvent->id)->delete();
 
             foreach ($req->speakers['name'] as $key => $name) {
                 EventSpeaker::create([
@@ -671,7 +671,7 @@ class AjaxCafeAdminController extends Controller
                     'university'  => $req->speakers['university'][$key],
                     'country_id'  => $req->speakers['country_id'][$key],
                 ]);
-            } 
+            }
 
 
             return response(
@@ -694,7 +694,7 @@ class AjaxCafeAdminController extends Controller
             $event->speakers()->delete();
 
             // Finally delete event
-            $event->delete(); 
+            $event->delete();
             return response(
                 ['msg'=>'Deleted successfully.']
             );
@@ -707,14 +707,14 @@ class AjaxCafeAdminController extends Controller
                 return response()->json(['msg' => 'Data not found'], 404);
             }
 
-            $membership->delete(); 
+            $membership->delete();
             return response(
                 ['msg'=>'Deleted successfully.']
             );
 
         }elseif($name=="create_membership_event"){
             $validator=\Validator::make($req->all(), [
-                'member_id' =>'required', 
+                'member_id' =>'required',
             ],[
                 'member_id.required'=>'Membership No field is required',
             ]);
@@ -737,13 +737,13 @@ class AjaxCafeAdminController extends Controller
                 ['msg'=>'Member created successfully.']
             );
         }elseif($name=="delete_event_membership"){
-            
+
             $eventMembership = EventMembership::find($req->delete_id);
 
-            $eventMembership->delete(); 
+            $eventMembership->delete();
             return response(
                 ['msg'=>'Member deleted successfully.']
             );
-        } 
+        }
     }
 }

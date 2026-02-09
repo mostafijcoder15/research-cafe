@@ -523,7 +523,7 @@
         position: relative;
         top: .2rem;
     }
-    
+
     .custom_popup {
         position: fixed;
         inset: 0;
@@ -663,13 +663,13 @@
                         <i class="fi fi-rr-hand-wave"></i>
                     </div>
                     <div class="right">
-                        <span class="main_line">Welcome to your Research Café community,  
+                        <span class="main_line">Welcome to your Research Café community,
                             @if(Auth::guard('researchcafe')->check())
                                 {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}
                             @endif
                             @if(Auth::guard('admin')->check())
                                 {{ Auth::guard('admin')->user()->name }}
-                            @endif 
+                            @endif
                             !
                         </span>
                         <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
@@ -850,7 +850,7 @@
                                                 {{ $latestEvent->hostMember->first_name ?? '' }} {{ $latestEvent->hostMember->last_name ?? '' }}
                                             @elseif(!empty($latestEvent->host_company_id))
                                                 {{ $latestEvent->hostCompany->first_name ?? '' }} {{ $latestEvent->hostCompany->last_name ?? '' }}
-                                            @endif 
+                                            @endif
                                         </span>
                                     </div>
                                 </div>
@@ -898,7 +898,7 @@
                                     </span>
                                     <span class="icon_line d-block">
                                         <i class="fi fi-rr-shield-trust me-1"></i>
-                                        <span>Suitable for:</span> 
+                                        <span>Suitable for:</span>
                                         @php
                                         $audienceList = [
                                             1 => 'Student',
@@ -910,7 +910,7 @@
                                         ];
                                     @endphp
 
-                                    {{ 
+                                    {{
                                         $latestEvent->audiences
                                             ->pluck('audience')
                                             ->map(fn ($id) => $audienceList[$id] ?? '')
@@ -931,7 +931,7 @@
                                         </span>
                                         <span class="icon_line d-block">
                                             <i class="fi fi-rr-shield-trust me-1"></i>
-                                            <span>Level:</span> 
+                                            <span>Level:</span>
                                             @if($latestEvent->level == 'beginner')
                                                 Beginner
                                             @elseif($latestEvent->level == 'intermediate')
@@ -969,7 +969,7 @@
                                                 @if($latestEvent->session_format == 'online')
                                                     <i class="fi fi-rr-video-camera-alt"></i>
                                                 @endif
-                                                @if($latestEvent->session_format == 'in_person') 
+                                                @if($latestEvent->session_format == 'in_person')
                                                     <i class="fi fi-rr-marker in_person_icon"></i>
                                                 @endif
                                             </div>
@@ -980,8 +980,8 @@
                                                         <span class="light_text">Online</span>
                                                     @endif
                                                     @if($latestEvent->session_format == 'in_person')
-                                                        <span class="light_text">In Person</span> 
-                                                    @endif  
+                                                        <span class="light_text">In Person</span>
+                                                    @endif
                                                 </span>
                                             </div>
                                         </div>
@@ -1036,7 +1036,7 @@
                             <i class="fi fi-rr-calendar-image"></i>
                             Upcoming Event
                         </h6>
-                        <div class="event_list scroll_bar"> 
+                        <div class="event_list scroll_bar">
                             @forelse($upcomingEvents as $event)
                                 <div class="flex_item">
                                     {{-- <div class="left">
@@ -1048,7 +1048,7 @@
                                             <i class="fi fi-rr-calendar-clock"></i>
                                             {{ $event->start_date ?  date('d M Y', strtotime($event->start_date)) : ''}}
                                         </span> <br>
-                                        <span class="light_text"> 
+                                        <span class="light_text">
                                            @if($event->session_format == 'online')
                                                 <i class="fi fi-rr-video-camera-alt online_icon"></i>
                                                 Online
@@ -1056,11 +1056,11 @@
                                             @if($event->session_format == 'in_person')
                                                 <i class="fi fi-rr-marker in_person_icon"></i>
                                                 In Person
-                                            @endif 
+                                            @endif
                                         </span>
                                     </div>
                                 </div>
-                            @endforeach  
+                            @endforeach
                         </div>
                         <div class="text-end mt-1">
                             <a href="{{ url('admin/all-event') }}" type="button" class="text_btn">
@@ -1084,7 +1084,7 @@
                         </div>
                         <div class="col-md-4 text-end">
                             {{-- <a href="{{ url('/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a> --}}
-                            <a href="{{ url('/all-course') }}" type="button" class="text_btn mb-3">
+                            <a href="{{ url('admin/all-course') }}" type="button" class="text_btn mb-3">
                                 View More
                                 <i class="fi fi-rr-arrow-small-right ms-1"></i>
                             </a>

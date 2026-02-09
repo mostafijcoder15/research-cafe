@@ -263,10 +263,10 @@
   *
   * ---------------------------------------------------------------------------- */
     .twitter-typeahead {
-        width: 100%; 
+        width: 100%;
     }
     .tt-hint {
-        color: #999; 
+        color: #999;
     }
     .tt-menu {
         width: 100%;
@@ -281,36 +281,36 @@
         box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
     }
     .typeahead-scrollable .tt-menu {
-        max-height: 250px; 
+        max-height: 250px;
     }
     .tt-suggestion {
         color: #333;
         padding: 0.5rem 1rem;
         cursor: pointer;
-        transition: all ease-in-out 0.15s; 
+        transition: all ease-in-out 0.15s;
     }
     @media screen and (prefers-reduced-motion: reduce) {
         .tt-suggestion {
-        transition: none; 
-        } 
+        transition: none;
+        }
     }
     .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
         color: #333;
-        background-color: #f5f5f5; 
+        background-color: #f5f5f5;
     }
     .tt-heading {
         padding: 0.5rem 1rem;
         display: block;
         font-weight: 700;
         margin-top: 0.5rem;
-        margin-bottom: 0.5rem; 
+        margin-bottom: 0.5rem;
     }
     .tt-dataset-group:first-child .tt-heading:first-child {
         margin-top: 0;
     }
     .typeahead-template .empty-message {
         padding: 0.5rem 1rem;
-        text-align: center; 
+        text-align: center;
     }
 
 </style>
@@ -327,7 +327,7 @@
             </div>
             <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_event'])}}" data-redirect="{{route('admin.manage-event')}}" class="event_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                <input type="hidden" name="id" value="{{ $editEvent->id }}" /> 
+                <input type="hidden" name="id" value="{{ $editEvent->id }}" />
                 <div class="step_1">
                     <div class="col-md-12">
                         <div class="white_box total_box">
@@ -336,31 +336,31 @@
                                     <div class="left_box">
                                         <div class="row">
                                             <div class="col-md-12 form-group mb-3">
-                                                <label class="form-label" for="title">Title</label>
+                                                <label class="form-label" for="title">Title <span class="text-danger">*</span></label>
                                                 <input type="text" class="form-control required-field" placeholder="Title" name="title" value="{{ $editEvent->title }}" autocomplete="off">
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="summary">
-                                                    Summary
+                                                    Summary <span class="text-danger">*</span>
                                                     <small class="text-muted">
                                                     Words Limit: <span id="wordCount">0</span>/150
                                                 </small>
                                                 </label>
                                                 <textarea name="summary" class="form-control required-field" id="summary" rows="3" placeholder="Summary">{{ $editEvent->summary }}</textarea>
-                                                
+
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
-                                                <label class="form-label" for="description">Description</label>
-                                                <textarea name="description" class="form-control summernote" placeholder="Description">{!! $editEvent->description !!}</textarea>
+                                                <label class="form-label" for="description">Description <span class="text-danger">*</span></label>
+                                                <textarea name="description" class="form-control summernote required-field" placeholder="Description">{!! $editEvent->description !!}</textarea>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-12">
                                     <div class="right_box">
-                                        <div class="row"> 
+                                        <div class="row">
                                             <div class="col-md-12 form-group mb-3">
-                                                <label class="form-label" for="session_format">Session Format</label>
+                                                <label class="form-label" for="session_format">Session Format <span class="text-danger">*</span></label>
                                                 <div class="radio_box">
                                                     <label>
                                                         <input type="radio" name="session_format" value="online" {{$editEvent->session_format == 'online' ? 'checked' : ''}}/>
@@ -373,8 +373,8 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-12 form-group mb-3" id="online_part">
-                                                <label class="form-label" for="venue">Vennue / Session Link</label>
-                                                <input type="text" class="form-control" placeholder="Vennue / Session Link" name="venue_session_link" value="{{ $editEvent->venue_session_link }}" autocomplete="off">
+                                                <label class="form-label" for="venue"> Session Link</label>
+                                                <input type="text" class="form-control" placeholder="Session Link" name="venue_session_link" value="{{ $editEvent->venue_session_link }}" autocomplete="off">
                                             </div>
                                             <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
                                                 <div class="row">
@@ -396,7 +396,7 @@
                                                             <option value="" selected disabled>Select one</option>
                                                             @foreach($countries as $country)
                                                             <option value="{{ $country->id }}" {{ $editEvent->venue_country == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
-                                                            @endforeach 
+                                                            @endforeach
                                                         </select>
                                                     </div>
                                                 </div>
@@ -486,7 +486,7 @@
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="max_reservation">Reg. Limit</label>
                                                 <input type="number" class="form-control" placeholder="Limit" name="max_reservation" value="{{ old('max_reservation', $editEvent->max_reservation ?? '') }}" step="1" autocomplete="off">
-                                            </div> 
+                                            </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="certificate_completion">Certificate of Completion</label>
                                                 <div class="radio_box">
@@ -526,7 +526,7 @@
                                                     </label>
                                                 </div>
                                             </div>
-                                            <div class="col-md-3 form-group mb-3"> 
+                                            <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="host">Manage Host</label>
                                                 @php
                                                     $hostMemberId = old('host_member_id', $editEvent->host_member_id ?? '');
@@ -534,15 +534,15 @@
                                                     $hostName = ''; // the visible value
 
                                                     if ($hostMemberId) {
-                                                        $hostName = 
+                                                        $hostName =
                                                             ($editEvent->hostCompany->first_name ?? '') . ' ' .
-                                                            ($editEvent->hostCompany->last_name ?? '') . 
+                                                            ($editEvent->hostCompany->last_name ?? '') .
                                                             ' (' . ($editEvent->hostCompany->email ?? '') . ')';
                                                     } elseif ($hostCompanyId) {
                                                         $hostName =  ($editEvent->hostCompany->first_name ?? '') . ' ' .
-                                                            ($editEvent->hostCompany->last_name ?? '') . 
+                                                            ($editEvent->hostCompany->last_name ?? '') .
                                                             ' (' . ($editEvent->hostCompany->email ?? '') . ')';
-                                                    }  
+                                                    }
 
                                                 @endphp
                                                 <div class="host_search mt-3">
@@ -552,9 +552,9 @@
                                                     <input type="hidden" name="host_company_id" id="host_company_id" value="{{ $hostCompanyId }}">
                                                 </div>
                                             </div>
-                                            <div class="col-md-6 form-group mb-3"> 
+                                            <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label" for="audience">Audience</label>
-                                                <select class="form-control select2-multiple" name="audience[]" multiple="multiple"> 
+                                                <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
                                                     <option value="1" {{ in_array(1, $selectedAudiences) ? 'selected' : '' }}>Student</option>
                                                     <option value="2" {{ in_array(2, $selectedAudiences) ? 'selected' : '' }}>PhD Applicant</option>
                                                     <option value="3" {{ in_array(3, $selectedAudiences) ? 'selected' : '' }}>PhD Candidate</option>
@@ -563,7 +563,7 @@
                                                     <option value="6" {{ in_array(6, $selectedAudiences) ? 'selected' : '' }}>Research Professional</option>
                                                 </select>
                                             </div>
-                                            <div class="col-md-6 form-group mb-3"> 
+                                            <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label" for="aud_country">Audience Country</label>
                                                 <select class="form-control select2-multiple" name="aud_country[]" multiple="multiple">
                                                     @php
@@ -579,11 +579,11 @@
                                             </div>
                                             <div class="col-md-3 form-group">
                                                 <label class="form-label" for="admission_type">Admission Type</label>
-                                                @php 
+                                                @php
                                                     $admissionType = old('admission_type', $editEvent->admission_type ?? 'free');
                                                     $admissionCurrency = old('admission_currency', $editEvent->admission_currency ?? '');
                                                     $admissionAmount = old('admission_amount', $editEvent->admission_amount ?? '');
-                                             
+
                                                 @endphp
                                                 <div class="radio_box">
                                                     <label>
@@ -631,19 +631,19 @@
                         <a type="button" class="btn gen_btn_cl">Cancel</a>
                         <button class="btn gen_btn next_btn" type="button">Next</button>
                     </div>
-                </div> 
+                </div>
                 <div class="col-md-12 step_2">
                     <div class="row step_2_title">
                         <div class="col-md-12">
                             <h6 class="page_title">
                                 <i class="fi fi-rr-calendar-image"></i>
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta quo cum necessitatibus enim ipsam obcaecati?
+                                {{ $editEvent->title }}
                             </h6>
                         </div>
                     </div>
                     <div class="white_box">
                         <div class="row mt-2">
-                            <div class="col-md-11"> 
+                            <div class="col-md-11">
                                 <h6 class="white_box_title mb-0">
                                     <i class="fi fi-rr-e-learning"></i>
                                     What you'll learn
@@ -655,7 +655,7 @@
                                     <a href="javascript:void(0)" class="" data-tooltip="Add Learning">
                                         <i class="fi fi-rr-plus"></i>
                                     </a>
-                                </div>                          
+                                </div>
                             </div>
                         </div>
                         <div class="row" id="append_learn">
@@ -689,7 +689,7 @@
                             </div>
                         </div>
                         <div class="row mt-4">
-                            <div class="col-md-11"> 
+                            <div class="col-md-11">
                                 <h6 class="white_box_title mb-0">
                                     <i class="fi fi-rr-clip-file"></i>
                                     Requirements
@@ -701,7 +701,7 @@
                                     <a href="javascript:void(0)" class="" data-tooltip="Add Requirement">
                                         <i class="fi fi-rr-plus"></i>
                                     </a>
-                                </div>                          
+                                </div>
                             </div>
                         </div>
                         <!-- Requirements Input Area -->
@@ -738,17 +738,17 @@
 
 
                         <!-- Saved Requirement List -->
-                        
+
                         <div class="col-md-12 mt-3">
                             <div class="list_item requirement"></div>
-                        </div> 
+                        </div>
 
                         <!-- Hidden inputs (must be inside form) -->
-                        <div id="requirement_hidden_inputs"></div>  
+                        <div id="requirement_hidden_inputs"></div>
 
                     </div>
                     <div class="row mt-4">
-                        <div class="col-md-11"> 
+                        <div class="col-md-11">
                             <h6 class="white_box_title mb-0">
                                 <i class="fi fi-rr-time-fast"></i>
                                 Session Breakdown
@@ -760,11 +760,11 @@
                                 <a href="javascript:void(0)" class="" data-tooltip="Add Session">
                                     <i class="fi fi-rr-plus"></i>
                                 </a>
-                            </div>                          
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="row" id="append_session"> 
+
+                    <div class="row" id="append_session">
                         {{-- Existing sessions (Edit mode) --}}
                         @if($editEvent->sessions->count())
                             @foreach($editEvent->sessions as $session)
@@ -799,11 +799,11 @@
                                     </div>
                                 </div>
                             @endforeach
-                        @endif 
+                        @endif
                     </div>
 
                     <div class="row mt-4">
-                        <div class="col-md-11"> 
+                        <div class="col-md-11">
                             <h6 class="white_box_title mb-0">
                                 <i class="fi fi-rr-speaker"></i>
                                 Session Speaker
@@ -815,13 +815,13 @@
                                 <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
                                     <i class="fi fi-rr-plus"></i>
                                 </a>
-                            </div>                          
+                            </div>
                         </div>
                     </div>
                     <div class="row" id="append_speaker">
                         @if($editEvent->speakers->count())
                             @foreach($editEvent->speakers as $speaker)
-                                <div class="speaker_div mt-3 edit_mode"> 
+                                <div class="speaker_div mt-3 edit_mode">
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <input type="text" class="form-control" placeholder="Speaker Name" name="speakers[name][]" value="{{ $speaker->name }}">
@@ -843,12 +843,12 @@
                                         <div class="col-md-12 text-end">
                                             <button type="button" class="btn gen_btn_cl cancel_speaker">
                                                 <i class="fi fi-rr-cross"></i>
-                                            </button> 
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
                             @endforeach
-                        @endif 
+                        @endif
                     </div>
 
                     <div class="col-md-12 mt-3">
@@ -857,16 +857,16 @@
                     <div class="col-md-12 text-end mt-4">
                         <button type="button" class="btn gen_btn_cl back_btn">Back</button>
                         <button class="btn gen_btn next_btn">Update</button>
-                    </div>  
-                </div>  
-           </form>  
+                    </div>
+                </div>
+           </form>
         </div>
     </div>
 </div>
 @endsection
 
 @push('js')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
 <!-- typeahead -->
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
@@ -965,7 +965,7 @@
             $('#host_company_id').val('');
 
             initTypeahead(type);
-        }); 
+        });
 
          // Init typeahead based on current selected type
         let initialType = $('input[name="host_type"]:checked').val() || 'member';
@@ -975,7 +975,7 @@
         let hostName = $('#typeahead').val();
         if (hostName) {
             $('#typeahead').typeahead('val', hostName); // show pre-filled value in input
-        }  
+        }
     });
 </script>
 
@@ -994,11 +994,11 @@
 
         document.getElementById('wordCount').innerText = words.length;
     });
-    
+
 </script>
 
 <script>
-     
+
     $(function(){
 
         $('.step_2').hide();
@@ -1030,7 +1030,7 @@
 
             if (!isValid) {
               //  alert('Please fill all required fields before proceeding.');
-                pop_up_msg('Please fill all required fields before proceeding.', 'error'); 
+                pop_up_msg('Please fill all required fields before proceeding.', 'error');
 
                 return false;
             }
@@ -1047,7 +1047,7 @@
             $('.step_2').hide();
             $('.step_1').show();
             $('.step_1_title').show();
-        }); 
+        });
 
         $(document).ready(function () {
             // Show/hide paid section on page load based on current selection
@@ -1098,7 +1098,7 @@
 
         $(".reg_deadline").flatpickr({
             dateFormat: 'd-m-Y',
-        }); 
+        });
 
         $(document).ready(function() {
             $('.summernote').summernote({
@@ -1109,12 +1109,12 @@
                     ['font', ['strikethrough']],
                     ['fontsize', ['fontsize']],
                     ['para', ['ul', 'ol', 'paragraph']],
-                    ['color', ['color']],  
-                ], 
+                    ['color', ['color']],
+                ],
 
                 fontNames: ['Arial', 'Quicksand', 'Oswald'],
                 fontNamesIgnoreCheck: ['Quicksand', 'Oswald'],
-                
+
                 buttons: {
                     color: function () {
                         return this.createGroupButton('color', function (button) {
@@ -1135,7 +1135,7 @@
 
         // Add new Learn
         $(".add_more_learn_div").on('click', function() {
-        var html = `    
+        var html = `
             <div class="learn_div col-md-12">
                 <div class="row">
                     <div class="col-md-11 mt-3">
@@ -1148,18 +1148,18 @@
                             </a>
                         </div>
                     </div>
-                </div> 
+                </div>
             </div>
         `;
         $('#append_learn').append(html);
-        }); 
-    
+        });
+
         // Remove Learn
         $('#append_learn').on('click', '.remove_learn_div', function() {
             $(this).closest('.learn_div').remove();
-        }); 
+        });
 
-        // Add new Requrement 
+        // Add new Requrement
         $('.add_requirement_btn').on('click', function () {
             $('#append_requirement').prepend(`
                 <div class="requirement_div mt-2">
@@ -1184,7 +1184,7 @@
             $(this).closest('.requirement_div').fadeOut(200, function () {
                 $(this).remove();
             });
-        }); 
+        });
 
         $(document).on('click', '.save_requirement_btn', function () {
 
@@ -1196,7 +1196,7 @@
                 return;
             }
 
-            let uid = Date.now(); // unique id 
+            let uid = Date.now(); // unique id
 
             // Show in list
             $('.list_item.requirement').append(`
@@ -1226,7 +1226,7 @@
             `);
 
             wrapper.remove();
-        }); 
+        });
 
         $(document).on('click', '.delete_requirement', function () {
 
@@ -1267,8 +1267,8 @@
                     </div>
                 </div>
             `);
-        }); 
-         
+        });
+
 
         $(document).on('click', '.update_requirement', function () {
 
@@ -1290,7 +1290,7 @@
 
             editBox.remove();
         });
- 
+
 
         $(document).on('click', '.cancel_edit', function () {
 
@@ -1302,13 +1302,13 @@
         });
 
 
-        // End new Requrement 
+        // End new Requrement
 
-        // Add new Session 
+        // Add new Session
 
         $(".add_more_session_div").on('click', function () {
 
-            var html = `    
+            var html = `
                 <div class="session_div col-md-12">
                     <div class="row">
                         <div class="col-md-8 mt-3">
@@ -1329,7 +1329,7 @@
                                 </a>
                             </div>
                         </div>
-                    </div> 
+                    </div>
                 </div>
             `;
 
@@ -1347,27 +1347,27 @@
                 disableMobile: true
             });
         });
- 
-    
+
+
         // Remove Requrement
         $('#append_session').on('click', '.remove_session_div', function() {
             $(this).closest('.session_div').remove();
         });
 
-       
+
         // Add new Speaker
 
         const countries = @json($countries); // Laravel JSON countries
 
-       
 
-        $('.add_speaker_btn').on('click', function () { 
+
+        $('.add_speaker_btn').on('click', function () {
 
             showSpeakerForm(); // new add form
         });
 
 
-         
+
 
         function showSpeakerForm(data = null, itemDiv = null) {
 
@@ -1404,7 +1404,7 @@
                 </div>
             `;
 
-            
+
             const formDiv = $(html);
 
             if (itemDiv) {
@@ -1502,8 +1502,8 @@
                 return;
             }
 
-            const editItem = div.data('edit-item'); 
-            
+            const editItem = div.data('edit-item');
+
             if(editItem){
                 editItem.find('td:eq(0)').text(name);
                 editItem.find('td:eq(1)').text(designation);
@@ -1560,7 +1560,7 @@
             $(this).closest('.speaker_div').remove();
         });
 
-         
+
 
         // Edit Speaker
         // $(document).on('click', '.edit_speaker_btn', function () {
@@ -1574,14 +1574,14 @@
         //         country_id: itemDiv.find('input[name="speakers[country_id][]"]').val(),
         //     };
 
-            
+
         //     // Show form in place of this item
         //     showSpeakerForm(data, itemDiv);
 
         //     // Save old item inside the form div AFTER replacing
         //     const formDiv = $('.speaker_div.edit_mode');
         //     formDiv.data('oldItem', itemDiv); // store jQuery object of original
-        // }); 
+        // });
 
         $(document).on('click', '.edit_speaker_btn', function () {
 
@@ -1618,7 +1618,7 @@
         // Delete Speaker
         $(document).on('click', '.delete_speaker_btn', function () {
             $(this).closest('.item').remove();
-        }); 
+        });
 
 
         $('.event_form').on('submit', function(event){
