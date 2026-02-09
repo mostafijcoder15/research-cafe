@@ -399,11 +399,16 @@
         border-bottom: none;
     }
     .cafe_premium .row .col-md-4 .cafe_box {
-        padding: 1rem;
+        /* padding: 1rem;
         border-radius: 0.375rem;
-        /* background: #17a2b81a; */
         min-height: 11.6rem;
-        border: 1px solid #afaad62e;
+        border: 1px solid #afaad62e; */
+    }
+    .cafe_premium .row .col-md-4 .cafe_box img {
+        width: 100%;
+        aspect-ratio: 10 / 6;
+        object-fit: cover;
+        border-radius: 0.375rem
     }
     .cafe_premium .cafe_box .cafe_title {
         display: flex;
@@ -1622,7 +1627,8 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="cafe_box">
-                                <div class="cafe_title">
+                                <img src="{{ asset('web/images/cafe-supervisor-banner.png') }}" class="img-fluid" alt="">
+                                {{-- <div class="cafe_title">
                                     <div class="left">
                                         <i class="fi fi-rr-mug-hot-alt"></i>
                                     </div>
@@ -1634,12 +1640,13 @@
                                 <div class="cafe_text">
                                     Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe voluptate reprehenderit placeat, tempora cum hic.
                                 </div>
-                                {{-- <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="cafe_box">
-                                <div class="cafe_title">
+                                <img src="{{ asset('web/images/cafe-intern-banner.png') }}" class="img-fluid" alt="">
+                                {{-- <div class="cafe_title">
                                     <div class="left">
                                         <i class="fi fi-rr-user"></i>
                                     </div>
@@ -1651,12 +1658,13 @@
                                 <div class="cafe_text">
                                     3-Month Internships with PhD Mentors — For Research Café Members Only.
                                 </div>
-                                {{-- <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="cafe_box">
-                                <div class="cafe_title">
+                                <img src="{{ asset('web/images/cafe-freelance-banner.png') }}" class="img-fluid" alt="">
+                                {{-- <div class="cafe_title">
                                     <div class="left">
                                         <i class="fi fi-rr-calendar-day"></i>
                                     </div>
@@ -1668,12 +1676,13 @@
                                 <div class="cafe_text">
                                     We are launching freelance opportunities for qualified professionals seeking part-time or full-time research assignments, available exclusively to Research Café Members.
                                 </div>
-                                {{-- <button class="btn gen_btn_sm" type="button">Coming soon</button> --}}
+                                <button class="btn gen_btn_sm" type="button">Coming soon</button> --}}
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </div>
