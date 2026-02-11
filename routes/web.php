@@ -33,7 +33,7 @@ Route::get('/', function () {
 
 Route::get('/register-cafe', [App\Http\Controllers\HomeController::class,'signupFormCafe'])->name('signup-form-cafe');
 Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'signupFormCafeDemo'])->name('signup-form-cafe');
- 
+
 
 // Research Cafe
 // Route::group(['prefix'=>'cafe'], function(){
@@ -48,6 +48,8 @@ Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'s
 // });
 
 Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
+Route::post('/cafe/admin-signin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLogin'])->name('cafe-admin-signin');
+Route::get('/admin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLoginForm'])->name('admin-login-form');
 
 
 Route::group(['middleware' => ['cafe.auth']], function() {
@@ -61,7 +63,7 @@ Route::group(['middleware' => ['cafe.auth']], function() {
         Route::get('/dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
                 ->name('cafe-dashboard');
-        
+
         Route::get('event-details',
                 [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])
                 ->name('cafe-event-details');
@@ -110,10 +112,10 @@ Route::group(['middleware' => ['cafe.auth']], function() {
         Route::get('manage-service',
                 [App\Http\Controllers\ResearchCafeController::class,'researchManageService'])
                 ->name('cafe-manage-service');
-       
+
         Route::get('reserve-a-seat',
                 [App\Http\Controllers\ResearchCafeController::class,'researchReserveSeat'])
-                ->name('cafe-reserve-a-seat'); 
+                ->name('cafe-reserve-a-seat');
         Route::get('create-workshop',
                 [App\Http\Controllers\ResearchCafeController::class,'researchCreateWorkshop'])
                 ->name('cafe-create-workshop');
@@ -138,16 +140,16 @@ Route::group([
     'prefix' => 'admin',
 ], function () {
         Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeAdminController::class,'cafeAdminLogout'])->name('admin.logout');
- 
+
         Route::get('/dashboard',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCafeDashboardAdmin'])
-                ->name('cafe-admin-dashboard'); 
-        Route::get('event-details',
-                [App\Http\Controllers\ResearchCafeAdminController::class,'researchEventDetailsAdmin'])
-                ->name('admin-cafe-event-details');
-        Route::get('event-details-new',
+                ->name('cafe-admin-dashboard');
+        // Route::get('event-details',
+        //         [App\Http\Controllers\ResearchCafeAdminController::class,'researchEventDetailsAdmin'])
+        //         ->name('admin-cafe-event-details');
+        Route::get('event-details-new/{id}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchEventDetailsNewAdmin'])
-                ->name('admin-cafe-event-details-new');
+                ->name('admin.cafe-event-details-new');
         Route::get('all-event',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchAllEventAdmin'])
                 ->name('admin-cafe-all-event');
@@ -181,7 +183,7 @@ Route::group([
 
         Route::get('manage-event',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageEventAdmin'])
-                ->name('admin.manage-event');  
+                ->name('admin.manage-event');
         Route::get('manage-workshop',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageWorkshopAdmin'])
                 ->name('admin-cafe-manage-workshop');
@@ -201,7 +203,7 @@ Route::group([
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchRegisteredMemberListAdmin'])
                 ->name('admin.cafe-registered-member-list');
 
-        Route::delete('delete-reg-member', 
+        Route::delete('delete-reg-member',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'deleteRegMember'])
                 ->name('admin.delete_reg_member');
 
@@ -217,14 +219,14 @@ Route::group([
                 [App\Http\Controllers\ResearchCafeAdminController::class,'editEventAdmin'])
                 ->name('admin.edit-event');
 
-        Route::get('/search-member/{search_terms}', 
+        Route::get('/search-member/{search_terms}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'searchMember']);
 
-        Route::get('/search-company/{search_terms}', 
+        Route::get('/search-company/{search_terms}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'searchCompany']);
 
-        Route::get('/search-member-number/{search_terms}', 
-                [App\Http\Controllers\ResearchCafeAdminController::class,'searchByMemberNo']); 
+        Route::get('/search-member-number/{search_terms}',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'searchByMemberNo']);
 
         Route::get('create-workshop',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateWorkshopAdmin'])
@@ -244,7 +246,7 @@ Route::group([
 
         Route::get('my-community-details',
                 [App\Http\Controllers\AjaxCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
-                ->name('admin-cafe-my-community-details'); 
+                ->name('admin-cafe-my-community-details');
 
 });
 

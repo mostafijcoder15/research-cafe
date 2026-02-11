@@ -238,23 +238,25 @@
                         </div>
                         <div class="col-md-4 speaker">
                             <div class="right_info">
-                                <div class="flex_item host mb-4">
-                                    <div class="left">
-                                        <div class="host_logo">
-                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
+                                @if(!empty($eventDetails->host_member_id) || !empty($eventDetails->host_company_id) )
+                                    <div class="flex_item host mb-4">
+                                        <div class="left">
+                                            <div class="host_logo">
+                                                <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
+                                            </div>
+                                        </div>
+                                        <div class="right">
+                                            <span class="light_text">Event By </span>
+                                            <span class="bold_text d-block">
+                                                @if(!empty($eventDetails->host_member_id))
+                                                    {{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}
+                                                @elseif(!empty($eventDetails->host_company_id))
+                                                    {{ $eventDetails->hostCompany->first_name ?? '' }} {{ $eventDetails->hostCompany->last_name ?? '' }}
+                                                @endif
+                                            </span>
                                         </div>
                                     </div>
-                                    <div class="right">
-                                        <span class="light_text">Event By </span>
-                                        <span class="bold_text d-block">
-                                            @if(!empty($eventDetails->host_member_id))
-                                                {{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}
-                                            @elseif(!empty($eventDetails->host_company_id))
-                                                {{ $eventDetails->hostCompany->first_name ?? '' }} {{ $eventDetails->hostCompany->last_name ?? '' }}
-                                            @endif
-                                        </span>
-                                    </div>
-                                </div>
+                                @endif
                                 <div class="item">
                                     <i class="fi fi-rr-calendar"></i>
                                     Date: <span class="bold">
@@ -266,6 +268,8 @@
                                     <i class="fi fi-rr-clock"></i>
                                     Time: <span class="bold">
                                         {{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}
+                                        -
+                                        {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
                                     </span>
                                 </div>
                                 <div class="item">
@@ -288,31 +292,35 @@
                                         </span>
                                     </div>
                                 @endif
-                                <div class="item">
-                                     @php
-                                        // $date_time = $event->start_date . ' ' . $event->start_time;
 
-                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
+                                @if($eventDetails->registration_deadline)
+                                    <div class="item">
+                                        @php
+                                            // $date_time = $event->start_date . ' ' . $event->start_time;
 
-                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                        $now = \Carbon\Carbon::now();
+                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
 
-                                        $daysRemaining  = $now->diffInDays($deadline, false);
-                                    @endphp
+                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                            $now = \Carbon\Carbon::now();
 
-                                    <i class="fi fi-rr-calendar-exclamation"></i>
-                                    Deadline:
-                                    @if($deadline->isFuture())
-                                        <span class="bold">
-                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                        </span>
-                                    @elseif($deadline->isToday())
-                                        <span class="bold">Deadline is today</span>
-                                    @else
-                                        <span class="bold">Registration closed</span>
-                                    @endif
-                                    {{-- <span class="bold">10 Days left</span> --}}
-                                </div>
+                                            $daysRemaining  = $now->diffInDays($deadline, false);
+                                        @endphp
+
+                                        <i class="fi fi-rr-calendar-exclamation"></i>
+                                        Deadline:
+                                        @if($deadline->isFuture())
+                                            <span class="bold">
+                                                {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                            </span>
+                                        @elseif($deadline->isToday())
+                                            <span class="bold">Deadline is today</span>
+                                        @else
+                                            <span class="bold">Registration closed</span>
+                                        @endif
+                                        {{-- <span class="bold">10 Days left</span> --}}
+                                    </div>
+                                @endif
+
                                 <div class="item">
                                     <i class="fi fi-rr-duration-alt"></i>
                                     Session Duration:
@@ -340,57 +348,64 @@
                     </div>
                     <div class="row mt-3 bottom_row">
                         <div class="col-md-4">
-                            @if($eventDetails->languages && $eventDetails->languages->count())
+                            @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
                                 <span class="icon_line d-block mb-1">
                                     <i class="fi fi-rr-shield-trust me-1"></i>
                                     <span>Language:</span>
                                     {{ $eventDetails->languages->pluck('language')->implode(', ') }}
                                 </span>
                             @endif
-                            <span class="icon_line d-block">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Suitable for:</span>
-                               @php
-                                    $audienceList = [
-                                        1 => 'Student',
-                                        2 => 'PhD Applicant',
-                                        3 => 'PhD Candidate',
-                                        4 => 'Post Doctoral Researcher',
-                                        5 => 'Academic Faculty',
-                                        6 => 'Research Professional',
-                                    ];
-                                @endphp
+                            @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
+                                <span class="icon_line d-block">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Suitable for:</span>
+                                @php
+                                        $audienceList = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant',
+                                            3 => 'PhD Candidate',
+                                            4 => 'Post Doctoral Researcher',
+                                            5 => 'Academic Faculty',
+                                            6 => 'Research Professional',
+                                        ];
+                                    @endphp
 
-                                {{
-                                    $eventDetails->audiences
-                                        ->pluck('audience')
-                                        ->map(fn ($id) => $audienceList[$id] ?? '')
-                                        ->implode(', ')
-                                }}
+                                    {{
+                                        $eventDetails->audiences
+                                            ->pluck('audience')
+                                            ->map(fn ($id) => $audienceList[$id] ?? '')
+                                            ->implode(', ')
+                                    }}
 
-                            </span>
+                                </span>
+                            @endif
                         </div>
                         <div class="col-md-4">
+
                             <span class="icon_line d-block mb-1">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
                                 @if($eventDetails->certificate_completion == 1)
-                                   {{ 'Certificate of Completion' }}
-                                @endif
-                                 @if($eventDetails->certificate_participation == 1)
-                                   {{ 'Certificate of Participation' }}
-                                @endif
-                            </span>
-                            <span class="icon_line d-block">
                                 <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Level:</span>
-                                @if($eventDetails->level == 'beginner')
-                                    Beginner
-                                @elseif($eventDetails->level == 'intermediate')
-                                    Intermediate
-                                @elseif($eventDetails->level == 'advanced')
-                                    Advanced
+                                    {{ 'Certificate of Completion' }}
+                                @endif
+                                @if($eventDetails->certificate_participation == 1)
+                                <i class="fi fi-rr-shield-trust me-1"></i>
+                                    {{ 'Certificate of Participation' }}
                                 @endif
                             </span>
+
+                            @if(!empty($eventDetails->level))
+                                <span class="icon_line d-block">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Level:</span>
+                                    @if($eventDetails->level == 'beginner')
+                                        Beginner
+                                    @elseif($eventDetails->level == 'intermediate')
+                                        Intermediate
+                                    @elseif($eventDetails->level == 'advanced')
+                                        Advanced
+                                    @endif
+                                </span>
+                            @endif
                         </div>
                         <div class="col-md-4">
                             {{-- <div class="reserve_btn_box">

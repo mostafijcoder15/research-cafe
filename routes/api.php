@@ -19,7 +19,7 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 
 Route::prefix(
-	'v1/applicant'
+	'v1/cafe'
 )->namespace(
 	'Api\V1'
 )->group(function(){

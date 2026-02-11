@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Country;
 
 class EventSpeaker extends Model
 {
@@ -15,5 +16,9 @@ class EventSpeaker extends Model
     ];
 
     public $timestamps = false;
+
+    public function country(){
+        return $this->belongsTo(Country::class);
+    }
 
 }

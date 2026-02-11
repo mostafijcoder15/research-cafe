@@ -819,7 +819,7 @@
                     <div class="white_box event_box">
                         <span class="simpl_bdg type_bdg">Event</span>
                         <div class="event_top">
-                            <div class="title"><a href="{{ url('admin/manage-event-details/'.$latestEvent->id) }}">{{ $latestEvent->title }}</a></div>
+                            <div class="title"><a href="{{ url('/admin/event-details-new/'. $latestEvent->id) }}">{{ $latestEvent->title }}</a></div>
                             {{-- <div class="left">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -842,23 +842,29 @@
                                 </div>
                             </div> --}}
                             <div class="top_items">
-                                <div class="item">
-                                    <div class="left">
-                                        <div class="host_logo">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                @if($latestEvent->host_member_id || $latestEvent->host_company_id)
+                                    <div class="item">
+                                        <div class="left">
+                                            <div class="host_logo">
+                                                <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                            </div>
+                                        </div>
+
+                                        <div class="right">
+                                            <span class="light_text">Hosted By </span>
+                                            <span class="bold_text d-block">
+                                                @if($latestEvent->host_member_id)
+                                                    {{ optional($latestEvent->hostMember)->first_name }}
+                                                    {{ optional($latestEvent->hostMember)->last_name }}
+
+                                                @elseif($latestEvent->host_company_id)
+                                                    {{ optional($latestEvent->hostMember)->first_name }}
+                                                    {{ optional($latestEvent->hostMember)->last_name }}
+                                                @endif
+                                            </span>
                                         </div>
                                     </div>
-                                    <div class="right">
-                                        <span class="light_text">Hosted By </span>
-                                        <span class="bold_text d-block">
-                                            @if(!empty($latestEvent->host_member_id))
-                                                {{ $latestEvent->hostMember->first_name ?? '' }} {{ $latestEvent->hostMember->last_name ?? '' }}
-                                            @elseif(!empty($latestEvent->host_company_id))
-                                                {{ $latestEvent->hostCompany->first_name ?? '' }} {{ $latestEvent->hostCompany->last_name ?? '' }}
-                                            @endif
-                                        </span>
-                                    </div>
-                                </div>
+                                @endif
                                 <div class="item">
                                     <div class="left">
                                         <i class="fi fi-rr-calendar"></i>
@@ -880,7 +886,7 @@
                                         <span class="light_text">Time </span>
                                         <span class="bold_text d-block">
                                             <span class="light_text">
-                                                {{ utc_to_ltz($latestEvent->start_time, 'g:i A', local_tz($adminUser)) }}
+                                                {{ utc_to_ltz($latestEvent->start_time, 'g:i A', local_tz($adminUser)) }} - {{ utc_to_ltz($latestEvent->end_time, 'g:i A', local_tz($adminUser)) }}
                                             </span>
                                         </span>
                                     </div>
@@ -897,54 +903,61 @@
                             </div> --}}
                             <div class="row my-3">
                                 <div class="col-md-6">
-                                    <span class="icon_line d-block mb-1">
-                                        <i class="fi fi-rr-shield-trust me-1"></i>
-                                        <span>Taught in:</span> {{ $latestEvent->languages->pluck('language')->implode(', ') ?? ''}}
-                                    </span>
-                                    <span class="icon_line d-block">
-                                        <i class="fi fi-rr-shield-trust me-1"></i>
-                                        <span>Suitable for:</span>
-                                        @php
-                                        $audienceList = [
-                                            1 => 'Student',
-                                            2 => 'PhD Applicant',
-                                            3 => 'PhD Candidate',
-                                            4 => 'Post Doctoral Researcher',
-                                            5 => 'Academic Faculty',
-                                            6 => 'Research Professional',
-                                        ];
-                                    @endphp
+                                    @if($latestEvent->languages && $latestEvent->languages->isNotEmpty())
+                                        <span class="icon_line d-block mb-1">
+                                            <i class="fi fi-rr-shield-trust me-1"></i>
+                                            <span>Taught in:</span> {{ $latestEvent->languages->pluck('language')->implode(', ') ?? ''}}
+                                        </span>
+                                    @endif
+                                    @if($latestEvent->audiences && $latestEvent->audiences->isNotEmpty())
+                                        <span class="icon_line d-block">
+                                            <i class="fi fi-rr-shield-trust me-1"></i>
+                                            <span>Suitable for:</span>
+                                            @php
+                                            $audienceList = [
+                                                1 => 'Student',
+                                                2 => 'PhD Applicant',
+                                                3 => 'PhD Candidate',
+                                                4 => 'Post Doctoral Researcher',
+                                                5 => 'Academic Faculty',
+                                                6 => 'Research Professional',
+                                            ];
+                                        @endphp
 
-                                    {{
-                                        $latestEvent->audiences
-                                            ->pluck('audience')
-                                            ->map(fn ($id) => $audienceList[$id] ?? '')
-                                            ->implode(', ')
-                                    }}
-                                    </span>
+                                        {{
+                                            $latestEvent->audiences
+                                                ->pluck('audience')
+                                                ->map(fn ($id) => $audienceList[$id] ?? '')
+                                                ->implode(', ')
+                                        }}
+                                        </span>
+                                    @endif
                                 </div>
                                 <div class="col-md-6">
                                     <div class="col_right_div">
                                         <span class="icon_line d-block mb-1">
-                                            <i class="fi fi-rr-shield-trust me-1"></i>
                                             @if($latestEvent->certificate_completion == 1)
+                                                <i class="fi fi-rr-shield-trust me-1"></i>
                                                 {{ 'Certificate of Completion' }}
                                             @endif
                                             @if($latestEvent->certificate_participation == 1)
+                                                <i class="fi fi-rr-shield-trust me-1"></i>
                                                 {{ 'Certificate of Participation' }}
                                             @endif
                                         </span>
-                                        <span class="icon_line d-block">
-                                            <i class="fi fi-rr-shield-trust me-1"></i>
-                                            <span>Level:</span>
-                                            @if($latestEvent->level == 'beginner')
-                                                Beginner
-                                            @elseif($latestEvent->level == 'intermediate')
-                                                Intermediate
-                                            @elseif($latestEvent->level == 'advanced')
-                                                Advanced
-                                            @endif
-                                        </span>
+                                        @if($latestEvent->level)
+                                            <span class="icon_line d-block">
+                                                <i class="fi fi-rr-shield-trust me-1"></i>
+                                                <span>Level:</span>
+                                                @if($latestEvent->level == 'beginner')
+                                                    Beginner
+                                                @elseif($latestEvent->level == 'intermediate')
+                                                    Intermediate
+                                                @elseif($latestEvent->level == 'advanced')
+                                                    Advanced
+                                                @endif
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -978,17 +991,20 @@
                                                     <i class="fi fi-rr-marker in_person_icon"></i>
                                                 @endif
                                             </div>
-                                            <div class="right">
-                                                <span class="light_text">Session Format </span>
-                                                <span class="bold_text d-block">
-                                                    @if($latestEvent->session_format == 'online')
-                                                        <span class="light_text">Online</span>
-                                                    @endif
-                                                    @if($latestEvent->session_format == 'in_person')
-                                                        <span class="light_text">In Person</span>
-                                                    @endif
-                                                </span>
-                                            </div>
+
+                                            @if($latestEvent->session_format)
+                                                <div class="right">
+                                                    <span class="light_text">Session Format </span>
+                                                    <span class="bold_text d-block">
+                                                        @if($latestEvent->session_format == 'online')
+                                                            <span class="light_text">Online</span>
+                                                        @endif
+                                                        @if($latestEvent->session_format == 'in_person')
+                                                            <span class="light_text">In Person</span>
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            @endif
                                         </div>
                                         {{-- <div class="item">
                                             <div class="left">
@@ -1013,17 +1029,19 @@
                                                 <span class="bold_text d-block">Aston University</span>
                                             </div>
                                         </div> --}}
-                                        <div class="item ms-1">
-                                            <div class="left">
-                                                <i class="fi fi-rr-fee-receipt"></i>
+                                        @if($latestEvent->admission_currency && $latestEvent->admission_amount)
+                                            <div class="item ms-1">
+                                                <div class="left">
+                                                    <i class="fi fi-rr-fee-receipt"></i>
+                                                </div>
+                                                <div class="right">
+                                                    <span class="light_text">Admission Fees </span>
+                                                    <span class="bold_text d-block">
+                                                        {{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}
+                                                    </span>
+                                                </div>
                                             </div>
-                                            <div class="right">
-                                                <span class="light_text">Admission Fees </span>
-                                                <span class="bold_text d-block">
-                                                    {{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}
-                                                </span>
-                                            </div>
-                                        </div>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -1096,82 +1114,69 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                {{-- <div class="card_box">
-                                    <div class="img_box">
-                                        <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="university_box">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            Boston University
-                                        </div>
-                                    </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
-                                    <div class="bottom">
-                                        <div class="review_line">
-                                            <span class="star">
-                                                <i class="fi fi-rr-star me-1"></i>
-                                                4.8
-                                            </span>
-                                            <span class="light_text">
-                                                <span class="mx-1">&bull;</span>
-                                                2K reviews
-                                            </span>
-                                        </div>
-                                        <div class="light_text">
-                                            Lorem
-                                            <span class="mx-1">&bull;</span>
-                                            Ipsum
-                                            <span class="mx-1">&bull;</span>
-                                            3-6 Months
-                                        </div>
-                                    </div>
-                                </div> --}}
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
-                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="university_box">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <div class="light_text">Offered By</div>
-                                            Boston University
-                                        </div>
-                                    </div>
-                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="my-3 date_time">
-                                            <div>
-                                                <i class="fi fi-rr-calendar-clock"></i>
-                                                13 Dec 2025, 4:45 PM
+                        @if($eventCourses->count() > 0)
+                            @foreach($eventCourses as $course)
+                                <div class="col-md-3">
+                                    <a href="javacript:void()">
+                                        <div class="card_box">
+                                            <div class="img_box mb-3">
+                                                <span class="simpl_bdg fees_bdg">
+                                                    @if($course->admission_currency && $course->admission_amount)
+                                                        {{ $course->admission_currency }} {{ $course->admission_amount }}
+                                                    @else
+                                                        Free
+                                                    @endif
+                                                </span>
+                                                <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
                                             </div>
-                                            <div>
-                                                <i class="fi fi-rr-land-layer-location"></i>
-                                                Massachusetts, United States
+                                            @if($course->host_member_id || $course->host_company_id)
+                                                <div class="university_box">
+                                                    <div class="left">
+                                                        <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="right light_text">
+                                                        <div class="light_text">Offered By</div>
+                                                        @if(!empty($course->host_member_id))
+                                                            {{ $course->hostMember->first_name ?? '' }} {{ $course->hostMember->last_name ?? '' }}
+                                                        @elseif(!empty($course->host_company_id))
+                                                            {{ $course->hostCompany->first_name ?? '' }} {{ $course->hostCompany->last_name ?? '' }}
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            @endif
+                                            <div class="title mb-3 mt-3">{{ $course->title }}</div>
+                                            @if($course->learnings && $course->learnings->isNotEmpty())
+                                                <span class="bold_text learn_line">What you will learn: </span>
+                                                <span>{{ $course->learnings->pluck('learning')->implode(', ') }}</span>
+                                            @endif
+                                            <div class="bottom mt-2">
+                                                <div class="my-3 date_time">
+                                                    <div>
+                                                        <i class="fi fi-rr-calendar-clock"></i>
+                                                        {{ $course->start_date ?  date('d M Y', strtotime($course->start_date)) : ''}},
+                                                        {{ utc_to_ltz($course->start_time, 'g:i A', local_tz($adminUser)) }}
+                                                    </div>
+                                                    @if($course->venue_city || $course->venue_country)
+                                                    <div>
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        {{ $course->venue_city }}, {{ $course->venue_country }}
+                                                    </div>
+                                                    @endif
+                                                </div>
+                                                <div class="bold_text">
+                                                    2 Hours
+                                                    <span class="mx-1">&bull;</span>
+                                                    <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                                    <span class="mx-1">&bull;</span>
+                                                    12 days left
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="bold_text">
-                                            2 Hours
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            12 days left
-                                        </div>
-                                    </div>
+                                    </a>
                                 </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
+                            @endforeach
+                        @endif
+                        {{-- <div class="col-md-3">
                             <a href="javacript:void()">
                                 <div class="card_box">
                                     <div class="img_box mb-3">
@@ -1293,7 +1298,7 @@
                                     </div>
                                 </div>
                             </a>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>

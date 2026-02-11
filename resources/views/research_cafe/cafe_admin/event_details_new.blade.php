@@ -280,7 +280,7 @@
      .details_page .details_top .bottom_row .col-md-4{
         align-self: center;
      }
-    
+
 </style>
 @endpush
 @section('content')
@@ -290,7 +290,7 @@
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="javascript:void()">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/dashboard') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="javascript:void()">Page Name</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Event Details</li>
                     </ul>
@@ -301,75 +301,174 @@
                     <span class="simpl_bdg type_bdg">Event</span>
                     <div class="row">
                         <div class="col-md-8">
-                            <div class="main_title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</div>
-                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic velit libero, eius veritatis quidem explicabo sunt harum incidunt aut eaque corrupti asperiores et voluptatum a!</p>
+                            <div class="main_title">{{ $eventDetails->title }}</div>
+                            <p class="mb-0">{{ $eventDetails->summary }}</p>
                             <div class="light_text mt-3">Event Details</div>
-                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt nihil aliquam deserunt ut dolore quidem id est neque, voluptatum maiores amet facilis repellendus totam porro eius architecto ea eveniet libero veniam quaerat nostrum cumque error doloremque repellat. Quod veniam optio corrupti, voluptate molestias facere, recusandae veritatis obcaecati laboriosam, dolore ipsum!</p>
+                            <p class="mb-0">{!! $eventDetails->description !!}</p>
                         </div>
                         <div class="col-md-4 speaker">
                             <div class="right_info">
-                                <div class="flex_item host mb-4">
-                                    <div class="left">
-                                        <div class="host_logo">
-                                            <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
+                                @if(!empty($eventDetails->host_member_id) || !empty($eventDetails->host_company_id) )
+                                    <div class="flex_item host mb-4">
+                                        <div class="left">
+                                            <div class="host_logo">
+                                                <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
+                                            </div>
+                                        </div>
+                                        <div class="right">
+                                            <span class="light_text">Event By </span>
+                                            <span class="bold_text d-block">
+                                                @if(!empty($eventDetails->host_member_id))
+                                                    {{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}
+                                                @elseif(!empty($eventDetails->host_company_id))
+                                                    {{ $eventDetails->hostCompany->first_name ?? '' }} {{ $eventDetails->hostCompany->last_name ?? '' }}
+                                                @endif
+                                            </span>
                                         </div>
                                     </div>
-                                    <div class="right">
-                                        <span class="light_text">Event By </span>
-                                        <span class="bold_text d-block">Research Admission</span>
-                                    </div>
-                                </div>
+                                @endif
                                 <div class="item">
                                     <i class="fi fi-rr-calendar"></i>
-                                    Date: <span class="bold">13 Dec 2025</span>
+                                    Date: <span class="bold">
+                                        {{ $eventDetails->start_date ?  date('d M Y', strtotime($eventDetails->start_date)) : ''}}
+                                    </span>
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-clock"></i>
-                                    Time: <span class="bold">4:45 PM</span>
+                                    Time: <span class="bold">
+                                        {{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}
+                                        -
+                                        {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
+                                    </span>
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format: <span class="bold">Online</span>
+                                    Session Format:
+                                    @if($eventDetails->session_format == 'online')
+                                        <span class="bold">Online</span>
+                                    @endif
+                                    @if($eventDetails->session_format == 'in_person')
+                                        <span class="bold">In Person</span>
+                                    @endif
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-fee-receipt"></i>
-                                    Admission Fees: <span class="bold">£50</span>
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-calendar-exclamation"></i>
-                                    Deadline: <span class="bold">10 Days left</span>
-                                </div>
+                                @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                    <div class="item">
+                                        <i class="fi fi-rr-fee-receipt"></i>
+                                        Admission Fees: <span class="bold">
+                                            {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                        </span>
+                                    </div>
+                                @endif
+                                @if($eventDetails->registration_deadline)
+                                    @php
+                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
+
+                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                        $now = \Carbon\Carbon::now();
+
+                                        $daysRemaining  = $now->diffInDays($deadline, false);
+                                    @endphp
+                                    <div class="item">
+                                        <i class="fi fi-rr-calendar-exclamation"></i>
+                                        Deadline:
+                                        @if($deadline->isFuture())
+                                            <span class="bold">
+                                                {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                            </span>
+                                        @elseif($deadline->isToday())
+                                            <span class="bold">Deadline is today</span>
+                                        @else
+                                            <span class="bold">Registration closed</span>
+                                        @endif
+                                    </div>
+                                @endif
                                 <div class="item">
                                     <i class="fi fi-rr-duration-alt"></i>
-                                    Session Duration: <span class="bold">60 minutes</span>
+                                    Session Duration:
+                                    @php
+                                        $start = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
+                                        $end = \Carbon\Carbon::parse($eventDetails->end_date.' '.$eventDetails->end_time);
+                                        $now = \Carbon\Carbon::now();
+                                    @endphp
+
+                                    @if($now->greaterThan($end))
+                                        Event ended
+                                    @else
+                                        @php
+                                            $totalMinutes = $start->diffInMinutes($end);
+                                            $hours = intdiv($totalMinutes, 60);
+                                            $minutes = $totalMinutes % 60;
+                                        @endphp
+                                        <span class="bold">
+                                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="row mt-3 bottom_row">
                         <div class="col-md-4">
-                            <span class="icon_line d-block mb-1">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Language:</span> English, Bangla
-                            </span>
-                            <span class="icon_line d-block">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Suitable for:</span> PhD Applicant
-                            </span>
+                            @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Language:</span> {{ $eventDetails->languages->pluck('language')->implode(', ') }}
+                                </span>
+                            @endif
+                            @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
+                                <span class="icon_line d-block">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Suitable for:</span>
+                                    @php
+                                        $audienceList = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant',
+                                            3 => 'PhD Candidate',
+                                            4 => 'Post Doctoral Researcher',
+                                            5 => 'Academic Faculty',
+                                            6 => 'Research Professional',
+                                        ];
+                                    @endphp
+
+                                    {{
+                                        $eventDetails->audiences
+                                            ->pluck('audience')
+                                            ->map(fn ($id) => $audienceList[$id] ?? '')
+                                            ->implode(', ')
+                                    }}
+                                </span>
+                            @endif
                         </div>
                         <div class="col-md-4">
-                            <span class="icon_line d-block mb-1">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                Certificate after completion
-                            </span>
-                            <span class="icon_line d-block">
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                <span>Level:</span> Beginner
-                            </span>
+                            @if($eventDetails->certificate_completion == 1)
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    Certificate after completion
+                                </span>
+                            @endif
+                            @if($eventDetails->certificate_participation == 1)
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    Certificate of Participation
+                                </span>
+                            @endif
+                            @if(!empty($eventDetails->level))
+                                <span class="icon_line d-block">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    <span>Level:</span>
+                                    @if($eventDetails->level == 'beginner')
+                                        Beginner
+                                    @elseif($eventDetails->level == 'intermediate')
+                                        Intermediate
+                                    @elseif($eventDetails->level == 'advanced')
+                                        Advanced
+                                    @endif
+                                </span>
+                            @endif
                         </div>
                         <div class="col-md-4">
                             <div class="reserve_btn_box">
-                                <a href="{{ url('reserve-a-seat') }}" type="button" class="btn gen_btn reserve_btn">
+                                <a href="{{ url('admin/reserve-a-seat') }}" type="button" class="btn gen_btn reserve_btn">
                                     Reserve a Seat
                                 </a>
                                 {{-- <div class="btn_bottom">
@@ -433,157 +532,134 @@
                     </div> --}}
                 </div>
             </div>
+
+            @php
+                $hasContent =
+                    ($eventDetails->learnings && $eventDetails->learnings->isNotEmpty()) ||
+                    ($eventDetails->skills && $eventDetails->skills->isNotEmpty()) ||
+                    ($eventDetails->requirements && $eventDetails->requirements->isNotEmpty()) ||
+                    ($eventDetails->sessions && $eventDetails->sessions->isNotEmpty());
+            @endphp
+
+            @if($hasContent)
             <div class="col-md-8">
                 <div class="white_box">
-                    <h6 class="white_box_title">
-                        <i class="fi fi-rr-e-learning"></i>
-                        What you'll learn
-                    </h6>
-                    <div class="row">
-                        <div class="col-md-6 mb-2">
-                            <div class="tick_box">
-                                <div class="left">
-                                    <i class="fi fi-rr-check"></i>
+
+                    @if($eventDetails->learnings && $eventDetails->learnings->isNotEmpty())
+                        <h6 class="white_box_title">
+                            <i class="fi fi-rr-e-learning"></i>
+                            What you'll learn
+                        </h6>
+                        <div class="row">
+                            @foreach($eventDetails->learnings as $learn)
+                                <div class="col-md-6 mb-2">
+                                    <div class="tick_box">
+                                        <div class="left">
+                                            <i class="fi fi-rr-check"></i>
+                                        </div>
+                                        <div class="right">
+                                            <p class="mb-0">{{ $learn->learning }}</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="right">
-                                    <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis sunt quidem quaerat accusantium saepe pariatur.</p>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
-                        <div class="col-md-6 mb-2">
-                            <div class="tick_box">
-                                <div class="left">
-                                    <i class="fi fi-rr-check"></i>
-                                </div>
-                                <div class="right">
-                                    <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis sunt quidem quaerat accusantium saepe pariatur.</p>
-                                </div>
-                            </div>
+                        <hr>
+                    @endif
+
+                    @if($eventDetails->skills && $eventDetails->skills->isNotEmpty())
+                        <h6 class="white_box_title">
+                            <i class="fi fi-rr-skill-alt"></i>
+                            Skills you'll gain
+                        </h6>
+                        <div class="skill_box">
+                            @foreach($eventDetails->skills->take(7) as $skill)
+                                <span class="simpl_bdg">{{ $skill->skill }}</span>
+                            @endforeach
+
+                            @if($eventDetails->skills->count() > 7)
+                                <a href="javascript:void(0)">View all skills</a>
+                            @endif
                         </div>
-                        <div class="col-md-6">
-                            <div class="tick_box">
-                                <div class="left">
-                                    <i class="fi fi-rr-check"></i>
-                                </div>
-                                <div class="right">
-                                    <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis sunt quidem quaerat accusantium saepe pariatur.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="tick_box">
-                                <div class="left">
-                                    <i class="fi fi-rr-check"></i>
-                                </div>
-                                <div class="right">
-                                    <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis sunt quidem quaerat accusantium saepe pariatur.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <hr>
-                    <h6 class="white_box_title">
-                        <i class="fi fi-rr-skill-alt"></i>
-                        Skills you'll gain
-                    </h6>
-                    <div class="skill_box">
-                        <span class="simpl_bdg">Statistical Analysis</span>
-                        <span class="simpl_bdg">Data Wrangling</span>
-                        <span class="simpl_bdg">Data Pipelines</span>
-                        <span class="simpl_bdg">Data Analysis</span>
-                        <span class="simpl_bdg">Predective Modeling</span>
-                        <span class="simpl_bdg">Data Cleansing</span>
-                        <span class="simpl_bdg">Data-Driven Decision Making</span>
-                        <a href="javascript:void()">View all skills</a>
-                    </div>
-                    <hr>
-                    <h6 class="white_box_title">
-                        <i class="fi fi-rr-clip-file"></i>
-                        Requirements
-                    </h6>
-                    <ul class="bullet_item">
-                        <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque sunt ipsam ullam ab suscipit nobis.</li>
-                        <li>Lorem ipsum dolor sit amet.</li>
-                        <li>Lorem ipsum dolor sit, amet consectetur adipisicing elit. In!</li>
-                    </ul>
-                    <hr>
-                    <h6 class="white_box_title">
-                        <i class="fi fi-rr-time-fast"></i>
-                        Session Breakdown
-                    </h6>
-                    <ul class="ul_item">
-                        <li>
-                            <div class="main">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium, rem?</div>
-                            <span class="light_text">1 hour to complete</span>
-                        </li>
-                        <li>
-                            <div class="main">Lorem ipsum dolor sit amet.</div>
-                            <span class="light_text">2 hour to complete</span>
-                        </li>
-                        <li>
-                            <div class="main">Lorem, ipsum dolor sit amet consectetur adipisicing.</div>
-                            <span class="light_text">1 hour to complete</span>
-                        </li>
-                    </ul>
+                        <hr>
+                    @endif
+
+                    @if($eventDetails->requirements && $eventDetails->requirements->isNotEmpty())
+                        <h6 class="white_box_title">
+                            <i class="fi fi-rr-clip-file"></i>
+                            Requirements
+                        </h6>
+                        <ul class="bullet_item">
+                            @foreach($eventDetails->requirements as $requirement)
+                                <li>{{ $requirement->requirement }}</li>
+                            @endforeach
+                        </ul>
+                        <hr>
+                    @endif
+
+                    @if($eventDetails->sessions && $eventDetails->sessions->isNotEmpty())
+                        <h6 class="white_box_title">
+                            <i class="fi fi-rr-time-fast"></i>
+                            Session Breakdown
+                        </h6>
+                        <ul class="ul_item">
+                            @foreach($eventDetails->sessions as $session)
+                                <li>
+                                    <div class="main">
+                                        {{ $session->session ?? '' }}
+                                    </div>
+                                    <span class="light_text">
+                                        {{ $session->session_time ?? 0 }} hour to complete
+                                    </span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="white_box">
-                    {{-- <div class="reserve_btn_box">
-                        <button type="button" class="btn gen_btn reserve_btn">
-                            Reserve a Seat
-                        </button>
-                        <div class="btn_bottom">
-                            <span>Deadline</span> <br>
-                            10 Days left
-                        </div>
-                    </div> --}}
-                    <div class="speaker">
-                        <div class="main_line">Session Speakers</div>
-                        <div class="flex_item speaker_flex">
-                            <div class="left">
-                                <div class="speaker_img">
-                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+            @endif
+
+            @if($eventDetails->speakers && $eventDetails->speakers->isNotEmpty())
+                <div class="col-md-4">
+                    <div class="white_box">
+
+                        <div class="speaker">
+                            <div class="main_line">Session Speakers</div>
+
+                            @foreach($eventDetails->speakers as $speaker)
+                                <div class="flex_item speaker_flex">
+                                    <div class="left">
+                                        <div class="speaker_img">
+                                            <img src="{{ asset('web/images/01.jpg') }}"
+                                                class="img-fluid"
+                                                alt="Speaker">
+                                        </div>
+                                    </div>
+
+                                    <div class="right">
+                                        <span class="bold_text d-block">
+                                            {{ $speaker->name }}
+                                        </span>
+                                        <span class="light_text">
+                                            {{ $speaker->designation }}
+                                        </span>
+                                        <span class="d-block">
+                                            {{ $speaker->university }}
+                                        </span>
+                                        <span class="d-block">
+                                            {{ optional($speaker->country)->name }}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="right">
-                                <span class="bold_text d-block">Jemi Anderson</span>
-                                <span class="light_text">Professor</span>
-                                <span class="d-block">University of Nottingham</span>
-                                <span class="d-block">United Kingdom</span>
-                            </div>
+                            @endforeach
+
                         </div>
-                        <div class="flex_item speaker_flex">
-                            <div class="left">
-                                <div class="speaker_img">
-                                    <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
-                                </div>
-                            </div>
-                            <div class="right">
-                                <span class="bold_text d-block">John Doe</span>
-                                <span class="light_text">Consultant</span>
-                                <span class="d-block">Aston University</span>
-                                <span class="d-block">United Kingdom</span>
-                            </div>
-                        </div>
+
                     </div>
-                    {{-- <div class="other_items mt-4">
-                        <div class="flex_item">
-                            <div class="left">
-                                <i class="fi fi-rr-site-alt"></i>
-                            </div>
-                            <div class="right">
-                                <span class="light_text">Vennue / Session Link </span>
-                                <span class="bold_text d-block">
-                                    <a href="javascript:void()" class="join_link" target="__blank">
-                                        https://meet.google.com/abc-defg-hij
-                                    </a>
-                                </span>
-                            </div>
-                        </div>
-                    </div> --}}
                 </div>
-            </div>
+            @endif
+
         </div>
     </div>
 </div>

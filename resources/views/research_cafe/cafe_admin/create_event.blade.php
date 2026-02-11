@@ -402,11 +402,11 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
-                                                <label class="form-label" for="start_date">Start Date</label>
+                                                <label class="form-label" for="start_date">Start Date <span class="text-danger">*</span></label>
                                                 <input type="text" class="form-control start_date" name="start_date" value="" placeholder="Start Date" autocomplete="off" readonly="readonly">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
-                                                <label class="form-label" for="start_time">Start Time</label>
+                                                <label class="form-label" for="start_time">Start Time <span class="text-danger">*</span></label>
                                                 <select name="start_time" class="form-control">
                                                     <option value="" selected disabled>Select time</option>
                                                     @for ($h = 0; $h < 24; $h++)
@@ -421,11 +421,11 @@
 
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
-                                                <label class="form-label" for="end_date">End Date</label>
+                                                <label class="form-label" for="end_date">End Date <span class="text-danger">*</span></label>
                                                 <input type="text" class="form-control end_date" name="end_date" value="" placeholder="End Date" autocomplete="off" readonly="readonly">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
-                                                <label class="form-label" for="end_time">End Time</label>
+                                                <label class="form-label" for="end_time">End Time <span class="text-danger">*</span></label>
                                                 <select name="end_time" class="form-control" id="">
                                                     <option value="" selected disabled>Select one</option>
                                                     @for ($h = 0; $h < 24; $h++)
