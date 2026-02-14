@@ -1163,12 +1163,53 @@
                                                     </div>
                                                     @endif
                                                 </div>
+
+
                                                 <div class="bold_text">
-                                                    2 Hours
-                                                    <span class="mx-1">&bull;</span>
-                                                    <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                                    <span class="mx-1">&bull;</span>
-                                                    12 days left
+                                                    @php
+                                                        $start = \Carbon\Carbon::parse($course->start_date.' '.$course->start_time);
+                                                        $end = \Carbon\Carbon::parse($course->end_date.' '.$course->end_time);
+                                                        $now = \Carbon\Carbon::now();
+                                                    @endphp
+
+                                                    @if($now->greaterThan($end))
+                                                        Event ended
+                                                    @else
+                                                        @php
+                                                            $totalMinutes = $start->diffInMinutes($end);
+                                                            $hours = intdiv($totalMinutes, 60);
+                                                            $minutes = $totalMinutes % 60;
+                                                        @endphp
+                                                        {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
+                                                    @endif
+
+                                                    @if($course->session_format == 'online')
+                                                        <span class="mx-1">&bull;</span>
+                                                        <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                                    @endif
+                                                    @if($course->session_format == 'in_person')
+                                                        <span class="mx-1">&bull;</span>
+                                                        <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="In Person"></i>
+                                                    @endif
+
+                                                    @if($course->registration_deadline)
+                                                        @php
+                                                            $deadlineDateTime = $course->registration_deadline . ' ' . $course->registration_deadline_time;
+
+                                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                                            $now = \Carbon\Carbon::now();
+
+                                                            $daysRemaining  = $now->diffInDays($deadline, false);
+                                                        @endphp
+                                                        <span class="mx-1">&bull;</span>
+                                                        @if($deadline->isFuture())
+                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                                        @elseif($deadline->isToday())
+                                                            Deadline is today
+                                                        @else
+                                                            Registration closed
+                                                        @endif
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>

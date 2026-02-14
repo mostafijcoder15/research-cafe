@@ -621,7 +621,7 @@
                                     <i class="fi fi-rr-skill-alt"></i>
                                     Skills you'll gain
                                 </h6>
-                                <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, dignissimos.</span>
+                                <span class="light_text d-block mb-3">You can add multiple</span>
                                 <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" data-role="tagsinput">
                             </div>
                         </div>
