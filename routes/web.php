@@ -131,6 +131,9 @@ Route::group(['middleware' => ['cafe.auth']], function() {
         Route::get('my-community-details',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
                 ->name('cafe-my-community-details');
+        Route::get('header-resource-modal', 
+                [App\Http\Controllers\ResearchCafeController::class,'header_resource_modal'])
+                ->name('header-resource-modal');
 
 });
 

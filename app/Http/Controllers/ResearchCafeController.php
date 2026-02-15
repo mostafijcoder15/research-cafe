@@ -118,6 +118,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_details'); 
     }
 
+    public function header_resource_modal(){
+        return view('research_cafe.header_resource_modal');
+    }
+
     public function cafeLogout(Request $request)
     {
         // Logout from both guards

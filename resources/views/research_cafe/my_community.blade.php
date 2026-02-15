@@ -141,6 +141,11 @@
         /* background: #afaad626;
         border: none; */
     }
+    .community .left .launch_community p {
+        font-weight: 500;
+        font-size: .825rem;
+        color: #737578;
+    }
 
     /* .community .right .community_boxes {
         height: 18.5rem;
@@ -366,8 +371,18 @@
                                     <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                             </div> --}}
-                            <div>
-                                <div class="bold_line">Launch your campus community with us</div>
+                            <div class="info_box line mb-4 mt-4">
+                                <div class="left">
+                                    <i class="fi fi-rr-users-medical"></i>
+                                </div>
+                                <div class="right">
+                                    <h6 class="white_box_title mb-1">
+                                        Launch your campus community with us
+                                    </h6>
+                                    <p class="mb-0">Learn research skills, meet like-minded students, and grow together — right here on your campus.</p>
+                                </div>
+                            </div>
+                            <div class="launch_community">
                                 <p class="mb-2">We invite you to bring our platform to your campus and build a vibrant community of learners. Our team will provide full support, including resources and expertise, to help you succeed.</p>
                                 <p class="mb-0">To get started, simply gather a group of 10 students who are eager to develop research skills, and we will guide you every step of the way. Contact us to explore how we can collaborate and bring this initiative to your campus.</p>
                             </div>
@@ -468,7 +483,7 @@
                                         </div>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                    <button type="button" class="btn gen_btn_sm">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -484,7 +499,7 @@
                                         </div>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                    <button type="button" class="btn gen_btn_sm">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -510,7 +525,7 @@
                                         </div>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                    <button type="button" class="btn gen_btn_sm">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -526,7 +541,7 @@
                                         </div>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                    <button type="button" class="btn gen_btn_sm">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -542,7 +557,7 @@
                                         </div>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                    <button type="button" class="btn gen_btn_sm">Join</button>
                                 </div>
                                 <div class="community_item_flex">
                                     <div class="community_flex">
@@ -558,7 +573,7 @@
                                         </div>
                                     </div>
                                     <p class="mb-0 mt-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officiis cupiditate vel explicabo non natus odit nostrum architecto tempora aliquam ad!</p>
-                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                    <button type="button" class="btn gen_btn_sm">Join</button>
                                 </div>
                             </div>
                         </div>

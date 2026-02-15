@@ -11,5 +11,6 @@
         @include('research_cafe.layouts.footer')
         @include('research_cafe.layouts.bottom')
         @include('research_cafe.layouts.sidebar_modal')
+        @include('research_cafe.layouts.dark_modal')
     </body>
 </html>
