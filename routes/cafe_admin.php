@@ -89,6 +89,7 @@
         Route::get('/search-member-number/{search_terms}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'searchByMemberNo']);
 
+        //Workshop
         Route::get('workshop/create',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateWorkshopAdmin'])
                 ->name('admin.create-workshop');
@@ -96,7 +97,7 @@
         Route::get('workshop/edit/{id}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'editWorkshop'])
                 ->name('admin.edit-workshop');
-                
+        //Course       
         Route::get('course/create',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchCreateCourseAdmin'])
                 ->name('admin.create-course');  
@@ -105,9 +106,19 @@
                 [App\Http\Controllers\ResearchCafeAdminController::class,'editCourse'])
                 ->name('admin.edit-course');
 
+        // Content Details     
         Route::get('manage-event/details/{id}',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageEventDetailsAdmin'])
                 ->name('admin-cafe-manage-event-details');
+
+        Route::get('manage-workshop/details/{id}',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageWorkshopDetails'])
+                ->name('admin-cafe-manage-workshop-details');
+
+        Route::get('manage-course/details/{id}',
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchManageCourseDetails'])
+                ->name('admin-cafe-manage-course-details'); 
+
         Route::get('my-community',
                 [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyCommunityAdmin'])
                 ->name('admin-cafe-my-community');
