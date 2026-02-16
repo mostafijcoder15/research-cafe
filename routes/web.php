@@ -134,6 +134,15 @@ Route::group(['middleware' => ['cafe.auth']], function() {
         Route::get('header-resource-modal', 
                 [App\Http\Controllers\ResearchCafeController::class,'header_resource_modal'])
                 ->name('header-resource-modal');
+        Route::get('book-service-modal', 
+                [App\Http\Controllers\ResearchCafeController::class,'book_service_modal'])
+                ->name('book-service-modal');
+        Route::get('consult-mentor-modal', 
+                [App\Http\Controllers\ResearchCafeController::class,'consult_mentor_modal'])
+                ->name('consult-mentor-modal');
+        Route::get('consult-peer-modal', 
+                [App\Http\Controllers\ResearchCafeController::class,'consult_peer_modal'])
+                ->name('consult-peer-modal');
 
 });
 

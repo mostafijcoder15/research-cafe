@@ -345,7 +345,7 @@
                                     <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                             </div>
-                            <div class="info_box line mb-4 mt-4">
+                            {{-- <div class="info_box line mb-4 mt-4">
                                 <div class="left">
                                     <i class="fi fi-rr-users-medical"></i>
                                 </div>
@@ -356,7 +356,7 @@
                                     <p class="mb-0">Learn research skills, meet like-minded students, and grow together — right here on your campus.</p>
                                 </div>
                             </div>
-                            {{-- <div class="community_item already">
+                            <div class="community_item already">
                                 <div class="community_flex">
                                     <div class="left">
                                         <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="">

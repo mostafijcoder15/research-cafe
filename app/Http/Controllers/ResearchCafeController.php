@@ -122,6 +122,18 @@ class ResearchCafeController extends Controller
         return view('research_cafe.header_resource_modal');
     }
 
+    public function book_service_modal(){
+        return view('research_cafe.book_service_modal');
+    }
+
+    public function consult_mentor_modal(){
+        return view('research_cafe.consult_mentor_modal');
+    }
+
+    public function consult_peer_modal(){
+        return view('research_cafe.consult_peer_modal');
+    }
+
     public function cafeLogout(Request $request)
     {
         // Logout from both guards

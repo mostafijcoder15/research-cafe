@@ -152,9 +152,12 @@
         right: 1.5rem;
     }
     .event_list{
-        height: 12.75rem;
+        /* height: 12.75rem; */
+        display: flex;
+        flex-flow: nowrap;
+        gap: 1.5rem;
     }
-    .event_list .flex_item {
+    /* .event_list .flex_item {
         border: none;
         border-bottom: 1px solid #afaad62e;
         padding: .75rem 0;
@@ -165,7 +168,7 @@
     .event_list .flex_item:last-child{
         padding-bottom: 0;
         border-bottom: none;
-    }
+    } */
     .event_list .flex_item:hover {
         background: none;
     }
@@ -662,7 +665,7 @@
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
-            <div class="col-md-12 mb-4">
+            <div class="col-md-12">
                 <div class="msg_box">
                     <div class="left">
                         <i class="fi fi-rr-hand-wave"></i>
@@ -680,7 +683,7 @@
                         <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
                     </div>
                 </div>
-                <div class="white_box top_flex_menu_box">
+                <div class="white_box top_flex_menu_box mb-4 d-none">
                     <div class="row">
                         <div class="col-md-3">
                             <a href="javacript:void()" class="ask_question">
@@ -696,7 +699,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()">
+                            <a href="javacript:void()" class="modal_view" data-link="{{ url('book-service-modal') }}">
                                 <div class="top_flex_menu">
                                     <div class="left">
                                         <i class="fi fi-rr-time-twenty-four"></i>
@@ -709,7 +712,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()">
+                            <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-mentor-modal') }}">
                                 <div class="top_flex_menu">
                                     <div class="left">
                                         <i class="fi fi-rr-people-network-partner"></i>
@@ -722,7 +725,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()">
+                            <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-peer-modal') }}">
                                 <div class="top_flex_menu">
                                     <div class="left">
                                         <i class="fi fi-rr-meeting"></i>
@@ -814,7 +817,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-8">
+            <div class="col-md-12">
                 <div class="white_box event_box">
                     <span class="simpl_bdg type_bdg">Event</span>
                     <div class="event_top">
@@ -981,13 +984,25 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-12 mt-4">
                 <div class="white_box">
-                    <h6 class="white_box_title">
-                        <i class="fi fi-rr-calendar-image"></i>
-                        Upcoming Event
-                    </h6>
-                    <div class="event_list scroll_bar">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="white_box_title mb-0">
+                                <i class="fi fi-rr-calendar-image"></i>
+                                Upcoming Event
+                            </h6>
+                            <span class="light_text d-block mb-3 white_box_title_sub">Lorem, ipsum dolor sit amet consectetur adipisicing.</span>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {{-- <a href="{{ url('/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a> --}}
+                            <a href="{{ url('/all-event') }}" type="button" class="text_btn mb-3">
+                                View More
+                                <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="event_list">
                         <div class="flex_item">
                             {{-- <div class="left">
                                 <i class="fi fi-rr-calendar-image"></i>
@@ -1030,13 +1045,6 @@
                                 </span>
                             </div>
                         </div>
-                    </div>
-                    <div class="text-end mt-1">
-                        <a href="{{ url('/all-event') }}" type="button" class="text_btn">
-                            View More
-                            <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                        </a>
-                        {{-- <a href="{{ url('/all-event') }}" type="button" class="btn gen_btn">View More</a> --}}
                     </div>
                 </div>
             </div>

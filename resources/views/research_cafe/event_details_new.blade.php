@@ -124,6 +124,23 @@
     .details_page .flex_item.speaker_flex .left .speaker_img img{
         border-radius: .375rem;
     }
+    .details_page .flex_item.speaker_flex{
+        border-bottom: 1px solid #afaad62e;
+        padding-bottom: .75rem;
+        margin-bottom: .5rem;
+    }
+    .details_page .speaker .item_outer{
+        border: 1px solid #afaad652;
+        padding: .75rem;
+        border-radius: .375rem;
+        margin: 1.5rem 0;
+    }
+    .details_page .speaker .item_outer p{
+        margin-bottom: 0;
+    }
+    .details_page .speaker .item_outer:last-child{
+        margin-bottom: 0;
+    }
     .details_page .tick_box{
         display: flex;
         width: 100%;
@@ -539,32 +556,42 @@
                         </div>
                     </div> --}}
                     <div class="speaker">
-                        <div class="main_line">Session Speakers</div>
-                        <div class="flex_item speaker_flex">
-                            <div class="left">
-                                <div class="speaker_img">
-                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                        <h6 class="white_box_title">
+                            <i class="fi fi-rr-user-speaking"></i>
+                            Session Speakers
+                        </h6>
+                        {{-- <div class="main_line">Session Speakers</div> --}}
+                        <div class="item_outer">
+                            <div class="flex_item speaker_flex">
+                                <div class="left">
+                                    <div class="speaker_img">
+                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <span class="bold_text d-block">Jemi Anderson</span>
+                                    <span class="light_text">Professor, University of Nottingham, United Kingdom</span>
+                                    {{-- <span class="d-block">University of Nottingham</span>
+                                    <span class="d-block">United Kingdom</span> --}}
                                 </div>
                             </div>
-                            <div class="right">
-                                <span class="bold_text d-block">Jemi Anderson</span>
-                                <span class="light_text">Professor</span>
-                                <span class="d-block">University of Nottingham</span>
-                                <span class="d-block">United Kingdom</span>
-                            </div>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
                         </div>
-                        <div class="flex_item speaker_flex">
-                            <div class="left">
-                                <div class="speaker_img">
-                                    <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
+                        <div class="item_outer">
+                            <div class="flex_item speaker_flex">
+                                <div class="left">
+                                    <div class="speaker_img">
+                                        <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <span class="bold_text d-block">John Doe</span>
+                                    <span class="light_text">Consultant, Aston University, United Kingdom</span>
+                                    {{-- <span class="d-block">Aston University</span>
+                                    <span class="d-block">United Kingdom</span> --}}
                                 </div>
                             </div>
-                            <div class="right">
-                                <span class="bold_text d-block">John Doe</span>
-                                <span class="light_text">Consultant</span>
-                                <span class="d-block">Aston University</span>
-                                <span class="d-block">United Kingdom</span>
-                            </div>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
                         </div>
                     </div>
                     {{-- <div class="other_items mt-4">
