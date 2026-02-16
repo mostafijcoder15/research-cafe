@@ -245,8 +245,17 @@ Route::group([
                 ->name('admin-cafe-my-community-details');
 
         Route::get('my-community-details',
-                [App\Http\Controllers\AjaxCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
+                [App\Http\Controllers\ResearchCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
                 ->name('admin-cafe-my-community-details');
+        
+        // Both Ajax
+        Route::get('ajax-admin/{name}',[
+                App\Http\Controllers\AjaxCafeAdminController::class,'get'
+        ])->name('admin.ajax-get');
+
+        Route::post('ajax-admin/{name}',[
+               App\Http\Controllers\AjaxCafeAdminController::class,'post'
+        ])->name('admin.ajax-post');
 
 });
 
@@ -257,16 +266,7 @@ Route::get('ajax/{name}',[
 
 Route::post('ajax/{name}',[
         App\Http\Controllers\AjaxController::class,'post'
-])->name('ajax-post');
-
-// Both Ajax
-Route::get('admin/ajax-admin/{name}',[
-        AjaxCafeAdminController::class,'get'
-])->name('admin.ajax-get');
-
-Route::post('admin/ajax-admin/{name}',[
-       AjaxCafeAdminController::class,'post'
-])->name('admin.ajax-post');
+])->name('ajax-post'); 
 
 Route::get('modal/{name}',[
         App\Http\Controllers\ModalController::class,'get'
@@ -274,41 +274,40 @@ Route::get('modal/{name}',[
 Route::post('modal/{name}',[
         App\Http\Controllers\ModalController::class,'post'
 ])->name('modal-post');
-//Route::get('ajax/{name}','AjaxController@get')->name('ajax-get');
-//Route::post('ajax/{name}','AjaxController@post')->name('ajax-post');
+ 
 Route::get('sub-content/{name}', [
         App\Http\Controllers\Applicant\SubContentController::class, 'get'
 ])->name('sub-content');
 
 // Cron Jobs
-Route::group([
-	'middleware'=>['check.cron-job-token'],
-	'namespace'=>'Applicant',
-	'prefix'=>'cron-job',
-	'as'=>'cron-job.'
-], function(){
+// Route::group([
+// 	'middleware'=>['check.cron-job-token'],
+// 	'namespace'=>'Applicant',
+// 	'prefix'=>'cron-job',
+// 	'as'=>'cron-job.'
+// ], function(){
 
-	Route::get(
-        'admission-proposal-reminder',
-        [App\Http\Controllers\Applicant\CronJobController::class, 'admission_proposal_reminder']
-    );
+// 	Route::get(
+//         'admission-proposal-reminder',
+//         [App\Http\Controllers\Applicant\CronJobController::class, 'admission_proposal_reminder']
+//     );
 
-});
+// });
 
 
-Route::group([
-	'middleware'=>['subscription.cron-job-token'],
-	'namespace'=>'Applicant',
-	'prefix'=>'cron-job',
-	'as'=>'cron-job.'
-], function(){
+// Route::group([
+// 	'middleware'=>['subscription.cron-job-token'],
+// 	'namespace'=>'Applicant',
+// 	'prefix'=>'cron-job',
+// 	'as'=>'cron-job.'
+// ], function(){
 
-	Route::get(
-        'yearly-subscription-payment',
-        [App\Http\Controllers\Applicant\CronJobController::class, 'yearly_subscription_payment']
-    );
+// 	Route::get(
+//         'yearly-subscription-payment',
+//         [App\Http\Controllers\Applicant\CronJobController::class, 'yearly_subscription_payment']
+//     );
 
-});
+// });
 
 
 

@@ -156,11 +156,11 @@
         </div>
     </div>
 </div>
-<form id="deleteForm" method="POST" action="{{ route('admin.delete_reg_member') }}">
+{{-- <form id="deleteForm" method="POST" action="{{ route('admin.delete_reg_member') }}">
     @csrf
     @method('DELETE')
     <input type="hidden" name="delete_id" id="delete_id">
-</form>
+</form> --}}
 
 @endsection 
 
@@ -168,54 +168,55 @@
  <script>
     $(function(){ 
 
-        $(document).on('click', '.delete_reg_member', function () {
-            let id = $(this).data('id');
-            $('#delete_id').val(id);
+        // $(document).on('click', '.delete_reg_member', function () {
+        //     let id = $(this).data('id');
+        //     $('#delete_id').val(id);
 
-            swal({
-                title: "Are you sure?",
-                text: "This data will be permanently deleted!",
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonClass: "btn-danger",
-                cancelButtonClass: "btn-info",
-                confirmButtonText: "Yes, delete!",
-                cancelButtonText: "Cancel"
-            }, function (isConfirm) {
-                if (isConfirm) {
-                    $('#deleteForm').submit(); // ✅ normal Laravel delete
-                }
-            });
-        });
-
-        
-        // $('.delete_reg_member').on('click', function(){
-        //     var id = $(this).attr("data-id");
-        //     var form_data={
-        //         _token: "{{ csrf_token() }}",
-        //         delete_id: id,
-        //     }
         //     swal({
         //         title: "Are you sure?",
-        //         text: "You will not be able to recover this data!",
+        //         text: "This data will be permanently deleted!",
         //         type: "warning",
         //         showCancelButton: true,
         //         confirmButtonClass: "btn-danger",
         //         cancelButtonClass: "btn-info",
         //         confirmButtonText: "Yes, delete!",
-        //         cancelButtonText: "No, cancel!", 
-        //     }, function(isConfirm){ 
-        //         if(isConfirm){
-        //             $.post("{{ route('admin.ajax-post', ['name'=>'delete_reg_member']) }}",form_data
-        //             ).done(function(res){ 
-        //                 pop_up_msg(res.msg);
-        //                 window.location.reload(); 
-        //             }).fail(function(err){
-        //                 pop_up_msg(err_msg(err), 'error');
-        //             });
+        //         cancelButtonText: "Cancel"
+        //     }, function (isConfirm) {
+        //         if (isConfirm) {
+        //             $('#deleteForm').submit(); 
         //         }
-        //     }); 
+        //     });
         // });
+
+        
+        $('.delete_reg_member').on('click', function(e){
+            e.preventDefault();
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!", 
+            }, function(isConfirm){ 
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_reg_member']) }}",form_data
+                    ).done(function(res){ 
+                        pop_up_msg(res.msg);
+                        window.location.reload(); 
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            }); 
+        });
     });
  </script>
 @endpush

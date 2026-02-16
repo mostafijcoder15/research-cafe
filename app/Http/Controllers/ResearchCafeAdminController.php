@@ -44,7 +44,7 @@ class ResearchCafeAdminController extends Controller
                 'sessions',
                 'speakers',
             ])->where('status', 1)
-            ->where('create_type', 1)
+            ->where('create_type', 1) // Enent
             ->orderBy('created_at', 'desc') // sort by newest first
             ->first();
 
@@ -61,7 +61,7 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])
         ->where('status', 1)
-        ->where('create_type', 1)
+        ->where('create_type', 1) // Enent
         ->whereDate('start_date', '>=', Carbon::today()) // only future events
         ->orderBy('start_date', 'asc') // earliest upcoming first
         ->get();
@@ -80,7 +80,7 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])
         ->where('status', 1)
-        ->where('create_type', 1)
+        ->where('create_type', 1) // Enent
         ->orderBy('created_at', 'desc') // earliest upcoming first
         ->get();
 
@@ -115,6 +115,7 @@ class ResearchCafeAdminController extends Controller
 
     public function deleteRegMember(Request $request)
     {
+        dd($request->delete_id);
         $adminUser = Auth::guard('admin')->check();
         ResearchCafe::findOrFail($request->delete_id)->delete();
 
@@ -330,7 +331,7 @@ class ResearchCafeAdminController extends Controller
 
         $adminUser = Auth::guard('admin')->user();
         $events = Event::where('status', 1)
-            ->where('create_type', 1)
+            ->where('create_type', 1) // Event
             ->orderBy('created_at','DESC')
             ->paginate(20);
 

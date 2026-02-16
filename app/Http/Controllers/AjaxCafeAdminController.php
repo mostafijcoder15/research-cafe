@@ -160,7 +160,7 @@ class AjaxCafeAdminController extends Controller
             $user = Auth::guard('admin')->user();
 
             $event = Event::create([
-                'create_type'  => $req->create_type,
+                'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
@@ -538,6 +538,12 @@ class AjaxCafeAdminController extends Controller
 
             if (!$membership) {
                 return response()->json(['msg' => 'Data not found'], 404);
+            } 
+           
+            if ($membership->last_session_id) {
+                DB::table('sessions')
+                    ->where('id', $membership->last_session_id)
+                    ->delete();
             }
 
             $membership->delete();

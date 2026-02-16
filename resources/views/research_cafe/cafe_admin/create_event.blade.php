@@ -498,7 +498,7 @@
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="2"/>
+                                                        <input type="radio" name="certificate_participation" value="0"/>
                                                         <span>No</span>
                                                     </label>
                                                 </div>

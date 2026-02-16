@@ -508,7 +508,7 @@
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="2" {{ (old('certificate_participation', $editEvent->certificate_participation ?? '1') == 0) ? 'checked' : '' }}/>
+                                                        <input type="radio" name="certificate_participation" value="0" {{ (old('certificate_participation', $editEvent->certificate_participation ?? '1') == 0) ? 'checked' : '' }}/>
                                                         <span>No</span>
                                                     </label>
                                                 </div>
@@ -527,24 +527,38 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
-                                                <label class="form-label" for="host">Manage Host</label>
+                                                <label class="form-label" for="host">Manage Host</label>  
                                                 @php
                                                     $hostMemberId = old('host_member_id', $editEvent->host_member_id ?? '');
                                                     $hostCompanyId = old('host_company_id', $editEvent->host_company_id ?? '');
-                                                    $hostName = ''; // the visible value
+                                                    $hostName = '';
 
-                                                    if ($hostMemberId) {
-                                                        $hostName =
-                                                            ($editEvent->hostCompany->first_name ?? '') . ' ' .
-                                                            ($editEvent->hostCompany->last_name ?? '') .
-                                                            ' (' . ($editEvent->hostCompany->email ?? '') . ')';
-                                                    } elseif ($hostCompanyId) {
-                                                        $hostName =  ($editEvent->hostCompany->first_name ?? '') . ' ' .
-                                                            ($editEvent->hostCompany->last_name ?? '') .
-                                                            ' (' . ($editEvent->hostCompany->email ?? '') . ')';
+                                                    if ($hostMemberId && isset($editEvent->hostMember)) {
+
+                                                        $firstName = $editEvent->hostMember->first_name ?? '';
+                                                        $lastName  = $editEvent->hostMember->last_name ?? '';
+                                                        $email     = $editEvent->hostMember->email ?? '';
+
+                                                        $hostName = trim($firstName . ' ' . $lastName);
+
+                                                        if (!empty($email)) {
+                                                            $hostName .= ' (' . $email . ')';
+                                                        }
+
+                                                    } elseif ($hostCompanyId && isset($editEvent->hostCompany)) {
+
+                                                        $firstName = $editEvent->hostCompany->first_name ?? '';
+                                                        $lastName  = $editEvent->hostCompany->last_name ?? '';
+                                                        $email     = $editEvent->hostCompany->email ?? '';
+
+                                                        $hostName = trim($firstName . ' ' . $lastName);
+
+                                                        if (!empty($email)) {
+                                                            $hostName .= ' (' . $email . ')';
+                                                        }
                                                     }
-
                                                 @endphp
+
                                                 <div class="host_search mt-3">
                                                     <input type="text" id="typeahead" value="{{ $hostName }}" class="form-control" placeholder="Search one" autocomplete="off">
                                                     <i class="fi fi-rr-search"></i>
@@ -565,17 +579,28 @@
                                             </div>
                                             <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label" for="aud_country">Audience Country</label>
-                                                <select class="form-control select2-multiple" name="aud_country[]" multiple="multiple">
-                                                    @php
-                                                        $oldCountries = old('aud_country', $selectedCountries ?? []);
-                                                    @endphp
-                                                    <option value="1" {{ in_array(1, $oldCountries) ? 'selected' : '' }}>Bangladesh</option>
-                                                    <option value="2" {{ in_array(2, $oldCountries) ? 'selected' : '' }}>United Kingdom</option>
-                                                    <option value="3" {{ in_array(3, $oldCountries) ? 'selected' : '' }}>Finland</option>
-                                                    <option value="4" {{ in_array(4, $oldCountries) ? 'selected' : '' }}>Spain</option>
-                                                    <option value="5" {{ in_array(5, $oldCountries) ? 'selected' : '' }}>Germany</option>
-                                                    <option value="6" {{ in_array(6, $oldCountries) ? 'selected' : '' }}>Switzerland</option>
+                                                
+                                                @php
+                                                    $aud_countries = [
+                                                        1 => 'Bangladesh',
+                                                        2 => 'United Kingdom',
+                                                        3 => 'Finland',
+                                                        4 => 'Spain',
+                                                        5 => 'Germany',
+                                                        6 => 'Switzerland',
+                                                    ];
+
+                                                    $oldCountries = old('aud_country', $selectedCountries ?? []);
+                                                @endphp
+
+                                                <select class="form-control select2-multiple" name="aud_country[]" multiple>
+                                                    @foreach($aud_countries as $id => $name)
+                                                        <option value="{{ $id }}" {{ in_array($id, $oldCountries) ? 'selected' : '' }}>
+                                                            {{ $name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
+
                                             </div>
                                             <div class="col-md-3 form-group">
                                                 <label class="form-label" for="admission_type">Admission Type</label>

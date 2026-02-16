@@ -3,15 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+// use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Model;
 
-class ResearchCafe extends Authenticatable
+// class ResearchCafe extends Authenticatable
+class ResearchCafe extends Model
 {
-    use Notifiable; 
-
-    //protected $guard_name = 'researchcafe';
-    protected $guard = 'researchcafe'; 
+    use Notifiable;  
+    
+    // protected $guard = 'researchcafe'; 
     protected $table = 'research_cafes';
 
     protected $fillable = [
