@@ -111,7 +111,7 @@ class AjaxCafeAdminController extends Controller
             ]);
 
 
-        }elseif($name=="create_event"){
+        }elseif($name=="store_content"){
 
             $validator=\Validator::make($req->all(), [
 
@@ -301,7 +301,7 @@ class AjaxCafeAdminController extends Controller
             return response(
                     ['msg'=>'Saved successfully.']
                 );
-        }elseif($name=="update_event"){
+        }elseif($name=="update_content"){
 
             $validator=\Validator::make($req->all(), [
 
@@ -512,7 +512,7 @@ class AjaxCafeAdminController extends Controller
             );
 
 
-        }elseif($name=="delete_event"){
+        }elseif($name=="delete_content"){
 
             $event = Event::findOrFail($req->delete_id);
 

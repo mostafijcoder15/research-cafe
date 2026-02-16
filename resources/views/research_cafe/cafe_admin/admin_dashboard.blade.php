@@ -819,7 +819,7 @@
                     <div class="white_box event_box">
                         <span class="simpl_bdg type_bdg">Event</span>
                         <div class="event_top">
-                            <div class="title"><a href="{{ url('/admin/event-details-new/'. $latestEvent->id) }}">{{ $latestEvent->title }}</a></div>
+                            <div class="title"><a href="{{ url('/admin/event/details/'. $latestEvent->id) }}">{{ $latestEvent->title }}</a></div>
                             {{-- <div class="left">
                                 <div class="row">
                                     <div class="col-md-6">

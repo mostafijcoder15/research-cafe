@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Manage Event @endpush
+@push('title') Manage Workshop @endpush
 @push('css')
 <style>
     .line_tbl .light_text .fi{
@@ -26,11 +26,11 @@
             <div class="col-md-10">
                 <h6 class="page_title">
                     <i class="fi fi-rr-calendar-image"></i>
-                    Manage Event
+                    Manage Workshop
                 </h6>
             </div>
             <div class="col-md-2 text-end">
-                <a href="{{ ('create-event') }}" type="button" class="btn gen_btn">Create New Event</a>
+                <a href="{{ route('admin.create-workshop') }}" type="button" class="btn gen_btn">Create New Workshop</a>
             </div>
             <div class="col-md-12">
                 <div class="white_box">
@@ -39,7 +39,7 @@
                             <thead>
                                 <tr>
                                     <th class="text-center">SL</th>
-                                    <th>Event Title</th>
+                                    <th>Workshop Title</th>
                                     <th>Date Time</th>
                                     <th>Host</th>
                                     <th>Admission Type</th>
@@ -49,45 +49,45 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if(count($events) > 0)
-                                   @foreach($events as $key => $event)
+                                @if(count($workshops) > 0)
+                                   @foreach($workshops as $key => $workshop)
                                         <tr>
                                             <td class="text-center">{{ $page_sl->sl($key)}}</td>
                                             <td>
-                                                <a href="{{ url('admin/manage-event-details/'.$event->id) }}" class="bold_text hov_clr d-block">{{ $event->title }}</a>
-                                                @if($event->venue_city != '' && $event->venue_country != '')
+                                                <a href="{{ url('admin/manage-workshop/details/'.$workshop->id) }}" class="bold_text hov_clr d-block">{{ $workshop->title }}</a>
+                                                @if($workshop->venue_city != '' && $workshop->venue_country != '')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-land-layer-location"></i> 
-                                                        {{ $event->venue_city }}, {{ optional($event->venueCountry)->name ?? '' }}
+                                                        {{ $workshop->venue_city }}, {{ optional($workshop->venueCountry)->name ?? '' }}
                                                     </span>
                                                     <br>
                                                 @endif
                                                 
-                                                @if($event->session_format == 'online')
+                                                @if($workshop->session_format == 'online')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-video-camera-alt"></i>
                                                         Online
                                                     </span>
                                                 @endif
-                                                @if($event->session_format == 'in_person')
+                                                @if($workshop->session_format == 'in_person')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-marker"></i>
                                                         In Person
                                                     </span>
                                                 @endif
-                                                @if($event->level == 'beginner')
+                                                @if($workshop->level == 'beginner')
                                                     <span class="simpl_bdg ms-2">Beginner</span>
-                                                @elseif($event->level == 'intermediate')
+                                                @elseif($workshop->level == 'intermediate')
                                                     <span class="simpl_bdg ms-2">Intermediate</span>
-                                                @elseif($event->level == 'advanced')
+                                                @elseif($workshop->level == 'advanced')
                                                     <span class="simpl_bdg ms-2">Advanced</span>
                                                  @endif
                                             </td>
                                             <td>
                                                @php 
-                                                    $date_time = $event->start_date . ' ' . $event->start_time;
+                                                    $date_time = $workshop->start_date . ' ' . $workshop->start_time;
 
-                                                    $deadlineDateTime = $event->registration_deadline . ' ' . $event->registration_deadline_time;
+                                                    $deadlineDateTime = $workshop->registration_deadline . ' ' . $workshop->registration_deadline_time;
 
                                                     $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                                     $now = \Carbon\Carbon::now();
@@ -111,27 +111,27 @@
 
                                             </td>
                                             <td>
-                                                {{ $event->host_type == 'member' ? 'Member' : 'Company'}}
+                                                {{ $workshop->host_type == 'member' ? 'Member' : 'Company'}}
                                             </td>
                                             <td>
-                                                <span class="simpl_bdg green_bdg">{{ $event->admission_type == "free" ? "Free" : "Paid"}}</span> 
+                                                <span class="simpl_bdg green_bdg">{{ $workshop->admission_type == "free" ? "Free" : "Paid"}}</span> 
                                                 <br>
-                                                 {{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}
+                                                 {{ $workshop->admission_currency ?? ''}} {{ $workshop->admission_amount ?? ''}}
                                             </td>
                                             <td>
-                                                {{ date('d-m', strtotime($event->registration_deadline)) }}
+                                                {{ date('d-m', strtotime($workshop->registration_deadline)) }}
                                             </td>
                                             <td class="text-center">
                                                 <span class="simpl_bdg green_bdg">Active</span>
                                             </td>
                                             <td class="text-center">
                                                 <div class="dropdown action_btn custom_drop mx-auto">
-                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="workshop.prworkshopDefault();" data-tooltip="More">
                                                         <i class="fi fi-rr-menu-dots-vertical"></i>
                                                     </a>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="{{ url('/admin/event/edit/'.$event->id)}}" class="dropdown-item">Edit</a></li>
-                                                        <li><a class="dropdown-item delete_event" data-id="{{$event->id}}">Delete</a></li>
+                                                        <li><a href="{{ url('/admin/workshop/edit/'.$workshop->id)}}" class="dropdown-item">Edit</a></li>
+                                                        <li><a class="dropdown-item delete_workshop" data-id="{{$workshop->id}}">Delete</a></li>
                                                     </ul>
                                                 </div>
                                             </td>
@@ -146,18 +146,18 @@
                         </table>
                     </div>
                 </div>
-                <div class="no_info_box">{{ $events->appends(request()->all())->links() }}</div>
+               <div class="no_info_box">{{ $workshops->appends(request()->all())->links() }}</div>
             </div>
         </div>
     </div>
 </div>
 @endsection
- 
+
 @push('js')
  <script>
     $(function(){ 
         
-        $('.delete_event').on('click', function(){
+        $('.delete_workshop').on('click', function(){
             var id = $(this).attr("data-id");
             var form_data={
                 _token: "{{ csrf_token() }}",
@@ -174,7 +174,7 @@
                 cancelButtonText: "No, cancel!", 
             }, function(isConfirm){ 
                 if(isConfirm){
-                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_event']) }}",form_data
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_content']) }}",form_data
                     ).done(function(res){ 
                         pop_up_msg(res.msg);
                         window.location.reload(); 
