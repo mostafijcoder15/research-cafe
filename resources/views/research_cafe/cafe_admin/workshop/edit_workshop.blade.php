@@ -372,11 +372,11 @@
                                                     </label>
                                                 </div>
                                             </div>
-                                            <div class="col-md-12 form-group mb-3" id="online_part">
+                                            <div class="col-md-12 form-group mb-3" id="online_part" style="@if($editWorkshop->session_format == 'in_person') display: none; @else  @endif">
                                                 <label class="form-label" for="venue"> Session Link </label>
                                                 <input type="text" class="form-control" placeholder="Session Link" name="venue_session_link" value="{{ $editWorkshop->venue_session_link }}" autocomplete="off">
                                             </div>
-                                            <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
+                                            <div class="col-md-12 form-group mb-3" id="in_person_part" style="@if($editWorkshop->session_format == 'in_person')  @else display: none; @endif">
                                                 <div class="row">
                                                     <div class="col-md-3 form-group">
                                                         <label class="form-label" for="venue_address">Venue Address</label>
