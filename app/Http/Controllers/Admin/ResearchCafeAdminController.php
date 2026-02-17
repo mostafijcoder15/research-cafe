@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ResearchCafe;
 use App\Country;
@@ -114,8 +115,7 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function deleteRegMember(Request $request)
-    {
-         
+    {  
         $adminUser = Auth::guard('admin')->check();
         ResearchCafe::findOrFail($request->delete_id)->delete();
 

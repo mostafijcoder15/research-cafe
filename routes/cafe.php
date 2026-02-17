@@ -74,6 +74,7 @@
     Route::get('my-community',
             [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunity'])
             ->name('cafe-my-community');
+            
     Route::get('my-community-details',
             [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
             ->name('cafe-my-community-details'); 

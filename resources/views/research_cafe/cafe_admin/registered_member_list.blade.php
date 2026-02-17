@@ -116,30 +116,20 @@
                                                 <span class="simpl_bdg green_bdg">Yes</span>
                                             </td>
                                             <td class="text-center">
-                                                {{-- <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                                    <a href="{{ route('admin-cafe-member-profile', $row->id) }}">
-                                                        <i class="fi fi-rr-eye"></i>
-                                                    </a>
 
-                                                </div>
-                                                <div class="action_btn mx-auto"  data-tooltip="Delete">
-                                                    <a class="delete_member" data-id="{{$row->id}}">
-                                                        <i class="fi fi-rr-trash"></i>
-                                                    </a>
-                                                </div> --}}
                                                 <div class="dropdown action_btn custom_drop mx-auto">
-                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="workshop.prworkshopDefault();" data-tooltip="More">
                                                         <i class="fi fi-rr-menu-dots-vertical"></i>
                                                     </a>
                                                     <ul class="dropdown-menu">
-                                                        <li><a  href="{{ route('admin.cafe-member-profile', $row->id) }}" class="dropdown-item">View</a></li>
-                                                        <li><a class="dropdown-item delete_reg_member" data-id="{{$row->id}}">Delete</a></li>
+                                                        <li><a href="{{ route('admin.cafe-member-profile', $row->id) }}" class="dropdown-item">Edit</a></li>
+                                                        <li><a class="dropdown-item delete_member" data-id="{{$row->id}}">Delete</a></li>
                                                     </ul>
-                                                </div>
+                                                </div> 
                                             </td>
                                         </tr> 
                                     @endforeach
-                                    @else
+                                @else
                                     <tr>
                                         <td colspan="8" class="text-center text-danger">No data found!</td>
                                     </tr>
@@ -150,17 +140,16 @@
                             {{ $registeredMemberList->appends(request()->all())->links() }}
                         </div>
                     </div>
-                </div>
-                {{-- <div class="no_info_box">No information available</div> --}}
+                </div> 
             </div>
         </div>
     </div>
 </div>
-{{-- <form id="deleteForm" method="POST" action="{{ route('admin.delete_reg_member') }}">
+<form id="deleteForm" method="POST" action="{{ route('admin.delete_reg_member') }}">
     @csrf
     @method('DELETE')
     <input type="hidden" name="delete_id" id="delete_id">
-</form> --}}
+</form>
 
 @endsection 
 
@@ -168,55 +157,58 @@
  <script>
     $(function(){ 
 
-        // $(document).on('click', '.delete_reg_member', function () {
-        //     let id = $(this).data('id');
-        //     $('#delete_id').val(id);
+        $(document).on('click', '.delete_member', function () {
+            let id = $(this).data('id');
+            $('#delete_id').val(id);
 
-        //     swal({
-        //         title: "Are you sure?",
-        //         text: "This data will be permanently deleted!",
-        //         type: "warning",
-        //         showCancelButton: true,
-        //         confirmButtonClass: "btn-danger",
-        //         cancelButtonClass: "btn-info",
-        //         confirmButtonText: "Yes, delete!",
-        //         cancelButtonText: "Cancel"
-        //     }, function (isConfirm) {
-        //         if (isConfirm) {
-        //             $('#deleteForm').submit(); 
-        //         }
-        //     });
-        // });
-
-        
-        $('.delete_reg_member').on('click', function(e){
-            e.preventDefault();
-            var id = $(this).attr("data-id");
-            var form_data={
-                _token: "{{ csrf_token() }}",
-                delete_id: id,
-            }
             swal({
                 title: "Are you sure?",
-                text: "You will not be able to recover this data!",
+                text: "This data will be permanently deleted!",
                 type: "warning",
                 showCancelButton: true,
                 confirmButtonClass: "btn-danger",
                 cancelButtonClass: "btn-info",
                 confirmButtonText: "Yes, delete!",
-                cancelButtonText: "No, cancel!", 
-            }, function(isConfirm){ 
-                if(isConfirm){
-                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_reg_member']) }}",form_data
-                    ).done(function(res){ 
-                        pop_up_msg(res.msg);
-                        window.location.reload(); 
-                    }).fail(function(err){
-                        pop_up_msg(err_msg(err), 'error');
-                    });
+                cancelButtonText: "Cancel"
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    $('#deleteForm').submit(); 
                 }
-            }); 
+            });
         });
+
+        
+        // $('.delete_member').on('click', function(e){
+        //     e.preventDefault();
+        //     var id = $(this).attr("data-id");
+        //     var form_data={
+        //         _token: "{{ csrf_token() }}",
+        //         delete_id: id,
+        //     }
+
+        //     var url = "{{ route('ajax-post', ['name'=>'delete_reg_member']) }}"; 
+        //     // var url = "{{ url('delete_reg_member_open') }}"; 
+        //     swal({
+        //         title: "Are you sure?",
+        //         text: "You will not be able to recover this data!",
+        //         type: "warning",
+        //         showCancelButton: true,
+        //         confirmButtonClass: "btn-danger",
+        //         cancelButtonClass: "btn-info",
+        //         confirmButtonText: "Yes, delete!",
+        //         cancelButtonText: "No, cancel!", 
+        //     }, function(isConfirm){ 
+        //         if(isConfirm){
+        //             $.post(url ,form_data
+        //             ).done(function(res){ 
+        //                 pop_up_msg(res.msg);
+        //                 window.location.reload(); 
+        //             }).fail(function(err){
+        //                 pop_up_msg(err_msg(err), 'error');
+        //             });
+        //         }
+        //     }); 
+        // });
     });
  </script>
 @endpush

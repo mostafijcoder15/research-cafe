@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\User;
@@ -45,23 +46,26 @@ use Auth;
 use Hash;
 use DB;
 use Illuminate\Support\Str;
-use Stripe;
+ 
 
 
-class AjaxCafeAdminController extends Controller
+class AjaxController extends Controller
 {
-    public function get($name, Request $req)
+    // public function __construct()
+    // {
+    //     $this->middleware('admin.auth');
+    // }
+    
+    public function ajax_get($name, Request $req)
 	{
-		if($name=='available_ref_no_search') {
-
-		}elseif(empty($name)){
+		if(empty($name)){
             return response([
             'msg'=>'Invalid request please insert correct value!.'
             ], 403);
         }
 	}
 
-	public function post($name, Request $req)
+	public function ajax_post($name, Request $req)
 	{
 
         $carbon= new \Carbon\Carbon;
@@ -528,25 +532,6 @@ class AjaxCafeAdminController extends Controller
 
             // Finally delete event
             $event->delete();
-            return response(
-                ['msg'=>'Deleted successfully.']
-            );
-
-        }elseif($name=="delete_reg_member"){
-
-            $membership = ResearchCafe::find($req->delete_id);
-
-            if (!$membership) {
-                return response()->json(['msg' => 'Data not found'], 404);
-            } 
-           
-            if ($membership->last_session_id) {
-                DB::table('sessions')
-                    ->where('id', $membership->last_session_id)
-                    ->delete();
-            }
-
-            $membership->delete();
             return response(
                 ['msg'=>'Deleted successfully.']
             );

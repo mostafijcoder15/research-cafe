@@ -231,7 +231,7 @@
                     <span class="simpl_bdg type_bdg">Event</span>
                     <div class="row">
                         <div class="col-md-8">
-                            <a href="{{ url('event-details-new') }}" class="main_title d-block hov_clr">{{ $eventDetails->title }}</a>
+                            <a href="{{ url('/admin/event/details/'. $eventDetails->id) }}" class="main_title d-block hov_clr">{{ $eventDetails->title }}</a>
                             <p class="mb-0">{{ $eventDetails->summary }}</p>
                             <div class="light_text mt-3">Event Details</div>
                             <p class="mb-0">{!! $eventDetails->description !!}</p>
@@ -437,7 +437,7 @@
                         </div>
                     </div>
                     <div class="create_member_box">
-                        <form method="POST" action="{{route('ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
+                        <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
                             <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                             <input type="hidden" name="event_id" value="{{ $eventDetails->id }}" />
                             <div class="row">

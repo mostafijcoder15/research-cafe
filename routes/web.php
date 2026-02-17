@@ -2,7 +2,8 @@
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route; 
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,6 +57,13 @@ Route::get('sub-content/{name}', [
         App\Http\Controllers\Applicant\SubContentController::class, 'get'
 ])->name('sub-content');
 
+
+ Route::get('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'ajax_get'])
+        ->name('basic.ajax-get');
+
+Route::post('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'ajax_post'])
+->name('basic.ajax-post');
+
 // Cron Jobs
 // Route::group([
 // 	'middleware'=>['check.cron-job-token'],
@@ -87,6 +95,29 @@ Route::get('sub-content/{name}', [
 // });
 
 
+Route::post('delete_reg_member_open', function(Request $req){
 
+        die('Here...');
+
+        $membership = \App\Models\ResearchCafe::find($req->delete_id);
+
+        info($membership);
+
+        if (!$membership) {
+                return response()->json(['msg' => 'Data not found'], 404);
+        } 
+        
+        if ($membership->last_session_id) {
+        \DB::table('sessions')
+                ->where('id', $membership->last_session_id)
+                ->delete();
+        }
+
+        $membership->delete();
+        return response(
+        ['msg'=>'Deleted successfully.']
+        );
+
+}); 
 
 
