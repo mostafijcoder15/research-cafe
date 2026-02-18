@@ -283,15 +283,90 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function researchAllEventAdmin(){
-        return view('research_cafe.cafe_admin.all_event');
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $allEvents = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type', '=', 'event') // Enent 
+        ->orderBy('created_at', 'desc') 
+        ->paginate(50);
+
+        $data =[
+            'allEvents' => $allEvents,
+            'adminUser'=> $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.all_event', $data);
     }
 
     public function researchAllCourseAdmin(){
-        return view('research_cafe.cafe_admin.all_course');
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $allCourse = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type', '=', 'course') 
+        ->orderBy('created_at', 'desc') 
+        ->paginate(50);
+
+        $data =[
+            'allCourse' => $allCourse,
+            'adminUser'=> $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.all_course', $data);
     }
 
     public function researchAllWorkshopAdmin(){
-        return view('research_cafe.cafe_admin.all_workshop');
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $allWorkshop = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type', '=', 'workshop') 
+        ->orderBy('created_at', 'desc') 
+        ->paginate(50);
+
+        $data =[
+            'allWorkshop' => $allWorkshop,
+            'adminUser'=> $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.all_workshop', $data);
     }
 
     public function researchEventDetailsNewAdmin($id){

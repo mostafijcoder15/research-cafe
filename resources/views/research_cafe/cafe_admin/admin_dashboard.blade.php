@@ -1235,12 +1235,7 @@
                                                     @else
                                                         <span class="mx-1">&bull;</span>
                                                         Closed 
-                                                    @endif
-                                                    {{-- 2 Hours
-                                                    <span class="mx-1">&bull;</span>
-                                                    <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                                    <span class="mx-1">&bull;</span>
-                                                    12 days left --}}
+                                                    @endif 
                                                 </div>
                                             </div>
                                         </div>
