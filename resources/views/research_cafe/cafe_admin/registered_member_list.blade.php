@@ -122,7 +122,7 @@
                                                         <i class="fi fi-rr-menu-dots-vertical"></i>
                                                     </a>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="{{ route('admin.cafe-member-profile', $row->id) }}" class="dropdown-item">Edit</a></li>
+                                                        <li><a href="{{ route('admin.cafe-member-profile', $row->id) }}" class="dropdown-item">View</a></li>
                                                         <li><a class="dropdown-item delete_member" data-id="{{$row->id}}">Delete</a></li>
                                                     </ul>
                                                 </div> 

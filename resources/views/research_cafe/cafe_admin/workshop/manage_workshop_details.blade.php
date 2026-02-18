@@ -272,16 +272,22 @@
                                         {{ utc_to_ltz($workshopDetails->end_time, 'g:i A', local_tz($adminUser)) }}
                                     </span>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format:
-                                    @if($workshopDetails->session_format == 'online')
-                                        <span class="bold">Online</span>
-                                    @endif
-                                    @if($workshopDetails->session_format == 'in_person')
-                                        <span class="bold">In Person</span>
-                                    @endif
-                                </div>
+                                @php 
+                                    $isOnline = $workshopDetails->session_format == 'online';
+                                    $isInPerson = $workshopDetails->session_format == 'in_person'; 
+                                @endphp 
+                                @if($isOnline || $isInPerson)
+                                    <div class="item"> 
+                                        Session Format:
+                                        @if($isOnline)
+                                            <i class="fi fi-rr-video-camera-alt"></i>
+                                            <span class="bold">Online</span> 
+                                        @elseif($isInPerson)
+                                            <i class="fi fi-rr-marker online_icon"></i>
+                                            <span class="bold">In Person</span>
+                                        @endif
+                                    </div>
+                                @endif
                                 @if($workshopDetails->admission_currency && $workshopDetails->admission_amount)
                                     <div class="item">
                                         <i class="fi fi-rr-fee-receipt"></i>
@@ -380,18 +386,21 @@
                                 </span>
                             @endif
                         </div>
-                        <div class="col-md-4">
-
-                            <span class="icon_line d-block mb-1">
-                                @if($workshopDetails->certificate_completion == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Completion' }}
-                                @endif
-                                @if($workshopDetails->certificate_participation == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Participation' }}
-                                @endif
-                            </span>
+                        <div class="col-md-4">  
+                            @php
+                              $isCompletion = $workshopDetails->certificate_completion == 1;
+                              $isParticipation = $workshopDetails->certificate_participation == 1;
+                            @endphp
+                            @if($isCompletion || $isParticipation)
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    @if($isCompletion) 
+                                        {{ 'Certificate of Completion' }}
+                                    @elseif($isParticipation) 
+                                        {{ 'Certificate of Participation' }}
+                                    @endif
+                                </span>
+                            @endif
 
                             @if(!empty($workshopDetails->level))
                                 <span class="icon_line d-block">

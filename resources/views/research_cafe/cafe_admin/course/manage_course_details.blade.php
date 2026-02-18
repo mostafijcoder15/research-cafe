@@ -272,16 +272,22 @@
                                         {{ utc_to_ltz($courseDetails->end_time, 'g:i A', local_tz($adminUser)) }}
                                     </span>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format:
-                                    @if($courseDetails->session_format == 'online')
-                                        <span class="bold">Online</span>
-                                    @endif
-                                    @if($courseDetails->session_format == 'in_person')
-                                        <span class="bold">In Person</span>
-                                    @endif
-                                </div>
+                                @php 
+                                    $isOnline = $courseDetails->session_format == 'online';
+                                    $isInPerson = $courseDetails->session_format == 'in_person'; 
+                                @endphp 
+                                @if($isOnline || $isInPerson)
+                                    <div class="item"> 
+                                        Session Format:
+                                        @if($isOnline)
+                                            <i class="fi fi-rr-video-camera-alt"></i>
+                                            <span class="bold">Online</span> 
+                                        @elseif($isInPerson)
+                                            <i class="fi fi-rr-marker online_icon"></i>
+                                            <span class="bold">In Person</span>
+                                        @endif
+                                    </div>
+                                @endif
                                 @if($courseDetails->admission_currency && $courseDetails->admission_amount)
                                     <div class="item">
                                         <i class="fi fi-rr-fee-receipt"></i>
@@ -295,9 +301,7 @@
 
                                 @if($courseDetails->registration_deadline)
                                     <div class="item">
-                                        @php
-                                            // $date_time = $event->start_date . ' ' . $event->start_time;
-
+                                        @php 
                                             $deadlineDateTime = $courseDetails->registration_deadline . ' ' . $courseDetails->registration_deadline_time;
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
@@ -339,7 +343,7 @@
                                             $minutes = $totalMinutes % 60;
                                         @endphp
                                         <span class="bold">
-                                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
+                                            {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
                                         </span>
                                     @endif
                                 </div>
@@ -380,18 +384,21 @@
                                 </span>
                             @endif
                         </div>
-                        <div class="col-md-4">
-
-                            <span class="icon_line d-block mb-1">
-                                @if($courseDetails->certificate_completion == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Completion' }}
-                                @endif
-                                @if($courseDetails->certificate_participation == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Participation' }}
-                                @endif
-                            </span>
+                        <div class="col-md-4"> 
+                            @php
+                              $isCompletion = $courseDetails->certificate_completion == 1;
+                              $isParticipation = $courseDetails->certificate_participation == 1;
+                            @endphp
+                            @if($isCompletion || $isParticipation)
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    @if($isCompletion) 
+                                        {{ 'Certificate of Completion' }}
+                                    @elseif($isParticipation) 
+                                        {{ 'Certificate of Participation' }}
+                                    @endif
+                                </span>
+                            @endif
 
                             @if(!empty($courseDetails->level))
                                 <span class="icon_line d-block">

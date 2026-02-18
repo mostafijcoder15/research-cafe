@@ -68,7 +68,7 @@ class ResearchCafeAdminController extends Controller
         ->get();
 
 
-        $eventCourses = Event::with([
+        $courseContent = Event::with([
             'languages',
             'audiences',
             'audienceCountries',
@@ -81,8 +81,26 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])
         ->where('status', 1)
-        ->where('create_type',  '=', 'event') // Enent
-        ->orderBy('created_at', 'desc') // earliest upcoming first
+        ->where('create_type',  '=', 'course') // Enent
+        ->orderBy('created_at', 'desc') 
+        ->get();
+
+
+        $workshopContent = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type',  '=', 'workshop') // Enent
+        ->orderBy('created_at', 'desc')  
         ->get();
 
 
@@ -90,7 +108,8 @@ class ResearchCafeAdminController extends Controller
             'adminUser' => $adminUser,
             'latestEvent' => $latestEvent,
             'upcomingEvents' => $upcomingEvents,
-            'eventCourses' => $eventCourses,
+            'courseContent' => $courseContent,
+            'workshopContent' => $workshopContent,
         ];
 
         return view('research_cafe.cafe_admin.admin_dashboard', $data);

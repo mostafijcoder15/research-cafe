@@ -272,37 +272,38 @@
                                         {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
                                     </span>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format:
-                                    @if($eventDetails->session_format == 'online')
-                                        <span class="bold">Online</span>
-                                    @endif
-                                    @if($eventDetails->session_format == 'in_person')
-                                        <span class="bold">In Person</span>
-                                    @endif
-                                </div>
+                                @php 
+                                    $isOnline = $eventDetails->session_format == 'online';
+                                    $isInPerson = $eventDetails->session_format == 'in_person'; 
+                                @endphp 
+                                @if($isOnline || $isInPerson)
+                                    <div class="item"> 
+                                        Session Format:
+                                        @if($isOnline)
+                                            <i class="fi fi-rr-video-camera-alt"></i>
+                                            <span class="bold">Online</span> 
+                                        @elseif($isInPerson)
+                                            <i class="fi fi-rr-marker online_icon"></i>
+                                            <span class="bold">In Person</span>
+                                        @endif
+                                    </div>
+                                @endif
                                 @if($eventDetails->admission_currency && $eventDetails->admission_amount)
                                     <div class="item">
                                         <i class="fi fi-rr-fee-receipt"></i>
                                         Admission Fees:
                                         <span class="bold">
-                                            {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }}
-
+                                            {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }} 
                                         </span>
                                     </div>
                                 @endif
 
                                 @if($eventDetails->registration_deadline)
                                     <div class="item">
-                                        @php
-                                            // $date_time = $event->start_date . ' ' . $event->start_time;
-
-                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
-
+                                        @php 
+                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time; 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                            $now = \Carbon\Carbon::now();
-
+                                            $now = \Carbon\Carbon::now(); 
                                             $daysRemaining  = $now->diffInDays($deadline, false);
                                         @endphp
 
@@ -381,17 +382,20 @@
                             @endif
                         </div>
                         <div class="col-md-4">
-
-                            <span class="icon_line d-block mb-1">
-                                @if($eventDetails->certificate_completion == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Completion' }}
-                                @endif
-                                @if($eventDetails->certificate_participation == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Participation' }}
-                                @endif
-                            </span>
+                            @php
+                              $isCompletion = $eventDetails->certificate_completion == 1;
+                              $isParticipation = $eventDetails->certificate_participation == 1;
+                            @endphp
+                            @if($isCompletion || $isParticipation)
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    @if($isCompletion) 
+                                        {{ 'Certificate of Completion' }}
+                                    @elseif($isParticipation) 
+                                        {{ 'Certificate of Participation' }}
+                                    @endif
+                                </span>
+                            @endif
 
                             @if(!empty($eventDetails->level))
                                 <span class="icon_line d-block">
