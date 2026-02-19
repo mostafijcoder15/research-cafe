@@ -277,15 +277,17 @@
                                     $isInPerson = $courseDetails->session_format == 'in_person'; 
                                 @endphp 
                                 @if($isOnline || $isInPerson)
-                                    <div class="item"> 
-                                        Session Format:
+                                    <div class="item">
                                         @if($isOnline)
-                                            <i class="fi fi-rr-video-camera-alt"></i>
-                                            <span class="bold">Online</span> 
-                                        @elseif($isInPerson)
+                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                        @else
                                             <i class="fi fi-rr-marker online_icon"></i>
-                                            <span class="bold">In Person</span>
                                         @endif
+
+                                        Session Format:
+                                        <span class="bold">
+                                            {{ $isOnline ? 'Online' : 'In Person' }}
+                                        </span>
                                     </div>
                                 @endif
                                 @if($courseDetails->admission_currency && $courseDetails->admission_amount)

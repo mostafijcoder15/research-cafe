@@ -33,83 +33,50 @@ class ResearchCafeAdminController extends Controller
 
         $adminUser = Auth::guard('admin')->user();
 
-        $latestEvent = Event::with([
-                'languages',
-                'audiences',
-                'audienceCountries',
-                'hostMember',
-                'hostCompany',
-                'learnings',
-                'skills',
-                'requirements',
-                'sessions',
-                'speakers',
-            ])->where('status', 1)
-            ->where('create_type', '=', 'event') // Enent
-            ->orderBy('created_at', 'desc') // sort by newest first
+        $baseQuery = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1);    
+
+        $latestEvent = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->orderBy('created_at', 'desc')
             ->first();
 
-        $upcomingEvents = Event::with([
-            'languages',
-            'audiences',
-            'audienceCountries',
-            'hostMember',
-            'hostCompany',
-            'learnings',
-            'skills',
-            'requirements',
-            'sessions',
-            'speakers',
-        ])
-        ->where('status', 1)
-        ->where('create_type', '=', 'event') // Enent
-        ->whereDate('start_date', '>=', Carbon::today()) // only future events
-        ->orderBy('start_date', 'asc') // earliest upcoming first
-        ->get();
+        $upcomingEvents = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->whereDate('start_date', '>=', Carbon::today())
+            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
+            ->orderBy('start_date', 'asc')
+            ->get();  
+
+        $courseQuery = (clone $baseQuery)
+            ->where('create_type', 'course') 
+            ->orderBy('created_at', 'desc') 
+            ->get();
 
 
-        $courseContent = Event::with([
-            'languages',
-            'audiences',
-            'audienceCountries',
-            'hostMember',
-            'hostCompany',
-            'learnings',
-            'skills',
-            'requirements',
-            'sessions',
-            'speakers',
-        ])
-        ->where('status', 1)
-        ->where('create_type',  '=', 'course') // Enent
-        ->orderBy('created_at', 'desc') 
-        ->get();
-
-
-        $workshopContent = Event::with([
-            'languages',
-            'audiences',
-            'audienceCountries',
-            'hostMember',
-            'hostCompany',
-            'learnings',
-            'skills',
-            'requirements',
-            'sessions',
-            'speakers',
-        ])
-        ->where('status', 1)
-        ->where('create_type',  '=', 'workshop') // Enent
-        ->orderBy('created_at', 'desc')  
-        ->get();
+        $workshopQuery = (clone $baseQuery)
+            ->where('create_type', 'workshop')
+            ->orderBy('created_at', 'desc')  
+            ->get();
 
 
         $data = [
             'adminUser' => $adminUser,
             'latestEvent' => $latestEvent,
             'upcomingEvents' => $upcomingEvents,
-            'courseContent' => $courseContent,
-            'workshopContent' => $workshopContent,
+            'courseContent' => $courseQuery,
+            'workshopContent' => $workshopQuery,
         ];
 
         return view('research_cafe.cafe_admin.admin_dashboard', $data);

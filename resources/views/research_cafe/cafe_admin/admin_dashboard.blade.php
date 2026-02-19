@@ -1064,7 +1064,7 @@
                             Upcoming Event
                         </h6>
                         <div class="event_list scroll_bar">
-                            @forelse($upcomingEvents->take(3) as $event)
+                            @forelse($upcomingEvents as $event)
                                 <div class="flex_item">
                                     {{-- <div class="left">
                                         <i class="fi fi-rr-calendar-image"></i>
