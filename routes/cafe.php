@@ -13,9 +13,9 @@
     // Route::get('event-details',
     //         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])
     //         ->name('cafe-event-details');
-    // Route::get('event-details-new',
-    //         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetailsNew'])
-    //         ->name('cafe-event-details-new');
+    Route::get('event-details-new',
+            [App\Http\Controllers\ResearchCafeController::class,'researchEventDetailsNew'])
+            ->name('cafe-event-details-new');
     Route::get('all-event',
             [App\Http\Controllers\ResearchCafeController::class,'researchAllEvent'])
             ->name('cafe-all-event');
