@@ -341,16 +341,26 @@
                                         {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
                                     </span>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format:
-                                    @if($eventDetails->session_format == 'online')
-                                        <span class="bold">Online</span>
-                                    @endif
-                                    @if($eventDetails->session_format == 'in_person')
-                                        <span class="bold">In Person</span>
-                                    @endif
-                                </div>
+                                @php 
+                                    $isOnline = $eventDetails->session_format == 'online';
+                                    $isInPerson = $eventDetails->session_format == 'in_person'; 
+                                @endphp  
+                                @if($isOnline || $isInPerson)
+                                    <div class="item">
+                                        @if($isOnline)
+                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                        @else
+                                            <i class="fi fi-rr-marker online_icon"></i>
+                                        @endif
+
+                                        Session Format:
+                                        <span class="bold">
+                                            {{ $isOnline ? 'Online' : 'In Person' }}
+                                        </span>
+                                    </div>
+                                @endif
+
+                                 
                                 @if($eventDetails->admission_currency && $eventDetails->admission_amount)
                                     <div class="item">
                                         <i class="fi fi-rr-fee-receipt"></i>
@@ -359,29 +369,38 @@
                                         </span>
                                     </div>
                                 @endif
-                                @if($eventDetails->registration_deadline)
-                                    @php
-                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
+                                @php 
+                                    $daysRemaining = null;
+                                @endphp
 
-                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                        $now = \Carbon\Carbon::now();
-
-                                        $daysRemaining  = $now->diffInDays($deadline, false);
-                                    @endphp
+                                @if(!empty($eventDetails->registration_deadline))
                                     <div class="item">
+
+                                        @php
+                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
+
+                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                            $now = \Carbon\Carbon::now();
+
+                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                        @endphp
+
                                         <i class="fi fi-rr-calendar-exclamation"></i>
                                         Deadline:
-                                        @if($deadline->isFuture())
-                                            <span class="bold">
+
+                                        @if($deadline->isPast())
+                                            <span class="text-danger">Registration closed</span>
+
+                                        @elseif($daysRemaining == 0)
+                                            <span class="text-info">Deadline is today</span>
+
+                                        @else
+                                            <span class="text-warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </span>
-                                        @elseif($deadline->isToday())
-                                            <span class="bold">Deadline is today</span>
-                                        @else
-                                            <span class="bold">Registration closed</span>
-                                        @endif
+                                        @endif 
                                     </div>
-                                @endif
+                                @endif 
                                 <div class="item">
                                     <i class="fi fi-rr-duration-alt"></i>
                                     Session Duration:
@@ -400,7 +419,7 @@
                                             $minutes = $totalMinutes % 60;
                                         @endphp
                                         <span class="bold">
-                                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
+                                            {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
                                         </span>
                                     @endif
                                 </div>

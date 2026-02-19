@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Event Create @endpush
+@push('title') Event Edit @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
@@ -322,12 +322,12 @@
             <div class="col-md-12 step_1_title">
                 <h6 class="page_title">
                     <i class="fi fi-rr-calendar-image"></i>
-                    Event Create
+                    Event Edit
                 </h6>
             </div>
-            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_event'])}}" data-redirect="{{route('admin.manage-event')}}" class="event_form">
+            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event')}}" class="content_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                <input type="hidden" name="create_type" value="1" /> <!--1 = event-->
+                <input type="hidden" name="id" value="{{ $editEvent->id }}" />
                 <div class="step_1">
                     <div class="col-md-12">
                         <div class="white_box total_box">
@@ -337,7 +337,7 @@
                                         <div class="row">
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="title">Title <span class="text-danger">*</span></label>
-                                                <input type="text" class="form-control required-field" placeholder="Title" name="title" autocomplete="off">
+                                                <input type="text" class="form-control required-field" placeholder="Title" name="title" value="{{ $editEvent->title }}" autocomplete="off">
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="summary">
@@ -346,12 +346,12 @@
                                                     Words Limit: <span id="wordCount">0</span>/150
                                                 </small>
                                                 </label>
-                                                <textarea name="summary" class="form-control required-field" id="summary" rows="3" placeholder="Summary"></textarea>
+                                                <textarea name="summary" class="form-control required-field" id="summary" rows="3" placeholder="Summary">{{ $editEvent->summary }}</textarea>
 
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="description">Description <span class="text-danger">*</span></label>
-                                                <textarea name="description" class="form-control summernote required-field" placeholder="Description"></textarea>
+                                                <textarea name="description" class="form-control summernote required-field" placeholder="Description">{!! $editEvent->description !!}</textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -363,39 +363,39 @@
                                                 <label class="form-label" for="session_format">Session Format <span class="text-danger">*</span></label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="session_format" value="online" checked/>
+                                                        <input type="radio" name="session_format" value="online" {{$editEvent->session_format == 'online' ? 'checked' : ''}}/>
                                                         <span>Online</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="session_format"  value="in_person"/>
+                                                        <input type="radio" name="session_format" value="in_person" {{$editEvent->session_format == 'in_person' ? 'checked' : ''}}/>
                                                         <span>In Person</span>
                                                     </label>
                                                 </div>
                                             </div>
-                                            <div class="col-md-12 form-group mb-3" id="online_part">
-                                                <label class="form-label" for="venue"> Session Link</label>
-                                                <input type="text" class="form-control" placeholder="Session Link" name="venue_session_link" autocomplete="off">
+                                            <div class="col-md-12 form-group mb-3" id="online_part" style="@if($editEvent->session_format == 'in_person') display: none; @else  @endif">
+                                                <label class="form-label" for="venue"> Session Link </label>
+                                                <input type="text" class="form-control" placeholder="Session Link" name="venue_session_link" value="{{ $editEvent->venue_session_link }}" autocomplete="off">
                                             </div>
-                                            <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
+                                            <div class="col-md-12 form-group mb-3" id="in_person_part" style="@if($editEvent->session_format == 'in_person')  @else display: none; @endif">
                                                 <div class="row">
                                                     <div class="col-md-3 form-group">
                                                         <label class="form-label" for="venue_address">Venue Address</label>
-                                                        <input type="text" class="form-control" placeholder="Venue Address" name="venue_address" autocomplete="off">
+                                                        <input type="text" class="form-control" placeholder="Venue Address" name="venue_address" value="{{ $editEvent->venue_address }}" autocomplete="off">
                                                     </div>
                                                     <div class="col-md-3 form-group">
                                                         <label class="form-label" for="venue_city">City</label>
-                                                        <input type="text" class="form-control" placeholder="City" name="venue_city" autocomplete="off">
+                                                        <input type="text" class="form-control" placeholder="City" name="venue_city"  value="{{ $editEvent->venue_city }}" autocomplete="off">
                                                     </div>
                                                     <div class="col-md-3 form-group">
                                                         <label class="form-label" for="venue_post_code">Post Code</label>
-                                                        <input type="text" class="form-control" placeholder="Post Code" name="venue_post_code" autocomplete="off">
+                                                        <input type="text" class="form-control" placeholder="Post Code" name="venue_post_code" value="{{ $editEvent->venue_post_code }}" autocomplete="off">
                                                     </div>
                                                     <div class="col-md-3 form-group">
                                                         <label class="form-label" for="venue_country">Country</label>
                                                         <select name="venue_country" class="form-control" id="">
                                                             <option value="" selected disabled>Select one</option>
                                                             @foreach($countries as $country)
-                                                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                                            <option value="{{ $country->id }}" {{ $editEvent->venue_country == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
                                                             @endforeach
                                                         </select>
                                                     </div>
@@ -403,7 +403,7 @@
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="start_date">Start Date <span class="text-danger">*</span></label>
-                                                <input type="text" class="form-control start_date" name="start_date" value="" placeholder="Start Date" autocomplete="off" readonly="readonly">
+                                                <input type="text" class="form-control start_date" name="start_date" value="{{ $editEvent->start_date ? date('d-m-Y', strtotime($editEvent->start_date)) : ''}}" placeholder="Start Date" autocomplete="off" readonly="readonly">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="start_time">Start Time <span class="text-danger">*</span></label>
@@ -414,7 +414,11 @@
                                                             @php
                                                                 $time = sprintf('%02d:%02d', $h, $m);
                                                             @endphp
-                                                            <option value="{{ $time }}">{{ $time }}</option>
+                                                            <option value="{{ $time }}"
+                                                                {{ \Carbon\Carbon::parse($editEvent->start_time)->format('H:i') == $time ? 'selected' : '' }}>
+                                                                {{ $time }}
+                                                            </option>
+
                                                         @endfor
                                                     @endfor
                                                 </select>
@@ -422,7 +426,7 @@
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="end_date">End Date <span class="text-danger">*</span></label>
-                                                <input type="text" class="form-control end_date" name="end_date" value="" placeholder="End Date" autocomplete="off" readonly="readonly">
+                                                <input type="text" class="form-control end_date" name="end_date" value="{{ $editEvent->end_date ? date('d-m-Y', strtotime($editEvent->end_date)) : ''}}" placeholder="End Date" autocomplete="off" readonly="readonly">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="end_time">End Time <span class="text-danger">*</span></label>
@@ -433,14 +437,17 @@
                                                             @php
                                                                 $time = sprintf('%02d:%02d', $h, $m);
                                                             @endphp
-                                                            <option value="{{ $time }}">{{ $time }}</option>
+                                                            <option value="{{ $time }}"
+                                                                {{ \Carbon\Carbon::parse($editEvent->end_time)->format('H:i') == $time ? 'selected' : '' }}>
+                                                                {{ $time }}
+                                                            </option>
                                                         @endfor
                                                     @endfor
                                                 </select>
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="reg_deadline">Registration Deadline</label>
-                                                <input type="text" class="form-control reg_deadline" name="registration_deadline"  placeholder="Registration Deadline" autocomplete="off" readonly="readonly">
+                                                <input type="text" class="form-control reg_deadline" name="registration_deadline" value="{{ $editEvent->registration_deadline ? date('d-m-Y', strtotime($editEvent->registration_deadline)) : ''}}"  placeholder="Registration Deadline" autocomplete="off" readonly="readonly">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="reg_deadline_time">Time</label>
@@ -451,7 +458,10 @@
                                                             @php
                                                                 $time = sprintf('%02d:%02d', $h, $m);
                                                             @endphp
-                                                            <option value="{{ $time }}">{{ $time }}</option>
+                                                             <option value="{{ $time }}"
+                                                                {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('H:i') == $time ? 'selected' : '' }}>
+                                                                {{ $time }}
+                                                            </option>
                                                         @endfor
                                                     @endfor
                                                 </select>
@@ -460,32 +470,32 @@
                                                 <label class="form-label" for="level">Level</label>
                                                 <select name="level" class="form-control">
                                                     <option selected disabled>Select one</option>
-                                                    <option value="beginner">Beginner</option>
-                                                    <option value="intermediate">Intermediate</option>
-                                                    <option value="advanced">Advanced</option>
+                                                    <option value="beginner" {{ $editEvent->level == 'beginner' ? 'selected' : ''}}>Beginner</option>
+                                                    <option value="intermediate" {{ $editEvent->level == 'intermediate' ? 'selected' : ''}}>Intermediate</option>
+                                                    <option value="advanced" {{ $editEvent->level == 'advanced' ? 'selected' : ''}}>Advanced</option>
                                                 </select>
                                             </div>
                                             <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label" for="language">Language</label>
-                                                <input type="text" class="form-control language" id="language" placeholder="Add More Language" name="language" data-role="tagsinput">
+                                                <input type="text" class="form-control language" id="language" placeholder="Add More Language" name="language"  value="{{ $languageList }}" data-role="tagsinput">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="capacity">Participant Capacity</label>
-                                                <input type="number" name="capacity" class="form-control" step="1" placeholder="Participant Capacity">
+                                                <input type="number" name="capacity" value="{{ old('capacity', $editEvent->capacity ?? '') }}" class="form-control" step="1" placeholder="Participant Capacity">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="max_reservation">Reg. Limit</label>
-                                                <input type="number" class="form-control" placeholder="Limit" name="max_reservation" step="1" autocomplete="off">
+                                                <input type="number" class="form-control" placeholder="Limit" name="max_reservation" value="{{ old('max_reservation', $editEvent->max_reservation ?? '') }}" step="1" autocomplete="off">
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
                                                 <label class="form-label" for="certificate_completion">Certificate of Completion</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_completion" value="1" checked/>
+                                                        <input type="radio" name="certificate_completion" value="1" {{ (old('certificate_completion', $editEvent->certificate_completion ?? '1') == 1) ? 'checked' : '' }}/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="certificate_completion" value="0"/>
+                                                        <input type="radio" name="certificate_completion" value="0" {{ (old('certificate_completion', $editEvent->certificate_completion ?? '1') == 0) ? 'checked' : '' }}/>
                                                         <span>No</span>
                                                     </label>
                                                 </div>
@@ -494,11 +504,11 @@
                                                 <label class="form-label" for="certificate_participation">Certificate of Participation</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="1" checked/>
+                                                        <input type="radio" name="certificate_participation" value="1" {{ (old('certificate_participation', $editEvent->certificate_participation ?? '1') == 1) ? 'checked' : '' }}/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="2"/>
+                                                        <input type="radio" name="certificate_participation" value="0" {{ (old('certificate_participation', $editEvent->certificate_participation ?? '1') == 0) ? 'checked' : '' }}/>
                                                         <span>No</span>
                                                     </label>
                                                 </div>
@@ -507,73 +517,132 @@
                                                 <label class="form-label" for="host_type">Host Type</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" class="host_type_select" name="host_type" value="member" checked/>
+                                                        <input type="radio" class="host_type_select" name="host_type" value="member" {{ (old('host_type', $editEvent->host_type ?? 'member') == 'member') ? 'checked' : '' }}/>
                                                         <span>Member</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" class="host_type_select" name="host_type" value="company"/>
+                                                        <input type="radio" class="host_type_select" name="host_type" value="company" {{ (old('host_type', $editEvent->host_type ?? '') == 'company') ? 'checked' : '' }}/>
                                                         <span>Company</span>
                                                     </label>
                                                 </div>
                                             </div>
                                             <div class="col-md-3 form-group mb-3">
-                                                <label class="form-label" for="host">Manage Host</label>
+                                                <label class="form-label" for="host">Manage Host</label>  
+                                                @php
+                                                    $hostMemberId = old('host_member_id', $editEvent->host_member_id ?? '');
+                                                    $hostCompanyId = old('host_company_id', $editEvent->host_company_id ?? '');
+                                                    $hostName = '';
+
+                                                    if ($hostMemberId && isset($editEvent->hostMember)) {
+
+                                                        $firstName = $editEvent->hostMember->first_name ?? '';
+                                                        $lastName  = $editEvent->hostMember->last_name ?? '';
+                                                        $email     = $editEvent->hostMember->email ?? '';
+
+                                                        $hostName = trim($firstName . ' ' . $lastName);
+
+                                                        if (!empty($email)) {
+                                                            $hostName .= ' (' . $email . ')';
+                                                        }
+
+                                                    } elseif ($hostCompanyId && isset($editEvent->hostCompany)) {
+
+                                                        $firstName = $editEvent->hostCompany->first_name ?? '';
+                                                        $lastName  = $editEvent->hostCompany->last_name ?? '';
+                                                        $email     = $editEvent->hostCompany->email ?? '';
+
+                                                        $hostName = trim($firstName . ' ' . $lastName);
+
+                                                        if (!empty($email)) {
+                                                            $hostName .= ' (' . $email . ')';
+                                                        }
+                                                    }
+                                                @endphp
+
                                                 <div class="host_search mt-3">
-                                                    <input type="text" id="typeahead" class="form-control" placeholder="Search one" autocomplete="off">
+                                                    <input type="text" id="typeahead" value="{{ $hostName }}" class="form-control" placeholder="Search one" autocomplete="off">
                                                     <i class="fi fi-rr-search"></i>
-                                                    <input type="hidden" name="host_member_id" id="host_member_id" value="{{ old('host_member_id') }}">
-                                                    <input type="hidden" name="host_company_id" id="host_company_id" value="{{ old('host_company_id') }}">
+                                                    <input type="hidden" name="host_member_id" id="host_member_id" value="{{ $hostMemberId }}">
+                                                    <input type="hidden" name="host_company_id" id="host_company_id" value="{{ $hostCompanyId }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label" for="audience">Audience</label>
                                                 <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
-                                                    <option value="1">Student</option>
-                                                    <option value="2">PhD Applicant</option>
-                                                    <option value="3">PhD Candidate</option>
-                                                    <option value="4">Post Doctoral Researcher</option>
-                                                    <option value="5">Academic Faculty</option>
-                                                    <option value="6">Research Professional</option>
+                                                    <option value="1" {{ in_array(1, $selectedAudiences) ? 'selected' : '' }}>Student</option>
+                                                    <option value="2" {{ in_array(2, $selectedAudiences) ? 'selected' : '' }}>PhD Applicant</option>
+                                                    <option value="3" {{ in_array(3, $selectedAudiences) ? 'selected' : '' }}>PhD Candidate</option>
+                                                    <option value="4" {{ in_array(4, $selectedAudiences) ? 'selected' : '' }}>Post Doctoral Researcher</option>
+                                                    <option value="5" {{ in_array(5, $selectedAudiences) ? 'selected' : '' }}>Academic Faculty</option>
+                                                    <option value="6" {{ in_array(6, $selectedAudiences) ? 'selected' : '' }}>Research Professional</option>
                                                 </select>
                                             </div>
                                             <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label" for="aud_country">Audience Country</label>
-                                                <select class="form-control select2-multiple" name="aud_country[]" multiple="multiple">
-                                                    <option value="1">Bangladesh</option>
-                                                    <option value="2">United Kingdom</option>
-                                                    <option value="3">Finland</option>
-                                                    <option value="4">Spain</option>
-                                                    <option value="5">Germany</option>
-                                                    <option value="6">Switzerland</option>
+                                                
+                                                @php
+                                                    $aud_countries = [
+                                                        1 => 'Bangladesh',
+                                                        2 => 'United Kingdom',
+                                                        3 => 'Finland',
+                                                        4 => 'Spain',
+                                                        5 => 'Germany',
+                                                        6 => 'Switzerland',
+                                                    ];
+
+                                                    $oldCountries = old('aud_country', $selectedCountries ?? []);
+                                                @endphp
+
+                                                <select class="form-control select2-multiple" name="aud_country[]" multiple>
+                                                    @foreach($aud_countries as $id => $name)
+                                                        <option value="{{ $id }}" {{ in_array($id, $oldCountries) ? 'selected' : '' }}>
+                                                            {{ $name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
+
                                             </div>
                                             <div class="col-md-3 form-group">
                                                 <label class="form-label" for="admission_type">Admission Type</label>
+                                                @php
+                                                    $admissionType = old('admission_type', $editEvent->admission_type ?? 'free');
+                                                    $admissionCurrency = old('admission_currency', $editEvent->admission_currency ?? '');
+                                                    $admissionAmount = old('admission_amount', $editEvent->admission_amount ?? '');
+
+                                                @endphp
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="admission_type" value="free" checked/>
+                                                        <input type="radio" name="admission_type" value="free" {{ $admissionType == 'free' ? 'checked' : '' }}/>
                                                         <span>Free</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="admission_type" value="paid"/>
+                                                        <input type="radio" name="admission_type" value="paid" {{ $admissionType == 'paid' ? 'checked' : '' }}/>
                                                         <span>Paid</span>
                                                     </label>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6 form-group" id="paid_part">
+                                            <div class="col-md-6 form-group" id="paid_part" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}">
                                                 <div class="row">
                                                     <div class="col-md-6 form-group">
                                                         <label class="form-label" for="admission_currency">Currency</label>
                                                         <select name="admission_currency" class="form-control" id="">
                                                             <option selected disabled>Select one</option>
-                                                            <option value="$">$</option>
-                                                            <option value="£">£</option>
-                                                            <option value="€">€</option>
+                                                            <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
+                                                            <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
+                                                            <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-6 form-group">
                                                         <label class="form-label" for="admission_amount">Amount</label>
-                                                        <input type="number" min="0" class="form-control" placeholder="Amount" name="admission_amount" autocomplete="off">
+                                                        <input
+                                                            type="number"
+                                                            min="0"
+                                                            class="form-control"
+                                                            placeholder="Amount"
+                                                            name="admission_amount"
+                                                            autocomplete="off"
+                                                            value="{{ $admissionAmount }}"
+                                                        >
                                                     </div>
                                                 </div>
                                             </div>
@@ -593,7 +662,7 @@
                         <div class="col-md-12">
                             <h6 class="page_title">
                                 <i class="fi fi-rr-calendar-image"></i>
-                                <span id="title_text"></span>
+                                {{ $editEvent->title }}
                             </h6>
                         </div>
                     </div>
@@ -614,7 +683,26 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row" id="append_learn"></div>
+                        <div class="row" id="append_learn">
+                            @if(!empty($learningList))
+                                @foreach($learningList as $key=>$learning)
+                                    <div class="learn_div col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-11 mt-3">
+                                                <input type="text" class="form-control" placeholder="Add learning" name="learning[{{$key}}]" value="{{ $learning }}">
+                                            </div>
+                                            <div class="col-md-1 mb-2 mt-3">
+                                                <div class="action_btn remove_learn_div mx-auto">
+                                                    <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @endif
+                        </div>
                         <div class="row">
                             <div class="col-md-12 mt-4">
                                 <h6 class="white_box_title mb-0">
@@ -622,7 +710,7 @@
                                     Skills you'll gain
                                 </h6>
                                 <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, dignissimos.</span>
-                                <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" data-role="tagsinput">
+                                <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" value="{{ old('skills', $skillList ?? '') }}" data-role="tagsinput">
                             </div>
                         </div>
                         <div class="row mt-4">
@@ -642,59 +730,159 @@
                             </div>
                         </div>
                         <!-- Requirements Input Area -->
-                        <div class="row" id="append_requirement"></div>
+                        <div class="row" id="append_requirement">
+
+                            {{-- Existing requirements --}}
+                            @if($editEvent->requirements->count())
+                                @foreach($editEvent->requirements as $req)
+                                    <div class="requirement_div mt-2">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <input
+                                                    type="text"
+                                                    class="form-control req_input"
+                                                    name="requirements[]"
+                                                    value="{{ $req->requirement }}"
+                                                    placeholder="Add Requirement"
+                                                >
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <button type="button" class="btn gen_btn_cl remove_requirement_btn">
+                                                    <i class="fi fi-rr-cross"></i>
+                                                </button>
+
+                                                {{-- track deleted items --}}
+                                                <input type="hidden" name="existing_requirement_ids[]" value="{{ $req->id }}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @endif
+
+                        </div>
+
 
                         <!-- Saved Requirement List -->
-                        {{-- <div class="row mt-3"> --}}
+
                         <div class="col-md-12 mt-3">
                             <div class="list_item requirement"></div>
                         </div>
-                        {{-- </div> --}}
 
                         <!-- Hidden inputs (must be inside form) -->
                         <div id="requirement_hidden_inputs"></div>
-                    </div>
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-time-fast"></i>
-                                Session Breakdown
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                        </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_more_session_div mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Session">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-time-fast"></i>
+                                    Session Breakdown
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_more_session_div mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row" id="append_session"></div>
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-speaker"></i>
-                                Session Speaker
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                        </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_speaker_btn mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" id="append_speaker"></div>
 
-                    <div class="col-md-12 mt-3">
-                        <div class="list_item speaker_list"></div>
+                        <div class="row" id="append_session">
+                            {{-- Existing sessions (Edit mode) --}}
+                            @if($editEvent->sessions->count())
+                                @foreach($editEvent->sessions as $session)
+                                    <div class="session_div col-md-12">
+                                        <input type="hidden" name="session_id[]" value="{{ $session->id }}">
+
+                                        <div class="row">
+                                            <div class="col-md-8 mt-3">
+                                                <input type="text"
+                                                    class="form-control"
+                                                    name="session[]"
+                                                    value="{{ $session->session }}"
+                                                    placeholder="Add Session">
+                                            </div>
+
+                                            <div class="col-md-3 mt-3">
+                                                <input type="text"
+                                                    class="form-control session_time_picker"
+                                                    name="session_time[]"
+                                                    value="{{ \Carbon\Carbon::parse($session->session_time)->format('H:i') }}"
+                                                    placeholder="Set time">
+                                                <span class="session_time">minutes</span>
+                                            </div>
+
+                                            <div class="col-md-1 mb-2 mt-3">
+                                                <div class="action_btn remove_session_div mx-auto">
+                                                    <a href="javascript:void(0)">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @endif
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-speaker"></i>
+                                    Session Speaker
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_speaker_btn mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="append_speaker">
+                            @if($editEvent->speakers->count())
+                                @foreach($editEvent->speakers as $speaker)
+                                    <div class="speaker_div mt-3 edit_mode">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <input type="text" class="form-control" placeholder="Speaker Name" name="speakers[name][]" value="{{ $speaker->name }}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <input type="text" class="form-control speaker_designation" placeholder="Speaker Designation" name="speakers[designation][]" value="{{ $speaker->designation }}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <input type="text" class="form-control speaker_university" placeholder="Speaker University" name="speakers[university][]" value="{{ $speaker->university }}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <select class="form-control speaker_country" name="speakers[country_id][]">
+                                                    <option value="">Select Country</option>
+                                                    @foreach($countries as $country)
+                                                        <option value="{{ $country->id }}" {{ $speaker->country_id == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-12 text-end">
+                                                <button type="button" class="btn gen_btn_cl cancel_speaker">
+                                                    <i class="fi fi-rr-cross"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @endif
+                        </div>
+
+                        <div class="col-md-12 mt-3">
+                            <div class="list_item speaker_list"></div>
+                        </div>
+
                     </div>
+                    
                     <div class="col-md-12 text-end mt-4">
                         <button type="button" class="btn gen_btn_cl back_btn">Back</button>
-                        <button class="btn gen_btn next_btn">Save</button>
+                        <button class="btn gen_btn next_btn">Update</button>
                     </div>
                 </div>
            </form>
@@ -789,7 +977,8 @@
                     $('#host_company_id').val('');
                 }
 
-                $('#typeahead').val(suggestion.email);
+                // $('#typeahead').val(suggestion.email);
+                $('#typeahead').val(`${suggestion.first_name} ${suggestion.last_name ?? ''} (${suggestion.email})`);
             });
         }
 
@@ -804,9 +993,15 @@
             initTypeahead(type);
         });
 
-        $(document).ready(function () {
-            initTypeahead('member');
-        });
+         // Init typeahead based on current selected type
+        let initialType = $('input[name="host_type"]:checked').val() || 'member';
+        initTypeahead(initialType);
+
+        // Pre-fill for edit mode
+        let hostName = $('#typeahead').val();
+        if (hostName) {
+            $('#typeahead').typeahead('val', hostName); // show pre-filled value in input
+        }
     });
 </script>
 
@@ -866,12 +1061,6 @@
                 return false;
             }
 
-             // Get title value
-            let title = $('input[name="title"]').val();
-
-            //  Set title in step 2 header
-            $('#title_text').text(title);
-
             // If valid → go to step 2
             $('.step_1_title').hide();
             $('.step_1').hide();
@@ -887,16 +1076,23 @@
         });
 
         $(document).ready(function () {
-            $('#paid_part').hide();
+            // Show/hide paid section on page load based on current selection
+            if ($('input[name="admission_type"]:checked').val() === 'paid') {
+                $('#paid_part').show();
+            } else {
+                $('#paid_part').hide();
+            }
 
+            // Toggle on change
             $('input[name="admission_type"]').on('change', function () {
                 if ($(this).val() === 'paid') {
-                    $('#paid_part').show();
+                    $('#paid_part').slideDown(); // nicer animation
                 } else {
-                    $('#paid_part').hide();
+                    $('#paid_part').slideUp();
                 }
             });
         });
+
 
         document.querySelectorAll('input[name="session_format"]').forEach((radio) => {
             radio.addEventListener('change', function () {
@@ -991,7 +1187,7 @@
 
         // Add new Requrement
         $('.add_requirement_btn').on('click', function () {
-            $('#append_requirement').append(`
+            $('#append_requirement').prepend(`
                 <div class="requirement_div mt-2">
                     <div class="row">
                         <div class="col-md-10">
@@ -1026,9 +1222,11 @@
                 return;
             }
 
+            let uid = Date.now(); // unique id
+
             // Show in list
             $('.list_item.requirement').append(`
-                <div class="item">
+                <div class="item" data-id="${uid}">
                     <table class="table mb-0">
                         <tr>
                             <td class="req_text">${value}</td>
@@ -1050,7 +1248,7 @@
 
             // Hidden input for backend
             $('#requirement_hidden_inputs').append(`
-                <input type="hidden" name="requirements[]" value="${value}">
+                <input type="hidden" name="requirements[]" data-id="${uid}" value="${value}">
             `);
 
             wrapper.remove();
@@ -1059,22 +1257,27 @@
         $(document).on('click', '.delete_requirement', function () {
 
             let item = $(this).closest('.item');
-            let text = item.find('.req_text').text().trim();
+            let id = item.data('id');
 
-            // Remove hidden input
-            $('#requirement_hidden_inputs input').filter(function () {
-                return $(this).val() === text;
-            }).remove();
-
+            $('#requirement_hidden_inputs input[data-id="' + id + '"]').remove();
             item.remove();
         });
 
+
         $(document).on('click', '.edit_requirement', function () {
+
             let item = $(this).closest('.item');
+            let id   = item.data('id');
             let text = item.find('.req_text').text().trim();
 
-            $('#append_requirement').html(`
-                <div class="requirement_div mt-2 edit_mode">
+            // remove old edit box if exists
+            $('.edit_mode').remove();
+            $('.item').show();
+
+            item.hide();
+
+            $('#append_requirement').append(`
+                <div class="requirement_div mt-2 edit_mode" data-id="${id}">
                     <div class="row">
                         <div class="col-md-10">
                             <input type="text" class="form-control req_input" value="${text}">
@@ -1090,39 +1293,40 @@
                     </div>
                 </div>
             `);
-
-            // store old value
-            $('#append_requirement').data('old', text);
-            $('#append_requirement').data('item', item);
         });
 
 
         $(document).on('click', '.update_requirement', function () {
-            let wrapper = $('#append_requirement');
-            let newVal = wrapper.find('.req_input').val().trim();
-            let oldVal = wrapper.data('old');
-            let item = wrapper.data('item');
+
+            let editBox = $(this).closest('.edit_mode');
+            let id      = editBox.data('id');
+            let newVal  = editBox.find('.req_input').val().trim();
 
             if (newVal === '') {
                 alert('Requirement cannot be empty');
                 return;
             }
 
-            // Update list text
-            item.find('.req_text').text(newVal);
+            // update list text
+            $('.item[data-id="' + id + '"] .req_text').text(newVal);
+            $('.item[data-id="' + id + '"]').show();
 
-            // Update hidden input
-            $('#requirement_hidden_inputs input').filter(function () {
-                return $(this).val() === oldVal;
-            }).val(newVal);
+            // update hidden input
+            $('#requirement_hidden_inputs input[data-id="' + id + '"]').val(newVal);
 
-            wrapper.html('');
+            editBox.remove();
         });
+
 
         $(document).on('click', '.cancel_edit', function () {
-            let wrapper = $('#append_requirement');
-            wrapper.html('');
+
+            let editBox = $(this).closest('.edit_mode');
+            let id = editBox.data('id');
+
+            $('.item[data-id="' + id + '"]').show();
+            editBox.remove();
         });
+
 
         // End new Requrement
 
@@ -1181,13 +1385,18 @@
 
         const countries = @json($countries); // Laravel JSON countries
 
-        // Add Speaker
+
+
         $('.add_speaker_btn').on('click', function () {
-            showSpeakerForm(); // function defined below
+
+            showSpeakerForm(); // new add form
         });
 
-        // Show speaker form
+
+
+
         function showSpeakerForm(data = null, itemDiv = null) {
+
             let countryOptions = `<option value="" disabled>Select one</option>`;
             countries.forEach(c => {
                 const selected = data && data.country_id == c.id ? 'selected' : '';
@@ -1221,15 +1430,92 @@
                 </div>
             `;
 
-            if(itemDiv){
-                itemDiv.replaceWith(html); // edit mode
+
+            const formDiv = $(html);
+
+            if (itemDiv) {
+                // EDIT mode → insert form **after clicked item**
+                formDiv.insertAfter(itemDiv);
+                formDiv.data('oldItem', itemDiv); // store original item for cancel
+                itemDiv.hide();
             } else {
-                $('#append_speaker').html(html); // new add
+                // ADD mode → prepend at top
+                $('#append_speaker').prepend(formDiv);
             }
+
+            // 👉 ADD MODE
+            // if(!itemDiv){
+            //     $('#append_speaker').prepend(html);
+            //     return;
+            // }
+
+            // // 👉 EDIT MODE
+            // itemDiv.hide();
+            // $('#append_speaker').append(html);
+            // $('#append_speaker .speaker_div.edit_mode:last').data('edit-item', itemDiv);
         }
 
+
             // Save Speaker
+        // $(document).on('click', '.save_speaker', function () {
+        //     const div = $(this).closest('.speaker_div');
+        //     const name = div.find('.speaker_name').val();
+        //     const designation = div.find('.speaker_designation').val();
+        //     const university = div.find('.speaker_university').val();
+        //     const countryId = div.find('.speaker_country').val();
+        //     const countryText = div.find('.speaker_country option:selected').text();
+
+        //     if(!name || !designation || !university || !countryId){
+        //         alert('All fields are required');
+        //         return;
+        //     }
+
+        //     // If editing, remove old hidden inputs
+        //     const existingItem = div.data('edit-item');
+        //     if(existingItem){
+        //         existingItem.remove();
+        //     }
+
+        //     // Append new speaker to list
+        //     const html = `
+        //         <div class="item speaker_item" data-country="${countryId}">
+        //             <table class="table mb-0">
+        //                 <tbody>
+        //                     <tr>
+        //                         <td>${name}</td>
+        //                         <td>${designation}</td>
+        //                         <td>${university}</td>
+        //                         <td>${countryText}</td>
+        //                         <td>
+        //                             <div class="dropdown action_btn custom_drop ms-auto">
+        //                                 <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+        //                                     <i class="fi fi-rr-menu-dots-vertical"></i>
+        //                                 </a>
+        //                                 <ul class="dropdown-menu">
+        //                                     <li><a class="dropdown-item edit_speaker_btn" href="javascript:void(0)">Edit</a></li>
+        //                                     <li><a class="dropdown-item delete_speaker_btn" href="javascript:void(0)">Delete</a></li>
+        //                                 </ul>
+        //                             </div>
+        //                         </td>
+        //                     </tr>
+        //                 </tbody>
+        //             </table>
+
+        //             <!-- hidden inputs -->
+        //             <input type="hidden" name="speakers[name][]" value="${name}">
+        //             <input type="hidden" name="speakers[designation][]" value="${designation}">
+        //             <input type="hidden" name="speakers[university][]" value="${university}">
+        //             <input type="hidden" name="speakers[country_id][]" value="${countryId}">
+        //         </div>
+        //     `;
+
+        //     const newItem = $(html);
+        //     $('.speaker_list').append(newItem);
+        //         div.remove(); // remove form after save
+        // });
+
         $(document).on('click', '.save_speaker', function () {
+
             const div = $(this).closest('.speaker_div');
             const name = div.find('.speaker_name').val();
             const designation = div.find('.speaker_designation').val();
@@ -1242,38 +1528,47 @@
                 return;
             }
 
-            // If editing, remove old hidden inputs
-            const existingItem = div.data('edit-item');
-            if(existingItem){
-                existingItem.remove();
+            const editItem = div.data('edit-item');
+
+            if(editItem){
+                editItem.find('td:eq(0)').text(name);
+                editItem.find('td:eq(1)').text(designation);
+                editItem.find('td:eq(2)').text(university);
+                editItem.find('td:eq(3)').text(countryText);
+
+                editItem.find('input[name="speakers[name][]"]').val(name);
+                editItem.find('input[name="speakers[designation][]"]').val(designation);
+                editItem.find('input[name="speakers[university][]"]').val(university);
+                editItem.find('input[name="speakers[country_id][]"]').val(countryId);
+
+                editItem.show();
+                div.remove();
+                return;
             }
 
-            // Append new speaker to list
+            // 🆕 ADD MODE
             const html = `
-                <div class="item speaker_item" data-country="${countryId}">
+                <div class="item speaker_item">
                     <table class="table mb-0">
-                        <tbody>
-                            <tr>
-                                <td>${name}</td>
-                                <td>${designation}</td>
-                                <td>${university}</td>
-                                <td>${countryText}</td>
-                                <td>
-                                    <div class="dropdown action_btn custom_drop ms-auto">
-                                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
-                                            <i class="fi fi-rr-menu-dots-vertical"></i>
-                                        </a>
-                                        <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item edit_speaker_btn" href="javascript:void(0)">Edit</a></li>
-                                            <li><a class="dropdown-item delete_speaker_btn" href="javascript:void(0)">Delete</a></li>
-                                        </ul>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tr>
+                            <td>${name}</td>
+                            <td>${designation}</td>
+                            <td>${university}</td>
+                            <td>${countryText}</td>
+                            <td>
+                                <div class="dropdown action_btn custom_drop ms-auto">
+                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fi fi-rr-menu-dots-vertical"></i>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item edit_speaker_btn">Edit</a></li>
+                                        <li><a class="dropdown-item delete_speaker_btn">Delete</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
                     </table>
 
-                    <!-- hidden inputs -->
                     <input type="hidden" name="speakers[name][]" value="${name}">
                     <input type="hidden" name="speakers[designation][]" value="${designation}">
                     <input type="hidden" name="speakers[university][]" value="${university}">
@@ -1281,10 +1576,10 @@
                 </div>
             `;
 
-            const newItem = $(html);
-            $('.speaker_list').append(newItem);
-                div.remove(); // remove form after save
+            $('.speaker_list').append(html);
+            div.remove();
         });
+
 
         // Cancel Speaker
         $(document).on('click', '.cancel_speaker', function () {
@@ -1294,6 +1589,26 @@
 
 
         // Edit Speaker
+        // $(document).on('click', '.edit_speaker_btn', function () {
+
+        //     const itemDiv = $(this).closest('.item');
+
+        //     const data = {
+        //         name: itemDiv.find('input[name="speakers[name][]"]').val(),
+        //         designation: itemDiv.find('input[name="speakers[designation][]"]').val(),
+        //         university: itemDiv.find('input[name="speakers[university][]"]').val(),
+        //         country_id: itemDiv.find('input[name="speakers[country_id][]"]').val(),
+        //     };
+
+
+        //     // Show form in place of this item
+        //     showSpeakerForm(data, itemDiv);
+
+        //     // Save old item inside the form div AFTER replacing
+        //     const formDiv = $('.speaker_div.edit_mode');
+        //     formDiv.data('oldItem', itemDiv); // store jQuery object of original
+        // });
+
         $(document).on('click', '.edit_speaker_btn', function () {
 
             const itemDiv = $(this).closest('.item');
@@ -1305,23 +1620,23 @@
                 country_id: itemDiv.find('input[name="speakers[country_id][]"]').val(),
             };
 
+            itemDiv.hide();
 
-            // Show form in place of this item
             showSpeakerForm(data, itemDiv);
-
-            // Save old item inside the form div AFTER replacing
-            const formDiv = $('.speaker_div.edit_mode');
-            formDiv.data('oldItem', itemDiv); // store jQuery object of original
         });
 
 
-        $(document).on('click', '.update_cancel_speaker', function () {
-            const formDiv = $(this).closest('.speaker_div.edit_mode');
 
-            const oldItem = formDiv.data('oldItem'); // retrieve original item
-            if(oldItem){
-                formDiv.replaceWith(oldItem); // put back old HTML
+        $(document).on('click', '.update_cancel_speaker', function () {
+             const formDiv = $(this).closest('.speaker_div.edit_mode');
+
+            const oldItem = formDiv.data('oldItem');
+
+            if (oldItem) {
+                oldItem.show(); // restore the original item in list
             }
+
+            formDiv.remove(); // remove add/edit form
         });
 
 
@@ -1332,12 +1647,12 @@
         });
 
 
-        $('.event_form').on('submit', function(event){
+        $('.content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
             ajax_form(self, function(self){
-               //window.location.reload();
-               window.location.replace(res.data.redirect_url);
+              // window.location.reload();
+              window.location.replace(res.data.redirect_url);
             });
         });
 

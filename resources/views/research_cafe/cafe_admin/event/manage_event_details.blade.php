@@ -231,7 +231,7 @@
                     <span class="simpl_bdg type_bdg">Event</span>
                     <div class="row">
                         <div class="col-md-8">
-                            <a href="{{ url('event-details-new') }}" class="main_title d-block hov_clr">{{ $eventDetails->title }}</a>
+                            <a href="{{ url('/admin/event/details/'. $eventDetails->id) }}" class="main_title d-block hov_clr">{{ $eventDetails->title }}</a>
                             <p class="mb-0">{{ $eventDetails->summary }}</p>
                             <div class="light_text mt-3">Event Details</div>
                             <p class="mb-0">{!! $eventDetails->description !!}</p>
@@ -272,55 +272,66 @@
                                         {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
                                     </span>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format:
-                                    @if($eventDetails->session_format == 'online')
-                                        <span class="bold">Online</span>
-                                    @endif
-                                    @if($eventDetails->session_format == 'in_person')
-                                        <span class="bold">In Person</span>
-                                    @endif
-                                </div>
+                                @php 
+                                    $isOnline = $eventDetails->session_format == 'online';
+                                    $isInPerson = $eventDetails->session_format == 'in_person'; 
+                                @endphp 
+                                @if($isOnline || $isInPerson)
+                                    <div class="item">
+                                        @if($isOnline)
+                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                        @else
+                                            <i class="fi fi-rr-marker online_icon"></i>
+                                        @endif
+
+                                        Session Format:
+                                        <span class="bold">
+                                            {{ $isOnline ? 'Online' : 'In Person' }}
+                                        </span>
+                                    </div>
+                                @endif
                                 @if($eventDetails->admission_currency && $eventDetails->admission_amount)
                                     <div class="item">
                                         <i class="fi fi-rr-fee-receipt"></i>
                                         Admission Fees:
                                         <span class="bold">
-                                            {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }}
-
+                                            {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }} 
                                         </span>
                                     </div>
                                 @endif
 
-                                @if($eventDetails->registration_deadline)
-                                    <div class="item">
-                                        @php
-                                            // $date_time = $event->start_date . ' ' . $event->start_time;
+                                @php 
+                                    $daysRemaining = null;
+                                @endphp
 
-                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
+                                @if(!empty($eventDetails->registration_deadline))
+                                    <div class="item">
+
+                                        @php
+                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                             $now = \Carbon\Carbon::now();
 
-                                            $daysRemaining  = $now->diffInDays($deadline, false);
+                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
                                         @endphp
 
                                         <i class="fi fi-rr-calendar-exclamation"></i>
                                         Deadline:
-                                        @if($deadline->isFuture())
-                                            <span class="bold">
+
+                                        @if($deadline->isPast())
+                                            <span class="text-danger">Registration closed</span>
+
+                                        @elseif($daysRemaining == 0)
+                                            <span class="text-info">Deadline is today</span>
+
+                                        @else
+                                            <span class="text-warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </span>
-                                        @elseif($deadline->isToday())
-                                            <span class="bold">Deadline is today</span>
-                                        @else
-                                            <span class="bold">Registration closed</span>
-                                        @endif
-                                        {{-- <span class="bold">10 Days left</span> --}}
+                                        @endif 
                                     </div>
-                                @endif
-
+                                @endif  
                                 <div class="item">
                                     <i class="fi fi-rr-duration-alt"></i>
                                     Session Duration:
@@ -381,17 +392,20 @@
                             @endif
                         </div>
                         <div class="col-md-4">
-
-                            <span class="icon_line d-block mb-1">
-                                @if($eventDetails->certificate_completion == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Completion' }}
-                                @endif
-                                @if($eventDetails->certificate_participation == 1)
-                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                    {{ 'Certificate of Participation' }}
-                                @endif
-                            </span>
+                            @php
+                              $isCompletion = $eventDetails->certificate_completion == 1;
+                              $isParticipation = $eventDetails->certificate_participation == 1;
+                            @endphp
+                            @if($isCompletion || $isParticipation)
+                                <span class="icon_line d-block mb-1">
+                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                    @if($isCompletion) 
+                                        {{ 'Certificate of Completion' }}
+                                    @elseif($isParticipation) 
+                                        {{ 'Certificate of Participation' }}
+                                    @endif
+                                </span>
+                            @endif
 
                             @if(!empty($eventDetails->level))
                                 <span class="icon_line d-block">
@@ -437,7 +451,7 @@
                         </div>
                     </div>
                     <div class="create_member_box">
-                        <form method="POST" action="{{route('ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
+                        <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
                             <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                             <input type="hidden" name="event_id" value="{{ $eventDetails->id }}" />
                             <div class="row">

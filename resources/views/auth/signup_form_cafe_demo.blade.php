@@ -927,7 +927,7 @@
                         </li>
                     </ul>
                 </div>
-                <form id="cafe_email_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
+                <form id="cafe_email_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
                         {{ csrf_field() }}
                     <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off">
                     <input type="hidden" class="current_level_1" name="current_level" value="">
@@ -967,7 +967,7 @@
                 </div> --}}
 
                 <p class="title_line">We’ve sent a 5-digit code to your above email. Please check your inbox or spam folder and enter it below.</p>
-                <form id="email_verification_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_verify'])}}">
+                <form id="email_verification_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_verification_code_verify'])}}">
                     {{ csrf_field() }}
                     <div class="otp_box">
                         <input type="hidden" id="current_level_2" name="current_level" value="">
@@ -1016,7 +1016,7 @@
                         <span id="user_type_3"></span>
                     </div>
                 </div>
-                <form id="existing_email_address_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_existing_account'])}}">
+                <form id="existing_email_address_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_existing_account'])}}">
                     {{ csrf_field() }}
                     <div class="check_existing">
                         <p class="title_line">It looks like you already have an account with Research Admission. You can sign in using your existing account, or create a new account with a different email address.</p>
@@ -1076,7 +1076,7 @@
                 </div> --}}
 
                 <p class="title_line">Enter your password to access your account</p>
-                <form id="password_matching_check_form" method="POST" action="{{ route('ajax-post',['name'=>'verified_password_matching_form'])}}">
+                <form id="password_matching_check_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'verified_password_matching_form'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="current_level" name="current_level" value="">
                     <input type="hidden" id="request_email_hidden" name="email">
@@ -1114,7 +1114,7 @@
                 </div> 
 
                 <p class="title_line">Set a password to finish your account setup. You will need it to access your account in the future.</p>
-                <form id="password_set_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_password_set'])}}">
+                <form id="password_set_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_password_set'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_4" name="email" value="">
                     <input type="hidden" id="current_level_4" name="current_level" value="">
@@ -1211,7 +1211,7 @@
                 </div> --}}
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
-                <form id="cafe_information_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_personal_information'])}}">
+                <form id="cafe_information_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_personal_information'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_5" name="email" value="">
                     <input type="hidden" id="request_pw_hidden_5" name="password" value="">
@@ -1295,7 +1295,7 @@
                 </div> --}}
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
-                <form id="onboard_cafe_form" method="POST" action="{{ route('ajax-post',['name'=>'onboard_cafe_signup'])}}">
+                <form id="onboard_cafe_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'onboard_cafe_signup'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_6" name="email" value="">
                     <input type="hidden" id="request_pw_hidden_6" name="password" value="">
