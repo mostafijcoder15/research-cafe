@@ -369,29 +369,38 @@
                                         </span>
                                     </div>
                                 @endif
-                                @if($eventDetails->registration_deadline)
-                                    @php
-                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
+                                @php 
+                                    $daysRemaining = null;
+                                @endphp
 
-                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                        $now = \Carbon\Carbon::now();
-
-                                        $daysRemaining  = $now->diffInDays($deadline, false);
-                                    @endphp
+                                @if(!empty($eventDetails->registration_deadline))
                                     <div class="item">
+
+                                        @php
+                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
+
+                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                            $now = \Carbon\Carbon::now();
+
+                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                        @endphp
+
                                         <i class="fi fi-rr-calendar-exclamation"></i>
                                         Deadline:
-                                        @if($deadline->isFuture())
-                                            <span class="bold">
+
+                                        @if($deadline->isPast())
+                                            <span class="text-danger">Registration closed</span>
+
+                                        @elseif($daysRemaining == 0)
+                                            <span class="text-info">Deadline is today</span>
+
+                                        @else
+                                            <span class="text-warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </span>
-                                        @elseif($deadline->isToday())
-                                            <span class="bold">Deadline is today</span>
-                                        @else
-                                            <span class="bold">Registration closed</span>
-                                        @endif
+                                        @endif 
                                     </div>
-                                @endif
+                                @endif 
                                 <div class="item">
                                     <i class="fi fi-rr-duration-alt"></i>
                                     Session Duration:

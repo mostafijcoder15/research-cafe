@@ -1189,11 +1189,7 @@
                                                     @php
                                                         $start = \Carbon\Carbon::parse($course->start_date.' '.$course->start_time);
                                                         $end = \Carbon\Carbon::parse($course->end_date.' '.$course->end_time);
-                                                        $now = \Carbon\Carbon::now();
-
-                                                        $deadlineDateTime = $course->registration_deadline . ' ' . $course->registration_deadline_time; 
-                                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime); 
-                                                        $daysRemaining  = $now->diffInDays($deadline, false);
+                                                        $now = \Carbon\Carbon::now(); 
 
                                                         $isOnline = $course->session_format == 'online';
                                                         $isInPerson = $course->session_format == 'in_person';
@@ -1223,19 +1219,35 @@
                                                         @elseif($isInPerson)
                                                             <i class="fi fi-rr-marker online_icon" data-tooltip="In Person"></i>
                                                         @endif
-                                                    @endif 
+                                                    @endif
 
-                                                    @if($deadline->isFuture())
-                                                       <span class="mx-1">&bull;</span>
-                                                        {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                      
-                                                    @elseif($deadline->isToday())
-                                                       <span class="mx-1">&bull;</span>
-                                                        Deadline is today 
-                                                    @else
-                                                        <span class="mx-1">&bull;</span>
-                                                        Closed 
-                                                    @endif 
+                                                    @php 
+                                                        $daysRemaining = null;
+                                                    @endphp
+
+                                                    @if(!empty($course->registration_deadline))
+                                                        @php
+                                                            $deadlineDateTime = $course->registration_deadline . ' ' . ($course->registration_deadline_time ?? '23:59:59');
+
+                                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                                            $now = \Carbon\Carbon::now();
+
+                                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                                        @endphp
+
+                                                        @if($deadline->isPast())
+                                                            <span class="mx-1">&bull;</span> 
+                                                            Registration closed
+                                                        @elseif($daysRemaining == 0)
+                                                            <span class="mx-1">&bull;</span> 
+                                                            Deadline is today  
+                                                        @else
+                                                            <span class="mx-1">&bull;</span>  
+                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining 
+                                                        @endif
+
+                                                    @endif  
+                                                    
                                                 </div>
                                             </div>
                                         </div>
@@ -1335,11 +1347,7 @@
                                                     @php
                                                         $start = \Carbon\Carbon::parse($workshop->start_date.' '.$workshop->start_time);
                                                         $end = \Carbon\Carbon::parse($workshop->end_date.' '.$workshop->end_time);
-                                                        $now = \Carbon\Carbon::now();
-
-                                                        $deadlineDateTime = $workshop->registration_deadline . ' ' . $workshop->registration_deadline_time; 
-                                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime); 
-                                                        $daysRemaining  = $now->diffInDays($deadline, false);
+                                                        $now = \Carbon\Carbon::now(); 
 
                                                         $isOnline = $workshop->session_format == 'online';
                                                         $isInPerson = $workshop->session_format == 'in_person';
@@ -1374,17 +1382,32 @@
                                                         @endif
                                                     @endif 
 
-                                                    @if($deadline->isFuture())
-                                                       <span class="mx-1">&bull;</span>
-                                                        {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                      
-                                                    @elseif($deadline->isToday())
-                                                       <span class="mx-1">&bull;</span>
-                                                        Deadline is today 
-                                                    @else
-                                                        <span class="mx-1">&bull;</span>
-                                                        Registration Closed 
-                                                    @endif
+                                                    @php 
+                                                        $daysRemaining = null;
+                                                    @endphp
+                                                    
+                                                    @if(!empty($workshop->registration_deadline))
+                                                        @php
+                                                            $deadlineDateTime = $workshop->registration_deadline . ' ' . ($workshop->registration_deadline_time ?? '23:59:59');
+
+                                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                                            $now = \Carbon\Carbon::now();
+
+                                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                                        @endphp
+
+                                                        @if($deadline->isPast())
+                                                            <span class="mx-1">&bull;</span> 
+                                                            Registration closed
+                                                        @elseif($daysRemaining == 0)
+                                                            <span class="mx-1">&bull;</span> 
+                                                            Deadline is today  
+                                                        @else
+                                                            <span class="mx-1">&bull;</span>  
+                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining 
+                                                        @endif
+
+                                                    @endif 
 
                                                 </div>
                                                 @if($workshop->host_member_id || $workshop->host_company_id)

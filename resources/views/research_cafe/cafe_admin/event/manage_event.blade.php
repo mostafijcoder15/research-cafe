@@ -84,31 +84,40 @@
                                                  @endif
                                             </td>
                                             <td>
-                                               @php 
-                                                    $date_time = $event->start_date . ' ' . $event->start_time;
-
-                                                    $deadlineDateTime = $event->registration_deadline . ' ' . $event->registration_deadline_time;
-
-                                                    $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                                    $now = \Carbon\Carbon::now();
-
-                                                    $daysRemaining  = $now->diffInDays($deadline, false);
+                                                @php 
+                                                    $date_time = $event->start_date . ' ' . $event->start_time;  
                                                 @endphp
 
                                                 {{ utc_to_ltz($date_time, 'd M Y, g:i A', local_tz($adminUser)) }}
 
-                                                <br>
+                                                <br> 
+                                                @php 
+                                                    $daysRemaining = null;
+                                                @endphp
 
-                                                @if($deadline->isFuture())
-                                                    <span class="text-warning">
-                                                        {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                    </span>
-                                                @elseif($deadline->isToday())
-                                                    <span class="text-info">Deadline is today</span>
-                                                @else
-                                                    <span class="text-danger">Registration closed</span>
-                                                @endif
+                                                @if(!empty($event->registration_deadline))
 
+                                                    @php
+                                                        $deadlineDateTime = $event->registration_deadline . ' ' . ($event->registration_deadline_time ?? '23:59:59');
+
+                                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                                        $now = \Carbon\Carbon::now();
+
+                                                        $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                                    @endphp
+
+                                                    @if($deadline->isPast())
+                                                        <span class="text-danger">Registration closed</span>
+
+                                                    @elseif($daysRemaining == 0)
+                                                        <span class="text-info">Deadline is today</span>
+
+                                                    @else
+                                                        <span class="text-warning">
+                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                                        </span>
+                                                    @endif 
+                                                @endif 
                                             </td>
                                             <td>
                                                 {{ $event->host_type == 'member' ? 'Member' : 'Company'}}
@@ -119,7 +128,9 @@
                                                  {{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}
                                             </td>
                                             <td>
-                                                {{ date('d-m', strtotime($event->registration_deadline)) }}
+                                                {{ $event->registration_deadline 
+                                                    ? \Carbon\Carbon::parse($event->registration_deadline)->format('d-m') 
+                                                    : '' }} 
                                             </td>
                                             <td class="text-center">
                                                 <span class="simpl_bdg green_bdg">Active</span>
