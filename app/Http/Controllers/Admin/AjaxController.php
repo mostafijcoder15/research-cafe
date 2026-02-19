@@ -197,8 +197,8 @@ class AjaxController extends Controller
                 'admission_currency' => $req->admission_currency,
                 'admission_amount' => $req->admission_amount,
 
-                'certificate_completion' => $req->certificate_completion ?? 0,
-                'certificate_participation' => $req->certificate_participation ?? 0,
+                'certificate_completion' => $req->certificate_completion,
+                'certificate_participation' => $req->certificate_participation,
 
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
@@ -387,8 +387,8 @@ class AjaxController extends Controller
                 'admission_currency' => $req->admission_currency,
                 'admission_amount' => $req->admission_amount,
 
-                'certificate_completion' => $req->certificate_completion ?? 0,
-                'certificate_participation' => $req->certificate_participation ?? 0,
+                'certificate_completion' => $req->certificate_completion,
+                'certificate_participation' => $req->certificate_participation,
 
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,

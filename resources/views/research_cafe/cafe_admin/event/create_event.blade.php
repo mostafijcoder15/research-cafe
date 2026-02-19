@@ -481,7 +481,7 @@
                                                 <label class="form-label" for="certificate_completion">Certificate of Completion</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_completion" value="1" checked/>
+                                                        <input type="radio" name="certificate_completion" value="1"/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
@@ -494,7 +494,7 @@
                                                 <label class="form-label" for="certificate_participation">Certificate of Participation</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="1" checked/>
+                                                        <input type="radio" name="certificate_participation" value="1"/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
