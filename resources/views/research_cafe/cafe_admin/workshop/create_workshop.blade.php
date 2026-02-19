@@ -644,53 +644,54 @@
                         <div class="row" id="append_requirement"></div>
 
                         <!-- Saved Requirement List -->
-                        {{-- <div class="row mt-3"> --}}
+                        
                         <div class="col-md-12 mt-3">
                             <div class="list_item requirement"></div>
                         </div>
-                        {{-- </div> --}}
+                       
 
                         <!-- Hidden inputs (must be inside form) -->
                         <div id="requirement_hidden_inputs"></div>
-                    </div>
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-time-fast"></i>
-                                Session Breakdown
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                        </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_more_session_div mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Session">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-time-fast"></i>
+                                    Session Breakdown
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_more_session_div mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row" id="append_session"></div>
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-speaker"></i>
-                                Session Speaker
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                        </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_speaker_btn mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
+                        <div class="row" id="append_session"></div>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-speaker"></i>
+                                    Session Speaker
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_speaker_btn mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row" id="append_speaker"></div>
+                        <div class="row" id="append_speaker"></div>
 
-                    <div class="col-md-12 mt-3">
-                        <div class="list_item speaker_list"></div>
+                        <div class="col-md-12 mt-3">
+                            <div class="list_item speaker_list"></div>
+                        </div>
                     </div>
+                    
                     <div class="col-md-12 text-end mt-4">
                         <button type="button" class="btn gen_btn_cl back_btn">Back</button>
                         <button class="btn gen_btn next_btn">Save</button>

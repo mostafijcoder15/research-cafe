@@ -770,115 +770,116 @@
 
                         <!-- Hidden inputs (must be inside form) -->
                         <div id="requirement_hidden_inputs"></div>
-
-                    </div>
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-time-fast"></i>
-                                Session Breakdown
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                        </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_more_session_div mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Session">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-time-fast"></i>
+                                    Session Breakdown
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_more_session_div mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="row" id="append_session">
-                        {{-- Existing sessions (Edit mode) --}}
-                        @if($editWorkshop->sessions->count())
-                            @foreach($editWorkshop->sessions as $session)
-                                <div class="session_div col-md-12">
-                                    <input type="hidden" name="session_id[]" value="{{ $session->id }}">
+                        <div class="row" id="append_session">
+                            {{-- Existing sessions (Edit mode) --}}
+                            @if($editWorkshop->sessions->count())
+                                @foreach($editWorkshop->sessions as $session)
+                                    <div class="session_div col-md-12">
+                                        <input type="hidden" name="session_id[]" value="{{ $session->id }}">
 
-                                    <div class="row">
-                                        <div class="col-md-8 mt-3">
-                                            <input type="text"
-                                                class="form-control"
-                                                name="session[]"
-                                                value="{{ $session->session }}"
-                                                placeholder="Add Session">
-                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-8 mt-3">
+                                                <input type="text"
+                                                    class="form-control"
+                                                    name="session[]"
+                                                    value="{{ $session->session }}"
+                                                    placeholder="Add Session">
+                                            </div>
 
-                                        <div class="col-md-3 mt-3">
-                                            <input type="text"
-                                                class="form-control session_time_picker"
-                                                name="session_time[]"
-                                                value="{{ \Carbon\Carbon::parse($session->session_time)->format('H:i') }}"
-                                                placeholder="Set time">
-                                            <span class="session_time">minutes</span>
-                                        </div>
+                                            <div class="col-md-3 mt-3">
+                                                <input type="text"
+                                                    class="form-control session_time_picker"
+                                                    name="session_time[]"
+                                                    value="{{ \Carbon\Carbon::parse($session->session_time)->format('H:i') }}"
+                                                    placeholder="Set time">
+                                                <span class="session_time">minutes</span>
+                                            </div>
 
-                                        <div class="col-md-1 mb-2 mt-3">
-                                            <div class="action_btn remove_session_div mx-auto">
-                                                <a href="javascript:void(0)">
-                                                    <i class="fi fi-rr-trash"></i>
-                                                </a>
+                                            <div class="col-md-1 mb-2 mt-3">
+                                                <div class="action_btn remove_session_div mx-auto">
+                                                    <a href="javascript:void(0)">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endforeach
-                        @endif
-                    </div>
-
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-speaker"></i>
-                                Session Speaker
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                                @endforeach
+                            @endif
                         </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_speaker_btn mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
+
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-speaker"></i>
+                                    Session Speaker
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_speaker_btn mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row" id="append_speaker">
-                        @if($editWorkshop->speakers->count())
-                            @foreach($editWorkshop->speakers as $speaker)
-                                <div class="speaker_div mt-3 edit_mode">
-                                    <div class="row">
-                                        <div class="col-md-6 mb-3">
-                                            <input type="text" class="form-control" placeholder="Speaker Name" name="speakers[name][]" value="{{ $speaker->name }}">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <input type="text" class="form-control speaker_designation" placeholder="Speaker Designation" name="speakers[designation][]" value="{{ $speaker->designation }}">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <input type="text" class="form-control speaker_university" placeholder="Speaker University" name="speakers[university][]" value="{{ $speaker->university }}">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <select class="form-control speaker_country" name="speakers[country_id][]">
-                                                <option value="">Select Country</option>
-                                                @foreach($countries as $country)
-                                                    <option value="{{ $country->id }}" {{ $speaker->country_id == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="col-md-12 text-end">
-                                            <button type="button" class="btn gen_btn_cl cancel_speaker">
-                                                <i class="fi fi-rr-cross"></i>
-                                            </button>
+                        <div class="row" id="append_speaker">
+                            @if($editWorkshop->speakers->count())
+                                @foreach($editWorkshop->speakers as $speaker)
+                                    <div class="speaker_div mt-3 edit_mode">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <input type="text" class="form-control" placeholder="Speaker Name" name="speakers[name][]" value="{{ $speaker->name }}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <input type="text" class="form-control speaker_designation" placeholder="Speaker Designation" name="speakers[designation][]" value="{{ $speaker->designation }}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <input type="text" class="form-control speaker_university" placeholder="Speaker University" name="speakers[university][]" value="{{ $speaker->university }}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <select class="form-control speaker_country" name="speakers[country_id][]">
+                                                    <option value="">Select Country</option>
+                                                    @foreach($countries as $country)
+                                                        <option value="{{ $country->id }}" {{ $speaker->country_id == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-12 text-end">
+                                                <button type="button" class="btn gen_btn_cl cancel_speaker">
+                                                    <i class="fi fi-rr-cross"></i>
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endforeach
-                        @endif
-                    </div>
+                                @endforeach
+                            @endif
+                        </div>
 
-                    <div class="col-md-12 mt-3">
-                        <div class="list_item speaker_list"></div>
+                        <div class="col-md-12 mt-3">
+                            <div class="list_item speaker_list"></div>
+                        </div>
+
                     </div>
+                    
                     <div class="col-md-12 text-end mt-4">
                         <button type="button" class="btn gen_btn_cl back_btn">Back</button>
                         <button class="btn gen_btn next_btn">Update</button>
