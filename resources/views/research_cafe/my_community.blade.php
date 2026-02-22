@@ -2,6 +2,56 @@
 @push('title') My Community @endpush
 @push('css')
 <style>
+    .tob_banner{
+        display: flex;
+        width: 100%;
+        gap: 2rem;
+        padding: 1.5rem;
+        border-radius: .375rem;
+        background: #afaad626;
+    }
+    .tob_banner .left{
+        width: calc(100% - 25rem);
+    }
+    .tob_banner .right{
+        width: 25rem;
+        align-self: end;
+    }
+    .tob_banner .left .title{
+        font-size: 1.15rem;
+        line-height: 1.5;
+        font-weight: 600;
+        margin-bottom: .75rem;
+        color: #50519e;
+    }
+    .tob_banner .left .title span{
+        color: #e55d0d;
+    }
+    .tob_banner .left p{
+        font-size: .85rem;
+    }
+    .tob_banner .right .counter{
+        display: flex;
+        gap: 1rem;
+        width: fit-content;
+        margin-left: auto;
+    }
+    .tob_banner .right .counter .item{
+        background: #fff;
+        border-radius: .375rem;
+        padding: .75rem;
+        color: #50519e;
+        text-transform: uppercase;
+        font-size: .75rem;
+        text-align: center;
+        font-weight: 400;
+        letter-spacing: .1px;
+    }
+    .tob_banner .right .counter .item .bold{
+        font-weight: 600;
+        font-size: 1rem;
+    }
+    
     .info_box {
         font-size: .8rem;
         display: flex;
@@ -286,7 +336,31 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
-                <div class="info_box mb-4 top">
+
+                <div class="tob_banner mb-4">
+                    <div class="left">
+                        <div class="title">Research Café <span>Communities</span></div>
+                        <p class="mb-0 light_text">Research Café Communities bring people together to learn and strengthen research skills. Members share knowledge, practice together, and support one another’s growth. It’s a space for curiosity, collaboration, and collective learning.</p>
+                    </div>
+                    <div class="right">
+                        <div class="counter">
+                            <div class="item">
+                                <div class="bold">24+</div>
+                                Communities
+                            </div>
+                            <div class="item">
+                                <div class="bold">1.2k</div>
+                                Members
+                            </div>
+                            <div class="item">
+                                <div class="bold">18</div>
+                                Events this Month
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- <div class="info_box mb-4 top">
                     <div class="left">
                         <i class="fi fi-rr-network-user"></i>
                     </div>
@@ -296,7 +370,7 @@
                         </h6>
                         <p class="mb-0">Research Café Communities bring people together to learn and strengthen research skills. Members share knowledge, practice together, and support one another’s growth. It’s a space for curiosity, collaboration, and collective learning.</p>
                     </div>
-                </div>
+                </div> --}}
                 <div class="row community">
                     <div class="col-md-8">
                         <div class="white_box left top">

@@ -2,6 +2,109 @@
 @push('title') Dashboard @endpush
 @push('css')
 <style>
+    .tob_banner{
+        display: flex;
+        width: 100%;
+        gap: 2rem;
+        padding: 1.5rem;
+        border-radius: .375rem;
+        background: #413c6d;
+        position: relative;
+    }
+    .tob_banner .left{
+        width: calc(100% - 26rem);
+    }
+    .tob_banner .right{
+        width: 26rem;
+        align-self: end;
+    }
+    .tob_banner .left .title{
+        font-size: 1.15rem;
+        line-height: 1.5;
+        font-weight: 600;
+        margin-bottom: .75rem;
+        color: #e3e0e0;
+    }
+    .tob_banner .left .title span{
+        color: #e55d0d;
+    }
+    .tob_banner .left p{
+        font-size: .85rem;
+        color: #b1b1b1;
+    }
+    .tob_banner .right .counter{
+        display: flex;
+        gap: 1rem;
+        width: fit-content;
+        margin-left: auto;
+    }
+    .tob_banner .right .counter .item{
+        background: #4f4a7ed9;
+        border-radius: .375rem;
+        padding: .75rem;
+        color: #b1b1b1;
+        text-transform: uppercase;
+        font-size: .75rem;
+        text-align: center;
+        font-weight: 400;
+        letter-spacing: .1px;
+        border: 1px solid #635e8f;
+        z-index: 2;
+    }
+    .tob_banner .right .counter .item .bold{
+        font-weight: 600;
+        font-size: 1rem;
+        color: #f5f4f4;
+    }
+    .tob_banner .shade_round1 {
+        position: absolute;
+        width: 410px;
+        height: 190px;
+        top: -17%;
+        right: -60px;
+        transform: translateY(-50%);
+        background: radial-gradient(
+                                        circle,
+                                        rgba(255, 255, 255, 0.95) 0%,
+                                        rgba(255, 255, 255, 0.2) 0%,
+                                        rgba(255, 255, 255, 0.05) 70%,
+                                        transparent 100%
+                                        );
+        border-radius: 50%;
+        z-index: 1;
+    }
+    .tob_banner .shade_round2 {
+        position: absolute;
+        width: 285px;
+        height: 130px;
+        top: 110%;
+        right: -111px;
+        transform: translateY(-50%);
+        background: radial-gradient(circle, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 10%) 160%, transparent);
+        border-radius: 50%;
+        z-index: 1;
+    }
+    .tob_banner .left .title .fi-rr-hand-wave {
+        display: inline-block;
+        transform-origin: 70% 70%;
+        animation: wave-hand 1.6s infinite;
+        font-size: 1.5rem;
+        color: #e79b65;
+        top: .35rem;
+        position: relative;
+        margin-left: .5rem;
+    }
+    @keyframes wave-hand {
+        0% { transform: rotate(0deg); }
+        10% { transform: rotate(14deg); }
+        20% { transform: rotate(-8deg); }
+        30% { transform: rotate(14deg); }
+        40% { transform: rotate(-4deg); }
+        50% { transform: rotate(10deg); }
+        60% { transform: rotate(0deg); }
+        100% { transform: rotate(0deg); }
+    }
+
     .white_box.top_flex_menu_box{
         padding: .95rem 1.15rem;
     }
@@ -402,58 +505,57 @@
         border-bottom: none;
     }
     .cafe_premium .row .col-md-4 .cafe_box {
-        /* padding: 1rem;
+        padding: 1.5rem;
         border-radius: 0.375rem;
         min-height: 11.6rem;
-        border: 1px solid #afaad62e; */
+        background: #413c6d;
+        position: relative;
     }
-    .cafe_premium .row .col-md-4 .cafe_box img {
+    .cafe_premium .row .col-md-4:nth-child(2) .cafe_box {
+        background: #213f60e3;
+    }
+    .cafe_premium .row .col-md-4 .cafe_box .round_shade {
+        position: absolute;
+        width: 95px;
+        height: 95px;
+        top: 85%;
+        right: -20px;
+        transform: translateY(-50%);
+        background: radial-gradient(circle, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 10%) 160%, transparent);
+        border-radius: 50%;
+        z-index: 1;
+    }
+    /* .cafe_premium .row .col-md-4 .cafe_box img {
         width: 100%;
         aspect-ratio: 10 / 6;
         object-fit: cover;
         border-radius: 0.375rem
-    }
+    } */
     .cafe_premium .cafe_box .cafe_title {
-        display: flex;
-        width: 100%;
-        gap: 10px;
-        align-items: center;
-    }
-    .cafe_premium .cafe_box .cafe_title .left {
-        width: 2.05rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .left .fi {
-        background: #afaad626;
-        width: 2.05rem;
-        height: 2.05rem;
-        border-radius: .375rem;
-        color: #585757;
-        border: 1px solid #afaad62e;
-        justify-content: center;
-        align-items: center;
-        display: flex;
-        margin-top: -.9rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .right {
-        width: calc(100% - 2.05rem);
-        align-self: center;
-    }
-    .cafe_premium .cafe_box .cafe_title .right .main_line {
-        font-size: 0.875rem;
+        font-size: 1.15rem;
+        line-height: 1.5;
         font-weight: 600;
-        color: #585757;
-        margin-bottom: -.3rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .right .light_text {
-        font-size: .8rem;
+        margin-bottom: .75rem;
+        color: #e3e0e0;
     }
     .cafe_premium .row .col-md-4 .cafe_box .cafe_text {
         min-height: 4rem;
         margin-bottom: .5rem;
+        font-size: .85rem;
+        color: #b1b1b1;
     }
     .cafe_premium .cafe_box .gen_btn_sm {
         position: absolute;
         bottom: 1rem;
+        background: #575187;
+        padding: .25rem .75rem;
+        text-transform: uppercase;
+        color: #e3e0e0;
+        border-color: #aaadb1cf;
+        border-radius: 1.25rem;
+    }
+    .cafe_premium .row .col-md-4:nth-child(2) .cafe_box .gen_btn_sm {
+        background: #476383;
     }
     .gen_btn_sm {
         background: #372580;
@@ -471,9 +573,10 @@
         padding: .5rem 1rem;
         border-radius: 0.375rem;
         font-size: .8rem;
-        background: #afaad659;
+        background: #fff;
         display: flex;
         margin-top: 1rem;
+        border-left: 4px solid #e55d0d;
     }
     .ask_question_answer_box .box_inner .left {
         width: 1.5rem;
@@ -495,6 +598,7 @@
     .ask_question_answer_box .box_inner .right .see_reply{
         text-decoration: underline;
         cursor: pointer;
+        color: #e55d0d;
     }
     .ask_question_answer_box .box_inner .right .bold_text.text-info .light_text {
         font-weight: 300;
@@ -612,53 +716,7 @@
         font-weight: 500;
         color: #50519e;
     }
-    .ask_question_answer .inner{
-        margin-top: 1rem;
-        background: #f3f2f9;
-        padding: 1rem;
-        border-radius: .375rem;
-    }
-    .ask_question_answer .inner .item{
-        display: flex;
-        width: 100%;
-        gap: .75rem;
-    }
-    .ask_question_answer .inner .item .left{
-        width: 2rem;
-        height: 2rem;
-        background: #fff;
-        padding: .25rem;
-        border: 1px solid #afaad65e;
-        border-radius: .375rem;
-        z-index: 1;
-        align-content: center;
-        margin-top: .15rem;
-        text-align: center;
-        line-height: 1.8;
-    }
-    .ask_question_answer .inner .item .right{
-        width: calc(100% - 2rem);
-        align-self: center;
-    }
-    .ask_question_answer .inner .item.question .right .question_line{
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #585757;
-    }
-    .ask_question_answer .inner .item.answer .left{
-        visibility: hidden;
-    }
-    .ask_question_answer .inner .item.answer .right{
-        border-top: 1px solid #dbdbdb;
-        padding-top: .25rem;
-    }
-    .ask_question_answer .inner .item .right .light_text .fi{
-        position: relative;
-        top: .125rem;
-        margin-right: .25rem;
-    }
+    
 </style>
 @endpush
 @section('content')
@@ -666,7 +724,44 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
-                <div class="msg_box">
+
+                <div class="tob_banner mb-4">
+                    <div class="left">
+                        <div class="title">Welcome to your Research Café community, 
+                            <span>
+                                @if(Auth::guard('researchcafe')->check())
+                                    {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}
+                                @endif
+                                @if(Auth::guard('admin')->check())
+                                    {{ Auth::guard('admin')->user()->name }}
+                                @endif
+                                !
+                            </span>
+                            <i class="fi fi-rr-hand-wave"></i>
+                        </div>
+                        <p class="mb-0 light_text">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</p>
+                    </div>
+                    <div class="right">
+                        <div class="counter">
+                            <div class="item">
+                                <div class="bold">3</div>
+                                Active Courses
+                            </div>
+                            <div class="item">
+                                <div class="bold">12</div>
+                                Community Posts
+                            </div>
+                            <div class="item">
+                                <div class="bold">2</div>
+                                Upcoming Events
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shade_round1"></div>
+                    <div class="shade_round2"></div>
+                </div>
+
+                {{-- <div class="msg_box">
                     <div class="left">
                         <i class="fi fi-rr-hand-wave"></i>
                     </div>
@@ -682,8 +777,8 @@
                         </span>
                         <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
                     </div>
-                </div>
-                <div class="white_box top_flex_menu_box mb-4 d-none">
+                </div> --}}
+                <div class="white_box top_flex_menu_box mb-4">
                     <div class="row">
                         <div class="col-md-3">
                             <a href="javacript:void()" class="ask_question">
@@ -736,20 +831,6 @@
                                     </div>
                                 </div>
                             </a>
-                        </div>
-                        <div class="col-md-12 ask_question_answer_box">
-                            <div class="box_inner">
-                                <div class="left">
-                                    <i class="fi fi-rr-message-question"></i>
-                                </div>
-                                <div class="right">
-                                    <span class="bold_text mb-2 d-block text-info">You asked the following question <span class="light_text">on 13 Dec 2025, 4:45 PM</span></span>
-                                    <p class="mb-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?</p>
-                                    {{-- <p class="mb-0 light_text">Your question is awaiting an answer</p>
-                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> has answered your question. <span class="see_reply">See the reply.</span></p> --}}
-                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> and 2 others have answered your question. <span class="see_reply">See all replies.</span></p>
-                                </div>
-                            </div>
                         </div>
                         {{-- <div class="col-md-12 ask_question_answer">
                             <div class="inner">
@@ -813,6 +894,21 @@
                                 <i class="fi fi-rr-square-info me-1"></i>
                                 Limit 1 Question's monthly
                             </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ask_question_answer_box mb-4">
+                    <div class="box_inner">
+                        <div class="left">
+                            <i class="fi fi-rr-message-question"></i>
+                        </div>
+                        <div class="right">
+                            <span class="bold_text mb-2 d-block text-info">You asked the following question <span class="light_text">on 13 Dec 2025, 4:45 PM</span></span>
+                            <p class="mb-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?</p>
+                            {{-- <p class="mb-0 light_text">Your question is awaiting an answer</p>
+                            <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> has answered your question. <span class="see_reply">See the reply.</span></p> --}}
+                            <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> and 2 others have answered your question. <span class="see_reply">See all replies.</span></p>
                         </div>
                     </div>
                 </div>
@@ -1593,62 +1689,39 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-12 mt-4">
-                <div class="white_box cafe_premium">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-supervisor-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-mug-hot-alt"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Channel</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    </div>
-                                </div>
-                                <div class="cafe_text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe voluptate reprehenderit placeat, tempora cum hic.
-                                </div>
-                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+            <div class="col-md-12 mt-4 cafe_premium">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="cafe_box">
+                            {{-- <img src="{{ asset('web/images/cafe-supervisor-banner.png') }}" class="img-fluid" alt=""> --}}
+                            <div class="cafe_title">R1. Research Supervisor</div>
+                            <div class="cafe_text">
+                                If your funding is ready, explore our supervisor directory, connect with supervisors, share your research proposal & secure a supervisor.
                             </div>
+                            <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a>
+                            <div class="round_shade"></div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-intern-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Internship</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    </div>
-                                </div>
-                                <div class="cafe_text">
-                                    3-Month Internships with PhD Mentors — For Research Café Members Only.
-                                </div>
-                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cafe_box">
+                            {{-- <img src="{{ asset('web/images/cafe-intern-banner.png') }}" class="img-fluid" alt=""> --}}
+                            <div class="cafe_title">R1. Research Internship</div>
+                            <div class="cafe_text">
+                                3-Month Internships with PhD Mentors — For Research Café Members Only.
                             </div>
+                            <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a>
+                            <div class="round_shade"></div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-freelance-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-calendar-day"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Freelancing</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    </div>
-                                </div>
-                                <div class="cafe_text">
-                                    We are launching freelance opportunities for qualified professionals seeking part-time or full-time research assignments, available exclusively to Research Café Members.
-                                </div>
-                                <button class="btn gen_btn_sm" type="button">Coming soon</button> --}}
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cafe_box">
+                            {{-- <img src="{{ asset('web/images/cafe-freelance-banner.png') }}" class="img-fluid" alt=""> --}}
+                            <div class="cafe_title">R1. Research Freelance</div>
+                            <div class="cafe_text">
+                                Freelance work for qualified members seeking part-time or full-time research assignments.
                             </div>
+                            <button class="btn gen_btn_sm" type="button">Coming soon</button>
+                            <div class="round_shade"></div>
                         </div>
                     </div>
                 </div>
