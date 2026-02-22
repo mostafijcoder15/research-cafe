@@ -209,7 +209,7 @@
 
                                                         {{-- Company Name --}}
                                                         @elseif(!empty($event->host_company_id))
-                                                            {{ optional($event->hostCompany)->company_name }}
+                                                            {{ optional($event->hostCompany)->name }}
                                                         @endif
                                                     </span>
                                                     <br>

@@ -251,7 +251,7 @@
                                                 @if(!empty($workshopDetails->host_member_id))
                                                     {{ $workshopDetails->hostMember->first_name ?? '' }} {{ $workshopDetails->hostMember->last_name ?? '' }}
                                                 @elseif(!empty($workshopDetails->host_company_id))
-                                                    {{ $workshopDetails->hostCompany->first_name ?? '' }} {{ $workshopDetails->hostCompany->last_name ?? '' }}
+                                                    {{ $workshopDetails->hostCompany->name ?? '' }} 
                                                 @endif
                                             </span>
                                         </div>
@@ -289,6 +289,26 @@
                                             {{ $isOnline ? 'Online' : 'In Person' }}
                                         </span>
                                     </div>
+                                @endif
+                                @if($isInPerson)
+                                    @if($workshopDetails->venue_city)
+                                        <div class="item">
+                                            <i class="fi fi-rr-land-layer-location online_icon"></i>  
+                                            City:
+                                            <span class="bold">
+                                                {{ $workshopDetails->venue_city }}
+                                            </span>
+                                        </div>
+                                    @endif
+                                    @if(optional($workshopDetails->venueCountry)->name)
+                                        <div class="item">
+                                            <i class="fi fi-rr-flag online_icon"></i>  
+                                            Country:
+                                            <span class="bold">
+                                                {{ $workshopDetails->venueCountry->name }}
+                                            </span>
+                                        </div>
+                                    @endif
                                 @endif
                                 @if($workshopDetails->admission_currency && $workshopDetails->admission_amount)
                                     <div class="item">

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Country;
+use App\Models\Company;
 
 class Event extends Model
 {
@@ -100,7 +101,7 @@ class Event extends Model
     }
     public function hostCompany()
     {
-        return $this->belongsTo(ResearchCafe::class, 'host_company_id', 'id');
+        return $this->belongsTo(Company::class, 'host_company_id', 'id');
     }
 
     public function venueCountry()

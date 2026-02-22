@@ -1162,7 +1162,7 @@
 
                                                         {{-- Company Name --}}
                                                         @elseif(!empty($course->host_company_id))
-                                                            {{ optional($course->hostCompany)->company_name }}
+                                                            {{ optional($course->hostCompany)->name }}
                                                         @endif
                                                     </div>
                                                 </div>
@@ -1435,7 +1435,7 @@
 
                                                                 {{-- Company Name --}}
                                                                 @elseif(!empty($workshop->host_company_id))
-                                                                    {{ optional($workshop->hostCompany)->company_name }}
+                                                                    {{ optional($workshop->hostCompany)->name }}
                                                                 @endif
                                                             </div>
                                                         </div>
