@@ -547,11 +547,10 @@
 
                                                     } elseif ($hostCompanyId && isset($editEvent->hostCompany)) {
 
-                                                        $firstName = $editEvent->hostCompany->first_name ?? '';
-                                                        $lastName  = $editEvent->hostCompany->last_name ?? '';
+                                                        $Name = $editEvent->hostCompany->name ?? ''; 
                                                         $email     = $editEvent->hostCompany->email ?? '';
 
-                                                        $hostName = trim($firstName . ' ' . $lastName);
+                                                        $hostName = trim($Name);
 
                                                         if (!empty($email)) {
                                                             $hostName .= ' (' . $email . ')';
@@ -917,7 +916,7 @@
         // Company Bloodhound
         var companyBH = new Bloodhound({
             datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
-                'first_name', 'last_name', 'email', 'membership_number'
+                'name','email'
             ),
             queryTokenizer: Bloodhound.tokenizers.whitespace,
             remote: {
@@ -942,8 +941,11 @@
                     name: sourceType,
                     source: source,
                     display: function (item) {
-                        // return item.email;
-                        return item.first_name + ' ' + item.last_name + ' '+ "(" +item.email + ")";
+                        if (sourceType === 'company') {
+                            return item.name + ' (' + item.email + ')';
+                        } else {
+                            return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+                        }
                     },
                     limit: 10,
                     templates: {
@@ -952,7 +954,7 @@
                             if (sourceType === 'company') {
                                 return `
                                     <div class="text-left">
-                                        ${row.first_name} ${row.last_name ?? ''}
+                                        ${row.name}
                                         <strong>(${row.email})</strong>
                                     </div>
                                 `;
@@ -972,13 +974,15 @@
                 if (sourceType === 'company') {
                     $('#host_company_id').val(suggestion.id);
                     $('#host_member_id').val('');
+                    $('#typeahead').val(`${suggestion.name} (${suggestion.email})`);
                 } else {
                     $('#host_member_id').val(suggestion.id);
                     $('#host_company_id').val('');
+                    $('#typeahead').val(`${suggestion.first_name} ${suggestion.last_name ?? ''} (${suggestion.email})`);
                 }
 
                 // $('#typeahead').val(suggestion.email);
-                $('#typeahead').val(`${suggestion.first_name} ${suggestion.last_name ?? ''} (${suggestion.email})`);
+                
             });
         }
 

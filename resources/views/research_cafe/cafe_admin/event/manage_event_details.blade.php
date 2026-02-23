@@ -251,7 +251,7 @@
                                                 @if(!empty($eventDetails->host_member_id))
                                                     {{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}
                                                 @elseif(!empty($eventDetails->host_company_id))
-                                                    {{ $eventDetails->hostCompany->first_name ?? '' }} {{ $eventDetails->hostCompany->last_name ?? '' }}
+                                                    {{ $eventDetails->hostCompany->name ?? '' }}
                                                 @endif
                                             </span>
                                         </div>
@@ -289,6 +289,26 @@
                                             {{ $isOnline ? 'Online' : 'In Person' }}
                                         </span>
                                     </div>
+                                @endif
+                                @if($isInPerson)
+                                    @if($eventDetails->venue_city)
+                                        <div class="item">
+                                            <i class="fi fi-rr-land-layer-location online_icon"></i>  
+                                            City:
+                                            <span class="bold">
+                                                {{ $eventDetails->venue_city }}
+                                            </span>
+                                        </div>
+                                    @endif
+                                    @if(optional($eventDetails->venueCountry)->name)
+                                        <div class="item">
+                                            <i class="fi fi-rr-flag online_icon"></i>  
+                                            Country:
+                                            <span class="bold">
+                                                {{ $eventDetails->venueCountry->name }}
+                                            </span>
+                                        </div>
+                                    @endif
                                 @endif
                                 @if($eventDetails->admission_currency && $eventDetails->admission_amount)
                                     <div class="item">

@@ -17,6 +17,7 @@ use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker;
 use App\Models\EventMembership;
+use App\Models\Company;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -196,22 +197,9 @@ class ResearchCafeAdminController extends Controller
     {
         $search = trim($request->search_terms);
 
-        return ResearchCafe::where('status', 1)
-            ->where(function ($query) use ($search) {
-
-                // First name
-                $query->where('first_name', 'LIKE', "%{$search}%")
-
-                    // Last name
-                    ->orWhere('last_name', 'LIKE', "%{$search}%")
-
-                    // Full name (first + last)
-                    ->orWhereRaw(
-                        "CONCAT(first_name, ' ', last_name) LIKE ?",
-                        ["%{$search}%"]
-                    );
-            })
-            ->select('id', 'first_name', 'last_name', 'email', 'membership_number')
+        return Company::where('status', 1)
+            ->where('name', 'LIKE', "%{$search}%")
+            ->select('id','name','email')
             ->get();
     }
 
