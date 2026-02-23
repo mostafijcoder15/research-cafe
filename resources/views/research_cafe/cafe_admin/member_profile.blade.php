@@ -230,7 +230,7 @@
                                     Are you member of Research Admission?
                                 </div>
                                 <div class="col-md-2 text-end">
-                                    <span class="simpl_bdg green_bdg">No</span>
+                                    <span class="simpl_bdg red_bdg">No</span>
                                 </div>
                             </div>
                             <div class="row">
@@ -244,7 +244,7 @@
                             <hr>
                             <div>
                                 <div class="light_text">Moderator</div>
-                                <span class="simpl_bdg green_bdg">No</span>
+                                <span class="simpl_bdg red_bdg">No</span>
                             </div>
                         </div>
                     </div>
