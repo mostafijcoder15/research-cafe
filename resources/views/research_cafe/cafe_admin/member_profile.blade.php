@@ -72,11 +72,15 @@
                             <div class="flex_box">
                                 <div class="left">
                                     @if(cn($registeredMember,'country'))
-                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'country.name','')}}" alt="">
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="tooltips"  data-tooltip="{{cn($registeredMember,'country.name','')}}" alt="" onerror="this.style.display='none';">
                                     @endif 
                                 </div>
                                 <div class="right">
                                     <div class="name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
+                                    @if($registeredMember->membership_number)  
+                                        <span class="bold_text" data-tooltip="Membership Number">{{$registeredMember->membership_number}}</span>
+                                    @endif
+
                                     {{-- <span class="simpl_bdg consultant_bdg">Consultant</span> --}}
                                 </div>
                             </div>
@@ -84,12 +88,13 @@
                         <div class="col-md-3">
                             <div class="email">{{$registeredMember->email }}</div>
                             @if($registeredMember->last_logged_at)
-                                <span class="light_text">Last Login : {{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}</span>
                                 <br>
+                                <span class="light_text">Last Login : {{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}</span>
+                                
                             @endif 
-                            @if($registeredMember->presentLocation) 
+                            {{-- @if($registeredMember->presentLocation) 
                                 <span class="light_text">From : {{cn($registeredMember,'presentLocation.name','')}}</span>
-                            @endif 
+                            @endif  --}}
                         </div>
                         <div class="col-md-3">
                             <span class="light_text">Date of Birth : {{date('d M Y', strtotime($registeredMember->dob))}}</span>
@@ -116,7 +121,7 @@
                                 <tbody>
                                     @if($registeredMember->university)
                                     <tr>
-                                        <td>Name</td>
+                                        <td>Institute Name</td>
                                         <td> 
                                             {{$registeredMember->university}} 
                                        </td>
@@ -125,7 +130,18 @@
                                     @if(cn($registeredMember,'instituteCountry'))
                                     <tr>
                                         <td>Location</td>
-                                        <td>{{cn($registeredMember,'instituteCountry.name')}}</td>
+                                        <td> 
+                                            <div class="img_content">
+                                                {{-- <div class="right"> --}}
+                                                     {{cn($registeredMember,'instituteCountry.name')}}
+                                                {{-- </div>
+                                                <div class="right"> --}}
+                                                    @if(cn($registeredMember,'instituteCountry'))
+                                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'instituteCountry.iso_3166_2','')).'.svg' }}" class="tooltips"  data-tooltip="{{cn($registeredMember,'instituteCountry.name','')}}" alt="" onerror="this.style.display='none';" style="width: 16px;">
+                                                    @endif 
+                                                {{-- </div>
+                                            </div> --}}
+                                        </td>
                                     </tr>
                                     @endif
                                     <tr>

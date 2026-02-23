@@ -39,11 +39,11 @@
                             <thead>
                                 <tr>
                                     <th class="text-center">SL</th>
-                                    <th>Member Name</th>
-                                    <th>Member Email</th>
+                                    <th>Member Name</th> 
                                     {{-- <th>Membership Number</th> --}}
                                     <th>University Name</th>
                                     <th>User Type</th>
+                                    <th>Member Email</th>
                                     <th class="text-center">Moderator</th>
                                     <th class="text-center">Action</th>
                                 </tr>
@@ -57,7 +57,7 @@
                                                 <div class="img_content">
                                                     <div class="left">
                                                        @if(cn($row,'natinality'))
-                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" alt="">
+                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
                                                         @endif
                                                     </div>
                                                     <div class="right">
@@ -69,29 +69,13 @@
                                                         @endif
                                                     </div>
                                                 </div>
-                                            </td>
-                                            <td>
-                                                <span>{{$row->email }}</span>
-                                                @if($row->last_logged_at)
-                                                <br>
-                                                    {{-- <span class="light_text d-block">Last Login :  --}}
-                                                    {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}
-                                                {{-- </span> --}}
-                                                @endif
-                                                
-                                                {{-- @if($row->presentLocation)
-                                                    <span class="light_text d-block">From : {{cn($row,'presentLocation.name','')}}</span>
-                                                @endif --}}
-                                            </td>
-                                            {{-- <td>
-                                                
-                                                 
-                                            </td> --}}
+                                            </td>  
+                                            {{-- <td> </td> --}}
                                             <td>
                                                 <div class="img_content">
                                                     <div class="left"> 
                                                         @if(cn($row,'instituteCountry'))
-                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.onerror=null;this.src='web/images/default.png';">
+                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
                                                         @endif
                                                     </div>
                                                     <div class="right">
@@ -122,6 +106,19 @@
                                                 <span data-tooltip="Registered On">
                                                     {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y')}}
                                                 </span> 
+                                            </td>
+                                            <td>
+                                                <span>{{$row->email }}</span>
+                                                @if($row->last_logged_at)
+                                                <br>
+                                                    <span class="light_text d-block" data-tooltip="Last Login">  
+                                                        {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}
+                                                    </span> 
+                                                @endif
+                                                
+                                                {{-- @if($row->presentLocation)
+                                                    <span class="light_text d-block">From : {{cn($row,'presentLocation.name','')}}</span>
+                                                @endif --}}
                                             </td>
                                             <td class="text-center">
                                                 <span class="simpl_bdg red_bdg">No</span>
