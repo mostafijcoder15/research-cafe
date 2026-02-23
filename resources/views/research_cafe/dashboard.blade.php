@@ -127,7 +127,6 @@
         font-size: .9rem;
         letter-spacing: .25px;
         font-weight: 600;
-        color: #50519e;
     }
     .top_flex_menu .left .fi {
         background: #ddd2db;
@@ -137,6 +136,49 @@
         align-items: center;
         display: flex;
         color: #50519e;
+    }
+    .top_flex_menu.ask_question .left .fi {
+        background: #afaad626;
+    }
+    .top_flex_menu.book_service .left .fi {
+        background: #e6f7f5;
+        color: #2d9da5;
+    }
+    .top_flex_menu.consult_mentor .left .fi {
+        background: #afaad626;
+        color: #7c6fcd;
+    }
+    .top_flex_menu.consult_peer .left .fi {
+        background: #fef3c7;
+        color: #db7d12;
+    }
+    .top_flex_menu.ask_question .right .title_line{
+        color: #50519e;
+    }
+    .top_flex_menu.book_service .right .title_line{
+        color: #2d9da5;
+    }
+    .top_flex_menu.consult_mentor .right .title_line{
+        color: #7c6fcd;
+    }
+    .top_flex_menu.consult_peer .right .title_line{
+        color: #db7d12;
+    }
+    .top_flex_menu.ask_question .right .simpl_bdg {
+        background: #afaad626;
+        color: #50519e;
+    }
+    .top_flex_menu.book_service .right .simpl_bdg {
+        background: #e6f7f5;
+        color: #2d9da5;
+    }
+    .top_flex_menu.consult_mentor .right .simpl_bdg {
+        background: #afaad626;
+        color: #7c6fcd;
+    }
+    .top_flex_menu.consult_peer .right .simpl_bdg {
+        background: #fef3c7;
+        color: #db7d12;
     }
     .top_flex_menu .right .sub_line {
         display: block;
@@ -278,6 +320,15 @@
     .event_list .flex_item .light_text {
         font-size: .9rem;
         font-weight: 300;
+        margin-bottom: .25rem;
+        display: block;
+    }
+    .event_list .flex_item .light_text .fi {
+        position: relative;
+        top: .1rem;
+    }
+    .event_list .flex_item .light_text .bold {
+        font-weight: 600;
     }
     .event_list .flex_item .online_icon, .event_list .flex_item .in_person_icon{
         position: relative;
@@ -294,12 +345,43 @@
         font-size: .75rem;
         margin-right: .25rem;
     }
+    .event_list .flex_item .right .img_box img{
+        border-radius: .375rem;
+        width: 100%;
+        aspect-ratio: 12 / 5;
+        object-fit: cover;
+    }
+    .event_list .flex_item .right .img_box{
+        position: relative;
+    }
+    .event_list .flex_item .right .img_box .simpl_bdg{
+        position: absolute;
+        background: #fff;
+        left: 1rem;
+        top: 1rem;
+        font-weight: 600;
+    }
+    .event_list .flex_item .right .img_box .simpl_bdg .fi{
+        color: #50519e;
+        top: .15rem;
+        position: relative;
+        margin-right: .25rem;
+    }
+    .event_list .flex_item .right .bold_text{
+        font-size: 1rem;
+        margin-bottom: 1rem !important;
+    }
+    .research_course .white_box, .research_course.workshop .white_box{
+        background: transparent;
+        padding: 0;
+    }
     .research_course .card_box{
         padding: .75rem;
         border: 1px solid #afaad62e;
         border-radius: .375rem;
         color: #161c2d;
         min-height: 17.5rem;
+        background: #fff;
     }
     .research_course.workshop .card_box{
         min-height: 17rem;
@@ -727,13 +809,10 @@
 
                 <div class="tob_banner mb-4">
                     <div class="left">
-                        <div class="title">Welcome to your Research Café community, 
+                        <div class="title">Welcome Back, 
                             <span>
                                 @if(Auth::guard('researchcafe')->check())
                                     {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}
-                                @endif
-                                @if(Auth::guard('admin')->check())
-                                    {{ Auth::guard('admin')->user()->name }}
                                 @endif
                                 !
                             </span>
@@ -782,52 +861,56 @@
                     <div class="row">
                         <div class="col-md-3">
                             <a href="javacript:void()" class="ask_question">
-                                <div class="top_flex_menu">
+                                <div class="top_flex_menu ask_question">
                                     <div class="left">
                                         <i class="fi fi-rr-message-question"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Have a query on Research?</span>
-                                        Ask a Question
+                                        <div class="title_line">Ask a Question</div>
+                                        <div class="simpl_bdg mt-2">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="col-md-3">
                             <a href="javacript:void()" class="modal_view" data-link="{{ url('book-service-modal') }}">
-                                <div class="top_flex_menu">
+                                <div class="top_flex_menu book_service">
                                     <div class="left">
                                         <i class="fi fi-rr-time-twenty-four"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Need professional support?</span>
-                                        Book a Service
+                                        <div class="title_line">Book a Service</div>
+                                        <div class="simpl_bdg mt-2">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="col-md-3">
                             <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-mentor-modal') }}">
-                                <div class="top_flex_menu">
+                                <div class="top_flex_menu consult_mentor">
                                     <div class="left">
                                         <i class="fi fi-rr-people-network-partner"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Need guidance from faculty?</span>
-                                        Consult a Mentor
+                                        <div class="title_line">Consult a Mentor</div>
+                                        <div class="simpl_bdg mt-2">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="col-md-3">
                             <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-peer-modal') }}">
-                                <div class="top_flex_menu">
+                                <div class="top_flex_menu consult_peer">
                                     <div class="left">
                                         <i class="fi fi-rr-meeting"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Get support from a PhD student</span>
-                                        Consult a Peer
+                                        <div class="title_line">Consult a Peer</div>
+                                        <div class="simpl_bdg mt-2">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
@@ -1104,14 +1187,33 @@
                                 <i class="fi fi-rr-calendar-image"></i>
                             </div> --}}
                             <div class="right">
+                                <div class="img_box mb-3">
+                                    <span class="simpl_bdg">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        13 Dec 2025
+                                    </span>
+                                    <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                </div>
                                 <div class="bold_text mb-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto, pariatur?</div>
                                 <span class="light_text">
-                                    <i class="fi fi-rr-calendar-clock"></i>
-                                    13 Dec 2025, 4:45 PM
-                                </span> <br>
+                                    <i class="fi fi-rr-fee-receipt"></i>
+                                    Entry Fee: 
+                                    <span class="bold">£50</span>
+                                </span>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-clock"></i>
+                                    Time: 
+                                    <span class="bold">5 PM - 6 PM</span>
+                                </span>
                                 <span class="light_text">
                                     <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                    Online
+                                    Session Format: 
+                                    <span class="bold">Online</span>
+                                </span>
+                                <span class="light_text">
+                                    <i class="fi fi-rr-land-layer-location"></i>
+                                    Location: 
+                                    <span class="bold">Massachusetts, United States</span>
                                 </span>
                             </div>
                         </div>
