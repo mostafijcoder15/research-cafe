@@ -95,29 +95,6 @@ Route::post('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'a
 // });
 
 
-Route::post('delete_reg_member_open', function(Request $req){
-
-        die('Here...');
-
-        $membership = \App\Models\ResearchCafe::find($req->delete_id);
-
-        info($membership);
-
-        if (!$membership) {
-                return response()->json(['msg' => 'Data not found'], 404);
-        } 
-        
-        if ($membership->last_session_id) {
-        \DB::table('sessions')
-                ->where('id', $membership->last_session_id)
-                ->delete();
-        }
-
-        $membership->delete();
-        return response(
-        ['msg'=>'Deleted successfully.']
-        );
-
-}); 
+ 
 
 

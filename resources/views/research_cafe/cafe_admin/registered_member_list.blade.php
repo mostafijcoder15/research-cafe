@@ -112,7 +112,7 @@
                                                 @if($row->last_logged_at)
                                                 <br>
                                                     <span class="light_text d-block" data-tooltip="Last Login">  
-                                                        {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}
+                                                        {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}
                                                     </span> 
                                                 @endif
                                                 

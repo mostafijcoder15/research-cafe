@@ -709,7 +709,7 @@
                                         <span>No</span>
                                     </label>
                                 </div> --}}
-                                <span class="simpl_bdg green_bdg">No</span>
+                                <span class="simpl_bdg red_bdg">No</span>
                                 {{-- <span class="simpl_bdg green_bdg">No</span> --}}
                             </div>
                         </div>
