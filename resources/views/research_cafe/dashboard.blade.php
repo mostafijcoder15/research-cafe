@@ -901,10 +901,8 @@
                 <div class="tob_banner mb-4">
                     <div class="left">
                         <div class="title">Welcome Back, 
-                            <span>
-                                @if(Auth::guard('researchcafe')->check())
-                                    {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}
-                                @endif
+                            <span> 
+                                {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }} 
                                 !
                             </span>
                             <i class="fi fi-rr-hand-wave"></i>
@@ -1423,7 +1421,7 @@
                                         </span> --}}
                                         <div class="row mt-4">
                                             <div class="col-md-4 pe-0">
-                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
                                                     Details
                                                     <i class="fi fi-rr-arrow-small-right ms-1"></i>
                                                 </a>
@@ -1477,7 +1475,7 @@
                                         </span>
                                         <div class="row mt-4">
                                             <div class="col-md-4 pe-0">
-                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
                                                     Details
                                                     <i class="fi fi-rr-arrow-small-right ms-1"></i>
                                                 </a>
@@ -1531,7 +1529,7 @@
                                         </span>
                                         <div class="row mt-4">
                                             <div class="col-md-4 pe-0">
-                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
                                                     Details
                                                     <i class="fi fi-rr-arrow-small-right ms-1"></i>
                                                 </a>
@@ -1585,7 +1583,7 @@
                                         </span>
                                         <div class="row mt-4">
                                             <div class="col-md-4 pe-0">
-                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
                                                     Details
                                                     <i class="fi fi-rr-arrow-small-right ms-1"></i>
                                                 </a>

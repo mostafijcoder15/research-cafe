@@ -116,7 +116,7 @@
                     </h6>
                     <div class="row">
                         <div class="col-md-3">
-                            <a href="{{ url('question-list') }}">
+                            <a href="{{ url('/admin/question-list') }}">
                                 <div class="flex_item">
                                     <div class="left">
                                         <div class="counter">5</div>
@@ -128,7 +128,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="{{ url('question-list') }}">
+                            <a href="{{ url('/admin/question-list') }}">
                                 <div class="flex_item">
                                     <div class="left">
                                         <div class="counter">8</div>
@@ -140,7 +140,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="{{ url('question-list') }}">
+                            <a href="{{ url('/admin/question-list') }}">
                                 <div class="flex_item">
                                     <div class="left">
                                         <div class="counter">3</div>
@@ -152,7 +152,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="{{ url('question-list') }}">
+                            <a href="{{ url('/admin/question-list') }}">
                                 <div class="flex_item">
                                     <div class="left">
                                         <div class="counter">17</div>
@@ -164,7 +164,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="{{ url('question-list') }}">
+                            <a href="{{ url('/admin/question-list') }}">
                                 <div class="flex_item">
                                     <div class="left">
                                         <div class="counter">25</div>
@@ -176,7 +176,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="{{ url('question-list') }}">
+                            <a href="{{ url('/admin/question-list') }}">
                                 <div class="flex_item">
                                     <div class="left">
                                         <div class="counter">2</div>
@@ -188,7 +188,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="{{ url('question-list') }}">
+                            <a href="{{ url('/admin/question-list') }}">
                                 <div class="flex_item">
                                     <div class="left">
                                         <div class="counter">13</div>
@@ -247,7 +247,7 @@
                                     You asked this question on 13 Dec 2025, 4:45 PM
                                 </div>
                                 <div class="question">
-                                    <a href="{{ url('question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod quia ducimus rem. Voluptatum, doloremque nulla!</a>
+                                    <a href="{{ url('/admin/question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod quia ducimus rem. Voluptatum, doloremque nulla!</a>
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
@@ -272,7 +272,7 @@
                                     You asked this question on 13 Dec 2025, 4:45 PM
                                 </div>
                                 <div class="question">
-                                    <a href="{{ url('question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere a, quo deleniti consequuntur aspernatur ex corporis facilis quasi cum id eaque dolor, rem harum. Architecto autem esse dolor, quod nobis nemo molestiae alias unde voluptatum!</a>
+                                    <a href="{{ url('/admin/question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere a, quo deleniti consequuntur aspernatur ex corporis facilis quasi cum id eaque dolor, rem harum. Architecto autem esse dolor, quod nobis nemo molestiae alias unde voluptatum!</a>
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>
@@ -297,7 +297,7 @@
                                     You asked this question on 13 Dec 2025, 4:45 PM
                                 </div>
                                 <div class="question">
-                                    <a href="{{ url('question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius aperiam sunt perferendis quasi ab, impedit vel provident quae cum! Consequuntur?</a>
+                                    <a href="{{ url('/admin/question-answer') }}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius aperiam sunt perferendis quasi ab, impedit vel provident quae cum! Consequuntur?</a>
                                 </div>
                                 <span class="simpl_bdg">Architecture</span>
                                 <span class="bold_text ms-2 answer_line">3 answers</span>

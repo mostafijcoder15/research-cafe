@@ -134,10 +134,8 @@
                         </div>
                         <div class="col-md-3">
                             <div class="email">{{$registeredMember->email }}</div>
-                            @if($registeredMember->last_logged_at)
-                                <br>
-                                <span class="light_text">Last Login : {{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}</span>
-                                
+                            @if($registeredMember->last_logged_at) 
+                                <span class="light_text">Last Login : {{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</span> 
                             @endif 
                             {{-- @if($registeredMember->presentLocation) 
                                 <span class="light_text">From : {{cn($registeredMember,'presentLocation.name','')}}</span>
@@ -223,6 +221,7 @@
                                                     '07' => 'Bachelor',
                                                     '08' => 'Masters',
                                                     '09' => 'MPhil',
+                                                    '10' => 'Post Doctoral',
                                                 ];
                                             @endphp
                                             {{ in_array($registeredMember->height_academic_level, array_keys($academicLevels)) ? $academicLevels[$registeredMember->height_academic_level] : '' }}
@@ -243,7 +242,7 @@
                                         6 => 'To gain research skills for a non-academic career.',
                                         7 => 'To advance my research skills for freelancing work.',
                                         8 => 'To gain research skills for my career growth.',
-                                        9 => 'Others - Pls write the reason',
+                                        9 => 'Others',
                                     ];
                                     $purposes = json_decode($registeredMember->joining_purpose, true); 
                                     if (!is_array($purposes)) {
@@ -264,7 +263,7 @@
                             </div>
                             <div>
                                 <span class="mt-2 {{ in_array(9, $purposes) ? '' : 'd-none' }}" >
-                                   <span class="text-danger">Others Reaseon : </span>  {{  $registeredMember->others_joining_purpose_reaseons  }}
+                                   <span class="text-danger">Others Reason : </span>  {{  $registeredMember->others_joining_purpose_reaseons  }}
                                 </span>
                             </div>
                         </div>
