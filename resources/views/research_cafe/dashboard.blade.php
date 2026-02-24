@@ -1072,7 +1072,120 @@
                     </div>
                 </div>
 
-                <div class="ask_question_answer_box mb-4">
+                <style>
+                    .my_question .item{
+                        display: flex;
+                        width: 100%;
+                        gap: 1rem;
+                        border-bottom: 1px solid #afaad62e;
+                        padding: .75rem 0;
+                    }
+                    .my_question .item:last-child{
+                        border-bottom: none;
+                    }
+                    .my_question .item .left{
+                        background: #ddd2db;
+                        width: 2rem;
+                        height: 2rem;
+                        border-radius: .375rem;
+                        text-align: center;
+                        line-height: 2rem;
+                        font-size: .8rem;
+                        font-weight: 400;
+                    }
+                    .my_question .item .right .time{
+                        color: #737578;
+                    }
+                    .my_question .item .right .time .fi{
+                        top: 0.05rem;
+                        position: relative;
+                        font-size: .75rem;
+                        margin-right: .25rem;
+                    }
+                    .my_question .item .right p.question{
+                        font-weight: 600;
+                        color: #585757;
+                        margin-bottom: 0;
+                    }
+                    .my_question .item .right p.reply_line{
+                        font-size: .85rem;
+                    }
+                    .my_question .item .right p.reply_line .see_reply{
+                        text-decoration: underline;
+                        cursor: pointer;
+                    }
+                    .my_question .item .ans_indicator{
+                        font-weight: 600;
+                        display: flex;
+                        width: fit-content;
+                        margin-left: auto;
+                    }
+                    .my_question .item .ans_indicator .dot{
+                        height: .5rem;
+                        width: .5rem;
+                        border-radius: 50%;
+                        margin-top: .45rem;
+                        margin-right: .5rem;
+                    }
+                    .my_question .item .ans_indicator .dot.green{
+                        background: #2eca8b;
+                    }
+                    .my_question .item .ans_indicator .dot.orange{
+                        background: #f17425;
+                    }
+                </style>
+                <div class="my_question mb-4">
+                    <div class="white_box">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-message-question"></i>
+                                    My Questions
+                                </h6>
+                                <span class="light_text d-block mb-3 white_box_title_sub">Lorem, ipsum dolor sit amet consectetur adipisicing.</span>
+                            </div>
+                            <div class="col-md-4 text-end">
+    
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="left">
+                                CU
+                            </div>
+                            <div class="right">
+                                <div class="time">
+                                    <i class="fi fi-rr-clock"></i>
+                                    You asked on 13 Dec 2025, 4:45 PM
+                                </div>
+                                <p class="question">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur, molestias?</p>
+                                <p class="mb-0 light_text reply_line"><span class="bold_text">John Doe</span> from Aston University & 2 others replied. <span class="see_reply">See all replies</span></p>
+                            </div>
+                            <div class="ans_indicator text-success">
+                                <div class="dot green">&nbsp;</div>
+                                Answered
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="left">
+                                CU
+                            </div>
+                            <div class="right">
+                                <div class="time">
+                                    <i class="fi fi-rr-clock"></i>
+                                    You asked on 13 Dec 2025, 4:45 PM
+                                </div>
+                                <p class="question">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur, molestias?</p>
+                                <p class="mb-0 light_text reply_line"><span class="bold_text">John Doe</span> from Aston University & 2 others replied. <span class="see_reply">See all replies</span></p>
+                            </div>
+                            <div class="ans_indicator text-warning">
+                                <div class="dot green">&nbsp;</div>
+                                <div class="dot orange">&nbsp;</div>
+                                Pending
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ask_question_answer_box mb-4 d-none">
                     <div class="box_inner">
                         <div class="left">
                             <i class="fi fi-rr-message-question"></i>
