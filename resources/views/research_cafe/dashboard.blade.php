@@ -106,17 +106,28 @@
     }
 
     .white_box.top_flex_menu_box{
-        padding: .95rem 1.15rem;
+        background: transparent;
+        padding: 0;
+    }
+    .white_box.top_flex_menu_box .row {
+        margin-right: -6px;
+        margin-left: -6px;
+    }
+
+    .white_box.top_flex_menu_box .row > [class*="col-"] {
+        padding-right: 6px;
+        padding-left: 6px;
     }
     /* .white_box.top_flex_menu_box .col-md-3{
         padding: 0 0.15rem;
     } */
     .top_flex_menu {
+        padding: .75rem;
+        border: 1px solid #afaad66b;
+        border-radius: .375rem;
+        background: #fff;
         display: flex;
-        width: 100%;
-        gap: .35rem;
-        padding: .5rem;
-        border: 1px solid #afaad62e;
+        gap: .75rem;
     }
     .top_flex_menu .left {
         width: 2.05rem;
@@ -136,6 +147,7 @@
         align-items: center;
         display: flex;
         color: #50519e;
+        border-radius: .375rem;
     }
     .top_flex_menu.ask_question .left .fi {
         background: #afaad626;
@@ -180,20 +192,52 @@
         background: #fef3c7;
         color: #db7d12;
     }
+    .top_flex_menu .right .simpl_bdg {
+        margin-top: .25rem;
+    }
     .top_flex_menu .right .sub_line {
         display: block;
         font-size: .825rem;
         font-weight: 300;
         color: #5e6266;
     }
-    .top_flex_menu:hover{
-        background: #ddd2db;
+    .top_flex_menu.ask_question:hover{
+        border-color: #50519e;
+        border-width: 1px;
+        border-top-width: 4px;
+    }
+    .top_flex_menu.book_service:hover{
+        border-color: #2d9da5;
+        border-width: 1px;
+        border-top-width: 4px;
+    }
+    .top_flex_menu.consult_mentor:hover{
+        border-color: #7c6fcd;
+        border-width: 1px;
+        border-top-width: 4px;
+    }
+    .top_flex_menu.consult_peer:hover{
+        border-color: #db7d12;
+        border-width: 1px;
+        border-top-width: 4px;
     }
     .top_flex_menu:hover .right{
         color: #f57629;
     }
-    .top_flex_menu:hover .left .fi {
-        background: #f57629;
+    .top_flex_menu.ask_question:hover .left .fi {
+        background: #50519e;
+        color: #fff;
+    }
+    .top_flex_menu.book_service:hover .left .fi {
+        background: #2d9da5;
+        color: #fff;
+    }
+    .top_flex_menu.consult_mentor:hover .left .fi {
+        background: #7c6fcd;
+        color: #fff;
+    }
+    .top_flex_menu.consult_peer:hover .left .fi {
+        background: #db7d12;
         color: #fff;
     }
     .event_box .event_top .title{
@@ -315,7 +359,7 @@
         border-bottom: none;
     } */
     .event_list .flex_item:hover {
-        background: none;
+        background: #afaad626;
     }
     .event_list .flex_item .light_text {
         font-size: .9rem;
@@ -350,19 +394,20 @@
         width: 100%;
         aspect-ratio: 12 / 5;
         object-fit: cover;
+        height: 7.5rem;
     }
     .event_list .flex_item .right .img_box{
         position: relative;
     }
     .event_list .flex_item .right .img_box .simpl_bdg{
         position: absolute;
-        background: #fff;
+        background: #372580;
         left: 1rem;
         top: 1rem;
         font-weight: 600;
+        color: #fff;
     }
     .event_list .flex_item .right .img_box .simpl_bdg .fi{
-        color: #50519e;
         top: .15rem;
         position: relative;
         margin-right: .25rem;
@@ -370,7 +415,53 @@
     .event_list .flex_item .right .bold_text{
         font-size: 1rem;
         margin-bottom: 1rem !important;
+        color: #50519e;
+        min-height: 2.5rem;
     }
+    .event_list .flex_item .right .speaker_item {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        margin-left: auto;
+    }
+    .event_list .flex_item .right .speaker_item .item {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid #fff;
+        margin-left: -10px;
+    }
+    .event_list .flex_item .right .speaker_item .item:first-child {
+        margin-left: 0;
+    }
+    .event_list .flex_item .right .speaker_item .item img {
+        width: 100%;
+        height: 100%;
+    }
+    .event_list .flex_item .right .speaker_item .more-wrapper {
+        display: flex;
+        align-items: center;
+        margin-left: -10px;
+    }
+    .event_list .flex_item .right .speaker_item .item.more {
+        background: #ddd2db;
+    }
+    .event_list .flex_item .right .speaker_item .label {
+        margin-left: -18px;
+        font-weight: 600;
+        font-size: .8rem;
+    }
+    .event_list .flex_item {
+        background: #fff;
+        min-height: 20.5rem;
+        display: block;
+    }
+    .upcoming_event .white_box {
+        background: transparent;
+        padding: 0;
+    }
+
     .research_course .white_box, .research_course.workshop .white_box{
         background: transparent;
         padding: 0;
@@ -868,7 +959,7 @@
                                     <div class="right">
                                         <span class="sub_line">Have a query on Research?</span>
                                         <div class="title_line">Ask a Question</div>
-                                        <div class="simpl_bdg mt-2">Coming Soon</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
@@ -882,7 +973,7 @@
                                     <div class="right">
                                         <span class="sub_line">Need professional support?</span>
                                         <div class="title_line">Book a Service</div>
-                                        <div class="simpl_bdg mt-2">Coming Soon</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
@@ -896,7 +987,7 @@
                                     <div class="right">
                                         <span class="sub_line">Need guidance from faculty?</span>
                                         <div class="title_line">Consult a Mentor</div>
-                                        <div class="simpl_bdg mt-2">Coming Soon</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
@@ -910,7 +1001,7 @@
                                     <div class="right">
                                         <span class="sub_line">Get support from a PhD student</span>
                                         <div class="title_line">Consult a Peer</div>
-                                        <div class="simpl_bdg mt-2">Coming Soon</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
@@ -1163,7 +1254,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-12 mt-4">
+            <div class="col-md-12 mt-4 upcoming_event">
                 <div class="white_box">
                     <div class="row">
                         <div class="col-md-8">
@@ -1182,65 +1273,230 @@
                         </div>
                     </div>
                     <div class="event_list">
-                        <div class="flex_item">
-                            {{-- <div class="left">
-                                <i class="fi fi-rr-calendar-image"></i>
-                            </div> --}}
-                            <div class="right">
-                                <div class="img_box mb-3">
-                                    <span class="simpl_bdg">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        13 Dec 2025
-                                    </span>
-                                    <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    {{-- <div class="left">
+                                        <i class="fi fi-rr-calendar-image"></i>
+                                    </div> --}}
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum, dolor sit amet consectetur adipisicing.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-fee-receipt"></i>
+                                            Entry Fee: 
+                                            <span class="bold">£50</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
+                                        </span>
+                                        {{-- <span class="light_text">
+                                            <i class="fi fi-rr-land-layer-location"></i>
+                                            Location: 
+                                            <span class="bold">Massachusetts, United States</span>
+                                        </span> --}}
+                                        <div class="row mt-4">
+                                            <div class="col-md-4 pe-0">
+                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                    Details
+                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                            <div class="col-md-8 text-end">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="bold_text mb-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto, pariatur?</div>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-fee-receipt"></i>
-                                    Entry Fee: 
-                                    <span class="bold">£50</span>
-                                </span>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-clock"></i>
-                                    Time: 
-                                    <span class="bold">5 PM - 6 PM</span>
-                                </span>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                    Session Format: 
-                                    <span class="bold">Online</span>
-                                </span>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-land-layer-location"></i>
-                                    Location: 
-                                    <span class="bold">Massachusetts, United States</span>
-                                </span>
                             </div>
-                        </div>
-                        <div class="flex_item">
-                            <div class="right">
-                                <div class="bold_text mb-1">Lorem ipsum dolor sit amet.</div>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-calendar-clock"></i>
-                                    13 Dec 2025, 4:45 PM
-                                </span> <br>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-marker in_person_icon"></i>
-                                    In Person
-                                </span>
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-fee-receipt"></i>
+                                            Entry Fee: 
+                                            <span class="bold">£50</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
+                                        </span>
+                                        <div class="row mt-4">
+                                            <div class="col-md-4 pe-0">
+                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                    Details
+                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                            <div class="col-md-8 text-end">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flex_item">
-                            <div class="right">
-                                <div class="bold_text mb-1">Lorem ipsum dolor, sit amet consectetur adipisicing.</div>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-calendar-clock"></i>
-                                    13 Dec 2025, 4:45 PM
-                                </span> <br>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                    Online
-                                </span>
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet consectetur.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-fee-receipt"></i>
+                                            Entry Fee: 
+                                            <span class="bold">£50</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
+                                        </span>
+                                        <div class="row mt-4">
+                                            <div class="col-md-4 pe-0">
+                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                    Details
+                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                            <div class="col-md-8 text-end">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet consectetur.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-fee-receipt"></i>
+                                            Entry Fee: 
+                                            <span class="bold">£50</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
+                                        </span>
+                                        <div class="row mt-4">
+                                            <div class="col-md-4 pe-0">
+                                                <a href="http://research-cafe.test/cafe/all-course" type="button" class="text_btn mt-1">
+                                                    Details
+                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                            <div class="col-md-8 text-end">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
