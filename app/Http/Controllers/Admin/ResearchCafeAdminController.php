@@ -85,7 +85,7 @@ class ResearchCafeAdminController extends Controller
 
     public function researchRegisteredMemberListAdmin(){
 
-        $cafeUser = Auth::guard('admin')->user();
+        $adminUser = Auth::guard('admin')->user();
 
         $registeredMemberList = ResearchCafe::where('status',1)
         ->orderBy('created_at','DESC')
@@ -94,7 +94,7 @@ class ResearchCafeAdminController extends Controller
         $page_sl = new PageSL($registeredMemberList);
 
         $data = [
-            'cafeUser' => $cafeUser,
+            'adminUser' => $adminUser,
             'registeredMemberList' => $registeredMemberList,
             'page_sl' => $page_sl
         ];
@@ -112,7 +112,7 @@ class ResearchCafeAdminController extends Controller
 
 
     public function researchMemberProfileAdmin($id){
-        $data['cafeUser'] = Auth::guard('admin')->user();
+        $data['adminUser'] = Auth::guard('admin')->user();
         $data['registeredMember'] = ResearchCafe::find($id);
         return view('research_cafe.cafe_admin.member_profile', $data);
     }
