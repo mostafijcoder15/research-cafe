@@ -1110,7 +1110,7 @@
                             </div>
                             <div class="col-md-4 text-end">
                                 @if($courseContent->count() > 4)
-                                    <a href="{{ url('admin/all-course') }}" type="button" class="text_btn mb-3">
+                                    <a href="{{ url('/all-course') }}" type="button" class="text_btn mb-3">
                                         View More
                                         <i class="fi fi-rr-arrow-small-right ms-1"></i>
                                     </a>
