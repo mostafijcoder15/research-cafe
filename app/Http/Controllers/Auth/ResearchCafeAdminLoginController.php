@@ -58,7 +58,7 @@ class ResearchCafeAdminLoginController extends Controller
 
         if ($adminUser && Hash::check($password, $adminUser->password)) { 
             // Login using admin guard
-            Auth::guard('admin')->login($adminUser);
+            Auth::guard('admin')->login($adminUser, true);
 
             $request->session()->regenerate();
 
