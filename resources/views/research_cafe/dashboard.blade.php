@@ -240,6 +240,192 @@
         background: #db7d12;
         color: #fff;
     }
+
+    .featured_event .top_bar{
+        padding: 1rem;
+        border-top-left-radius: 0.75rem;
+        border-top-right-radius: .75rem;
+        background-image: linear-gradient(to right, #413c6d 65%, #af61af);
+    }
+    .featured_event .top_bar .featured_bdg{
+        font-weight: 600;
+        background: transparent;
+        border: 1px solid #aaadb1cf;
+        padding: .25rem .75rem;
+        text-transform: uppercase;
+        color: #e3e0e0;
+        border-radius: 1.25rem;
+    }
+    .featured_event .top_bar .featured_bdg .dot{
+        background: #2eca8b;
+        width: .5rem;
+        height: .5rem;
+        display: inline-flex;
+        border-radius: 50%;
+        top: 0.3rem;
+        position: relative;
+        margin-right: .25rem;
+    }
+    .featured_event .event_body{
+        background: #fff;
+    }
+    .featured_event .event_body .box{
+        padding: 1rem;
+    }
+    .featured_event .event_body .bor_right{
+        border-right: 1px solid #afaad652;
+    }
+    .featured_event .event_body .box .title{
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        line-height: 1.25;
+    }
+    .featured_event .event_body .box .flex_item{
+        padding: 0;
+        border: none;
+    }
+    .featured_event .event_body .box .flex_item:hover{
+        background: none;
+    }
+    .featured_event .light_text{
+        font-weight: 300;
+        text-transform: uppercase;
+        font-size: .8rem;
+    }
+    .featured_event .event_body .box .flex_item .right .bold_text{
+        color: initial;
+    }
+    .featured_event .event_body .box .bottom{
+        border-top: 1px solid #afaad652;
+        padding-top: .5rem;
+        margin-top: 1rem;
+    }
+    .featured_event .event_body .box .bottom .items .simpl_bdg {
+        margin: 0 .5rem .5rem 0;
+    }
+    .featured_event .event_body .box .bottom .reg_close_line {
+        color: brown;
+    }
+    .featured_event .event_body .box .bottom .reg_close_line .fi {
+        top: .1rem;
+        position: relative;
+        margin-right: .25rem;
+    }
+    .featured_event .event_body .box .bottom .reg_close_line span {
+        font-weight: 600;
+    }
+    .featured_event .event_body .box .tick_box {
+        display: flex;
+        width: 100%;
+        gap: .25rem;
+    }
+    .featured_event .event_body .box .tick_box .left {
+        width: 2rem;
+    }
+    .featured_event .event_body .box .tick_box .right {
+        width: calc(100% - 2rem);
+    }
+    .featured_event .event_body .box .tick_box .left .fi {
+        font-size: .75rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 26px;
+        color: #585757;
+        display: block;
+        margin-top: 0.25rem;
+        background: #f3f2f9;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item .right .light_text {
+        text-transform: none !important;
+        font-size: .85rem;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item .right .uni_name {
+        font-weight: 300;
+        font-size: .85rem;
+        color: #50519e;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item .left {
+        background: #ddd2db;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 2rem;
+        font-size: .8rem;
+        font-weight: 400;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item {
+        border-bottom: 1px solid #afaad652;
+        padding: .75rem 0;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item:nth-child(2) {
+        padding-top: 0;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item:last-child {
+        border-bottom: none;
+    }
+    .featured_event .footer_bar {
+        background: #fff;
+        padding: .5rem 1rem 1rem;
+        border-bottom-left-radius: 0.75rem;
+        border-bottom-right-radius: .75rem;
+        border-top: 1px solid #afaad652;
+    }
+    .featured_event .footer_bar .col-md-8 {
+        align-self: center;
+    }
+    .featured_event .footer_bar .flex_item .right .bold_text {
+        color: initial;
+    }
+    .featured_event .footer_bar .flex_item {
+        padding: 0;
+        border: none;
+    }
+    .featured_event .footer_bar .flex_item:hover {
+        background: none;
+    }
+    .featured_event .footer_bar .flex_item .left .host_logo {
+        background: #afaad626;
+        width: 2.05rem;
+        height: 2.05rem;
+        padding: .1rem;
+        border: 1px solid #afaad62e;
+        border-radius: .375rem;
+        align-content: center;
+        margin-top: 0.25rem;
+    }
+    .featured_event .footer_bar .flex_item .left .host_logo img {
+        border-radius: .375rem;
+    }
+    .featured_event .footer_bar .simpl_bdg .fi {
+        top: .1rem;
+        position: relative;
+        margin-right: .25rem;
+        font-size: .7rem;
+    }
+    .featured_event .footer_bar .simpl_bdg.seat_left {
+        background: #f9dfc0c7;
+        color: #6a5131;
+    }
+    .featured_event .footer_bar .fees {
+        display: inline-block;
+        line-height: 1;
+        top: .5rem;
+        position: relative;
+        margin-right: 1rem;
+    }
+    .featured_event .footer_bar .fees .light_text {
+        text-transform: none;
+    }
+    .featured_event .footer_bar .fees .amount {
+        font-size: large;
+        font-family: ui-serif;
+        font-weight: 600;
+    }
+
     .event_box .event_top .title{
         font-size: .95rem;
         font-weight: 600;
@@ -412,6 +598,15 @@
         position: relative;
         margin-right: .25rem;
     }
+    .event_list .flex_item .right .img_box .fees_bdg {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-weight: 600;
+        background: #ddd2db;
+        color: initial;
+        left: auto;
+    }
     .event_list .flex_item .right .bold_text{
         font-size: 1rem;
         margin-bottom: 1rem !important;
@@ -421,8 +616,6 @@
     .event_list .flex_item .right .speaker_item {
         display: flex;
         align-items: center;
-        width: fit-content;
-        margin-left: auto;
     }
     .event_list .flex_item .right .speaker_item .item {
         width: 1.75rem;
@@ -454,7 +647,7 @@
     }
     .event_list .flex_item {
         background: #fff;
-        min-height: 20.5rem;
+        min-height: 17.5rem;
         display: block;
     }
     .upcoming_event .white_box {
@@ -742,39 +935,68 @@
         background: #fff;
         color: #372580;
     }
-    .ask_question_answer_box .box_inner {
-        padding: .5rem 1rem;
-        border-radius: 0.375rem;
-        font-size: .8rem;
-        background: #fff;
+    .my_question .white_box{
+        padding: .75rem;
+    }
+    .my_question .item{
         display: flex;
-        margin-top: 1rem;
-        border-left: 4px solid #e55d0d;
+        width: 100%;
+        gap: 1rem;
+        border-bottom: 1px solid #afaad62e;
+        padding: .75rem 0;
     }
-    .ask_question_answer_box .box_inner .left {
-        width: 1.5rem;
-        padding-top: .175rem;
+    .my_question .item:last-child{
+        border-bottom: none;
     }
-    .ask_question_answer_box .box_inner .right {
-        width: calc(100% - 1.5rem);
-        align-self: center;
-        line-height: 1.3;
+    .my_question .item .left{
+        background: #ddd2db;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 2rem;
+        font-size: .8rem;
         font-weight: 400;
     }
-    .ask_question_answer_box .box_inner .right .bold_text.text-info {
-        margin-top: .15rem;
-    }
-    .ask_question_answer_box .box_inner .right .bold_text{
-        font-weight: 700;
+    .my_question .item .right .time{
         color: #737578;
     }
-    .ask_question_answer_box .box_inner .right .see_reply{
+    .my_question .item .right .time .fi{
+        top: 0.05rem;
+        position: relative;
+        font-size: .75rem;
+        margin-right: .25rem;
+    }
+    .my_question .item .right p.question{
+        font-weight: 600;
+        color: #585757;
+        margin-bottom: 0;
+    }
+    .my_question .item .right p.reply_line{
+        font-size: .85rem;
+    }
+    .my_question .item .right p.reply_line .see_reply{
         text-decoration: underline;
         cursor: pointer;
-        color: #e55d0d;
     }
-    .ask_question_answer_box .box_inner .right .bold_text.text-info .light_text {
-        font-weight: 300;
+    .my_question .item .ans_indicator{
+        font-weight: 600;
+        display: flex;
+        width: fit-content;
+        margin-left: auto;
+    }
+    .my_question .item .ans_indicator .dot{
+        height: .5rem;
+        width: .5rem;
+        border-radius: 50%;
+        margin-top: .45rem;
+        margin-right: .5rem;
+    }
+    .my_question .item .ans_indicator .dot.green{
+        background: #2eca8b;
+    }
+    .my_question .item .ans_indicator .dot.orange{
+        background: #f17425;
     }
     .ask_question_form .inner{
         display: flex;
@@ -1070,77 +1292,14 @@
                     </div>
                 </div>
 
-                <style>
-                    .my_question .item{
-                        display: flex;
-                        width: 100%;
-                        gap: 1rem;
-                        border-bottom: 1px solid #afaad62e;
-                        padding: .75rem 0;
-                    }
-                    .my_question .item:last-child{
-                        border-bottom: none;
-                    }
-                    .my_question .item .left{
-                        background: #ddd2db;
-                        width: 2rem;
-                        height: 2rem;
-                        border-radius: .375rem;
-                        text-align: center;
-                        line-height: 2rem;
-                        font-size: .8rem;
-                        font-weight: 400;
-                    }
-                    .my_question .item .right .time{
-                        color: #737578;
-                    }
-                    .my_question .item .right .time .fi{
-                        top: 0.05rem;
-                        position: relative;
-                        font-size: .75rem;
-                        margin-right: .25rem;
-                    }
-                    .my_question .item .right p.question{
-                        font-weight: 600;
-                        color: #585757;
-                        margin-bottom: 0;
-                    }
-                    .my_question .item .right p.reply_line{
-                        font-size: .85rem;
-                    }
-                    .my_question .item .right p.reply_line .see_reply{
-                        text-decoration: underline;
-                        cursor: pointer;
-                    }
-                    .my_question .item .ans_indicator{
-                        font-weight: 600;
-                        display: flex;
-                        width: fit-content;
-                        margin-left: auto;
-                    }
-                    .my_question .item .ans_indicator .dot{
-                        height: .5rem;
-                        width: .5rem;
-                        border-radius: 50%;
-                        margin-top: .45rem;
-                        margin-right: .5rem;
-                    }
-                    .my_question .item .ans_indicator .dot.green{
-                        background: #2eca8b;
-                    }
-                    .my_question .item .ans_indicator .dot.orange{
-                        background: #f17425;
-                    }
-                </style>
                 <div class="my_question mb-4">
                     <div class="white_box">
                         <div class="row">
                             <div class="col-md-8">
-                                <h6 class="white_box_title mb-0">
+                                <h6 class="white_box_title mb-3">
                                     <i class="fi fi-rr-message-question"></i>
                                     My Questions
                                 </h6>
-                                <span class="light_text d-block mb-3 white_box_title_sub">Lorem, ipsum dolor sit amet consectetur adipisicing.</span>
                             </div>
                             <div class="col-md-4 text-end">
     
@@ -1172,34 +1331,194 @@
                                     <i class="fi fi-rr-clock"></i>
                                     You asked on 13 Dec 2025, 4:45 PM
                                 </div>
-                                <p class="question">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur, molestias?</p>
-                                <p class="mb-0 light_text reply_line"><span class="bold_text">John Doe</span> from Aston University & 2 others replied. <span class="see_reply">See all replies</span></p>
+                                <p class="question">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nam minus dolorem enim ratione quo consequatur.</p>
+                                <p class="mb-0 light_text reply_line text-warning">No replies yet.</p>
                             </div>
                             <div class="ans_indicator text-warning">
-                                <div class="dot green">&nbsp;</div>
                                 <div class="dot orange">&nbsp;</div>
                                 Pending
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="ask_question_answer_box mb-4 d-none">
-                    <div class="box_inner">
-                        <div class="left">
-                            <i class="fi fi-rr-message-question"></i>
+            </div>
+            <div class="col-md-12">
+                <div class="featured_event">
+                    <div class="top_bar">
+                        <div class="row">
+                            <div class="col-md-10">
+
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <span class="simpl_bdg featured_bdg">
+                                    <span class="dot">&nbsp;</span>
+                                    Featured Event
+                                </span>
+                            </div>
                         </div>
-                        <div class="right">
-                            <span class="bold_text mb-2 d-block text-info">You asked the following question <span class="light_text">on 13 Dec 2025, 4:45 PM</span></span>
-                            <p class="mb-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?</p>
-                            {{-- <p class="mb-0 light_text">Your question is awaiting an answer</p>
-                            <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> has answered your question. <span class="see_reply">See the reply.</span></p> --}}
-                            <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> and 2 others have answered your question. <span class="see_reply">See all replies.</span></p>
+                    </div>
+                    <div class="event_body">
+                        <div class="row">
+                            <div class="col-md-6 bor_right">
+                                <div class="box">
+                                    <div class="title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem, ea?</div>
+                                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores, saepe autem totam nam ipsa possimus velit cupiditate vitae architecto reiciendis. Explicabo soluta adipisci nisi excepturi?</p>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="flex_item">
+                                                <div class="left">
+                                                    <i class="fi fi-rr-calendar"></i>
+                                                </div>
+                                                <div class="right">
+                                                    <div class="light_text">Date</div>
+                                                    <div class="bold_text">Sat, 13 Dec 2025</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="flex_item">
+                                                <div class="left">
+                                                    <i class="fi fi-rr-clock"></i>
+                                                </div>
+                                                <div class="right">
+                                                    <div class="light_text">Time & Duration</div>
+                                                    <div class="bold_text">4.45 - 6.15 PM &bull; 90 min</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="flex_item">
+                                                <div class="left">
+                                                    <i class="fi fi-rr-video-camera-alt"></i>
+                                                </div>
+                                                <div class="right">
+                                                    <div class="light_text">Event Format</div>
+                                                    <div class="bold_text">Online &bull; Live via Zoom</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bottom">
+                                        <div class="light_text mb-2">Eligibility & Credentials</div>
+                                        <div class="items">
+                                            <span class="simpl_bdg">PhD Applicants</span>
+                                            <span class="simpl_bdg">Beginner Level</span>
+                                            <span class="simpl_bdg">Certificate</span>
+                                            <span class="simpl_bdg">English &bull; Bangla</span>
+                                            <span class="simpl_bdg">Recording Provided</span>
+                                        </div>
+                                        <div class="reg_close_line mt-2">
+                                            <i class="fi fi-rr-time-quarter-to"></i>
+                                            Registration closes <span>&nbsp;30 Dec 2025&nbsp;</span> at midnight
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 bor_right">
+                                <div class="box">
+                                    <div class="light_text mb-2">What You'll Learn</div>
+                                    <div class="tick_box">
+                                        <div class="left">
+                                            <i class="fi fi-rr-check"></i>
+                                        </div>
+                                        <div class="right">
+                                            <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quis, enim.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tick_box">
+                                        <div class="left">
+                                            <i class="fi fi-rr-check"></i>
+                                        </div>
+                                        <div class="right">
+                                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tick_box">
+                                        <div class="left">
+                                            <i class="fi fi-rr-check"></i>
+                                        </div>
+                                        <div class="right">
+                                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="box speaker_box">
+                                    <div class="light_text mb-2">Speakers</div>
+                                    <div class="flex_item">
+                                        <div class="left">
+                                            DR
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold_text">Dr. Arif Rahman</div>
+                                            <div class="light_text">Senior Admissions Consultant</div>
+                                            <div class="uni_name">Oxform Futures Institute</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex_item">
+                                        <div class="left">
+                                            SP
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold_text">Sunita Patel</div>
+                                            <div class="light_text">PhD Advisor & Career Coach</div>
+                                            <div class="uni_name">ABC Consultation</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex_item">
+                                        <div class="left">
+                                            MK
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold_text">Mohammed Khan</div>
+                                            <div class="light_text">Research Grants Specialist</div>
+                                            <div class="uni_name">UK Research Council</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_bar">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <div class="host_logo">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="light_text">Hosted By</div>
+                                        <div class="bold_text">ABC Consultation</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8 text-end">
+                                <div class="fees">
+                                    <div class="light_text">Admission Fees</div>
+                                    <div class="amount">£50</div>
+                                </div>
+                                <span class="simpl_bdg ms-2 seat_left">
+                                    <i class="fi fi-rr-user"></i>
+                                    Only 12 seats left
+                                </span>
+                                <span class="simpl_bdg ms-2">
+                                    <i class="fi fi-rr-users"></i>
+                                    Max 40 attendees
+                                </span>
+                                <span class="simpl_bdg ms-2">
+                                    <i class="fi fi-rr-message-question"></i>
+                                    Live Q&A
+                                </span>
+                                <a href="{{ url('reserve-a-seat') }}" type="button" class="btn gen_btn ms-2">Reserve a Seat</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-12">
-                <div class="white_box event_box">
+
+                <div class="white_box event_box d-none">
                     <span class="simpl_bdg type_bdg">Event</span>
                     <div class="event_top">
                         <div class="title"><a href="{{ url('/event-details-new') }}">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</a></div>
@@ -1397,36 +1716,22 @@
                                                 13 Dec 2025
                                             </span>
                                             <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
                                         </div>
                                         <div class="bold_text mb-1">Lorem ipsum, dolor sit amet consectetur adipisicing.</div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-fee-receipt"></i>
-                                            Entry Fee: 
-                                            <span class="bold">£50</span>
-                                        </span>
                                         <span class="light_text">
                                             <i class="fi fi-rr-clock"></i>
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
                                         </span>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                            Session Format: 
-                                            <span class="bold">Online</span>
-                                        </span>
-                                        {{-- <span class="light_text">
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Location: 
-                                            <span class="bold">Massachusetts, United States</span>
-                                        </span> --}}
-                                        <div class="row mt-4">
-                                            <div class="col-md-4 pe-0">
+                                        <div class="row mt-3">
+                                            {{-- <div class="col-md-4 pe-0">
                                                 <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
                                                     Details
                                                     <i class="fi fi-rr-arrow-small-right ms-1"></i>
                                                 </a>
-                                            </div>
-                                            <div class="col-md-8 text-end">
+                                            </div> --}}
+                                            <div class="col-md-12">
                                                 <div class="speaker_item">
                                                     <div class="item">
                                                         <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
@@ -1456,31 +1761,16 @@
                                                 13 Dec 2025
                                             </span>
                                             <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
                                         </div>
                                         <div class="bold_text mb-1">Lorem ipsum dolor sit.</div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-fee-receipt"></i>
-                                            Entry Fee: 
-                                            <span class="bold">£50</span>
-                                        </span>
                                         <span class="light_text">
                                             <i class="fi fi-rr-clock"></i>
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
                                         </span>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                            Session Format: 
-                                            <span class="bold">Online</span>
-                                        </span>
-                                        <div class="row mt-4">
-                                            <div class="col-md-4 pe-0">
-                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
-                                                    Details
-                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                                                </a>
-                                            </div>
-                                            <div class="col-md-8 text-end">
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
                                                 <div class="speaker_item">
                                                     <div class="item">
                                                         <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
@@ -1510,31 +1800,16 @@
                                                 13 Dec 2025
                                             </span>
                                             <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
                                         </div>
-                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet consectetur.</div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-fee-receipt"></i>
-                                            Entry Fee: 
-                                            <span class="bold">£50</span>
-                                        </span>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet.</div>
                                         <span class="light_text">
                                             <i class="fi fi-rr-clock"></i>
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
                                         </span>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                            Session Format: 
-                                            <span class="bold">Online</span>
-                                        </span>
-                                        <div class="row mt-4">
-                                            <div class="col-md-4 pe-0">
-                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
-                                                    Details
-                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                                                </a>
-                                            </div>
-                                            <div class="col-md-8 text-end">
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
                                                 <div class="speaker_item">
                                                     <div class="item">
                                                         <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
@@ -1564,31 +1839,16 @@
                                                 13 Dec 2025
                                             </span>
                                             <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
                                         </div>
-                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet consectetur.</div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-fee-receipt"></i>
-                                            Entry Fee: 
-                                            <span class="bold">£50</span>
-                                        </span>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
                                         <span class="light_text">
                                             <i class="fi fi-rr-clock"></i>
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
                                         </span>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                            Session Format: 
-                                            <span class="bold">Online</span>
-                                        </span>
-                                        <div class="row mt-4">
-                                            <div class="col-md-4 pe-0">
-                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
-                                                    Details
-                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                                                </a>
-                                            </div>
-                                            <div class="col-md-8 text-end">
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
                                                 <div class="speaker_item">
                                                     <div class="item">
                                                         <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
