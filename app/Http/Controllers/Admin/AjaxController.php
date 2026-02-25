@@ -203,6 +203,7 @@ class AjaxController extends Controller
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
                 'host_company_id' => $req->host_company_id,
+                'featured_status' => $req->featured_status,
                 'created_by'=> $user->id,
             ]);
 
@@ -393,6 +394,7 @@ class AjaxController extends Controller
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
                 'host_company_id' => $req->host_company_id,
+                'featured_status' => $req->featured_status,
             ]);
 
             // Update Languages

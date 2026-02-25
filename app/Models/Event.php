@@ -45,6 +45,7 @@ class Event extends Model
         'host_member_id',
         'host_company_id',
         'status',
+        'featured_status',
         'created_by',
     ];
 

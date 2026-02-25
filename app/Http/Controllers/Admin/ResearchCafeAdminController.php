@@ -50,6 +50,7 @@ class ResearchCafeAdminController extends Controller
 
         $latestEvent = (clone $baseQuery)
             ->where('create_type', 'event')
+            ->where('featured_status', 1)
             ->orderBy('created_at', 'desc')
             ->first();
 

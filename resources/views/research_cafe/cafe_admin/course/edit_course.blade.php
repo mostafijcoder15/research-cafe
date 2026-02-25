@@ -491,11 +491,11 @@
                                                 <label class="form-label" for="certificate_completion">Certificate of Completion</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_completion" value="1" {{ (old('certificate_completion', $editCourse->certificate_completion ?? '1') == 1) ? 'checked' : '' }}/>
+                                                        <input type="radio" name="certificate_completion" value="1" {{ (old('certificate_completion', $editCourse->certificate_completion) === 1) ? 'checked' : '' }}/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="certificate_completion" value="0" {{ (old('certificate_completion', $editCourse->certificate_completion ?? '1') == 0) ? 'checked' : '' }}/>
+                                                        <input type="radio" name="certificate_completion" value="0" {{ (old('certificate_completion', $editCourse->certificate_completion) === 0) ? 'checked' : '' }}/>
                                                         <span>No</span>
                                                     </label>
                                                 </div>
@@ -504,11 +504,11 @@
                                                 <label class="form-label" for="certificate_participation">Certificate of Participation</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="1" {{ (old('certificate_participation', $editCourse->certificate_participation ?? '1') == 1) ? 'checked' : '' }}/>
+                                                        <input type="radio" name="certificate_participation" value="1" {{ (old('certificate_participation', $editCourse->certificate_participation) === 1) ? 'checked' : '' }}/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="0" {{ (old('certificate_participation', $editCourse->certificate_participation ?? '1') == 0) ? 'checked' : '' }}/>
+                                                        <input type="radio" name="certificate_participation" value="0" {{ (old('certificate_participation', $editCourse->certificate_participation) === 0) ? 'checked' : '' }}/>
                                                         <span>No</span>
                                                     </label>
                                                 </div>
