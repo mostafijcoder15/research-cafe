@@ -808,7 +808,15 @@
             display: block;
         }
 
-
+        .verified-badge {
+            background-color: #28a745;
+            color: #fff;
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            float: right;
+        } 
 
       </style>
    </head>
@@ -927,7 +935,7 @@
                         </li>
                     </ul>
                 </div>
-                <form id="cafe_email_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
+                <form id="cafe_email_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
                         {{ csrf_field() }}
                     <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off">
                     <input type="hidden" class="current_level_1" name="current_level" value="">
@@ -955,7 +963,7 @@
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
-                        <span id="user_type_2"></span>
+                        <strong>I'm a <span id="user_type_2"></span> </strong>
                     </div>
                 </div>
 
@@ -967,7 +975,7 @@
                 </div> --}}
 
                 <p class="title_line">We’ve sent a 5-digit code to your above email. Please check your inbox or spam folder and enter it below.</p>
-                <form id="email_verification_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_verification_code_verify'])}}">
+                <form id="email_verification_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_verification_code_verify'])}}">
                     {{ csrf_field() }}
                     <div class="otp_box">
                         <input type="hidden" id="current_level_2" name="current_level" value="">
@@ -1013,10 +1021,10 @@
                     </div> --}}
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
-                        <span id="user_type_3"></span>
+                        <strong>I'm a <span id="user_type_3"></span> </strong> 
                     </div>
                 </div>
-                <form id="existing_email_address_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_email_existing_account'])}}">
+                <form id="existing_email_address_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_existing_account'])}}">
                     {{ csrf_field() }}
                     <div class="check_existing">
                         <p class="title_line">It looks like you already have an account with Research Admission. You can sign in using your existing account, or create a new account with a different email address.</p>
@@ -1063,11 +1071,12 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step"></span>
-                        <i class="fi fi-rr-check-circle"></i>
+                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                        <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
-                        <span id="user_type"></span>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
+                        <strong>I'm a <span id="user_type"></span> </strong> 
                     </div>
                 </div>
 
@@ -1076,7 +1085,7 @@
                 </div> --}}
 
                 <p class="title_line">Enter your password to access your account</p>
-                <form id="password_matching_check_form" method="POST" action="{{ route('ajax-post',['name'=>'verified_password_matching_form'])}}">
+                <form id="password_matching_check_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'verified_password_matching_form'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="current_level" name="current_level" value="">
                     <input type="hidden" id="request_email_hidden" name="email">
@@ -1105,16 +1114,17 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_4"></span>
-                        <i class="fi fi-rr-check-circle"></i>
+                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                        <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
-                        <span id="user_type_4"></span>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
+                        <strong>I'm a <span id="user_type_4"></span> </strong> 
                     </div>
                 </div> 
 
                 <p class="title_line">Set a password to finish your account setup. You will need it to access your account in the future.</p>
-                <form id="password_set_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_password_set'])}}">
+                <form id="password_set_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_password_set'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_4" name="email" value="">
                     <input type="hidden" id="current_level_4" name="current_level" value="">
@@ -1198,11 +1208,12 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_5"></span>
-                        <i class="fi fi-rr-check-circle"></i>
+                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                        <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
-                        <span id="user_type_5"></span>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
+                        <strong>I'm a <span id="user_type_5"></span> </strong>
                     </div>
                 </div>
 
@@ -1211,7 +1222,7 @@
                 </div> --}}
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
-                <form id="cafe_information_form" method="POST" action="{{ route('ajax-post',['name'=>'cafe_personal_information'])}}">
+                <form id="cafe_information_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_personal_information'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_5" name="email" value="">
                     <input type="hidden" id="request_pw_hidden_5" name="password" value="">
@@ -1281,11 +1292,12 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_6"></span>
-                        <i class="fi fi-rr-check-circle"></i>
+                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                        <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
-                        <span id="user_type_6"></span>
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
+                        <strong>I'm a <span id="user_type_6"></span> </strong>
                     </div>
                 </div>
 
@@ -1295,7 +1307,7 @@
                 </div> --}}
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
-                <form id="onboard_cafe_form" method="POST" action="{{ route('ajax-post',['name'=>'onboard_cafe_signup'])}}">
+                <form id="onboard_cafe_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'onboard_cafe_signup'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_6" name="email" value="">
                     <input type="hidden" id="request_pw_hidden_6" name="password" value="">
@@ -1319,11 +1331,11 @@
 
                     <select class="height_academic_level d-none" name="height_academic_level" id="academic_level">
                         <option selected disabled>Select your highest academic level</option>
-                        <option value="00">Below Undergraduate</option>
-                        <option value="01">Undergraduate</option>
-                        <option value="02">PostGraduate</option>
-                        <option value="04">PhD Student</option>
-                        <option value="03">PhD Candidate</option>
+                        <option value="00" class="hide_for_post_doc">Below Undergraduate</option>
+                        <option value="01" class="hide_for_post_doc">Undergraduate</option>
+                        <option value="02" class="hide_for_post_doc">PostGraduate</option>
+                        <option value="04" class="hide_for_post_doc">PhD Student</option>
+                        <option value="03" class="hide_for_post_doc">PhD Candidate</option>
                         <option value="05">Post PhD or Higher</option>
                     </select>
 
@@ -1333,6 +1345,8 @@
                         <option value="07">Bachelor</option>
                         <option value="08">Masters</option>
                         <option value="09">MPhil</option>  
+                        <option value="10" class="show_only_faculty">Post Doctoral</option>  
+                        <option value="05" class="show_only_faculty">Post PhD or Higher</option>  
                     </select>
 
                     <div class="col-md-12 mt-4 mb-3" id="joining_purpose_cafe">
@@ -1634,7 +1648,7 @@
                         $("#request_email_step_2").html(res.data.req_email);
 
                         var levelMap = {
-                            1: 'Student (Undergraduate/Graduate)',
+                            1: 'Student',
                             2: 'PhD Applicant',
                             3: 'PhD Student',
                             4: 'Postdoctoral Researcher',
@@ -1655,7 +1669,7 @@
                         $('#current_level_3').val(res.data.current_level);
                         
                         var levelMap = {
-                            1: 'Student (Undergraduate/Graduate)',
+                            1: 'Student',
                             2: 'PhD Applicant',
                             3: 'PhD Student',
                             4: 'Postdoctoral Researcher',
@@ -1681,7 +1695,7 @@
                     $("#request_email_hidden_4").val(res.data.req_email);
                     $('#current_level_4').val(res.data.current_level);
                     var levelMap = {
-                        1: 'Student (Undergraduate/Graduate)',
+                        1: 'Student',
                         2: 'PhD Applicant',
                         3: 'PhD Student',
                         4: 'Postdoctoral Researcher',
@@ -1706,7 +1720,7 @@
                     $("#request_pw_hidden_5").val(res.data.req_pw);
                     $('#current_level_5').val(res.data.current_level);
                     var levelMap = {
-                        1: 'Student (Undergraduate/Graduate)',
+                        1: 'Student',
                         2: 'PhD Applicant',
                         3: 'PhD Student',
                         4: 'Postdoctoral Researcher',
@@ -1730,7 +1744,7 @@
                         $('#request_email_step_v2').html(res.data.req_email);
                         $('#current_level').val(res.data.current_level); 
                         var levelMap = {
-                            1: 'Student (Undergraduate/Graduate)',
+                            1: 'Student',
                             2: 'PhD Applicant',
                             3: 'PhD Student',
                             4: 'Postdoctoral Researcher',
@@ -1748,7 +1762,7 @@
                         $("#request_email_step_2").html(res.data.req_email);
                         $('#current_level_2').val(res.data.current_level);
                         var levelMap = {
-                            1: 'Student (Undergraduate/Graduate)',
+                            1: 'Student',
                             2: 'PhD Applicant',
                             3: 'PhD Student',
                             4: 'Postdoctoral Researcher',
@@ -1780,7 +1794,7 @@
                         $('#current_location').val(res.data.current_location).trigger('change');
                         $('input[name="gender"][value="' + res.data.gender + '"]').prop('checked', true);
                         var levelMap = {
-                            1: 'Student (Undergraduate/Graduate)',
+                            1: 'Student',
                             2: 'PhD Applicant',
                             3: 'PhD Student',
                             4: 'Postdoctoral Researcher',
@@ -1797,7 +1811,7 @@
                         $("#request_email_hidden_3").val(res.data.req_email);
                         $('#current_level_3').val(res.data.current_level);
                         var levelMap = {
-                            1: 'Student (Undergraduate/Graduate)',
+                            1: 'Student',
                             2: 'PhD Applicant',
                             3: 'PhD Student',
                             4: 'Postdoctoral Researcher',
@@ -1834,7 +1848,7 @@
                     $('#gender_6').val(res.data.gender);
 
                     var levelMap = {
-                        1: 'Student (Undergraduate/Graduate)',
+                        1: 'Student',
                         2: 'PhD Applicant',
                         3: 'PhD Student',
                         4: 'Postdoctoral Researcher',
@@ -1853,14 +1867,17 @@
                         $("#advance_research_skill").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
                         $("#academic_level_2").removeClass('d-none'); 
-                        var academicSelect = $('#academic_level');
+                        $(".show_only_faculty").addClass('d-none');
+                        var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your current academic level');
                     }else if(res.data.current_level == 2){  // PhD Applicant
                         $("#PhD_Journey").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
-                        $("#academic_level").removeClass('d-none'); 
-                        var academicSelect = $('#academic_level');
+                        $("#academic_level_2").removeClass('d-none'); 
+                        $("#below_degree_hide_for_faculty").addClass('d-none');
+                        $(".show_only_faculty").addClass('d-none');
+                        var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
                     }else if(res.data.current_level == 3){ // PhD student)
@@ -1870,25 +1887,27 @@
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
                         $("#academic_level_2").removeClass('d-none'); 
+                        $("#below_degree_hide_for_faculty").addClass('d-none');
+                        $(".show_only_faculty").addClass('d-none');
                         var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level'); 
-                    }else if(res.data.current_level == 5){ // Academic
+                    }else if(res.data.current_level == 5){ // Academic Faculty
                         $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
                         $("#academic_level_2").removeClass('d-none');  
-                        $("#below_degree_hide_for_faculty").addClass('d-none');
-                        
+                        $("#below_degree_hide_for_faculty").addClass('d-none'); 
                     }else if(res.data.current_level == 4){ // Postdoctoral
                         $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
                         $("#advance_freelancing_work").removeClass('d-none');
                         $("#freelancing_work").addClass('d-none');
                         $("#career_growth").removeClass('d-none');
-                        $("#academic_level").removeClass('d-none'); 
+                        $("#academic_level").removeClass('d-none');
+                        $(".hide_for_post_doc").addClass('d-none'); 
                         var academicSelect = $('#academic_level');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
@@ -2080,6 +2099,7 @@
 
         $(".birth_date").flatpickr({
             dateFormat: 'd-m-Y',
+            maxDate: "today"
         });
 
 

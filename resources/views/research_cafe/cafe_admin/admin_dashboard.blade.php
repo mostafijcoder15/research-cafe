@@ -669,12 +669,7 @@
                     </div>
                     <div class="right">
                         <span class="main_line">Welcome to your Research Café community,
-                            @if(Auth::guard('researchcafe')->check())
-                                {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}
-                            @endif
-                            @if(Auth::guard('admin')->check())
-                                {{ Auth::guard('admin')->user()->name }}
-                            @endif
+                            {{ Auth::guard('admin')->user()->name }}
                             !
                         </span>
                         <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
@@ -819,7 +814,7 @@
                     <div class="white_box event_box">
                         <span class="simpl_bdg type_bdg">Event</span>
                         <div class="event_top">
-                            <div class="title"><a href="{{ url('/admin/event-details-new/'. $latestEvent->id) }}">{{ $latestEvent->title }}</a></div>
+                            <div class="title"><a href="{{ url('/admin/event/details/'. $latestEvent->id) }}">{{ $latestEvent->title }}</a></div>
                             {{-- <div class="left">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -935,16 +930,20 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="col_right_div">
-                                        <span class="icon_line d-block mb-1">
-                                            @if($latestEvent->certificate_completion == 1)
+                                        @php
+                                            $isCompletion = $latestEvent->certificate_completion == 1;
+                                            $isParticipation = $latestEvent->certificate_participation == 1;
+                                        @endphp
+                                        @if($isCompletion || $isParticipation)
+                                            <span class="icon_line d-block mb-1">
                                                 <i class="fi fi-rr-shield-trust me-1"></i>
-                                                {{ 'Certificate of Completion' }}
-                                            @endif
-                                            @if($latestEvent->certificate_participation == 1)
-                                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                                {{ 'Certificate of Participation' }}
-                                            @endif
-                                        </span>
+                                                @if($isCompletion)
+                                                    {{ 'Certificate of Completion' }}
+                                                @elseif($isParticipation)
+                                                    {{ 'Certificate of Participation' }}
+                                                @endif
+                                            </span>
+                                        @endif
                                         @if($latestEvent->level)
                                             <span class="icon_line d-block">
                                                 <i class="fi fi-rr-shield-trust me-1"></i>
@@ -1066,7 +1065,9 @@
                                         <i class="fi fi-rr-calendar-image"></i>
                                     </div> --}}
                                     <div class="right">
-                                        <div class="bold_text mb-1">{{ $event->title }}</div>
+                                        <div class="bold_text mb-1">
+                                           <a href="{{ url('/admin/event/details/'. $event->id) }}">{{ $event->title }}</a>
+                                        </div>
                                         <span class="light_text">
                                             <i class="fi fi-rr-calendar-clock"></i>
                                             {{ $event->start_date ?  date('d M Y', strtotime($event->start_date)) : ''}}
@@ -1086,38 +1087,41 @@
                             @endforeach
                         </div>
                         <div class="text-end mt-1">
-                            <a href="{{ url('admin/all-event') }}" type="button" class="text_btn">
-                                View More
-                                <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                            </a>
-                            {{-- <a href="{{ url('/all-event') }}" type="button" class="btn gen_btn">View More</a> --}}
+                            @if($upcomingEvents->count() > 3)
+                                <a href="{{ url('admin/all-event') }}" type="button" class="text_btn">
+                                    View More
+                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
             @endif
-            <div class="col-md-12 mt-4 research_course">
-                <div class="white_box">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-department"></i>
-                                Research Skill Development Courses
-                            </h6>
-                            <span class="light_text d-block mb-3 white_box_title_sub">Offered by academics and expert</span>
+
+            @if($courseContent->count() > 0)
+                <div class="col-md-12 mt-4 research_course">
+                    <div class="white_box">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-department"></i>
+                                    Research Skill Development Courses
+                                </h6>
+                                <span class="light_text d-block mb-3 white_box_title_sub">Offered by academics and expert</span>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                @if($courseContent->count() > 4)
+                                    <a href="{{ url('admin/all-course') }}" type="button" class="text_btn mb-3">
+                                        View More
+                                        <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                    </a>
+                                @endif
+                            </div>
                         </div>
-                        <div class="col-md-4 text-end">
-                            {{-- <a href="{{ url('/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a> --}}
-                            <a href="{{ url('admin/all-course') }}" type="button" class="text_btn mb-3">
-                                View More
-                                <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="row">
-                        @if($eventCourses->count() > 0)
-                            @foreach($eventCourses as $course)
+                        <div class="row">
+                            @foreach($courseContent->take(4) as $course)
                                 <div class="col-md-3">
-                                    <a href="javacript:void()">
+                                    <a href="{{ url('/admin/event/details/'. $course->id) }}">
                                         <div class="card_box">
                                             <div class="img_box mb-3">
                                                 <span class="simpl_bdg fees_bdg">
@@ -1132,14 +1136,28 @@
                                             @if($course->host_member_id || $course->host_company_id)
                                                 <div class="university_box">
                                                     <div class="left">
-                                                        <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                                        @if(!empty($course->host_member_id))
+                                                            <div class="icon">
+                                                                <i class="fi fi-rr-user"></i>
+                                                            </div>
+                                                        @elseif(!empty($course->host_company_id))
+                                                            <img
+                                                                src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}"
+                                                                class="img-fluid"
+                                                                alt="Company Logo"
+                                                            >
+                                                        @endif
                                                     </div>
                                                     <div class="right light_text">
                                                         <div class="light_text">Offered By</div>
+                                                        {{-- Member Name --}}
                                                         @if(!empty($course->host_member_id))
-                                                            {{ $course->hostMember->first_name ?? '' }} {{ $course->hostMember->last_name ?? '' }}
+                                                            {{ optional($course->hostMember)->first_name }}
+                                                            {{ optional($course->hostMember)->last_name }}
+
+                                                        {{-- Company Name --}}
                                                         @elseif(!empty($course->host_company_id))
-                                                            {{ $course->hostCompany->first_name ?? '' }} {{ $course->hostCompany->last_name ?? '' }}
+                                                            {{ optional($course->hostCompany)->name }}
                                                         @endif
                                                     </div>
                                                 </div>
@@ -1163,16 +1181,19 @@
                                                     </div>
                                                     @endif
                                                 </div>
-
-
-                                                <div class="bold_text">
                                                     @php
                                                         $start = \Carbon\Carbon::parse($course->start_date.' '.$course->start_time);
                                                         $end = \Carbon\Carbon::parse($course->end_date.' '.$course->end_time);
                                                         $now = \Carbon\Carbon::now();
-                                                    @endphp
 
-                                                    @if($now->greaterThan($end))
+                                                        $isOnline = $course->session_format == 'online';
+                                                        $isInPerson = $course->session_format == 'in_person';
+                                                        $isEnded = $now->greaterThan($end);
+                                                    @endphp
+                                                <div class="bold_text">
+                                                    {{-- Duration or Ended --}}
+                                                    @if($isEnded)
+                                                        <span class="mx-1">&bull;</span>
                                                         Event ended
                                                     @else
                                                         @php
@@ -1180,383 +1201,250 @@
                                                             $hours = intdiv($totalMinutes, 60);
                                                             $minutes = $totalMinutes % 60;
                                                         @endphp
-                                                        {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
+
+                                                        @if($hours > 0 || $minutes > 0)
+                                                            {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
+                                                        @endif
                                                     @endif
 
-                                                    @if($course->session_format == 'online')
+                                                    @if($isOnline || $isInPerson)
                                                         <span class="mx-1">&bull;</span>
-                                                        <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                                    @endif
-                                                    @if($course->session_format == 'in_person')
-                                                        <span class="mx-1">&bull;</span>
-                                                        <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="In Person"></i>
+                                                        @if($isOnline)
+                                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                                        @elseif($isInPerson)
+                                                            <i class="fi fi-rr-marker online_icon" data-tooltip="In Person"></i>
+                                                        @endif
                                                     @endif
 
-                                                    @if($course->registration_deadline)
+                                                    @php
+                                                        $daysRemaining = null;
+                                                    @endphp
+
+                                                    @if(!empty($course->registration_deadline))
                                                         @php
-                                                            $deadlineDateTime = $course->registration_deadline . ' ' . $course->registration_deadline_time;
+                                                            $deadlineDateTime = $course->registration_deadline . ' ' . ($course->registration_deadline_time ?? '23:59:59');
 
                                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                                             $now = \Carbon\Carbon::now();
 
-                                                            $daysRemaining  = $now->diffInDays($deadline, false);
+                                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
                                                         @endphp
-                                                        <span class="mx-1">&bull;</span>
-                                                        @if($deadline->isFuture())
-                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                        @elseif($deadline->isToday())
+
+                                                        @if($deadline->isPast())
+                                                            <span class="mx-1">&bull;</span>
+                                                            Registration closed
+                                                        @elseif($daysRemaining == 0)
+                                                            <span class="mx-1">&bull;</span>
                                                             Deadline is today
                                                         @else
-                                                            Registration closed
+                                                            <span class="mx-1">&bull;</span>
+                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                                         @endif
+
                                                     @endif
+
                                                 </div>
                                             </div>
                                         </div>
                                     </a>
                                 </div>
                             @endforeach
-                        @endif
-                        {{-- <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">Free</span>
-                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="university_box">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <div class="light_text">Offered By</div>
-                                            Boston University
-                                        </div>
-                                    </div>
-                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="my-3 date_time">
-                                            <div>
-                                                <i class="fi fi-rr-calendar-clock"></i>
-                                                13 Dec 2025, 4:45 PM
-                                            </div>
-                                            <div>
-                                                <i class="fi fi-rr-land-layer-location"></i>
-                                                Massachusetts, United States
-                                            </div>
-                                        </div>
-                                        <div class="bold_text">
-                                            2 Hours
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            12 days left
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
-                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="university_box">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <div class="light_text">Offered By</div>
-                                            Boston University
-                                        </div>
-                                    </div>
-                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="my-3 date_time">
-                                            <div>
-                                                <i class="fi fi-rr-calendar-clock"></i>
-                                                13 Dec 2025, 4:45 PM
-                                            </div>
-                                            <div>
-                                                <i class="fi fi-rr-land-layer-location"></i>
-                                                Massachusetts, United States
-                                            </div>
-                                        </div>
-                                        <div class="bold_text">
-                                            2 Hours
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            12 days left
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
-                                        <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="university_box">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <div class="light_text">Offered By</div>
-                                            Boston University
-                                        </div>
-                                    </div>
-                                    <div class="title mb-3 mt-3">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="my-3 date_time">
-                                            <div>
-                                                <i class="fi fi-rr-calendar-clock"></i>
-                                                13 Dec 2025, 4:45 PM
-                                            </div>
-                                            <div>
-                                                <i class="fi fi-rr-land-layer-location"></i>
-                                                Massachusetts, United States
-                                            </div>
-                                        </div>
-                                        <div class="bold_text">
-                                            2 Hours
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            12 days left
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div> --}}
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-12 mt-4 research_course workshop">
-                <div class="white_box">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-calendar-image"></i>
-                                Workshop
-                            </h6>
-                        </div>
-                        <div class="col-md-4 text-end">
-                            <a href="{{ url('/all-workshop') }}" type="button" class="text_btn mb-3">
-                                View More
-                                <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                            </a>
-                            {{-- <a href="{{ url('/all-workshop') }}" type="button" class="btn gen_btn mb-3">View More</a> --}}
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                {{-- <div class="card_box">
-                                    <div class="university_box mt-0">
-                                        <div class="left">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                        </div>
-                                        <div class="right light_text">
-                                            <span class="bold_text d-block">Host</span>
-                                            Boston University
-                                        </div>
-                                    </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
-                                    <div class="bottom">
-                                        <div class="bold_text">
-                                            Beginner
-                                            <span class="mx-1">&bull;</span>
-                                            <span class="simpl_bdg">Online</span>
-                                            <span class="mx-1">&bull;</span>
-                                            2 Hours
-                                        </div>
-                                        <div class="light_text mt-3">Session Speaker</div>
-                                        <div class="speaker">John Doe</div>
-                                        <div>Consultant</div>
-                                        <div>Nutinghum University</div>
-                                    </div>
-                                </div> --}}
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
-                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3 date_time">
-                                        <div>
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Dec 2025, 4:45 PM
-                                        </div>
-                                        <div>
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Massachusetts, United States
-                                        </div>
-                                    </div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="bold_text">
-                                            Beginner
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            2 Hours
-                                        </div>
-                                        <div class="workshop_by mt-3">
-                                            <div class="left">
-                                                <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
-                                            </div>
-                                            {{-- <div class="left icon">
-                                                <i class="fi fi-rr-user"></i>
-                                            </div> --}}
-                                            <div class="right light_text">
-                                                <div class="light_text">Workshop by</div>
-                                                <div class="speaker">Research Admission</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
-                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3 date_time">
-                                        <div>
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Dec 2025, 4:45 PM
-                                        </div>
-                                        <div>
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Massachusetts, United States
-                                        </div>
-                                    </div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="bold_text">
-                                            Beginner
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            2 Hours
-                                        </div>
-                                        <div class="workshop_by mt-3">
-                                            <div class="left icon">
-                                                <i class="fi fi-rr-user"></i>
-                                            </div>
-                                            <div class="right light_text">
-                                                <div class="light_text">Workshop by</div>
-                                                <div class="speaker">Research Admission</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">Free</span>
-                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3 date_time">
-                                        <div>
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Dec 2025, 4:45 PM
-                                        </div>
-                                        <div>
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Massachusetts, United States
-                                        </div>
-                                    </div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="bold_text">
-                                            Beginner
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            2 Hours
-                                        </div>
-                                        <div class="workshop_by mt-3">
-                                            <div class="left">
-                                                <img src="{{ asset('web/images/ra-square-logo-blue.png') }}" class="img-fluid" alt="Logo">
-                                            </div>
-                                            <div class="right light_text">
-                                                <div class="light_text">Workshop by</div>
-                                                <div class="speaker">Research Admission</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="card_box">
-                                    <div class="img_box mb-3">
-                                        <span class="simpl_bdg fees_bdg">£50</span>
-                                        <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                    <div class="mb-3 date_time">
-                                        <div>
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Dec 2025, 4:45 PM
-                                        </div>
-                                        <div>
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Massachusetts, United States
-                                        </div>
-                                    </div>
-                                    <span class="bold_text learn_line">What you will learn: </span>
-                                    <span>Lorem Ipsum, variations of passages, looked up one, Various versions</span>
-                                    <div class="bottom mt-2">
-                                        <div class="bold_text">
-                                            Beginner
-                                            <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-marker in_person_icon" data-tooltip="In Person"></i>
-                                            <span class="mx-1">&bull;</span>
-                                            2 Hours
-                                        </div>
-                                        <div class="workshop_by mt-3">
-                                            <div class="left icon">
-                                                <i class="fi fi-rr-user"></i>
-                                            </div>
-                                            <div class="right light_text">
-                                                <div class="light_text">Workshop by</div>
-                                                <div class="speaker">Research Admission</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
+            @endif
+            @if($workshopContent->count() > 0)
+                <div class="col-md-12 mt-4 research_course workshop">
+                    <div class="white_box">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-calendar-image"></i>
+                                    Workshop
+                                </h6>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                @if($workshopContent->count() > 4)
+                                    <a href="{{ url('admin/all-workshop') }}" type="button" class="text_btn mb-3">
+                                        View More
+                                        <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="row">
+                            @foreach($workshopContent->take(4) as $workshop)
+                                <div class="col-md-3">
+                                    <a href="{{ url('/admin/event/details/'. $workshop->id) }})">
+                                        {{-- <div class="card_box">
+                                            <div class="university_box mt-0">
+                                                <div class="left">
+                                                    <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                                </div>
+                                                <div class="right light_text">
+                                                    <span class="bold_text d-block">Host</span>
+                                                    Boston University
+                                                </div>
+                                            </div>
+                                            <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
+                                            <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
+                                            <div class="bottom">
+                                                <div class="bold_text">
+                                                    Beginner
+                                                    <span class="mx-1">&bull;</span>
+                                                    <span class="simpl_bdg">Online</span>
+                                                    <span class="mx-1">&bull;</span>
+                                                    2 Hours
+                                                </div>
+                                                <div class="light_text mt-3">Session Speaker</div>
+                                                <div class="speaker">John Doe</div>
+                                                <div>Consultant</div>
+                                                <div>Nutinghum University</div>
+                                            </div>
+                                        </div> --}}
+                                        <div class="card_box">
+                                            <div class="img_box mb-3">
+                                                <span class="simpl_bdg fees_bdg">
+                                                    @if($workshop->admission_currency && $workshop->admission_amount)
+                                                        {{ $workshop->admission_currency }} {{ $workshop->admission_amount }}
+                                                    @else
+                                                        Free
+                                                    @endif
+                                                </span>
+                                                <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="title">{{ $workshop->title }}</div>
+                                            <div class="mb-3 date_time">
+                                                <div>
+                                                    <i class="fi fi-rr-calendar-clock"></i>
+                                                    {{ $workshop->start_date ?  date('d M Y', strtotime($workshop->start_date)) : ''}},
+                                                    {{ utc_to_ltz($workshop->start_time, 'g:i A', local_tz($adminUser)) }}
+                                                </div>
+                                                @if($workshop->venue_city || $workshop->venue_country)
+                                                    <div>
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        {{ $workshop->venue_city }}, {{ $workshop->venue_country }}
+                                                    </div>
+                                                @endif
+                                            </div>
+                                                @if($workshop->learnings && $workshop->learnings->isNotEmpty())
+                                                    <span class="bold_text learn_line">What you will learn: </span>
+                                                    <span>{{ $workshop->learnings->pluck('learning')->implode(', ') }}</span>
+                                                @endif
+                                                <div class="bold_text">
+                                                    @if($workshop->level == 'beginner')
+                                                        Beginner
+                                                    @elseif($workshop->level == 'intermediate')
+                                                        Intermediate
+                                                    @elseif($workshop->level == 'advanced')
+                                                        Advanced
+                                                    @endif
+                                                    @php
+                                                        $start = \Carbon\Carbon::parse($workshop->start_date.' '.$workshop->start_time);
+                                                        $end = \Carbon\Carbon::parse($workshop->end_date.' '.$workshop->end_time);
+                                                        $now = \Carbon\Carbon::now();
+
+                                                        $isOnline = $workshop->session_format == 'online';
+                                                        $isInPerson = $workshop->session_format == 'in_person';
+                                                        $isEnded = $now->greaterThan($end);
+                                                    @endphp
+
+                                                    {{-- Duration or Ended --}}
+                                                    @if($isEnded)
+                                                        <span class="mx-1">&bull;</span>
+                                                        Workshop ended
+                                                    @else
+                                                        @php
+                                                            $totalMinutes = $start->diffInMinutes($end);
+                                                            $hours = intdiv($totalMinutes, 60);
+                                                            $minutes = $totalMinutes % 60;
+                                                        @endphp
+
+                                                        @if($hours > 0 || $minutes > 0)
+                                                            <span class="mx-1">&bull;</span>
+                                                            {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
+                                                        @endif
+                                                    @endif
+
+                                                    {{-- Session Format --}}
+                                                    @if($isOnline || $isInPerson)
+                                                        <span class="mx-1">&bull;</span>
+
+                                                        @if($isOnline)
+                                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                                        @elseif($isInPerson)
+                                                            <i class="fi fi-rr-marker online_icon" data-tooltip="In Person"></i>
+                                                        @endif
+                                                    @endif
+
+                                                    @php
+                                                        $daysRemaining = null;
+                                                    @endphp
+
+                                                    @if(!empty($workshop->registration_deadline))
+                                                        @php
+                                                            $deadlineDateTime = $workshop->registration_deadline . ' ' . ($workshop->registration_deadline_time ?? '23:59:59');
+
+                                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                                            $now = \Carbon\Carbon::now();
+
+                                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                                        @endphp
+
+                                                        @if($deadline->isPast())
+                                                            <span class="mx-1">&bull;</span>
+                                                            Registration closed
+                                                        @elseif($daysRemaining == 0)
+                                                            <span class="mx-1">&bull;</span>
+                                                            Deadline is today
+                                                        @else
+                                                            <span class="mx-1">&bull;</span>
+                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                                        @endif
+
+                                                    @endif
+
+                                                </div>
+                                                @if($workshop->host_member_id || $workshop->host_company_id)
+                                                    <div class="workshop_by mt-3">
+                                                        <div class="left">
+                                                            @if(!empty($workshop->host_member_id))
+                                                                <div class="icon">
+                                                                    <i class="fi fi-rr-user"></i>
+                                                                </div>
+                                                            @elseif(!empty($workshop->host_company_id))
+                                                                <img
+                                                                    src="{{ asset('web/images/ra-square-logo-blue.png') }}"
+                                                                    class="img-fluid"
+                                                                    alt="Company Logo"
+                                                                >
+                                                            @endif
+                                                        </div>
+                                                        <div class="right light_text">
+                                                            <div class="light_text">Workshop by</div>
+                                                            <div class="speaker">
+                                                                {{-- Member Name --}}
+                                                                @if(!empty($workshop->host_member_id))
+                                                                    {{ optional($workshop->hostMember)->first_name }}
+                                                                    {{ optional($workshop->hostMember)->last_name }}
+
+                                                                {{-- Company Name --}}
+                                                                @elseif(!empty($workshop->host_company_id))
+                                                                    {{ optional($workshop->hostCompany)->name }}
+                                                                @endif
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            @endif
             <div class="col-md-12 mt-4 split_part">
                 <div class="row">
                     <div class="col-md-4 admission_fair">

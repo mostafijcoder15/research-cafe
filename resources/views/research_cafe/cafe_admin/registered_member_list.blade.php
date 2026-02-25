@@ -39,11 +39,11 @@
                             <thead>
                                 <tr>
                                     <th class="text-center">SL</th>
-                                    <th>Member Name</th>
-                                    <th>Member Email</th>
-                                    <th>Membership Number</th>
+                                    <th>Member Name</th> 
+                                    {{-- <th>Membership Number</th> --}}
                                     <th>University Name</th>
                                     <th>User Type</th>
+                                    <th>Member Email</th>
                                     <th class="text-center">Moderator</th>
                                     <th class="text-center">Action</th>
                                 </tr>
@@ -57,42 +57,34 @@
                                                 <div class="img_content">
                                                     <div class="left">
                                                        @if(cn($row,'natinality'))
-                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" alt="">
+                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
                                                         @endif
                                                     </div>
                                                     <div class="right">
-                                                        <span class="bold_text">{{$row->first_name }} {{$row->last_name }}</span>
-                                                        <br>
+                                                        <span class="bold_text">{{$row->first_name }} {{$row->last_name }}</span> 
                                                         {{-- <span class="simpl_bdg consultant_bdg">Consultant</span> --}}
+                                                        @if($row->membership_number) 
+                                                            <br>
+                                                            <span class="bold_text" data-tooltip="Membership Number">{{$row->membership_number}}</span>
+                                                        @endif
                                                     </div>
                                                 </div>
-                                            </td>
-                                            <td>
-                                                <span>{{$row->email }}</span>
-                                                @if($row->last_logged_at)
-                                                    <span class="light_text d-block">Last Login : {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}</span>
-                                                @endif
-                                                
-                                                @if($row->presentLocation)
-                                                    <span class="light_text d-block">From : {{cn($row,'presentLocation.name','')}}</span>
-                                                @endif
-                                            </td>
-                                            <td>
-                                                @if($row->membership_number) 
-                                                    <span class="bold_text" data-tooltip="Membership Number">{{$row->membership_number}}</span>
-                                                @endif
-                                                 
-                                            </td>
+                                            </td>  
+                                            {{-- <td> </td> --}}
                                             <td>
                                                 <div class="img_content">
                                                     <div class="left"> 
                                                         @if(cn($row,'instituteCountry'))
-                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.onerror=null;this.src='web/images/default.png';">
+                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
                                                         @endif
                                                     </div>
                                                     <div class="right">
                                                         @if($row->university)
                                                             <span class="bold_text">{{$row->university}}</span>
+                                                        @endif
+                                                        @if(cn($row,'instituteCountry.name',''))
+                                                          <br>
+                                                          {{ cn($row,'instituteCountry.name','')}} 
                                                         @endif
                                                     </div>
                                                 </div>
@@ -110,38 +102,44 @@
                                                 @endphp
 
                                                 {{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}
-                                                 
+                                                <br> 
+                                                <span data-tooltip="Registered On">
+                                                    {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y')}}
+                                                </span> 
+                                            </td>
+                                            <td>
+                                                <span>{{$row->email }}</span>
+                                                @if($row->last_logged_at)
+                                                <br>
+                                                    <span class="light_text d-block" data-tooltip="Last Login">  
+                                                        {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}
+                                                    </span> 
+                                                @endif
+                                                
+                                                {{-- @if($row->presentLocation)
+                                                    <span class="light_text d-block">From : {{cn($row,'presentLocation.name','')}}</span>
+                                                @endif --}}
                                             </td>
                                             <td class="text-center">
-                                                <span class="simpl_bdg green_bdg">Yes</span>
+                                                <span class="simpl_bdg red_bdg">No</span>
                                             </td>
                                             <td class="text-center">
-                                                {{-- <div class="action_btn mx-auto" data-tooltip="View Profile">
-                                                    <a href="{{ route('admin-cafe-member-profile', $row->id) }}">
-                                                        <i class="fi fi-rr-eye"></i>
-                                                    </a>
 
-                                                </div>
-                                                <div class="action_btn mx-auto"  data-tooltip="Delete">
-                                                    <a class="delete_member" data-id="{{$row->id}}">
-                                                        <i class="fi fi-rr-trash"></i>
-                                                    </a>
-                                                </div> --}}
                                                 <div class="dropdown action_btn custom_drop mx-auto">
-                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="workshop.prworkshopDefault();" data-tooltip="More">
                                                         <i class="fi fi-rr-menu-dots-vertical"></i>
                                                     </a>
                                                     <ul class="dropdown-menu">
-                                                        <li><a  href="{{ route('admin.cafe-member-profile', $row->id) }}" class="dropdown-item">View</a></li>
-                                                        <li><a class="dropdown-item delete_reg_member" data-id="{{$row->id}}">Delete</a></li>
+                                                        <li><a href="{{ route('admin.cafe-member-profile', $row->id) }}" class="dropdown-item">View</a></li>
+                                                        <li><a class="dropdown-item delete_member" data-id="{{$row->id}}">Delete</a></li>
                                                     </ul>
-                                                </div>
+                                                </div> 
                                             </td>
                                         </tr> 
                                     @endforeach
-                                    @else
+                                @else
                                     <tr>
-                                        <td colspan="8" class="text-center text-danger">No data found!</td>
+                                        <td colspan="7" class="text-center text-danger">No data found!</td>
                                     </tr>
                                 @endif
                             </tbody>
@@ -150,8 +148,7 @@
                             {{ $registeredMemberList->appends(request()->all())->links() }}
                         </div>
                     </div>
-                </div>
-                {{-- <div class="no_info_box">No information available</div> --}}
+                </div> 
             </div>
         </div>
     </div>
@@ -168,7 +165,7 @@
  <script>
     $(function(){ 
 
-        $(document).on('click', '.delete_reg_member', function () {
+        $(document).on('click', '.delete_member', function () {
             let id = $(this).data('id');
             $('#delete_id').val(id);
 
@@ -183,18 +180,22 @@
                 cancelButtonText: "Cancel"
             }, function (isConfirm) {
                 if (isConfirm) {
-                    $('#deleteForm').submit(); // ✅ normal Laravel delete
+                    $('#deleteForm').submit(); 
                 }
             });
         });
 
         
-        // $('.delete_reg_member').on('click', function(){
+        // $('.delete_member').on('click', function(e){
+        //     e.preventDefault();
         //     var id = $(this).attr("data-id");
         //     var form_data={
         //         _token: "{{ csrf_token() }}",
         //         delete_id: id,
         //     }
+
+        //     var url = "{{ route('ajax-post', ['name'=>'delete_reg_member']) }}"; 
+        //     // var url = "{{ url('delete_reg_member_open') }}"; 
         //     swal({
         //         title: "Are you sure?",
         //         text: "You will not be able to recover this data!",
@@ -206,7 +207,7 @@
         //         cancelButtonText: "No, cancel!", 
         //     }, function(isConfirm){ 
         //         if(isConfirm){
-        //             $.post("{{ route('admin.ajax-post', ['name'=>'delete_reg_member']) }}",form_data
+        //             $.post(url ,form_data
         //             ).done(function(res){ 
         //                 pop_up_msg(res.msg);
         //                 window.location.reload(); 

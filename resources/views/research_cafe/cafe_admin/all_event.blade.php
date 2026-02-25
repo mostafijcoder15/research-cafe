@@ -180,263 +180,158 @@
                     All Events
                 </h6>
                 <div class="event_list">
+                    @if($allEvents->count() > 0)
+                        @foreach($allEvents as $event)
+                            <div class="event_box">
+                                @if($event->host_member_id || $event->host_company_id)
+                                    <div class="uni_box">
+                                        <div class="left">
+                                            <div class="inner">
+                                                <div class="left_inner">
+                                                    {{-- <img class="img-responsive listFlag" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo"> --}}
+                                                    @if(!empty($event->host_member_id))
+                                                        <div class="icon">
+                                                            <i class="fi fi-rr-user"></i>
+                                                        </div> 
+                                                    @elseif(!empty($event->host_company_id))
+                                                        <img 
+                                                            src="{{ asset('web/images/ra-square-logo-blue.png') }}"
+                                                            class="img-responsive listFlag"
+                                                            alt="Company Logo" 
+                                                        >
+                                                    @endif
+                                                </div>
+                                                <div class="right_inner"> 
+                                                    <span class="bold_text">
+                                                        @if(!empty($event->host_member_id))
+                                                            {{ optional($event->hostMember)->first_name }}
+                                                            {{ optional($event->hostMember)->last_name }}
 
-                    <div class="event_box">
-                        <div class="uni_box">
-                            <div class="left">
-                                <div class="inner">
-                                    <div class="left_inner">
-                                        <img class="img-responsive listFlag" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                                                        {{-- Company Name --}}
+                                                        @elseif(!empty($event->host_company_id))
+                                                            {{ optional($event->hostCompany)->name }}
+                                                        @endif
+                                                    </span>
+                                                    <br>
+                                                    Offered By
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="right">
+                                            {{-- <div class="uni_logo">
+                                                <img class="img-fluid" data-tooltip="er" src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" >
+                                            </div> --}}
+                                        </div>
                                     </div>
-                                    <div class="right_inner">
-                                        <span class="bold_text">Research Admission</span>
-                                        <br>
-                                        Offered By
+                                @endif
+                                <div class="flex_box project_part">
+                                    <div class="left">
+                                        
                                     </div>
-                                </div>
-                            </div>
-                            <div class="right">
-                                {{-- <div class="uni_logo">
-                                    <img class="img-fluid" data-tooltip="er" src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" >
-                                </div> --}}
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <span class="bold_text d-block mb-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</span>
-                                <span class="super_part me-2" data-tooltip="Professor, University of Nottingham, United Kingdom">
-                                    <i class="fi fi-rr-employee-man-alt"></i>
-                                    Jemi Anderson
-                                </span>
-                                <span class="super_part" data-tooltip="Consultant, Aston University, United Kingdom">
-                                    <i class="fi fi-rr-employee-man-alt"></i>
-                                    John Doe
-                                </span>
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Date - </span>
-                                        13 Dec 2025
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Time - </span>
-                                        4:45 PM
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Session Format - </span>
-                                        Online
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Admission Fees - </span>
-                                        £50
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <span class="bold_text">Deadline - </span>
-                                        25 Dec 2025
-                                        <span class="text-muted mx-1">&bull;</span>
-                                        <span class="deadline text-warning">
-                                            <i class="fi fi-rr-triangle-warning"></i>
-                                            <span>10 Days left</span>
+                                    <div class="right">
+                                        <span class="bold_text d-block mb-1">
+                                            {{ $event->title }} 
+                                        </span>
+                                        <span class="super_part me-2" data-tooltip="Professor, University of Nottingham, United Kingdom">
+                                            <i class="fi fi-rr-employee-man-alt"></i>
+                                            Jemi Anderson
+                                        </span>
+                                        <span class="super_part" data-tooltip="Consultant, Aston University, United Kingdom">
+                                            <i class="fi fi-rr-employee-man-alt"></i>
+                                            John Doe
                                         </span>
                                     </div>
-                                    <div class="col-md-6 text-end">
-                                        <a href="{{ url('/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
-                                            Details
-                                        </a>
+                                </div>
+                                <div class="flex_box project_part">
+                                    <div class="left">
+                                        
+                                    </div>
+                                    <div class="right">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <span class="text-muted">Date - </span>
+                                                {{ $event->start_date ?  date('d M Y', strtotime($event->start_date)) : ''}}
+                                            </div>
+                                            <div class="col-md-3">
+                                                @if($event->start_time && $event->end_time)
+                                                    <span class="text-muted">Time - </span>
+                                                    {{ utc_to_ltz($event->start_time, 'g:i A', local_tz($adminUser)) }} - {{ utc_to_ltz($event->end_time, 'g:i A', local_tz($adminUser)) }}
+                                                @endif
+                                            </div>
+                                            <div class="col-md-3">
+                                                @php 
+                                                    $isOnline = $event->session_format == 'online';
+                                                    $isInPerson = $event->session_format == 'in_person'; 
+                                                @endphp
+                                                @if($isOnline || $isInPerson)
+                                                    <span class="text-muted">Session Format - </span>
+                                                    @if($isOnline)
+                                                        Online
+                                                    @elseif($isInPerson)
+                                                        In Person
+                                                    @endif
+                                                @endif
+                                            </div>
+                                            <div class="col-md-3">
+                                                <span class="text-muted">Admission Fees - </span>
+                                                @if($event->admission_currency && $event->admission_amount)
+                                                    {{ $event->admission_currency }} {{ $event->admission_amount }}
+                                                @else
+                                                    Free
+                                                @endif
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div> 
-                    <div class="event_box">
-                        <div class="uni_box">
-                            <div class="left">
-                                <div class="inner">
-                                    <div class="left_inner">
-                                        <img class="img-responsive listFlag" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                                <div class="flex_box project_part">
+                                    <div class="left">
+                                        
                                     </div>
-                                    <div class="right_inner">
-                                        <span class="bold_text">Research Admission</span>
-                                        <br>
-                                        Offered By
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="right">
-                                {{-- <div class="uni_logo">
-                                    <img class="img-fluid" data-tooltip="er" src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" >
-                                </div> --}}
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <span class="bold_text d-block mb-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</span>
-                                <span class="super_part me-2" data-tooltip="Professor, University of Nottingham, United Kingdom">
-                                    <i class="fi fi-rr-employee-man-alt"></i>
-                                    Jemi Anderson
-                                </span>
-                                <span class="super_part" data-tooltip="Consultant, Aston University, United Kingdom">
-                                    <i class="fi fi-rr-employee-man-alt"></i>
-                                    John Doe
-                                </span>
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Date - </span>
-                                        13 Dec 2025
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Time - </span>
-                                        4:45 PM
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Session Format - </span>
-                                        Online
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Admission Fees - </span>
-                                        £50
+                                    <div class="right">
+                                        <div class="row">
+                                            @php 
+                                                $now = \Carbon\Carbon::now(); 
+                                                $deadlineDateTime = $event->registration_deadline . ' ' . $event->registration_deadline_time; 
+                                                $deadline  = \Carbon\Carbon::parse($deadlineDateTime); 
+                                                $daysRemaining  = $now->diffInDays($deadline, false);  
+                                            @endphp
+                                            <div class="col-md-6">
+                                                @if($event->registration_deadline_time)
+                                                    <span class="bold_text">Deadline - </span>
+                                                    {{ $event->registration_deadline ?  date('d M Y', strtotime($event->registration_deadline)) : ''}}
+                                                @endif
+                                                @if($deadline->isFuture()) 
+                                                    <span class="text-muted mx-1">&bull;</span>
+                                                    <span class="deadline text-warning">
+                                                        <i class="fi fi-rr-triangle-warning"></i>
+                                                        {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                                    </span>
+                                                    
+                                                @elseif($deadline->isToday())
+                                                    <span class="text-muted mx-1">&bull;</span>
+                                                    <span class="deadline text-warning">
+                                                        <i class="fi fi-rr-triangle-warning"></i>
+                                                        Deadline is today 
+                                                    </span>
+                                                @else
+                                                    <span class="text-muted mx-1">&bull;</span>
+                                                    <span class="deadline text-warning">
+                                                        <i class="fi fi-rr-triangle-warning"></i>
+                                                        Closed 
+                                                    </span>
+                                                @endif  
+                                            </div>
+                                            <div class="col-md-6 text-end">
+                                                <a href="{{ url('/admin/event/details/'. $event->id) }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
+                                                    Details
+                                                </a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <span class="bold_text">Deadline - </span>
-                                        25 Dec 2025
-                                        <span class="text-muted mx-1">&bull;</span>
-                                        <span class="deadline text-warning">
-                                            <i class="fi fi-rr-triangle-warning"></i>
-                                            <span>10 Days left</span>
-                                        </span>
-                                    </div>
-                                    <div class="col-md-6 text-end">
-                                        <a href="{{ url('/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
-                                            Details
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> 
-                    <div class="event_box">
-                        <div class="uni_box">
-                            <div class="left">
-                                <div class="inner">
-                                    <div class="left_inner">
-                                        <img class="img-responsive listFlag" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
-                                    </div>
-                                    <div class="right_inner">
-                                        <span class="bold_text">Research Admission</span>
-                                        <br>
-                                        Offered By
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="right">
-                                {{-- <div class="uni_logo">
-                                    <img class="img-fluid" data-tooltip="er" src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" >
-                                </div> --}}
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <span class="bold_text d-block mb-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam odit enim ipsum, quae quibusdam fugiat.</span>
-                                <span class="super_part me-2" data-tooltip="Professor, University of Nottingham, United Kingdom">
-                                    <i class="fi fi-rr-employee-man-alt"></i>
-                                    Jemi Anderson
-                                </span>
-                                <span class="super_part" data-tooltip="Consultant, Aston University, United Kingdom">
-                                    <i class="fi fi-rr-employee-man-alt"></i>
-                                    John Doe
-                                </span>
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Date - </span>
-                                        13 Dec 2025
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Time - </span>
-                                        4:45 PM
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Session Format - </span>
-                                        In-Person
-                                    </div>
-                                    <div class="col-md-3">
-                                        <span class="text-muted">Admission Fees - </span>
-                                        £50
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex_box project_part">
-                            <div class="left">
-                                
-                            </div>
-                            <div class="right">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <span class="bold_text">Deadline - </span>
-                                        25 Dec 2025
-                                        <span class="text-muted mx-1">&bull;</span>
-                                        <span class="deadline text-warning">
-                                            <i class="fi fi-rr-triangle-warning"></i>
-                                            <span>10 Days left</span>
-                                        </span>
-                                    </div>
-                                    <div class="col-md-6 text-end">
-                                        <a href="{{ url('/event-details-new') }}" target="_blank()" class="btn gen_btn_sm gray ms-2">
-                                            Details
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> 
-
+                            </div> 
+                        @endforeach
+                    @endif 
                     {{-- <div class="flex_item">
                         <div class="left">
                             <i class="fi fi-rr-calendar-image"></i>

@@ -2,18 +2,132 @@
 @push('title') Dashboard @endpush
 @push('css')
 <style>
+    .tob_banner{
+        display: flex;
+        width: 100%;
+        gap: 2rem;
+        padding: 1.5rem;
+        border-radius: .375rem;
+        background: #413c6d;
+        position: relative;
+    }
+    .tob_banner .left{
+        width: calc(100% - 26rem);
+    }
+    .tob_banner .right{
+        width: 26rem;
+        align-self: end;
+    }
+    .tob_banner .left .title{
+        font-size: 1.15rem;
+        line-height: 1.5;
+        font-weight: 600;
+        margin-bottom: .75rem;
+        color: #e3e0e0;
+    }
+    .tob_banner .left .title span{
+        color: #e55d0d;
+    }
+    .tob_banner .left p{
+        font-size: .85rem;
+        color: #b1b1b1;
+    }
+    .tob_banner .right .counter{
+        display: flex;
+        gap: 1rem;
+        width: fit-content;
+        margin-left: auto;
+    }
+    .tob_banner .right .counter .item{
+        background: #4f4a7ed9;
+        border-radius: .375rem;
+        padding: .75rem;
+        color: #b1b1b1;
+        text-transform: uppercase;
+        font-size: .75rem;
+        text-align: center;
+        font-weight: 400;
+        letter-spacing: .1px;
+        border: 1px solid #635e8f;
+        z-index: 2;
+    }
+    .tob_banner .right .counter .item .bold{
+        font-weight: 600;
+        font-size: 1rem;
+        color: #f5f4f4;
+    }
+    .tob_banner .shade_round1 {
+        position: absolute;
+        width: 410px;
+        height: 190px;
+        top: -17%;
+        right: -60px;
+        transform: translateY(-50%);
+        background: radial-gradient(
+                                        circle,
+                                        rgba(255, 255, 255, 0.95) 0%,
+                                        rgba(255, 255, 255, 0.2) 0%,
+                                        rgba(255, 255, 255, 0.05) 70%,
+                                        transparent 100%
+                                        );
+        border-radius: 50%;
+        z-index: 1;
+    }
+    .tob_banner .shade_round2 {
+        position: absolute;
+        width: 285px;
+        height: 130px;
+        top: 110%;
+        right: -111px;
+        transform: translateY(-50%);
+        background: radial-gradient(circle, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 10%) 160%, transparent);
+        border-radius: 50%;
+        z-index: 1;
+    }
+    .tob_banner .left .title .fi-rr-hand-wave {
+        display: inline-block;
+        transform-origin: 70% 70%;
+        animation: wave-hand 1.6s infinite;
+        font-size: 1.5rem;
+        color: #e79b65;
+        top: .35rem;
+        position: relative;
+        margin-left: .5rem;
+    }
+    @keyframes wave-hand {
+        0% { transform: rotate(0deg); }
+        10% { transform: rotate(14deg); }
+        20% { transform: rotate(-8deg); }
+        30% { transform: rotate(14deg); }
+        40% { transform: rotate(-4deg); }
+        50% { transform: rotate(10deg); }
+        60% { transform: rotate(0deg); }
+        100% { transform: rotate(0deg); }
+    }
+
     .white_box.top_flex_menu_box{
-        padding: .95rem 1.15rem;
+        background: transparent;
+        padding: 0;
+    }
+    .white_box.top_flex_menu_box .row {
+        margin-right: -6px;
+        margin-left: -6px;
+    }
+
+    .white_box.top_flex_menu_box .row > [class*="col-"] {
+        padding-right: 6px;
+        padding-left: 6px;
     }
     /* .white_box.top_flex_menu_box .col-md-3{
         padding: 0 0.15rem;
     } */
     .top_flex_menu {
+        padding: .75rem;
+        border: 1px solid #afaad66b;
+        border-radius: .375rem;
+        background: #fff;
         display: flex;
-        width: 100%;
-        gap: .35rem;
-        padding: .5rem;
-        border: 1px solid #afaad62e;
+        gap: .75rem;
     }
     .top_flex_menu .left {
         width: 2.05rem;
@@ -24,7 +138,6 @@
         font-size: .9rem;
         letter-spacing: .25px;
         font-weight: 600;
-        color: #50519e;
     }
     .top_flex_menu .left .fi {
         background: #ddd2db;
@@ -34,6 +147,53 @@
         align-items: center;
         display: flex;
         color: #50519e;
+        border-radius: .375rem;
+    }
+    .top_flex_menu.ask_question .left .fi {
+        background: #afaad626;
+    }
+    .top_flex_menu.book_service .left .fi {
+        background: #e6f7f5;
+        color: #2d9da5;
+    }
+    .top_flex_menu.consult_mentor .left .fi {
+        background: #afaad626;
+        color: #7c6fcd;
+    }
+    .top_flex_menu.consult_peer .left .fi {
+        background: #fef3c7;
+        color: #db7d12;
+    }
+    .top_flex_menu.ask_question .right .title_line{
+        color: #50519e;
+    }
+    .top_flex_menu.book_service .right .title_line{
+        color: #2d9da5;
+    }
+    .top_flex_menu.consult_mentor .right .title_line{
+        color: #7c6fcd;
+    }
+    .top_flex_menu.consult_peer .right .title_line{
+        color: #db7d12;
+    }
+    .top_flex_menu.ask_question .right .simpl_bdg {
+        background: #afaad626;
+        color: #50519e;
+    }
+    .top_flex_menu.book_service .right .simpl_bdg {
+        background: #e6f7f5;
+        color: #2d9da5;
+    }
+    .top_flex_menu.consult_mentor .right .simpl_bdg {
+        background: #afaad626;
+        color: #7c6fcd;
+    }
+    .top_flex_menu.consult_peer .right .simpl_bdg {
+        background: #fef3c7;
+        color: #db7d12;
+    }
+    .top_flex_menu .right .simpl_bdg {
+        margin-top: .25rem;
     }
     .top_flex_menu .right .sub_line {
         display: block;
@@ -41,16 +201,231 @@
         font-weight: 300;
         color: #5e6266;
     }
-    .top_flex_menu:hover{
-        background: #ddd2db;
+    .top_flex_menu.ask_question:hover{
+        border-color: #50519e;
+        border-width: 1px;
+        border-top-width: 4px;
+    }
+    .top_flex_menu.book_service:hover{
+        border-color: #2d9da5;
+        border-width: 1px;
+        border-top-width: 4px;
+    }
+    .top_flex_menu.consult_mentor:hover{
+        border-color: #7c6fcd;
+        border-width: 1px;
+        border-top-width: 4px;
+    }
+    .top_flex_menu.consult_peer:hover{
+        border-color: #db7d12;
+        border-width: 1px;
+        border-top-width: 4px;
     }
     .top_flex_menu:hover .right{
         color: #f57629;
     }
-    .top_flex_menu:hover .left .fi {
-        background: #f57629;
+    .top_flex_menu.ask_question:hover .left .fi {
+        background: #50519e;
         color: #fff;
     }
+    .top_flex_menu.book_service:hover .left .fi {
+        background: #2d9da5;
+        color: #fff;
+    }
+    .top_flex_menu.consult_mentor:hover .left .fi {
+        background: #7c6fcd;
+        color: #fff;
+    }
+    .top_flex_menu.consult_peer:hover .left .fi {
+        background: #db7d12;
+        color: #fff;
+    }
+
+    .featured_event .top_bar{
+        padding: 1rem;
+        border-top-left-radius: 0.75rem;
+        border-top-right-radius: .75rem;
+        background-image: linear-gradient(to right, #413c6d 65%, #af61af);
+    }
+    .featured_event .top_bar .featured_bdg{
+        font-weight: 600;
+        background: transparent;
+        border: 1px solid #aaadb1cf;
+        padding: .25rem .75rem;
+        text-transform: uppercase;
+        color: #e3e0e0;
+        border-radius: 1.25rem;
+    }
+    .featured_event .top_bar .featured_bdg .dot{
+        background: #2eca8b;
+        width: .5rem;
+        height: .5rem;
+        display: inline-flex;
+        border-radius: 50%;
+        top: 0.3rem;
+        position: relative;
+        margin-right: .25rem;
+    }
+    .featured_event .event_body{
+        background: #fff;
+    }
+    .featured_event .event_body .box{
+        padding: 1rem;
+    }
+    .featured_event .event_body .bor_right{
+        border-right: 1px solid #afaad652;
+    }
+    .featured_event .event_body .box .title{
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        line-height: 1.25;
+    }
+    .featured_event .event_body .box .flex_item{
+        padding: 0;
+        border: none;
+    }
+    .featured_event .event_body .box .flex_item:hover{
+        background: none;
+    }
+    .featured_event .light_text{
+        font-weight: 300;
+        text-transform: uppercase;
+        font-size: .8rem;
+    }
+    .featured_event .event_body .box .flex_item .right .bold_text{
+        color: initial;
+    }
+    .featured_event .event_body .box .bottom{
+        border-top: 1px solid #afaad652;
+        padding-top: .5rem;
+        margin-top: 1rem;
+    }
+    .featured_event .event_body .box .bottom .items .simpl_bdg {
+        margin: 0 .5rem .5rem 0;
+    }
+    .featured_event .event_body .box .bottom .reg_close_line {
+        color: brown;
+    }
+    .featured_event .event_body .box .bottom .reg_close_line .fi {
+        top: .1rem;
+        position: relative;
+        margin-right: .25rem;
+    }
+    .featured_event .event_body .box .bottom .reg_close_line span {
+        font-weight: 600;
+    }
+    .featured_event .event_body .box .tick_box {
+        display: flex;
+        width: 100%;
+        gap: .25rem;
+    }
+    .featured_event .event_body .box .tick_box .left {
+        width: 2rem;
+    }
+    .featured_event .event_body .box .tick_box .right {
+        width: calc(100% - 2rem);
+    }
+    .featured_event .event_body .box .tick_box .left .fi {
+        font-size: .75rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 26px;
+        color: #585757;
+        display: block;
+        margin-top: 0.25rem;
+        background: #f3f2f9;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item .right .light_text {
+        text-transform: none !important;
+        font-size: .85rem;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item .right .uni_name {
+        font-weight: 300;
+        font-size: .85rem;
+        color: #50519e;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item .left {
+        background: #ddd2db;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 2rem;
+        font-size: .8rem;
+        font-weight: 400;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item {
+        border-bottom: 1px solid #afaad652;
+        padding: .75rem 0;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item:nth-child(2) {
+        padding-top: 0;
+    }
+    .featured_event .event_body .box.speaker_box .flex_item:last-child {
+        border-bottom: none;
+    }
+    .featured_event .footer_bar {
+        background: #fff;
+        padding: .5rem 1rem 1rem;
+        border-bottom-left-radius: 0.75rem;
+        border-bottom-right-radius: .75rem;
+        border-top: 1px solid #afaad652;
+    }
+    .featured_event .footer_bar .col-md-8 {
+        align-self: center;
+    }
+    .featured_event .footer_bar .flex_item .right .bold_text {
+        color: initial;
+    }
+    .featured_event .footer_bar .flex_item {
+        padding: 0;
+        border: none;
+    }
+    .featured_event .footer_bar .flex_item:hover {
+        background: none;
+    }
+    .featured_event .footer_bar .flex_item .left .host_logo {
+        background: #afaad626;
+        width: 2.05rem;
+        height: 2.05rem;
+        padding: .1rem;
+        border: 1px solid #afaad62e;
+        border-radius: .375rem;
+        align-content: center;
+        margin-top: 0.25rem;
+    }
+    .featured_event .footer_bar .flex_item .left .host_logo img {
+        border-radius: .375rem;
+    }
+    .featured_event .footer_bar .simpl_bdg .fi {
+        top: .1rem;
+        position: relative;
+        margin-right: .25rem;
+        font-size: .7rem;
+    }
+    .featured_event .footer_bar .simpl_bdg.seat_left {
+        background: #f9dfc0c7;
+        color: #6a5131;
+    }
+    .featured_event .footer_bar .fees {
+        display: inline-block;
+        line-height: 1;
+        top: .5rem;
+        position: relative;
+        margin-right: 1rem;
+    }
+    .featured_event .footer_bar .fees .light_text {
+        text-transform: none;
+    }
+    .featured_event .footer_bar .fees .amount {
+        font-size: large;
+        font-family: ui-serif;
+        font-weight: 600;
+    }
+
     .event_box .event_top .title{
         font-size: .95rem;
         font-weight: 600;
@@ -152,9 +527,12 @@
         right: 1.5rem;
     }
     .event_list{
-        height: 12.75rem;
+        /* height: 12.75rem; */
+        display: flex;
+        flex-flow: nowrap;
+        gap: 1.5rem;
     }
-    .event_list .flex_item {
+    /* .event_list .flex_item {
         border: none;
         border-bottom: 1px solid #afaad62e;
         padding: .75rem 0;
@@ -165,13 +543,22 @@
     .event_list .flex_item:last-child{
         padding-bottom: 0;
         border-bottom: none;
-    }
+    } */
     .event_list .flex_item:hover {
-        background: none;
+        background: #afaad626;
     }
     .event_list .flex_item .light_text {
         font-size: .9rem;
         font-weight: 300;
+        margin-bottom: .25rem;
+        display: block;
+    }
+    .event_list .flex_item .light_text .fi {
+        position: relative;
+        top: .1rem;
+    }
+    .event_list .flex_item .light_text .bold {
+        font-weight: 600;
     }
     .event_list .flex_item .online_icon, .event_list .flex_item .in_person_icon{
         position: relative;
@@ -188,12 +575,97 @@
         font-size: .75rem;
         margin-right: .25rem;
     }
+    .event_list .flex_item .right .img_box img{
+        border-radius: .375rem;
+        width: 100%;
+        aspect-ratio: 12 / 5;
+        object-fit: cover;
+        height: 7.5rem;
+    }
+    .event_list .flex_item .right .img_box{
+        position: relative;
+    }
+    .event_list .flex_item .right .img_box .simpl_bdg{
+        position: absolute;
+        background: #372580;
+        left: 1rem;
+        top: 1rem;
+        font-weight: 600;
+        color: #fff;
+    }
+    .event_list .flex_item .right .img_box .simpl_bdg .fi{
+        top: .15rem;
+        position: relative;
+        margin-right: .25rem;
+    }
+    .event_list .flex_item .right .img_box .fees_bdg {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-weight: 600;
+        background: #ddd2db;
+        color: initial;
+        left: auto;
+    }
+    .event_list .flex_item .right .bold_text{
+        font-size: 1rem;
+        margin-bottom: 1rem !important;
+        color: #50519e;
+        min-height: 2.5rem;
+    }
+    .event_list .flex_item .right .speaker_item {
+        display: flex;
+        align-items: center;
+    }
+    .event_list .flex_item .right .speaker_item .item {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid #fff;
+        margin-left: -10px;
+    }
+    .event_list .flex_item .right .speaker_item .item:first-child {
+        margin-left: 0;
+    }
+    .event_list .flex_item .right .speaker_item .item img {
+        width: 100%;
+        height: 100%;
+    }
+    .event_list .flex_item .right .speaker_item .more-wrapper {
+        display: flex;
+        align-items: center;
+        margin-left: -10px;
+    }
+    .event_list .flex_item .right .speaker_item .item.more {
+        background: #ddd2db;
+    }
+    .event_list .flex_item .right .speaker_item .label {
+        margin-left: -18px;
+        font-weight: 600;
+        font-size: .8rem;
+    }
+    .event_list .flex_item {
+        background: #fff;
+        min-height: 17.5rem;
+        display: block;
+    }
+    .upcoming_event .white_box {
+        background: transparent;
+        padding: 0;
+    }
+
+    .research_course .white_box, .research_course.workshop .white_box{
+        background: transparent;
+        padding: 0;
+    }
     .research_course .card_box{
         padding: .75rem;
         border: 1px solid #afaad62e;
         border-radius: .375rem;
         color: #161c2d;
         min-height: 17.5rem;
+        background: #fff;
     }
     .research_course.workshop .card_box{
         min-height: 17rem;
@@ -399,58 +871,57 @@
         border-bottom: none;
     }
     .cafe_premium .row .col-md-4 .cafe_box {
-        /* padding: 1rem;
+        padding: 1.5rem;
         border-radius: 0.375rem;
         min-height: 11.6rem;
-        border: 1px solid #afaad62e; */
+        background: #413c6d;
+        position: relative;
     }
-    .cafe_premium .row .col-md-4 .cafe_box img {
+    .cafe_premium .row .col-md-4:nth-child(2) .cafe_box {
+        background: #213f60e3;
+    }
+    .cafe_premium .row .col-md-4 .cafe_box .round_shade {
+        position: absolute;
+        width: 95px;
+        height: 95px;
+        top: 85%;
+        right: -20px;
+        transform: translateY(-50%);
+        background: radial-gradient(circle, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 10%) 160%, transparent);
+        border-radius: 50%;
+        z-index: 1;
+    }
+    /* .cafe_premium .row .col-md-4 .cafe_box img {
         width: 100%;
         aspect-ratio: 10 / 6;
         object-fit: cover;
         border-radius: 0.375rem
-    }
+    } */
     .cafe_premium .cafe_box .cafe_title {
-        display: flex;
-        width: 100%;
-        gap: 10px;
-        align-items: center;
-    }
-    .cafe_premium .cafe_box .cafe_title .left {
-        width: 2.05rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .left .fi {
-        background: #afaad626;
-        width: 2.05rem;
-        height: 2.05rem;
-        border-radius: .375rem;
-        color: #585757;
-        border: 1px solid #afaad62e;
-        justify-content: center;
-        align-items: center;
-        display: flex;
-        margin-top: -.9rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .right {
-        width: calc(100% - 2.05rem);
-        align-self: center;
-    }
-    .cafe_premium .cafe_box .cafe_title .right .main_line {
-        font-size: 0.875rem;
+        font-size: 1.15rem;
+        line-height: 1.5;
         font-weight: 600;
-        color: #585757;
-        margin-bottom: -.3rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .right .light_text {
-        font-size: .8rem;
+        margin-bottom: .75rem;
+        color: #e3e0e0;
     }
     .cafe_premium .row .col-md-4 .cafe_box .cafe_text {
         min-height: 4rem;
         margin-bottom: .5rem;
+        font-size: .85rem;
+        color: #b1b1b1;
     }
     .cafe_premium .cafe_box .gen_btn_sm {
         position: absolute;
         bottom: 1rem;
+        background: #575187;
+        padding: .25rem .75rem;
+        text-transform: uppercase;
+        color: #e3e0e0;
+        border-color: #aaadb1cf;
+        border-radius: 1.25rem;
+    }
+    .cafe_premium .row .col-md-4:nth-child(2) .cafe_box .gen_btn_sm {
+        background: #476383;
     }
     .gen_btn_sm {
         background: #372580;
@@ -464,37 +935,68 @@
         background: #fff;
         color: #372580;
     }
-    .ask_question_answer_box .box_inner {
-        padding: .5rem 1rem;
-        border-radius: 0.375rem;
-        font-size: .8rem;
-        background: #afaad659;
+    .my_question .white_box{
+        padding: .75rem;
+    }
+    .my_question .item{
         display: flex;
-        margin-top: 1rem;
+        width: 100%;
+        gap: 1rem;
+        border-bottom: 1px solid #afaad62e;
+        padding: .75rem 0;
     }
-    .ask_question_answer_box .box_inner .left {
-        width: 1.5rem;
-        padding-top: .175rem;
+    .my_question .item:last-child{
+        border-bottom: none;
     }
-    .ask_question_answer_box .box_inner .right {
-        width: calc(100% - 1.5rem);
-        align-self: center;
-        line-height: 1.3;
+    .my_question .item .left{
+        background: #ddd2db;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 2rem;
+        font-size: .8rem;
         font-weight: 400;
     }
-    .ask_question_answer_box .box_inner .right .bold_text.text-info {
-        margin-top: .15rem;
-    }
-    .ask_question_answer_box .box_inner .right .bold_text{
-        font-weight: 700;
+    .my_question .item .right .time{
         color: #737578;
     }
-    .ask_question_answer_box .box_inner .right .see_reply{
+    .my_question .item .right .time .fi{
+        top: 0.05rem;
+        position: relative;
+        font-size: .75rem;
+        margin-right: .25rem;
+    }
+    .my_question .item .right p.question{
+        font-weight: 600;
+        color: #585757;
+        margin-bottom: 0;
+    }
+    .my_question .item .right p.reply_line{
+        font-size: .85rem;
+    }
+    .my_question .item .right p.reply_line .see_reply{
         text-decoration: underline;
         cursor: pointer;
     }
-    .ask_question_answer_box .box_inner .right .bold_text.text-info .light_text {
-        font-weight: 300;
+    .my_question .item .ans_indicator{
+        font-weight: 600;
+        display: flex;
+        width: fit-content;
+        margin-left: auto;
+    }
+    .my_question .item .ans_indicator .dot{
+        height: .5rem;
+        width: .5rem;
+        border-radius: 50%;
+        margin-top: .45rem;
+        margin-right: .5rem;
+    }
+    .my_question .item .ans_indicator .dot.green{
+        background: #2eca8b;
+    }
+    .my_question .item .ans_indicator .dot.orange{
+        background: #f17425;
     }
     .ask_question_form .inner{
         display: flex;
@@ -609,61 +1111,47 @@
         font-weight: 500;
         color: #50519e;
     }
-    .ask_question_answer .inner{
-        margin-top: 1rem;
-        background: #f3f2f9;
-        padding: 1rem;
-        border-radius: .375rem;
-    }
-    .ask_question_answer .inner .item{
-        display: flex;
-        width: 100%;
-        gap: .75rem;
-    }
-    .ask_question_answer .inner .item .left{
-        width: 2rem;
-        height: 2rem;
-        background: #fff;
-        padding: .25rem;
-        border: 1px solid #afaad65e;
-        border-radius: .375rem;
-        z-index: 1;
-        align-content: center;
-        margin-top: .15rem;
-        text-align: center;
-        line-height: 1.8;
-    }
-    .ask_question_answer .inner .item .right{
-        width: calc(100% - 2rem);
-        align-self: center;
-    }
-    .ask_question_answer .inner .item.question .right .question_line{
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #585757;
-    }
-    .ask_question_answer .inner .item.answer .left{
-        visibility: hidden;
-    }
-    .ask_question_answer .inner .item.answer .right{
-        border-top: 1px solid #dbdbdb;
-        padding-top: .25rem;
-    }
-    .ask_question_answer .inner .item .right .light_text .fi{
-        position: relative;
-        top: .125rem;
-        margin-right: .25rem;
-    }
+    
 </style>
 @endpush
 @section('content')
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
-            <div class="col-md-12 mb-4">
-                <div class="msg_box">
+            <div class="col-md-12">
+
+                <div class="tob_banner mb-4">
+                    <div class="left">
+                        <div class="title">Welcome Back, 
+                            <span> 
+                                {{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }} 
+                                !
+                            </span>
+                            <i class="fi fi-rr-hand-wave"></i>
+                        </div>
+                        <p class="mb-0 light_text">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</p>
+                    </div>
+                    <div class="right">
+                        <div class="counter">
+                            <div class="item">
+                                <div class="bold">3</div>
+                                Active Courses
+                            </div>
+                            <div class="item">
+                                <div class="bold">12</div>
+                                Community Posts
+                            </div>
+                            <div class="item">
+                                <div class="bold">2</div>
+                                Upcoming Events
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shade_round1"></div>
+                    <div class="shade_round2"></div>
+                </div>
+
+                {{-- <div class="msg_box">
                     <div class="left">
                         <i class="fi fi-rr-hand-wave"></i>
                     </div>
@@ -679,74 +1167,64 @@
                         </span>
                         <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
                     </div>
-                </div>
-                <div class="white_box top_flex_menu_box">
+                </div> --}}
+                <div class="white_box top_flex_menu_box mb-4">
                     <div class="row">
                         <div class="col-md-3">
                             <a href="javacript:void()" class="ask_question">
-                                <div class="top_flex_menu">
+                                <div class="top_flex_menu ask_question">
                                     <div class="left">
                                         <i class="fi fi-rr-message-question"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Have a query on Research?</span>
-                                        Ask a Question
+                                        <div class="title_line">Ask a Question</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="top_flex_menu">
+                            <a href="javacript:void()" class="modal_view" data-link="{{ url('book-service-modal') }}">
+                                <div class="top_flex_menu book_service">
                                     <div class="left">
                                         <i class="fi fi-rr-time-twenty-four"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Need professional support?</span>
-                                        Book a Service
+                                        <div class="title_line">Book a Service</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="top_flex_menu">
+                            <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-mentor-modal') }}">
+                                <div class="top_flex_menu consult_mentor">
                                     <div class="left">
                                         <i class="fi fi-rr-people-network-partner"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Need guidance from faculty?</span>
-                                        Consult a Mentor
+                                        <div class="title_line">Consult a Mentor</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="top_flex_menu">
+                            <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-peer-modal') }}">
+                                <div class="top_flex_menu consult_peer">
                                     <div class="left">
                                         <i class="fi fi-rr-meeting"></i>
                                     </div>
                                     <div class="right">
                                         <span class="sub_line">Get support from a PhD student</span>
-                                        Consult a Peer
+                                        <div class="title_line">Consult a Peer</div>
+                                        <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
                             </a>
-                        </div>
-                        <div class="col-md-12 ask_question_answer_box">
-                            <div class="box_inner">
-                                <div class="left">
-                                    <i class="fi fi-rr-message-question"></i>
-                                </div>
-                                <div class="right">
-                                    <span class="bold_text mb-2 d-block text-info">You asked the following question <span class="light_text">on 13 Dec 2025, 4:45 PM</span></span>
-                                    <p class="mb-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?</p>
-                                    {{-- <p class="mb-0 light_text">Your question is awaiting an answer</p>
-                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> has answered your question. <span class="see_reply">See the reply.</span></p> --}}
-                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> and 2 others have answered your question. <span class="see_reply">See all replies.</span></p>
-                                </div>
-                            </div>
                         </div>
                         {{-- <div class="col-md-12 ask_question_answer">
                             <div class="inner">
@@ -813,9 +1291,234 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="my_question mb-4">
+                    <div class="white_box">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h6 class="white_box_title mb-3">
+                                    <i class="fi fi-rr-message-question"></i>
+                                    My Questions
+                                </h6>
+                            </div>
+                            <div class="col-md-4 text-end">
+    
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="left">
+                                CU
+                            </div>
+                            <div class="right">
+                                <div class="time">
+                                    <i class="fi fi-rr-clock"></i>
+                                    You asked on 13 Dec 2025, 4:45 PM
+                                </div>
+                                <p class="question">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur, molestias?</p>
+                                <p class="mb-0 light_text reply_line"><span class="bold_text">John Doe</span> from Aston University & 2 others replied. <span class="see_reply">See all replies</span></p>
+                            </div>
+                            <div class="ans_indicator text-success">
+                                <div class="dot green">&nbsp;</div>
+                                Answered
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="left">
+                                CU
+                            </div>
+                            <div class="right">
+                                <div class="time">
+                                    <i class="fi fi-rr-clock"></i>
+                                    You asked on 13 Dec 2025, 4:45 PM
+                                </div>
+                                <p class="question">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nam minus dolorem enim ratione quo consequatur.</p>
+                                <p class="mb-0 light_text reply_line text-warning">No replies yet.</p>
+                            </div>
+                            <div class="ans_indicator text-warning">
+                                <div class="dot orange">&nbsp;</div>
+                                Pending
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-md-8">
-                <div class="white_box event_box">
+            <div class="col-md-12">
+                <div class="featured_event">
+                    <div class="top_bar">
+                        <div class="row">
+                            <div class="col-md-10">
+
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <span class="simpl_bdg featured_bdg">
+                                    <span class="dot">&nbsp;</span>
+                                    Featured Event
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event_body">
+                        <div class="row">
+                            <div class="col-md-6 bor_right">
+                                <div class="box">
+                                    <div class="title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem, ea?</div>
+                                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores, saepe autem totam nam ipsa possimus velit cupiditate vitae architecto reiciendis. Explicabo soluta adipisci nisi excepturi?</p>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="flex_item">
+                                                <div class="left">
+                                                    <i class="fi fi-rr-calendar"></i>
+                                                </div>
+                                                <div class="right">
+                                                    <div class="light_text">Date</div>
+                                                    <div class="bold_text">Sat, 13 Dec 2025</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="flex_item">
+                                                <div class="left">
+                                                    <i class="fi fi-rr-clock"></i>
+                                                </div>
+                                                <div class="right">
+                                                    <div class="light_text">Time & Duration</div>
+                                                    <div class="bold_text">4.45 - 6.15 PM &bull; 90 min</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="flex_item">
+                                                <div class="left">
+                                                    <i class="fi fi-rr-video-camera-alt"></i>
+                                                </div>
+                                                <div class="right">
+                                                    <div class="light_text">Event Format</div>
+                                                    <div class="bold_text">Online &bull; Live via Zoom</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bottom">
+                                        <div class="light_text mb-2">Eligibility & Credentials</div>
+                                        <div class="items">
+                                            <span class="simpl_bdg">PhD Applicants</span>
+                                            <span class="simpl_bdg">Beginner Level</span>
+                                            <span class="simpl_bdg">Certificate</span>
+                                            <span class="simpl_bdg">English &bull; Bangla</span>
+                                            <span class="simpl_bdg">Recording Provided</span>
+                                        </div>
+                                        <div class="reg_close_line mt-2">
+                                            <i class="fi fi-rr-time-quarter-to"></i>
+                                            Registration closes <span>&nbsp;30 Dec 2025&nbsp;</span> at midnight
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 bor_right">
+                                <div class="box">
+                                    <div class="light_text mb-2">What You'll Learn</div>
+                                    <div class="tick_box">
+                                        <div class="left">
+                                            <i class="fi fi-rr-check"></i>
+                                        </div>
+                                        <div class="right">
+                                            <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quis, enim.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tick_box">
+                                        <div class="left">
+                                            <i class="fi fi-rr-check"></i>
+                                        </div>
+                                        <div class="right">
+                                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tick_box">
+                                        <div class="left">
+                                            <i class="fi fi-rr-check"></i>
+                                        </div>
+                                        <div class="right">
+                                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="box speaker_box">
+                                    <div class="light_text mb-2">Speakers</div>
+                                    <div class="flex_item">
+                                        <div class="left">
+                                            DR
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold_text">Dr. Arif Rahman</div>
+                                            <div class="light_text">Senior Admissions Consultant</div>
+                                            <div class="uni_name">Oxform Futures Institute</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex_item">
+                                        <div class="left">
+                                            SP
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold_text">Sunita Patel</div>
+                                            <div class="light_text">PhD Advisor & Career Coach</div>
+                                            <div class="uni_name">ABC Consultation</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex_item">
+                                        <div class="left">
+                                            MK
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold_text">Mohammed Khan</div>
+                                            <div class="light_text">Research Grants Specialist</div>
+                                            <div class="uni_name">UK Research Council</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_bar">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="flex_item">
+                                    <div class="left">
+                                        <div class="host_logo">
+                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="light_text">Hosted By</div>
+                                        <div class="bold_text">ABC Consultation</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8 text-end">
+                                <div class="fees">
+                                    <div class="light_text">Admission Fees</div>
+                                    <div class="amount">£50</div>
+                                </div>
+                                <span class="simpl_bdg ms-2 seat_left">
+                                    <i class="fi fi-rr-user"></i>
+                                    Only 12 seats left
+                                </span>
+                                <span class="simpl_bdg ms-2">
+                                    <i class="fi fi-rr-users"></i>
+                                    Max 40 attendees
+                                </span>
+                                <span class="simpl_bdg ms-2">
+                                    <i class="fi fi-rr-message-question"></i>
+                                    Live Q&A
+                                </span>
+                                <a href="{{ url('reserve-a-seat') }}" type="button" class="btn gen_btn ms-2">Reserve a Seat</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="white_box event_box d-none">
                     <span class="simpl_bdg type_bdg">Event</span>
                     <div class="event_top">
                         <div class="title"><a href="{{ url('/event-details-new') }}">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius, amet.</a></div>
@@ -981,62 +1684,192 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-12 mt-4 upcoming_event">
                 <div class="white_box">
-                    <h6 class="white_box_title">
-                        <i class="fi fi-rr-calendar-image"></i>
-                        Upcoming Event
-                    </h6>
-                    <div class="event_list scroll_bar">
-                        <div class="flex_item">
-                            {{-- <div class="left">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="white_box_title mb-0">
                                 <i class="fi fi-rr-calendar-image"></i>
-                            </div> --}}
-                            <div class="right">
-                                <div class="bold_text mb-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto, pariatur?</div>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-calendar-clock"></i>
-                                    13 Dec 2025, 4:45 PM
-                                </span> <br>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                    Online
-                                </span>
-                            </div>
+                                Upcoming Event
+                            </h6>
+                            <span class="light_text d-block mb-3 white_box_title_sub">Lorem, ipsum dolor sit amet consectetur adipisicing.</span>
                         </div>
-                        <div class="flex_item">
-                            <div class="right">
-                                <div class="bold_text mb-1">Lorem ipsum dolor sit amet.</div>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-calendar-clock"></i>
-                                    13 Dec 2025, 4:45 PM
-                                </span> <br>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-marker in_person_icon"></i>
-                                    In Person
-                                </span>
-                            </div>
-                        </div>
-                        <div class="flex_item">
-                            <div class="right">
-                                <div class="bold_text mb-1">Lorem ipsum dolor, sit amet consectetur adipisicing.</div>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-calendar-clock"></i>
-                                    13 Dec 2025, 4:45 PM
-                                </span> <br>
-                                <span class="light_text">
-                                    <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                    Online
-                                </span>
-                            </div>
+                        <div class="col-md-4 text-end">
+                            {{-- <a href="{{ url('/all-course') }}" type="button" class="btn gen_btn mb-3">View More</a> --}}
+                            <a href="{{ url('/all-event') }}" type="button" class="text_btn mb-3">
+                                View More
+                                <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                            </a>
                         </div>
                     </div>
-                    <div class="text-end mt-1">
-                        <a href="{{ url('/all-event') }}" type="button" class="text_btn">
-                            View More
-                            <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                        </a>
-                        {{-- <a href="{{ url('/all-event') }}" type="button" class="btn gen_btn">View More</a> --}}
+                    <div class="event_list">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    {{-- <div class="left">
+                                        <i class="fi fi-rr-calendar-image"></i>
+                                    </div> --}}
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum, dolor sit amet consectetur adipisicing.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <div class="row mt-3">
+                                            {{-- <div class="col-md-4 pe-0">
+                                                <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
+                                                    Details
+                                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
+                                                </a>
+                                            </div> --}}
+                                            <div class="col-md-12">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="flex_item">
+                                    <div class="right">
+                                        <div class="img_box mb-3">
+                                            <span class="simpl_bdg">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                13 Dec 2025
+                                            </span>
+                                            <img src="{{ asset('web/images/resized_image_768x512.png') }}" class="img-fluid" alt="">
+                                            <span class="simpl_bdg fees_bdg">£50</span>
+                                        </div>
+                                        <div class="bold_text mb-1">Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time: 
+                                            <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
+                                                <div class="speaker_item">
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="item">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Logo">
+                                                    </div>
+                                                    <div class="more-wrapper">
+                                                        <div class="item more"></div>
+                                                        <span class="label">Speakers</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1585,62 +2418,39 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-12 mt-4">
-                <div class="white_box cafe_premium">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-supervisor-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-mug-hot-alt"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Channel</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    </div>
-                                </div>
-                                <div class="cafe_text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe voluptate reprehenderit placeat, tempora cum hic.
-                                </div>
-                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+            <div class="col-md-12 mt-4 cafe_premium">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="cafe_box">
+                            {{-- <img src="{{ asset('web/images/cafe-supervisor-banner.png') }}" class="img-fluid" alt=""> --}}
+                            <div class="cafe_title">R1. Research Supervisor</div>
+                            <div class="cafe_text">
+                                If your funding is ready, explore our supervisor directory, connect with supervisors, share your research proposal & secure a supervisor.
                             </div>
+                            <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a>
+                            <div class="round_shade"></div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-intern-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Internship</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    </div>
-                                </div>
-                                <div class="cafe_text">
-                                    3-Month Internships with PhD Mentors — For Research Café Members Only.
-                                </div>
-                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cafe_box">
+                            {{-- <img src="{{ asset('web/images/cafe-intern-banner.png') }}" class="img-fluid" alt=""> --}}
+                            <div class="cafe_title">R1. Research Internship</div>
+                            <div class="cafe_text">
+                                3-Month Internships with PhD Mentors — For Research Café Members Only.
                             </div>
+                            <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a>
+                            <div class="round_shade"></div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-freelance-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-calendar-day"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Freelancing</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    </div>
-                                </div>
-                                <div class="cafe_text">
-                                    We are launching freelance opportunities for qualified professionals seeking part-time or full-time research assignments, available exclusively to Research Café Members.
-                                </div>
-                                <button class="btn gen_btn_sm" type="button">Coming soon</button> --}}
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cafe_box">
+                            {{-- <img src="{{ asset('web/images/cafe-freelance-banner.png') }}" class="img-fluid" alt=""> --}}
+                            <div class="cafe_title">R1. Research Freelance</div>
+                            <div class="cafe_text">
+                                Freelance work for qualified members seeking part-time or full-time research assignments.
                             </div>
+                            <button class="btn gen_btn_sm" type="button">Coming soon</button>
+                            <div class="round_shade"></div>
                         </div>
                     </div>
                 </div>

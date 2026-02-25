@@ -55,12 +55,59 @@
     .profile_information .white_box{
         min-height: 21.5rem;
     }
+
+    .profile_information .radio_box {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .profile_information .radio_box label {
+        display: flex;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        margin-top: 0.25rem;
+    }
+    .profile_information .radio_box label input {
+        position: absolute;
+        left: -9999px;
+    }
+    .profile_information .radio_box label input:checked + span:before {
+        box-shadow: inset 0 0 0 0.3em #50519e99;
+    }
+    .profile_information .radio_box label span {
+        display: flex;
+        align-items: center;
+        padding: 0 0.35em 0 0;
+        border-radius: .375rem;
+        transition: 0.25s ease;
+    }
+    .profile_information .radio_box label span:before {
+        display: flex;
+        flex-shrink: 0;
+        content: "";
+        background-color: #fff;
+        width: 1em;
+        height: 1em;
+        border-radius: .25rem;
+        margin-right: 0.375em;
+        transition: 0.25s ease;
+        box-shadow: inset 0 0 0 0.125em #50519e61;
+    }
 </style>
 @endpush
 @section('content')
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('admin/dashboard') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/registered-member-list') }}">Manage members</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</li>
+                    </ul>
+                </nav>
+            </div>
             <div class="col-md-12">
                 <h6 class="page_title">
                     <i class="fi fi-rr-file-user"></i>
@@ -72,24 +119,27 @@
                             <div class="flex_box">
                                 <div class="left">
                                     @if(cn($registeredMember,'country'))
-                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'country.name','')}}" alt="">
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="tooltips"  data-tooltip="{{cn($registeredMember,'country.name','')}}" alt="" onerror="this.style.display='none';">
                                     @endif 
                                 </div>
                                 <div class="right">
                                     <div class="name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
+                                    @if($registeredMember->membership_number)  
+                                        <span class="simpl_bdg" data-tooltip="Membership Number">{{$registeredMember->membership_number}}</span>
+                                    @endif
+
                                     {{-- <span class="simpl_bdg consultant_bdg">Consultant</span> --}}
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="email">{{$registeredMember->email }}</div>
-                            @if($registeredMember->last_logged_at)
-                                <span class="light_text">Last Login : {{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($cafeUser))}}</span>
-                                <br>
+                            @if($registeredMember->last_logged_at) 
+                                <span class="light_text">Last Login : {{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</span> 
                             @endif 
-                            @if($registeredMember->presentLocation) 
+                            {{-- @if($registeredMember->presentLocation) 
                                 <span class="light_text">From : {{cn($registeredMember,'presentLocation.name','')}}</span>
-                            @endif 
+                            @endif  --}}
                         </div>
                         <div class="col-md-3">
                             <span class="light_text">Date of Birth : {{date('d M Y', strtotime($registeredMember->dob))}}</span>
@@ -116,7 +166,7 @@
                                 <tbody>
                                     @if($registeredMember->university)
                                     <tr>
-                                        <td>Name</td>
+                                        <td>Institute Name</td>
                                         <td> 
                                             {{$registeredMember->university}} 
                                        </td>
@@ -125,7 +175,18 @@
                                     @if(cn($registeredMember,'instituteCountry'))
                                     <tr>
                                         <td>Location</td>
-                                        <td>{{cn($registeredMember,'instituteCountry.name')}}</td>
+                                        <td> 
+                                            <div class="img_content">
+                                                {{-- <div class="right"> --}}
+                                                     {{cn($registeredMember,'instituteCountry.name')}}
+                                                {{-- </div>
+                                                <div class="right"> --}}
+                                                    @if(cn($registeredMember,'instituteCountry'))
+                                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'instituteCountry.iso_3166_2','')).'.svg' }}" class="tooltips"  data-tooltip="{{cn($registeredMember,'instituteCountry.name','')}}" alt="" onerror="this.style.display='none';" style="width: 16px;">
+                                                    @endif 
+                                                {{-- </div>
+                                            </div> --}}
+                                        </td>
                                     </tr>
                                     @endif
                                     <tr>
@@ -160,6 +221,7 @@
                                                     '07' => 'Bachelor',
                                                     '08' => 'Masters',
                                                     '09' => 'MPhil',
+                                                    '10' => 'Post Doctoral',
                                                 ];
                                             @endphp
                                             {{ in_array($registeredMember->height_academic_level, array_keys($academicLevels)) ? $academicLevels[$registeredMember->height_academic_level] : '' }}
@@ -180,7 +242,7 @@
                                         6 => 'To gain research skills for a non-academic career.',
                                         7 => 'To advance my research skills for freelancing work.',
                                         8 => 'To gain research skills for my career growth.',
-                                        9 => 'Others - Pls write the reason',
+                                        9 => 'Others',
                                     ];
                                     $purposes = json_decode($registeredMember->joining_purpose, true); 
                                     if (!is_array($purposes)) {
@@ -201,7 +263,7 @@
                             </div>
                             <div>
                                 <span class="mt-2 {{ in_array(9, $purposes) ? '' : 'd-none' }}" >
-                                   <span class="text-danger">Others Reaseon : </span>  {{  $registeredMember->others_joining_purpose_reaseons  }}
+                                   <span class="text-danger">Others Reason : </span>  {{  $registeredMember->others_joining_purpose_reaseons  }}
                                 </span>
                             </div>
                         </div>
@@ -230,7 +292,7 @@
                                     Are you member of Research Admission?
                                 </div>
                                 <div class="col-md-2 text-end">
-                                    <span class="simpl_bdg green_bdg">No</span>
+                                    <span class="simpl_bdg red_bdg">No</span>
                                 </div>
                             </div>
                             <div class="row">
@@ -244,7 +306,17 @@
                             <hr>
                             <div>
                                 <div class="light_text">Moderator</div>
-                                <span class="simpl_bdg green_bdg">No</span>
+                                <div class="radio_box">
+                                    <label>
+                                        <input type="radio" name="moderator_type" value="yes"/>
+                                        <span>Yes</span>
+                                    </label>
+                                    <label class="ms-3">
+                                        <input type="radio" name="moderator_type" value="no" checked/>
+                                        <span>No</span>
+                                    </label>
+                                </div>
+                                {{-- <span class="simpl_bdg green_bdg">No</span> --}}
                             </div>
                         </div>
                     </div>

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\User;
@@ -45,23 +46,26 @@ use Auth;
 use Hash;
 use DB;
 use Illuminate\Support\Str;
-use Stripe;
+ 
 
 
-class AjaxCafeAdminController extends Controller
+class AjaxController extends Controller
 {
-    public function get($name, Request $req)
+    // public function __construct()
+    // {
+    //     $this->middleware('admin.auth');
+    // }
+    
+    public function ajax_get($name, Request $req)
 	{
-		if($name=='available_ref_no_search') {
-
-		}elseif(empty($name)){
+		if(empty($name)){
             return response([
             'msg'=>'Invalid request please insert correct value!.'
             ], 403);
         }
 	}
 
-	public function post($name, Request $req)
+	public function ajax_post($name, Request $req)
 	{
 
         $carbon= new \Carbon\Carbon;
@@ -111,7 +115,7 @@ class AjaxCafeAdminController extends Controller
             ]);
 
 
-        }elseif($name=="create_event"){
+        }elseif($name=="store_content"){
 
             $validator=\Validator::make($req->all(), [
 
@@ -160,7 +164,7 @@ class AjaxCafeAdminController extends Controller
             $user = Auth::guard('admin')->user();
 
             $event = Event::create([
-                'create_type'  => $req->create_type,
+                'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
@@ -193,8 +197,8 @@ class AjaxCafeAdminController extends Controller
                 'admission_currency' => $req->admission_currency,
                 'admission_amount' => $req->admission_amount,
 
-                'certificate_completion' => $req->certificate_completion ?? 0,
-                'certificate_participation' => $req->certificate_participation ?? 0,
+                'certificate_completion' => $req->certificate_completion,
+                'certificate_participation' => $req->certificate_participation,
 
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
@@ -301,7 +305,7 @@ class AjaxCafeAdminController extends Controller
             return response(
                     ['msg'=>'Saved successfully.']
                 );
-        }elseif($name=="update_event"){
+        }elseif($name=="update_content"){
 
             $validator=\Validator::make($req->all(), [
 
@@ -383,8 +387,8 @@ class AjaxCafeAdminController extends Controller
                 'admission_currency' => $req->admission_currency,
                 'admission_amount' => $req->admission_amount,
 
-                'certificate_completion' => $req->certificate_completion ?? 0,
-                'certificate_participation' => $req->certificate_participation ?? 0,
+                'certificate_completion' => $req->certificate_completion,
+                'certificate_participation' => $req->certificate_participation,
 
                 'host_type' => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
@@ -512,7 +516,7 @@ class AjaxCafeAdminController extends Controller
             );
 
 
-        }elseif($name=="delete_event"){
+        }elseif($name=="delete_content"){
 
             $event = Event::findOrFail($req->delete_id);
 
@@ -528,19 +532,6 @@ class AjaxCafeAdminController extends Controller
 
             // Finally delete event
             $event->delete();
-            return response(
-                ['msg'=>'Deleted successfully.']
-            );
-
-        }elseif($name=="delete_reg_member"){
-
-            $membership = ResearchCafe::find($req->delete_id);
-
-            if (!$membership) {
-                return response()->json(['msg' => 'Data not found'], 404);
-            }
-
-            $membership->delete();
             return response(
                 ['msg'=>'Deleted successfully.']
             );

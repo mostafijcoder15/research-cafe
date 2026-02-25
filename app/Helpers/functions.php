@@ -371,50 +371,57 @@ if(!function_exists('tmp_aws_media')){
 function membershipNumber($selectedLevel, $isProfessional =NULL){ 
    
     $year = \Carbon\Carbon::now()->format('Y');
-    $yearPrefix = substr($year, 2, 2); // Last two digits of the year   
+    $yearPrefix = substr($year, 2, 2); // Last two digits of the year  
+	
+	$formattedLevel = str_pad($selectedLevel, 2, '0', STR_PAD_LEFT);
     
     $totalMemberships = DB::table('research_cafes')
 		->whereNotNull('membership_number')
 		->count();  
     
-    $newSequence = 000 + $totalMemberships + 1; 
+    $newSequence = $totalMemberships + 1; 
 
-    $formattedSequence = str_pad($newSequence, 4, '0', STR_PAD_LEFT);
-    $membershipNumber = "{$yearPrefix} 0{$selectedLevel} {$formattedSequence}";  
+	// Always prefix single 0
+    $formattedSequence = '0' . $newSequence;
 
-    return $membershipNumber;
+	return "{$yearPrefix} {$formattedLevel} 00 {$formattedSequence}"; // 26 01 00 01
+
+    //$formattedSequence = str_pad($newSequence, 2, '0', STR_PAD_LEFT);
+    //$membershipNumber = "{$yearPrefix} {$selectedLevel} {$formattedSequence}";  
+
+    //return $membershipNumber;
 }
 
 
-if (!function_exists('auth_user')) {
-    function auth_user()
-    {
-        if (\Auth::guard('researchcafe')->check()) {
-            return \Auth::guard('researchcafe')->user();
-        }
+// if (!function_exists('auth_user')) {
+//     function auth_user()
+//     {
+//         if (\Auth::guard('researchcafe')->check()) {
+//             return \Auth::guard('researchcafe')->user();
+//         }
 
-        if (\Auth::guard('admin')->check()) {
-            return \Auth::guard('admin')->user();
-        }
+//         if (\Auth::guard('admin')->check()) {
+//             return \Auth::guard('admin')->user();
+//         }
 
-        return null;
-    }
-}
+//         return null;
+//     }
+// }
 
-if (!function_exists('auth_guard')) {
-    function auth_guard()
-    {
-        if (\Auth::guard('researchcafe')->check()) {
-            return 'researchcafe';
-        }
+// if (!function_exists('auth_guard')) {
+//     function auth_guard()
+//     {
+//         if (\Auth::guard('researchcafe')->check()) {
+//             return 'researchcafe';
+//         }
 
-        if (\Auth::guard('admin')->check()) {
-            return 'admin';
-        }
+//         if (\Auth::guard('admin')->check()) {
+//             return 'admin';
+//         }
 
-        return null;
-    }
-}
+//         return null;
+//     }
+// }
 
 
 

@@ -56,8 +56,7 @@ class ResearchCafeAdminLoginController extends Controller
             ->where('status', 1)
             ->first();
 
-        if ($adminUser && Hash::check($password, $adminUser->password)) {
-            Auth::guard('researchcafe')->logout();
+        if ($adminUser && Hash::check($password, $adminUser->password)) { 
             // Login using admin guard
             Auth::guard('admin')->login($adminUser, true);
 

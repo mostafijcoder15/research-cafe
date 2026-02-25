@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\ResearchCafe;
+use App\Models\Event;
 use App\Country;
 use Auth;
 use DB;
@@ -26,8 +27,55 @@ class ResearchCafeController extends Controller
     }
 
     public function researchDashboard(){ 
-       $cafeUser = Auth::guard('researchcafe')->user();
-        return view('research_cafe.dashboard');
+
+        $cafeUser = Auth::guard('researchcafe')->user(); 
+
+        $baseQuery = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1);    
+
+        $latestEvent = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->orderBy('created_at', 'desc')
+            ->first();
+
+        $upcomingEvents = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->whereDate('start_date', '>=', Carbon::today())
+            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
+            ->orderBy('start_date', 'asc')
+            ->get();  
+
+        $courseQuery = (clone $baseQuery)
+            ->where('create_type', 'course') 
+            ->orderBy('created_at', 'desc') 
+            ->get();
+
+
+        $workshopQuery = (clone $baseQuery)
+            ->where('create_type', 'workshop')
+            ->orderBy('created_at', 'desc')  
+            ->get();
+
+
+        $data = [
+            'cafeUser' => $cafeUser,
+            'latestEvent' => $latestEvent,
+            'upcomingEvents' => $upcomingEvents,
+            'courseContent' => $courseQuery,
+            'workshopContent' => $workshopQuery,
+        ];
+        return view('research_cafe.dashboard', $data);
     }
 
     public function researchEventDetails(){ 
@@ -116,6 +164,22 @@ class ResearchCafeController extends Controller
 
     public function researchMyCommunityDetails(){ 
         return view('research_cafe.my_community_details'); 
+    }
+
+    public function header_resource_modal(){
+        return view('research_cafe.header_resource_modal');
+    }
+
+    public function book_service_modal(){
+        return view('research_cafe.book_service_modal');
+    }
+
+    public function consult_mentor_modal(){
+        return view('research_cafe.consult_mentor_modal');
+    }
+
+    public function consult_peer_modal(){
+        return view('research_cafe.consult_peer_modal');
     }
 
     public function cafeLogout(Request $request)

@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Manage Event @endpush
+@push('title') Manage Course @endpush
 @push('css')
 <style>
     .line_tbl .light_text .fi{
@@ -25,12 +25,12 @@
         <div class="row">
             <div class="col-md-10">
                 <h6 class="page_title">
-                    <i class="fi fi-rr-calendar-image"></i>
-                    Manage Event
+                    <i class="fi fi-rr-department"></i>
+                    Manage Course
                 </h6>
             </div>
             <div class="col-md-2 text-end">
-                <a href="{{ ('create-event') }}" type="button" class="btn gen_btn">Create New Event</a>
+                <a href="{{ route('admin.create-course') }}" type="button" class="btn gen_btn">Create New Course</a>
             </div>
             <div class="col-md-12">
                 <div class="white_box">
@@ -39,7 +39,7 @@
                             <thead>
                                 <tr>
                                     <th class="text-center">SL</th>
-                                    <th>Event Title</th>
+                                    <th>Course Title</th>
                                     <th>Date Time</th>
                                     <th>Host</th>
                                     <th>Admission Type</th>
@@ -49,89 +49,102 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if(count($events) > 0)
-                                   @foreach($events as $key => $event)
+                                @if(count($courses) > 0)
+                                   @foreach($courses as $key => $course)
                                         <tr>
                                             <td class="text-center">{{ $page_sl->sl($key)}}</td>
                                             <td>
-                                                <a href="{{ url('admin/manage-event-details/'.$event->id) }}" class="bold_text hov_clr d-block">{{ $event->title }}</a>
-                                                @if($event->venue_city != '' && $event->venue_country != '')
+                                                <a href="{{ url('admin/manage-workshop/details/'.$course->id) }}" class="bold_text hov_clr d-block">{{ $course->title }}</a>
+                                                @if($course->venue_city != '' && $course->venue_country != '')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-land-layer-location"></i> 
-                                                        {{ $event->venue_city }}, {{ optional($event->venueCountry)->name ?? '' }}
+                                                        {{ $course->venue_city }}, {{ optional($course->venueCountry)->name ?? '' }}
                                                     </span>
                                                     <br>
                                                 @endif
                                                 
-                                                @if($event->session_format == 'online')
+                                                @if($course->session_format == 'online')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-video-camera-alt"></i>
                                                         Online
                                                     </span>
                                                 @endif
-                                                @if($event->session_format == 'in_person')
+                                                @if($course->session_format == 'in_person')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-marker"></i>
                                                         In Person
                                                     </span>
                                                 @endif
-                                                @if($event->level == 'beginner')
+                                                @if($course->level == 'beginner')
                                                     <span class="simpl_bdg ms-2">Beginner</span>
-                                                @elseif($event->level == 'intermediate')
+                                                @elseif($course->level == 'intermediate')
                                                     <span class="simpl_bdg ms-2">Intermediate</span>
-                                                @elseif($event->level == 'advanced')
+                                                @elseif($course->level == 'advanced')
                                                     <span class="simpl_bdg ms-2">Advanced</span>
                                                  @endif
                                             </td>
                                             <td>
                                                @php 
-                                                    $date_time = $event->start_date . ' ' . $event->start_time;
-
-                                                    $deadlineDateTime = $event->registration_deadline . ' ' . $event->registration_deadline_time;
-
-                                                    $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                                    $now = \Carbon\Carbon::now();
-
-                                                    $daysRemaining  = $now->diffInDays($deadline, false);
+                                                    $date_time = $course->start_date . ' ' . $course->start_time;  
                                                 @endphp
 
                                                 {{ utc_to_ltz($date_time, 'd M Y, g:i A', local_tz($adminUser)) }}
 
                                                 <br>
 
-                                                @if($deadline->isFuture())
-                                                    <span class="text-warning">
-                                                        {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                    </span>
-                                                @elseif($deadline->isToday())
-                                                    <span class="text-info">Deadline is today</span>
-                                                @else
-                                                    <span class="text-danger">Registration closed</span>
-                                                @endif
+                                                @php 
+                                                    $daysRemaining = null;
+                                                @endphp
+
+                                                @if(!empty($course->registration_deadline))
+
+                                                    @php
+                                                        $deadlineDateTime = $course->registration_deadline . ' ' . ($course->registration_deadline_time ?? '23:59:59');
+
+                                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                                        $now = \Carbon\Carbon::now();
+
+                                                        $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                                    @endphp
+
+                                                    @if($deadline->isPast())
+                                                        <span class="text-danger">Registration closed</span>
+
+                                                    @elseif($daysRemaining == 0)
+                                                        <span class="text-info">Deadline is today</span>
+
+                                                    @else
+                                                        <span class="text-warning">
+                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                                        </span>
+                                                    @endif 
+                                                @endif 
 
                                             </td>
                                             <td>
-                                                {{ $event->host_type == 'member' ? 'Member' : 'Company'}}
+                                                {{ $course->host_type == 'member' ? 'Member' : 'Company'}}
                                             </td>
                                             <td>
-                                                <span class="simpl_bdg green_bdg">{{ $event->admission_type == "free" ? "Free" : "Paid"}}</span> 
+                                                <span class="simpl_bdg green_bdg">{{ $course->admission_type == "free" ? "Free" : "Paid"}}</span> 
                                                 <br>
-                                                 {{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}
+                                                 {{ $course->admission_currency ?? ''}} {{ $course->admission_amount ?? ''}}
                                             </td>
                                             <td>
-                                                {{ date('d-m', strtotime($event->registration_deadline)) }}
+                                                {{ $course->registration_deadline 
+                                                    ? \Carbon\Carbon::parse($course->registration_deadline)->format('d-m') 
+                                                    : '' }}
                                             </td>
                                             <td class="text-center">
                                                 <span class="simpl_bdg green_bdg">Active</span>
                                             </td>
                                             <td class="text-center">
                                                 <div class="dropdown action_btn custom_drop mx-auto">
-                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="course.prcourseDefault();" data-tooltip="More">
                                                         <i class="fi fi-rr-menu-dots-vertical"></i>
                                                     </a>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="{{ url('/admin/event/edit/'.$event->id)}}" class="dropdown-item">Edit</a></li>
-                                                        <li><a class="dropdown-item delete_event" data-id="{{$event->id}}">Delete</a></li>
+                                                        <li><a href="{{ url('/admin/course/edit/'.$course->id)}}" class="dropdown-item">Edit</a></li>
+                                                        <li><a class="dropdown-item delete_course" data-id="{{$course->id}}">Delete</a></li>
                                                     </ul>
                                                 </div>
                                             </td>
@@ -146,18 +159,18 @@
                         </table>
                     </div>
                 </div>
-                <div class="no_info_box">{{ $events->appends(request()->all())->links() }}</div>
+                <div class="no_info_box">{{ $courses->appends(request()->all())->links() }}</div>
             </div>
         </div>
     </div>
 </div>
 @endsection
- 
+
 @push('js')
  <script>
     $(function(){ 
         
-        $('.delete_event').on('click', function(){
+        $('.delete_course').on('click', function(){
             var id = $(this).attr("data-id");
             var form_data={
                 _token: "{{ csrf_token() }}",
@@ -174,7 +187,7 @@
                 cancelButtonText: "No, cancel!", 
             }, function(isConfirm){ 
                 if(isConfirm){
-                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_event']) }}",form_data
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_content']) }}",form_data
                     ).done(function(res){ 
                         pop_up_msg(res.msg);
                         window.location.reload(); 

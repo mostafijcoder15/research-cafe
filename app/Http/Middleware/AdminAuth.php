@@ -9,9 +9,8 @@ class AdminAuth
 {
     public function handle($request, Closure $next)
     {
-        if (!Auth::guard('admin')->check()) {
-            Auth::guard('researchcafe')->logout();
-            return redirect('/');
+        if (!Auth::guard('admin')->check()) { 
+            return redirect('https://researchadmission.com/login');
         }
 
         return $next($request);

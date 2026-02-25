@@ -1,0 +1,647 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\ResearchCafe;
+use App\Country;
+use App\Models\Event;
+use App\Models\EventAudience;
+use App\Models\EventAudienceCountry;
+use App\Models\EventHost;
+use App\Models\EventLanguage;
+use App\Models\EventLearning;
+use App\Models\EventRequirement;
+use App\Models\EventSession;
+use App\Models\EventSkill;
+use App\Models\EventSpeaker;
+use App\Models\EventMembership;
+use App\Models\Company;
+use Auth;
+use DB;
+use Carbon\Carbon;
+use \App\Helpers\PageSL;
+
+class ResearchCafeAdminController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('admin.auth');
+    }
+
+    public function researchCafeDashboardAdmin(){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $baseQuery = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1);    
+
+        $latestEvent = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->orderBy('created_at', 'desc')
+            ->first();
+
+        $upcomingEvents = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->whereDate('start_date', '>=', Carbon::today())
+            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
+            ->orderBy('start_date', 'asc')
+            ->get();  
+
+        $courseQuery = (clone $baseQuery)
+            ->where('create_type', 'course') 
+            ->orderBy('created_at', 'desc') 
+            ->get();
+
+
+        $workshopQuery = (clone $baseQuery)
+            ->where('create_type', 'workshop')
+            ->orderBy('created_at', 'desc')  
+            ->get();
+
+
+        $data = [
+            'adminUser' => $adminUser,
+            'latestEvent' => $latestEvent,
+            'upcomingEvents' => $upcomingEvents,
+            'courseContent' => $courseQuery,
+            'workshopContent' => $workshopQuery,
+        ];
+
+        return view('research_cafe.cafe_admin.admin_dashboard', $data);
+    }
+
+    public function researchRegisteredMemberListAdmin(){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $registeredMemberList = ResearchCafe::where('status',1)
+        ->orderBy('created_at','DESC')
+        ->paginate(30);
+
+        $page_sl = new PageSL($registeredMemberList);
+
+        $data = [
+            'adminUser' => $adminUser,
+            'registeredMemberList' => $registeredMemberList,
+            'page_sl' => $page_sl
+        ];
+        return view('research_cafe.cafe_admin.registered_member_list', $data);
+    }
+
+    public function deleteRegMember(Request $request)
+    {  
+        $adminUser = Auth::guard('admin')->check();
+        ResearchCafe::findOrFail($request->delete_id)->delete();
+
+        return redirect()->route('admin.cafe-registered-member-list')
+            ->with('success', 'Member deleted successfully');
+    }
+
+
+    public function researchMemberProfileAdmin($id){
+        $data['adminUser'] = Auth::guard('admin')->user();
+        $data['registeredMember'] = ResearchCafe::find($id);
+        return view('research_cafe.cafe_admin.member_profile', $data);
+    }
+    public function researchCreateEventAdmin(){
+
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.cafe_admin.event.create_event', $data);
+    }
+
+    public function editEventAdmin($id){
+
+        $editEvent = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
+        $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
+        $selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
+
+        $learningList = $editEvent->learnings
+            ->pluck('learning', 'id')
+            ->toArray();
+
+        $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? '';
+
+        $countries = Country::where('status',1)
+            ->orderBy('name','ASC')
+            ->get();
+
+        $data = [
+            'editEvent' => $editEvent,
+            'languageList' => $languageList,
+            'countries' => $countries,
+            'selectedAudiences' => $selectedAudiences,
+            'selectedCountries' => $selectedCountries,
+            'learningList' => $learningList,
+            'skillList'    => $skillList,
+
+        ];
+
+        return view('research_cafe.cafe_admin.event.edit_event', $data);
+    }
+
+    // Typeahead Search Member
+    public function searchMember(Request $request){
+
+        $search = trim($request->search_terms);
+
+        return ResearchCafe::where('status', 1)
+            ->where(function ($query) use ($search) {
+
+                // First name
+                $query->where('first_name', 'LIKE', "%{$search}%")
+
+                    // Last name
+                    ->orWhere('last_name', 'LIKE', "%{$search}%")
+
+                    // Full name (first + last)
+                    ->orWhereRaw(
+                        "CONCAT(first_name, ' ', last_name) LIKE ?",
+                        ["%{$search}%"]
+                    );
+            })
+            ->select('id', 'first_name', 'last_name', 'email', 'membership_number')
+            ->get();
+    }
+
+    // Typeahead Search Company
+    public function searchCompany(Request $request)
+    {
+        $search = trim($request->search_terms);
+
+        return Company::where('status', 1)
+            ->where('name', 'LIKE', "%{$search}%")
+            ->select('id','name','email')
+            ->get();
+    }
+
+    // Typeahead Search Company
+    public function searchByMemberNo(Request $request)
+    {
+        $search = trim($request->search_terms);
+
+        return ResearchCafe::where('status', 1)
+            ->where(function ($query) use ($search) {
+                // Membership Number
+                $query->where('membership_number', 'LIKE', "%{$search}%");
+            })
+            ->select('id', 'first_name', 'last_name', 'membership_number')
+            ->get();
+    }
+
+
+    public function researchModeratorAdmin(){
+        return view('research_cafe.cafe_admin.moderator');
+    }
+
+    public function cafeAdminLogout(Request $request)
+    {
+        Auth::guard('admin')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        cookie()->queue(cookie()->forget(Auth::guard('admin')->getRecallerName()));
+
+        return redirect('https://researchadmission.com/login');
+    }
+
+    public function researchEventDetailsAdmin(){
+        return view('research_cafe.cafe_admin.event.event_details');
+    }
+
+    public function researchAllEventAdmin(){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $allEvents = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type', '=', 'event') // Enent 
+        ->orderBy('created_at', 'desc') 
+        ->paginate(50);
+
+        $data =[
+            'allEvents' => $allEvents,
+            'adminUser'=> $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.all_event', $data);
+    }
+
+    public function researchAllCourseAdmin(){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $allCourse = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type', '=', 'course') 
+        ->orderBy('created_at', 'desc') 
+        ->paginate(50);
+
+        $data =[
+            'allCourse' => $allCourse,
+            'adminUser'=> $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.all_course', $data);
+    }
+
+    public function researchAllWorkshopAdmin(){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $allWorkshop = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1)
+        ->where('create_type', '=', 'workshop') 
+        ->orderBy('created_at', 'desc') 
+        ->paginate(50);
+
+        $data =[
+            'allWorkshop' => $allWorkshop,
+            'adminUser'=> $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.all_workshop', $data);
+    }
+
+    public function researchEventDetailsNewAdmin($id){
+        $adminUser = Auth::guard('admin')->user();
+
+        $eventDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'eventDetails' => $eventDetails,
+        ];
+        return view('research_cafe.cafe_admin.event.event_details_new',$data);
+    }
+
+    public function researchQuestionCategoryAdmin(){
+        return view('research_cafe.cafe_admin.question_category');
+    }
+
+    public function researchQuestionListAdmin(){
+        return view('research_cafe.cafe_admin.question_list');
+    }
+
+    public function researchQuestionAnswerAdmin(){
+        return view('research_cafe.cafe_admin.question_answer');
+    }
+
+    public function researchMyEventAdmin(){
+        return view('research_cafe.cafe_admin.my_event');
+    }
+
+    public function researchMyWorkshopAdmin(){
+        return view('research_cafe.cafe_admin.my_workshop');
+    }
+
+    public function researchMyCourseAdmin(){
+        return view('research_cafe.cafe_admin.my_course');
+    }
+
+    public function researchMyServiceAdmin(){
+        return view('research_cafe.cafe_admin.my_service');
+    }
+
+    public function researchManageEventAdmin(){
+
+        $adminUser = Auth::guard('admin')->user();
+        $events = Event::where('status', 1)
+            ->where('create_type',  '=', 'event') // Event
+            ->orderBy('created_at','DESC')
+            ->paginate(20);
+
+        $page_sl = new PageSL($events);
+
+        $data = [
+            'events'  => $events,
+            'page_sl' => $page_sl,
+            'adminUser' => $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.event.manage_event', $data);
+    }
+
+    public function researchManageEventDetailsAdmin($id){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $eventDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $eventMemberList = EventMembership::with('member')
+            ->where('event_id', $id)
+            ->get();
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'eventDetails' => $eventDetails,
+            'eventMemberList' => $eventMemberList,
+        ];
+
+        return view('research_cafe.cafe_admin.event.manage_event_details', $data);
+    }
+
+    public function researchManageWorkshopAdmin(){
+        $adminUser = Auth::guard('admin')->user();
+        $workshops = Event::where('status', 1)
+            ->where('create_type',  '=', 'workshop') // Workshop
+            ->orderBy('created_at','DESC')
+            ->paginate(20);
+
+        $page_sl = new PageSL($workshops);
+
+        $data = [
+            'workshops'  => $workshops,
+            'page_sl' => $page_sl,
+            'adminUser' => $adminUser,
+        ];
+        return view('research_cafe.cafe_admin.workshop.manage_workshop', $data);
+    }
+
+    public function researchCreateWorkshopAdmin(){
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.cafe_admin.workshop.create_workshop', $data);
+    }
+
+    public function editWorkshop($id){
+
+        $editWorkshop = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $languageList = $editWorkshop->languages->pluck('language')->implode(',') ?? '';
+        $selectedAudiences = $editWorkshop->audiences->pluck('audience')->toArray();
+        $selectedCountries = $editWorkshop->audienceCountries->pluck('country_id')->toArray();
+
+        $learningList = $editWorkshop->learnings
+            ->pluck('learning', 'id')
+            ->toArray();
+
+        $skillList = $editWorkshop->skills->pluck('skill')->implode(',') ?? '';
+
+        $countries = Country::where('status',1)
+            ->orderBy('name','ASC')
+            ->get();
+
+        $data = [
+            'editWorkshop' => $editWorkshop,
+            'languageList' => $languageList,
+            'countries' => $countries,
+            'selectedAudiences' => $selectedAudiences,
+            'selectedCountries' => $selectedCountries,
+            'learningList' => $learningList,
+            'skillList'    => $skillList,
+
+        ];
+
+        return view('research_cafe.cafe_admin.workshop.edit_workshop', $data);
+    }
+
+
+    public function researchManageWorkshopDetails($id){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $workshopDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $eventMemberList = EventMembership::with('member')
+            ->where('event_id', $id)
+            ->get();
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'workshopDetails' => $workshopDetails,
+            'eventMemberList' => $eventMemberList,
+        ];
+
+        return view('research_cafe.cafe_admin.workshop.manage_workshop_details', $data);
+    }
+
+    public function researchManageCourseAdmin(){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $courses = Event::where('status', 1)
+            ->where('create_type',  '=', 'course') // Course
+            ->orderBy('created_at','DESC')
+            ->paginate(20);
+
+        $page_sl = new PageSL($courses);
+
+        $data = [
+            'courses'  => $courses,
+            'page_sl' => $page_sl,
+            'adminUser' => $adminUser,
+        ];
+        
+        return view('research_cafe.cafe_admin.course.manage_course', $data);
+    }
+
+    public function researchCreateCourseAdmin(){
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.cafe_admin.course.create_course', $data);
+    }
+
+    public function editCourse($id){
+
+        $editCourse = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $languageList = $editCourse->languages->pluck('language')->implode(',') ?? '';
+        $selectedAudiences = $editCourse->audiences->pluck('audience')->toArray();
+        $selectedCountries = $editCourse->audienceCountries->pluck('country_id')->toArray();
+
+        $learningList = $editCourse->learnings
+            ->pluck('learning', 'id')
+            ->toArray();
+
+        $skillList = $editCourse->skills->pluck('skill')->implode(',') ?? '';
+
+        $countries = Country::where('status',1)
+            ->orderBy('name','ASC')
+            ->get();
+
+        $data = [
+            'editCourse' => $editCourse,
+            'languageList' => $languageList,
+            'countries' => $countries,
+            'selectedAudiences' => $selectedAudiences,
+            'selectedCountries' => $selectedCountries,
+            'learningList' => $learningList,
+            'skillList'    => $skillList,
+
+        ];
+
+        return view('research_cafe.cafe_admin.course.edit_course', $data);
+    }
+
+    public function researchManageCourseDetails($id){
+
+        $adminUser = Auth::guard('admin')->user();
+
+        $courseDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $eventMemberList = EventMembership::with('member')
+            ->where('event_id', $id)
+            ->get();
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'courseDetails' => $courseDetails,
+            'eventMemberList' => $eventMemberList,
+        ];
+
+        return view('research_cafe.cafe_admin.course.manage_course_details', $data);
+    }
+
+    public function researchManageServiceAdmin(){
+        return view('research_cafe.cafe_admin.manage_service');
+    }
+
+    public function researchReserveSeatAdmin(){
+        return view('research_cafe.cafe_admin.reserve_a_seat');
+    } 
+
+    
+
+    
+
+    public function researchMyCommunityAdmin(){
+        return view('research_cafe.cafe_admin.my_community');
+    }
+
+    public function researchMyCommunityDetailsAdmin(){
+        return view('research_cafe.my_community_details');
+    }
+}

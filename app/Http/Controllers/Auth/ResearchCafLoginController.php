@@ -140,9 +140,8 @@ class ResearchCafLoginController extends Controller
             ->where('status', 1)
             ->first();
 
-        if ($cafeUser && Hash::check($password, $cafeUser->password)) {
-            // Login using researchcafe guard
-            Auth::guard('admin')->logout();
+        if ($cafeUser && Hash::check($password, $cafeUser->password)) {   
+          
             Auth::guard('researchcafe')->login($cafeUser);
 
             $request->session()->regenerate();

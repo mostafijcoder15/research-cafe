@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Event Create @endpush
+@push('title') Course Create @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
@@ -205,7 +205,7 @@
         border-radius: .375rem;
     }
     .list_item{
-        /* border: 1px solid #afaad62e; */
+        border: 1px solid #afaad62e;
         border-radius: .375rem;
         background: #afaad626;
     }
@@ -312,7 +312,6 @@
         padding: 0.5rem 1rem;
         text-align: center;
     }
-
 </style>
 @endpush
 @section('content')
@@ -321,11 +320,11 @@
         <div class="row create_event">
             <div class="col-md-12 step_1_title">
                 <h6 class="page_title">
-                    <i class="fi fi-rr-calendar-image"></i>
-                    Event Create
+                    <i class="fi fi-rr-department"></i>
+                    Course Create
                 </h6>
             </div>
-            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_event'])}}" data-redirect="{{route('admin.manage-event')}}" class="event_form">
+            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}" data-redirect="{{route('admin.manage-course')}}" class="content_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <input type="hidden" name="create_type" value="1" /> <!--1 = event-->
                 <div class="step_1">
@@ -481,7 +480,7 @@
                                                 <label class="form-label" for="certificate_completion">Certificate of Completion</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_completion" value="1" checked/>
+                                                        <input type="radio" name="certificate_completion" value="1"/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
@@ -494,11 +493,11 @@
                                                 <label class="form-label" for="certificate_participation">Certificate of Participation</label>
                                                 <div class="radio_box">
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="1" checked/>
+                                                        <input type="radio" name="certificate_participation" value="1"/>
                                                         <span>Yes</span>
                                                     </label>
                                                     <label>
-                                                        <input type="radio" name="certificate_participation" value="2"/>
+                                                        <input type="radio" name="certificate_participation" value="0"/>
                                                         <span>No</span>
                                                     </label>
                                                 </div>
@@ -621,7 +620,7 @@
                                     <i class="fi fi-rr-skill-alt"></i>
                                     Skills you'll gain
                                 </h6>
-                                <span class="light_text d-block mb-3">You can add multiple</span>
+                                <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, dignissimos.</span>
                                 <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" data-role="tagsinput">
                             </div>
                         </div>
@@ -653,45 +652,45 @@
 
                         <!-- Hidden inputs (must be inside form) -->
                         <div id="requirement_hidden_inputs"></div>
-                    </div>
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-time-fast"></i>
-                                Session Breakdown
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                        </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_more_session_div mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Session">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-time-fast"></i>
+                                    Session Breakdown
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_more_session_div mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row" id="append_session"></div>
-                    <div class="row mt-4">
-                        <div class="col-md-11">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-speaker"></i>
-                                Session Speaker
-                            </h6>
-                            <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
-                        </div>
-                        <div class="col-md-1 text-center">
-                            <div class="action_btn add_speaker_btn mx-auto">
-                                <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
-                                    <i class="fi fi-rr-plus"></i>
-                                </a>
+                        <div class="row" id="append_session"></div>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-speaker"></i>
+                                    Session Speaker
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_speaker_btn mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row" id="append_speaker"></div>
+                        <div class="row" id="append_speaker"></div>
 
-                    <div class="col-md-12 mt-3">
-                        <div class="list_item speaker_list"></div>
-                    </div>
+                        <div class="col-md-12 mt-3">
+                            <div class="list_item speaker_list"></div>
+                        </div>
+                    </div> 
                     <div class="col-md-12 text-end mt-4">
                         <button type="button" class="btn gen_btn_cl back_btn">Back</button>
                         <button class="btn gen_btn next_btn">Save</button>
@@ -729,7 +728,7 @@
         // Company Bloodhound
         var companyBH = new Bloodhound({
             datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
-                'first_name', 'last_name', 'email', 'membership_number'
+                'name','email'
             ),
             queryTokenizer: Bloodhound.tokenizers.whitespace,
             remote: {
@@ -754,8 +753,11 @@
                     name: sourceType,
                     source: source,
                     display: function (item) {
-                        // return item.email;
-                        return item.first_name + ' ' + item.last_name + ' '+ "(" +item.email + ")";
+                        if (sourceType === 'company') {
+                            return item.name + ' (' + item.email + ')';
+                        } else {
+                            return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+                        }  
                     },
                     limit: 10,
                     templates: {
@@ -764,7 +766,7 @@
                             if (sourceType === 'company') {
                                 return `
                                     <div class="text-left">
-                                        ${row.first_name} ${row.last_name ?? ''}
+                                        ${row.name}
                                         <strong>(${row.email})</strong>
                                     </div>
                                 `;
@@ -1332,7 +1334,7 @@
         });
 
 
-        $('.event_form').on('submit', function(event){
+        $('.content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
             ajax_form(self, function(self){
