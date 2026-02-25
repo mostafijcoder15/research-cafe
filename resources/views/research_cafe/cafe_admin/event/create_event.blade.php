@@ -577,6 +577,19 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="featured_status">Featured Event</label>
+                                                <div class="radio_box">
+                                                    <label>
+                                                        <input type="radio" name="featured_status" value="1"/>
+                                                        <span>Yes</span>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" name="featured_status" value="0"/>
+                                                        <span>No</span>
+                                                    </label>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

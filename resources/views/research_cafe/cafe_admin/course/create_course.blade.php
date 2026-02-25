@@ -326,7 +326,7 @@
             </div>
             <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}" data-redirect="{{route('admin.manage-course')}}" class="content_form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                <input type="hidden" name="create_type" value="1" /> <!--1 = event-->
+                <input type="hidden" name="create_type" value="course" />
                 <div class="step_1">
                     <div class="col-md-12">
                         <div class="white_box total_box">
