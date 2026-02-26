@@ -38,14 +38,14 @@
                         <table class="table line_tbl">
                             <thead>
                                 <tr>
-                                    <th class="text-center">SL</th>
-                                    <th>Event Title</th>
-                                    <th>Date Time</th>
-                                    <th>Host</th>
-                                    <th>Admission Type</th>
-                                    <th>Registered</th>
-                                    <th class="text-center">Status</th>
-                                    <th class="text-center">Action</th>
+                                    <th class="text-center" style="width:5%;">SL</th>
+                                    <th style="width:25%;">Event Title</th>
+                                    <th style="width:15%;">Date Time</th>
+                                    <th style="width:15%;">Host</th>
+                                    <th style="width:12%;">Admission Type</th>
+                                    <th style="width:10%;">Registered</th>
+                                    <th class="text-center" style="width:8%;">Status</th>
+                                    <th class="text-center" style="width:10%;">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -53,8 +53,15 @@
                                    @foreach($events as $key => $event)
                                         <tr>
                                             <td class="text-center">{{ $page_sl->sl($key)}}</td>
-                                            <td>
-                                                <a href="{{ url('admin/manage-event/details/'.$event->id) }}" class="bold_text hov_clr d-block">{{ $event->title }}</a>
+                                            <td>   
+                                                <a href="{{ url('admin/manage-event/details/'.$event->id) }}" 
+                                                class="bold_text hov_clr d-block me-2">
+                                                    {{ $event->title }}
+                                                    @if($event->featured_status == 1)
+                                                      <i class="fi fi-rr-star text-warning ms-1"></i> 
+                                                    @endif
+                                                </a>   
+                                             
                                                 @if($event->venue_city != '' && $event->venue_country != '')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-land-layer-location"></i> 
