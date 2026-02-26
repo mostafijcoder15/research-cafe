@@ -276,10 +276,11 @@
         border-right: 1px solid #afaad652;
     }
     .featured_event .event_body .box .title{
-        font-size: 1.1rem;
+        font-size: 1rem;
         font-weight: 600;
         margin-bottom: 1rem;
         line-height: 1.25;
+        color: #50519e;
     }
     .featured_event .event_body .box .flex_item{
         padding: 0;
@@ -298,27 +299,28 @@
     }
     .featured_event .event_body .box .bottom{
         border-top: 1px solid #afaad652;
-        padding-top: .5rem;
+        padding-top: 1rem;
         margin-top: 1rem;
     }
     .featured_event .event_body .box .bottom .items .simpl_bdg {
         margin: 0 .5rem .5rem 0;
     }
-    .featured_event .event_body .box .bottom .reg_close_line {
+    .featured_event .event_body .box .reg_close_line {
         color: brown;
     }
-    .featured_event .event_body .box .bottom .reg_close_line .fi {
-        top: .1rem;
+    .featured_event .event_body .box .reg_close_line .fi {
+        top: .15rem;
         position: relative;
         margin-right: .25rem;
     }
-    .featured_event .event_body .box .bottom .reg_close_line span {
+    .featured_event .event_body .box .reg_close_line span {
         font-weight: 600;
     }
     .featured_event .event_body .box .tick_box {
         display: flex;
         width: 100%;
         gap: .25rem;
+        margin-bottom: .75rem;
     }
     .featured_event .event_body .box .tick_box .left {
         width: 2rem;
@@ -369,7 +371,7 @@
     }
     .featured_event .footer_bar {
         background: #fff;
-        padding: .5rem 1rem 1rem;
+        padding: 1rem;
         border-bottom-left-radius: 0.75rem;
         border-bottom-right-radius: .75rem;
         border-top: 1px solid #afaad652;
@@ -409,21 +411,6 @@
     .featured_event .footer_bar .simpl_bdg.seat_left {
         background: #f9dfc0c7;
         color: #6a5131;
-    }
-    .featured_event .footer_bar .fees {
-        display: inline-block;
-        line-height: 1;
-        top: .5rem;
-        position: relative;
-        margin-right: 1rem;
-    }
-    .featured_event .footer_bar .fees .light_text {
-        text-transform: none;
-    }
-    .featured_event .footer_bar .fees .amount {
-        font-size: large;
-        font-family: ui-serif;
-        font-weight: 600;
     }
 
     .event_box .event_top .title{
@@ -663,7 +650,7 @@
         padding: .75rem;
         border: 1px solid #afaad62e;
         border-radius: .375rem;
-        color: #161c2d;
+        color: #3f4454;
         min-height: 17.5rem;
         background: #fff;
     }
@@ -1185,7 +1172,8 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()" class="modal_view" data-link="{{ url('book-service-modal') }}">
+                            {{-- <a href="javacript:void()" class="modal_view" data-link="{{ url('book-service-modal') }}"> --}}
+                            <a href="javacript:void()">
                                 <div class="top_flex_menu book_service">
                                     <div class="left">
                                         <i class="fi fi-rr-time-twenty-four"></i>
@@ -1199,7 +1187,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-mentor-modal') }}">
+                            <a href="javacript:void()">
                                 <div class="top_flex_menu consult_mentor">
                                     <div class="left">
                                         <i class="fi fi-rr-people-network-partner"></i>
@@ -1213,7 +1201,7 @@
                             </a>
                         </div>
                         <div class="col-md-3">
-                            <a href="javacript:void()" class="modal_view" data-link="{{ url('consult-peer-modal') }}">
+                            <a href="javacript:void()">
                                 <div class="top_flex_menu consult_peer">
                                     <div class="left">
                                         <i class="fi fi-rr-meeting"></i>
@@ -1361,7 +1349,7 @@
                         <div class="row">
                             <div class="col-md-6 bor_right">
                                 <div class="box">
-                                    <div class="title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem, ea?</div>
+                                    <div class="title">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempore quos tempora eligendi minus.</div>
                                     <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores, saepe autem totam nam ipsa possimus velit cupiditate vitae architecto reiciendis. Explicabo soluta adipisci nisi excepturi?</p>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
@@ -1386,7 +1374,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-6 mt-2">
                                             <div class="flex_item">
                                                 <div class="left">
                                                     <i class="fi fi-rr-video-camera-alt"></i>
@@ -1397,19 +1385,19 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="reg_close_line mt-3">
+                                            <i class="fi fi-rr-time-quarter-to"></i>
+                                            Registration closes <span>&nbsp;30 Dec 2025, 6.15 PM&nbsp;</span>
+                                        </div>
                                     </div>
                                     <div class="bottom">
-                                        <div class="light_text mb-2">Eligibility & Credentials</div>
+                                        {{-- <div class="light_text mb-2">Eligibility & Credentials</div> --}}
                                         <div class="items">
                                             <span class="simpl_bdg">PhD Applicants</span>
                                             <span class="simpl_bdg">Beginner Level</span>
                                             <span class="simpl_bdg">Certificate</span>
                                             <span class="simpl_bdg">English &bull; Bangla</span>
                                             <span class="simpl_bdg">Recording Provided</span>
-                                        </div>
-                                        <div class="reg_close_line mt-2">
-                                            <i class="fi fi-rr-time-quarter-to"></i>
-                                            Registration closes <span>&nbsp;30 Dec 2025&nbsp;</span> at midnight
                                         </div>
                                     </div>
                                 </div>
@@ -1482,24 +1470,35 @@
                     </div>
                     <div class="footer_bar">
                         <div class="row">
-                            <div class="col-md-4">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <div class="host_logo">
-                                            <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                <div class="host_logo">
+                                                    <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                                </div>
+                                            </div>
+                                            <div class="right">
+                                                <div class="light_text">Hosted By</div>
+                                                <div class="bold_text">ABC Consultation</div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="right">
-                                        <div class="light_text">Hosted By</div>
-                                        <div class="bold_text">ABC Consultation</div>
+                                    <div class="col-md-6">
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                <i class="fi fi-rr-fee-receipt"></i>
+                                            </div>
+                                            <div class="right">
+                                                <div class="light_text">Admission Fees</div>
+                                                <div class="bold_text">£50</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-8 text-end">
-                                <div class="fees">
-                                    <div class="light_text">Admission Fees</div>
-                                    <div class="amount">£50</div>
-                                </div>
+                            <div class="col-md-6 text-end">
                                 <span class="simpl_bdg ms-2 seat_left">
                                     <i class="fi fi-rr-user"></i>
                                     Only 12 seats left

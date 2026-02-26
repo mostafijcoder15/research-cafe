@@ -45,8 +45,9 @@
         body {
             font-family: "Assistant", serif;
             font-size: .9rem;
-            font-weight: 300;
+            font-weight: 400;
             background-color: #f4f3f8;
+            color: #3f4454;
         }
         h1, h2, h3, h4, h5, h6 {
             font-family: "Assistant", serif;
