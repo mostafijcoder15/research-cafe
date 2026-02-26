@@ -185,12 +185,19 @@ class ResearchCafeController extends Controller
     public function cafeLogout(Request $request)
     {
         // Logout from both guards
+        $cafeUser = Auth::guard('researchcafe')->user();
+
+        if ($cafeUser) {
+            $cafeUser->last_session_id = null;
+            $cafeUser->save();
+        }
         
         Auth::guard('researchcafe')->logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken(); 
 
-        cookie()->queue(cookie()->forget(Auth::guard('researchcafe')->getRecallerName()));
+        //cookie()->queue(cookie()->forget(Auth::guard('researchcafe')->getRecallerName()));
         
         return redirect('https://researchadmission.com/login');
     }

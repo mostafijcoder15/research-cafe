@@ -54,25 +54,34 @@ class ResearchCafeAdminLoginController extends Controller
         $adminUser = Admin::where('email', $email)
             ->where('type', 2) // শুধুমাত্র টাইপ 2 Admin
             ->where('status', 1)
-            ->first();
+            ->first(); 
 
         if ($adminUser && Hash::check($password, $adminUser->password)) { 
+
+            /*
+            |----------------------------------------------------------------------
+            | Kill old session safely BEFORE login to avoid wiping other guards
+            |----------------------------------------------------------------------
+            */
+            $oldSessionId = $adminUser->last_session_id;
+
+            if ($oldSessionId && $oldSessionId !== Session::getId()) {
+                DB::table('sessions')->where('id', $oldSessionId)->delete();
+            }
+
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
             // Login using admin guard
-            Auth::guard('admin')->login($adminUser, true);
-
-            $request->session()->regenerate();
-
-            // Remove old session if exists
-            // if ($adminUser->last_session_id && $adminUser->last_session_id !== Session::getId()) {
-            //     DB::table('sessions')->where('id', $adminUser->last_session_id)->delete();
-            // }
+            Auth::guard('admin')->login($adminUser, true); 
 
             $adminUser->last_session_id = Session::getId();
             $adminUser->last_logged_timezone = $request->last_logged_timezone;
             $adminUser->last_logged_at = now();
             $adminUser->save();
 
-            return redirect()->route('cafe-admin-dashboard');
+            // return redirect()->route('cafe-admin-dashboard');
+            return redirect()->intended(route('cafe-admin-dashboard'));
         }
 
         /*
