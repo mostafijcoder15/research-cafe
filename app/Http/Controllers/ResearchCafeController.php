@@ -145,6 +145,10 @@ class ResearchCafeController extends Controller
     public function researchReserveSeat(){ 
         return view('research_cafe.reserve_a_seat'); 
     }
+
+    public function researchReserveSeatNew(){ 
+        return view('research_cafe.reserve_a_seat_new'); 
+    }
   
     public function researchCreateWorkshop(){ 
         return view('research_cafe.create_workshop'); 

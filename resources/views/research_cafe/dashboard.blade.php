@@ -281,6 +281,7 @@
         margin-bottom: 1rem;
         line-height: 1.25;
         color: #50519e;
+        display: block;
     }
     .featured_event .event_body .box .flex_item{
         padding: 0;
@@ -289,10 +290,11 @@
     .featured_event .event_body .box .flex_item:hover{
         background: none;
     }
-    .featured_event .light_text{
+    .featured_event .light_text.light_title{
         font-weight: 300;
         text-transform: uppercase;
         font-size: .8rem;
+        color: #2f3132;
     }
     .featured_event .event_body .box .flex_item .right .bold_text{
         color: initial;
@@ -343,6 +345,7 @@
     .featured_event .event_body .box.speaker_box .flex_item .right .light_text {
         text-transform: none !important;
         font-size: .85rem;
+        font-weight: 300 !important;
     }
     .featured_event .event_body .box.speaker_box .flex_item .right .uni_name {
         font-weight: 300;
@@ -884,6 +887,10 @@
         object-fit: cover;
         border-radius: 0.375rem
     } */
+    .cafe_premium .cafe_box .title_img {
+        width: 75%;
+        margin-bottom: 1rem;
+    }
     .cafe_premium .cafe_box .cafe_title {
         font-size: 1.15rem;
         line-height: 1.5;
@@ -924,6 +931,10 @@
     }
     .my_question .white_box{
         padding: .75rem;
+    }
+    .my_question .white_box .white_box_title{
+        border-bottom: 1px solid #afaad652;
+        padding-bottom: .75rem;
     }
     .my_question .item{
         display: flex;
@@ -1164,8 +1175,8 @@
                                         <i class="fi fi-rr-message-question"></i>
                                     </div>
                                     <div class="right">
-                                        <span class="sub_line">Have a query on Research?</span>
-                                        <div class="title_line">Ask a Question</div>
+                                        <span class="sub_line">Got a Research Question?</span>
+                                        <div class="title_line">Ask the Community</div>
                                         <div class="simpl_bdg">Coming Soon</div>
                                     </div>
                                 </div>
@@ -1283,14 +1294,11 @@
                 <div class="my_question mb-4">
                     <div class="white_box">
                         <div class="row">
-                            <div class="col-md-8">
+                            <div class="col-md-12">
                                 <h6 class="white_box_title mb-3">
                                     <i class="fi fi-rr-message-question"></i>
                                     My Questions
                                 </h6>
-                            </div>
-                            <div class="col-md-4 text-end">
-    
                             </div>
                         </div>
                         <div class="item">
@@ -1349,7 +1357,7 @@
                         <div class="row">
                             <div class="col-md-6 bor_right">
                                 <div class="box">
-                                    <div class="title">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempore quos tempora eligendi minus.</div>
+                                    <a href="{{ url('event-details-new') }}" class="title hov_clr">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempore quos tempora eligendi minus.</a>
                                     <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores, saepe autem totam nam ipsa possimus velit cupiditate vitae architecto reiciendis. Explicabo soluta adipisci nisi excepturi?</p>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
@@ -1358,7 +1366,7 @@
                                                     <i class="fi fi-rr-calendar"></i>
                                                 </div>
                                                 <div class="right">
-                                                    <div class="light_text">Date</div>
+                                                    <div class="light_text light_title">Date</div>
                                                     <div class="bold_text">Sat, 13 Dec 2025</div>
                                                 </div>
                                             </div>
@@ -1369,7 +1377,7 @@
                                                     <i class="fi fi-rr-clock"></i>
                                                 </div>
                                                 <div class="right">
-                                                    <div class="light_text">Time & Duration</div>
+                                                    <div class="light_text light_title">Time & Duration</div>
                                                     <div class="bold_text">4.45 - 6.15 PM &bull; 90 min</div>
                                                 </div>
                                             </div>
@@ -1380,7 +1388,7 @@
                                                     <i class="fi fi-rr-video-camera-alt"></i>
                                                 </div>
                                                 <div class="right">
-                                                    <div class="light_text">Event Format</div>
+                                                    <div class="light_text light_title">Event Format</div>
                                                     <div class="bold_text">Online &bull; Live via Zoom</div>
                                                 </div>
                                             </div>
@@ -1404,7 +1412,7 @@
                             </div>
                             <div class="col-md-3 bor_right">
                                 <div class="box">
-                                    <div class="light_text mb-2">What You'll Learn</div>
+                                    <div class="light_text mb-3 light_title">What You'll Learn</div>
                                     <div class="tick_box">
                                         <div class="left">
                                             <i class="fi fi-rr-check"></i>
@@ -1433,7 +1441,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="box speaker_box">
-                                    <div class="light_text mb-2">Speakers</div>
+                                    <div class="light_text mb-3 light_title">Speakers</div>
                                     <div class="flex_item">
                                         <div class="left">
                                             DR
@@ -1480,7 +1488,7 @@
                                                 </div>
                                             </div>
                                             <div class="right">
-                                                <div class="light_text">Hosted By</div>
+                                                <div class="light_text light_title">Hosted By</div>
                                                 <div class="bold_text">ABC Consultation</div>
                                             </div>
                                         </div>
@@ -1491,7 +1499,7 @@
                                                 <i class="fi fi-rr-fee-receipt"></i>
                                             </div>
                                             <div class="right">
-                                                <div class="light_text">Admission Fees</div>
+                                                <div class="light_text light_title">Admission Fees</div>
                                                 <div class="bold_text">£50</div>
                                             </div>
                                         </div>
@@ -1723,6 +1731,11 @@
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
                                         </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
+                                        </span>
                                         <div class="row mt-3">
                                             {{-- <div class="col-md-4 pe-0">
                                                 <a href="{{ url('all-course')}}" type="button" class="text_btn mt-1">
@@ -1768,6 +1781,11 @@
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
                                         </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
+                                        </span>
                                         <div class="row mt-3">
                                             <div class="col-md-12">
                                                 <div class="speaker_item">
@@ -1807,6 +1825,11 @@
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
                                         </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
+                                        </span>
                                         <div class="row mt-3">
                                             <div class="col-md-12">
                                                 <div class="speaker_item">
@@ -1845,6 +1868,11 @@
                                             <i class="fi fi-rr-clock"></i>
                                             Time: 
                                             <span class="bold">5 PM - 6 PM</span>
+                                        </span>
+                                        <span class="light_text">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Session Format: 
+                                            <span class="bold">Online</span>
                                         </span>
                                         <div class="row mt-3">
                                             <div class="col-md-12">
@@ -2422,7 +2450,8 @@
                     <div class="col-md-4">
                         <div class="cafe_box">
                             {{-- <img src="{{ asset('web/images/cafe-supervisor-banner.png') }}" class="img-fluid" alt=""> --}}
-                            <div class="cafe_title">R1. Research Supervisor</div>
+                            <img src="{{ asset('web/images/ra-supervisor-logo-white.png') }}" class="img-fluid title_img" alt="">
+                            {{-- <div class="cafe_title">R1. Research Supervisor</div> --}}
                             <div class="cafe_text">
                                 If your funding is ready, explore our supervisor directory, connect with supervisors, share your research proposal & secure a supervisor.
                             </div>
@@ -2433,7 +2462,8 @@
                     <div class="col-md-4">
                         <div class="cafe_box">
                             {{-- <img src="{{ asset('web/images/cafe-intern-banner.png') }}" class="img-fluid" alt=""> --}}
-                            <div class="cafe_title">R1. Research Internship</div>
+                            <img src="{{ asset('web/images/ra_internship.png') }}" class="img-fluid title_img" alt="">
+                            {{-- <div class="cafe_title">R1. Research Internship</div> --}}
                             <div class="cafe_text">
                                 3-Month Internships with PhD Mentors — For Research Café Members Only.
                             </div>
@@ -2444,7 +2474,8 @@
                     <div class="col-md-4">
                         <div class="cafe_box">
                             {{-- <img src="{{ asset('web/images/cafe-freelance-banner.png') }}" class="img-fluid" alt=""> --}}
-                            <div class="cafe_title">R1. Research Freelance</div>
+                            <img src="{{ asset('web/images/ra_freelance.png') }}" class="img-fluid title_img" alt="">
+                            {{-- <div class="cafe_title">R1. Research Freelance</div> --}}
                             <div class="cafe_text">
                                 Freelance work for qualified members seeking part-time or full-time research assignments.
                             </div>
