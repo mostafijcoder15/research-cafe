@@ -140,7 +140,12 @@ class ResearchCafLoginController extends Controller
             ->where('status', 1)
             ->first();
 
-        if ($cafeUser && Hash::check($password, $cafeUser->password)) {   
+        if ($cafeUser && Hash::check($password, $cafeUser->password)) { 
+
+            Auth::guard('researchcafe')->login($cafeUser); 
+            
+            // THEN regenerate session (IMPORTANT)
+            $request->session()->regenerate();
 
             /*
             |----------------------------------------------------------------------
@@ -151,21 +156,15 @@ class ResearchCafLoginController extends Controller
 
             if ($oldSessionId && $oldSessionId !== Session::getId()) {
                 DB::table('sessions')->where('id', $oldSessionId)->delete();
-            }
-
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-          
-            Auth::guard('researchcafe')->login($cafeUser); 
-           
+            }  
 
             $cafeUser->last_session_id = Session::getId();
             $cafeUser->last_logged_timezone = $request->last_logged_timezone;
             $cafeUser->last_logged_at = now();
             $cafeUser->save();
 
-            // return redirect()->route('cafe-dashboard');
-            return redirect()->intended(route('cafe-dashboard'));
+             return redirect()->route('cafe-dashboard');
+            //return redirect()->intended(route('cafe-dashboard'));
         } 
         /*
         |--------------------------------------------------------------------------

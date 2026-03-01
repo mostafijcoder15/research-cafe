@@ -126,10 +126,17 @@ return [
     |
     */
 
-    'cookie' => env(
+    // 'cookie' => env(
+    //     'SESSION_COOKIE',
+    //     Str::slug(env('APP_NAME', 'laravel'), '_').'_session'
+    // ),
+
+    'cookie' => env('CAFE_ADMIN', false)
+    ? env('CAFE_ADMIN_SESSION_COOKIE', 'cafe_admin_session')
+    : env('CAFE_SESSION_COOKIE', env(
         'SESSION_COOKIE',
         Str::slug(env('APP_NAME', 'laravel'), '_').'_session'
-    ),
+      )),
 
     /*
     |--------------------------------------------------------------------------

@@ -46,49 +46,34 @@ class ResearchCafeAdminLoginController extends Controller
         $email = $request->email;
         $password = $request->password;
 
-        /*
-        |--------------------------------------------------------------------------
-        | Try Admin Login (type=2 only)
-        |--------------------------------------------------------------------------
-        */
         $adminUser = Admin::where('email', $email)
-            ->where('type', 2) // শুধুমাত্র টাইপ 2 Admin
+            ->where('type', 2)
             ->where('status', 1)
-            ->first(); 
+            ->first();
 
-        if ($adminUser && Hash::check($password, $adminUser->password)) { 
+        if ($adminUser && Hash::check($password, $adminUser->password)) {
 
-            /*
-            |----------------------------------------------------------------------
-            | Kill old session safely BEFORE login to avoid wiping other guards
-            |----------------------------------------------------------------------
-            */
+            // Login FIRST
+            Auth::guard('admin')->login($adminUser, true);
+
+            // THEN regenerate session (IMPORTANT)
+            $request->session()->regenerate();
+
+            // Kill old session (optional but safe)
             $oldSessionId = $adminUser->last_session_id;
 
             if ($oldSessionId && $oldSessionId !== Session::getId()) {
                 DB::table('sessions')->where('id', $oldSessionId)->delete();
             }
 
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            // Login using admin guard
-            Auth::guard('admin')->login($adminUser, true); 
-
             $adminUser->last_session_id = Session::getId();
             $adminUser->last_logged_timezone = $request->last_logged_timezone;
             $adminUser->last_logged_at = now();
             $adminUser->save();
 
-            // return redirect()->route('cafe-admin-dashboard');
-            return redirect()->intended(route('cafe-admin-dashboard'));
+            return redirect()->route('cafe-admin-dashboard');
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Login Failed
-        |--------------------------------------------------------------------------
-        */
         return back()->withErrors([
             'email' => 'Invalid credentials or account inactive.',
         ]);

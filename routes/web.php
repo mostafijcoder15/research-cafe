@@ -23,15 +23,12 @@ Route::get('/clear-all', function() {
     Artisan::call('config:cache');
     Artisan::call('config:clear');
     return "All is cleared";
-});
+}); 
 
-Route::get('/', function () {
-    return redirect('https://researchadmission.com/login');
-    // return redirect('http://research_applicant.test/login');
-});
-
-Route::get('/register-cafe', [App\Http\Controllers\HomeController::class,'signupFormCafe'])->name('signup-form-cafe');
-Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'signupFormCafeDemo'])->name('signup-form-cafe');
+// Route::get('/', function () {
+//     return redirect('https://researchadmission.com/login');
+//     // return redirect('http://research_applicant.test/login');
+// }); 
 
 
 // Research Cafe
@@ -46,9 +43,9 @@ Route::get('/register-cafe-demo', [App\Http\Controllers\HomeController::class,'s
 //     Route::get('/login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'showCafeLoginForm'])->name('cafe-login');
 // });
 
-Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
-Route::post('/cafe/admin-signin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLogin'])->name('cafe-admin-signin');
-Route::get('/admin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLoginForm'])->name('admin-login-form');
+// Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');
+// Route::post('/cafe/admin-signin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLogin'])->name('cafe-admin-signin');
+// Route::get('/admin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLoginForm'])->name('admin-login-form');
 
  
 
@@ -58,11 +55,7 @@ Route::get('sub-content/{name}', [
 ])->name('sub-content');
 
 
- Route::get('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'ajax_get'])
-        ->name('basic.ajax-get');
-
-Route::post('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'ajax_post'])
-->name('basic.ajax-post');
+ 
 
 // Cron Jobs
 // Route::group([

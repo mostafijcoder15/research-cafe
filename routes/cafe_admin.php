@@ -1,4 +1,15 @@
-<?php
+<?php 
+ 
+
+Route::get('/', 
+        [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLoginForm']
+)->name('admin-login-form');  
+
+Route::post('/admin-signin', 
+        [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLogin']
+)->name('cafe-admin-signin'); 
+
+Route::middleware(['admin.auth'])->group(function () {  
         // Both Ajax
         Route::get('ajax/{name}', [App\Http\Controllers\Admin\AjaxController::class,'ajax_get'])
         ->name('admin.ajax-get');
@@ -133,4 +144,6 @@
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
                 ->name('admin-cafe-my-community-details');  
 
+});
+  
 ?>
