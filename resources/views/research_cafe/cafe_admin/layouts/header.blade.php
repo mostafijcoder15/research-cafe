@@ -322,7 +322,7 @@
                 @else
                     <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                     <li><a href="{{ url('/admin/question-category') }}" class="sub-menu-item">Q&A</a></li>
-                    <li class="has-submenu parent-menu-item">
+                    {{-- <li class="has-submenu parent-menu-item">
                         <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
                         <ul class="submenu">
                             <li>
@@ -374,7 +374,7 @@
                                 </a>
                             </li>
                         </ul>
-                    </li>
+                    </li> --}}
                     <li class="{{ request()->is(['admin/my-community', 'admin/my-community-details']) ? 'active' : '' }}"><a href="{{ url('/admin/my-community') }}" class="sub-menu-item">Community</a></li>
                     {{-- <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li> --}}
                 @endif 

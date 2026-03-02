@@ -663,7 +663,7 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12 mb-4">
-                <div class="msg_box">
+                {{-- <div class="msg_box">
                     <div class="left">
                         <i class="fi fi-rr-hand-wave"></i>
                     </div>
@@ -674,8 +674,8 @@
                         </span>
                         <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
                     </div>
-                </div>
-                <div class="white_box top_flex_menu_box">
+                </div> --}}
+               <!-- <div class="white_box top_flex_menu_box">
                     <div class="row">
                         <div class="col-md-3">
                             <a href="javacript:void()" class="ask_question">
@@ -808,7 +808,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div>-->
             @if($latestEvent && !empty($latestEvent))
                 <div class="col-md-8">
                     <div class="white_box event_box">
@@ -1445,7 +1445,7 @@
                     </div>
                 </div>
             @endif
-            <div class="col-md-12 mt-4 split_part">
+            {{-- <div class="col-md-12 mt-4 split_part">
                 <div class="row">
                     <div class="col-md-4 admission_fair">
                         <div class="white_box">
@@ -1555,8 +1555,8 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-12 mt-4">
+            </div> --}}
+            <!--<div class="col-md-12 mt-4">
                 <div class="white_box cafe_premium">
                     <div class="row">
                         <div class="col-md-4">
@@ -1615,7 +1615,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
         </div>
     </div>
