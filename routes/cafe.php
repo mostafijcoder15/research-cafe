@@ -6,11 +6,7 @@ Route::get('/register-cafe',
 
 Route::get('/register-cafe-demo', 
         [App\Http\Controllers\HomeController::class,'signupFormCafeDemo']
-)->name('signup-form-cafe');
-
-Route::post('/cafe-signin', 
-        [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin']
-)->name('cafe-signin');
+)->name('signup-form-cafe'); 
 
 Route::get('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'ajax_get'])
         ->name('basic.ajax-get');
