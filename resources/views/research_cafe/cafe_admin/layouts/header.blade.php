@@ -318,7 +318,7 @@
                     <li class="{{ request()->is(['admin/create-event', 'admin/manage-event-details']) ? 'active' : '' }}"><a href="{{ url('admin/manage-event') }}" class="sub-menu-item">Manage Event</a></li>
                     <li class="{{ request()->is(['admin/create-workshop']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
                     <li class="{{ request()->is(['admin/create-course']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-course') }}" class="sub-menu-item">Manage Course</a></li>
-                    <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li>
+                    {{-- <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li> --}}
                 @else
                     <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                     <li><a href="{{ url('/admin/question-category') }}" class="sub-menu-item">Q&A</a></li>

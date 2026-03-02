@@ -84,7 +84,7 @@
                                                  @endif
                                             </td>
                                             <td>
-                                               @php 
+                                                @php 
                                                     $date_time = $course->start_date . ' ' . $course->start_time;  
                                                 @endphp
 
