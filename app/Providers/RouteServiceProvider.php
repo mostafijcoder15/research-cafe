@@ -68,15 +68,9 @@ class RouteServiceProvider extends ServiceProvider
     }
 
     protected function mapCafeRoutes()
-    {
-        // Route::group([
-        //     'middleware' => ['web', 'cafe.auth'], 
-        //     'namespace' => $this->namespace,
-        // ], function ($router) {
-        //     require base_path('routes/cafe.php');
-        // });
+    { 
 
-        Route::middleware(['web','cafe.auth'])
+        Route::middleware(['web', 'cafe.auth'])
         ->namespace($this->namespace)
         ->group(base_path('routes/cafe.php'));
 
@@ -84,17 +78,9 @@ class RouteServiceProvider extends ServiceProvider
 
 
     protected function mapCafeAdminRoutes()
-    {
-        // Route::group([
-        //     'middleware' => ['web', 'admin.auth'],
-        //     'prefix' => 'admin', 
-        //     'namespace' => $this->namespace,
-        // ], function ($router) {
-        //     require base_path('routes/cafe_admin.php');
-        // });
-
+    { 
         Route::prefix('admin')
-        ->middleware(['web','admin.auth'])
+        ->middleware(['web'])
         ->namespace($this->namespace)
         ->group(base_path('routes/cafe_admin.php'));
 

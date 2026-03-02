@@ -104,7 +104,7 @@ class ResearchCafeAdminController extends Controller
 
     public function deleteRegMember(Request $request)
     {  
-        $adminUser = Auth::guard('admin')->check();
+        $adminUser = Auth::guard('admin')->user();
         ResearchCafe::findOrFail($request->delete_id)->delete();
 
         return redirect()->route('admin.cafe-registered-member-list')
@@ -221,26 +221,7 @@ class ResearchCafeAdminController extends Controller
 
     public function researchModeratorAdmin(){
         return view('research_cafe.cafe_admin.moderator');
-    }
-
-    public function cafeAdminLogout(Request $request)
-    {
-        $adminUser = Auth::guard('admin')->user(); 
-
-        if ($adminUser) {
-            $adminUser->last_session_id = null;
-            $adminUser->save();
-        }
-
-        Auth::guard('admin')->logout();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        //cookie()->queue(cookie()->forget(Auth::guard('admin')->getRecallerName()));
-
-        return redirect('https://researchadmission.com/login');
-    }
+    } 
 
     public function researchEventDetailsAdmin(){
         return view('research_cafe.cafe_admin.event.event_details');
@@ -640,11 +621,11 @@ class ResearchCafeAdminController extends Controller
 
     public function researchReserveSeatAdmin(){
         return view('research_cafe.cafe_admin.reserve_a_seat');
-    } 
+    }  
 
-    
-
-    
+    public function researchReserveSeatNew(){ 
+        return view('research_cafe.cafe_admin.reserve_a_seat_new'); 
+    }
 
     public function researchMyCommunityAdmin(){
         return view('research_cafe.cafe_admin.my_community');
@@ -652,5 +633,35 @@ class ResearchCafeAdminController extends Controller
 
     public function researchMyCommunityDetailsAdmin(){
         return view('research_cafe.my_community_details');
+    }
+
+    // public function cafeAdminLogout(Request $request)
+    // {
+    //     $adminUser = Auth::guard('admin')->user(); 
+
+    //     if ($adminUser) {
+    //         $adminUser->last_session_id = null;
+    //         $adminUser->save();
+    //     }
+
+    //     Auth::guard('admin')->logout();
+
+    //     $request->session()->invalidate();
+    //     $request->session()->regenerateToken();
+
+    //     //cookie()->queue(cookie()->forget(Auth::guard('admin')->getRecallerName()));
+
+    //     return redirect('https://researchadmission.com/login');
+    // }
+
+    public function cafeAdminLogout(Request $request)
+    {
+        Auth::guard('admin')->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('admin-login-form');
     }
 }
