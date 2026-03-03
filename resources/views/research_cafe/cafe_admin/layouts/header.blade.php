@@ -318,11 +318,11 @@
                     <li class="{{ request()->is(['admin/create-event', 'admin/manage-event-details']) ? 'active' : '' }}"><a href="{{ url('admin/manage-event') }}" class="sub-menu-item">Manage Event</a></li>
                     <li class="{{ request()->is(['admin/create-workshop']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
                     <li class="{{ request()->is(['admin/create-course']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-course') }}" class="sub-menu-item">Manage Course</a></li>
-                    <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li>
+                    {{-- <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li> --}}
                 @else
                     <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                     <li><a href="{{ url('/admin/question-category') }}" class="sub-menu-item">Q&A</a></li>
-                    <li class="has-submenu parent-menu-item">
+                    {{-- <li class="has-submenu parent-menu-item">
                         <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
                         <ul class="submenu">
                             <li>
@@ -374,7 +374,7 @@
                                 </a>
                             </li>
                         </ul>
-                    </li>
+                    </li> --}}
                     <li class="{{ request()->is(['admin/my-community', 'admin/my-community-details']) ? 'active' : '' }}"><a href="{{ url('/admin/my-community') }}" class="sub-menu-item">Community</a></li>
                     {{-- <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li> --}}
                 @endif 

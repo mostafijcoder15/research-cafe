@@ -219,9 +219,35 @@ class ResearchCafeAdminController extends Controller
     }
 
 
-    public function researchModeratorAdmin(){
-        return view('research_cafe.cafe_admin.moderator');
-    } 
+    public function researchModeratorAdmin()
+    {
+        $adminUser = Auth::guard('admin')->user();
+
+        $events = Event::with([
+                'languages',
+                'audiences',
+                'audienceCountries',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])
+            ->where('status', 1)
+            ->whereDate('start_date', '>=', today())
+            ->orderBy('start_date', 'asc')
+            ->get()
+            ->groupBy('create_type');
+
+        return view('research_cafe.cafe_admin.moderator', [
+            'upcomingEvents'   => $events->get('event', collect()),
+            'upcomingWorkshop' => $events->get('workshop', collect()),
+            'upcomingCourse'   => $events->get('course', collect()),
+            'adminUser' => $adminUser,
+        ]);
+    }
 
     public function researchEventDetailsAdmin(){
         return view('research_cafe.cafe_admin.event.event_details');
