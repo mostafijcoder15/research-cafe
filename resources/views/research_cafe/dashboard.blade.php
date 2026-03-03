@@ -304,11 +304,16 @@
         padding-top: 1rem;
         margin-top: 1rem;
     }
+    .featured_event .event_body .box .bottom .icon_line .fi {
+        top: .125rem;
+        position: relative;
+    }
     .featured_event .event_body .box .bottom .items .simpl_bdg {
         margin: 0 .5rem .5rem 0;
     }
     .featured_event .event_body .box .reg_close_line {
         color: brown;
+        margin-left: 2.5rem;
     }
     .featured_event .event_body .box .reg_close_line .fi {
         top: .15rem;
@@ -978,7 +983,8 @@
         cursor: pointer;
     }
     .my_question .item .ans_indicator{
-        font-weight: 600;
+        font-size: .85rem;
+        font-weight: 400;
         display: flex;
         width: fit-content;
         margin-left: auto;
@@ -987,7 +993,7 @@
         height: .5rem;
         width: .5rem;
         border-radius: 50%;
-        margin-top: .45rem;
+        margin-top: .4rem;
         margin-right: .5rem;
     }
     .my_question .item .ans_indicator .dot.green{
@@ -1385,7 +1391,7 @@
                                         <div class="col-md-6 mt-2">
                                             <div class="flex_item">
                                                 <div class="left">
-                                                    <i class="fi fi-rr-video-camera-alt"></i>
+                                                    <i class="fi fi-rr-live-alt"></i>
                                                 </div>
                                                 <div class="right">
                                                     <div class="light_text light_title">Event Format</div>
@@ -1400,13 +1406,35 @@
                                     </div>
                                     <div class="bottom">
                                         {{-- <div class="light_text mb-2">Eligibility & Credentials</div> --}}
-                                        <div class="items">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <span class="icon_line d-block mb-1">
+                                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                                    <span>Language:</span> English, Bangla
+                                                </span>
+                                                <span class="icon_line d-block">
+                                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                                    <span>Suitable for:</span> PhD Applicant
+                                                </span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="icon_line d-block mb-1">
+                                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                                    Certificate after completion
+                                                </span>
+                                                <span class="icon_line d-block">
+                                                    <i class="fi fi-rr-shield-trust me-1"></i>
+                                                    <span>Level:</span> Beginner
+                                                </span>
+                                            </div>
+                                        </div>
+                                        {{-- <div class="items">
                                             <span class="simpl_bdg">PhD Applicants</span>
                                             <span class="simpl_bdg">Beginner Level</span>
                                             <span class="simpl_bdg">Certificate</span>
                                             <span class="simpl_bdg">English &bull; Bangla</span>
                                             <span class="simpl_bdg">Recording Provided</span>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                 </div>
                             </div>
@@ -1519,7 +1547,7 @@
                                     <i class="fi fi-rr-message-question"></i>
                                     Live Q&A
                                 </span>
-                                <a href="{{ url('reserve-a-seat') }}" type="button" class="btn gen_btn ms-2">Reserve a Seat</a>
+                                <a href="{{ url('reserve-a-seat-new') }}" type="button" class="btn gen_btn ms-2">Reserve a Seat</a>
                             </div>
                         </div>
                     </div>
@@ -1641,7 +1669,7 @@
                                 <div class="bottom_items">
                                     <div class="item">
                                         <div class="left">
-                                            <i class="fi fi-rr-video-camera-alt"></i>
+                                            <i class="fi fi-rr-live-alt"></i>
                                         </div>
                                         <div class="right">
                                             <span class="light_text">Session Format </span>
@@ -1986,7 +2014,7 @@
                                         <div class="bold_text">
                                             2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                            <i class="fi fi-rr-live-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             12 days left
                                         </div>
@@ -2068,7 +2096,7 @@
                                         <div class="bold_text">
                                             2 Hours
                                             <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                            <i class="fi fi-rr-live-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             12 days left
                                         </div>
@@ -2188,7 +2216,7 @@
                                         <div class="bold_text">
                                             Beginner
                                             <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                            <i class="fi fi-rr-live-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>
@@ -2273,7 +2301,7 @@
                                         <div class="bold_text">
                                             Beginner
                                             <span class="mx-1">&bull;</span>
-                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
+                                            <i class="fi fi-rr-live-alt online_icon" data-tooltip="Online"></i>
                                             <span class="mx-1">&bull;</span>
                                             2 Hours
                                         </div>

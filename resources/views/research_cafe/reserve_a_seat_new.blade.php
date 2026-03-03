@@ -100,6 +100,9 @@
         font-size: .825rem;
         line-height: 22px;
     }
+    .reserve_a_seat .box_body .form-control[readonly] {
+        background: #afaad626;
+    }
 
     .reserve_a_seat .box_body .qty_wrapper {
         display: flex;
@@ -230,8 +233,8 @@
     
     .reserve_a_seat .right_box{
         background: #fff;
-        height: 100%;
-        min-height: 31rem;
+        /* height: 100%;
+        min-height: 31rem; */
         border-radius: .375rem;
     }
     .reserve_a_seat .right_box .event_box {
@@ -266,7 +269,7 @@
         line-height: 1.25;
         display: block;
         color: #e3e0e0;
-        margin-top: .75rem;
+        margin-top: 1rem;
     }
     .reserve_a_seat .right_box .event_box .item {
         padding-bottom: .25rem;
@@ -284,23 +287,117 @@
         font-size: .85rem;
     }
 
-
-
-    .reserve_a_seat .right_box table tr td{
-        padding: 0.75rem 0;
+    .reserve_a_seat .right_box .order_other{
+        padding: 1rem;
     }
-    .reserve_a_seat .right_box table tr:last-child td{
-        border-bottom: none;
+    .reserve_a_seat .right_box .order_other .light_text.light_title {
+        font-weight: 300;
+        text-transform: uppercase;
+        font-size: .8rem;
+        color: #2f3132;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item{
+        display: flex;
+        width: 100%;
+            padding-bottom: .5rem;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item .left{
+        width: 50%;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item .right{
+        width: 50%;
+        font-size: .9rem;
+        font-weight: 600;
+        text-align: right;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item:last-child{
         line-height: 1.25;
         font-size: .9rem;
         letter-spacing: .25px;
         font-weight: 600;
+        padding: .75rem 0;
+        border-top: 1px solid #afaad652;
+        border-bottom: 1px solid #afaad652;
     }
-    .reserve_a_seat .right_box .title{
-        font-weight: 600;
+    .reserve_a_seat .right_box .order_other .order_box .item:last-child .right{
+        font-weight: 700;
+    }
+    .reserve_a_seat .right_box .order_other .tick_list{
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .reserve_a_seat .right_box .order_other .tick_list li{
+        margin-bottom: .25rem;
+    }
+    .reserve_a_seat .right_box .order_other .tick_list li .fi{
+        font-size: 0.725rem;
+        top: .1rem;
+        position: relative;
+        color: #1ac37f;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item{
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+        padding-bottom: 1.25rem;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item:last-child{
+        padding-bottom: .5rem;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .left {
+        background: #ddd2db;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 2rem;
         font-size: .8rem;
-        margin-bottom: 1rem;
+        font-weight: 400;
     }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right {
+        width: calc(100% - 2.05rem);
+        align-self: center;
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right .bold_text {
+        color: #303544;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right .light_text {
+        text-transform: none !important;
+        font-size: .85rem;
+        font-weight: 300 !important;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right .uni_name {
+        font-weight: 300;
+        font-size: .85rem;
+        color: #50519e;
+    }
+
+    .reserve_a_seat .assurance_box{
+        display: flex;
+        gap: 1rem;
+    }
+    .reserve_a_seat .assurance_box .item{
+        padding: 1rem;
+        /* border: 1px solid #e5e4f2; */
+        border-radius: .375rem;
+        width: stretch;
+        font-size: .75rem;
+        font-weight: 500;
+        color: #50519e;
+        text-align: center;
+        background: #ebeaf3;
+    }
+    .reserve_a_seat .assurance_box .item .fi{
+        display: block;
+    }
+
+
+
 </style>
 @endpush
 @section('content')
@@ -347,15 +444,15 @@
                                     <div class="row">
                                         <div class="col-md-6 form-group mb-3">
                                             <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
-                                            <input type="text" name="first_name" class="form-control" placeholder="First Name" required="">
+                                            <input type="text" name="first_name" class="form-control" placeholder="First Name" value="Cafe" readonly required="">
                                         </div>
                                         <div class="col-md-6 form-group mb-3">
                                             <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
-                                            <input type="text" name="last_name" class="form-control" placeholder="Last Name" required="">
+                                            <input type="text" name="last_name" class="form-control" placeholder="Last Name" value="User" readonly required="">
                                         </div>
                                         <div class="col-md-12 form-group mb-3">
                                             <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-                                            <input type="text" name="email" class="form-control" placeholder="you@example.com" required="">
+                                            <input type="text" name="email" class="form-control" placeholder="you@example.com" value="cafe@gmail.com" readonly required="">
                                             <span class="light_text email_line">Your Zoom joining link will be sent here.</span>
                                         </div>
                                         <div class="col-md-6 form-group">
@@ -397,24 +494,10 @@
                                         </div>
                                         <div class="col-md-6 form-group mb-3">
                                             <label for="study_field" class="form-label">Field of Study <span class="text-danger">*</span></label>
-                                            <select name="study_field" class="form-control" id="">
-                                                <option selected="" disabled="">Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-12 form-group mb-3">
-                                            <label for="target_area" class="form-label">Target PhD Country / Region</label>
-                                            <select name="target_area" class="form-control" id="">
-                                                <option selected="" disabled="">Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
+                                            <input type="text" name="study_field" class="form-control" placeholder="Field of Study" required="">
                                         </div>
                                         <div class="col-md-12 form-group">
-                                            <label for="challenge" class="form-label">What's your biggest challenge with the PhD Application?</label>
+                                            <label for="challenge" class="form-label">What's your biggest challenge?</label>
                                             <textarea name="challenge" class="form-control" id="" rows="3"></textarea>
                                         </div>
                                     </div>
@@ -549,7 +632,7 @@
                                         <span class="bold">4:45 PM - 6:15 PM (90 minutes)</span>
                                     </div>
                                     <div class="item">
-                                        <i class="fi fi-rr-video-camera-alt"></i>
+                                        <i class="fi fi-rr-live-alt"></i>
                                         <span class="bold">Online - (Live via Zoom)</span>
                                     </div>
                                     <div class="item pb-0">
@@ -557,19 +640,90 @@
                                         <span class="bold">Hosted by ABC Consultation</span>
                                     </div>
                                 </div>
-                                <div class="title">Order Summary</div>
-                                <table class="table">
-                                    <tbody>
-                                        <tr>
-                                            <td>1 x Registration Fee</td>
-                                            <td>£0.00</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Total</td>
-                                            <td>£0.00</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                <div class="order_other">
+                                    <div class="light_text mb-3 light_title">Order Summary</div>
+                                    <div class="order_box">
+                                        <div class="item">
+                                            <div class="left">Seat x 1</div>
+                                            <div class="right">£50</div>
+                                        </div>
+                                        <div class="item">
+                                            <div class="left">Booking Fee</div>
+                                            <div class="right text-success">Free</div>
+                                        </div>
+                                        <div class="item">
+                                            <div class="left">Total Due</div>
+                                            <div class="right">£50</div>
+                                        </div>
+                                    </div>
+                                    <div class="light_text mb-3 light_title mt-4">What's Included</div>
+                                    <ul class="tick_list">
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Live 90-minute expert session
+                                        </li>
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Handout & resources
+                                        </li>
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Live Q&A with all three speakers
+                                        </li>
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Certificate of completion
+                                        </li>
+                                    </ul>
+                                    <div class="light_text mb-3 light_title mt-4">Speakers</div>
+                                    <div class="speaker_box">
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                DR
+                                            </div>
+                                            <div class="right">
+                                                <div class="bold_text">Dr. Arif Rahman</div>
+                                                <div class="light_text">Senior Admissions Consultant</div>
+                                                <div class="uni_name">Oxform Futures Institute</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                SP
+                                            </div>
+                                            <div class="right">
+                                                <div class="bold_text">Sunita Patel</div>
+                                                <div class="light_text">PhD Advisor & Career Coach</div>
+                                                <div class="uni_name">ABC Consultation</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                MK
+                                            </div>
+                                            <div class="right">
+                                                <div class="bold_text">Mohammed Khan</div>
+                                                <div class="light_text">Research Grants Specialist</div>
+                                                <div class="uni_name">UK Research Council</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="assurance_box mt-4">
+                                <div class="item">
+                                    <i class="fi fi-rr-shield"></i>
+                                    Secure Payment
+                                </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-rotate-right"></i>
+                                    Full Refund before Dec 10
+                                </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-shield-trust"></i>
+                                    Instant Confirmation
+                                </div>
                             </div>
                         </div>
                     </div>
