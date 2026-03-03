@@ -2,8 +2,9 @@
 @push('title') Event Create @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+{{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+ 
 <style>
     .create_event .white_box .radio_box {
         display: flex;
@@ -351,7 +352,17 @@
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="description">Description <span class="text-danger">*</span></label>
-                                                <textarea name="description" class="form-control summernote required-field" placeholder="Description"></textarea>
+                                                {{-- <textarea name="description" class="form-control summernote required-field" placeholder="Description"></textarea> --}}
+
+                                                <textarea
+                                                    class="form-control description"
+                                                    name="description"
+                                                    hidden
+                                                ></textarea>
+
+                                                <div class="editor" style="height:250px;">
+                                                     <p>Add a Description ...</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -824,6 +835,59 @@
         $(document).ready(function () {
             initTypeahead('member');
         });
+
+
+        // Textarea New
+
+        function initQuillEditors() {
+
+            var Font = Quill.import('formats/font');
+            Font.whitelist = [
+                'sans','serif','monospace','arial','roboto',
+                'times','courier','georgia','verdana','tahoma'
+            ];
+            Quill.register(Font, true);
+
+            var SizeStyle = Quill.import('attributors/style/size');
+            SizeStyle.whitelist = [
+                '10px','12px','14px','16px','18px','24px','32px','48px'
+            ];
+            Quill.register(SizeStyle, true);
+
+            var toolbarOptions = [
+                [{ header: [1, 2, false] }],
+                [{ font: Font.whitelist }],
+                [{ size: SizeStyle.whitelist }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['link'],
+                ['clean']
+            ];
+
+            $('.editor').each(function () {
+
+                if ($(this).data('quill')) return;
+
+                var editor = this;
+                var textarea = $(this).prev('.description')[0];
+
+                var quill = new Quill(editor, {
+                    theme: 'snow',
+                    modules: { toolbar: toolbarOptions }
+                });
+
+                $(this).data('quill', quill);
+
+                quill.on('text-change', function () {
+                    textarea.value = quill.root.innerHTML;
+                });
+
+            });
+            }
+
+            initQuillEditors();
+        /* FONT REGISTER */ 
+
     });
 </script>
 
