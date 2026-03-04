@@ -2,8 +2,9 @@
 @push('title') Event Edit @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+{{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+ 
 <style>
     .create_event .white_box .radio_box {
         display: flex;
@@ -312,6 +313,116 @@
         padding: 0.5rem 1rem;
         text-align: center;
     }
+    /* Fonts */
+    .ql-font-sans { font-family: sans-serif; }
+    .ql-font-serif { font-family: serif; }
+    .ql-font-monospace { font-family: monospace; }
+    .ql-font-arial { font-family: Arial, sans-serif; }
+    .ql-font-roboto { font-family: 'Roboto', sans-serif; }
+    .ql-font-times { font-family: 'Times New Roman', serif; }
+    .ql-font-courier { font-family: 'Courier New', monospace; }
+    .ql-font-georgia { font-family: Georgia, serif; }
+    .ql-font-verdana { font-family: Verdana, sans-serif; }
+    .ql-font-tahoma { font-family: Tahoma, sans-serif; }
+
+    /* FONT LABELS */
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="sans-serif"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="sans-serif"]::before {
+        content: "sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="serif"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="serif"]::before {
+        content: "serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="monospace"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="monospace"]::before {
+        content: "monospace";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before {
+        content: "Arial, sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="roboto"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="roboto"]::before {
+        content: "'Roboto', sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times"]::before {
+        content: "'Times New Roman', serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="courier"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="courier"]::before {
+        content: "'Courier New', monospace";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="georgia"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="georgia"]::before {
+        content: "Georgia, serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="verdana"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="verdana"]::before {
+        content: "Verdana, sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="tahoma"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="tahoma"]::before {
+        content: "Tahoma, sans-serif";
+    }
+
+    /* SIZE LABELS */
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="10px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="10px"]::before {
+        content: "10";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before {
+        content: "12";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before {
+        content: "14";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="16px"]::before {
+        content: "16";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before {
+        content: "18";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before {
+        content: "24";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="32px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="32px"]::before {
+        content: "32";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="48px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="48px"]::before {
+        content: "48";
+    }
+
+    /* Bold fix */
+    .ql-editor strong,
+    .ql-editor b {
+        font-weight: 700 !important;
+    }
+
 
 </style>
 @endpush
@@ -351,7 +462,16 @@
                                             </div>
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="description">Description <span class="text-danger">*</span></label>
-                                                <textarea name="description" class="form-control summernote required-field" placeholder="Description">{!! $editEvent->description !!}</textarea>
+                                                {{-- <textarea name="description" class="form-control summernote required-field" placeholder="Description">{!! $editEvent->description !!}</textarea> --}}
+                                                <textarea
+                                                    class="form-control description"
+                                                    name="description"
+                                                    hidden
+                                                >{{ $editEvent->description }}</textarea>
+
+                                                <div class="editor" style="height:250px;">
+                                                    {!! $editEvent->description !!}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1020,6 +1140,56 @@
         if (hostName) {
             $('#typeahead').typeahead('val', hostName); // show pre-filled value in input
         }
+
+        // Textarea
+        function initQuillEditors() {
+
+            var Font = Quill.import('formats/font');
+            Font.whitelist = [
+                'sans','serif','monospace','arial','roboto',
+                'times','courier','georgia','verdana','tahoma'
+            ];
+            Quill.register(Font, true);
+
+            var SizeStyle = Quill.import('attributors/style/size');
+            SizeStyle.whitelist = [
+                '10px','12px','14px','16px','18px','24px','32px','48px'
+            ];
+            Quill.register(SizeStyle, true);
+
+            var toolbarOptions = [
+                [{ header: [1, 2, false] }],
+                [{ font: Font.whitelist }],
+                [{ size: SizeStyle.whitelist }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['link'],
+                ['clean']
+            ];
+
+            $('.editor').each(function () {
+
+                if ($(this).data('quill')) return;
+
+                var editor = this;
+                var textarea = $(this).prev('.description')[0];
+
+                var quill = new Quill(editor, {
+                    theme: 'snow',
+                    modules: { toolbar: toolbarOptions }
+                });
+
+                $(this).data('quill', quill);
+
+                quill.on('text-change', function () {
+                    textarea.value = quill.root.innerHTML;
+                });
+
+            });
+            }
+
+            initQuillEditors();
+        /* FONT REGISTER */
     });
 </script>
 
