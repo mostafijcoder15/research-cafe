@@ -649,6 +649,10 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.reserve_a_seat');
     }  
 
+    public function researchReserveSeatNew(){ 
+        return view('research_cafe.cafe_admin.reserve_a_seat_new'); 
+    }
+
     public function researchMyCommunityAdmin(){
         return view('research_cafe.cafe_admin.my_community');
     }
