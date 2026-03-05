@@ -2,42 +2,22 @@
 @push('title') Registered Members List @endpush
 @push('css')
 <style>
-    :root {
-	--bg: #f4f3f8;
-	--bg-mid: #ebe9f4;
-	--accent: #d4472a;
-	--accent-hover: #e05a3a;
-	--accent-muted: rgba(212, 71, 42, 0.10);
-	--purple: #2d2b55;
-	--purple-mid: #3a3870;
-	--purple-light: #4a4888;
-	--purple-soft: rgba(45, 43, 85, 0.07);
-	--text-primary: #1e1c3a;
-	--text-secondary: #3d3b68;
-	--text-muted: #8886aa;
-	--card-bg: #ffffff;
-	--card-border: rgba(45, 43, 85, 0.12);
-	--hover-bg: rgba(212, 71, 42, 0.04);
-	--divider: rgba(45, 43, 85, 0.09);
-	--shadow: 0 4px 32px rgba(45, 43, 85, 0.12);
-}
-
 /* ── HERO ── */
 .hero {
 	position: relative;
 	z-index: 1;
 	overflow: hidden;
-	padding: 3.5rem 2rem 2.5rem;
-	border-bottom: 1px solid var(--divider);
+	padding: 2rem 2.5rem;
+	border-bottom: 1px solid rgba(45, 43, 85, 0.09);
+    border-radius: 0 0 calc(1.25rem - 1px) calc(1.25rem - 1px);
+    margin-top: -25px;
 }
-
-.hero-bg {
+.hero .hero-bg {
 	position: absolute;
 	inset: 0;
 	background: linear-gradient(135deg, rgba(210, 207, 235, 0.85) 0%, rgba(244, 243, 248, 0.75) 100%);
 }
-
-.hero-pattern {
+.hero .hero-pattern {
 	position: absolute;
 	top: -40px;
 	right: -40px;
@@ -47,15 +27,13 @@
 	border: 1px solid rgba(45, 43, 85, 0.10);
 	box-shadow: 0 0 0 60px rgba(45, 43, 85, 0.03), 0 0 0 120px rgba(45, 43, 85, 0.015);
 }
-
-.hero-content {
+.hero .hero-content {
 	position: relative;
 	z-index: 1;
 	max-width: 1300px;
 	margin: 0 auto;
 }
-
-.section-label {
+.hero .section-label {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -63,75 +41,64 @@
 	font-size: 11px;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--accent);
+	color: #d4472a;
 	margin-bottom: 1rem;
 }
-
-.section-label::before {
+.hero .section-label::before {
 	content: '';
 	display: block;
 	width: 20px;
 	height: 1px;
-	background: var(--accent);
+	background: #d4472a;
 }
-
 .hero h1 {
-	font-family: 'Playfair Display', serif;
 	font-size: 2.6rem;
 	font-weight: 700;
 	line-height: 1.15;
-	color: var(--text-primary);
+	color: #50519e;
 	margin-bottom: 0.75rem;
 	letter-spacing: -0.02em;
 }
-
 .hero h1 em {
 	font-style: italic;
-	color: var(--accent);
+	color: #d4472a;
 }
-
-.hero-sub {
+.hero .hero-sub {
 	font-size: 15px;
-	color: var(--text-secondary);
+	color: #3d3b68;
 	max-width: 500px;
 	line-height: 1.6;
 	font-weight: 300;
 	margin-bottom: 2rem;
 }
-
-.stats-bar {
+.hero .stats-bar {
 	display: flex;
 	gap: 2.5rem;
 	align-items: center;
 	flex-wrap: wrap;
 }
-
-.stat {
+.hero .stat {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 }
-
-.stat-num {
-	font-family: 'Playfair Display', serif;
+.hero .stat-num {
 	font-size: 1.8rem;
-	font-weight: 700;
-	color: var(--accent);
+	font-weight: 600;
+	color: #d4472a;
 	line-height: 1;
 }
-
-.stat-label {
+.hero .stat-label {
 	font-size: 11px;
-	color: var(--text-muted);
+	color: #8886aa;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
 	font-weight: 500;
 }
-
-.stat-divider {
+.hero .stat-divider {
 	width: 1px;
 	height: 36px;
-	background: var(--divider);
+	background: rgba(45, 43, 85, 0.09);
 }
 
 /* ── TOOLBAR ── */
@@ -140,147 +107,103 @@
 	z-index: 1;
 	padding: 1.5rem 0;
 }
-
-.search-wrap {
+.rc-toolbar .search-wrap {
 	position: relative;
 }
-
-.search-wrap i {
+.rc-toolbar .search-wrap i {
 	position: absolute;
 	left: 12px;
 	top: 50%;
 	transform: translateY(-50%);
 	font-size: 13px;
-	color: var(--text-muted);
+	color: #8886aa;
 	pointer-events: none;
 }
-
-.search-input {
+.rc-toolbar .search-input {
 	background: #fff;
 	border: 1px solid rgba(45, 43, 85, 0.12);
 	border-radius: 8px;
 	padding: 8px 14px 8px 36px;
 	font-size: 13px;
 	font-family: 'Assistant', sans-serif;
-	color: var(--text-primary);
+	color: #50519e;
 	width: 220px;
 	outline: none;
 	transition: all 0.2s;
 }
-
-.search-input::placeholder {
-	color: var(--text-muted);
+.rc-toolbar .search-input::placeholder {
+	color: #8886aa;
 }
-
-.search-input:focus {
+.rc-toolbar .search-input:focus {
 	border-color: rgba(212, 71, 42, 0.35);
 	background: #fff;
 	box-shadow: 0 0 0 3px rgba(212, 71, 42, 0.08);
 }
-
-.sort-select {
+.rc-toolbar .sort-select {
 	background: #fff;
 	border: 1px solid rgba(45, 43, 85, 0.10);
 	border-radius: 7px;
 	padding: 8px 12px;
 	font-size: 12px;
 	font-family: 'Assistant', sans-serif;
-	color: var(--text-secondary);
+	color: #3d3b68;
 	outline: none;
 	cursor: pointer;
 }
-
-.invite-btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 8px 16px;
-	background: var(--accent);
-	border: none;
-	border-radius: 8px;
+.rc-toolbar .result-info {
 	font-size: 13px;
-	font-family: 'Assistant', sans-serif;
-	font-weight: 600;
-	color: #fff;
-	cursor: pointer;
-	transition: all 0.2s;
-	box-shadow: 0 2px 12px rgba(212, 71, 42, 0.30);
-}
-
-.invite-btn:hover {
-	background: var(--accent-hover);
-	transform: translateY(-1px);
-	box-shadow: 0 4px 20px rgba(212, 71, 42, 0.40);
-}
-
-.invite-btn i {
-	font-size: 13px;
-}
-
-.result-info {
-	font-size: 13px;
-	color: var(--text-muted);
+	color: #8886aa;
 	margin: 0;
 }
-
-.result-info strong {
-	color: var(--text-secondary);
+.rc-toolbar .result-info strong {
+	color: #3d3b68;
 	font-weight: 500;
 }
 
 /* ── TABLE ── */
 .table-container {
 	background: #fff;
-	border: 1px solid var(--card-border);
+	border: 1px solid rgba(45, 43, 85, 0.12);
 	border-radius: 16px;
 	overflow: hidden;
-	box-shadow: var(--shadow);
 }
-
-.rc-table {
+.table-container .table-responsive{
+    overflow-x: unset;
+}
+.table-container .rc-table {
 	width: 100%;
 	border-collapse: collapse;
 }
-
-.rc-table thead {
+.table-container .rc-table thead {
 	background: linear-gradient(135deg, rgba(45, 43, 85, 0.13) 0%, rgba(45, 43, 85, 0.08) 100%);
-	border-bottom: 2px solid rgba(45, 43, 85, 0.18);
+	border-bottom: 2px solid rgba(45, 43, 85, 0.09);
 }
-
-.rc-table th {
+.table-container .rc-table th {
 	padding: 16px 20px;
 	text-align: left;
-	font-family: 'Assistant', sans-serif;
-	font-size: 12px;
-	font-weight: 800;
-	letter-spacing: 0.08em;
+	font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--purple);
+	color: #8886aa;
 	white-space: nowrap;
 	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    background: #f8f8fa;
 }
-
-.rc-table th:first-child {
+.table-container .rc-table th:first-child {
 	padding-left: 24px;
 	width: 52px;
 }
-
-.rc-table th:last-child {
+.table-container .rc-table th:last-child {
 	text-align: center;
 }
-
-.rc-table tbody tr {
-	border-bottom: 1px solid var(--divider);
+.table-container .rc-table tbody tr {
+	border-bottom: 1px solid rgba(45, 43, 85, 0.09);
 	transition: background 0.2s;
 	animation: fadeIn 0.4s ease both;
 }
-
-.rc-table tbody tr:last-child {
+.table-container .rc-table tbody tr:last-child {
 	border-bottom: none;
-}
-
-.rc-table tbody tr:hover {
-	background: var(--hover-bg);
 }
 
 @keyframes fadeIn {
@@ -295,48 +218,23 @@
 	}
 }
 
-.rc-table tbody tr:nth-child(1) {
-	animation-delay: 0.05s;
-}
 
-.rc-table tbody tr:nth-child(2) {
-	animation-delay: 0.10s;
-}
-
-.rc-table tbody tr:nth-child(3) {
-	animation-delay: 0.15s;
-}
-
-.rc-table tbody tr:nth-child(4) {
-	animation-delay: 0.20s;
-}
-
-.rc-table tbody tr:nth-child(5) {
-	animation-delay: 0.25s;
-}
-
-.rc-table tbody tr:nth-child(6) {
-	animation-delay: 0.30s;
-}
-
-.rc-table td {
+.table-container .rc-table td {
 	padding: 18px 20px;
 	vertical-align: middle;
+    font-size: 13px;
+    font-weight: 400;
 }
-
-.rc-table td:first-child {
+.table-container .rc-table td:first-child {
 	padding-left: 24px;
 }
-
-.sl-num {
+.table-container .rc-table .sl-num {
 	font-family: 'DM Mono', monospace;
 	font-size: 12px;
-	color: var(--text-muted);
+	color: #8886aa;
 	font-weight: 400;
 }
-
-/* Avatar */
-.avatar {
+.table-container .rc-table .avatar {
 	width: 42px;
 	height: 42px;
 	border-radius: 12px;
@@ -351,187 +249,44 @@
 	flex-shrink: 0;
 	overflow: hidden;
 }
-
-.flag-badge {
-	position: absolute;
-	bottom: -2px;
-	right: -2px;
-	width: 16px;
-	height: 16px;
-	border-radius: 4px;
-	border: 2px solid #fff;
-	font-size: 10px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	line-height: 1;
-	background: #fff;
+.table-container .rc-table .avatar img{
+    border-radius: 6px;
 }
-
-.av-purple {
-	background: linear-gradient(135deg, #2d2b55, #4a4888);
-}
-
-.av-teal {
-	background: linear-gradient(135deg, #1a7a6a, #2a9e8a);
-}
-
-.av-rose {
-	background: linear-gradient(135deg, #b03020, #d4472a);
-}
-
-.av-gold {
-	background: linear-gradient(135deg, #3a3870, #5a5898);
-}
-
-.av-blue {
-	background: linear-gradient(135deg, #1e4480, #3060a8);
-}
-
-.av-green {
-	background: linear-gradient(135deg, #2a6040, #3a8858);
-}
-
-/* Member cell */
-.member-name {
-	font-family: 'Assistant', sans-serif;
+.table-container .rc-table .theme-bold {
 	font-size: 14px;
 	font-weight: 600;
-	color: var(--text-primary);
+	color: #50519e;
 	letter-spacing: -0.01em;
 }
-
-.member-id {
-	font-family: 'Assistant', sans-serif;
-	font-size: 11.5px;
+.table-container .rc-table .gen-bdg-bold {
+	font-size: 11px;
 	font-weight: 700;
-	color: var(--purple);
+	color: #2d2b55;
 	background: rgba(45, 43, 85, 0.07);
 	border-radius: 5px;
-	padding: 2px 7px;
+	padding: 3px 10px;
 	letter-spacing: 0.06em;
 	display: inline-block;
 	width: fit-content;
 	white-space: nowrap;
 }
-
-.uni-name {
-	font-size: 13.5px;
-	font-weight: 500;
-	color: var(--text-secondary);
+.table-container .rc-table .light-text{
+    font-size: 12.5px;
+    color: #8886aa;
+    margin-top: 4px;
 }
-
-.uni-country {
-	font-size: 11.5px;
-	color: var(--text-muted);
-}
-
-/* Role badge */
-.role-badge {
+.table-container .rc-table .gen-badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	padding: 5px 11px;
-	border-radius: 20px;
+	padding: 3px 10px;
+	border-radius: 4px;
 	font-size: 12px;
-	font-weight: 500;
-	white-space: nowrap;
-}
-
-.role-badge .dot {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	flex-shrink: 0;
-}
-
-.role-phd-applicant {
-	background: rgba(45, 43, 85, 0.09);
-	color: #3a3870;
-}
-
-.role-phd-applicant .dot {
-	background: #4a4888;
-}
-
-.role-phd-student {
-	background: rgba(42, 158, 138, 0.10);
-	color: #1e7a6a;
-}
-
-.role-phd-student .dot {
-	background: #2a9e8a;
-}
-
-.role-research {
-	background: rgba(212, 71, 42, 0.10);
-	color: var(--accent);
-}
-
-.role-research .dot {
-	background: var(--accent);
-}
-
-.role-faculty {
-	background: rgba(212, 71, 42, 0.09);
-	color: #c03020;
-}
-
-.role-faculty .dot {
-	background: var(--accent);
-}
-
-.role-postdoc {
-	background: rgba(48, 96, 160, 0.10);
-	color: #305898;
-}
-
-.role-postdoc .dot {
-	background: #3060a0;
-}
-
-.role-student {
-	background: rgba(64, 112, 64, 0.10);
-	color: #3a6e3a;
-}
-
-.role-student .dot {
-	background: #407040;
-}
-
-.join-date {
-	font-size: 11.5px;
-	color: var(--text-muted);
-	margin-top: 4px;
-}
-
-/* Email */
-.email-addr {
-	font-size: 13px;
-	color: var(--text-secondary);
-	font-family: 'DM Mono', monospace;
 	font-weight: 400;
+	white-space: nowrap;
+    background: #e5e4f2;
 }
-
-.email-addr a {
-	color: var(--text-secondary);
-	text-decoration: none;
-}
-
-.email-addr a:hover {
-	color: var(--accent);
-}
-
-.last-active {
-	font-size: 11.5px;
-	color: var(--text-muted);
-	display: flex;
-	align-items: center;
-	gap: 5px;
-	margin-top: 3px;
-}
-
-.online-dot {
+.table-container .rc-table .online-dot {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
@@ -539,64 +294,19 @@
 	box-shadow: 0 0 6px rgba(42, 158, 138, 0.5);
 	display: inline-block;
 	flex-shrink: 0;
+    margin-right: 6px;
 }
-
-/* Mod toggle */
-.mod-toggle {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 5px 12px 5px 6px;
-	border-radius: 20px;
-	font-size: 12px;
-	font-weight: 500;
-	cursor: pointer;
-	transition: all 0.2s;
-	border: 1px solid transparent;
-	background: none;
-	font-family: 'Assistant', sans-serif;
-}
-
-.mod-toggle.yes {
+.table-container .rc-table .gen-badge.yes {
 	background: rgba(42, 158, 138, 0.10);
 	border-color: rgba(42, 158, 138, 0.25);
 	color: #1e7a6a;
 }
-
-.mod-toggle.no {
-	background: rgba(45, 43, 85, 0.05);
-	border-color: rgba(45, 43, 85, 0.09);
-	color: var(--text-muted);
+.table-container .rc-table .gen-badge.no {
+    background: rgba(212, 71, 42, 0.09);
+    border-color: rgba(212, 71, 42, 0.25);
+    color: #d4472a;
 }
-
-.mod-toggle:hover {
-	border-color: rgba(42, 158, 138, 0.35);
-	background: rgba(42, 158, 138, 0.08);
-	color: #1e7a6a;
-}
-
-.toggle-pip {
-	width: 18px;
-	height: 18px;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 9px;
-}
-
-.mod-toggle.yes .toggle-pip {
-	background: #2a9e8a;
-	color: white;
-}
-
-.mod-toggle.no .toggle-pip {
-	background: rgba(45, 43, 85, 0.09);
-	color: var(--text-muted);
-}
-
-/* Action buttons */
-.act-btn {
+.table-container .rc-table .act-btn {
 	width: 32px;
 	height: 32px;
 	border-radius: 8px;
@@ -607,20 +317,18 @@
 	align-items: center;
 	justify-content: center;
 	transition: all 0.2s;
-	color: var(--text-muted);
+	color: #8886aa;
 	font-size: 14px;
 }
-
-.act-btn:hover {
+.table-container .rc-table .act-btn:hover {
 	background: rgba(45, 43, 85, 0.06);
 	border-color: rgba(45, 43, 85, 0.09);
-	color: var(--text-secondary);
+	color: #3d3b68;
 }
-
-.act-btn.danger:hover {
+.table-container .rc-table .act-btn.danger:hover {
 	background: rgba(192, 64, 64, 0.08);
 	border-color: rgba(192, 64, 64, 0.2);
-	color: var(--accent);
+	color: #d4472a;
 }
 </style>
 @endpush
@@ -628,12 +336,6 @@
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
-            <div class="col-md-12">
-                <h6 class="page_title">
-                    <i class="fi fi-rr-membership"></i>
-                    Registered Members List
-                </h6>
-            </div>
             <div class="col-md-12">
                 <!-- ── HERO ── -->
                 <div class="hero">
@@ -692,32 +394,31 @@
                                 <td><span class="sl-num">01</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar av-purple">
-                                            M
-                                            <div class="flag-badge">🇹🇷</div>
+                                        <div class="avatar">
+                                            <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="member-name">Mostafijur Rahman</span>
-                                            <span class="member-id">26 02 00 07</span>
+                                            <span class="theme-bold">Mostafijur Rahman</span>
+                                            <span class="gen-bdg-bold">26 02 00 07</span>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="uni-name">—</span>
-                                        <span class="uni-country">🇹🇷 Turkey</span>
+                                        <spa>—</spa>
+                                        <span class="light-text">🇹🇷 Turkey</span>
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role-badge role-phd-applicant"><span class="dot"></span>PhD Applicant</div>
-                                    <div class="join-date">Joined 01 Mar 2026</div>
+                                    <div class="gen-badge">PhD Applicant</div>
+                                    <div class="light-text">Joined 01 Mar 2026</div>
                                 </td>
                                 <td>
-                                    <div class="email-addr"><a href="mailto:mostafijur20@gmail.com">mostafijur20@gmail.com</a></div>
-                                    <div class="last-active"><span class="online-dot"></span>Active 02 Mar 2026, 6:39 AM</div>
+                                    <div>mostafijur20@gmail.com</div>
+                                    <div class="light-text"><span class="online-dot"></span>Active 02 Mar 2026, 6:39 AM</div>
                                 </td>
                                 <td>
-                                    <button class="mod-toggle no"><span class="toggle-pip">✗</span>No</button>
+                                    <div class="gen-badge no">No</div>
                                 </td>
                                 <td style="text-align:center;">
                                     <div class="d-inline-flex align-items-center gap-1">
@@ -731,32 +432,31 @@
                                 <td><span class="sl-num">02</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar av-teal">
-                                            D
-                                            <div class="flag-badge">🇴🇲</div>
+                                        <div class="avatar">
+                                            <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="member-name">Demo Researcher Account</span>
-                                            <span class="member-id">26 06 00 06</span>
+                                            <span class="theme-bold">Demo Researcher Account</span>
+                                            <span class="gen-bdg-bold">26 06 00 06</span>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="uni-name">Demo Institute</span>
-                                        <span class="uni-country">🇴🇲 Oman</span>
+                                        <span>Demo Institute</span>
+                                        <span class="light-text">🇴🇲 Oman</span>
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role-badge role-research"><span class="dot"></span>Research Professional</div>
-                                    <div class="join-date">Joined 23 Feb 2026</div>
+                                    <div class="gen-badge">Research Professional</div>
+                                    <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
-                                    <div class="email-addr"><a href="mailto:racitol306@alibto.com">racitol306@alibto.com</a></div>
-                                    <div class="last-active">Last seen 25 Feb 2026, 6:16 PM</div>
+                                    <div>racitol306@alibto.com</div>
+                                    <div class="light-text">Last seen 25 Feb 2026, 6:16 PM</div>
                                 </td>
                                 <td>
-                                    <button class="mod-toggle no"><span class="toggle-pip">✗</span>No</button>
+                                    <div class="gen-badge no">No</div>
                                 </td>
                                 <td style="text-align:center;">
                                     <div class="d-inline-flex align-items-center gap-1">
@@ -770,32 +470,31 @@
                                 <td><span class="sl-num">03</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar av-rose">
-                                            D
-                                            <div class="flag-badge">🇰🇼</div>
+                                        <div class="avatar">
+                                            <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="">
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="member-name">Demo Teacher Account</span>
-                                            <span class="member-id">26 05 00 05</span>
+                                            <span class="theme-bold">Demo Teacher Account</span>
+                                            <span class="gen-bdg-bold">26 05 00 05</span>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="uni-name">Demo University</span>
-                                        <span class="uni-country">🇰🇼 Kuwait</span>
+                                        <span>Demo University</span>
+                                        <span class="light-text">🇰🇼 Kuwait</span>
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role-badge role-faculty"><span class="dot"></span>Academic Faculty</div>
-                                    <div class="join-date">Joined 23 Feb 2026</div>
+                                    <div class="gen-badge">Academic Faculty</div>
+                                    <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
-                                    <div class="email-addr"><a href="mailto:bohiyoj522@alibto.com">bohiyoj522@alibto.com</a></div>
-                                    <div class="last-active"><span class="online-dot"></span>Active 03 Mar 2026, 11:40 AM</div>
+                                    <div>bohiyoj522@alibto.com</div>
+                                    <div class="light-text"><span class="online-dot"></span>Active 03 Mar 2026, 11:40 AM</div>
                                 </td>
                                 <td>
-                                    <button class="mod-toggle no"><span class="toggle-pip">✗</span>No</button>
+                                    <div class="gen-badge no">No</div>
                                 </td>
                                 <td style="text-align:center;">
                                     <div class="d-inline-flex align-items-center gap-1">
@@ -809,32 +508,31 @@
                                 <td><span class="sl-num">04</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar av-gold">
-                                            D
-                                            <div class="flag-badge">🇳🇬</div>
+                                        <div class="avatar">
+                                            <img src="{{ asset('assets/img/flags/4x3/pk.svg') }}" class="img-fluid" alt="">
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="member-name">Demo Post Doc Account</span>
-                                            <span class="member-id">26 04 00 04</span>
+                                            <span class="theme-bold">Demo Post Doc Account</span>
+                                            <span class="gen-bdg-bold">26 04 00 04</span>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="uni-name">Demo University</span>
-                                        <span class="uni-country">🇳🇬 Nigeria</span>
+                                        <span>Demo University</span>
+                                        <span class="light-text">🇳🇬 Nigeria</span>
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role-badge role-postdoc"><span class="dot"></span>Postdoctoral Researcher</div>
-                                    <div class="join-date">Joined 23 Feb 2026</div>
+                                    <div class="gen-badge">Postdoctoral Researcher</div>
+                                    <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
-                                    <div class="email-addr"><a href="mailto:fesotop336@alibto.com">fesotop336@alibto.com</a></div>
-                                    <div class="last-active">Last seen 23 Feb 2026, 12:54 AM</div>
+                                    <div>fesotop336@alibto.com</div>
+                                    <div class="light-text">Last seen 23 Feb 2026, 12:54 AM</div>
                                 </td>
                                 <td>
-                                    <button class="mod-toggle no"><span class="toggle-pip">✗</span>No</button>
+                                    <div class="gen-badge yes">Yes</div>
                                 </td>
                                 <td style="text-align:center;">
                                     <div class="d-inline-flex align-items-center gap-1">
@@ -848,32 +546,31 @@
                                 <td><span class="sl-num">05</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar av-blue">
-                                            D
-                                            <div class="flag-badge">🇬🇧</div>
+                                        <div class="avatar">
+                                            <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="member-name">Demo PhD Student</span>
-                                            <span class="member-id">26 03 00 03</span>
+                                            <span class="theme-bold">Demo PhD Student</span>
+                                            <span class="gen-bdg-bold">26 03 00 03</span>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="uni-name">Demo University</span>
-                                        <span class="uni-country">🇬🇧 United Kingdom</span>
+                                        <span>Demo University</span>
+                                        <span class="light-text">🇬🇧 United Kingdom</span>
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role-badge role-phd-student"><span class="dot"></span>PhD Student</div>
-                                    <div class="join-date">Joined 23 Feb 2026</div>
+                                    <div class="gen-badge">PhD Student</div>
+                                    <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
-                                    <div class="email-addr"><a href="mailto:remohah888@alibto.com">remohah888@alibto.com</a></div>
-                                    <div class="last-active"><span class="online-dot"></span>Active 03 Mar 2026, 1:38 PM</div>
+                                    <div>remohah888@alibto.com</div>
+                                    <div class="light-text"><span class="online-dot"></span>Active 03 Mar 2026, 1:38 PM</div>
                                 </td>
                                 <td>
-                                    <button class="mod-toggle no"><span class="toggle-pip">✗</span>No</button>
+                                    <div class="gen-badge yes">Yes</div>
                                 </td>
                                 <td style="text-align:center;">
                                     <div class="d-inline-flex align-items-center gap-1">
@@ -887,32 +584,31 @@
                                 <td><span class="sl-num">06</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar av-green">
-                                            D
-                                            <div class="flag-badge">🇧🇩</div>
+                                        <div class="avatar">
+                                            <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="member-name">Demo Student Account</span>
-                                            <span class="member-id">26 01 00 01</span>
+                                            <span class="theme-bold">Demo Student Account</span>
+                                            <span class="gen-bdg-bold">26 01 00 01</span>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="uni-name">Demo University</span>
-                                        <span class="uni-country">🇧🇩 Bangladesh</span>
+                                        <span>Demo University</span>
+                                        <span class="light-text">🇧🇩 Bangladesh</span>
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role-badge role-student"><span class="dot"></span>Student</div>
-                                    <div class="join-date">Joined 23 Feb 2026</div>
+                                    <div class="gen-badge">Student</div>
+                                    <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
-                                    <div class="email-addr"><a href="mailto:bejedo7666@alibto.com">bejedo7666@alibto.com</a></div>
-                                    <div class="last-active">Last seen 28 Feb 2026, 11:38 PM</div>
+                                    <div>bejedo7666@alibto.com</div>
+                                    <div class="light-text">Last seen 28 Feb 2026, 11:38 PM</div>
                                 </td>
                                 <td>
-                                    <button class="mod-toggle no"><span class="toggle-pip">✗</span>No</button>
+                                    <div class="gen-badge no">No</div>
                                 </td>
                                 <td style="text-align:center;">
                                     <div class="d-inline-flex align-items-center gap-1">

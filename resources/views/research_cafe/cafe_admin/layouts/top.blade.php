@@ -320,7 +320,7 @@
             border-color: #f57629 !important;
         }
         .section {
-            padding: 150px 0 15px;
+            padding: 125px 0 15px;
         }
         html, body {
             height: 100%;
