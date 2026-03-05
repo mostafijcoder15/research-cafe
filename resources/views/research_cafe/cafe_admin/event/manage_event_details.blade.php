@@ -354,20 +354,21 @@
                                 @endif  
                                 <div class="item">
                                     <i class="fi fi-rr-duration-alt"></i>
-                                    Session Duration:
+                                    Session Duration:  
                                     @php
                                         $start = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
                                         $end = \Carbon\Carbon::parse($eventDetails->end_date.' '.$eventDetails->end_time);
-                                        $now = \Carbon\Carbon::now();
+                                        $now = \Carbon\Carbon::now(); 
+                                        $isEnded = $now->greaterThan($end);
                                     @endphp
 
-                                    @if($now->greaterThan($end))
+                                    @if($isEnded)
                                         Event ended
                                     @else
                                         @php
                                             $totalMinutes = $start->diffInMinutes($end);
                                             $hours = intdiv($totalMinutes, 60);
-                                            $minutes = $totalMinutes % 60;
+                                            $minutes = $totalMinutes % 60; 
                                         @endphp
                                         <span class="bold">
                                             {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
