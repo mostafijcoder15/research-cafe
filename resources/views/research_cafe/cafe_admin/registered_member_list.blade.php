@@ -229,7 +229,6 @@
 	padding-left: 24px;
 }
 .table-container .rc-table .sl-num {
-	font-family: 'DM Mono', monospace;
 	font-size: 12px;
 	color: #8886aa;
 	font-weight: 400;
@@ -257,6 +256,17 @@
 	font-weight: 600;
 	color: #50519e;
 	letter-spacing: -0.01em;
+}
+.table-container .rc-table .uni-country .avatar{
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+}
+.table-container .rc-table .uni-country .avatar img{
+    border-radius: 4px;
+    top: 2px;
+    position: relative;
 }
 .table-container .rc-table .gen-bdg-bold {
 	font-size: 11px;
@@ -406,7 +416,14 @@
                                 <td>
                                     <div class="d-flex flex-column gap-1">
                                         <spa>—</spa>
-                                        <span class="light-text">🇹🇷 Turkey</span>
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/tr.svg') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                <span class="light-text">Turkey</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
@@ -444,7 +461,14 @@
                                 <td>
                                     <div class="d-flex flex-column gap-1">
                                         <span>Demo Institute</span>
-                                        <span class="light-text">🇴🇲 Oman</span>
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/om.svg') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                <span class="light-text">Oman</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
@@ -482,7 +506,14 @@
                                 <td>
                                     <div class="d-flex flex-column gap-1">
                                         <span>Demo University</span>
-                                        <span class="light-text">🇰🇼 Kuwait</span>
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/kw.svg') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                <span class="light-text">Kuwait</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
@@ -520,7 +551,14 @@
                                 <td>
                                     <div class="d-flex flex-column gap-1">
                                         <span>Demo University</span>
-                                        <span class="light-text">🇳🇬 Nigeria</span>
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/ng.svg') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                <span class="light-text">Nigeria</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
@@ -558,7 +596,14 @@
                                 <td>
                                     <div class="d-flex flex-column gap-1">
                                         <span>Demo University</span>
-                                        <span class="light-text">🇬🇧 United Kingdom</span>
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                <span class="light-text">United Kingdom</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
@@ -596,7 +641,14 @@
                                 <td>
                                     <div class="d-flex flex-column gap-1">
                                         <span>Demo University</span>
-                                        <span class="light-text">🇧🇩 Bangladesh</span>
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                <span class="light-text">Bangladesh</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
