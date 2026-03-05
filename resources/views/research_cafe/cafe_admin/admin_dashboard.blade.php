@@ -853,8 +853,7 @@
                                                     {{ optional($latestEvent->hostMember)->last_name }}
 
                                                 @elseif($latestEvent->host_company_id)
-                                                    {{ optional($latestEvent->hostMember)->first_name }}
-                                                    {{ optional($latestEvent->hostMember)->last_name }}
+                                                    {{ optional($latestEvent->hostCompany)->name }} 
                                                 @endif
                                             </span>
                                         </div>
