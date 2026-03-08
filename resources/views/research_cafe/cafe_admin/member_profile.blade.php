@@ -975,7 +975,7 @@
                 <div class="hero-body">
                     <div class="avatar-wrap">
                         <div class="avatar-main">
-                            M
+                            {{ strtoupper(substr($registeredMember->first_name,0,1) . substr($registeredMember->last_name,0,1)) }}
                             <div class="online-indicator"></div>
                             <div class="avatar-flag">
                                 <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
@@ -983,10 +983,22 @@
                         </div>
                     </div>
                     <div class="hero-info">
-                        <div class="hero-name">Mostafijur Rahman</div>
+                        <div class="hero-name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
                         <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
-                            <span class="gen-bdg-bold">ID: 26 02 00 07</span>
-                            <span class="gen-badge">PhD Applicant</span>
+                            @if($registeredMember->membership_number)  
+                                <span class="gen-bdg-bold">ID: {{$registeredMember->membership_number}}</span>
+                            @endif
+                            @php
+                                $levelMap = [
+                                    1 => 'Student',
+                                    2 => 'PhD Applicant',
+                                    3 => 'PhD Student',
+                                    4 => 'Postdoctoral Researcher',
+                                    5 => 'Academic Faculty',
+                                    6 => 'Research Professional',
+                                ];  
+                            @endphp      
+                            <span class="gen-badge">{{ in_array($registeredMember->current_level, array_keys($levelMap)) ? $levelMap[$registeredMember->current_level] : '' }}</span>
                             <span class="gen-badge green"><span class="dot"></span>Active</span>
                         </div>
                     </div>
@@ -1036,10 +1048,16 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="info-row"><span class="info-label">Full Name</span><span class="info-value" id="d-name">Mostafijur Rahman</span></div>
-                            <div class="info-row"><span class="info-label">Email Address</span><span class="info-value light" id="d-email">mostafijur20@gmail.com</span></div>
-                            <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-value" id="d-dob">11 March 1998</span></div>
-                            <div class="info-row"><span class="info-label">Gender</span><span class="info-value" id="d-gender">Male</span></div>
+                            <div class="info-row"><span class="info-label">Full Name</span><span class="info-value" id="d-name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</span></div>
+                            <div class="info-row"><span class="info-label">Email Address</span><span class="info-value light" id="d-email">{{$registeredMember->email }}</span></div>
+                            <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-value" id="d-dob">{{date('d M Y', strtotime($registeredMember->dob))}}</span></div>
+                            <div class="info-row"><span class="info-label">Gender</span><span class="info-value" id="d-gender">
+                                {{ 
+                                $registeredMember->gender === 'male' 
+                                    ? 'Male' 
+                                    : ($registeredMember->gender === 'female' ? 'Female' : 'Not Specified') 
+                                }}
+                            </span></div>
                             <div class="info-row"><span class="info-label">Nationality</span><span class="info-value" id="d-nationality">🇹🇷 Turkish</span></div>
                             <div class="info-row"><span class="info-label">Last Login</span><span class="info-value light">02 Mar 2026 · 6:39 AM</span></div>
                             <div class="info-row"><span class="info-label">Account Created</span><span class="info-value light">01 Mar 2026</span></div>
@@ -1058,8 +1076,11 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="info-row"><span class="info-label">Member ID</span><span class="info-value light">26 02 00 07</span></div>
-                            <div class="info-row"><span class="info-label">Joining Date</span><span class="info-value">01 March 2026</span></div>
+                            @if($registeredMember->membership_number)  
+                                <div class="info-row"><span class="info-label">Member ID</span><span class="info-value light">{{$registeredMember->membership_number}}</span></div> 
+                            @endif
+                            
+                            <div class="info-row"><span class="info-label">Joining Date</span><span class="info-value">{{ date('d M Y', strtotime($registeredMember->created_at))}}</span></div>
                             <div class="info-row"><span class="info-label">Membership Type</span><span class="info-value"><span class="gen-badge">Basic</span></span></div>
                             <div class="info-row"><span class="info-label">Account Status</span><span class="info-value"><span class="gen-badge green">✓ Active</span></span></div>
                         </div>
@@ -1082,8 +1103,34 @@
                         <div class="card-body">
                             <div class="info-row"><span class="info-label">Location</span><span class="info-value light">N/A</span></div>
                             <div class="info-row"><span class="info-label">Institute</span><span class="info-value light">Not specified</span></div>
-                            <div class="info-row"><span class="info-label">Current Status</span><span class="info-value"><span class="gen-badge">PhD Applicant</span></span></div>
-                            <div class="info-row"><span class="info-label">Highest Qualification</span><span class="info-value">Masters Degree</span></div>
+                            @php
+                                $levelMap = [
+                                    1 => 'Student',
+                                    2 => 'PhD Applicant',
+                                    3 => 'PhD Student',
+                                    4 => 'Postdoctoral Researcher',
+                                    5 => 'Academic Faculty',
+                                    6 => 'Research Professional',
+                                ];  
+                            @endphp      
+                            <div class="info-row"><span class="info-label">Current Status</span><span class="info-value"><span class="gen-badge">{{ in_array($registeredMember->current_level, array_keys($levelMap)) ? $levelMap[$registeredMember->current_level] : '' }}</span></span></div>
+
+                            @php
+                                $academicLevels = [
+                                    '00' => 'Below Undergraduate',
+                                    '01' => 'Undergraduate',
+                                    '02' => 'PostGraduate',
+                                    '03' => 'PhD Student',
+                                    '04' => 'PhD Candidate',
+                                    '05' => 'Post PhD or Higher',
+                                    '06' => 'Degree',
+                                    '07' => 'Bachelor',
+                                    '08' => 'Masters',
+                                    '09' => 'MPhil',
+                                    '10' => 'Post Doctoral',
+                                ];
+                            @endphp
+                            <div class="info-row"><span class="info-label">Highest Qualification</span><span class="info-value">{{ in_array($registeredMember->height_academic_level, array_keys($academicLevels)) ? $academicLevels[$registeredMember->height_academic_level] : '' }}</span></div>
                             <div class="info-row"><span class="info-label">Field of Study</span><span class="info-value light">Not specified</span></div>
                             <div class="info-row"><span class="info-label">Target PhD Country</span><span class="info-value light">Not specified</span></div>
                             <div class="inner-heading">Purpose of Joining</div>
