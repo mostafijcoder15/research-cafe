@@ -1146,7 +1146,7 @@
                                 Community Posts
                             </div>
                             <div class="item">
-                                <div class="bold">2</div>
+                                <div class="bold">{{ $upcomingEvents->count() }}</div>
                                 Upcoming Events
                             </div>
                         </div>
@@ -1346,7 +1346,7 @@
                             <div class="row">
                                 <div class="col-md-6 bor_right">
                                     <div class="box"> 
-                                        <a href="{{ url('/admin/event/details/'. $latestEvent->id) }}" class="title hov_clr">{{ $latestEvent->title }}</a>
+                                        <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title hov_clr">{{ $latestEvent->title }}</a>
                                         <p>{{ $latestEvent->summary }}</p>
                                         <div class="row">
                                             <div class="col-md-6 mb-3">
@@ -1417,11 +1417,17 @@
                                                     @endif
                                                 </div>
                                             </div>
-                                             
-                                            <div class="reg_close_line mt-3">
-                                                <i class="fi fi-rr-time-quarter-to"></i>
-                                                Registration closes <span>&nbsp;30 Dec 2025, 6.15 PM&nbsp;</span>
-                                            </div>
+                                            @if(!empty($latestEvent->registration_deadline))
+                                                @php  
+                                                    $deadlineDate  = \Carbon\Carbon::parse($latestEvent->registration_deadline)->format('d M Y');
+
+                                                    $deadlineTime =  utc_to_ltz($latestEvent->start_time, 'g:i A', local_tz($cafeUser));
+                                                @endphp
+                                                <div class="reg_close_line mt-3">
+                                                    <i class="fi fi-rr-time-quarter-to"></i>
+                                                    Registration closes <span>&nbsp;{{ $deadlineDate }}, {{ $deadlineTime }}&nbsp;</span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="bottom">
                                             {{-- <div class="light_text mb-2">Eligibility & Credentials</div> --}}
@@ -1499,18 +1505,25 @@
                                         </div>
                                     </div>
                                 </div>
+                                @php
+                                    $hasLearningContent = $latestEvent->learnings && $latestEvent->learnings->isNotEmpty();
+                                @endphp
                                 <div class="col-md-3 bor_right">
                                     <div class="box">
                                         <div class="light_text mb-3 light_title">What You'll Learn</div>
-                                        <div class="tick_box">
-                                            <div class="left">
-                                                <i class="fi fi-rr-check"></i>
-                                            </div>
-                                            <div class="right">
-                                                <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quis, enim.</p>
-                                            </div>
-                                        </div>
-                                        <div class="tick_box">
+                                        @if($hasLearningContent)
+                                            @foreach($latestEvent->learnings as $learn)
+                                                <div class="tick_box">
+                                                    <div class="left">
+                                                        <i class="fi fi-rr-check"></i>
+                                                    </div>
+                                                    <div class="right">
+                                                        <p class="mb-0">{{ $learn->learning }}</p>
+                                                    </div>
+                                                </div>
+                                            @endforeach 
+                                        @endif
+                                        {{-- <div class="tick_box">
                                             <div class="left">
                                                 <i class="fi fi-rr-check"></i>
                                             </div>
@@ -1525,23 +1538,39 @@
                                             <div class="right">
                                                 <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
                                             </div>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                 </div>
+                                @php
+                                    $hasSpeakersContent = $latestEvent->speakers && $latestEvent->speakers->isNotEmpty();
+                                @endphp
                                 <div class="col-md-3">
                                     <div class="box speaker_box">
                                         <div class="light_text mb-3 light_title">Speakers</div>
-                                        <div class="flex_item">
-                                            <div class="left">
-                                                DR
-                                            </div>
-                                            <div class="right">
-                                                <div class="bold_text">Dr. Arif Rahman</div>
-                                                <div class="light_text">Senior Admissions Consultant</div>
-                                                <div class="uni_name">Oxform Futures Institute</div>
-                                            </div>
-                                        </div>
-                                        <div class="flex_item">
+                                        @if($hasSpeakersContent)
+                                            @foreach($latestEvent->speakers as $speaker)
+                                                <div class="flex_item">
+                                                    <div class="left">
+                                                        @php
+                                                            $words = explode(' ', $speaker->name);
+                                                            $initials = '';
+
+                                                            foreach ($words as $w) {
+                                                                $initials .= strtoupper(substr($w, 0, 1));
+                                                            }
+                                                        @endphp
+
+                                                        {{ $initials }}
+                                                    </div>
+                                                    <div class="right">
+                                                        <div class="bold_text">{{ $speaker->name }}</div>
+                                                        <div class="light_text">{{ $speaker->designation }}</div>
+                                                        <div class="uni_name">{{ $speaker->university }}</div>
+                                                    </div>
+                                                </div>
+                                            @endforeach 
+                                        @endif
+                                        {{-- <div class="flex_item">
                                             <div class="left">
                                                 SP
                                             </div>
@@ -1560,7 +1589,7 @@
                                                 <div class="light_text">Research Grants Specialist</div>
                                                 <div class="uni_name">UK Research Council</div>
                                             </div>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                 </div>
                             </div>

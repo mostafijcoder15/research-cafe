@@ -400,52 +400,81 @@
                             </thead>
                             <tbody>
                                 <!-- 1 -->
-                                <tr>
-                                <td><span class="sl-num">01</span></td>
-                                <td>
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar">
-                                            <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
-                                        </div>
-                                        <div class="d-flex flex-column gap-1">
-                                            <span class="theme-bold">Mostafijur Rahman</span>
-                                            <span class="gen-bdg-bold">26 02 00 07</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="d-flex flex-column gap-1">
-                                        <spa>—</spa>
-                                        <div class="d-flex align-items-center gap-2 uni-country">
-                                            <div class="avatar">
-                                                <img src="{{ asset('assets/img/flags/4x3/tr.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="light-text">Turkey</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="gen-badge">PhD Applicant</div>
-                                    <div class="light-text">Joined 01 Mar 2026</div>
-                                </td>
-                                <td>
-                                    <div>mostafijur20@gmail.com</div>
-                                    <div class="light-text"><span class="online-dot"></span>Active 02 Mar 2026, 6:39 AM</div>
-                                </td>
-                                <td>
-                                    <div class="gen-badge no">No</div>
-                                </td>
-                                <td style="text-align:center;">
-                                    <div class="d-inline-flex align-items-center gap-1">
-                                        <button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button>
-                                        <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                    </div>
-                                </td>
-                                </tr>
+                                @if(count($registeredMemberList) > 0)
+                                    @foreach($registeredMemberList as $key=>$row)
+                                        <tr>
+                                            <td><span class="sl-num">{{ $page_sl->sl($key) }}</span></td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    {{-- <div class="avatar">
+                                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
+                                                    </div> --}}
+                                                    @if(cn($row,'natinality'))
+                                                        <div class="avatar">
+                                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
+                                                        </div>
+                                                    @endif
+                                                    <div class="d-flex flex-column gap-1">
+                                                        <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                                        @if($row->membership_number)
+                                                            <span class="gen-bdg-bold">{{$row->membership_number}}</span>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex flex-column gap-1">
+                                                    @if($row->university)
+                                                        <span>{{$row->university}}</span>
+                                                    @endif
+                                                    <div class="d-flex align-items-center gap-2 uni-country">
+                                                        @if(cn($row,'instituteCountry'))
+                                                            <div class="avatar">
+                                                                {{-- <img src="{{ asset('assets/img/flags/4x3/tr.svg') }}" class="img-fluid" alt=""> --}}
+                                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
+                                                            </div>
+                                                        @endif
+                                                        @if(cn($row,'instituteCountry.name',''))
+                                                            <div class="d-flex flex-column gap-1">
+                                                                <span class="light-text">{{ cn($row,'instituteCountry.name','')}} </span>
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @php
+                                                  $levelMap = [
+                                                        1 => 'Student',
+                                                        2 => 'PhD Applicant',
+                                                        3 => 'PhD Student',
+                                                        4 => 'Postdoctoral Researcher',
+                                                        5 => 'Academic Faculty',
+                                                        6 => 'Research Professional',
+                                                    ];  
+                                                @endphp
+                                                <div class="gen-badge">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</div>
+                                                <div class="light-text">Joined {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y')}}</div>
+                                            </td>
+                                            <td>
+                                                <div>{{$row->email }}</div>
+                                                <div class="light-text"><span class="online-dot"></span>Active {{utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</div>
+                                            </td>
+                                            <td>
+                                                <div class="gen-badge no">No</div>
+                                                {{-- <div class="gen-badge yes">Yes</div> --}}
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <div class="d-inline-flex align-items-center gap-1">
+                                                    <a href="{{ route('admin.cafe-member-profile', $row->id) }}"><button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button></a>
+                                                    <button class="act-btn danger delete_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @endif
                                 <!-- 2 -->
-                                <tr>
+                                {{-- <tr>
                                 <td><span class="sl-num">02</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
@@ -668,7 +697,7 @@
                                         <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                     </div>
                                 </td>
-                                </tr>
+                                </tr> --}}
                             </tbody>
                         </table>
                     </div>
