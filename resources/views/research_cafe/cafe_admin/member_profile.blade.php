@@ -112,7 +112,7 @@
 }
 
 .hero-banner {
-	height: 90px;
+	height: 60px;
 	background: linear-gradient(135deg, #2d2b55 0%, #4a4888 55%, #3a3870 100%);
 	position: relative;
 	overflow: hidden;
@@ -159,14 +159,13 @@
 	bottom: -4px;
 	right: -4px;
 	width: 22px;
-	height: 22px;
 	border-radius: 5px;
-	border: 2.5px solid #ffffff;
+	border: 2px solid #ffffff;
 	font-size: 13px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: #fff;
+	background: transparent;
 }
 
 .online-indicator {
@@ -217,6 +216,19 @@
 	font-weight: 600;
 }
 
+.gen-bdg-bold {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2d2b55;
+    background: rgba(45, 43, 85, 0.07);
+    border-radius: 5px;
+    padding: 3px 10px;
+    letter-spacing: 0.06em;
+    display: inline-block;
+    width: fit-content;
+    white-space: nowrap;
+}
+
 .role-pill {
 	display: inline-flex;
 	align-items: center;
@@ -227,6 +239,30 @@
 	font-weight: 600;
 	background: rgba(45, 43, 85, 0.09);
 	color: var(--purple-mid);
+}
+
+.gen-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    background: #e5e4f2;
+}
+
+.gen-badge.green {
+    background: rgba(42, 158, 138, 0.10);
+    border-color: rgba(42, 158, 138, 0.25);
+    color: #1e7a6a;
+}
+
+.gen-badge.red {
+    background: rgba(212, 71, 42, 0.09);
+    border-color: rgba(212, 71, 42, 0.25);
+    color: #d4472a;
 }
 
 .role-pill .dot {
@@ -246,7 +282,7 @@
 	font-weight: 700;
 }
 
-.status-chip .dot {
+.gen-badge .dot {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
@@ -257,7 +293,7 @@
 	color: #166534;
 }
 
-.status-active .dot {
+.gen-badge .dot {
 	background: #22c55e;
 }
 
@@ -283,6 +319,10 @@
 	color: var(--purple);
 	line-height: 1;
 	margin-bottom: 3px;
+}
+
+.qs-num .fi {
+	font-size: 1rem;
 }
 
 .qs-label {
@@ -465,17 +505,16 @@
 }
 
 .tog {
-	padding: 4px 14px;
-	border-radius: 20px;
-	font-size: 12px;
-	font-weight: 600;
-	cursor: pointer;
-	transition: all 0.18s;
-	border: 1px solid var(--card-border);
-	background: var(--bg);
-	color: var(--text-muted);
-	font-family: 'Assistant', sans-serif;
-	user-select: none;
+	display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    background: #e5e4f2;
+    border: none;
 }
 
 .tog:hover {
@@ -676,7 +715,7 @@
 	align-items: center;
 	gap: 6px;
 	padding: 4px 12px;
-	border-radius: 20px;
+	border-radius: 4px;
 	font-size: 12px;
 	font-weight: 600;
 	border: 1px solid;
@@ -819,7 +858,14 @@
 	color: var(--text-primary);
 }
 
-.cell-name small {
+.theme-bold {
+    font-size: 14px;
+    font-weight: 600;
+    color: #50519e;
+    letter-spacing: -0.01em;
+}
+
+.theme-bold small {
 	display: block;
 	font-size: 11.5px;
 	font-weight: 400;
@@ -828,9 +874,8 @@
 }
 
 .cell-date {
-	font-size: 12.5px;
-	font-weight: 500;
-	color: var(--text-secondary);
+	font-size: 13px;
+	font-weight: 400;
 	white-space: nowrap;
 }
 
@@ -867,6 +912,7 @@
 	width: 5px;
 	height: 5px;
 	border-radius: 50%;
+    margin-top: 2px;
 }
 
 .pill-completed {
@@ -874,7 +920,7 @@
 	color: #166634;
 }
 
-.pill-completed .pill-dot {
+.gen-badge.green .pill-dot {
 	background: #22c55e;
 }
 
@@ -883,37 +929,29 @@
 	color: var(--accent);
 }
 
-.pill-upcoming .pill-dot {
+.gen-badge.red .pill-dot {
 	background: var(--accent);
 }
 
-.pill-enrolled {
-	background: rgba(42, 142, 160, 0.09);
-	color: #1a6678;
+.gen-badge.blue {
+	background: #def4ff;
+    color: #39afff;
 }
 
-.pill-enrolled .pill-dot {
-	background: #2a8ea0;
+.gen-badge.blue .pill-dot {
+	background: #39afff;
 }
 
 .fmt-badge {
 	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	padding: 2px 8px;
-	border-radius: 5px;
-	font-size: 11px;
-	font-weight: 600;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--text-muted);
 }
-
-.fmt-online {
-	background: rgba(45, 43, 85, 0.07);
-	color: var(--purple-mid);
-}
-
-.fmt-inperson {
-	background: rgba(212, 71, 42, 0.08);
-	color: var(--accent);
+.fmt-badge .fi {
+	margin-top: 2px;
 }
 </style>
 @endpush
@@ -939,15 +977,17 @@
                         <div class="avatar-main">
                             M
                             <div class="online-indicator"></div>
-                            <div class="avatar-flag">🇹🇷</div>
+                            <div class="avatar-flag">
+                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
+                            </div>
                         </div>
                     </div>
                     <div class="hero-info">
                         <div class="hero-name">Mostafijur Rahman</div>
                         <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
-                            <span class="member-id-badge">ID: 26 02 00 07</span>
-                            <span class="role-pill"><span class="dot"></span>PhD Applicant</span>
-                            <span class="status-chip status-active"><span class="dot"></span>Active</span>
+                            <span class="gen-bdg-bold">ID: 26 02 00 07</span>
+                            <span class="gen-badge">PhD Applicant</span>
+                            <span class="gen-badge green"><span class="dot"></span>Active</span>
                         </div>
                     </div>
                     <div class="hero-actions">
@@ -961,8 +1001,8 @@
                 </div>
                 <div class="quick-stats">
                     <div class="qs-item">
-                        <div class="qs-num">3</div>
-                        <div class="qs-label">Days Active</div>
+                        <div class="qs-num"><i class="fi fi-rr-marker"></i></div>
+                        <div class="qs-label">United Kingdom</div>
                     </div>
                     <div class="qs-item">
                         <div class="qs-num">0</div>
@@ -1020,8 +1060,8 @@
                         <div class="card-body">
                             <div class="info-row"><span class="info-label">Member ID</span><span class="info-value light">26 02 00 07</span></div>
                             <div class="info-row"><span class="info-label">Joining Date</span><span class="info-value">01 March 2026</span></div>
-                            <div class="info-row"><span class="info-label">Membership Type</span><span class="info-value"><span class="badge-basic">Basic</span></span></div>
-                            <div class="info-row"><span class="info-label">Account Status</span><span class="info-value"><span class="badge-yes">✓ Active</span></span></div>
+                            <div class="info-row"><span class="info-label">Membership Type</span><span class="info-value"><span class="gen-badge">Basic</span></span></div>
+                            <div class="info-row"><span class="info-label">Account Status</span><span class="info-value"><span class="gen-badge green">✓ Active</span></span></div>
                         </div>
                     </div>
                 </div>
@@ -1042,7 +1082,7 @@
                         <div class="card-body">
                             <div class="info-row"><span class="info-label">Location</span><span class="info-value light">N/A</span></div>
                             <div class="info-row"><span class="info-label">Institute</span><span class="info-value light">Not specified</span></div>
-                            <div class="info-row"><span class="info-label">Current Status</span><span class="info-value"><span class="badge-purple">PhD Applicant</span></span></div>
+                            <div class="info-row"><span class="info-label">Current Status</span><span class="info-value"><span class="gen-badge">PhD Applicant</span></span></div>
                             <div class="info-row"><span class="info-label">Highest Qualification</span><span class="info-value">Masters Degree</span></div>
                             <div class="info-row"><span class="info-label">Field of Study</span><span class="info-value light">Not specified</span></div>
                             <div class="info-row"><span class="info-label">Target PhD Country</span><span class="info-value light">Not specified</span></div>
@@ -1060,9 +1100,6 @@
                             <div class="card-icon"><i class="fi fi-rr-settings"></i></div>
                             <span class="card-title-text">Platform Roles</span>
                             <div class="card-header-right">
-                            <button class="btn-edit" data-bs-toggle="modal" data-bs-target="#modal-platform">
-                            <i class="fi fi-rr-edit"></i> Edit
-                            </button>
                             </div>
                         </div>
                         <div class="card-body">
@@ -1225,10 +1262,10 @@
                             <tbody>
                             <tr>
                                 <td>
-                                    <div class="cell-name">PhD Info Webinar 2026<small>Hosted by Research Café</small></div>
+                                    <div class="theme-bold">PhD Info Webinar 2026<small>Hosted by Research Café</small></div>
                                 </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:var(--text-secondary);">🌍 Global</td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
                                 <td>
                                     <div class="cell-date">01 Mar 2026<small>10:00 AM GMT</small></div>
                                 </td>
@@ -1236,14 +1273,14 @@
                                     <div class="cell-date">01 Mar 2026<small>12:00 PM GMT</small></div>
                                 </td>
                                 <td><span class="cell-amount free">Free</span></td>
-                                <td><span class="pill pill-completed"><span class="pill-dot"></span>Attended</span></td>
+                                <td><span class="gen-badge green"><span class="pill-dot"></span>Attended</span></td>
                             </tr>
                             <tr>
                                 <td>
-                                    <div class="cell-name">Research Skills Bootcamp<small>Hosted by Research Café</small></div>
+                                    <div class="theme-bold">Research Skills Bootcamp<small>Hosted by Research Café</small></div>
                                 </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:var(--text-secondary);">🌍 Global</td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
                                 <td>
                                     <div class="cell-date">20 Mar 2026<small>2:00 PM GMT</small></div>
                                 </td>
@@ -1251,7 +1288,7 @@
                                     <div class="cell-date">20 Mar 2026<small>5:00 PM GMT</small></div>
                                 </td>
                                 <td><span class="cell-amount">£15.00</span></td>
-                                <td><span class="pill pill-upcoming"><span class="pill-dot"></span>Upcoming</span></td>
+                                <td><span class="gen-badge red"><span class="pill-dot"></span>Upcoming</span></td>
                             </tr>
                             </tbody>
                         </table>
@@ -1275,10 +1312,10 @@
                             <tbody>
                             <tr>
                                 <td>
-                                    <div class="cell-name">Academic Writing 101<small>Research Café Workshop Series</small></div>
+                                    <div class="theme-bold">Academic Writing 101<small>Research Café Workshop Series</small></div>
                                 </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:var(--text-secondary);">🌍 Global</td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
                                 <td>
                                     <div class="cell-date">15 Mar 2026<small>11:00 AM GMT</small></div>
                                 </td>
@@ -1286,7 +1323,7 @@
                                     <div class="cell-date">15 Mar 2026<small>1:00 PM GMT</small></div>
                                 </td>
                                 <td><span class="cell-amount">£25.00</span></td>
-                                <td><span class="pill pill-upcoming"><span class="pill-dot"></span>Upcoming</span></td>
+                                <td><span class="gen-badge red"><span class="pill-dot"></span>Upcoming</span></td>
                             </tr>
                             </tbody>
                         </table>
@@ -1310,10 +1347,10 @@
                             <tbody>
                             <tr>
                                 <td>
-                                    <div class="cell-name">PhD Application Masterclass<small>Research Café · Self-paced</small></div>
+                                    <div class="theme-bold">PhD Application Masterclass<small>Research Café · Self-paced</small></div>
                                 </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:var(--text-secondary);">🌍 Global</td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
                                 <td>
                                     <div class="cell-date">01 Mar 2026<small>Enrolled</small></div>
                                 </td>
@@ -1321,7 +1358,7 @@
                                     <div class="cell-date">30 Jun 2026<small>Deadline</small></div>
                                 </td>
                                 <td><span class="cell-amount">£89.00</span></td>
-                                <td><span class="pill pill-enrolled"><span class="pill-dot"></span>In Progress</span></td>
+                                <td><span class="gen-badge blue"><span class="pill-dot"></span>In Progress</span></td>
                             </tr>
                             </tbody>
                         </table>

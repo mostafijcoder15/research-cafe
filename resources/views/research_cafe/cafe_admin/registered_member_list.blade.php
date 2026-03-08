@@ -269,7 +269,7 @@
     position: relative;
 }
 .table-container .rc-table .gen-bdg-bold {
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 700;
 	color: #2d2b55;
 	background: rgba(45, 43, 85, 0.07);
@@ -295,6 +295,30 @@
 	font-weight: 400;
 	white-space: nowrap;
     background: #e5e4f2;
+}
+.gen-badge.role-phd-applicant {
+	background: rgba(45, 43, 85, 0.09) !important;
+	color: #3a3870;
+}
+.gen-badge.role-phd-student {
+	background: rgba(42, 158, 138, 0.10) !important;
+	color: #1e7a6a;
+}
+.gen-badge.role-research {
+	background: rgba(212, 71, 42, 0.10) !important;
+	color: var(--accent);
+}
+.gen-badge.role-faculty {
+	background: rgba(212, 71, 42, 0.09) !important;
+	color: #c03020;
+}
+.gen-badge.role-postdoc {
+	background: rgba(48, 96, 160, 0.10) !important;
+	color: #305898;
+}
+.gen-badge.role-student {
+	background: rgba(64, 112, 64, 0.10) !important;
+	color: #3a6e3a;
 }
 .table-container .rc-table .online-dot {
 	width: 6px;
@@ -427,7 +451,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="gen-badge">PhD Applicant</div>
+                                    <div class="gen-badge role-phd-applicant">PhD Applicant</div>
                                     <div class="light-text">Joined 01 Mar 2026</div>
                                 </td>
                                 <td>
@@ -472,7 +496,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="gen-badge">Research Professional</div>
+                                    <div class="gen-badge role-research">Research Professional</div>
                                     <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
@@ -517,7 +541,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="gen-badge">Academic Faculty</div>
+                                    <div class="gen-badge role-faculty">Academic Faculty</div>
                                     <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
@@ -562,7 +586,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="gen-badge">Postdoctoral Researcher</div>
+                                    <div class="gen-badge role-postdoc">Postdoctoral Researcher</div>
                                     <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
@@ -607,7 +631,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="gen-badge">PhD Student</div>
+                                    <div class="gen-badge role-phd-student">PhD Student</div>
                                     <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
@@ -652,7 +676,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="gen-badge">Student</div>
+                                    <div class="gen-badge role-student">Student</div>
                                     <div class="light-text">Joined 23 Feb 2026</div>
                                 </td>
                                 <td>
