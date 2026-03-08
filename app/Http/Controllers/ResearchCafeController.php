@@ -95,8 +95,28 @@ class ResearchCafeController extends Controller
         return view('research_cafe.all_workshop');
     }
 
-    public function researchEventDetailsNew(){ 
-        return view('research_cafe.event_details_new');
+    public function researchEventDetailsNew($id){ 
+
+        $cafeUser = Auth::guard('researchcafe')->user();
+
+        $eventDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountries',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id); 
+
+        $data =[
+            'cafeUser'=> $cafeUser,
+            'eventDetails' => $eventDetails,
+        ];
+        return view('research_cafe.event_details_new',$data);
     }
 
     public function researchQuestionCategory(){ 

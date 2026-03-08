@@ -469,7 +469,7 @@
                                 </td>
                                 </tr>
                                 <!-- 2 -->
-                                <tr>
+                                {{-- <tr>
                                 <td><span class="sl-num">02</span></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
@@ -692,7 +692,7 @@
                                         <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                     </div>
                                 </td>
-                                </tr>
+                                </tr> --}}
                             </tbody>
                         </table>
                     </div>
