@@ -329,6 +329,96 @@
         display: none;
     }
 
+    .community .left .community_item.our_community {
+        border: 1px solid #afaad66b;
+        padding: .75rem 1rem;
+        border-radius: .375rem;
+        display: revert;
+    }
+    .community .left .community_item.our_community .community_flex {
+        border: none;
+        padding: 0;
+        border-radius: none;
+    }
+    .community .left .community_item.our_community .extra_info{
+        border-top: 1px solid #afaad647;
+        padding: .75rem 0;
+        margin-top: .75rem;
+        width: 100%;
+        display: flex;
+        gap: 2rem;
+        flex-flow: wrap;
+    }
+    .community .left .community_item.our_community .extra_info .line_item {
+        /* padding-bottom: .15rem; */
+        color: #737578;
+        font-size: .825rem;
+    }
+    .community .left .community_item.our_community .extra_info .line_item .fi {
+        position: relative;
+        top: 0.09rem;
+        margin-right: .5rem;
+        font-size: 0.75rem;
+    }
+    .community .left .community_item.our_community .extra_info .line_item .bold {
+        font-weight: 700;
+        font-size: .825rem;
+        color: #4e4d4d;
+    }
+    .community .left .community_item.our_community .next_event{
+        border-top: 1px solid #afaad647;
+        padding-top: .75rem;
+        width: 100%;
+    }
+    .community .left .community_item.our_community .next_event .event-card{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:.5rem .75rem;
+        border-radius:10px;
+        border:1px solid #e5e7eb;
+        background:#f5f4fb;
+    }
+    .community .left .community_item.our_community .next_event .event-card .event-left{
+        display:flex;
+        align-items:flex-start;
+        gap:12px;
+    }
+    .community .left .community_item.our_community .next_event .event-card .event-dot{
+        width:10px;
+        height:10px;
+        background:#50519e;
+        border-radius:50%;
+        margin-top:.5rem;
+    }
+    .community .left .community_item.our_community .next_event .event-card .event-date{
+        color: #737578;
+        font-size: .785rem;
+    }
+    .community .left .community_item.our_community .next_event .event-card .event-type{
+        color: #737578;
+        font-weight: 300;
+        font-size: .8rem;
+    }
+    .community .left .community_item.our_community .next_event .event-card .event-type .fi{
+        position: relative;
+        top: .15rem;
+        font-size: .85rem;
+        margin-right: .25rem;
+    }
+    .community .left .community_item.our_community .next_event .event-card .event-btn{
+        background: #fff;
+        color: #372580;
+        border: 1px solid #58499385;
+        border-radius: 0.25rem;
+        padding: 0.1rem .5rem 0.2rem;
+        font-size: .7rem;
+        font-weight: 600;
+    }
+    .community .left .community_item.our_community .next_event .event-card .event-btn:hover{
+        background:#f3f4f6;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -390,7 +480,7 @@
                                 <i class="fi fi-rr-population-globe"></i>
                                 Join our Community in your country
                             </h6> --}}
-                            <div class="community_item">
+                            <div class="community_item our_community">
                                 <div class="community_flex">
                                     <div class="left">
                                         <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
@@ -401,22 +491,44 @@
                                             <i class="fi fi-rr-land-layer-location" data-tooltip="Country"></i>
                                             <span class="bold">Birmingham, United Kingdom</span>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="line_item">
-                                                    <i class="fi fi-rr-user" data-tooltip="Members"></i>
-                                                    <span class="bold">06</span>
+                                    </div>
+                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
+                                </div>
+                                <div class="extra_info">
+                                    <div class="line_item">
+                                        <i class="fi fi-rr-user"></i>
+                                        <span class="bold">06</span> Members
+                                    </div>
+                                    <div class="line_item">
+                                        <i class="fi fi-rr-calendar-image"></i>
+                                        <span class="bold">1</span> upcoming event
+                                    </div>
+                                    <div class="line_item">
+                                        <i class="fi fi-rr-clock-five"></i>
+                                        Last Active <span class="bold">2 days ago</span>
+                                    </div>
+                                    <div class="line_item">
+                                        <i class="fi fi-rr-map-marker-check"></i>
+                                        Est <span class="bold">2023</span>
+                                    </div>
+                                </div>
+                                <div class="next_event">
+                                    <div class="event-card">
+                                        <div class="event-left">
+                                            <span class="event-dot"></span>
+                                            <div class="event-info">
+                                                <div class="event-title">
+                                                    <span class="bold_text">Next Event: Research Methods Workshop</span>
+                                                    <span class="event-date">— Friday 28 Feb, 6:00 PM GMT</span>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-6 text-end">
-                                                <div class="line_item">
-                                                    <i class="fi fi-rr-calendar-image" data-tooltip="Event"></i>
-                                                    <span class="bold">1 upcoming event</span>
+                                                <div class="event-type">
+                                                    <i class="fi fi-rr-video-camera-alt online_icon"></i>
+                                                    Online
                                                 </div>
                                             </div>
                                         </div>
+                                        <button class="event-btn">View Details</button>
                                     </div>
-                                    <button type="button" class="btn gen_btn_sm">Request to Join</button>
                                 </div>
                             </div>
                             {{-- <div class="info_box line mb-4 mt-4">
