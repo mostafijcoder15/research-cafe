@@ -330,7 +330,7 @@
 .theme-bold {
 	font-size: 14px;
 	font-weight: 600;
-	color: #50519e;
+	color: var(--navy);
 	letter-spacing: -0.01em;
 }
 .uni-country .avatar{
@@ -345,12 +345,12 @@
     position: relative;
 }
 .gen-bdg-bold {
-	font-size: 12px;
+	font-size: 11px;
 	font-weight: 700;
-	color: #2d2b55;
+	color: var(--primary);
 	background: rgba(45, 43, 85, 0.07);
 	border-radius: 5px;
-	padding: 3px 10px;
+	padding: 4px 10px;
 	letter-spacing: 0.06em;
 	display: inline-block;
 	width: fit-content;
@@ -710,7 +710,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button>
+                                            <a href="{{ route('admin.cafe-member-profile', 22) }}" class="act-btn" title="View Profile">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
                                             <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                         </div>
                                     </td>
@@ -755,7 +757,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button>
+                                            <a href="{{ route('admin.cafe-member-profile', 22) }}" class="act-btn" title="View Profile">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
                                             <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                         </div>
                                     </td>
@@ -800,7 +804,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button>
+                                            <a href="{{ route('admin.cafe-member-profile', 22) }}" class="act-btn" title="View Profile">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
                                             <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                         </div>
                                     </td>
@@ -845,7 +851,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button>
+                                            <a href="{{ route('admin.cafe-member-profile', 22) }}" class="act-btn" title="View Profile">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
                                             <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                         </div>
                                     </td>
@@ -890,7 +898,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button>
+                                            <a href="{{ route('admin.cafe-member-profile', 22) }}" class="act-btn" title="View Profile">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
                                             <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                         </div>
                                     </td>
@@ -935,7 +945,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <button class="act-btn" title="View Profile"><i class="fi fi-rr-eye"></i></button>
+                                            <a href="{{ route('admin.cafe-member-profile', 22) }}" class="act-btn" title="View Profile">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
                                             <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                         </div>
                                     </td>
