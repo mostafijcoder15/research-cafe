@@ -1058,9 +1058,13 @@
                                     : ($registeredMember->gender === 'female' ? 'Female' : 'Not Specified') 
                                 }}
                             </span></div>
-                            <div class="info-row"><span class="info-label">Nationality</span><span class="info-value" id="d-nationality">🇹🇷 Turkish</span></div>
-                            <div class="info-row"><span class="info-label">Last Login</span><span class="info-value light">02 Mar 2026 · 6:39 AM</span></div>
-                            <div class="info-row"><span class="info-label">Account Created</span><span class="info-value light">01 Mar 2026</span></div>
+                            @if(cn($registeredMember,'country'))
+                                <div class="info-row"><span class="info-label">Nationality</span><span class="info-value" id="d-nationality">{{cn($registeredMember,'country.name')}}</span></div>
+                            @endif
+                            @if($registeredMember->last_logged_at)
+                                 <div class="info-row"><span class="info-label">Last Login</span><span class="info-value light">{{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</span></div> 
+                            @endif
+                            <div class="info-row"><span class="info-label">Account Created</span><span class="info-value light">{{ date('d M Y', strtotime($registeredMember->created_at))}}</span></div>
                         </div>
                     </div>
                 </div>
