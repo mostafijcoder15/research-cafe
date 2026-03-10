@@ -341,7 +341,7 @@ ALTER TABLE `my_projects`
 
 CREATE TABLE `events` (
 	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-	`create_type` TINYINT(3) NULL DEFAULT '1',
+	`create_type` ENUM('event','workshop','course') NULL DEFAULT 'event' COLLATE 'utf32_general_ci',
 	`title` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	`summary` TEXT(16383) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	`description` LONGTEXT NULL DEFAULT NULL COLLATE 'utf32_general_ci',
@@ -360,8 +360,8 @@ CREATE TABLE `events` (
 	`level` ENUM('beginner','intermediate','advanced') NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	`capacity` INT(10) NULL DEFAULT NULL,
 	`max_reservation` INT(10) NULL DEFAULT NULL,
-	`certificate_completion` TINYINT(1) NULL DEFAULT '1',
-	`certificate_participation` TINYINT(1) NULL DEFAULT '1',
+	`certificate_completion` TINYINT(1) NULL DEFAULT NULL,
+	`certificate_participation` TINYINT(1) NULL DEFAULT NULL,
 	`admission_type` ENUM('free','paid') NULL DEFAULT 'free' COLLATE 'utf32_general_ci',
 	`admission_currency` VARCHAR(10) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
 	`admission_amount` DECIMAL(10,2) NULL DEFAULT NULL,
@@ -370,6 +370,7 @@ CREATE TABLE `events` (
 	`host_company_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
 	`created_by` BIGINT(19) NULL DEFAULT NULL,
 	`status` TINYINT(3) NULL DEFAULT '1',
+	`featured_status` TINYINT(3) NULL DEFAULT NULL,
 	`created_at` TIMESTAMP NULL DEFAULT NULL,
 	`updated_at` TIMESTAMP NULL DEFAULT NULL,
 	PRIMARY KEY (`id`) USING BTREE
@@ -377,6 +378,7 @@ CREATE TABLE `events` (
 COLLATE='utf32_general_ci'
 ENGINE=InnoDB 
 ;
+
 
 
 
@@ -505,5 +507,24 @@ CREATE TABLE event_memberships (
     created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE `companies` (
+	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255) NOT NULL COLLATE 'utf32_general_ci',
+	`email` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`phone` VARCHAR(50) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`website` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`address` TEXT(16383) NULL DEFAULT NULL COLLATE 'utf32_general_ci',
+	`logo` INT(10) NULL DEFAULT NULL,
+	`status` TINYINT(1) NOT NULL DEFAULT '1',
+	`created_at` TIMESTAMP NULL DEFAULT NULL,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB 
+;
+
 
 
