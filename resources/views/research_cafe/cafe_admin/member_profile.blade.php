@@ -553,6 +553,30 @@
 	font-weight: 500;
 }
 
+/* ── Edit part ── */
+.rc-card .rc-card-body.edit-personal-box{
+    padding: 16px;
+}
+.form-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #5a5780;
+}
+input.form-control, select.form-control, textarea.form-control {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 13px;
+    font-family: var(--font);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.18s;
+}
+
 /* ── ENGAGEMENT ── */
 .engage-section {
 	background: var(--surface);
@@ -745,6 +769,29 @@
 .engage-section .tab-panel .data-table .fmt-badge .fi {
 	margin-top: 2px;
 }
+
+
+/* ── MODAL ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(30,27,58,0.5); backdrop-filter: blur(5px); z-index: 999; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal-rc { background: #fff; border-radius: var(--radius); width: 100%; max-width: 480px; border: 1px solid var(--border); overflow: hidden; animation: modalIn 0.22s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.97) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-header-rc { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+.modal-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--primary-soft); display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink: 0; font-size: 14px; }
+.modal-title-rc { font-size: 14px; font-weight: 700; color: var(--navy); }
+.modal-close { margin-left: auto; width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; transition: all 0.15s; }
+.modal-close:hover { background: var(--bg); color: var(--text); }
+.modal-body-rc { padding: 20px; display: flex; flex-direction: column; gap: 14px; max-height: 70vh; overflow-y: auto; }
+.modal-footer-rc { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-alt); }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #5a5780; }
+.field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--surface-alt); font-size: 13px; font-family: var(--font); color: var(--text); outline: none; transition: border-color 0.18s; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); background: #fff; }
+.field textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
+.modal-save { background: var(--accent); color: #fff; padding: 8px 20px; border-radius: var(--radius-sm); border: none; font-size: 13px; font-weight: 700; font-family: var(--font); cursor: pointer; transition: all 0.18s; }
+.modal-save:hover { background: var(--accent-light); box-shadow: 0 4px 14px rgba(192,57,43,0.3); }
+.modal-cancel { background: none; border: 1.5px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; font-family: var(--font); cursor: pointer; }
+.modal-cancel:hover { background: var(--bg); }
 </style>
 @endpush
 @section('content')
@@ -853,12 +900,15 @@
                                 </div>
                                 <span class="card-title-rc">Personal Information</span>
                                 <div class="card-header-right">
+                                    <button class="btn-edit edit-personal">
+                                        <i class="fi fi-rr-pencil"></i> Edit
+                                    </button>
                                     <button class="btn-edit" onclick="openModal('modal-personal')">
                                         <i class="fi fi-rr-pencil"></i> Edit
                                     </button>
                                 </div>
                             </div>
-                            <div class="rc-card-body">
+                            <div class="rc-card-body personal-box">
                                 <div class="info-row"><span class="info-key">Full Name</span><span class="info-val" id="d-name">Mostafijur Rahman</span></div>
                                 <div class="info-row"><span class="info-key">Email Address</span><span class="info-val" id="d-email" style="font-weight:500;color:#4e4b6e;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="036e6c707762656a697671313343646e626a6f2d606c6e">[email&#160;protected]</a></span></div>
                                 <div class="info-row"><span class="info-key">Date of Birth</span><span class="info-val" id="d-dob">11 March 1998</span></div>
@@ -866,6 +916,20 @@
                                 <div class="info-row"><span class="info-key">Nationality</span><span class="info-val" id="d-nationality">🇹🇷 Turkish</span></div>
                                 <div class="info-row"><span class="info-key">Last Login</span><span class="info-val muted">02 Mar 2026 · 6:39 AM</span></div>
                                 <div class="info-row"><span class="info-key">Account Created</span><span class="info-val muted">01 Mar 2026</span></div>
+                            </div>
+                            <div class="rc-card-body edit-personal-box">
+                                <div class="row">
+                                    <div class="col-md-6 form-group">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="f-name" value="Mostafijur Rahman">
+                                    </div>
+                                    <div class="col-md-6">
+
+                                    </div>
+                                </div>
+                                <button type="button" class="btn gen_btn_cl edit-personal-box-close">
+                                    <i class="fi fi-rr-cross"></i>    
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1215,10 +1279,49 @@
         </div>
     </div>
 </div>
+
+<!-- Modal: Personal Information -->
+<div class="modal-overlay" id="modal-personal">
+  <div class="modal-rc">
+    <div class="modal-header-rc">
+      <div class="modal-icon"><i class="fi fi-rr-user"></i></div>
+      <span class="modal-title-rc">Edit Personal Information</span>
+      <button class="modal-close" onclick="closeModal('modal-personal')">✕</button>
+    </div>
+    <div class="modal-body-rc">
+      <div class="field"><label>Full Name</label><input type="text" id="f-name" value="Mostafijur Rahman"></div>
+      <div class="field"><label>Email Address</label><input type="email" id="f-email" value="mostafijur20@gmail.com"></div>
+      <div class="row g-3">
+        <div class="col-6"><div class="field"><label>Date of Birth</label><input type="date" id="f-dob" value="1998-03-11"></div></div>
+        <div class="col-6"><div class="field"><label>Gender</label>
+          <select id="f-gender"><option selected>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
+        </div></div>
+      </div>
+      <div class="field"><label>Nationality</label><input type="text" id="f-nationality" value="Turkish"></div>
+    </div>
+    <div class="modal-footer-rc">
+      <button class="modal-cancel" onclick="closeModal('modal-personal')">Cancel</button>
+      <button class="modal-save" onclick="saveModal('modal-personal')">Save Changes</button>
+    </div>
+  </div>
+</div>
 @endsection
 
 @push('js')
 <script>
+
+    $(document).ready(function(){
+        $(".edit-personal-box").hide();
+        $(".edit-personal").click(function () {
+            $(".personal-box").slideToggle(300);
+            $(".edit-personal-box").slideToggle(300);
+        });
+        $(".edit-personal-box-close").click(function () {
+            $(".edit-personal-box").slideUp(300);
+            $(".personal-box").slideToggle(300);
+        });
+    });
+
     function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
     document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
