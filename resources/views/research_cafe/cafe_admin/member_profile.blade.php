@@ -560,38 +560,32 @@
 	overflow: hidden;
 	animation: fadeUp 0.35s ease 0.15s both;
 }
-
-.engage-header {
+.engage-section .engage-header {
 	padding: 18px 20px 0;
 	border-bottom: 1px solid var(--border);
 }
-
-.engage-header-top {
+.engage-section .engage-header-top {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: 14px;
 }
-
-.engage-title-wrap {
+.engage-section .engage-title-wrap {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 }
-
-.engage-title {
+.engage-section .engage-title {
 	font-size: 14px;
 	font-weight: 700;
 	color: var(--navy);
 }
-
-.engage-summary {
+.engage-section .engage-summary {
 	display: flex;
 	gap: 8px;
 	flex-wrap: wrap;
 }
-
-.sum-chip {
+.engage-section .engage-summary .sum-chip {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -601,35 +595,29 @@
 	font-weight: 600;
 	border: 1px solid;
 }
-
-.sum-chip span {
+.engage-section .engage-summary .sum-chip span {
 	font-size: 14px;
 	font-weight: 800;
 }
-
-.sum-chip-event {
+.engage-section .engage-summary .sum-chip-event {
 	background: var(--primary-soft);
 	color: var(--primary);
 	border-color: rgba(91, 91, 214, 0.2);
 }
-
-.sum-chip-workshop {
+.engage-section .engage-summary .sum-chip-workshop {
 	background: var(--accent-soft);
 	color: var(--accent);
 	border-color: rgba(192, 57, 43, 0.18);
 }
-
-.sum-chip-course {
+.engage-section .engage-summary .sum-chip-course {
 	background: #e4f4f7;
 	color: #1a6678;
 	border-color: rgba(42, 142, 160, 0.18);
 }
-
-.engage-tabs {
+.engage-section .engage-tabs {
 	display: flex;
 }
-
-.etab {
+.engage-section .engage-tabs .etab {
 	padding: 10px 22px;
 	font-size: 13px;
 	font-weight: 600;
@@ -639,34 +627,30 @@
 	transition: all 0.18s;
 	display: flex;
 	align-items: center;
-	gap: 7px;
+	gap: 9px;
 	user-select: none;
 }
-
-.etab:hover {
+.engage-section .engage-tabs .etab:hover {
 	color: #4e4b6e;
 }
-
-.etab i {
+.engage-section .engage-tabs .etab i {
 	font-size: 13px;
+    top: 2px;
+    position: relative;
 }
-
-.etab.active.tab-event {
+.engage-section .engage-tabs .etab.active.tab-event {
 	color: var(--primary);
 	border-bottom-color: var(--primary);
 }
-
-.etab.active.tab-workshop {
+.engage-section .engage-tabs .etab.active.tab-workshop {
 	color: var(--accent);
 	border-bottom-color: var(--accent);
 }
-
-.etab.active.tab-course {
+.engage-section .engage-tabs .etab.active.tab-course {
 	color: #1a6678;
 	border-bottom-color: #1a6678;
 }
-
-.etab-count {
+.engage-section .engage-tabs .etab-count {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -678,36 +662,29 @@
 	background: var(--primary-soft);
 	color: var(--primary);
 }
-
-.etab.active.tab-workshop .etab-count {
+.engage-section .engage-tabs .etab.active.tab-workshop .etab-count {
 	background: var(--accent-soft);
 	color: var(--accent);
 }
-
-.etab.active.tab-course .etab-count {
+.engage-section .engage-tabs .etab.active.tab-course .etab-count {
 	background: #e4f4f7;
 	color: #1a6678;
 }
-
-.tab-panel {
+.engage-section .tab-panel {
 	display: none;
 }
-
-.tab-panel.active {
+.engage-section .tab-panel.active {
 	display: block;
 }
-
 /* ── DATA TABLE ── */
-.data-table {
+.engage-section .tab-panel .data-table {
 	width: 100%;
 	border-collapse: collapse;
 }
-
-.data-table thead tr {
+.engage-section .tab-panel .data-table thead tr {
 	background: var(--surface-alt);
 }
-
-.data-table th {
+.engage-section .tab-panel .data-table th {
 	padding: 10px 18px;
     text-align: left;
     font-size: 10px;
@@ -718,117 +695,55 @@
     white-space: nowrap;
     border: none;
 }
-
-.data-table td {
+.engage-section .tab-panel .data-table td {
 	padding: 13px 20px;
 	font-size: 13px;
 	border-bottom: 1px solid var(--border);
 	vertical-align: middle;
+    font-weight: 400;
 }
-
-.data-table tbody tr:last-child td {
+.engage-section .tab-panel .data-table tbody tr:last-child td {
 	border-bottom: none;
 }
-
-.data-table tbody tr:hover {
-	background: var(--surface-alt);
-}
-
-.cell-name {
-	font-weight: 700;
-	color: var(--navy);
-}
-
-.cell-name small {
-	display: block;
-	font-size: 11.5px;
-	font-weight: 500;
-	color: var(--text-muted);
-	margin-top: 2px;
-}
-
-.cell-date {
-	font-size: 12.5px;
-	font-weight: 500;
-	color: #4e4b6e;
-	white-space: nowrap;
-}
-
-.cell-date small {
-	display: block;
-	font-size: 11px;
-	color: var(--text-muted);
-	margin-top: 1px;
-}
-
-.cell-amount {
+.engage-section .tab-panel .data-table .cell-amount {
 	font-size: 13px;
 	font-weight: 700;
 	color: var(--navy);
 	white-space: nowrap;
 }
-
-.cell-amount.free {
+.engage-section .tab-panel .data-table .cell-amount.free {
 	color: var(--success);
 }
-
-.pill {
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-	padding: 4px 10px;
-	border-radius: 20px;
-	font-size: 11px;
-	font-weight: 700;
-	white-space: nowrap;
-}
-
-.pill-dot {
+.engage-section .tab-panel .data-table .pill-dot {
 	width: 5px;
 	height: 5px;
 	border-radius: 50%;
+    margin-top: 1px;
+    margin-right: 6px;
 }
-
-.pill-completed {
-	background: var(--success-soft);
-	color: var(--success);
+.engage-section .tab-panel .data-table .gen-badge.green .pill-dot {
+	background: #22c55e;
 }
-
-.pill-completed .pill-dot {
-	background: var(--success);
-}
-
-.pill-upcoming {
-	background: var(--accent-soft);
-	color: var(--accent);
-}
-
-.pill-upcoming .pill-dot {
+.engage-section .tab-panel .data-table .gen-badge.red .pill-dot {
 	background: var(--accent);
 }
-
-.pill-enrolled {
-	background: #e4f4f7;
-	color: #1a6678;
+.engage-section .tab-panel .data-table .gen-badge.blue {
+	background: #def4ff;
+    color: #39afff;
 }
-
-.pill-enrolled .pill-dot {
-	background: #2a8ea0;
+.engage-section .tab-panel .data-table .gen-badge.blue .pill-dot {
+	background: #39afff;
 }
-
-.fmt-badge {
+.engage-section .tab-panel .data-table .fmt-badge {
 	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	padding: 3px 9px;
-	border-radius: 6px;
-	font-size: 11px;
-	font-weight: 600;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--text-muted);
 }
-
-.fmt-online {
-	background: var(--primary-soft);
-	color: var(--primary);
+.engage-section .tab-panel .data-table .fmt-badge .fi {
+	margin-top: 2px;
 }
 </style>
 @endpush
@@ -1185,34 +1100,40 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                <td>
-                                    <div class="cell-name">PhD Info Webinar 2026<small>Hosted by Research Café</small></div>
-                                </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:#4e4b6e;">🌍 Global</td>
-                                <td>
-                                    <div class="cell-date">01 Mar 2026<small>10:00 AM GMT</small></div>
-                                </td>
-                                <td>
-                                    <div class="cell-date">01 Mar 2026<small>12:00 PM GMT</small></div>
-                                </td>
-                                <td><span class="cell-amount free">Free</span></td>
-                                <td><span class="pill pill-completed"><span class="pill-dot"></span>Attended</span></td>
+                                    <td>
+                                        <div class="theme-bold">PhD Info Webinar 2026</div>
+                                        <span class="light-text">Hosted by Research Café</span>
+                                    </td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
+                                    <td>
+                                        <div>01 Mar 2026</div>
+                                        <span class="light-text">10:00 AM GMT</span>
+                                    </td>
+                                    <td>
+                                        <div>01 Mar 2026</div>
+                                        <span class="light-text">12:00 AM GMT</span>
+                                    </td>
+                                    <td><span class="cell-amount free">Free</span></td>
+                                    <td><span class="gen-badge green"><span class="pill-dot"></span>Attended</span></td>
                                 </tr>
                                 <tr>
-                                <td>
-                                    <div class="cell-name">Research Skills Bootcamp<small>Hosted by Research Café</small></div>
-                                </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:#4e4b6e;">🌍 Global</td>
-                                <td>
-                                    <div class="cell-date">20 Mar 2026<small>2:00 PM GMT</small></div>
-                                </td>
-                                <td>
-                                    <div class="cell-date">20 Mar 2026<small>5:00 PM GMT</small></div>
-                                </td>
-                                <td><span class="cell-amount">£15.00</span></td>
-                                <td><span class="pill pill-upcoming"><span class="pill-dot"></span>Upcoming</span></td>
+                                    <td>
+                                        <div class="theme-bold">Research Skills Bootcamp</div>
+                                        <span class="light-text">Hosted by Research Café</span>
+                                    </td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
+                                    <td>
+                                        <div>20 Mar 2026</div>
+                                        <span class="light-text">2:00 PM GMT</span>
+                                    </td>
+                                    <td>
+                                        <div>20 Mar 2026</div>
+                                        <span class="light-text">5:00 PM GMT</span>
+                                    </td>
+                                    <td><span class="cell-amount">£15.00</span></td>
+                                    <td><span class="gen-badge red"><span class="pill-dot"></span>Upcoming</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1234,18 +1155,21 @@
                             <tbody>
                                 <tr>
                                 <td>
-                                    <div class="cell-name">Academic Writing 101<small>Research Café Workshop Series</small></div>
+                                    <div class="theme-bold">Academic Writing 101</div>
+                                    <span class="light-text">Research Café Workshop Series</span>
                                 </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:#4e4b6e;">🌍 Global</td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
                                 <td>
-                                    <div class="cell-date">15 Mar 2026<small>11:00 AM GMT</small></div>
+                                    <div>20 Mar 2026</div>
+                                    <span class="light-text">11:00 AM GMT</span>
                                 </td>
                                 <td>
-                                    <div class="cell-date">15 Mar 2026<small>1:00 PM GMT</small></div>
+                                    <div>20 Mar 2026</div>
+                                    <span class="light-text">1:00 PM GMT</span>
                                 </td>
                                 <td><span class="cell-amount">£25.00</span></td>
-                                <td><span class="pill pill-upcoming"><span class="pill-dot"></span>Upcoming</span></td>
+                                <td><span class="gen-badge red"><span class="pill-dot"></span>Upcoming</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1267,18 +1191,21 @@
                             <tbody>
                                 <tr>
                                 <td>
-                                    <div class="cell-name">PhD Application Masterclass<small>Research Café · Self-paced</small></div>
+                                    <div class="theme-bold">PhD Application Masterclass</div>
+                                    <span class="light-text">Research Café · Self-paced</span>
                                 </td>
-                                <td><span class="fmt-badge fmt-online">🌐 Online</span></td>
-                                <td style="font-size:13px;color:#4e4b6e;">🌍 Global</td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
                                 <td>
-                                    <div class="cell-date">01 Mar 2026<small>Enrolled</small></div>
+                                    <div>01 Mar 2026</div>
+                                    <span class="light-text">Enrolled</span>
                                 </td>
                                 <td>
-                                    <div class="cell-date">30 Jun 2026<small>Deadline</small></div>
+                                    <div>30 Jun 2026</div>
+                                    <span class="light-text">Deadline</span>
                                 </td>
                                 <td><span class="cell-amount">£89.00</span></td>
-                                <td><span class="pill pill-enrolled"><span class="pill-dot"></span>In Progress</span></td>
+                                <td><span class="gen-badge blue"><span class="pill-dot"></span>In Progress</span></td>
                                 </tr>
                             </tbody>
                         </table>
