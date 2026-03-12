@@ -465,6 +465,66 @@ body{
     color: #8886aa;
     margin-top: 4px;
 }
+.btn-rc {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 18px;
+	border-radius: var(--radius-sm);
+	font-size: 13px;
+	font-weight: 700;
+	font-family: var(--font);
+	cursor: pointer;
+	transition: all 0.18s;
+	border: none;
+	white-space: nowrap;
+}
+.btn-rc i {
+	font-size: 14px;
+    top: 1px;
+    position: relative;
+}
+.btn-rc-primary {
+	background: var(--accent);
+	color: #fff;
+}
+.btn-rc-primary:hover {
+	background: var(--accent-light);
+	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
+}
+.btn-rc-cancel {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+.btn-rc-cancel:hover {
+    background: var(--bg);
+}
+.btn-box{
+	margin-top: 1.25rem;
+    gap: .5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+.form-label {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #5a5780;
+}
+input.form-control, select.form-control, textarea.form-control {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 13px;
+    font-family: var(--font);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.18s;
+}
 
 /* ── CARDS ── */
 .rc-card {

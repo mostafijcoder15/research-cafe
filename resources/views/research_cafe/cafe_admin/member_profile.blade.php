@@ -312,6 +312,41 @@
 .rc-card .rc-card-body {
 	padding: 0;
 }
+.rc-card .card-header-rc .card-header-right .btn-group{
+    height: fit-content;
+}
+.rc-card .card-header-rc .card-header-right .btn-group .btn{
+    padding: .05rem .5rem;
+    font-size: .75rem;
+    border-color: #afaad66b;
+    font-weight: 500;
+}
+.btn-delete-status{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    margin-left: .5rem;
+}
+.btn-delete-status .fi{
+    font-size: 11px;
+    top: 1px;
+    position: relative;
+}
+.btn-delete-status:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgb(233 178 173);
+}
 /* ── INFO ROWS ── */
 .rc-card .rc-card-body .info-row {
 	display: flex;
@@ -554,27 +589,8 @@
 }
 
 /* ── Edit part ── */
-.rc-card .rc-card-body.edit-personal-box{
+.rc-card .rc-card-body.edit-personal-box, .rc-card .rc-card-body.edit-academic-box{
     padding: 16px;
-}
-.form-label {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: #5a5780;
-}
-input.form-control, select.form-control, textarea.form-control {
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
-    background: var(--surface-alt);
-    font-size: 13px;
-    font-family: var(--font);
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.18s;
 }
 
 /* ── ENGAGEMENT ── */
@@ -770,28 +786,6 @@ input.form-control, select.form-control, textarea.form-control {
 	margin-top: 2px;
 }
 
-
-/* ── MODAL ── */
-.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(30,27,58,0.5); backdrop-filter: blur(5px); z-index: 999; align-items: center; justify-content: center; }
-.modal-overlay.open { display: flex; }
-.modal-rc { background: #fff; border-radius: var(--radius); width: 100%; max-width: 480px; border: 1px solid var(--border); overflow: hidden; animation: modalIn 0.22s ease; }
-@keyframes modalIn { from { opacity: 0; transform: scale(0.97) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-.modal-header-rc { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
-.modal-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--primary-soft); display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink: 0; font-size: 14px; }
-.modal-title-rc { font-size: 14px; font-weight: 700; color: var(--navy); }
-.modal-close { margin-left: auto; width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; transition: all 0.15s; }
-.modal-close:hover { background: var(--bg); color: var(--text); }
-.modal-body-rc { padding: 20px; display: flex; flex-direction: column; gap: 14px; max-height: 70vh; overflow-y: auto; }
-.modal-footer-rc { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-alt); }
-.field { display: flex; flex-direction: column; gap: 5px; }
-.field label { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #5a5780; }
-.field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--surface-alt); font-size: 13px; font-family: var(--font); color: var(--text); outline: none; transition: border-color 0.18s; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); background: #fff; }
-.field textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
-.modal-save { background: var(--accent); color: #fff; padding: 8px 20px; border-radius: var(--radius-sm); border: none; font-size: 13px; font-weight: 700; font-family: var(--font); cursor: pointer; transition: all 0.18s; }
-.modal-save:hover { background: var(--accent-light); box-shadow: 0 4px 14px rgba(192,57,43,0.3); }
-.modal-cancel { background: none; border: 1.5px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; font-family: var(--font); cursor: pointer; }
-.modal-cancel:hover { background: var(--bg); }
 </style>
 @endpush
 @section('content')
@@ -903,14 +897,11 @@ input.form-control, select.form-control, textarea.form-control {
                                     <button class="btn-edit edit-personal">
                                         <i class="fi fi-rr-pencil"></i> Edit
                                     </button>
-                                    <button class="btn-edit" onclick="openModal('modal-personal')">
-                                        <i class="fi fi-rr-pencil"></i> Edit
-                                    </button>
                                 </div>
                             </div>
                             <div class="rc-card-body personal-box">
                                 <div class="info-row"><span class="info-key">Full Name</span><span class="info-val" id="d-name">Mostafijur Rahman</span></div>
-                                <div class="info-row"><span class="info-key">Email Address</span><span class="info-val" id="d-email" style="font-weight:500;color:#4e4b6e;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="036e6c707762656a697671313343646e626a6f2d606c6e">[email&#160;protected]</a></span></div>
+                                <div class="info-row"><span class="info-key">Email Address</span><span class="info-val" id="d-email">mostafizur@gmail.com</span></div>
                                 <div class="info-row"><span class="info-key">Date of Birth</span><span class="info-val" id="d-dob">11 March 1998</span></div>
                                 <div class="info-row"><span class="info-key">Gender</span><span class="info-val" id="d-gender">Male</span></div>
                                 <div class="info-row"><span class="info-key">Nationality</span><span class="info-val" id="d-nationality">🇹🇷 Turkish</span></div>
@@ -919,17 +910,42 @@ input.form-control, select.form-control, textarea.form-control {
                             </div>
                             <div class="rc-card-body edit-personal-box">
                                 <div class="row">
-                                    <div class="col-md-6 form-group">
+                                    <div class="col-md-6 form-group mb-3">
                                         <label class="form-label">Full Name</label>
                                         <input type="text" class="form-control" id="f-name" value="Mostafijur Rahman">
                                     </div>
-                                    <div class="col-md-6">
-
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" id="f-email" class="form-control" value="mostafijur20@gmail.com">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="text" id="dob" class="form-control dob" value="11-03-1998">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Gender</label>
+                                        <select id="f-gender" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >Male</option>
+                                            <option>Female</option>
+                                            <option>Non-binary</option>
+                                            <option>Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group">
+                                        <label class="form-label">Nationality</label>
+                                        <select id="f-nationality" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >Bangladesh</option>
+                                            <option>United Kingdom</option>
+                                            <option>Nepal</option>
+                                        </select>
                                     </div>
                                 </div>
-                                <button type="button" class="btn gen_btn_cl edit-personal-box-close">
-                                    <i class="fi fi-rr-cross"></i>    
-                                </button>
+                                <div class="btn-box">
+                                    <button class="btn-rc btn-rc-cancel edit-personal-box-close">Cancel</button>
+                                    <button class="btn-rc btn-rc-primary">Save Changes</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -942,16 +958,30 @@ input.form-control, select.form-control, textarea.form-control {
                                 </div>
                                 <span class="card-title-rc">Membership Details</span>
                                 <div class="card-header-right">
-                                    <button class="btn-edit" onclick="openModal('modal-membership')">
-                                        <i class="fi fi-rr-pencil"></i> Edit
-                                    </button>
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic mixed styles example">
+                                        <button type="button" class="btn btn-outline-success">Active</button>
+                                        <button type="button" class="btn btn-outline-secondary">Suspended</button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="rc-card-body">
                                 <div class="info-row"><span class="info-key">Member ID</span><span class="info-val muted">26 02 00 07</span></div>
                                 <div class="info-row"><span class="info-key">Joining Date</span><span class="info-val">01 March 2026</span></div>
                                 <div class="info-row"><span class="info-key">Membership Type</span><span class="info-val"><span class="gen-badge">Basic</span></span></div>
-                                <div class="info-row"><span class="info-key">Account Status</span><span class="info-val"><span class="gen-badge green">✓ Active</span></span></div>
+                                <div class="info-row">
+                                    <span class="info-key">Account Status</span>
+                                    <span class="info-val">
+                                        <span class="gen-badge green">✓ Active</span>
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-key">Delete this account</span>
+                                    <span class="info-val">
+                                        <button class="btn-delete-status">
+                                            <i class="fi fi-rr-trash"></i> Delete
+                                        </button>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -967,15 +997,15 @@ input.form-control, select.form-control, textarea.form-control {
                                 </div>
                                 <span class="card-title-rc">Academic &amp; Institute</span>
                                 <div class="card-header-right">
-                                    <button class="btn-edit" onclick="openModal('modal-academic')">
+                                    <button class="btn-edit edit-academic">
                                         <i class="fi fi-rr-pencil"></i> Edit
                                     </button>
                                 </div>
                             </div>
-                            <div class="rc-card-body">
+                            <div class="rc-card-body academic-box">
                                 <div class="info-row"><span class="info-key">Location</span><span class="info-val muted">N/A</span></div>
                                 <div class="info-row"><span class="info-key">Institute</span><span class="info-val muted">Not specified</span></div>
-                                <div class="info-row"><span class="info-key">Current Status</span><span class="info-val"><span class="gen-badge role-phd-applicant">PhD Applicant</span></span></div>
+                                <div class="info-row"><span class="info-key">User Type</span><span class="info-val"><span class="gen-badge role-phd-applicant">PhD Applicant</span></span></div>
                                 <div class="info-row"><span class="info-key">Highest Qualification</span><span class="info-val">Masters Degree</span></div>
                                 <div class="info-row"><span class="info-key">Field of Study</span><span class="info-val muted">Not specified</span></div>
                                 <div class="info-row"><span class="info-key">Target PhD Country</span><span class="info-val muted">Not specified</span></div>
@@ -984,6 +1014,57 @@ input.form-control, select.form-control, textarea.form-control {
                                     <li>To learn research skills for freelancing work</li>
                                     <li>To support my PhD Journey</li>
                                 </ul>
+                            </div>
+                            <div class="rc-card-body edit-academic-box">
+                                <div class="row">
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Location</label>
+                                        <input type="text" class="form-control" id="location" value="" placeholder="City, Country">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Institute / University</label>
+                                        <input type="text" id="institute" class="form-control" value="" placeholder="Not specified">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Current Status</label>
+                                        <select id="f-gender" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >PhD Applicant</option>
+                                            <option>PhD Student</option>
+                                            <option>Masters Student</option>
+                                            <option>Postdoctoral Researcher</option>
+                                            <option>Academic Faculty</option>
+                                            <option>Research Professional</option>
+                                            <option>Student</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Highest Qualification</label>
+                                        <select id="f-gender" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >Bachelor's Degree</option>
+                                            <option>Masters Degree</option>
+                                            <option>PhD</option>
+                                            <option>Postdoctoral</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Field of Study</label>
+                                        <input type="text" id="study_field" class="form-control" value="" placeholder="Not specified">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Target PhD Country</label>
+                                        <input type="text" id="target_country" class="form-control" value="" placeholder="Not specified">
+                                    </div>
+                                    <div class="col-md-12 form-group">
+                                        <label class="form-label">Purpose of Joining</label>
+                                        <textarea name="joining_purpose" class="form-control" id="" cols="30" rows="2" placeholder="Enter purposes, one per line"></textarea>
+                                    </div>
+                                </div>
+                                <div class="btn-box">
+                                    <button class="btn-rc btn-rc-cancel edit-academic-box-close">Cancel</button>
+                                    <button class="btn-rc btn-rc-primary">Save Changes</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1002,24 +1083,38 @@ input.form-control, select.form-control, textarea.form-control {
                             <div class="rc-card-body">
                                 <div class="inner-heading">Platform Membership</div>
                                 <div class="toggle-row">
-                                    <span class="toggle-label">Member of Research Admission?</span>
+                                    <span class="toggle-label">Staff Member of Research Admission?</span>
                                     <div class="toggle-group">
                                     <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Yes</button>
                                     <button class="tog active-no" onclick="toggle(this,'no')" data-group="g1">No</button>
                                     </div>
                                 </div>
                                 <div class="toggle-row">
-                                    <span class="toggle-label">Consultant of Research Admission?</span>
+                                    <span class="toggle-label">Type of Role?</span>
+                                    <div class="toggle-group">
+                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Ambassador</button>
+                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g1">Moderator</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Moderator Portal Access</span>
+                                    <div class="toggle-group">
+                                        <button class="tog" id="modTogYes" onclick="toggle(this,'yes')" data-group="g3">Yes</button>
+                                        <button class="tog active-no" id="modTogNo" onclick="toggle(this,'no')" data-group="g3">No</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Consultant of Research Cafe?</span>
                                     <div class="toggle-group">
                                     <button class="tog" onclick="toggle(this,'yes')" data-group="g2">Yes</button>
                                     <button class="tog active-no" onclick="toggle(this,'no')" data-group="g2">No</button>
                                     </div>
                                 </div>
                                 <div class="toggle-row">
-                                    <span class="toggle-label">Moderator Status</span>
+                                    <span class="toggle-label">Peer of Research Cafe?</span>
                                     <div class="toggle-group">
-                                    <button class="tog" id="modTogYes" onclick="toggle(this,'yes')" data-group="g3">Yes</button>
-                                    <button class="tog active-no" id="modTogNo" onclick="toggle(this,'no')" data-group="g3">No</button>
+                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g2">Yes</button>
+                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g2">No</button>
                                     </div>
                                 </div>
                                 <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
@@ -1038,7 +1133,7 @@ input.form-control, select.form-control, textarea.form-control {
                     </div>
                 </div>
                 <!-- ── ROW 3 ── -->
-                <div class="row g-3 mb-3">
+                <div class="row g-3 mb-3 d-none">
                     <!-- Recent Activity -->
                     <div class="col-6">
                         <div class="rc-card h-100">
@@ -1280,37 +1375,20 @@ input.form-control, select.form-control, textarea.form-control {
     </div>
 </div>
 
-<!-- Modal: Personal Information -->
-<div class="modal-overlay" id="modal-personal">
-  <div class="modal-rc">
-    <div class="modal-header-rc">
-      <div class="modal-icon"><i class="fi fi-rr-user"></i></div>
-      <span class="modal-title-rc">Edit Personal Information</span>
-      <button class="modal-close" onclick="closeModal('modal-personal')">✕</button>
-    </div>
-    <div class="modal-body-rc">
-      <div class="field"><label>Full Name</label><input type="text" id="f-name" value="Mostafijur Rahman"></div>
-      <div class="field"><label>Email Address</label><input type="email" id="f-email" value="mostafijur20@gmail.com"></div>
-      <div class="row g-3">
-        <div class="col-6"><div class="field"><label>Date of Birth</label><input type="date" id="f-dob" value="1998-03-11"></div></div>
-        <div class="col-6"><div class="field"><label>Gender</label>
-          <select id="f-gender"><option selected>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
-        </div></div>
-      </div>
-      <div class="field"><label>Nationality</label><input type="text" id="f-nationality" value="Turkish"></div>
-    </div>
-    <div class="modal-footer-rc">
-      <button class="modal-cancel" onclick="closeModal('modal-personal')">Cancel</button>
-      <button class="modal-save" onclick="saveModal('modal-personal')">Save Changes</button>
-    </div>
-  </div>
-</div>
 @endsection
 
 @push('js')
 <script>
 
     $(document).ready(function(){
+
+        $(".dob").flatpickr({
+            dateFormat: 'd-m-Y',
+            maxDate: "today",
+            allowInput: false,
+            defaultDate: document.querySelector(".dob").value
+        });
+
         $(".edit-personal-box").hide();
         $(".edit-personal").click(function () {
             $(".personal-box").slideToggle(300);
@@ -1320,6 +1398,17 @@ input.form-control, select.form-control, textarea.form-control {
             $(".edit-personal-box").slideUp(300);
             $(".personal-box").slideToggle(300);
         });
+
+        $(".edit-academic-box").hide();
+        $(".edit-academic").click(function () {
+            $(".academic-box").slideToggle(300);
+            $(".edit-academic-box").slideToggle(300);
+        });
+        $(".edit-academic-box-close").click(function () {
+            $(".edit-academic-box").slideUp(300);
+            $(".academic-box").slideToggle(300);
+        });
+
     });
 
     function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }

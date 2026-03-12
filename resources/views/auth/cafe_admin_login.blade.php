@@ -307,10 +307,15 @@
             border-bottom: 6px solid transparent;
             border-left: 6px solid #333;
       }
+
+
+      canvas#bg { position: fixed; inset: 0; width: 100%; height: 100%; }
+
       </style>
    </head>
 
    <body>
+      <canvas id="bg"></canvas>
       <div class="full_body">
             <div class="menu_btn">
                   <div class="btn_item">
@@ -324,7 +329,7 @@
 
             <div class="form_box">
                 <div class="top">
-                  <img class="img-responsive" src="{{ asset('web/images/ra-logo-white.png') }}" alt="Logo">
+                  <img class="img-responsive" src="{{ asset('web/images/ra-logo-new.png') }}" alt="Logo">
                 </div>
                     <div class="form_part">
                         <h5>Login to your Account</h5>
@@ -518,6 +523,115 @@
 
             });
       </script>
+      <script>
+            const canvas = document.getElementById('bg');
+            const ctx = canvas.getContext('2d');
+            let W, H, nodes, frame = 0;
 
+            const PALETTE = [
+            'rgba(61,47,160,',
+            'rgba(101,85,212,',
+            'rgba(180,140,40,',
+            'rgba(80,60,180,',
+            ];
+
+            function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+            init();
+            }
+
+            function init() {
+            const count = Math.floor((W * H) / 12000);
+            nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            r: Math.random() * 2.5 + 1,
+            c: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+            pulse: Math.random() * Math.PI * 2,
+            }));
+            }
+
+            function drawHelix() {
+            const segments = 14;
+            const segH = H / segments;
+            const cx = W * 0.72;
+            const amp = 55;
+            const t = frame * 0.007;
+            ctx.lineWidth = 1.2;
+            for (let s = 0; s < segments; s++) {
+            const y0 = s * segH, y1 = (s + 1) * segH;
+            const ax0 = cx + Math.sin(s / segments * Math.PI * 4 + t) * amp;
+            const ax1 = cx + Math.sin((s + 1) / segments * Math.PI * 4 + t) * amp;
+            ctx.beginPath(); ctx.moveTo(ax0, y0); ctx.lineTo(ax1, y1);
+            ctx.strokeStyle = 'rgba(61,47,160,0.3)'; ctx.stroke();
+            const bx0 = cx - Math.sin(s / segments * Math.PI * 4 + t) * amp;
+            const bx1 = cx - Math.sin((s + 1) / segments * Math.PI * 4 + t) * amp;
+            ctx.beginPath(); ctx.moveTo(bx0, y0); ctx.lineTo(bx1, y1);
+            ctx.strokeStyle = 'rgba(180,140,40,0.25)'; ctx.stroke();
+            if (s % 2 === 0) {
+                  const my = (y0 + y1) / 2, mx = (ax0 + ax1) / 2, mbx = (bx0 + bx1) / 2;
+                  ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mbx, my);
+                  ctx.strokeStyle = 'rgba(61,47,160,0.15)'; ctx.lineWidth = 0.8; ctx.stroke();
+                  ctx.lineWidth = 1.2;
+            }
+            }
+            }
+
+            function draw() {
+            frame++;
+            ctx.clearRect(0, 0, W, H);
+
+            const grad = ctx.createRadialGradient(W * 0.35, H * 0.4, 0, W * 0.35, H * 0.4, W * 0.9);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.5, '#f0edf8');
+            grad.addColorStop(1, '#e6e1f5');
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+            const g2 = ctx.createRadialGradient(W * 0.85, H * 0.1, 0, W * 0.85, H * 0.1, W * 0.45);
+            g2.addColorStop(0, 'rgba(101,85,212,0.13)'); g2.addColorStop(1, 'transparent');
+            ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+            const g3 = ctx.createRadialGradient(W * 0.08, H * 0.88, 0, W * 0.08, H * 0.88, W * 0.35);
+            g3.addColorStop(0, 'rgba(196,164,74,0.14)'); g3.addColorStop(1, 'transparent');
+            ctx.fillStyle = g3; ctx.fillRect(0, 0, W, H);
+
+            const g4 = ctx.createRadialGradient(W * 0.15, H * 0.45, 0, W * 0.15, H * 0.45, W * 0.3);
+            g4.addColorStop(0, 'rgba(61,47,160,0.07)'); g4.addColorStop(1, 'transparent');
+            ctx.fillStyle = g4; ctx.fillRect(0, 0, W, H);
+
+            drawHelix();
+
+            const maxDist = 120;
+            for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > W) n.vx *= -1;
+            if (n.y < 0 || n.y > H) n.vy *= -1;
+            n.pulse += 0.02;
+            for (let j = i + 1; j < nodes.length; j++) {
+                  const m = nodes[j];
+                  const dx = n.x - m.x, dy = n.y - m.y;
+                  const dist = Math.sqrt(dx * dx + dy * dy);
+                  if (dist < maxDist) {
+                  ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
+                  ctx.strokeStyle = `rgba(101,85,212,${(1 - dist / maxDist) * 0.12})`;
+                  ctx.lineWidth = 0.6; ctx.stroke();
+                  }
+            }
+            const pr = n.r + Math.sin(n.pulse) * 0.5;
+            ctx.beginPath(); ctx.arc(n.x, n.y, pr, 0, Math.PI * 2);
+            ctx.fillStyle = n.c + '0.5)'; ctx.fill();
+            }
+
+            requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+      </script>
    </body>
 </html>
