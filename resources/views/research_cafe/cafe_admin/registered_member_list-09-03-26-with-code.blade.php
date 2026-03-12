@@ -451,8 +451,8 @@
                                                     @endif
                                                     <div class="d-flex align-items-center gap-2 uni-country">
                                                         @if(cn($row,'instituteCountry'))
-                                                            <div class="avatar"> 
-                                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';"> 
+                                                            <div class="avatar">
+                                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
                                                                 {{-- <img src="{{ asset('assets/img/flags/4x3/tr.svg') }}" class="img-fluid" alt=""> --}}
                                                             </div>
                                                         @endif
@@ -473,9 +473,9 @@
                                                         4 => 'Postdoctoral Researcher',
                                                         5 => 'Academic Faculty',
                                                         6 => 'Research Professional',
-                                                    ];  
-                                                @endphp 
-                                                
+                                                    ];
+                                                @endphp
+
                                                 <div class="gen-badge role-phd-applicant">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</div>
                                                 <div class="light-text">Joined {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y')}}</div>
                                             </td>
@@ -733,11 +733,11 @@
     </div>
 </div>
 
-@endsection 
+@endsection
 
 @push('js')
  <script>
-    $(function(){ 
+    $(function(){
 
         $(document).on('click', '.delete_member', function () {
             let id = $(this).data('id');
@@ -754,12 +754,12 @@
                 cancelButtonText: "Cancel"
             }, function (isConfirm) {
                 if (isConfirm) {
-                    $('#deleteForm').submit(); 
+                    $('#deleteForm').submit();
                 }
             });
         });
 
-        
+
         // $('.delete_member').on('click', function(e){
         //     e.preventDefault();
         //     var id = $(this).attr("data-id");
@@ -768,8 +768,8 @@
         //         delete_id: id,
         //     }
 
-        //     var url = "{{ route('ajax-post', ['name'=>'delete_reg_member']) }}"; 
-        //     // var url = "{{ url('delete_reg_member_open') }}"; 
+        //     var url = "{{ route('ajax-post', ['name'=>'delete_reg_member']) }}";
+        //     // var url = "{{ url('delete_reg_member_open') }}";
         //     swal({
         //         title: "Are you sure?",
         //         text: "You will not be able to recover this data!",
@@ -778,18 +778,18 @@
         //         confirmButtonClass: "btn-danger",
         //         cancelButtonClass: "btn-info",
         //         confirmButtonText: "Yes, delete!",
-        //         cancelButtonText: "No, cancel!", 
-        //     }, function(isConfirm){ 
+        //         cancelButtonText: "No, cancel!",
+        //     }, function(isConfirm){
         //         if(isConfirm){
         //             $.post(url ,form_data
-        //             ).done(function(res){ 
+        //             ).done(function(res){
         //                 pop_up_msg(res.msg);
-        //                 window.location.reload(); 
+        //                 window.location.reload();
         //             }).fail(function(err){
         //                 pop_up_msg(err_msg(err), 'error');
         //             });
         //         }
-        //     }); 
+        //     });
         // });
     });
  </script>
