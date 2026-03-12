@@ -46,7 +46,7 @@ class ResearchCafeAdminController extends Controller
             'sessions',
             'speakers',
         ])
-        ->where('status', 1);    
+        ->where('status', 1);
 
         $latestEvent = (clone $baseQuery)
             ->where('create_type', 'event')
@@ -59,17 +59,17 @@ class ResearchCafeAdminController extends Controller
             ->whereDate('start_date', '>=', Carbon::today())
             ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
             ->orderBy('start_date', 'asc')
-            ->get();  
+            ->get();
 
         $courseQuery = (clone $baseQuery)
-            ->where('create_type', 'course') 
-            ->orderBy('created_at', 'desc') 
+            ->where('create_type', 'course')
+            ->orderBy('created_at', 'desc')
             ->get();
 
 
         $workshopQuery = (clone $baseQuery)
             ->where('create_type', 'workshop')
-            ->orderBy('created_at', 'desc')  
+            ->orderBy('created_at', 'desc')
             ->get();
 
 
@@ -84,13 +84,40 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.admin_dashboard', $data);
     }
 
-    public function researchRegisteredMemberListAdmin(){
+    public function researchRegisteredMemberListAdmin(Request $request){
 
         $adminUser = Auth::guard('admin')->user();
 
-        $registeredMemberList = ResearchCafe::where('status',1)
-        ->orderBy('created_at','DESC')
-        ->paginate(30);
+        $query = ResearchCafe::where('status',1);
+
+        if($request->search){
+            $search = $request->search;
+            $query->where(function($q) use ($search){
+
+                $q->where('first_name','like','%'.$search.'%')
+                ->orWhere('last_name','like','%'.$search.'%')
+                ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ['%'.$search.'%'])
+                ->orWhere('email','like','%'.$search.'%')
+                ->orWhere('membership_number','like','%'.$search.'%')
+                ->orWhere('university','like','%'.$search.'%');
+
+            });
+        }
+
+        if($request->sort == 'name'){
+            $query->orderBy('first_name','ASC');
+        }
+        elseif($request->sort == 'role'){
+            $query->orderBy('current_level','ASC');
+        }
+        elseif($request->sort == 'university'){
+            $query->orderBy('university','ASC');
+        }
+        else{
+            $query->orderBy('created_at','DESC'); // default
+        }
+
+        $registeredMemberList = $query->paginate(50);
 
         $page_sl = new PageSL($registeredMemberList);
 
@@ -99,11 +126,15 @@ class ResearchCafeAdminController extends Controller
             'registeredMemberList' => $registeredMemberList,
             'page_sl' => $page_sl
         ];
+
+        if($request->ajax()){
+            return view('research_cafe.cafe_admin.partials.member_table', $data);
+        }
         return view('research_cafe.cafe_admin.registered_member_list', $data);
     }
 
     public function deleteRegMember(Request $request)
-    {  
+    {
         $adminUser = Auth::guard('admin')->user();
         ResearchCafe::findOrFail($request->delete_id)->delete();
 
@@ -270,8 +301,8 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])
         ->where('status', 1)
-        ->where('create_type', '=', 'event') // Enent 
-        ->orderBy('created_at', 'desc') 
+        ->where('create_type', '=', 'event') // Enent
+        ->orderBy('created_at', 'desc')
         ->paginate(50);
 
         $data =[
@@ -299,8 +330,8 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])
         ->where('status', 1)
-        ->where('create_type', '=', 'course') 
-        ->orderBy('created_at', 'desc') 
+        ->where('create_type', '=', 'course')
+        ->orderBy('created_at', 'desc')
         ->paginate(50);
 
         $data =[
@@ -328,8 +359,8 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])
         ->where('status', 1)
-        ->where('create_type', '=', 'workshop') 
-        ->orderBy('created_at', 'desc') 
+        ->where('create_type', '=', 'workshop')
+        ->orderBy('created_at', 'desc')
         ->paginate(50);
 
         $data =[
@@ -556,7 +587,7 @@ class ResearchCafeAdminController extends Controller
             'page_sl' => $page_sl,
             'adminUser' => $adminUser,
         ];
-        
+
         return view('research_cafe.cafe_admin.course.manage_course', $data);
     }
 
@@ -647,10 +678,10 @@ class ResearchCafeAdminController extends Controller
 
     public function researchReserveSeatAdmin(){
         return view('research_cafe.cafe_admin.reserve_a_seat');
-    }  
+    }
 
-    public function researchReserveSeatNew(){ 
-        return view('research_cafe.cafe_admin.reserve_a_seat_new'); 
+    public function researchReserveSeatNew(){
+        return view('research_cafe.cafe_admin.reserve_a_seat_new');
     }
 
     public function researchMyCommunityAdmin(){
@@ -663,7 +694,7 @@ class ResearchCafeAdminController extends Controller
 
     // public function cafeAdminLogout(Request $request)
     // {
-    //     $adminUser = Auth::guard('admin')->user(); 
+    //     $adminUser = Auth::guard('admin')->user();
 
     //     if ($adminUser) {
     //         $adminUser->last_session_id = null;
