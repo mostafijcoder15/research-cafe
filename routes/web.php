@@ -23,14 +23,14 @@ Route::get('/clear-all', function() {
     Artisan::call('config:cache');
     Artisan::call('config:clear');
     return "All is cleared";
-}); 
+});
 
 // Route::get('/', function () {
 //     return redirect('https://researchadmission.com/login');
 //     // return redirect('http://research_applicant.test/login');
-// }); 
+// });
 
-Route::post('/cafe-signin', 
+Route::post('/cafe-signin',
         [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin']
 )->name('cafe-signin');
 
@@ -51,15 +51,15 @@ Route::post('/cafe-signin',
 // Route::post('/cafe/admin-signin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLogin'])->name('cafe-admin-signin');
 // Route::get('/admin', [App\Http\Controllers\Auth\ResearchCafeAdminLoginController::class,'cafeAdminLoginForm'])->name('admin-login-form');
 
- 
-
- 
-Route::get('sub-content/{name}', [
-        App\Http\Controllers\Applicant\SubContentController::class, 'get'
-])->name('sub-content');
 
 
- 
+
+// Route::get('sub-content/{name}', [
+//         App\Http\Controllers\Applicant\SubContentController::class, 'get'
+// ])->name('sub-content');
+
+
+
 
 // Cron Jobs
 // Route::group([
@@ -92,6 +92,6 @@ Route::get('sub-content/{name}', [
 // });
 
 
- 
+
 
 

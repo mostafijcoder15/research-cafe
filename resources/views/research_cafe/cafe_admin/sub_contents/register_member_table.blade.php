@@ -1,0 +1,127 @@
+
+<!-- ── MAIN ── -->
+<div class="pt-3">
+    <div class="sec-label">All Members</div>
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Member</th>
+                        <th>University / Institution</th>
+                        <th>Role</th>
+                        <th>Email</th>
+                        <th>Moderator</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if(count($registeredMemberList) > 0)
+                        @foreach($registeredMemberList as $key=>$row)
+                            <tr>
+                                <td><span class="sl-num">{{ $page_sl->sl($key) }}</span></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        @if(cn($row,'natinality'))
+                                            <div class="avatar">
+                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
+                                            </div>
+                                        @endif
+                                        <div class="d-flex flex-column gap-1">
+                                            <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                            @if($row->membership_number)
+                                                <span class="gen-bdg-bold">{{$row->membership_number}}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="uni-cell">
+                                        @if($row->university)
+                                            <span class="uni-name">{{$row->university}}</span>
+                                        @endif
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            @if(cn($row,'instituteCountry'))
+                                                <div class="avatar">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
+                                                </div>
+                                            @endif
+                                            @if(cn($row,'instituteCountry.name',''))
+                                                <div class="d-flex flex-column gap-1">
+                                                    <span class="light-text">{{ cn($row,'instituteCountry.name','')}} </span>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @php
+                                        $levelMap = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant',
+                                            3 => 'PhD Student',
+                                            4 => 'Postdoctoral Researcher',
+                                            5 => 'Academic Faculty',
+                                            6 => 'Research Professional',
+                                        ];
+
+                                        $classMap = [
+                                            1 => 'role-student',
+                                            2 => 'role-phd-applicant',
+                                            3 => 'role-phd-student',
+                                            4 => 'role-postdoc',
+                                            5 => 'role-faculty',
+                                            6 => 'role-research',
+                                        ];
+                                    @endphp
+                                    @if($row->current_level)
+                                        <div class="gen-badge {{ $classMap[$row->current_level] }}">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</div>
+                                    @endif
+                                    <div class="light-text">Joined {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y')}}</div>
+                                </td>
+                                <td>
+                                    <div>{{$row->email }}</div>
+                                    @if($row->last_logged_at)
+                                        <div class="light-text"><span class="online-dot"></span>Active {{ utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    <div class="gen-badge red">No</div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-inline-flex gap-1">
+                                        <a href="{{ route('admin.cafe-member-profile', $row->id) }}" class="act-btn" title="View Profile">
+                                            <i class="fi fi-rr-eye"></i>
+                                        </a>
+                                        <button class="act-btn danger delete_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    @endif
+                </tbody>
+            </table>
+
+            <div class="table-pagination d-flex align-items-center justify-content-between">
+                <span class="page-info">
+                    Showing {{ $registeredMemberList->firstItem() ?? 0 }}–{{ $registeredMemberList->lastItem() ?? 0 }} of {{ $registeredMemberList->total() }} members
+                </span>
+
+                {{ $registeredMemberList->appends(request()->all())->links() }}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    $(function(){
+        $('.page-link').on('click',function(ev) {
+            ev.preventDefault();
+            $('#memberTable').load($(this).attr('href'));
+        });
+    });
+
+</script>
