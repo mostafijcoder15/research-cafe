@@ -93,7 +93,10 @@ class ResearchCafeAdminController extends Controller
             ->get();
 
         $totalMembers = $members->count();
-        $totalCountries = $members->pluck('institute_country')->unique()->count();
+        $totalCountries = $members->pluck('institute_country')
+                          ->filter(fn($c) => !is_null($c) && $c !== '')
+                          ->unique()
+                          ->count();
         $totalUserTypes = $members->pluck('current_level')->unique()->count();
 
         $data = [

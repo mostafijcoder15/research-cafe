@@ -54,7 +54,7 @@ class SubContentController extends Controller
             else{
                 $query->orderBy('created_at','DESC'); // default
             }
-            $registeredMemberList = $query->paginate(10);
+            $registeredMemberList = $query->paginate(50);
 
             $page_sl = new PageSL($registeredMemberList);
 
