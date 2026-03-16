@@ -131,6 +131,14 @@ class ResearchCafeAdminController extends Controller
         ];
         return view('research_cafe.cafe_admin.event.create_event', $data);
     }
+    public function researchCreateEventAdminNew(){
+
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.cafe_admin.event.create_event_new', $data);
+    }
 
     public function editEventAdmin($id){
 

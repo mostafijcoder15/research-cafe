@@ -352,7 +352,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 10px 20px;
+	padding: 10px 0;
 	border-bottom: 1px solid var(--border);
 }
 .rc-card .rc-card-body .info-row:last-child {
@@ -383,7 +383,7 @@
 	letter-spacing: 1px;
 	text-transform: uppercase;
 	color: var(--text-muted);
-	padding: 12px 20px 4px;
+	padding: 12px 0 4px;
 }
 /* ── PURPOSE LIST ── */
 .rc-card .rc-card-body .purpose-list {
@@ -417,7 +417,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 10px 20px;
+	padding: 10px 0;
 	border-bottom: 1px solid var(--border);
 }
 .rc-card .rc-card-body .toggle-label {
@@ -1258,7 +1258,7 @@
                                 <i class="fi fi-rr-chalkboard-user"></i> Workshops <span class="etab-count">1</span>
                             </div>
                             <div class="etab tab-course" onclick="switchTab('courses',this)">
-                                <i class="fi fi-ts-book-open-cover"></i> Courses <span class="etab-count">1</span>
+                                <i class="fi fi-rr-book-open-cover"></i> Courses <span class="etab-count">1</span>
                             </div>
                         </div>
                     </div>

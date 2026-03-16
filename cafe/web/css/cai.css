@@ -513,6 +513,17 @@ body{
     text-transform: uppercase;
     color: #5a5780;
 }
+.form-label .req  { 
+	color: var(--accent); 
+	margin-left: 2px; 
+}
+.form-label .hint { 
+	font-weight: 500; 
+	color: var(--text-muted); 
+	font-size: 12px; 
+	margin-left: 4px; 
+	text-transform: none;
+}
 input.form-control, select.form-control, textarea.form-control {
     width: 100%;
     padding: 9px 12px;
@@ -531,12 +542,16 @@ input.form-control, select.form-control, textarea.form-control {
 	background: var(--surface);
 	border-radius: var(--radius);
 	overflow: hidden;
+	padding: 1rem;
+}
+.rc-card.pb {
+	padding: 26px 28px;
 }
 .rc-card .card-header-rc {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	padding: 16px 20px;
+	padding-bottom: 1rem;
 	border-bottom: 1px solid var(--border);
 }
 .rc-card .card-header-rc .card-icon {
