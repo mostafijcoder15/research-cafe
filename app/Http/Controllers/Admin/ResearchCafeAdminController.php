@@ -88,48 +88,23 @@ class ResearchCafeAdminController extends Controller
 
         $adminUser = Auth::guard('admin')->user();
 
-        $query = ResearchCafe::where('status',1);
+        $members = ResearchCafe::where('status',1)
+            ->select('institute_country', 'current_level')
+            ->get();
 
-        if($request->search){
-            $search = $request->search;
-            $query->where(function($q) use ($search){
-
-                $q->where('first_name','like','%'.$search.'%')
-                ->orWhere('last_name','like','%'.$search.'%')
-                ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ['%'.$search.'%'])
-                ->orWhere('email','like','%'.$search.'%')
-                ->orWhere('membership_number','like','%'.$search.'%')
-                ->orWhere('university','like','%'.$search.'%');
-
-            });
-        }
-
-        if($request->sort == 'name'){
-            $query->orderBy('first_name','ASC');
-        }
-        elseif($request->sort == 'role'){
-            $query->orderBy('current_level','ASC');
-        }
-        elseif($request->sort == 'university'){
-            $query->orderBy('university','ASC');
-        }
-        else{
-            $query->orderBy('created_at','DESC'); // default
-        }
-
-        $registeredMemberList = $query->paginate(50);
-
-        $page_sl = new PageSL($registeredMemberList);
+        $totalMembers = $members->count();
+        $totalCountries = $members->pluck('institute_country')
+                          ->filter(fn($c) => !is_null($c) && $c !== '')
+                          ->unique()
+                          ->count();
+        $totalUserTypes = $members->pluck('current_level')->unique()->count();
 
         $data = [
             'adminUser' => $adminUser,
-            'registeredMemberList' => $registeredMemberList,
-            'page_sl' => $page_sl
+            'totalMembers' => $totalMembers,
+            'totalCountries' => $totalCountries,
+            'totalUserTypes' => $totalUserTypes,
         ];
-
-        if($request->ajax()){
-            return view('research_cafe.cafe_admin.partials.member_table', $data);
-        }
         return view('research_cafe.cafe_admin.registered_member_list', $data);
     }
 

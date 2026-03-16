@@ -67,15 +67,15 @@
                         <p class="hero-sub">Browse and manage all researchers, academics, and students registered with Research Café across institutions worldwide.</p>
                         <div class="stats-glass">
                             <div class="stat-item">
-                                <span class="stat-value">{{ $registeredMemberList->total() }}</span>
+                                <span class="stat-value">{{ $totalMembers }}</span>
                                 <span class="stat-label">Total Members</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">5</span>
+                                <span class="stat-value">{{ $totalCountries }}</span>
                                 <span class="stat-label">Countries</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">6</span>
+                                <span class="stat-value">{{ $totalUserTypes }}</span>
                                 <span class="stat-label">User Types</span>
                             </div>
                             <div class="stat-item">
@@ -86,23 +86,12 @@
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <!-- ── TOOLBAR ── -->
                 <div class="toolbar pt-4 pb-0">
                     <div class="d-flex align-items-center justify-content-between gap-3">
-                        <p class="result-count mb-0">Showing <strong>{{ $registeredMemberList->lastItem() ?? 0 }}</strong> of <strong>{{ $registeredMemberList->total() }}</strong> members</p>
-                        {{-- <div class="d-flex align-items-center gap-2">
-                            <div class="search-wrap">
-                                <i class="fi fi-rr-search"></i>
-                                <input class="search-input" type="text" placeholder="Search members…">
-                            </div>
-                            <select class="sort-select">
-                                <option>Sort by: Join Date</option>
-                                <option>Sort by: Name</option>
-                                <option>Sort by: Role</option>
-                                <option>Sort by: University</option>
-                            </select>
-                        </div> --}}
-                        <form method="GET" id="filterForm">
+                        {{-- <p class="result-count mb-0">Showing <strong>{{ $registeredMemberList->lastItem() ?? 0 }}</strong> of <strong>{{ $registeredMemberList->total() }}</strong> members</p> --}}
+                        <p class="result-count mb-0"></p>
+
+                        {{-- <form method="GET" id="filterForm"> --}}
                             <div class="d-flex align-items-center gap-2">
                                 <div class="search-wrap">
                                     <i class="fi fi-rr-search"></i>
@@ -111,135 +100,21 @@
                                         type="text"
                                         name="search"
                                         id="searchInput"
-                                        value="{{ request('search') }}"
                                         placeholder="Search members…">
                                 </div>
-                                <select class="sort-select" name="sort" onchange="document.getElementById('filterForm').submit()">
+                                <select class="sort-select" name="sort" id="sortSelecte">
                                     <option value="">Sort by: Join Date</option>
-                                    <option value="name" {{ request('sort')=='name'?'selected':'' }}>Sort by: Name</option>
-                                    <option value="role" {{ request('sort')=='role'?'selected':'' }}>Sort by: Role</option>
-                                    <option value="university" {{ request('sort')=='university'?'selected':'' }}>Sort by: University</option>
+                                    <option value="name">Sort by: Name</option>
+                                    <option value="role">Sort by: Role</option>
+                                    <option value="university">Sort by: University</option>
                                 </select>
                             </div>
-                        </form>
+                        {{-- </form> --}}
                     </div>
                 </div>
-                <!-- ── MAIN ── -->
-                <div class="pt-3">
-                    <div class="sec-label">All Members</div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            {{-- <table class="table mb-0">
-                                <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Member</th>
-                                    <th>University / Institution</th>
-                                    <th>Role</th>
-                                    <th>Email</th>
-                                    <th>Moderator</th>
-                                    <th class="text-center">Actions</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                    @if(count($registeredMemberList) > 0)
-                                        @foreach($registeredMemberList as $key=>$row)
-                                            <tr>
-                                                <td><span class="sl-num">{{ $page_sl->sl($key) }}</span></td>
-                                                <td>
-                                                    <div class="d-flex align-items-center gap-3">
-                                                        @if(cn($row,'natinality'))
-                                                            <div class="avatar">
-                                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
-                                                            </div>
-                                                        @endif
-                                                        <div class="d-flex flex-column gap-1">
-                                                            <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
-                                                            @if($row->membership_number)
-                                                                <span class="gen-bdg-bold">{{$row->membership_number}}</span>
-                                                            @endif
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="uni-cell">
-                                                        @if($row->university)
-                                                            <span class="uni-name">{{$row->university}}</span>
-                                                        @endif
-                                                        <div class="d-flex align-items-center gap-2 uni-country">
-                                                            @if(cn($row,'instituteCountry'))
-                                                                <div class="avatar">
-                                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
-                                                                </div>
-                                                            @endif
-                                                            @if(cn($row,'instituteCountry.name',''))
-                                                                <div class="d-flex flex-column gap-1">
-                                                                    <span class="light-text">{{ cn($row,'instituteCountry.name','')}} </span>
-                                                                </div>
-                                                            @endif
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    @php
-                                                        $levelMap = [
-                                                            1 => 'Student',
-                                                            2 => 'PhD Applicant',
-                                                            3 => 'PhD Student',
-                                                            4 => 'Postdoctoral Researcher',
-                                                            5 => 'Academic Faculty',
-                                                            6 => 'Research Professional',
-                                                        ];
+                <!-- ── TOOLBAR ── -->
+                <div id="memberTable"> </div>
 
-                                                        $classMap = [
-                                                            1 => 'role-student',
-                                                            2 => 'role-phd-applicant',
-                                                            3 => 'role-phd-student',
-                                                            4 => 'role-postdoc',
-                                                            5 => 'role-faculty',
-                                                            6 => 'role-research',
-                                                        ];
-                                                    @endphp
-                                                    @if($row->current_level)
-                                                        <div class="gen-badge {{ $classMap[$row->current_level] }}">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</div>
-                                                    @endif
-                                                    <div class="light-text">Joined {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y')}}</div>
-                                                </td>
-                                                <td>
-                                                    <div>{{$row->email }}</div>
-                                                    @if($row->last_logged_at)
-                                                        <div class="light-text"><span class="online-dot"></span>Active {{ utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</div>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    <div class="gen-badge red">No</div>
-                                                </td>
-                                                <td class="text-center">
-                                                    <div class="d-inline-flex gap-1">
-                                                        <a href="{{ route('admin.cafe-member-profile', $row->id) }}" class="act-btn" title="View Profile">
-                                                            <i class="fi fi-rr-eye"></i>
-                                                        </a>
-                                                        <button class="act-btn danger delete_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    @endif
-                                </tbody>
-                            </table> --}}
-                            <div id="memberTable">
-                                @include('research_cafe.cafe_admin.partials.member_table')
-                            </div>
-                        </div>
-                        <!-- PAGINATION -->
-                        {{-- <div class="table-pagination d-flex align-items-center justify-content-between">
-                            <span class="page-info">Showing {{ $registeredMemberList->firstItem() ?? 0 }}–{{ $registeredMemberList->lastItem() ?? 0 }} of {{ $registeredMemberList->total() }} members</span>
-                            <div class="d-flex gap-1">
-                                {{ $registeredMemberList->appends(request()->all())->links() }}
-                            </div>
-                        </div> --}}
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -257,31 +132,38 @@
  <script>
     $(function(){
 
-        let timer;
+        fetch_sub_content(
+            '#memberTable',
+            "{!! route('admin.sub-content', ['name'=>'register_member_table']) !!}"
+        );
 
-        $('.search-input').on('keyup', function(){
+        function loadMembers(){
+            let searchInput = $('#searchInput').val();
+            let sortSelecte = $('#sortSelecte option:selected').val();
 
-            clearTimeout(timer);
+            let obj = {
+                search: searchInput,
+                sort: sortSelecte,
+            };
 
-            let search = $(this).val();
+            let form_data = $.param(obj);
+            let url = "{{ route('admin.sub-content', ['name'=>'register_member_table']) }}?" + form_data;
 
-            timer = setTimeout(function(){
+            fetch_sub_content('#memberTable', url, function() {
+                // restore values after content reload
+                $('#searchInput').val(searchInput);
+                $('#sortSelecte').val(sortSelecte);
+            });
+        }
 
-                $.ajax({
-                    url: "{{ route('admin.cafe-registered-member-list') }}",
-                    type: "GET",
-                    data: {search: search},
-                    success:function(data){
+        // search typing
+        $('.search-input').on('input', function () {
+            loadMembers();
+        });
 
-                        $('#memberTable').fadeOut(100,function(){
-                            $(this).html(data).fadeIn(150);
-                        });
-
-                    }
-                });
-
-            },400);
-
+        // sort change
+        $('#sortSelecte').on('change', function () {
+            loadMembers();
         });
 
         $(document).on('click', '.delete_member', function () {
@@ -304,38 +186,6 @@
             });
         });
 
-
-        // $('.delete_member').on('click', function(e){
-        //     e.preventDefault();
-        //     var id = $(this).attr("data-id");
-        //     var form_data={
-        //         _token: "{{ csrf_token() }}",
-        //         delete_id: id,
-        //     }
-
-        //     var url = "{{ route('ajax-post', ['name'=>'delete_reg_member']) }}";
-        //     // var url = "{{ url('delete_reg_member_open') }}";
-        //     swal({
-        //         title: "Are you sure?",
-        //         text: "You will not be able to recover this data!",
-        //         type: "warning",
-        //         showCancelButton: true,
-        //         confirmButtonClass: "btn-danger",
-        //         cancelButtonClass: "btn-info",
-        //         confirmButtonText: "Yes, delete!",
-        //         cancelButtonText: "No, cancel!",
-        //     }, function(isConfirm){
-        //         if(isConfirm){
-        //             $.post(url ,form_data
-        //             ).done(function(res){
-        //                 pop_up_msg(res.msg);
-        //                 window.location.reload();
-        //             }).fail(function(err){
-        //                 pop_up_msg(err_msg(err), 'error');
-        //             });
-        //         }
-        //     });
-        // });
     });
  </script>
 @endpush
