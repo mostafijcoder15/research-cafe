@@ -1239,7 +1239,7 @@
                                 <i class="fi fi-rr-chalkboard-user"></i> Workshops <span class="etab-count">1</span>
                             </div>
                             <div class="etab tab-course" onclick="switchTab('courses',this)">
-                                <i class="fi fi-ts-book-open-cover"></i> Courses <span class="etab-count">1</span>
+                                <i class="fi fi-rr-book-open-cover"></i> Courses <span class="etab-count">1</span>
                             </div>
                         </div>
                     </div>

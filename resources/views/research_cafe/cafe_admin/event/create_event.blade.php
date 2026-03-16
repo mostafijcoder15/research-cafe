@@ -6,2202 +6,599 @@
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
  
 <style>
-    /* ═══════════════════════════════════════
-   HERO BANNER
-═══════════════════════════════════════ */
-.hero-panel {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 14px;
-	padding-bottom: 4px;
-}
-.hero-panel .hero-abstract {
-	position: relative;
-	width: 340px;
-	height: 220px;
-	flex-shrink: 0;
-}
-.hero-panel .hero-abstract svg {
-	width: 100%;
-	height: 100%;
-	overflow: visible;
-}
-/* Floating info cards */
-.hero-panel .hab-card {
-	position: absolute;
-	background: rgba(255, 255, 255, 0.82);
-	backdrop-filter: blur(12px);
-	border: 1px solid rgba(91, 91, 214, 0.18);
-	border-radius: 10px;
-	box-shadow: 0 4px 20px rgba(91, 91, 214, 0.10);
-	padding: 9px 14px;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	animation: floatCard 4s ease-in-out infinite;
-}
-.hero-panel .hab-card:nth-child(2) {
-	animation-delay: -1.3s;
-}
-.hero-panel .hab-card:nth-child(3) {
-	animation-delay: -2.6s;
-}
-@keyframes floatCard {
-
-	0%,
-	100% {
-		transform: translateY(0);
-	}
-
-	50% {
-		transform: translateY(-5px);
-	}
-}
-.hero-panel .hab-card-icon {
-	width: 28px;
-	height: 28px;
-	border-radius: 7px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-shrink: 0;
-}
-.hero-panel .hab-icon-indigo {
-	background: var(--primary-soft);
-	color: var(--primary);
-}
-.hero-panel .hab-icon-crimson {
-	background: var(--accent-soft);
-	color: var(--accent);
-}
-.hero-panel .hab-icon-green {
-	background: var(--success-soft);
-	color: var(--success);
-}
-.hero-panel .hab-card-text {
-	display: flex;
-	flex-direction: column;
-	gap: 1px;
-}
-.hero-panel .hab-card-label {
-	font-size: 9px;
-	font-weight: 800;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	color: var(--text-muted);
-}
-.hero-panel .hab-card-val {
-	font-size: 12px;
-	font-weight: 700;
-	color: var(--navy);
-}
-.hero-panel .hero-rule {
-	height: 3px;
-	background: linear-gradient(to right, transparent 0%, rgba(91, 91, 214, 0.25) 25%, rgba(139, 92, 246, 0.2) 50%, rgba(192, 57, 43, 0.18) 75%, transparent 100%);
-}
-
-/* ═══════════════════════════════════════
-   PAGE SYSTEM
-═══════════════════════════════════════ */
-.page {
-	display: none;
-	padding-bottom: 40px;
-}
-
-.page.active {
-	display: block;
-	animation: fadeIn 0.25s ease;
-}
-
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-/* ═══════════════════════════════════════
-   FORM TOPBAR & STEP TRAIL
-═══════════════════════════════════════ */
-.form-topbar {
-	background: linear-gradient(135deg, #fdf5ff 0%, #fce8f3 100%);
-	border-radius: var(--radius);
-	padding: 18px 24px;
-	margin-bottom: 20px;
-	border-bottom: 2px solid rgba(139, 67, 195, 0.15);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 16px;
-}
-
-.form-topbar-left {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-}
-
-.form-topbar-icon {
-	width: 40px;
-	height: 40px;
-	border-radius: var(--radius-sm);
-	background: var(--primary-soft);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: var(--primary);
-	flex-shrink: 0;
-}
-
-.form-topbar-title {
-	font-size: 16px;
-	font-weight: 800;
-	color: var(--navy);
-	letter-spacing: -0.2px;
-	line-height: 1.2;
-}
-
-.form-topbar-sub {
-	font-size: 12.5px;
-	color: var(--text-muted);
-	font-weight: 600;
-	margin-top: 2px;
-}
-
-.step-trail {
-	display: flex;
-	align-items: center;
-	gap: 0;
-}
-
-.step-node {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	position: relative;
-}
-
-.step-node+.step-node::before {
-	content: '';
-	width: 32px;
-	height: 2px;
-	background: var(--border);
-	margin-right: 8px;
-	flex-shrink: 0;
-	border-radius: 2px;
-}
-
-.step-node.done+.step-node::before {
-	background: linear-gradient(90deg, var(--primary-soft), var(--border));
-}
-
-.step-bubble {
-	width: 30px;
-	height: 30px;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 11px;
-	font-weight: 800;
-	flex-shrink: 0;
-	border: 2px solid var(--border);
-	background: var(--surface);
-	color: var(--text-muted);
-	transition: all 0.2s;
-}
-
-.step-node.done .step-bubble {
-	background: var(--primary-soft);
-	border-color: var(--primary-soft);
-	color: var(--primary);
-}
-
-.step-node.active .step-bubble {
-	background: var(--primary);
-	border-color: var(--primary);
-	color: #fff;
-	box-shadow: 0 2px 10px rgba(91, 91, 214, 0.3);
-}
-
-.step-node-label {
-	display: flex;
-	flex-direction: column;
-	gap: 1px;
-}
-
-.step-node-name {
-	font-size: 12.5px;
-	font-weight: 700;
-	color: var(--text-muted);
-	white-space: nowrap;
-}
-
-.step-node-status {
-	font-size: 10.5px;
-	font-weight: 600;
-	color: var(--text-muted);
-	opacity: 0.85;
-}
-
-.step-node.active .step-node-name {
-	color: var(--primary);
-}
-
-.step-node.active .step-node-status {
-	color: var(--primary);
-	opacity: 0.8;
-}
-
-.step-node.done .step-node-name {
-	color: var(--primary);
-}
-
-.step-node.done .step-node-status {
-	color: var(--success);
-	opacity: 1;
-}
-
-/* ═══════════════════════════════════════
-   CARDS & SECTIONS
-═══════════════════════════════════════ */
-.card {
-	background: var(--surface);
-	border-radius: var(--radius);
-	padding: 26px 28px;
-	margin-bottom: 18px;
-	border: none;
-}
-
-
-/* ═══════════════════════════════════════
-   FORM FIELDS
-═══════════════════════════════════════ */
-textarea {
-	resize: vertical;
-	min-height: 80px;
-	line-height: 1.6;
-}
-
-/* ═══════════════════════════════════════
-   RICH TEXT EDITOR
-═══════════════════════════════════════ */
-.rich-editor-wrap {
-	border: 1.5px solid var(--border);
-	border-radius: var(--radius-sm);
-	overflow: hidden;
-	background: #fff;
-}
-
-.rich-toolbar {
-	display: flex;
-	align-items: center;
-	gap: 2px;
-	padding: 6px 10px;
-	border-bottom: 1px solid var(--border);
-	background: var(--surface-alt);
-	flex-wrap: wrap;
-}
-
-.rich-toolbar select {
-	background-color: transparent;
-	border: none;
-	font-size: 12px;
-	padding: 4px 24px 4px 6px;
-	border-radius: 4px;
-	color: var(--text-muted);
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a779a' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-	background-repeat: no-repeat;
-	background-position: right 6px center;
-	-webkit-appearance: none;
-	appearance: none;
-	outline: none;
-	box-shadow: none;
-	cursor: pointer;
-}
-
-.tb-sep {
-	width: 1px;
-	height: 20px;
-	background: var(--border);
-	margin: 0 4px;
-}
-
-.tb-btn {
-	width: 30px;
-	height: 30px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 4px;
-	cursor: pointer;
-	color: var(--text-muted);
-	font-size: 13px;
-	font-weight: 700;
-	font-family: var(--font);
-	border: none;
-	background: transparent;
-	transition: background 0.15s, color 0.15s;
-}
-
-.tb-btn:hover {
-	background: var(--primary-soft);
-	color: var(--primary);
-}
-
-.rich-area {
-	min-height: 180px;
-	padding: 16px;
-	font-size: 14px;
-	font-family: var(--font);
-	color: var(--text-placeholder);
-	line-height: 1.8;
-	outline: none;
-}
-
-.rich-area:focus {
-	border-color: var(--border-focus);
-}
-
-/* ═══════════════════════════════════════
-   RADIO CARDS
-═══════════════════════════════════════ */
-.radio-group {
-	display: flex;
-	gap: 12px;
-	flex-wrap: wrap;
-	margin-top: 4px;
-}
-
-.radio-card {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 9px 16px;
-	border-radius: var(--radius-sm);
-	border: 1.5px solid var(--border);
-	background: var(--surface-alt);
-	cursor: pointer;
-	font-size: 13.5px;
-	font-weight: 600;
-	color: var(--text-muted);
-	transition: all 0.15s;
-}
-
-.radio-card input {
-	display: none;
-}
-
-.radio-card:has(input:checked) {
-	border-color: var(--primary);
-	background: var(--primary-soft);
-	color: var(--primary);
-	box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
-}
-
-.radio-dot {
-	width: 14px;
-	height: 14px;
-	border-radius: 50%;
-	border: 2px solid var(--border);
-	background: #fff;
-	transition: all 0.15s;
-}
-
-.radio-card:has(input:checked) .radio-dot {
-	border-color: var(--primary);
-	background: var(--primary);
-}
-
-/* ═══════════════════════════════════════
-   CHECKBOXES
-═══════════════════════════════════════ */
-.check-group {
-	display: flex;
-	gap: 16px;
-	align-items: center;
-	flex-wrap: wrap;
-	margin-top: 4px;
-}
-
-.check-item {
-	display: flex;
-	align-items: center;
-	gap: 7px;
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--text);
-	cursor: pointer;
-}
-
-.check-item input {
-	display: none;
-}
-
-.check-box {
-	width: 18px;
-	height: 18px;
-	border-radius: 4px;
-	border: 2px solid var(--border);
-	background: var(--surface-alt);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition: all 0.15s;
-}
-
-.check-item input:checked~.check-box {
-	background: var(--primary);
-	border-color: var(--primary);
-}
-
-.check-item input:checked~.check-box::after {
-	content: '';
-	width: 5px;
-	height: 9px;
-	border: 2px solid #fff;
-	border-top: none;
-	border-left: none;
-	transform: rotate(45deg) translate(-1px, -1px);
-	display: block;
-}
-
-/* ═══════════════════════════════════════
-   TAG INPUT
-═══════════════════════════════════════ */
-.tag-input-wrap {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
-	align-items: center;
-	background: var(--surface-alt);
-	border: 1.5px solid var(--border);
-	border-radius: var(--radius-sm);
-	padding: 7px 10px;
-	min-height: 44px;
-	cursor: text;
-	transition: border-color 0.18s, box-shadow 0.18s;
-}
-
-.tag-input-wrap:focus-within {
-	border-color: var(--border-focus);
-	background: #fff;
-	box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
-}
-
-.tag {
-	background: var(--tag-bg);
-	color: var(--tag-color);
-	font-size: 12px;
-	font-weight: 600;
-	padding: 3px 8px 3px 10px;
-	border-radius: 20px;
-	display: flex;
-	align-items: center;
-	gap: 5px;
-}
-
-.tag-x {
-	cursor: pointer;
-	opacity: 0.6;
-	font-size: 14px;
-}
-
-.tag-x:hover {
-	opacity: 1;
-}
-
-.tag-input {
-	border: none;
-	background: transparent;
-	outline: none;
-	font-size: 13px;
-	font-family: var(--font);
-	color: var(--text);
-	min-width: 80px;
-	flex: 1;
-}
-
-.tag-input::placeholder {
-	color: var(--text-placeholder);
-}
-
-/* ═══════════════════════════════════════
-   SEARCH WRAP
-═══════════════════════════════════════ */
-.search-wrap {
-	position: relative;
-}
-
-.search-wrap input {
-	padding-right: 36px;
-}
-
-.search-icon {
-	position: absolute;
-	right: 12px;
-	top: 50%;
-	transform: translateY(-50%);
-	color: var(--text-muted);
-	pointer-events: none;
-}
-
-/* ═══════════════════════════════════════
-   UPLOAD ZONE
-═══════════════════════════════════════ */
-.upload-zone {
-	border: 2px dashed var(--border);
-	border-radius: var(--radius-sm);
-	background: var(--surface-alt);
-	padding: 24px;
-	text-align: center;
-	cursor: pointer;
-	transition: border-color 0.2s, background 0.2s;
-	position: relative;
-	min-height: 140px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-}
-
-.upload-zone:hover {
-	border-color: var(--primary);
-	background: var(--primary-soft);
-}
-
-.upload-title {
-	font-size: 14px;
-	font-weight: 700;
-	color: var(--navy);
-	margin-top: 6px;
-}
-
-.upload-sub {
-	font-size: 12.5px;
-	color: var(--text-muted);
-	margin-top: 3px;
-	font-weight: 500;
-}
-
-.upload-preview {
-	display: none;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	border-radius: var(--radius-sm);
-	position: absolute;
-	inset: 0;
-}
-
-/* ═══════════════════════════════════════
-   FIELD FOOTER / CAPACITY HINTS
-═══════════════════════════════════════ */
-.field-footer {
-	display: flex;
-	justify-content: flex-end;
-	font-size: 12px;
-	color: var(--text-muted);
-	margin-top: 4px;
-	font-weight: 500;
-}
-
-.capacity-hint {
-	font-size: 12px;
-	color: var(--text-muted);
-	margin-top: 4px;
-	font-weight: 500;
-}
-
-/* ═══════════════════════════════════════
-   BUTTONS
-═══════════════════════════════════════ */
-.action-bar {
-	display: flex;
-	justify-content: flex-end;
-	align-items: center;
-	gap: 12px;
-	padding-top: 8px;
-}
-
-.btn {
-	font-family: var(--font);
-	font-size: 14px;
-	font-weight: 700;
-	border: none;
-	border-radius: var(--radius-sm);
-	padding: 11px 24px;
-	cursor: pointer;
-	transition: all 0.18s;
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-}
-
-.btn-ghost {
-	background: transparent;
-	color: var(--text-muted);
-	border: 1.5px solid var(--border);
-}
-
-.btn-ghost:hover {
-	background: var(--surface-alt);
-	color: var(--text);
-}
-
-.btn-outline {
-	background: transparent;
-	color: var(--primary);
-	border: 1.5px solid var(--primary);
-	font-size: 12px;
-	font-weight: 600;
-}
-
-.btn-outline:hover {
-	background: var(--primary-soft);
-}
-
-.btn-primary {
-	background: var(--accent);
-	color: #fff;
-}
-
-.btn-primary:hover {
-	background: var(--accent-light);
-	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
-}
-
-.btn-success {
-	background: var(--success);
-	color: #fff;
-}
-
-.btn-success:hover {
-	filter: brightness(1.08);
-}
-
-.btn-indigo {
-	background: var(--primary);
-	color: #fff;
-}
-
-.btn-indigo:hover {
-	background: var(--primary-light);
-	box-shadow: 0 6px 20px rgba(91, 91, 214, 0.25);
-}
-
-.btn-white {
-	background: #fff;
-	color: var(--primary);
-	border: none;
-}
-
-.btn-white:hover {
-	background: var(--primary-soft);
-}
-
-.btn-ghost-white {
-	background: transparent;
-	color: rgba(255, 255, 255, 0.75);
-	border: 1.5px solid rgba(255, 255, 255, 0.3);
-	font-family: var(--font);
-	font-size: 13px;
-	font-weight: 600;
-	padding: 10px;
-	cursor: pointer;
-	border-radius: var(--radius-sm);
-	width: 100%;
-	margin-top: 8px;
-}
-
-.btn-pill-primary {
-	background: var(--primary);
-	color: #fff;
-	border: none;
-	border-radius: 20px;
-	padding: 5px 12px;
-	font-size: 12px;
-	font-weight: 600;
-	font-family: var(--font);
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.btn-pill-accent {
-	background: var(--accent-soft);
-	color: var(--accent);
-	border: 1.5px solid rgba(192, 57, 43, 0.18);
-	border-radius: 20px;
-	padding: 6px 14px;
-	font-size: 12px;
-	font-weight: 700;
-	font-family: var(--font);
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	transition: background 0.15s;
-}
-
-.btn-pill-accent:hover {
-	background: #fbd9d6;
-}
-
-.btn-dismiss {
-	width: 28px;
-	height: 28px;
-	border-radius: 50%;
-	background: transparent;
-	border: none;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: var(--text-muted);
-	transition: background 0.15s;
-}
-
-.btn-dismiss:hover {
-	background: var(--surface-alt);
-}
-
-/* ═══════════════════════════════════════
-   DATE / SESSION LAYOUT
-═══════════════════════════════════════ */
-.session-split {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 20px;
-	margin-top: 20px;
-	align-items: stretch;
-}
-
-.dates-col {
-	grid-column: 1 / -1;
-	display: flex;
-	flex-direction: column;
-}
-
-.venue-col {
-	display: none;
-	flex-direction: column;
-}
-
-.venue-col.active {
-	display: flex;
-}
-
-.dates-panel {
-	background: var(--surface-alt);
-	border: 1.5px solid var(--border);
-	border-radius: var(--radius-sm);
-	padding: 16px 18px;
-	flex: 1;
-}
-
-.dates-online-inner {
-	display: flex;
-	gap: 24px;
-}
-
-.dates-online-inner.hidden {
-	display: none;
-}
-
-.dates-inperson-inner {
-	display: none;
-	flex-direction: column;
-	gap: 12px;
-}
-
-.dates-inperson-inner.active {
-	display: flex;
-}
-
-.date-section-header {
-	display: flex;
-	align-items: center;
-	gap: 7px;
-	margin-bottom: 12px;
-	font-size: 10px;
-	font-weight: 800;
-	letter-spacing: 1.2px;
-	text-transform: uppercase;
-}
-
-.date-section-header.text-primary {
-	color: var(--primary);
-}
-
-.date-section-header.text-accent {
-	color: var(--accent);
-}
-
-.dates-divider {
-	width: 1px;
-	background: var(--border);
-	flex-shrink: 0;
-	border-radius: 2px;
-}
-
-.dates-left,
-.dates-right {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-
-.venue-inner {
-	background: #fff8f7;
-	border: 1.5px solid #f5c6c6;
-	border-radius: var(--radius-sm);
-	padding: 14px 16px;
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	flex: 1;
-}
-
-.venue-inner input,
-.venue-inner select {
-	background: #fff;
-}
-
-/* ═══════════════════════════════════════
-   ACCORDION
-═══════════════════════════════════════ */
-.accordion {
-	background: var(--surface);
-	border-radius: var(--radius);
-	margin-bottom: 16px;
-	overflow: hidden;
-	border: none;
-}
-
-.acc-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 20px 28px;
-	cursor: pointer;
-	transition: background 0.15s;
-	border-bottom: 1.5px solid transparent;
-}
-
-.acc-header:hover {
-	background: var(--surface-alt);
-}
-
-.acc-header.open {
-	border-bottom-color: var(--border);
-}
-
-.acc-left {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-
-.acc-icon {
-	color: var(--primary);
-	display: flex;
-	align-items: center;
-}
-
-.acc-title {
-	font-size: 15px;
-	font-weight: 700;
-	color: var(--navy);
-}
-
-.acc-sub {
-	font-size: 12.5px;
-	color: var(--text-muted);
-	margin-top: 3px;
-	font-weight: 500;
-}
-
-.acc-toggle {
-	width: 32px;
-	height: 32px;
-	border-radius: 50%;
-	border: 1.5px solid var(--border);
-	background: var(--surface-alt);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: var(--primary);
-	transition: all 0.2s;
-	flex-shrink: 0;
-}
-
-.acc-header.open .acc-toggle {
-	background: var(--primary);
-	color: #fff;
-	border-color: var(--primary);
-	transform: rotate(45deg);
-}
-
-.acc-body {
-	display: none;
-	padding: 24px 28px 28px;
-	animation: slideDown 0.2s ease;
-}
-
-.acc-body.open {
-	display: block;
-}
-
-@keyframes slideDown {
-	from {
-		opacity: 0;
-		transform: translateY(-6px);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-/* ═══════════════════════════════════════
-   ENTRY CARDS (inside accordions)
-═══════════════════════════════════════ */
-.entry-card {
-	background: var(--surface-alt);
-	border: 1.5px solid var(--border);
-	border-radius: var(--radius-sm);
-	padding: 18px 20px;
-	margin-bottom: 12px;
-	position: relative;
-	animation: fadeIn 0.2s ease;
-}
-
-.entry-card-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 14px;
-}
-
-.entry-card-title {
-	font-size: 13px;
-	font-weight: 700;
-	color: var(--primary);
-}
-
-.entry-remove {
-	width: 26px;
-	height: 26px;
-	border-radius: 50%;
-	background: transparent;
-	border: 1.5px solid var(--border);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
-	color: var(--text-muted);
-	transition: all 0.15s;
-}
-
-.entry-remove:hover {
-	background: var(--accent-soft);
-	border-color: var(--accent);
-	color: var(--accent);
-}
-
-.add-btn {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	font-family: var(--font);
-	font-size: 13px;
-	font-weight: 600;
-	color: var(--primary);
-	background: var(--primary-soft);
-	border: 1.5px dashed var(--primary-light);
-	border-radius: var(--radius-sm);
-	padding: 10px 18px;
-	cursor: pointer;
-	transition: all 0.15s;
-	width: 100%;
-	justify-content: center;
-	margin-top: 4px;
-}
-
-.add-btn:hover {
-	background: var(--navy-mid);
-	color: #fff;
-	border-color: var(--navy-mid);
-	border-style: solid;
-	box-shadow: 0 2px 12px rgba(30, 27, 58, 0.22);
-}
-
-/* ═══════════════════════════════════════
-   SPEAKER CARD
-═══════════════════════════════════════ */
-.speaker-avatar {
-	width: 56px;
-	height: 56px;
-	border-radius: 50%;
-	background: var(--primary-soft);
-	border: 2px dashed var(--primary-light);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
-	color: var(--primary);
-	flex-shrink: 0;
-	overflow: hidden;
-	transition: background 0.15s;
-}
-
-.speaker-avatar:hover {
-	background: var(--primary);
-	color: #fff;
-}
-
-.speaker-form {
-	display: grid;
-	grid-template-columns: 56px 1fr;
-	gap: 16px;
-	align-items: start;
-}
-
-.speaker-fields {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 12px;
-}
-
-/* ═══════════════════════════════════════
-   LEARN / REQUIREMENT ITEMS
-═══════════════════════════════════════ */
-.learn-item {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	background: #fff;
-	border: 1.5px solid var(--border);
-	border-radius: var(--radius-sm);
-	padding: 10px 14px;
-	margin-bottom: 8px;
-	animation: fadeIn 0.2s ease;
-	transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.learn-item:focus-within {
-	border-color: var(--border-focus);
-	box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
-}
-
-.learn-item input {
-	flex: 1;
-	background: transparent;
-	border: none;
-	font-family: var(--font);
-	font-size: 14px;
-	color: var(--text);
-	outline: none;
-}
-
-.learn-drag {
-	color: var(--border);
-	cursor: grab;
-	flex-shrink: 0;
-}
-
-.learn-del {
-	color: var(--text-muted);
-	cursor: pointer;
-	flex-shrink: 0;
-	transition: color 0.15s;
-}
-
-.learn-del:hover {
-	color: var(--accent);
-}
-
-/* ═══════════════════════════════════════
-   SOCIAL ROW
-═══════════════════════════════════════ */
-.social-row {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin-bottom: 10px;
-}
-
-.social-prefix {
-	font-size: 13px;
-	color: var(--text-muted);
-	font-weight: 700;
-	white-space: nowrap;
-	flex-shrink: 0;
-	min-width: 80px;
-	text-align: right;
-}
-
-/* ═══════════════════════════════════════
-   SESSION BREAKDOWN DURATION BAR
-═══════════════════════════════════════ */
-.breakdown-bar {
-	display: flex;
-	align-items: center;
-	gap: 0;
-	background: var(--primary-soft);
-	border: 1.5px solid rgba(91, 91, 214, 0.18);
-	border-radius: var(--radius-sm);
-	overflow: hidden;
-	margin-bottom: 20px;
-}
-
-.breakdown-bar-label {
-	background: rgba(91, 91, 214, 0.10);
-	border-right: 1.5px solid rgba(91, 91, 214, 0.15);
-	padding: 10px 16px;
-	display: flex;
-	align-items: center;
-	gap: 7px;
-	flex-shrink: 0;
-	font-size: 10px;
-	font-weight: 800;
-	letter-spacing: 1.2px;
-	text-transform: uppercase;
-	color: var(--primary);
-	white-space: nowrap;
-}
-
-.breakdown-bar-body {
-	flex: 1;
-	padding: 10px 18px;
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	flex-wrap: wrap;
-}
-
-.breakdown-bar-part {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.breakdown-bar-part-label {
-	font-size: 10px;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.9px;
-	color: var(--primary);
-	opacity: 0.7;
-}
-
-.breakdown-bar-part-val {
-	font-size: 13px;
-	font-weight: 700;
-	color: var(--navy);
-}
-
-.breakdown-bar-arrow {
-	color: rgba(91, 91, 214, 0.35);
-	font-size: 13px;
-}
-
-.breakdown-duration-pill {
-	display: none;
-	background: rgba(91, 91, 214, 0.12);
-	color: var(--primary);
-	font-size: 11px;
-	font-weight: 700;
-	padding: 3px 10px;
-	border-radius: 20px;
-	white-space: nowrap;
-}
-
-.breakdown-bar-hint {
-	padding: 10px 16px;
-	border-left: 1.5px solid rgba(91, 91, 214, 0.12);
-	flex-shrink: 0;
-	font-size: 11px;
-	color: var(--primary);
-	font-weight: 500;
-	opacity: 0.75;
-}
-
-/* ═══════════════════════════════════════
-   TIME PAIR
-═══════════════════════════════════════ */
-.time-pair {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 10px;
-}
-
-.time-pair input {
-	text-align: center;
-}
-
-/* ═══════════════════════════════════════
-   CHIPS / BADGES
-═══════════════════════════════════════ */
-.chip {
-	font-size: 11px;
-	font-weight: 700;
-	padding: 4px 12px;
-	border-radius: 20px;
-	display: inline-flex;
-	align-items: center;
-}
-
-.chip-indigo {
-	background: var(--primary-soft);
-	color: var(--primary);
-}
-
-.chip-crimson {
-	background: var(--accent-soft);
-	color: var(--accent);
-	border: 1px solid rgba(192, 57, 43, 0.15);
-}
-
-.chip-green {
-	background: var(--success-soft);
-	color: var(--success);
-}
-
-.chip-neutral {
-	background: var(--surface);
-	color: var(--text-muted);
-	border: 1px solid var(--border);
-}
-
-.chip-amber {
-	background: var(--warning-soft);
-	color: var(--warning);
-}
-
-.chip-tag {
-	background: var(--tag-bg);
-	color: var(--tag-color);
-	font-size: 12px;
-	font-weight: 600;
-	padding: 4px 12px;
-	border-radius: 20px;
-	display: inline-flex;
-}
-
-.chip-tag-sm {
-	background: var(--tag-bg);
-	color: var(--tag-color);
-	font-size: 12px;
-	font-weight: 600;
-	padding: 3px 10px;
-	border-radius: 20px;
-	display: inline-flex;
-}
-
-.status-dot {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background: var(--success);
-	animation: pulse 2s infinite;
-	display: inline-block;
-}
-
-@keyframes pulse {
-
-	0%,
-	100% {
-		opacity: 1;
-	}
-
-	50% {
-		opacity: 0.35;
-	}
-}
-
-/* ═══════════════════════════════════════
-   REVIEW PAGE
-═══════════════════════════════════════ */
-.review-banner-placeholder {
-	width: 100%;
-	aspect-ratio: 16 / 7;
-	border-radius: var(--radius-sm);
-	background: linear-gradient(135deg, #e8e8f8, #d4d4f5, #c8c8f0);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-direction: column;
-	gap: 6px;
-	margin-bottom: 16px;
-}
-
-.review-section-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 18px;
-}
-
-.review-section-title {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	font-size: 12.5px;
-	font-weight: 800;
-	letter-spacing: 1.2px;
-	text-transform: uppercase;
-	color: var(--navy);
-}
-
-.review-meta-key {
-	font-size: 11px;
-	font-weight: 600;
-	color: var(--text-muted);
-	text-transform: uppercase;
-	letter-spacing: 0.8px;
-	margin-bottom: 4px;
-}
-
-.review-meta-val {
-	font-size: 14px;
-	font-weight: 500;
-}
-
-.review-meta-val-lg {
-	font-size: 15px;
-	font-weight: 700;
-	color: var(--navy);
-}
-
-.review-meta-val-link {
-	font-size: 13px;
-	font-weight: 500;
-	color: var(--primary);
-	word-break: break-all;
-}
-
-.review-divider {
-	height: 1px;
-	background: var(--border);
-	margin: 14px 0;
-}
-
-.review-agenda-item {
-	display: flex;
-	gap: 14px;
-	align-items: flex-start;
-	padding: 12px 0;
-	border-bottom: 1px solid var(--border);
-}
-
-.review-agenda-item:last-child {
-	border-bottom: none;
-}
-
-.review-agenda-time {
-	min-width: 74px;
-	font-size: 12px;
-	font-weight: 600;
-	color: var(--primary);
-	background: var(--primary-soft);
-	border-radius: 4px;
-	padding: 3px 8px;
-	text-align: center;
-	white-space: nowrap;
-	margin-top: 1px;
-}
-
-.review-agenda-title {
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--text);
-}
-
-.review-agenda-desc {
-	font-size: 12px;
-	color: var(--text-muted);
-	margin-top: 3px;
-	line-height: 1.5;
-}
-
-.review-speaker-row {
-	display: flex;
-	gap: 14px;
-	align-items: flex-start;
-	padding: 14px 0;
-	border-bottom: 1px solid var(--border);
-}
-
-.review-speaker-row:last-child {
-	border-bottom: none;
-}
-
-.speaker-avatar-initials {
-	width: 46px;
-	height: 46px;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 15px;
-	font-weight: 700;
-	flex-shrink: 0;
-}
-
-.avatar-indigo {
-	background: var(--primary-soft);
-	color: var(--primary);
-}
-
-.avatar-green {
-	background: #e8f4ef;
-	color: var(--success);
-}
-
-.avatar-amber {
-	background: #fef3c7;
-	color: #d97706;
-}
-
-.review-speaker-name {
-	font-size: 13.5px;
-	font-weight: 600;
-	color: #3e3b60;
-}
-
-.review-speaker-role {
-	font-size: 12px;
-	color: var(--text-muted);
-	margin-top: 2px;
-}
-
-.review-learn-item {
-	display: flex;
-	align-items: flex-start;
-	gap: 10px;
-	font-size: 13px;
-	color: var(--text);
-	line-height: 1.5;
-}
-
-.review-req-item {
-	display: flex;
-	align-items: flex-start;
-	gap: 10px;
-	font-size: 13px;
-	color: var(--text);
-	line-height: 1.5;
-}
-
-.req-bullet {
-	font-size: 7px;
-	color: var(--text-muted);
-	flex-shrink: 0;
-	margin-top: 5px;
-}
-
-/* ═══════════════════════════════════════
-   ALMOST READY NOTICE
-═══════════════════════════════════════ */
-.almost-ready-notice {
-	display: flex;
-	align-items: stretch;
-	gap: 0;
-	background: var(--surface);
-	border-radius: var(--radius);
-	border: 1.5px solid var(--border);
-	overflow: hidden;
-	margin-bottom: 20px;
-	box-shadow: 0 2px 12px rgba(91, 91, 214, 0.06);
-}
-
-.almost-ready-stripe {
-	width: 52px;
-	flex-shrink: 0;
-	background: linear-gradient(160deg, #fff8f2 0%, #fdecea 100%);
-	border-right: 1.5px solid #f5c6c6;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-.almost-ready-body {
-	flex: 1;
-	padding: 14px 18px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	flex-wrap: wrap;
-}
-
-.almost-ready-title {
-	font-size: 13px;
-	font-weight: 700;
-	color: var(--navy);
-	margin-bottom: 3px;
-}
-
-.almost-ready-desc {
-	font-size: 12px;
-	color: var(--text-muted);
-	font-weight: 400;
-	line-height: 1.5;
-}
-
-.almost-ready-dismiss {
-	padding: 0 14px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-left: 1px solid var(--border);
-}
-
-/* ═══════════════════════════════════════
-   SIDEBAR: PUBLISH PANEL
-═══════════════════════════════════════ */
-.publish-panel {
-	background: var(--primary);
-	border-radius: var(--radius);
-	padding: 22px;
-	margin-bottom: 16px;
-}
-
-.publish-panel-title {
-	font-size: 14px;
-	font-weight: 700;
-	color: #fff;
-	margin-bottom: 6px;
-}
-
-.publish-panel-desc {
-	font-size: 12px;
-	color: rgba(255, 255, 255, 0.72);
-	line-height: 1.6;
-	margin-bottom: 16px;
-}
-
-/* ═══════════════════════════════════════
-   SIDEBAR: COMPLETION / SNAPSHOT
-═══════════════════════════════════════ */
-.sidebar-panel {
-	background: var(--surface);
-	border-radius: var(--radius);
-	padding: 22px;
-	margin-bottom: 16px;
-}
-
-.sidebar-panel-title {
-	font-size: 13px;
-	font-weight: 700;
-	color: var(--text);
-	margin-bottom: 14px;
-}
-
-.completion-ring {
-	position: relative;
-	width: 80px;
-	height: 80px;
-}
-
-.completion-ring svg {
-	transform: rotate(-90deg);
-}
-
-.completion-ring-inner {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-}
-
-.completion-pct {
-	font-size: 18px;
-	font-weight: 700;
-	color: var(--text);
-}
-
-.completion-label {
-	font-size: 10px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-.completion-count {
-	font-size: 12px;
-	color: var(--text-muted);
-}
-
-.completion-item {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	font-size: 13px;
-	font-weight: 500;
-}
-
-.completion-icon {
-	width: 20px;
-	height: 20px;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-shrink: 0;
-}
-
-.completion-icon-ok {
-	background: var(--success-soft);
-	color: var(--success);
-}
-
-.completion-icon-warn {
-	background: #fef3c7;
-	color: #d97706;
-}
-
-.completion-item.text-warning {
-	color: #d97706;
-}
-
-.snapshot-row {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 8px;
-}
-
-.snapshot-label {
-	font-size: 12px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-.snapshot-val {
-	font-size: 12px;
-	font-weight: 600;
-	color: var(--text);
-}
-
-.snapshot-val-primary {
-	color: var(--primary);
-}
-
-.snapshot-val-success {
-	color: var(--success);
-}
-
-/* ═══════════════════════════════════════
-   BOTTOM ACTION BAR (Review page)
-═══════════════════════════════════════ */
-.review-action-bar {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	background: var(--surface);
-	border-radius: var(--radius);
-	padding: 18px 26px;
-	margin-top: 4px;
-}
-
-/* ═══════════════════════════════════════
-   PUBLISH MODAL
-═══════════════════════════════════════ */
-.pub-modal-overlay {
-	display: none;
-	position: fixed;
-	inset: 0;
-	background: rgba(30, 27, 58, 0.45);
-	z-index: 100;
-	align-items: center;
-	justify-content: center;
-}
-
-.pub-modal-overlay.active {
-	display: flex;
-}
-
-.pub-modal {
-	background: #fff;
-	border-radius: 14px;
-	padding: 36px 32px;
-	max-width: 420px;
-	width: 90%;
-	text-align: center;
-	animation: fadeIn 0.2s ease;
-}
-
-.pub-modal-icon {
-	width: 60px;
-	height: 60px;
-	background: var(--success-soft);
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	margin: 0 auto 16px;
-}
-
-.pub-modal-title {
-	font-size: 18px;
-	font-weight: 700;
-	color: var(--text);
-	margin-bottom: 8px;
-}
-
-.pub-modal-desc {
-	font-size: 13px;
-	color: var(--text-muted);
-	line-height: 1.6;
-	margin-bottom: 24px;
-}
-
-/* ═══════════════════════════════════════
-   UTILITY
-═══════════════════════════════════════ */
-.divider {
-	height: 1px;
-	background: var(--border);
-	margin: 16px 0;
-}
-
-.divider-dashed {
-	border-top: 1px dashed rgba(91, 91, 214, 0.2);
-	margin: 14px 0;
-}
-
-.text-muted-sm {
-	font-size: 12px;
-	color: var(--text-muted);
-}
-
-/* ═══════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════ */
-@media (max-width: 768px) {
-
-	.grid-2-responsive,
-	.grid-3-responsive,
-	.grid-4-responsive,
-	.speaker-fields,
-	.dates-online-inner {
-		flex-direction: column;
-	}
-
-	.speaker-form {
-		grid-template-columns: 1fr;
-	}
-
-	.session-split {
-		grid-template-columns: 1fr;
-	}
-
-	.card,
-	.acc-body,
-	.acc-header {
-		padding-left: 16px;
-		padding-right: 16px;
-	}
-
-	.step-trail {
-		display: none;
-	}
-}
-
-@media (max-width: 600px) {
-	body {
-		padding-bottom: 60px;
-	}
-}
-
-.sticky-top {
-    z-index: 2;
-}
+    .create_event .white_box .radio_box {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .create_event .white_box .radio_box label {
+        display: flex;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    .create_event .white_box .radio_box label input {
+        position: absolute;
+        left: -9999px;
+    }
+    .create_event .white_box .radio_box label input:checked + span:before {
+        box-shadow: inset 0 0 0 0.3em #50519e99;
+    }
+    .create_event .white_box .radio_box label span {
+        display: flex;
+        align-items: center;
+        padding: 0 0.35em 0 0;
+        border-radius: .375rem;
+        transition: 0.25s ease;
+    }
+    .create_event .white_box .radio_box label span:before {
+        display: flex;
+        flex-shrink: 0;
+        content: "";
+        background-color: #fff;
+        width: 1em;
+        height: 1em;
+        border-radius: .25rem;
+        margin-right: 0.375em;
+        transition: 0.25s ease;
+        box-shadow: inset 0 0 0 0.125em #50519e61;
+    }
+    .create_event .white_box  h6.white_box_title {
+        font-size: .9rem !important;
+        color: #50519e;
+        line-height: 1.5;
+        font-weight: 600 !important;
+    }
+    .create_event .white_box h6.white_box_title .fi {
+        font-size: .75rem;
+        margin-right: 0.25rem;
+        top: .075rem;
+        position: relative;
+    }
+    .create_event .bootstrap-tagsinput {
+        width: 100%;
+        border-color: #dee2e6;
+        box-shadow: none;
+    }
+    .create_event .bootstrap-tagsinput .label{
+        background: #e5e4f2;
+        border-radius: 0.25rem;
+        padding: 0.2rem 0.5rem;
+        font-size: .75rem !important;
+        font-weight: 400;
+        color: #161c2d !important;
+    }
+    .create_event .bootstrap-tagsinput input {
+        border: none;
+        box-shadow: none;
+        outline: none;
+        background-color: transparent;
+        padding: 0 6px;
+        margin: 0;
+        font-size: .8rem;
+    }
+    .create_event .bootstrap-tagsinput .tag [data-role="remove"] {
+        margin-left: .5rem;
+        cursor: pointer;
+        top: -.08rem;
+        position: relative;
+        color: #e43f52;
+    }
+    .create_event .host_search{
+        position: relative;
+    }
+    .create_event .host_search .fi{
+        position: absolute;
+        right: .75rem;
+        bottom: .15rem;
+        color: #737578;
+    }
+
+    .note-editor.note-airframe, .note-editor.note-frame {
+        border: 1px solid rgb(222 226 230) !important;
+    }
+    .note-toolbar {
+        background: hsl(248.57deg 36.84% 96.27%) !important;
+        border-bottom: none;
+    }
+    .note-btn-group .note-btn {
+        font-size: 0.65rem !important;
+        font-weight: 400;
+    }
+    .note-btn-group .btn.btn-light:hover, .note-btn-group .btn.btn-light:focus, .note-btn-group .btn.btn-light:active, .note-btn-group .btn.btn-light.active, .note-btn-group .btn.btn-light.focus {
+        background-color: #e5e4f2 !important;
+    }
+    .note-btn-group.btn-group .dropdown-toggle:after {
+        border: solid #585757;
+        border-width: 0 1px 1px 0;
+    }
+    .note-editor.note-airframe .note-statusbar, .note-editor.note-frame .note-statusbar {
+        background-color: hsl(248.57deg 36.84% 96.27%) !important;
+        border-top: none !important;
+    }
+    .note-editor.note-airframe .note-editing-area .note-editable, .note-editor.note-frame .note-editing-area .note-editable {
+        height: 155px !important;
+    }
+    .note-editor.note-airframe .note-editing-area .note-editable, .note-editor.note-frame .note-editing-area .note-editable {
+        font-size: .8rem;
+        font-weight: 400;
+    }
+    .note-editor.note-airframe .note-editing-area .note-editable, .note-editor.note-frame .note-editing-area .note-editable ul li span {
+        font-size: .8rem;
+        font-weight: 400;
+    }
+    .note-editor .note-toolbar .btn-group .dropdown-menu {
+        background: #fff;
+    }
+    .note-editor.note-airframe .note-placeholder, .note-editor.note-frame .note-placeholder {
+        font-size: .8rem;
+        color: #212529;
+    }
+    .note-editor.note-frame .note-editing-area .note-editable p{
+        font-size: .8rem;
+        font-weight: 400;
+    }
+    .note-editor.note-frame .note-editing-area .note-editable p span {
+        font-size: .8rem !important;
+        font-family: "Assistant", serif !important;
+        color: #000000d6 !important;
+    }
+    .note-btn-group .note-btn.dropdown-toggle::after{
+        display: none;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection {
+        padding: .375rem .75rem;
+        min-height: calc(1.1em + .75rem + 2px);
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search .select2-search__field {
+        font-size: .8rem;
+        line-height: 16px;
+        padding: 0;
+    }
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+        border-color: #afaad6 !important;
+        box-shadow: none;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+        height: 0.5rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+        padding: .25em .5em;
+        font-size: .8rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+        width: .5rem;
+        height: .5rem;
+        margin-right: .35rem;
+        margin-top: .025rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+        padding: .3rem .75rem;
+        font-weight: 300;
+        line-height: 1.25;
+        font-size: .85rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+    #append_session .session_time{
+        top: .325rem;
+        right: 1.5rem;
+        position: absolute;
+        font-size: .8rem;
+    }
+    #append_speaker .speaker_div{
+        background: #afaad626;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    #append_speaker .speaker_div .remove_speaker_div .fi{
+        font-size: 0.6rem;
+    }
+    #append_requirement .requirement_div {
+        background: #afaad626;
+        padding: 1rem;
+        border-radius: .375rem;
+    }
+    .list_item{
+        /* border: 1px solid #afaad62e; */
+        border-radius: .375rem;
+        background: #afaad626;
+    }
+    .list_item .item{
+        border-bottom: 1px solid #afaad62e;
+        padding: 0.25rem 0.5rem;
+    }
+    .list_item .item:last-child{
+        border-bottom: none;
+    }
+    .list_item .item .action_btn{
+        border: 1px solid #d7d6dd;
+    }
+    .list_item .item .table>:not(caption)>*>* {
+        border-bottom: none;
+        padding: 0;
+        align-content: space-evenly;
+    }
+    .speaker_list .item .table tr td:nth-child(1) {
+        width: 25%;
+    }
+    .speaker_list .item .table tr td:nth-child(2) {
+        width: 15%;
+    }
+    .speaker_list .item .table tr td:nth-child(3) {
+        width: 25%;
+    }
+    .speaker_list .item .table tr td:nth-child(4) {
+        width: 25%;
+    }
+    .requirement_list .item .table tr td:nth-child(1) {
+        width: 90%;
+    }
+    .create_event .total_box{
+        background: #fff;
+        border-radius: 0.375rem;
+        padding: 0;
+    }
+    .create_event .total_box .left_box{
+        padding: 1.5rem;
+    }
+    .create_event .total_box .right_box{
+        background: #afaad659;
+        padding: 1.5rem;
+        border-bottom-left-radius: .375rem;
+        border-bottom-right-radius: .375rem;
+        height: 100%;
+    }
+
+    /* ------------------------------------------------------------------------------
+  *
+  *  # Twiter Typeahead
+  *
+  *  Styles for typeahead.bundle.min.js - input suggestion engine
+  *
+  * ---------------------------------------------------------------------------- */
+    .twitter-typeahead {
+        width: 100%;
+    }
+    .tt-hint {
+        color: #999;
+    }
+    .tt-menu {
+        width: 100%;
+        margin-top: 0.125rem;
+        min-width: 11.25rem;
+        padding: 0.5rem 0;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        max-height: 350px;
+        overflow-y: auto;
+        border-radius: 0.1875rem;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+    .typeahead-scrollable .tt-menu {
+        max-height: 250px;
+    }
+    .tt-suggestion {
+        color: #333;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: all ease-in-out 0.15s;
+    }
+    @media screen and (prefers-reduced-motion: reduce) {
+        .tt-suggestion {
+        transition: none;
+        }
+    }
+    .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
+        color: #333;
+        background-color: #f5f5f5;
+    }
+    .tt-heading {
+        padding: 0.5rem 1rem;
+        display: block;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .tt-dataset-group:first-child .tt-heading:first-child {
+        margin-top: 0;
+    }
+    .typeahead-template .empty-message {
+        padding: 0.5rem 1rem;
+        text-align: center;
+    }
 
 </style>
 @endpush
 @section('content')
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
-        <div class="row">
+        <div class="row create_event">
             <div class="col-md-12 step_1_title">
-                <!-- ── HERO ── -->
-                <div class="hero mb-4">
-                    <div class="hero-bg"></div>
-                    <div class="hero-dots"></div>
-                    <div class="hero-stripes"></div>
-                    <div class="hero-blob-purple"></div>
-                    <div class="hero-blob-crimson"></div>
-                    <div class="px-4 hero-content">
-                        <div class="row align-items-end g-4">
-                            <div class="col-lg-7">
-                                <div class="sec-eyebrow">Research Café · Event Creator</div>
-                                <h1>Create &amp; Publish <em>The Next Event</em></h1>
-                                <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
-                                <div class="stats-glass">
-                                    <div class="stat-item">
-                                        <span class="stat-value">4</span>
-                                        <span class="stat-label">Steps Total</span>
-                                    </div>
-                                    <div class="stat-item">
-                                        <span class="stat-value">~5 min</span>
-                                        <span class="stat-label">To Complete</span>
-                                    </div>
-                                    <div class="stat-item">
-                                        <span class="stat-value">Instant</span>
-                                        <span class="stat-label">Publishing</span>
-                                    </div>
-                                    <div class="stat-item">
-                                        <span class="stat-value">0</span>
-                                        <span class="stat-label">Moderators</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="hero-panel">
-                                    <div class="hero-abstract">
-                                        <svg viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                            <circle cx="240" cy="100" r="88" stroke="rgba(91,91,214,0.12)" stroke-width="28" fill="none"/>
-                                            <circle cx="240" cy="100" r="54" stroke="rgba(91,91,214,0.09)" stroke-width="12" fill="none"/>
-                                            <path d="M 160 100 A 80 80 0 0 1 320 100" stroke="rgba(192,57,43,0.18)" stroke-width="3" stroke-linecap="round" fill="none"/>
-                                            <circle cx="240" cy="100" r="80" stroke="rgba(91,91,214,0.15)" stroke-width="1.5" stroke-dasharray="6 10" fill="none"/>
-                                            <rect x="18" y="16" width="8" height="8" rx="2" fill="rgba(91,91,214,0.12)"/>
-                                            <rect x="32" y="16" width="8" height="8" rx="2" fill="rgba(91,91,214,0.08)"/>
-                                            <rect x="46" y="16" width="8" height="8" rx="2" fill="rgba(91,91,214,0.05)"/>
-                                            <rect x="18" y="30" width="8" height="8" rx="2" fill="rgba(91,91,214,0.08)"/>
-                                            <rect x="32" y="30" width="8" height="8" rx="2" fill="rgba(91,91,214,0.14)"/>
-                                            <rect x="46" y="30" width="8" height="8" rx="2" fill="rgba(91,91,214,0.06)"/>
-                                            <rect x="18" y="44" width="8" height="8" rx="2" fill="rgba(91,91,214,0.05)"/>
-                                            <rect x="32" y="44" width="8" height="8" rx="2" fill="rgba(91,91,214,0.06)"/>
-                                            <rect x="46" y="44" width="8" height="8" rx="2" fill="rgba(91,91,214,0.10)"/>
-                                            <line x1="18" y1="74" x2="130" y2="74" stroke="rgba(91,91,214,0.12)" stroke-width="1" stroke-dasharray="3 5"/>
-                                            <circle cx="18"  cy="74" r="3" fill="rgba(91,91,214,0.20)"/>
-                                            <circle cx="130" cy="74" r="3" fill="rgba(192,57,43,0.22)"/>
-                                            <rect x="60" y="120" width="60" height="36" rx="6" transform="rotate(-12 60 120)" fill="rgba(91,91,214,0.06)" stroke="rgba(91,91,214,0.14)" stroke-width="1.2"/>
-                                            <polygon points="108,168 118,178 108,188 98,178" fill="rgba(192,57,43,0.10)" stroke="rgba(192,57,43,0.20)" stroke-width="1"/>
-                                            <line x1="300" y1="180" x2="300" y2="208" stroke="rgba(91,91,214,0.18)" stroke-width="2" stroke-linecap="round"/>
-                                            <line x1="286" y1="194" x2="314" y2="194" stroke="rgba(91,91,214,0.18)" stroke-width="2" stroke-linecap="round"/>
-                                            <circle cx="20"  cy="180" r="5"  fill="rgba(91,91,214,0.15)"/>
-                                            <circle cx="36"  cy="180" r="3"  fill="rgba(91,91,214,0.10)"/>
-                                            <circle cx="28"  cy="193" r="4"  fill="rgba(192,57,43,0.12)"/>
-                                            <circle cx="240" cy="100" r="6"   fill="rgba(91,91,214,0.30)"/>
-                                            <circle cx="240" cy="100" r="2.5" fill="rgba(91,91,214,0.70)"/>
-                                        </svg>
-                                        <div class="hab-card" style="top:8px;left:50px;">
-                                            <div class="hab-card-icon hab-icon-indigo"><i class="fi fi-rr-calendar d-flex"></i></div>
-                                            <div class="hab-card-text">
-                                            <div class="hab-card-label">Session Date</div>
-                                            <div class="hab-card-val">Set your schedule</div>
-                                            </div>
-                                        </div>
-                                        <div class="hab-card" style="bottom:42px;left:22px;">
-                                            <div class="hab-card-icon hab-icon-crimson"><i class="fi fi-rr-marker d-flex"></i></div>
-                                            <div class="hab-card-text">
-                                            <div class="hab-card-label">Location</div>
-                                            <div class="hab-card-val">Online or In-person</div>
-                                            </div>
-                                        </div>
-                                        <div class="hab-card" style="top:90px;right:0px;">
-                                            <div class="hab-card-icon hab-icon-green"><i class="fi fi-rr-users d-flex"></i></div>
-                                            <div class="hab-card-text">
-                                            <div class="hab-card-label">Audience</div>
-                                            <div class="hab-card-val">All attendees</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="hero-rule"></div>
-                </div>
-
-                <!-- ══════════════════════════════════════
-                PAGE 1 — Session Details
-                ══════════════════════════════════════ -->
-                <div id="page1" class="page active">
-                    <div class="page-container">
-                        <div class="form-topbar">
-                            <div class="form-topbar-left">
-                                <div class="form-topbar-icon">
-                                <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
-                                </div>
-                                <div>
-                                <div class="form-topbar-title">Create Event</div>
-                                <div class="form-topbar-sub">Step 2 of 4 — Session Details</div>
-                                </div>
-                            </div>
-                            <div class="step-trail">
-                                <div class="step-node done">
-                                <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Basic Info</div>
-                                    <div class="step-node-status">Completed</div>
-                                </div>
-                                </div>
-                                <div class="step-node active">
-                                <div class="step-bubble">2</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Session Details</div>
-                                    <div class="step-node-status">In progress</div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Basic Info -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Basic Information</div>
+                <h6 class="page_title">
+                    <i class="fi fi-rr-calendar-image"></i>
+                    Event Create
+                </h6>
+            </div>
+            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}" data-redirect="{{route('admin.manage-event')}}" class="content_form">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="create_type" value="event" /> <!--1 = event-->
+                <div class="step_1">
+                    <div class="col-md-12">
+                        <div class="white_box total_box">
                             <div class="row">
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label">Title <span class="req">*</span></label>
-                                    <input type="text" class="form-control" placeholder="Enter a clear, descriptive event title"/>
-                                </div>
-                            </div>
-                            <div class="row g-3">
-                                <div class="col-md-6 d-flex flex-column">
-                                    <div class="field-group flex-grow-1">
-                                        <label class="form-label">Summary <span class="req">*</span> <span class="hint">Words Limit: 0/150</span></label>
-                                        <textarea id="summary-input" class="form-control" placeholder="Brief overview of what attendees can expect…"
-                                            oninput="updateSummaryCount(this)" class="flex-grow-1" style="resize:none; min-height:140px;"></textarea>
-                                        <div class="field-footer"><span id="summary-count">0 / 150 words</span></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 d-flex flex-column">
-                                    <div class="field-group flex-grow-1">
-                                        <label class="form-label">Event Banner</label>
-                                        <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
-                                            <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
-                                            <div id="banner-placeholder">
-                                                <i class="fi fi-rr-picture d-flex" style="font-size:26px;color:var(--primary);"></i>
-                                                <div class="upload-title">Upload Banner Image</div>
-                                                <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
-                                            </div>
-                                            <img id="banner-preview" class="upload-preview"/>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12 form-group">
-                                    <label class="form-label">Description <span class="req">*</span></label>
-                                    <div class="rich-editor-wrap">
-                                        <div class="rich-toolbar">
-                                            <select id="rt-block" onchange="rtFormat('formatBlock',this.value)">
-                                                <option value="p">Normal</option>
-                                                <option value="h1">Heading 1</option>
-                                                <option value="h2">Heading 2</option>
-                                                <option value="h3">Heading 3</option>
-                                                <option value="blockquote">Quote</option>
-                                            </select>
-                                            <div class="tb-sep"></div>
-                                            <select id="rt-size" onchange="rtFontSize(this.value)">
-                                                <option value="">Size</option>
-                                                <option value="1">Small</option>
-                                                <option value="3">Normal</option>
-                                                <option value="5">Large</option>
-                                                <option value="7">X-Large</option>
-                                            </select>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Bold"          onclick="rtFormat('bold')"><b>B</b></button>
-                                            <button class="tb-btn" title="Italic"        onclick="rtFormat('italic')"><i>I</i></button>
-                                            <button class="tb-btn" title="Underline"     onclick="rtFormat('underline')" style="text-decoration:underline;">U</button>
-                                            <button class="tb-btn" title="Strikethrough" onclick="rtFormat('strikeThrough')" style="text-decoration:line-through;">S</button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Align Left"   onclick="rtFormat('justifyLeft')"><i class="fi fi-rr-align-left d-flex"></i></button>
-                                            <button class="tb-btn" title="Align Center" onclick="rtFormat('justifyCenter')"><i class="fi fi-rr-align-center d-flex"></i></button>
-                                            <button class="tb-btn" title="Align Right"  onclick="rtFormat('justifyRight')"><i class="fi fi-rr-align-right d-flex"></i></button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Ordered List"  onclick="rtFormat('insertOrderedList')"><i class="fi fi-rr-list-ol d-flex"></i></button>
-                                            <button class="tb-btn" title="Bullet List"   onclick="rtFormat('insertUnorderedList')"><i class="fi fi-rr-list d-flex"></i></button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Insert Link"       onclick="rtInsertLink()"><i class="fi fi-rr-link d-flex"></i></button>
-                                            <button class="tb-btn" title="Clear Formatting"  onclick="rtFormat('removeFormat')">T<sub style="font-size:7px;">×</sub></button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Undo" onclick="rtFormat('undo')"><i class="fi fi-rr-undo d-flex"></i></button>
-                                            <button class="tb-btn" title="Redo" onclick="rtFormat('redo')"><i class="fi fi-rr-redo d-flex"></i></button>
-                                        </div>
-                                        <div id="desc-editor" class="rich-area" contenteditable="true"
-                                            onfocus="clearDescPlaceholder()"
-                                            onblur="restoreDescPlaceholder()"
-                                            onkeyup="syncDescToolbar()"
-                                            onmouseup="syncDescToolbar()">Add a full description of your event…
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Session Details -->
-                        <div class="card">
-                            <div class="sec-label">Session Details</div>
-                            <div class="row">
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label">Session Format <span class="req">*</span></label>
-                                    <div class="radio-group">
-                                        <label class="radio-card">
-                                            <input type="radio" name="fmt" value="online" checked onchange="toggleVenueFields(this.value)"/>
-                                            <div class="radio-dot"></div>
-                                            <i class="fi fi-rr-globe d-flex"></i> Online
-                                        </label>
-                                        <label class="radio-card">
-                                            <input type="radio" name="fmt" value="inperson" onchange="toggleVenueFields(this.value)"/>
-                                            <div class="radio-dot"></div>
-                                            <i class="fi fi-rr-marker d-flex"></i> In Person
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3" id="session-link-field">
-                                    <label class="form-label">Session Link</label>
-                                    <input type="url" class="form-control" placeholder="https://meet.example.com/your-event-link"/>
-                                </div>
-                            </div>
-                            <!-- Session split: venue + dates -->
-                            <div class="session-split" id="session-split">
-                                <!-- Venue col (in-person only) -->
-                                <div id="venue-col" class="venue-col">
-                                    <div class="date-section-header text-accent">
-                                        <i class="fi fi-rr-marker d-flex"></i>
-                                        Venue Address
-                                    </div>
-                                    <div class="venue-inner">
+                                <div class="col-md-12">
+                                    <div class="left_box">
                                         <div class="row">
-                                            <div class="form-group col-12 mb-3">
-                                                <label class="form-label">Venue Name</label>
-                                                <input type="text" class="form-control" placeholder="e.g. Grand Hyatt Convention Centre"/>
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label class="form-label" for="title">Title <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control required-field" placeholder="Title" name="title" autocomplete="off">
                                             </div>
-                                            <div class="form-group col-12 mb-3">
-                                                <label class="form-label">Street Address</label>
-                                                <input type="text" class="form-control" placeholder="Street address"/>
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label class="form-label" for="summary">
+                                                    Summary <span class="text-danger">*</span>
+                                                    <small class="text-muted">
+                                                    Words Limit: <span id="wordCount">0</span>/150
+                                                </small>
+                                                </label>
+                                                <textarea name="summary" class="form-control required-field" id="summary" rows="3" placeholder="Summary"></textarea>
+
                                             </div>
-                                            <div class="form-group col-6 mb-3">
-                                                <label class="form-label">City</label>
-                                                <input type="text" class="form-control" placeholder="e.g. London"/>
-                                            </div>
-                                            <div class="form-group col-6 mb-3">
-                                                <label class="form-label">Postcode</label>
-                                                <input type="text" class="form-control" placeholder="e.g. SW1A 1AA"/>
-                                            </div>
-                                            <div class="form-group col-6 mb-3">
-                                                <label class="form-label">Country</label>
-                                                <select class="form-control">
-                                                    <option value="">Select country</option>
-                                                    <option>India</option>
-                                                    <option>United States</option>
-                                                    <option>United Kingdom</option>
-                                                    <option>Canada</option>
-                                                    <option>Australia</option>
-                                                    <option>Germany</option>
-                                                    <option>Singapore</option>
-                                                    <option>UAE</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    </div>
-                                    <!-- Dates col -->
-                                    <div id="dates-col" class="dates-col">
-                                    <div class="date-section-header text-primary">
-                                        <i class="fi fi-rr-calendar d-flex"></i>
-                                        Date &amp; Time
-                                    </div>
-                                    <!-- Online layout -->
-                                    <div id="dates-online" class="dates-panel">
-                                        <div class="dates-online-inner">
-                                            <div class="dates-left">
-                                                <div class="row g-2">
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date" class="form-control" type="date" oninput="updateBreakdownDuration()"/>
-                                                    </div>
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time" class="form-control" type="time" oninput="updateBreakdownDuration()"/>
-                                                    </div>
-                                                    <div class="form-group col-6">
-                                                        <label class="form-label">End Date <span class="req">*</span></label>
-                                                        <input id="evt-end-date" class="form-control" type="date" oninput="updateBreakdownDuration()"/>
-                                                    </div>
-                                                    <div class="form-group col-6">
-                                                        <label class="form-label">End Time <span class="req">*</span></label>
-                                                        <input id="evt-end-time" class="form-control" type="time" oninput="updateBreakdownDuration()"/>
-                                                    </div>
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label class="form-label" for="description">Description <span class="text-danger">*</span></label>
+                                                {{-- <textarea name="description" class="form-control summernote required-field" placeholder="Description"></textarea> --}}
+
+                                                <textarea
+                                                    class="form-control description"
+                                                    name="description"
+                                                    hidden
+                                                ></textarea>
+
+                                                <div class="editor" style="height:250px;">
+                                                     <p>Add a Description ...</p>
                                                 </div>
                                             </div>
-                                            <div class="dates-divider"></div>
-                                            <div class="dates-right">
-                                                <div class="row g-2">
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Registration Deadline</label>
-                                                        <input type="date" class="form-control"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="right_box">
+                                        <div class="row">
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label class="form-label" for="session_format">Session Format <span class="text-danger">*</span></label>
+                                                <div class="radio_box">
+                                                    <label>
+                                                        <input type="radio" name="session_format" value="online" checked/>
+                                                        <span>Online</span>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" name="session_format"  value="in_person"/>
+                                                        <span>In Person</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 form-group mb-3" id="online_part">
+                                                <label class="form-label" for="venue"> Session Link</label>
+                                                <input type="text" class="form-control" placeholder="Session Link" name="venue_session_link" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-12 form-group mb-3" id="in_person_part" style="display: none;">
+                                                <div class="row">
+                                                    <div class="col-md-3 form-group">
+                                                        <label class="form-label" for="venue_address">Venue Address</label>
+                                                        <input type="text" class="form-control" placeholder="Venue Address" name="venue_address" autocomplete="off">
                                                     </div>
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Deadline Time</label>
-                                                        <input type="time" class="form-control"/>
+                                                    <div class="col-md-3 form-group">
+                                                        <label class="form-label" for="venue_city">City</label>
+                                                        <input type="text" class="form-control" placeholder="City" name="venue_city" autocomplete="off">
                                                     </div>
-                                                    <div class="form-group col-12">
-                                                        <label>Timezone</label>
-                                                        <select class="form-control">
-                                                            <option>UTC (GMT+0)</option>
-                                                            <option>EST (GMT-5)</option>
-                                                            <option>PST (GMT-8)</option>
-                                                            <option>IST (GMT+5:30)</option>
-                                                            <option>CET (GMT+1)</option>
+                                                    <div class="col-md-3 form-group">
+                                                        <label class="form-label" for="venue_post_code">Post Code</label>
+                                                        <input type="text" class="form-control" placeholder="Post Code" name="venue_post_code" autocomplete="off">
+                                                    </div>
+                                                    <div class="col-md-3 form-group">
+                                                        <label class="form-label" for="venue_country">Country</label>
+                                                        <select name="venue_country" class="form-control" id="">
+                                                            <option value="" selected disabled>Select one</option>
+                                                            @foreach($countries as $country)
+                                                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                                            @endforeach
                                                         </select>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <!-- In-person layout -->
-                                    <div id="dates-inperson" class="dates-panel" style="display:none;">
-                                        <div class="dates-inperson-inner active">
-                                            <div class="row g-2">
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Start Date <span class="req">*</span></label>
-                                                    <input id="evt-start-date-ip" type="date" class="form-control" oninput="updateBreakdownDuration()"/>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="start_date">Start Date <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control start_date" name="start_date" value="" placeholder="Start Date" autocomplete="off" readonly="readonly">
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="start_time">Start Time <span class="text-danger">*</span></label>
+                                                <select name="start_time" class="form-control">
+                                                    <option value="" selected disabled>Select time</option>
+                                                    @for ($h = 0; $h < 24; $h++)
+                                                        @for ($m = 0; $m < 60; $m += 30)
+                                                            @php
+                                                                $time = sprintf('%02d:%02d', $h, $m);
+                                                            @endphp
+                                                            <option value="{{ $time }}">{{ $time }}</option>
+                                                        @endfor
+                                                    @endfor
+                                                </select>
+
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="end_date">End Date <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control end_date" name="end_date" value="" placeholder="End Date" autocomplete="off" readonly="readonly">
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="end_time">End Time <span class="text-danger">*</span></label>
+                                                <select name="end_time" class="form-control" id="">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    @for ($h = 0; $h < 24; $h++)
+                                                        @for ($m = 0; $m < 60; $m += 30)
+                                                            @php
+                                                                $time = sprintf('%02d:%02d', $h, $m);
+                                                            @endphp
+                                                            <option value="{{ $time }}">{{ $time }}</option>
+                                                        @endfor
+                                                    @endfor
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="reg_deadline">Registration Deadline</label>
+                                                <input type="text" class="form-control reg_deadline" name="registration_deadline"  placeholder="Registration Deadline" autocomplete="off" readonly="readonly">
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="reg_deadline_time">Time</label>
+                                                <select name="registration_deadline_time" class="form-control">
+                                                    <option value="" selected disabled>Select one</option>
+                                                    @for ($h = 0; $h < 24; $h++)
+                                                        @for ($m = 0; $m < 60; $m += 30)
+                                                            @php
+                                                                $time = sprintf('%02d:%02d', $h, $m);
+                                                            @endphp
+                                                            <option value="{{ $time }}">{{ $time }}</option>
+                                                        @endfor
+                                                    @endfor
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="level">Level</label>
+                                                <select name="level" class="form-control">
+                                                    <option selected disabled>Select one</option>
+                                                    <option value="beginner">Beginner</option>
+                                                    <option value="intermediate">Intermediate</option>
+                                                    <option value="advanced">Advanced</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="form-label" for="language">Language</label>
+                                                <input type="text" class="form-control language" id="language" placeholder="Add More Language" name="language" data-role="tagsinput">
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="capacity">Participant Capacity</label>
+                                                <input type="number" name="capacity" class="form-control" step="1" placeholder="Participant Capacity">
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="max_reservation">Reg. Limit</label>
+                                                <input type="number" class="form-control" placeholder="Limit" name="max_reservation" step="1" autocomplete="off">
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="certificate_completion">Certificate of Completion</label>
+                                                <div class="radio_box">
+                                                    <label>
+                                                        <input type="radio" name="certificate_completion" value="1"/>
+                                                        <span>Yes</span>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" name="certificate_completion" value="0"/>
+                                                        <span>No</span>
+                                                    </label>
                                                 </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Start Time <span class="req">*</span></label>
-                                                    <input id="evt-start-time-ip" type="time" class="form-control" oninput="updateBreakdownDuration()"/>
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="certificate_participation">Certificate of Participation</label>
+                                                <div class="radio_box">
+                                                    <label>
+                                                        <input type="radio" name="certificate_participation" value="1"/>
+                                                        <span>Yes</span>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" name="certificate_participation" value="0"/>
+                                                        <span>No</span>
+                                                    </label>
                                                 </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">End Date <span class="req">*</span></label>
-                                                    <input id="evt-end-date-ip" type="date" class="form-control" oninput="updateBreakdownDuration()"/>
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="host_type">Host Type</label>
+                                                <div class="radio_box">
+                                                    <label>
+                                                        <input type="radio" class="host_type_select" name="host_type" value="member" checked/>
+                                                        <span>Member</span>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" class="host_type_select" name="host_type" value="company"/>
+                                                        <span>Company</span>
+                                                    </label>
                                                 </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">End Time <span class="req">*</span></label>
-                                                    <input id="evt-end-time-ip" type="time" class="form-control" oninput="updateBreakdownDuration()"/>
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="host">Manage Host</label>
+                                                <div class="host_search mt-3">
+                                                    <input type="text" id="typeahead" class="form-control" placeholder="Search one" autocomplete="off">
+                                                    <i class="fi fi-rr-search"></i>
+                                                    <input type="hidden" name="host_member_id" id="host_member_id" value="{{ old('host_member_id') }}">
+                                                    <input type="hidden" name="host_company_id" id="host_company_id" value="{{ old('host_company_id') }}">
                                                 </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Registration Deadline</label>
-                                                    <input type="date" class="form-control"/>
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="form-label" for="audience">Audience</label>
+                                                <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
+                                                    <option value="1">Student</option>
+                                                    <option value="2">PhD Applicant</option>
+                                                    <option value="3">PhD Candidate</option>
+                                                    <option value="4">Post Doctoral Researcher</option>
+                                                    <option value="5">Academic Faculty</option>
+                                                    <option value="6">Research Professional</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="form-label" for="aud_country">Audience Country</label>
+                                                <select class="form-control select2-multiple" name="aud_country[]" multiple="multiple">
+                                                    <option value="1">Bangladesh</option>
+                                                    <option value="2">United Kingdom</option>
+                                                    <option value="3">Finland</option>
+                                                    <option value="4">Spain</option>
+                                                    <option value="5">Germany</option>
+                                                    <option value="6">Switzerland</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 form-group">
+                                                <label class="form-label" for="admission_type">Admission Type</label>
+                                                <div class="radio_box">
+                                                    <label>
+                                                        <input type="radio" name="admission_type" value="free" checked/>
+                                                        <span>Free</span>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" name="admission_type" value="paid"/>
+                                                        <span>Paid</span>
+                                                    </label>
                                                 </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Deadline Time</label>
-                                                    <input type="time" class="form-control"/>
+                                            </div>
+                                            <div class="col-md-6 form-group" id="paid_part">
+                                                <div class="row">
+                                                    <div class="col-md-6 form-group">
+                                                        <label class="form-label" for="admission_currency">Currency</label>
+                                                        <select name="admission_currency" class="form-control" id="">
+                                                            <option selected disabled>Select one</option>
+                                                            <option value="$">$</option>
+                                                            <option value="£">£</option>
+                                                            <option value="€">€</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6 form-group">
+                                                        <label class="form-label" for="admission_amount">Amount</label>
+                                                        <input type="number" min="0" class="form-control" placeholder="Amount" name="admission_amount" autocomplete="off">
+                                                    </div>
                                                 </div>
-                                                <div class="form-group col-12">
-                                                    <label class="form-label">Timezone</label>
-                                                    <select class="form-control">
-                                                        <option>UTC (GMT+0)</option>
-                                                        <option>EST (GMT-5)</option>
-                                                        <option>PST (GMT-8)</option>
-                                                        <option>IST (GMT+5:30)</option>
-                                                        <option>CET (GMT+1)</option>
-                                                    </select>
+                                            </div>
+                                            <div class="col-md-3 form-group mb-3">
+                                                <label class="form-label" for="featured_status">Featured Event</label>
+                                                <div class="radio_box">
+                                                    <label>
+                                                        <input type="radio" name="featured_status" value="1"/>
+                                                        <span>Yes</span>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" name="featured_status" value="0"/>
+                                                        <span>No</span>
+                                                    </label>
                                                 </div>
                                             </div>
                                         </div>
@@ -2209,743 +606,123 @@ textarea {
                                 </div>
                             </div>
                         </div>
-                        <!-- Audience & Access -->
-                        <div class="card">
-                            <div class="sec-label">Audience &amp; Access</div>
-                            <div class="row g-3">
-                                <div class="col-md-4">
-                                <div class="field-group">
-                                    <label>Level</label>
-                                    <select>
-                                        <option value="">Select level</option>
-                                        <option>Beginner</option>
-                                        <option>Intermediate</option>
-                                        <option>Advanced</option>
-                                        <option>All Levels</option>
-                                    </select>
-                                </div>
-                                </div>
-                                <div class="col-md-4">
-                                <div class="field-group">
-                                    <label>Audience</label>
-                                    <select>
-                                        <option value="">Select audience</option>
-                                        <option>Members Only</option>
-                                        <option>Public</option>
-                                        <option>Invitees</option>
-                                    </select>
-                                </div>
-                                </div>
-                                <div class="col-md-4">
-                                <div class="field-group">
-                                    <label>Audience Country</label>
-                                    <select>
-                                        <option value="">All Countries</option>
-                                        <option>United States</option>
-                                        <option>United Kingdom</option>
-                                        <option>India</option>
-                                    </select>
-                                </div>
-                                </div>
-                            </div>
-                            <div class="row g-3 mt-1">
-                                <div class="col-md-4">
-                                <div class="field-group">
-                                    <label>Language</label>
-                                    <div class="tag-input-wrap" id="p1-lang">
-                                        <div class="tag">English <span class="tag-x" onclick="this.closest('.tag').remove()">×</span></div>
-                                        <input class="tag-input" placeholder="Add language…" onkeydown="addTag(event,'p1-lang')"/>
-                                    </div>
-                                </div>
-                                </div>
-                                <div class="col-md-4">
-                                <div class="field-group">
-                                    <label>Participant Capacity</label>
-                                    <input type="number" placeholder="e.g. 200"/>
-                                    <div class="capacity-hint">Leave blank for unlimited</div>
-                                </div>
-                                </div>
-                                <div class="col-md-4">
-                                <div class="field-group">
-                                    <label>Registration Limit</label>
-                                    <input type="number" placeholder="e.g. 150"/>
-                                    <div class="capacity-hint">Max registrations allowed per member</div>
-                                </div>
-                                </div>
-                            </div>
-                            <div class="row g-3 mt-1">
-                                <div class="col-md-6">
-                                <div class="field-group">
-                                    <label>Admission Type <span class="req">*</span></label>
-                                    <div class="radio-group">
-                                        <label class="radio-card">
-                                            <input type="radio" name="adm" value="free" checked/>
-                                            <div class="radio-dot"></div>
-                                            Free
-                                        </label>
-                                        <label class="radio-card">
-                                            <input type="radio" name="adm" value="paid"/>
-                                            <div class="radio-dot"></div>
-                                            Paid
-                                        </label>
-                                    </div>
-                                </div>
-                                </div>
-                                <div class="col-md-6" id="p1-price" style="display:none;">
-                                <div class="field-group">
-                                    <label>Ticket Price <span class="req">*</span></label>
-                                    <input type="number" placeholder="0.00" min="0" step="0.01"/>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Host & Certificates -->
-                        <div class="card">
-                            <div class="sec-label">Host &amp; Certificates</div>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                <div class="field-group">
-                                    <label>Host Type <span class="req">*</span></label>
-                                    <div class="radio-group">
-                                        <label class="radio-card">
-                                            <input type="radio" name="htype" value="member" checked/>
-                                            <div class="radio-dot"></div>
-                                            Member
-                                        </label>
-                                        <label class="radio-card">
-                                            <input type="radio" name="htype" value="company"/>
-                                            <div class="radio-dot"></div>
-                                            Company
-                                        </label>
-                                    </div>
-                                </div>
-                                </div>
-                                <div class="col-md-6">
-                                <div class="field-group">
-                                    <label>Manage Host</label>
-                                    <div class="search-wrap">
-                                        <input type="text" placeholder="Search host by name…"/>
-                                        <span class="search-icon"><i class="fi fi-rr-search d-flex"></i></span>
-                                    </div>
-                                </div>
-                                </div>
-                            </div>
-                            <div class="row g-3 mt-1">
-                                <div class="col-md-6">
-                                <div class="field-group">
-                                    <label>Certificate of Completion</label>
-                                    <div class="check-group">
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> Yes</label>
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> No</label>
-                                    </div>
-                                </div>
-                                </div>
-                                <div class="col-md-6">
-                                <div class="field-group">
-                                    <label>Certificate of Participation</label>
-                                    <div class="check-group">
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> Yes</label>
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> No</label>
-                                    </div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Visibility & Tags -->
-                        <div class="card">
-                            <div class="sec-label">Visibility &amp; Tags</div>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                <div class="field-group">
-                                    <label>Event Category</label>
-                                    <select>
-                                        <option value="">Select category</option>
-                                        <option>Event</option>
-                                        <option>Conference</option>
-                                        <option>Workshop</option>
-                                        <option>Course</option>
-                                        <option>ResearchCon Student</option>
-                                        <option>ResearchCon Academic</option>
-                                    </select>
-                                </div>
-                                </div>
-                                <div class="col-md-6">
-                                <div class="field-group">
-                                    <label>Featured Event</label>
-                                    <div class="check-group">
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> Yes — promote on homepage</label>
-                                    </div>
-                                </div>
-                                </div>
-                            </div>
-                            <div class="field-group mt-3">
-                                <label>Tags <span class="hint">Press Enter to add</span></label>
-                                <div class="tag-input-wrap" id="p1-tags">
-                                <input class="tag-input" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTag(event,'p1-tags')"/>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="action-bar">
-                            <button class="btn btn-ghost">Cancel</button>
-                            <button class="btn btn-outline">Save as Draft</button>
-                            <button class="btn btn-primary" onclick="goToPage(2)">
-                            Continue to Speakers &amp; Content
-                            <i class="fi fi-rr-arrow-right d-flex"></i>
-                            </button>
-                        </div>
+                    </div>
+                    <div class="col-md-12 text-end mt-4">
+                        <a type="button" class="btn gen_btn_cl">Cancel</a>
+                        <button class="btn gen_btn next_btn" type="button">Next</button>
                     </div>
                 </div>
-                <!-- ══════════════════════════════════════
-                PAGE 2 — Speakers & Content
-                ══════════════════════════════════════ -->
-                <div id="page2" class="page">
-                    <div class="page-container">
-                        <div class="form-topbar">
-                            <div class="form-topbar-left">
-                                <div class="form-topbar-icon">
-                                <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
-                                </div>
-                                <div>
-                                <div class="form-topbar-title">Create Event</div>
-                                <div class="form-topbar-sub">Step 3 of 4 — Speakers &amp; Content</div>
-                                </div>
-                            </div>
-                            <div class="step-trail">
-                                <div class="step-node done">
-                                <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Session Details</div>
-                                    <div class="step-node-status">Completed</div>
-                                </div>
-                                </div>
-                                <div class="step-node active">
-                                <div class="step-bubble">3</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Speakers &amp; Content</div>
-                                    <div class="step-node-status">In progress</div>
-                                </div>
-                                </div>
-                                <div class="step-node">
-                                <div class="step-bubble">4</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Review &amp; Publish</div>
-                                    <div class="step-node-status">Not started</div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- What You'll Learn -->
-                        <div class="accordion">
-                            <div class="acc-header open" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-graduation-cap d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">What you'll learn</div>
-                                    <div class="acc-sub">Add key takeaways — attendees can see these before registering</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body open">
-                                <div id="learn-list"></div>
-                                <button class="add-btn" onclick="addLearnItem()"><i class="fi fi-rr-plus d-flex"></i>Add Learning Outcome</button>
-                            </div>
-                        </div>
-                        <!-- Skills You'll Gain -->
-                        <div class="accordion">
-                            <div class="acc-header open" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-star d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Skills you'll gain</div>
-                                    <div class="acc-sub">Tag the skills attendees will develop at this event</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body open">
-                                <label class="d-block mb-2">Skills <span class="hint">Press Enter to add each skill</span></label>
-                                <div class="tag-input-wrap" id="skills-wrap">
-                                <input class="tag-input" placeholder="e.g. Leadership, Data Analysis, Public Speaking…" onkeydown="addTag(event,'skills-wrap')"/>
-                                </div>
-                                <div class="capacity-hint mt-2">You can add multiple skills. Press Enter after each one.</div>
-                            </div>
-                        </div>
-                        <!-- Requirements -->
-                        <div class="accordion">
-                            <div class="acc-header" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-document d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Requirements</div>
-                                    <div class="acc-sub">What should attendees know or bring before joining?</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body">
-                                <div id="req-list"></div>
-                                <button class="add-btn" onclick="addReqItem()"><i class="fi fi-rr-plus d-flex"></i>Add Requirement</button>
-                            </div>
-                        </div>
-                        <!-- Session Breakdown -->
-                        <div class="accordion">
-                            <div class="acc-header" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-clock d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Session Breakdown</div>
-                                    <div class="acc-sub">Give attendees a clear agenda with topics and time slots</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body">
-                                <!-- Duration bar -->
-                                <div class="breakdown-bar">
-                                <div class="breakdown-bar-label">
-                                    <i class="fi fi-rr-clock d-flex" style="font-size:13px;"></i>
-                                    Event Window
-                                </div>
-                                <div class="breakdown-bar-body">
-                                    <div class="breakdown-bar-part">
-                                        <span class="breakdown-bar-part-label">Start</span>
-                                        <span id="bd-start-val" class="breakdown-bar-part-val">—</span>
-                                    </div>
-                                    <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow"></i>
-                                    <div class="breakdown-bar-part">
-                                        <span class="breakdown-bar-part-label">End</span>
-                                        <span id="bd-end-val" class="breakdown-bar-part-val">—</span>
-                                    </div>
-                                    <span id="bd-duration-pill" class="breakdown-duration-pill"></span>
-                                </div>
-                                <div class="breakdown-bar-hint">Set from Session Details</div>
-                                </div>
-                                <div id="breakdown-list"></div>
-                                <button class="add-btn" onclick="addBreakdownItem()"><i class="fi fi-rr-plus d-flex"></i>Add Session Segment</button>
-                            </div>
-                        </div>
-                        <!-- Session Speakers -->
-                        <div class="accordion">
-                            <div class="acc-header" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-users d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Session Speakers</div>
-                                    <div class="acc-sub">Introduce the speakers to boost credibility and attendance</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body">
-                                <div id="speakers-list"></div>
-                                <button class="add-btn" onclick="addSpeaker()"><i class="fi fi-rr-plus d-flex"></i>Add Speaker</button>
-                            </div>
-                        </div>
-                        <div class="action-bar">
-                            <button class="btn btn-ghost" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                            <button class="btn btn-outline">Save as Draft</button>
-                            <button class="btn btn-primary" onclick="goToPage(3)">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
+                <div class="col-md-12 step_2">
+                    <div class="row step_2_title">
+                        <div class="col-md-12">
+                            <h6 class="page_title">
+                                <i class="fi fi-rr-calendar-image"></i>
+                                <span id="title_text"></span>
+                            </h6>
                         </div>
                     </div>
-                </div>
-                <!-- ══════════════════════════════════════
-                PAGE 3 — Review & Publish
-                ══════════════════════════════════════ -->
-                <div id="page3" class="page">
-                    <div class="page-container">
-                        <div class="form-topbar">
-                            <div class="form-topbar-left">
-                                <div class="form-topbar-icon">
-                                <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
-                                </div>
-                                <div>
-                                <div class="form-topbar-title">Create Event</div>
-                                <div class="form-topbar-sub">Step 4 of 4 — Review &amp; Publish</div>
-                                </div>
+                    <div class="white_box">
+                        <div class="row mt-2">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-e-learning"></i>
+                                    What you'll learn
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
                             </div>
-                            <div class="step-trail">
-                                <div class="step-node done">
-                                <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Speakers &amp; Content</div>
-                                    <div class="step-node-status">Completed</div>
-                                </div>
-                                </div>
-                                <div class="step-node active">
-                                <div class="step-bubble">4</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Review &amp; Publish</div>
-                                    <div class="step-node-status">In progress</div>
-                                </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_more_learn_div mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Learning">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
                                 </div>
                             </div>
                         </div>
-                        <!-- Almost ready notice -->
-                        <div class="almost-ready-notice" id="almost-ready-notice">
-                            <div class="almost-ready-stripe">
-                                <i class="fi fi-rr-info d-flex" style="font-size:22px;color:#c0392b;"></i>
-                            </div>
-                            <div class="almost-ready-body">
-                                <div>
-                                <div class="almost-ready-title">Almost ready to publish!</div>
-                                <div class="almost-ready-desc">Session Breakdown is optional but helps attendees know what to expect. You can publish now or go back to complete it.</div>
-                                </div>
-                                <button class="btn-pill-accent" onclick="goToPage(2)">
-                                <i class="fi fi-rr-arrow-left d-flex"></i>
-                                Complete Session Breakdown
-                                </button>
-                            </div>
-                            <div class="almost-ready-dismiss">
-                                <button class="btn-dismiss" onclick="document.getElementById('almost-ready-notice').style.display='none'">
-                                <i class="fi fi-rr-cross d-flex"></i>
-                                </button>
+                        <div class="row" id="append_learn"></div>
+                        <div class="row">
+                            <div class="col-md-12 mt-4">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-skill-alt"></i>
+                                    Skills you'll gain
+                                </h6>
+                                <span class="light_text d-block mb-3">You can add multiple</span>
+                                <input type="text" class="form-control skills"  placeholder="Add Skills" name="skills" data-role="tagsinput">
                             </div>
                         </div>
-                        <div class="row g-4 align-items-start">
-                            <!-- LEFT COLUMN -->
-                            <div class="col-lg-8">
-                                <!-- Basic Information -->
-                                <div class="card">
-                                <div class="review-section-header">
-                                    <div class="review-section-title"><i class="fi fi-rr-info d-flex"></i>Basic Information</div>
-                                    <button class="btn-pill-primary" onclick="goToPage(1)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
-                                </div>
-                                <div class="review-banner-placeholder">
-                                    <i class="fi fi-rr-picture d-flex"></i>
-                                    <span class="text-muted-sm">Event Banner</span>
-                                </div>
-                                <div class="fw-bold fs-5 mb-2">The Future of AI in Enterprise: Strategies for 2025</div>
-                                <div class="text-muted-sm lh-base mb-3">An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of AI in modern business.</div>
-                                <div class="review-divider"></div>
-                                <div class="row g-3 mb-3">
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Category</div>
-                                        <div class="review-meta-val">Conference</div>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Level</div>
-                                        <div class="review-meta-val">Intermediate</div>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Admission</div>
-                                        <span class="chip chip-green mt-1 d-inline-block">Free</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Featured</div>
-                                        <span class="chip-tag mt-1 d-inline-block">Yes</span>
-                                    </div>
-                                </div>
-                                <div class="review-divider"></div>
-                                <div class="review-meta-key mb-2">Tags</div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="chip-tag">Artificial Intelligence</span>
-                                    <span class="chip-tag">Enterprise</span>
-                                    <span class="chip-tag">Strategy</span>
-                                    <span class="chip-tag">Leadership</span>
-                                    <span class="chip-tag">Digital Transformation</span>
-                                </div>
-                                </div>
-                                <!-- Session Details -->
-                                <div class="card">
-                                <div class="review-section-header">
-                                    <div class="review-section-title"><i class="fi fi-rr-calendar d-flex"></i>Session Details</div>
-                                    <button class="btn-pill-primary" onclick="goToPage(1)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
-                                </div>
-                                <div class="row g-3 mb-3">
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Format</div>
-                                        <span class="chip-tag mt-1 d-inline-block">🌐 Online</span>
-                                    </div>
-                                    <div class="col">
-                                        <div class="review-meta-key">Session Link</div>
-                                        <div class="review-meta-val-link">https://meet.example.com/ai-enterprise-2025</div>
-                                    </div>
-                                </div>
-                                <div class="review-divider"></div>
-                                <div class="row g-3 mb-3">
-                                    <div class="col-6 col-md-3">
-                                        <div class="review-meta-key">Start Date</div>
-                                        <div class="review-meta-val-lg">15 Aug 2025</div>
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <div class="review-meta-key">Start Time</div>
-                                        <div class="review-meta-val-lg">09:00 AM</div>
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <div class="review-meta-key">End Date</div>
-                                        <div class="review-meta-val-lg">15 Aug 2025</div>
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <div class="review-meta-key">End Time</div>
-                                        <div class="review-meta-val-lg">05:00 PM</div>
-                                    </div>
-                                </div>
-                                <div class="review-divider"></div>
-                                <div class="row g-3 mb-3">
-                                    <div class="col-md-4">
-                                        <div class="review-meta-key">Reg. Deadline</div>
-                                        <div class="review-meta-val-lg">10 Aug 2025 · 11:59 PM</div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="review-meta-key">Timezone</div>
-                                        <div class="review-meta-val-lg">IST (GMT+5:30)</div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="review-meta-key">Language</div>
-                                        <div class="d-flex gap-2 mt-1"><span class="chip-tag-sm">English</span><span class="chip-tag-sm">Hindi</span></div>
-                                    </div>
-                                </div>
-                                <div class="review-divider"></div>
-                                <div class="row g-3">
-                                    <div class="col-md-4">
-                                        <div class="review-meta-key">Audience</div>
-                                        <div class="review-meta-val">Members Only</div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="review-meta-key">Country</div>
-                                        <div class="review-meta-val">All Countries</div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="review-meta-key">Capacity</div>
-                                        <div class="review-meta-val">500 participants · 400 limit</div>
-                                    </div>
-                                </div>
-                                </div>
-                                <!-- Host & Certificates -->
-                                <div class="card">
-                                <div class="review-section-header">
-                                    <div class="review-section-title"><i class="fi fi-rr-user d-flex"></i>Host &amp; Certificates</div>
-                                    <button class="btn-pill-primary" onclick="goToPage(1)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
-                                </div>
-                                <div class="row g-3">
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Host Type</div>
-                                        <div class="review-meta-val">Member</div>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Managed By</div>
-                                        <div class="review-meta-val">Dr. Ananya Krishnan</div>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Cert. Completion</div>
-                                        <span class="chip chip-green mt-1 d-inline-block">Yes</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="review-meta-key">Cert. Participation</div>
-                                        <span class="chip chip-green mt-1 d-inline-block">Yes</span>
-                                    </div>
-                                </div>
-                                </div>
-                                <!-- What You'll Learn + Skills + Requirements -->
-                                <div class="card">
-                                <div class="review-section-header">
-                                    <div class="review-section-title"><i class="fi fi-rr-graduation-cap d-flex"></i>What You'll Learn</div>
-                                    <button class="btn-pill-primary" onclick="goToPage(2)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
-                                </div>
-                                <div class="d-flex flex-column gap-3 mb-3">
-                                    <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Understand how enterprise AI strategies differ from academic or startup contexts</div>
-                                    <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Evaluate leading AI tools and frameworks for large-scale deployment</div>
-                                    <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Build a roadmap for responsible AI integration within your organisation</div>
-                                    <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Identify common failure points and mitigation strategies in AI rollouts</div>
-                                </div>
-                                <div class="review-divider"></div>
-                                <div class="review-meta-key mb-2">Skills You'll Gain</div>
-                                <div class="d-flex flex-wrap gap-2 mb-3">
-                                    <span class="chip-tag">AI Strategy</span>
-                                    <span class="chip-tag">Change Management</span>
-                                    <span class="chip-tag">Data Governance</span>
-                                    <span class="chip-tag">ML Ops</span>
-                                    <span class="chip-tag">Stakeholder Communication</span>
-                                </div>
-                                <div class="review-divider"></div>
-                                <div class="review-meta-key mb-2">Requirements</div>
-                                <div class="d-flex flex-column gap-2">
-                                    <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>Basic familiarity with technology concepts or business operations</div>
-                                    <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>Laptop or desktop device for interactive sessions</div>
-                                </div>
-                                </div>
-                                <!-- Session Breakdown -->
-                                <div class="card">
-                                <div class="review-section-header">
-                                    <div class="review-section-title"><i class="fi fi-rr-clock d-flex"></i>Session Breakdown</div>
-                                    <button class="btn-pill-primary" onclick="goToPage(2)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
-                                </div>
-                                <div class="review-agenda-item">
-                                    <div class="review-agenda-time">09:00–09:30</div>
-                                    <div>
-                                        <div class="review-agenda-title">Opening Keynote</div>
-                                        <div class="review-agenda-desc">Welcome address and vision for the day by the event host.</div>
-                                    </div>
-                                </div>
-                                <div class="review-agenda-item">
-                                    <div class="review-agenda-time">09:30–11:00</div>
-                                    <div>
-                                        <div class="review-agenda-title">Panel: AI Adoption Journeys</div>
-                                        <div class="review-agenda-desc">Three enterprise leaders share their first-hand deployment experiences.</div>
-                                    </div>
-                                </div>
-                                <div class="review-agenda-item">
-                                    <div class="review-agenda-time">11:15–13:00</div>
-                                    <div>
-                                        <div class="review-agenda-title">Workshop: Building Your AI Roadmap</div>
-                                        <div class="review-agenda-desc">Hands-on group exercise with facilitated breakout rooms.</div>
-                                    </div>
-                                </div>
-                                <div class="review-agenda-item">
-                                    <div class="review-agenda-time">14:00–17:00</div>
-                                    <div>
-                                        <div class="review-agenda-title">Deep-Dive Tracks + Q&amp;A + Closing</div>
-                                        <div class="review-agenda-desc">Parallel sessions on Data Governance, MLOps, and Responsible AI.</div>
-                                    </div>
-                                </div>
-                                </div>
-                                <!-- Speakers -->
-                                <div class="card">
-                                <div class="review-section-header">
-                                    <div class="review-section-title"><i class="fi fi-rr-users d-flex"></i>Session Speakers</div>
-                                    <button class="btn-pill-primary" onclick="goToPage(2)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
-                                </div>
-                                <div class="review-speaker-row">
-                                    <div class="speaker-avatar-initials avatar-indigo">AK</div>
-                                    <div>
-                                        <div class="review-speaker-name">Dr. Ananya Krishnan</div>
-                                        <div class="review-speaker-role">Chief AI Officer · TechVision Global</div>
-                                        <div class="d-flex gap-2 mt-2"><span class="chip-tag-sm">LinkedIn</span><span class="chip-tag-sm">Twitter</span></div>
-                                    </div>
-                                </div>
-                                <div class="review-speaker-row">
-                                    <div class="speaker-avatar-initials avatar-green">MR</div>
-                                    <div>
-                                        <div class="review-speaker-name">Marcus Reynolds</div>
-                                        <div class="review-speaker-role">VP Engineering · Nexora Inc.</div>
-                                        <div class="d-flex gap-2 mt-2"><span class="chip-tag-sm">LinkedIn</span></div>
-                                    </div>
-                                </div>
-                                <div class="review-speaker-row">
-                                    <div class="speaker-avatar-initials avatar-amber">SP</div>
-                                    <div>
-                                        <div class="review-speaker-name">Shreya Patel</div>
-                                        <div class="review-speaker-role">Research Lead · DeepMind</div>
-                                        <div class="d-flex gap-2 mt-2"><span class="chip-tag-sm">LinkedIn</span><span class="chip-tag-sm">Website</span></div>
-                                    </div>
-                                </div>
-                                </div>
-                                <div class="review-action-bar">
-                                <button class="btn btn-ghost" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                                <div class="d-flex gap-3">
-                                    <button class="btn btn-outline">Save as Draft</button>
-                                    <button class="btn btn-success" onclick="document.getElementById('pub-modal').classList.add('active')">
-                                    <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
-                                    </button>
-                                </div>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-clip-file"></i>
+                                    Requirements
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_requirement_btn mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Requirement">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
                                 </div>
                             </div>
-                            <!-- /col-lg-8 -->
-                            <!-- SIDEBAR -->
-                            <div class="col-lg-4">
-                                <div class="sticky-top" style="top:24px;">
-                                <!-- Publish panel -->
-                                <div class="publish-panel">
-                                    <div class="publish-panel-title">Ready to go live?</div>
-                                    <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
-                                    <button class="btn btn-white w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.add('active')">
-                                    <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
-                                    </button>
-                                    <button class="btn-ghost-white w-100">Save as Draft</button>
-                                </div>
-                                <!-- Completion -->
-                                <div class="sidebar-panel">
-                                    <div class="sidebar-panel-title">Completion Status</div>
-                                    <div class="d-flex flex-column align-items-center mb-3 gap-2">
-                                        <div class="completion-ring">
-                                            <svg width="80" height="80" viewBox="0 0 80 80">
-                                            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--border)" stroke-width="6"/>
-                                            <circle id="prog-ring" cx="40" cy="40" r="35" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="219.9"/>
-                                            </svg>
-                                            <div class="completion-ring-inner">
-                                            <span class="completion-pct">90%</span>
-                                            <span class="completion-label">complete</span>
-                                            </div>
-                                        </div>
-                                        <span class="completion-count">9 of 10 sections filled</span>
-                                    </div>
-                                    <div class="d-flex flex-column gap-2">
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Title &amp; Summary
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Description
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Date &amp; Time
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Session Format
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Host Information
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Audience &amp; Access
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Learning Outcomes
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Speakers Added
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Banner Uploaded
-                                        </div>
-                                        <div class="completion-item text-warning">
-                                            <div class="completion-icon completion-icon-warn"><i class="fi fi-rr-info d-flex"></i></div>
-                                            Session Breakdown
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Snapshot -->
-                                <div class="sidebar-panel">
-                                    <div class="sidebar-panel-title">Event Snapshot</div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">15 Aug 2025</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Duration</span><span class="snapshot-val">8 hours</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Format</span><span class="snapshot-val snapshot-val-primary">Online</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Admission</span><span class="snapshot-val snapshot-val-success">Free</span></div>
-                                    <div class="review-divider"></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">500</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">400</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">3</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Certificates</span><span class="snapshot-val snapshot-val-success">Both</span></div>
-                                    <div class="review-divider"></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">10 Aug 2025</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Timezone</span><span class="snapshot-val">IST</span></div>
-                                </div>
+                        </div>
+                        <!-- Requirements Input Area -->
+                        <div class="row" id="append_requirement"></div>
+
+                        <!-- Saved Requirement List -->
+                        
+                        <div class="col-md-12 mt-3">
+                            <div class="list_item requirement"></div>
+                        </div>
+                        
+                        <!-- Hidden inputs (must be inside form) -->
+                        <div id="requirement_hidden_inputs"></div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-time-fast"></i>
+                                    Session Breakdown
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_more_session_div mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Session">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row" id="append_session"></div>
+                        <div class="row mt-4">
+                            <div class="col-md-11">
+                                <h6 class="white_box_title mb-0">
+                                    <i class="fi fi-rr-speaker"></i>
+                                    Session Speaker
+                                </h6>
+                                <span class="light_text d-block mb-1">You can add multiple, Click on "Plus" button to add.</span>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <div class="action_btn add_speaker_btn mx-auto">
+                                    <a href="javascript:void(0)" class="" data-tooltip="Add Speaker">
+                                        <i class="fi fi-rr-plus"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="append_speaker"></div>
+
+                        <div class="col-md-12 mt-3">
+                            <div class="list_item speaker_list"></div>
                         </div>
                     </div>
-                </div>
-                <!-- Publish Modal -->
-                <div id="pub-modal" class="pub-modal-overlay">
-                    <div class="pub-modal">
-                        <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--success);"></i></div>
-                        <div class="pub-modal-title">Event Published!</div>
-                        <div class="pub-modal-desc">Your event <strong>"The Future of AI in Enterprise"</strong> is now live and visible to your selected audience.</div>
-                        <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
-                        View Event →
-                        </button>
+                    
+                    <div class="col-md-12 text-end mt-4">
+                        <button type="button" class="btn gen_btn_cl back_btn">Back</button>
+                        <button class="btn gen_btn next_btn">Save</button>
                     </div>
                 </div>
-            </div>
+           </form>
         </div>
     </div>
 </div>
@@ -2958,218 +735,693 @@ textarea {
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 
+
 <script>
-    /* ─── Navigation ─── */
-    function goToPage(n) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page' + n).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (n === 3) animateRing();
-    }
+    $(function(){
 
-    /* ─── Progress ring ─── */
-    function animateRing() {
-    const ring = document.getElementById('prog-ring');
-    if (!ring) return;
-    const c = 2 * Math.PI * 35;
-    ring.style.strokeDasharray  = c;
-    ring.style.strokeDashoffset = c;
-    requestAnimationFrame(() => {
-        ring.style.transition      = 'stroke-dashoffset 1.2s ease';
-        ring.style.strokeDashoffset = c * 0.10;
-    });
-    }
+        // Member Bloodhound
+        var memberBH = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                'first_name', 'last_name', 'email', 'membership_number'
+            ),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-member/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
 
-    /* ─── Close modal on backdrop click ─── */
-    document.addEventListener('click', e => {
-    const modal = document.getElementById('pub-modal');
-    if (modal && e.target === modal) modal.classList.remove('active');
-    });
+        // Company Bloodhound
+        var companyBH = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                'name','email'
+            ),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-company/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
 
-    /* ─── Breakdown duration banner ─── */
-    function updateBreakdownDuration() {
-    const ip = document.getElementById('dates-inperson').style.display !== 'none';
-    const sd = ip ? document.getElementById('evt-start-date-ip').value : document.getElementById('evt-start-date').value;
-    const st = ip ? document.getElementById('evt-start-time-ip').value : document.getElementById('evt-start-time').value;
-    const ed = ip ? document.getElementById('evt-end-date-ip').value   : document.getElementById('evt-end-date').value;
-    const et = ip ? document.getElementById('evt-end-time-ip').value   : document.getElementById('evt-end-time').value;
+        function initTypeahead(sourceType) {
 
-    const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
-    const fmtTime = t => {
-        if (!t) return null;
-        const [h, m] = t.split(':').map(Number);
-        return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`;
-    };
+            $('#typeahead').typeahead('destroy'); // VERY IMPORTANT
 
-    document.getElementById('bd-start-val').textContent = [fmtDate(sd), fmtTime(st)].filter(Boolean).join(', ') || '—';
-    document.getElementById('bd-end-val').textContent   = [fmtDate(ed), fmtTime(et)].filter(Boolean).join(', ') || '—';
+            let source = sourceType === 'company' ? companyBH : memberBH;
 
-    const pill = document.getElementById('bd-duration-pill');
-    if (sd && st && ed && et) {
-        const diff = new Date(`${ed}T${et}`) - new Date(`${sd}T${st}`);
-        if (diff > 0) {
-        const mins = Math.round(diff / 60000);
-        pill.textContent  = `${Math.floor(mins/60) ? Math.floor(mins/60) + 'h ' : ''}${mins%60 ? mins%60 + 'm' : ''} total`.trim();
-        pill.style.display = 'inline-block';
-        return;
+            $('#typeahead').typeahead(
+                {
+                    hint: true,
+                    highlight: true,
+                    minLength: 1
+                },
+                {
+                    name: sourceType,
+                    source: source,
+                    display: function (item) {
+                        if (sourceType === 'company') {
+                            return item.name + ' (' + item.email + ')';
+                        } else {
+                            return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+                        }
+                    },
+                    limit: 10,
+                    templates: {
+                        suggestion: function (row) {
+
+                            if (sourceType === 'company') {
+                                return `
+                                    <div class="text-left">
+                                        ${row.name}
+                                        <strong>(${row.email})</strong>
+                                    </div>
+                                `;
+                            }
+
+                            return `
+                                <div class="text-left">
+                                    ${row.first_name} ${row.last_name ?? ''}
+                                    <strong>(${row.email})</strong>
+                                </div>
+                            `;
+                        }
+                    }
+                }
+            ).on('typeahead:selected', function (event, suggestion) {
+
+                if (sourceType === 'company') {
+                    $('#host_company_id').val(suggestion.id);
+                    $('#host_member_id').val('');
+                } else {
+                    $('#host_member_id').val(suggestion.id);
+                    $('#host_company_id').val('');
+                }
+
+                $('#typeahead').val(suggestion.email);
+            });
         }
-    }
-    pill.style.display = 'none';
-    }
 
-    /* ─── Rich text editor ─── */
-    function rtFormat(cmd, val) { document.getElementById('desc-editor').focus(); document.execCommand(cmd, false, val || null); }
-    function rtFontSize(val)    { if (val) { document.getElementById('desc-editor').focus(); document.execCommand('fontSize', false, val); } }
-    function rtInsertLink() {
-    const url = prompt('Enter URL:');
-    if (url) { document.getElementById('desc-editor').focus(); document.execCommand('createLink', false, url); }
-    }
-    function clearDescPlaceholder() {
-    const el = document.getElementById('desc-editor');
-    if (!el.dataset.active) { el.innerHTML = ''; el.style.color = 'var(--text)'; el.dataset.active = '1'; }
-    }
-    function restoreDescPlaceholder() {
-    const el = document.getElementById('desc-editor');
-    if (!el.textContent.trim()) { el.innerHTML = 'Add a full description of your event…'; el.style.color = 'var(--text-placeholder)'; delete el.dataset.active; }
-    }
-    function syncDescToolbar() {
-    const sel = document.getElementById('rt-block');
-    if (sel) sel.value = { p:'p', h1:'h1', h2:'h2', h3:'h3', blockquote:'blockquote' }[(document.queryCommandValue('formatBlock') || '').toLowerCase()] || 'p';
-    }
+        $('.host_type_select').on('change', function () {
+            let type = $(this).val();
 
-    /* ─── Banner preview ─── */
-    function previewBanner(input) {
-    if (!input.files?.[0]) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        document.getElementById('banner-placeholder').style.display = 'none';
-        const img = document.getElementById('banner-preview');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        const zone = document.getElementById('banner-zone');
-        zone.style.padding = '0';
-        zone.style.border  = 'none';
-    };
-    reader.readAsDataURL(input.files[0]);
-    }
+            // clear fields
+            $('#typeahead').val('');
+            $('#host_member_id').val('');
+            $('#host_company_id').val('');
 
-    /* ─── Summary word count ─── */
-    function updateSummaryCount(el) {
-    const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
-    document.getElementById('summary-count').textContent = words + ' / 150 words';
-    }
+            initTypeahead(type);
+        });
 
-    /* ─── Accordion ─── */
-    function toggleAcc(header) {
-    header.classList.toggle('open');
-    header.nextElementSibling.classList.toggle('open');
-    }
+        $(document).ready(function () {
+            initTypeahead('member');
+        });
 
-    /* ─── Tag input ─── */
-    function addTag(e, wrapId) {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    const wrap  = document.getElementById(wrapId);
-    const input = wrap.querySelector('.tag-input');
-    const val   = input.value.trim();
-    if (!val) return;
-    const tag = document.createElement('div');
-    tag.className = 'tag';
-    tag.innerHTML = val + ' <span class="tag-x" onclick="this.closest(\'.tag\').remove()">×</span>';
-    wrap.insertBefore(tag, input);
-    input.value = '';
-    }
 
-    /* ─── Learn items ─── */
-    let learnCount = 0;
-    function addLearnItem() {
-    const div = document.createElement('div');
-    div.className = 'learn-item';
-    div.innerHTML = `
-        <i class="fi fi-rr-grip-dots-vertical learn-drag d-flex"></i>
-        <input type="text" placeholder="e.g. Understand the fundamentals of machine learning…"/>
-        <i class="fi fi-rr-cross learn-del d-flex" onclick="this.closest('.learn-item').remove()"></i>`;
-    document.getElementById('learn-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
+        // Textarea New
 
-    /* ─── Requirement items ─── */
-    function addReqItem() {
-    const div = document.createElement('div');
-    div.className = 'learn-item';
-    div.innerHTML = `
-        <i class="fi fi-rr-grip-dots-vertical learn-drag d-flex"></i>
-        <input type="text" placeholder="e.g. Basic knowledge of Python programming…"/>
-        <i class="fi fi-rr-cross learn-del d-flex" onclick="this.closest('.learn-item').remove()"></i>`;
-    document.getElementById('req-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
+        function initQuillEditors() {
 
-    /* ─── Session breakdown ─── */
-    let bdCount = 0;
-    function addBreakdownItem() {
-    bdCount++;
-    const div = document.createElement('div');
-    div.className = 'entry-card';
-    div.innerHTML = `
-        <div class="entry-card-header">
-        <span class="entry-card-title">Segment ${bdCount}</span>
-        <div class="entry-remove" onclick="this.closest('.entry-card').remove()"><i class="fi fi-rr-cross d-flex"></i></div>
-        </div>
-        <div class="row g-2 mb-3">
-        <div class="col-md-8"><div class="field-group"><label>Topic / Title</label><input type="text" placeholder="e.g. Opening Keynote"/></div></div>
-        <div class="col-md-4"><div class="field-group"><label>Duration</label><div class="time-pair"><input type="number" placeholder="HH" min="0" max="23"/><input type="number" placeholder="MM" min="0" max="59"/></div></div></div>
-        </div>
-        <div class="field-group"><label>Description <span class="hint">Optional</span></label><textarea placeholder="Brief description of what happens in this segment…" rows="2"></textarea></div>`;
-    document.getElementById('breakdown-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
+            var Font = Quill.import('formats/font');
+            Font.whitelist = [
+                'sans','serif','monospace','arial','roboto',
+                'times','courier','georgia','verdana','tahoma'
+            ];
+            Quill.register(Font, true);
 
-    /* ─── Speakers ─── */
-    let spkCount = 0;
-    function addSpeaker() {
-    spkCount++;
-    const div = document.createElement('div');
-    div.className = 'entry-card';
-    div.innerHTML = `
-        <div class="entry-card-header">
-        <span class="entry-card-title">Speaker ${spkCount}</span>
-        <div class="entry-remove" onclick="this.closest('.entry-card').remove()"><i class="fi fi-rr-cross d-flex"></i></div>
-        </div>
-        <div class="speaker-form">
-        <div class="speaker-avatar" title="Upload photo"><i class="fi fi-rr-user" style="font-size:20px;"></i></div>
-        <div class="speaker-fields">
-            <div class="field-group"><label>Full Name <span class="req">*</span></label><input type="text" placeholder="Jane Smith"/></div>
-            <div class="field-group"><label>Designation / Title</label><input type="text" placeholder="e.g. Senior UX Designer"/></div>
-            <div class="field-group"><label>Organisation</label><input type="text" placeholder="Company or institution"/></div>
-            <div class="field-group"><label>Email</label><input type="text" placeholder="speaker@example.com"/></div>
-        </div>
-        </div>
-        <div class="field-group mt-3"><label>Bio <span class="hint">Optional · max 200 words</span></label><textarea placeholder="Short professional bio…" rows="2"></textarea></div>
-        <div class="mt-3">
-        <label class="d-block mb-2">Social Links <span class="hint">Optional</span></label>
-        <div class="social-row"><span class="social-prefix">LinkedIn</span><input type="url" placeholder="https://linkedin.com/in/…"/></div>
-        </div>`;
-    document.getElementById('speakers-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
+            var SizeStyle = Quill.import('attributors/style/size');
+            SizeStyle.whitelist = [
+                '10px','12px','14px','16px','18px','24px','32px','48px'
+            ];
+            Quill.register(SizeStyle, true);
 
-    /* ─── Venue toggle ─── */
-    function toggleVenueFields(val) {
-    const ip = val === 'inperson';
-    document.getElementById('session-link-field').style.display = ip ? 'none' : '';
-    document.getElementById('venue-col').classList.toggle('active', ip);
-    document.getElementById('dates-col').style.gridColumn = ip ? 'auto' : '1 / -1';
-    document.getElementById('dates-online').style.display   = ip ? 'none' : '';
-    document.getElementById('dates-inperson').style.display = ip ? '' : 'none';
-    }
+            var toolbarOptions = [
+                [{ header: [1, 2, false] }],
+                [{ font: Font.whitelist }],
+                [{ size: SizeStyle.whitelist }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['link'],
+                ['clean']
+            ];
 
-    /* ─── Admission radio ─── */
-    document.querySelectorAll('input[name="adm"]').forEach(r => {
-    r.addEventListener('change', () => {
-        const pf = document.getElementById('p1-price');
-        if (pf) pf.style.display = r.value === 'paid' ? '' : 'none';
+            $('.editor').each(function () {
+
+                if ($(this).data('quill')) return;
+
+                var editor = this;
+                var textarea = $(this).prev('.description')[0];
+
+                var quill = new Quill(editor, {
+                    theme: 'snow',
+                    modules: { toolbar: toolbarOptions }
+                });
+
+                $(this).data('quill', quill);
+
+                quill.on('text-change', function () {
+                    textarea.value = quill.root.innerHTML;
+                });
+
+            });
+            }
+
+            initQuillEditors();
+        /* FONT REGISTER */ 
+
     });
+</script>
+
+
+
+<script>
+    document.getElementById('summary').addEventListener('input', function () {
+        let text = this.value.trim();
+
+        let words = text.length ? text.split(/\s+/) : [];
+
+        if (words.length > 150) {
+            this.value = words.slice(0, 150).join(" ");
+            words = words.slice(0, 150);
+        }
+
+        document.getElementById('wordCount').innerText = words.length;
+    });
+
+</script>
+
+<script>
+
+    $(function(){
+
+        $('.step_2').hide();
+        $('.step_2_title').hide();
+        // $('.next_btn').on('click', function () {
+        //     $('.step_1_title').hide();
+        //     $('.step_1').hide();
+        //     $('.step_2').show();
+        //     $('.step_2_title').show();
+        // });
+
+        $(document).on('click', '.next_btn', function () {
+
+            let isValid = true;
+
+            $('.step_1 .required-field').each(function () {
+                if ($(this).is(':radio') || $(this).is(':checkbox')) {
+                    let name = $(this).attr('name');
+                    if ($('input[name="'+name+'"]:checked').length === 0) {
+                        isValid = false;
+                    }
+                } else if (!$(this).val()) {
+                    isValid = false;
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            if (!isValid) {
+              //  alert('Please fill all required fields before proceeding.');
+                pop_up_msg('Please fill all required fields before proceeding.', 'error');
+
+                return false;
+            }
+
+             // Get title value
+            let title = $('input[name="title"]').val();
+
+            //  Set title in step 2 header
+            $('#title_text').text(title);
+
+            // If valid → go to step 2
+            $('.step_1_title').hide();
+            $('.step_1').hide();
+            $('.step_2').show();
+            $('.step_2_title').show();
+        });
+
+        $(document).on('click', '.back_btn', function () {
+            $('.step_2_title').hide()
+            $('.step_2').hide();
+            $('.step_1').show();
+            $('.step_1_title').show();
+        });
+
+        $(document).ready(function () {
+            $('#paid_part').hide();
+
+            $('input[name="admission_type"]').on('change', function () {
+                if ($(this).val() === 'paid') {
+                    $('#paid_part').show();
+                } else {
+                    $('#paid_part').hide();
+                }
+            });
+        });
+
+        document.querySelectorAll('input[name="session_format"]').forEach((radio) => {
+            radio.addEventListener('change', function () {
+                if (this.value === 'in_person') {
+                    document.getElementById('in_person_part').style.display = 'block';
+                    document.getElementById('online_part').style.display = 'none';
+                } else {
+                    document.getElementById('online_part').style.display = 'block';
+                    document.getElementById('in_person_part').style.display = 'none';
+                }
+            });
+        });
+
+        $(document).ready(function () {
+            $('.select2-multiple').select2({
+                theme: 'bootstrap-5',
+                placeholder: "Select Audiance",
+                allowClear: true
+            });
+        });
+
+        $(".start_date").flatpickr({
+            dateFormat: 'd-m-Y',
+        });
+
+        $(".end_date").flatpickr({
+            dateFormat: 'd-m-Y',
+        });
+
+        $(".reg_deadline").flatpickr({
+            dateFormat: 'd-m-Y',
+        });
+
+        $(document).ready(function() {
+            $('.summernote').summernote({
+                placeholder: 'Add a Description ...',
+                height: 155,
+                toolbar: [
+                    ['style', ['bold', 'italic', 'underline']],
+                    ['font', ['strikethrough']],
+                    ['fontsize', ['fontsize']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['color', ['color']],
+                ],
+
+                fontNames: ['Arial', 'Quicksand', 'Oswald'],
+                fontNamesIgnoreCheck: ['Quicksand', 'Oswald'],
+
+                buttons: {
+                    color: function () {
+                        return this.createGroupButton('color', function (button) {
+                            button.$panelBody.find('.note-color').append(
+                                $('<button />').addClass('note-btn').attr({
+                                    'data-event': 'foreColor',
+                                    'data-value': 'red',
+                                    'title': 'Red'
+                                }).css({
+                                    'background-color': 'red'
+                                }).data('toggle', 'dropdown').text('Red')
+                            );
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add new Learn
+        $(".add_more_learn_div").on('click', function() {
+        var html = `
+            <div class="learn_div col-md-12">
+                <div class="row">
+                    <div class="col-md-11 mt-3">
+                        <input type="text" class="form-control" placeholder="Add learning" name="learning[]">
+                    </div>
+                    <div class="col-md-1 mb-2 mt-3">
+                        <div class="action_btn remove_learn_div mx-auto">
+                            <a href="javascript:void(0)" class="" data-tooltip="Remove">
+                                <i class="fi fi-rr-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        $('#append_learn').append(html);
+        });
+
+        // Remove Learn
+        $('#append_learn').on('click', '.remove_learn_div', function() {
+            $(this).closest('.learn_div').remove();
+        });
+
+        // Add new Requrement
+        $('.add_requirement_btn').on('click', function () {
+            $('#append_requirement').append(`
+                <div class="requirement_div mt-2">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <input type="text" class="form-control req_input" placeholder="Add Requirement">
+                        </div>
+                        <div class="col-md-2 text-end ps-0">
+                            <button type="button" class="btn gen_btn_cl remove_requirement_btn">
+                                <i class="fi fi-rr-cross"></i>
+                            </button>
+                            <button type="button" class="btn gen_btn save_requirement_btn">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `);
+        });
+
+        $(document).on('click', '.remove_requirement_btn', function () {
+            $(this).closest('.requirement_div').fadeOut(200, function () {
+                $(this).remove();
+            });
+        });
+
+        $(document).on('click', '.save_requirement_btn', function () {
+
+            let wrapper = $(this).closest('.requirement_div');
+            let value = wrapper.find('.req_input').val().trim();
+
+            if (value === '') {
+                alert('Requirement cannot be empty');
+                return;
+            }
+
+            // Show in list
+            $('.list_item.requirement').append(`
+                <div class="item">
+                    <table class="table mb-0">
+                        <tr>
+                            <td class="req_text">${value}</td>
+                            <td>
+                                <div class="dropdown action_btn custom_drop ms-auto">
+                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fi fi-rr-menu-dots-vertical"></i>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item edit_requirement">Edit</a></li>
+                                        <li><a class="dropdown-item delete_requirement">Delete</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            `);
+
+            // Hidden input for backend
+            $('#requirement_hidden_inputs').append(`
+                <input type="hidden" name="requirements[]" value="${value}">
+            `);
+
+            wrapper.remove();
+        });
+
+        $(document).on('click', '.delete_requirement', function () {
+
+            let item = $(this).closest('.item');
+            let text = item.find('.req_text').text().trim();
+
+            // Remove hidden input
+            $('#requirement_hidden_inputs input').filter(function () {
+                return $(this).val() === text;
+            }).remove();
+
+            item.remove();
+        });
+
+        $(document).on('click', '.edit_requirement', function () {
+            let item = $(this).closest('.item');
+            let text = item.find('.req_text').text().trim();
+
+            $('#append_requirement').html(`
+                <div class="requirement_div mt-2 edit_mode">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <input type="text" class="form-control req_input" value="${text}">
+                        </div>
+                        <div class="col-md-2 text-end ps-0">
+                            <button type="button" class="btn gen_btn_cl cancel_edit">
+                                <i class="fi fi-rr-cross"></i>
+                            </button>
+                            <button type="button" class="btn gen_btn update_requirement">
+                                Update
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            // store old value
+            $('#append_requirement').data('old', text);
+            $('#append_requirement').data('item', item);
+        });
+
+
+        $(document).on('click', '.update_requirement', function () {
+            let wrapper = $('#append_requirement');
+            let newVal = wrapper.find('.req_input').val().trim();
+            let oldVal = wrapper.data('old');
+            let item = wrapper.data('item');
+
+            if (newVal === '') {
+                alert('Requirement cannot be empty');
+                return;
+            }
+
+            // Update list text
+            item.find('.req_text').text(newVal);
+
+            // Update hidden input
+            $('#requirement_hidden_inputs input').filter(function () {
+                return $(this).val() === oldVal;
+            }).val(newVal);
+
+            wrapper.html('');
+        });
+
+        $(document).on('click', '.cancel_edit', function () {
+            let wrapper = $('#append_requirement');
+            wrapper.html('');
+        });
+
+        // End new Requrement
+
+        // Add new Session
+
+        $(".add_more_session_div").on('click', function () {
+
+            var html = `
+                <div class="session_div col-md-12">
+                    <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <input type="text" class="form-control"
+                                placeholder="Add Session" name="session[]">
+                        </div>
+                        <div class="col-md-3 mt-3">
+                            <input type="text"
+                                class="form-control session_time_picker"
+                                placeholder="Set time"
+                                name="session_time[]">
+                            <span class="session_time">minutes</span>
+                        </div>
+                        <div class="col-md-1 mb-2 mt-3">
+                            <div class="action_btn remove_session_div mx-auto">
+                                <a href="javascript:void(0)">
+                                    <i class="fi fi-rr-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // append & keep reference
+            var $html = $(html);
+            $('#append_session').append($html);
+
+            // ONLY new input
+            $html.find('.session_time_picker').flatpickr({
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i",
+                time_24hr: true,
+                allowInput: true,
+                disableMobile: true
+            });
+        });
+
+
+        // Remove Requrement
+        $('#append_session').on('click', '.remove_session_div', function() {
+            $(this).closest('.session_div').remove();
+        });
+
+
+        // Add new Speaker
+
+        const countries = @json($countries); // Laravel JSON countries
+
+        // Add Speaker
+        $('.add_speaker_btn').on('click', function () {
+            showSpeakerForm(); // function defined below
+        });
+
+        // Show speaker form
+        function showSpeakerForm(data = null, itemDiv = null) {
+            let countryOptions = `<option value="" disabled>Select one</option>`;
+            countries.forEach(c => {
+                const selected = data && data.country_id == c.id ? 'selected' : '';
+                countryOptions += `<option value="${c.id}" ${selected}>${c.name}</option>`;
+            });
+
+            let html = `
+                <div class="speaker_div mt-3 edit_mode">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control speaker_name" placeholder="Speaker Name" value="${data ? data.name : ''}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control speaker_designation" placeholder="Speaker Designation" value="${data ? data.designation : ''}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control speaker_university" placeholder="Speaker University" value="${data ? data.university : ''}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <select class="form-control speaker_country">${countryOptions}</select>
+                        </div>
+                        <div class="col-md-12 text-end">
+                            <button type="button" class="btn gen_btn_cl ${data ? 'update_cancel_speaker' : 'cancel_speaker'} ">
+                                <i class="fi fi-rr-cross"></i>
+                            </button>
+                            <button type="button" class="btn gen_btn save_speaker">
+                                ${data ? 'Update' : 'Save'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if(itemDiv){
+                itemDiv.replaceWith(html); // edit mode
+            } else {
+                $('#append_speaker').html(html); // new add
+            }
+        }
+
+            // Save Speaker
+        $(document).on('click', '.save_speaker', function () {
+            const div = $(this).closest('.speaker_div');
+            const name = div.find('.speaker_name').val();
+            const designation = div.find('.speaker_designation').val();
+            const university = div.find('.speaker_university').val();
+            const countryId = div.find('.speaker_country').val();
+            const countryText = div.find('.speaker_country option:selected').text();
+
+            if(!name || !designation || !university || !countryId){
+                alert('All fields are required');
+                return;
+            }
+
+            // If editing, remove old hidden inputs
+            const existingItem = div.data('edit-item');
+            if(existingItem){
+                existingItem.remove();
+            }
+
+            // Append new speaker to list
+            const html = `
+                <div class="item speaker_item" data-country="${countryId}">
+                    <table class="table mb-0">
+                        <tbody>
+                            <tr>
+                                <td>${name}</td>
+                                <td>${designation}</td>
+                                <td>${university}</td>
+                                <td>${countryText}</td>
+                                <td>
+                                    <div class="dropdown action_btn custom_drop ms-auto">
+                                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" onclick="event.preventDefault();" data-tooltip="More">
+                                            <i class="fi fi-rr-menu-dots-vertical"></i>
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item edit_speaker_btn" href="javascript:void(0)">Edit</a></li>
+                                            <li><a class="dropdown-item delete_speaker_btn" href="javascript:void(0)">Delete</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- hidden inputs -->
+                    <input type="hidden" name="speakers[name][]" value="${name}">
+                    <input type="hidden" name="speakers[designation][]" value="${designation}">
+                    <input type="hidden" name="speakers[university][]" value="${university}">
+                    <input type="hidden" name="speakers[country_id][]" value="${countryId}">
+                </div>
+            `;
+
+            const newItem = $(html);
+            $('.speaker_list').append(newItem);
+                div.remove(); // remove form after save
+        });
+
+        // Cancel Speaker
+        $(document).on('click', '.cancel_speaker', function () {
+            $(this).closest('.speaker_div').remove();
+        });
+
+
+
+        // Edit Speaker
+        $(document).on('click', '.edit_speaker_btn', function () {
+
+            const itemDiv = $(this).closest('.item');
+
+            const data = {
+                name: itemDiv.find('input[name="speakers[name][]"]').val(),
+                designation: itemDiv.find('input[name="speakers[designation][]"]').val(),
+                university: itemDiv.find('input[name="speakers[university][]"]').val(),
+                country_id: itemDiv.find('input[name="speakers[country_id][]"]').val(),
+            };
+
+
+            // Show form in place of this item
+            showSpeakerForm(data, itemDiv);
+
+            // Save old item inside the form div AFTER replacing
+            const formDiv = $('.speaker_div.edit_mode');
+            formDiv.data('oldItem', itemDiv); // store jQuery object of original
+        });
+
+
+        $(document).on('click', '.update_cancel_speaker', function () {
+            const formDiv = $(this).closest('.speaker_div.edit_mode');
+
+            const oldItem = formDiv.data('oldItem'); // retrieve original item
+            if(oldItem){
+                formDiv.replaceWith(oldItem); // put back old HTML
+            }
+        });
+
+
+
+        // Delete Speaker
+        $(document).on('click', '.delete_speaker_btn', function () {
+            $(this).closest('.item').remove();
+        });
+
+
+        $('.content_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(self){
+               //window.location.reload();
+               window.location.replace(res.data.redirect_url);
+            });
+        });
+
     });
 </script>
 @endpush
