@@ -1,0 +1,1511 @@
+@extends('research_cafe.cafe_admin.layouts.master')
+@push('title') Member Profile @endpush
+@push('css')
+<style>
+/* ── PROFILE HERO ── */
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes pulse {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.35;
+	}
+}
+.profile-hero {
+	border-radius: var(--radius);
+	overflow: hidden;
+	margin-bottom: 18px;
+	animation: fadeUp 0.4s ease both;
+	position: relative;
+}
+.profile-hero .hero-banner {
+	background:
+		radial-gradient(ellipse 55% 80% at -5% 40%, rgba(91, 91, 214, 0.13) 0%, transparent 55%),
+		radial-gradient(ellipse 50% 70% at 105% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 55%),
+		radial-gradient(ellipse 60% 50% at 50% 115%, rgba(91, 91, 214, 0.10) 0%, transparent 55%),
+		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
+	padding: 28px 28px 0;
+	position: relative;
+	overflow: hidden;
+}
+.profile-hero .hero-banner::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image: radial-gradient(circle, rgba(91, 91, 214, 0.18) 1px, transparent 1px);
+	background-size: 28px 28px;
+	mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 20%, rgba(0, 0, 0, 0.6) 80%, transparent 100%), linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+	mask-composite: intersect;
+	-webkit-mask-composite: destination-in;
+}
+.profile-hero .hero-banner-stripes {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(-55deg, transparent, transparent 18px, rgba(91, 91, 214, 0.04) 18px, rgba(91, 91, 214, 0.04) 20px);
+	mask-image: linear-gradient(to right, black 0%, transparent 40%);
+}
+.profile-hero .hero-blob-purple {
+	position: absolute;
+	top: -60px;
+	right: -80px;
+	width: 480px;
+	height: 480px;
+	border-radius: 50%;
+	pointer-events: none;
+	background: radial-gradient(circle, rgba(91, 91, 214, 0.18) 0%, transparent 65%);
+	filter: blur(48px);
+}
+.profile-hero .hero-blob-crimson {
+	position: absolute;
+	bottom: -40px;
+	right: 120px;
+	width: 280px;
+	height: 280px;
+	border-radius: 50%;
+	pointer-events: none;
+	background: radial-gradient(circle, rgba(192, 57, 43, 0.12) 0%, transparent 65%);
+	filter: blur(36px);
+}
+.profile-hero .hero-banner-rule {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	z-index: 2;
+	background: linear-gradient(to right, transparent 0%, rgba(91, 91, 214, 0.25) 25%, rgba(139, 92, 246, 0.2) 50%, rgba(192, 57, 43, 0.18) 75%, transparent 100%);
+}
+/* identity row */
+.profile-hero .hero-identity {
+	position: relative;
+	z-index: 2;
+	padding-bottom: 24px;
+	align-items: center;
+}
+/* avatar */
+.profile-hero .avatar-col {
+	flex-shrink: 0;
+	padding-left: 12px;
+}
+.profile-hero .avatar-wrap {
+	position: relative;
+	display: inline-block;
+}
+.profile-hero .avatar-ring {
+	width: 88px;
+	height: 88px;
+	border-radius: var(--radius);
+	padding: 3px;
+}
+.profile-hero .avatar-inner {
+	width: 100%;
+	height: 100%;
+	border-radius: 9px;
+	background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 30px;
+	font-weight: 800;
+	color: #fff;
+	position: relative;
+	overflow: hidden;
+}
+.profile-hero .avatar-inner::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 55%);
+}
+/* identity text */
+.profile-hero .hero-info-col {
+	min-width: 0;
+}
+.profile-hero .hero-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-bottom: 5px;
+}
+.profile-hero .hero-eyebrow::before {
+	content: '';
+	width: 14px;
+	height: 2px;
+	background: var(--accent);
+	border-radius: 1px;
+	flex-shrink: 0;
+}
+.profile-hero .hero-name {
+	font-size: 26px;
+	font-weight: 800;
+	color: var(--navy);
+	letter-spacing: -0.04em;
+	line-height: 1.05;
+	margin-bottom: 12px;
+}
+.profile-hero .hero-meta {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	flex-wrap: wrap;
+}
+.profile-hero .chip-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background: var(--success);
+	animation: pulse 2s infinite;
+    margin-right: 6px;
+}
+/* actions */
+.profile-hero .hero-actions-col {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+	padding-right: 12px;
+}
+.profile-hero .btn-rc {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 18px;
+	border-radius: var(--radius-sm);
+	font-size: 13px;
+	font-weight: 700;
+	font-family: var(--font);
+	cursor: pointer;
+	transition: all 0.18s;
+	border: none;
+	white-space: nowrap;
+}
+.profile-hero .btn-rc i {
+	font-size: 14px;
+    top: 1px;
+    position: relative;
+}
+.profile-hero .btn-rc-primary {
+	background: var(--accent);
+	color: #fff;
+}
+.profile-hero .btn-rc-primary:hover {
+	background: var(--accent-light);
+	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
+}
+/* stat strip */
+.profile-hero .hero-stats-strip {
+	position: relative;
+	z-index: 2;
+	margin: 0 28px 28px;
+	background: rgba(255, 255, 255, 0.78);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(91, 91, 214, 0.15);
+	border-radius: var(--radius);
+	box-shadow: 0 2px 18px rgba(91, 91, 214, 0.08);
+	overflow: hidden;
+}
+.profile-hero .hstat {
+	padding: 14px 8px;
+	text-align: center;
+	border-right: 1px solid rgba(91, 91, 214, 0.1);
+	position: relative;
+	transition: background 0.15s;
+}
+.profile-hero .hstat:last-child {
+	border-right: none;
+}
+.profile-hero .hstat:hover {
+	background: rgba(91, 91, 214, 0.05);
+}
+.profile-hero .hstat::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 10%;
+	right: 10%;
+	height: 2px;
+	background: linear-gradient(to right, var(--primary), #8b5cf6);
+	border-radius: 0 0 3px 3px;
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: transform 0.2s ease;
+}
+.profile-hero .hstat:hover::after {
+	transform: scaleX(1);
+}
+.profile-hero .hstat-num {
+	font-size: 16px;
+	font-weight: 800;
+	color: var(--navy);
+	line-height: 1;
+	margin-bottom: 4px;
+	letter-spacing: -0.02em;
+}
+.profile-hero .hstat-label {
+	font-size: 10px;
+	font-weight: 700;
+	color: #6b689a;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+}
+.profile-hero .hstat:hover .hstat-num {
+	color: var(--primary);
+}
+.profile-hero .hstat:hover .hstat-label {
+	color: #5a5780;
+}
+.profile-hero .hstat-accent {
+	color: var(--accent);
+}
+.profile-hero .hstat-primary {
+	color: var(--primary);
+}
+
+.gen-badge.role-phd-applicant {
+	background: rgba(45, 43, 85, 0.09) !important;
+	color: #3a3870;
+}
+.gen-badge.role-phd-student {
+	background: rgba(42, 158, 138, 0.10) !important;
+	color: #1e7a6a;
+}
+.gen-badge.role-research {
+	background: rgba(212, 71, 42, 0.10) !important;
+	color: var(--accent);
+}
+.gen-badge.role-faculty {
+	background: var(--warning-soft);
+    color: var(--warning);
+}
+.gen-badge.role-postdoc {
+	background: rgba(48, 96, 160, 0.10) !important;
+	color: #305898;
+}
+.gen-badge.role-student {
+	background: rgba(64, 112, 64, 0.10) !important;
+	color: #3a6e3a;
+}
+
+.rc-card .rc-card-body {
+	padding: 0;
+}
+.rc-card .card-header-rc .card-header-right .btn-group{
+    height: fit-content;
+}
+.rc-card .card-header-rc .card-header-right .btn-group .btn{
+    padding: .05rem .5rem;
+    font-size: .75rem;
+    border-color: #afaad66b;
+    font-weight: 500;
+}
+.btn-delete-status{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    margin-left: .5rem;
+}
+.btn-delete-status .fi{
+    font-size: 11px;
+    top: 1px;
+    position: relative;
+}
+.btn-delete-status:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgb(233 178 173);
+}
+/* ── INFO ROWS ── */
+.rc-card .rc-card-body .info-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 20px;
+	border-bottom: 1px solid var(--border);
+}
+.rc-card .rc-card-body .info-row:last-child {
+	border-bottom: none;
+}
+.rc-card .rc-card-body .info-key {
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+	color: #5a5780;
+}
+.rc-card .rc-card-body .info-val {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--navy);
+	text-align: right;
+}
+.rc-card .rc-card-body .info-val.muted {
+	font-weight: 500;
+	color: var(--text-muted);
+	font-style: italic;
+}
+/* ── INNER HEADING ── */
+.rc-card .rc-card-body .inner-heading {
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	padding: 12px 20px 4px;
+}
+/* ── PURPOSE LIST ── */
+.rc-card .rc-card-body .purpose-list {
+	list-style: none;
+	padding: 4px 20px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+}
+.rc-card .rc-card-body .purpose-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	font-size: 13px;
+	color: #4e4b6e;
+	line-height: 1.5;
+	font-weight: 500;
+}
+.rc-card .rc-card-body .purpose-list li::before {
+	content: '';
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--accent);
+	margin-top: 5px;
+	flex-shrink: 0;
+}
+/* ── PLATFORM TOGGLES ── */
+.rc-card .rc-card-body .toggle-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 20px;
+	border-bottom: 1px solid var(--border);
+}
+.rc-card .rc-card-body .toggle-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: #4e4b6e;
+}
+.rc-card .rc-card-body .toggle-group {
+	display: flex;
+	gap: 4px;
+}
+.rc-card .rc-card-body .tog {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    background: var(--surface-alt);
+    border: none;
+}
+.rc-card .rc-card-body .tog:hover {
+	border-color: rgba(91, 91, 214, 0.25);
+	color: var(--primary);
+}
+.rc-card .rc-card-body .tog.active-yes {
+	background: var(--success-soft);
+	border-color: rgba(46, 158, 97, 0.3);
+	color: var(--success);
+}
+.rc-card .rc-card-body .tog.active-no {
+	background: var(--accent-soft);
+	border-color: rgba(192, 57, 43, 0.2);
+	color: var(--accent);
+}
+/* ── ADMIN NOTE ── */
+.rc-card .rc-card-body .note-wrap {
+	padding: 4px 20px 20px;
+}
+.rc-card .rc-card-body .note-display {
+	background: var(--surface-alt);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 10px 13px;
+	font-size: 13px;
+	color: var(--text-muted);
+	font-style: italic;
+	line-height: 1.6;
+	min-height: 52px;
+	cursor: pointer;
+	transition: border-color 0.2s;
+}
+.rc-card .rc-card-body .note-display:hover {
+	border-color: rgba(91, 91, 214, 0.3);
+}
+.rc-card .rc-card-body .note-edit-wrap {
+	display: none;
+	flex-direction: column;
+	gap: 8px;
+}
+.rc-card .rc-card-body .note-edit-wrap.active {
+	display: flex;
+}
+.rc-card .rc-card-body .note-display.hidden {
+	display: none;
+}
+.rc-card .rc-card-body .note-textarea {
+	width: 100%;
+	border: 1.5px solid rgba(91, 91, 214, 0.25);
+	border-radius: var(--radius-sm);
+	padding: 10px 13px;
+	font-size: 13px;
+	font-family: var(--font);
+	color: var(--text);
+	background: #fff;
+	resize: vertical;
+	min-height: 80px;
+	outline: none;
+	line-height: 1.6;
+	transition: border-color 0.2s;
+}
+.rc-card .rc-card-body .note-textarea:focus {
+	border-color: var(--primary);
+}
+.rc-card .rc-card-body .note-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+}
+.rc-card .rc-card-body .note-btn {
+	padding: 5px 14px;
+	border-radius: 7px;
+	font-size: 12px;
+	font-weight: 600;
+	font-family: var(--font);
+	cursor: pointer;
+	transition: all 0.18s;
+	border: none;
+}
+.rc-card .rc-card-body .note-btn-save {
+	background: var(--navy);
+	color: #fff;
+}
+.rc-card .rc-card-body .note-btn-save:hover {
+	background: var(--navy-mid);
+}
+.rc-card .rc-card-body .note-btn-cancel {
+	background: var(--surface-alt);
+	color: var(--text-muted);
+	border: 1px solid var(--border);
+}
+.rc-card .rc-card-body .note-btn-cancel:hover {
+	background: var(--bg);
+}
+/* ── TIMELINE ── */
+.rc-card .rc-card-body .timeline {
+	padding: 6px 20px;
+}
+.rc-card .rc-card-body .tl-item {
+	display: flex;
+	gap: 13px;
+	padding: 11px 0;
+	border-bottom: 1px solid var(--border);
+}
+.rc-card .rc-card-body .tl-item:last-child {
+	border-bottom: none;
+}
+.rc-card .rc-card-body .tl-dot-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	flex-shrink: 0;
+	width: 16px;
+	padding-top: 3px;
+}
+.rc-card .rc-card-body .tl-dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+.rc-card .rc-card-body .tl-line {
+	width: 1px;
+	flex: 1;
+	background: var(--border);
+	margin-top: 4px;
+	min-height: 14px;
+}
+.rc-card .rc-card-body .tl-item:last-child .tl-line {
+	display: none;
+}
+.rc-card .rc-card-body .tl-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--navy);
+}
+.rc-card .rc-card-body .tl-desc {
+	font-size: 12px;
+	color: var(--text-muted);
+	margin-top: 2px;
+}
+.rc-card .rc-card-body .tl-time {
+	font-size: 11px;
+	color: var(--text-muted);
+	margin-top: 3px;
+	font-weight: 500;
+}
+
+/* ── Edit part ── */
+.rc-card .rc-card-body.edit-personal-box, .rc-card .rc-card-body.edit-academic-box{
+    padding: 16px;
+}
+
+/* ── ENGAGEMENT ── */
+.engage-section {
+	background: var(--surface);
+	border-radius: var(--radius);
+	overflow: hidden;
+	animation: fadeUp 0.35s ease 0.15s both;
+}
+.engage-section .engage-header {
+	padding: 18px 20px 0;
+	border-bottom: 1px solid var(--border);
+}
+.engage-section .engage-header-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+.engage-section .engage-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.engage-section .engage-title {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--navy);
+}
+.engage-section .engage-summary {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.engage-section .engage-summary .sum-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	border: 1px solid;
+}
+.engage-section .engage-summary .sum-chip span {
+	font-size: 14px;
+	font-weight: 800;
+}
+.engage-section .engage-summary .sum-chip-event {
+	background: var(--primary-soft);
+	color: var(--primary);
+	border-color: rgba(91, 91, 214, 0.2);
+}
+.engage-section .engage-summary .sum-chip-workshop {
+	background: var(--accent-soft);
+	color: var(--accent);
+	border-color: rgba(192, 57, 43, 0.18);
+}
+.engage-section .engage-summary .sum-chip-course {
+	background: #e4f4f7;
+	color: #1a6678;
+	border-color: rgba(42, 142, 160, 0.18);
+}
+.engage-section .engage-tabs {
+	display: flex;
+}
+.engage-section .engage-tabs .etab {
+	padding: 10px 22px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-muted);
+	cursor: pointer;
+	border-bottom: 2px solid transparent;
+	transition: all 0.18s;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	user-select: none;
+}
+.engage-section .engage-tabs .etab:hover {
+	color: #4e4b6e;
+}
+.engage-section .engage-tabs .etab i {
+	font-size: 13px;
+    top: 2px;
+    position: relative;
+}
+.engage-section .engage-tabs .etab.active.tab-event {
+	color: var(--primary);
+	border-bottom-color: var(--primary);
+}
+.engage-section .engage-tabs .etab.active.tab-workshop {
+	color: var(--accent);
+	border-bottom-color: var(--accent);
+}
+.engage-section .engage-tabs .etab.active.tab-course {
+	color: #1a6678;
+	border-bottom-color: #1a6678;
+}
+.engage-section .engage-tabs .etab-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	font-size: 10px;
+	font-weight: 800;
+	background: var(--primary-soft);
+	color: var(--primary);
+}
+.engage-section .engage-tabs .etab.active.tab-workshop .etab-count {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+.engage-section .engage-tabs .etab.active.tab-course .etab-count {
+	background: #e4f4f7;
+	color: #1a6678;
+}
+.engage-section .tab-panel {
+	display: none;
+}
+.engage-section .tab-panel.active {
+	display: block;
+}
+/* ── DATA TABLE ── */
+.engage-section .tab-panel .data-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.engage-section .tab-panel .data-table thead tr {
+	background: var(--surface-alt);
+}
+.engage-section .tab-panel .data-table th {
+	padding: 10px 18px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--navy);
+    white-space: nowrap;
+    border: none;
+}
+.engage-section .tab-panel .data-table td {
+	padding: 13px 20px;
+	font-size: 13px;
+	border-bottom: 1px solid var(--border);
+	vertical-align: middle;
+    font-weight: 400;
+}
+.engage-section .tab-panel .data-table tbody tr:last-child td {
+	border-bottom: none;
+}
+.engage-section .tab-panel .data-table .cell-amount {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--navy);
+	white-space: nowrap;
+}
+.engage-section .tab-panel .data-table .cell-amount.free {
+	color: var(--success);
+}
+.engage-section .tab-panel .data-table .pill-dot {
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+    margin-top: 1px;
+    margin-right: 6px;
+}
+.engage-section .tab-panel .data-table .gen-badge.green .pill-dot {
+	background: #22c55e;
+}
+.engage-section .tab-panel .data-table .gen-badge.red .pill-dot {
+	background: var(--accent);
+}
+.engage-section .tab-panel .data-table .gen-badge.blue {
+	background: #def4ff;
+    color: #39afff;
+}
+.engage-section .tab-panel .data-table .gen-badge.blue .pill-dot {
+	background: #39afff;
+}
+.engage-section .tab-panel .data-table .fmt-badge {
+	display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+.engage-section .tab-panel .data-table .fmt-badge .fi {
+	margin-top: 2px;
+}
+
+</style>
+@endpush
+@section('content')
+<div class="row">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('admin/dashboard') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/registered-member-list') }}">Manage members</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-12">
+                <!-- ── PROFILE HERO ── -->
+                <div class="profile-hero">
+                    <div class="hero-banner">
+                        <div class="hero-banner-stripes"></div>
+                        <div class="hero-blob-purple"></div>
+                        <div class="hero-blob-crimson"></div>
+                        <div class="hero-banner-rule"></div>
+                        <!-- Identity row -->
+                        <div class="hero-identity">
+                            <div class="row align-items-center g-0">
+                                <!-- Avatar -->
+                                <div class="col-auto avatar-col">
+                                    <div class="avatar-wrap">
+                                        <div class="avatar-ring">
+                                            <div class="avatar-inner">M</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Name + chips -->
+                                <div class="col hero-info-col px-3">
+                                    <div class="hero-eyebrow">Member Profile</div>
+                                    <div class="hero-name">Mostafijur Rahman</div>
+                                    <div class="hero-meta">
+                                        <span class="gen-bdg-bold">26 02 00 07</span>
+                                        <span style="width:1px;height:14px;background:rgba(91,91,214,0.2);display:inline-block;flex-shrink:0;"></span>
+                                        <span class="gen-badge role-phd-applicant">PhD Applicant</span>
+                                        <span class="gen-badge green">
+                                            <span class="chip-dot"></span>
+                                            Active
+                                        </span>
+                                        <span class="gen-badge">Basic Member</span>
+                                    </div>
+                                </div>
+                                <!-- Actions -->
+                                <div class="col-auto hero-actions-col">
+                                    <button class="btn-rc btn-rc-primary" id="heroModBtn" onclick="toggleModerator()">
+                                        <i class="fi fi-rr-shield-check"></i> 
+                                        Make Moderator
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /hero-identity -->
+                        <!-- Frosted stat strip -->
+                        <div class="hero-stats-strip">
+                            <div class="row g-0">
+                                <div class="col hstat">
+                                <div class="hstat-num" style="font-size:13px;font-weight:800;">🇹🇷 Turkey</div>
+                                <div class="hstat-label">Location</div>
+                                </div>
+                                <div class="col hstat">
+                                <div class="hstat-num">0</div>
+                                <div class="hstat-label">Q&amp;A Posts</div>
+                                </div>
+                                <div class="col hstat">
+                                <div class="hstat-num">0</div>
+                                <div class="hstat-label">Community Posts</div>
+                                </div>
+                                <div class="col hstat">
+                                <div class="hstat-num hstat-accent">2</div>
+                                <div class="hstat-label">Events Booked</div>
+                                </div>
+                                <div class="col hstat">
+                                <div class="hstat-num hstat-accent">1</div>
+                                <div class="hstat-label">Workshops Booked</div>
+                                </div>
+                                <div class="col hstat">
+                                <div class="hstat-num hstat-accent">1</div>
+                                <div class="hstat-label">Courses Enrolled</div>
+                                </div>
+                                <div class="col hstat">
+                                <div class="hstat-num" style="font-size:13px;font-weight:800;">01 Mar 2026</div>
+                                <div class="hstat-label">Joined</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /hero-banner -->
+                </div>
+                <!-- /profile-hero -->
+                <!-- ── ROW 1: Member Information ── -->
+                <div class="sec-label">Member Information</div>
+                <div class="row g-3 mb-3 animate-up">
+                    <!-- Personal Information -->
+                    <div class="col-6">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <span class="card-title-rc">Personal Information</span>
+                                <div class="card-header-right">
+                                    <button class="btn-edit edit-personal">
+                                        <i class="fi fi-rr-pencil"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="rc-card-body personal-box">
+                                <div class="info-row"><span class="info-key">Full Name</span><span class="info-val" id="d-name">Mostafijur Rahman</span></div>
+                                <div class="info-row"><span class="info-key">Email Address</span><span class="info-val" id="d-email">mostafizur@gmail.com</span></div>
+                                <div class="info-row"><span class="info-key">Date of Birth</span><span class="info-val" id="d-dob">11 March 1998</span></div>
+                                <div class="info-row"><span class="info-key">Gender</span><span class="info-val" id="d-gender">Male</span></div>
+                                <div class="info-row"><span class="info-key">Nationality</span><span class="info-val" id="d-nationality">🇹🇷 Turkish</span></div>
+                                <div class="info-row"><span class="info-key">Last Login</span><span class="info-val muted">02 Mar 2026 · 6:39 AM</span></div>
+                                <div class="info-row"><span class="info-key">Account Created</span><span class="info-val muted">01 Mar 2026</span></div>
+                            </div>
+                            <div class="rc-card-body edit-personal-box">
+                                <div class="row">
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="f-name" value="Mostafijur Rahman">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" id="f-email" class="form-control" value="mostafijur20@gmail.com">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="text" id="dob" class="form-control dob" value="11-03-1998">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Gender</label>
+                                        <select id="f-gender" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >Male</option>
+                                            <option>Female</option>
+                                            <option>Non-binary</option>
+                                            <option>Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 form-group">
+                                        <label class="form-label">Nationality</label>
+                                        <select id="f-nationality" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >Bangladesh</option>
+                                            <option>United Kingdom</option>
+                                            <option>Nepal</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="btn-box">
+                                    <button class="btn-rc btn-rc-cancel edit-personal-box-close">Cancel</button>
+                                    <button class="btn-rc btn-rc-primary">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Membership Details -->
+                    <div class="col-6">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-credit-card"></i>
+                                </div>
+                                <span class="card-title-rc">Membership Details</span>
+                                <div class="card-header-right">
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic mixed styles example">
+                                        <button type="button" class="btn btn-outline-success">Active</button>
+                                        <button type="button" class="btn btn-outline-secondary">Suspended</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="rc-card-body">
+                                <div class="info-row"><span class="info-key">Member ID</span><span class="info-val muted">26 02 00 07</span></div>
+                                <div class="info-row"><span class="info-key">Joining Date</span><span class="info-val">01 March 2026</span></div>
+                                <div class="info-row"><span class="info-key">Membership Type</span><span class="info-val"><span class="gen-badge">Basic</span></span></div>
+                                <div class="info-row">
+                                    <span class="info-key">Account Status</span>
+                                    <span class="info-val">
+                                        <span class="gen-badge green">✓ Active</span>
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-key">Delete this account</span>
+                                    <span class="info-val">
+                                        <button class="btn-delete-status">
+                                            <i class="fi fi-rr-trash"></i> Delete
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ── ROW 2 ── -->
+                <div class="row g-3 mb-3">
+                    <!-- Academic & Institute -->
+                    <div class="col-6">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-graduation-cap"></i>
+                                </div>
+                                <span class="card-title-rc">Academic &amp; Institute</span>
+                                <div class="card-header-right">
+                                    <button class="btn-edit edit-academic">
+                                        <i class="fi fi-rr-pencil"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="rc-card-body academic-box">
+                                <div class="info-row"><span class="info-key">Location</span><span class="info-val muted">N/A</span></div>
+                                <div class="info-row"><span class="info-key">Institute</span><span class="info-val muted">Not specified</span></div>
+                                <div class="info-row"><span class="info-key">User Type</span><span class="info-val"><span class="gen-badge role-phd-applicant">PhD Applicant</span></span></div>
+                                <div class="info-row"><span class="info-key">Highest Qualification</span><span class="info-val">Masters Degree</span></div>
+                                <div class="info-row"><span class="info-key">Field of Study</span><span class="info-val muted">Not specified</span></div>
+                                <div class="info-row"><span class="info-key">Target PhD Country</span><span class="info-val muted">Not specified</span></div>
+                                <div class="inner-heading">Purpose of Joining</div>
+                                <ul class="purpose-list">
+                                    <li>To learn research skills for freelancing work</li>
+                                    <li>To support my PhD Journey</li>
+                                </ul>
+                            </div>
+                            <div class="rc-card-body edit-academic-box">
+                                <div class="row">
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Location</label>
+                                        <input type="text" class="form-control" id="location" value="" placeholder="City, Country">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Institute / University</label>
+                                        <input type="text" id="institute" class="form-control" value="" placeholder="Not specified">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Current Status</label>
+                                        <select id="f-gender" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >PhD Applicant</option>
+                                            <option>PhD Student</option>
+                                            <option>Masters Student</option>
+                                            <option>Postdoctoral Researcher</option>
+                                            <option>Academic Faculty</option>
+                                            <option>Research Professional</option>
+                                            <option>Student</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Highest Qualification</label>
+                                        <select id="f-gender" class="form-control">
+                                            <option selected disabled>Select one</option>
+                                            <option >Bachelor's Degree</option>
+                                            <option>Masters Degree</option>
+                                            <option>PhD</option>
+                                            <option>Postdoctoral</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Field of Study</label>
+                                        <input type="text" id="study_field" class="form-control" value="" placeholder="Not specified">
+                                    </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="form-label">Target PhD Country</label>
+                                        <input type="text" id="target_country" class="form-control" value="" placeholder="Not specified">
+                                    </div>
+                                    <div class="col-md-12 form-group">
+                                        <label class="form-label">Purpose of Joining</label>
+                                        <textarea name="joining_purpose" class="form-control" id="" cols="30" rows="2" placeholder="Enter purposes, one per line"></textarea>
+                                    </div>
+                                </div>
+                                <div class="btn-box">
+                                    <button class="btn-rc btn-rc-cancel edit-academic-box-close">Cancel</button>
+                                    <button class="btn-rc btn-rc-primary">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Platform Roles -->
+                    <div class="col-6">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-shield"></i>
+                                </div>
+                                <span class="card-title-rc">Platform Roles</span>
+                                <div class="card-header-right">
+                                    
+                                </div>
+                            </div>
+                            <div class="rc-card-body">
+                                <div class="inner-heading">Platform Membership</div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Staff Member of Research Admission?</span>
+                                    <div class="toggle-group">
+                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Yes</button>
+                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g1">No</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Type of Role?</span>
+                                    <div class="toggle-group">
+                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Ambassador</button>
+                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g1">Moderator</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Moderator Portal Access</span>
+                                    <div class="toggle-group">
+                                        <button class="tog" id="modTogYes" onclick="toggle(this,'yes')" data-group="g3">Yes</button>
+                                        <button class="tog active-no" id="modTogNo" onclick="toggle(this,'no')" data-group="g3">No</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Consultant of Research Cafe?</span>
+                                    <div class="toggle-group">
+                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g2">Yes</button>
+                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g2">No</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Peer of Research Cafe?</span>
+                                    <div class="toggle-group">
+                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g2">Yes</button>
+                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g2">No</button>
+                                    </div>
+                                </div>
+                                <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
+                                <div class="note-wrap">
+                                    <div class="note-display" id="noteDisplay" onclick="openNoteEditor()" title="Click to add a note">No admin notes added for this member yet.</div>
+                                    <div class="note-edit-wrap" id="noteEditWrap">
+                                    <textarea class="note-textarea" id="noteTextarea" placeholder="Add an admin note…"></textarea>
+                                    <div class="note-actions">
+                                        <button class="note-btn note-btn-cancel" onclick="cancelNote()">Cancel</button>
+                                        <button class="note-btn note-btn-save" onclick="saveNote()">Save Note</button>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ── ROW 3 ── -->
+                <div class="row g-3 mb-3 d-none">
+                    <!-- Recent Activity -->
+                    <div class="col-6">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-clock"></i>
+                                </div>
+                                <span class="card-title-rc">Recent Activity</span>
+                            </div>
+                            <div class="rc-card-body">
+                                <div class="timeline">
+                                    <div class="tl-item">
+                                        <div class="tl-dot-wrap">
+                                            <div class="tl-dot" style="background:var(--success);"></div>
+                                            <div class="tl-line"></div>
+                                        </div>
+                                        <div>
+                                            <div class="tl-title">Account Registered</div>
+                                            <div class="tl-desc">New member profile created successfully</div>
+                                            <div class="tl-time">01 Mar 2026 · 12:00 AM</div>
+                                        </div>
+                                        </div>
+                                        <div class="tl-item">
+                                        <div class="tl-dot-wrap">
+                                            <div class="tl-dot" style="background:var(--primary);"></div>
+                                            <div class="tl-line"></div>
+                                        </div>
+                                        <div>
+                                            <div class="tl-title">Profile Information Submitted</div>
+                                            <div class="tl-desc">Personal info, membership type, and joining purpose added</div>
+                                            <div class="tl-time">01 Mar 2026 · 12:05 AM</div>
+                                        </div>
+                                        </div>
+                                        <div class="tl-item">
+                                        <div class="tl-dot-wrap">
+                                            <div class="tl-dot" style="background:var(--accent);"></div>
+                                            <div class="tl-line"></div>
+                                        </div>
+                                        <div>
+                                            <div class="tl-title">Last Login Session</div>
+                                            <div class="tl-desc">Active session from browser — Turkey</div>
+                                            <div class="tl-time">02 Mar 2026 · 6:39 AM</div>
+                                        </div>
+                                        </div>
+                                        <div class="tl-item">
+                                        <div class="tl-dot-wrap">
+                                            <div class="tl-dot" style="background:var(--border);"></div>
+                                        </div>
+                                        <div>
+                                            <div class="tl-title" style="color:var(--text-muted);">No further activity recorded</div>
+                                            <div class="tl-desc">Member has not posted or interacted yet</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Contact & Communication -->
+                    <div class="col-6">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-comment"></i>
+                                </div>
+                                <span class="card-title-rc">Contact &amp; Communication</span>
+                                <div class="card-header-right">
+                                    <button class="btn-edit" onclick="openModal('modal-contact')">
+                                        <i class="fi fi-rr-pencil"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="rc-card-body">
+                                <div class="info-row"><span class="info-key">Primary Email</span><span class="info-val" style="font-weight:500;color:#4e4b6e;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dfb2b0acabbeb9b6b5aaadedef9fb8b2beb6b3f1bcb0b2">[email&#160;protected]</a></span></div>
+                                <div class="info-row"><span class="info-key">Phone Number</span><span class="info-val muted">Not provided</span></div>
+                                <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val muted">Not linked</span></div>
+                                <div class="info-row"><span class="info-key">ResearchGate</span><span class="info-val muted">Not linked</span></div>
+                                <div class="info-row"><span class="info-key">ORCID</span><span class="info-val muted">Not linked</span></div>
+                                <div class="info-row"><span class="info-key">Personal Website</span><span class="info-val muted">Not provided</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ── ENGAGEMENT HISTORY ── -->
+                <div class="sec-label" style="margin-top:8px;">Engagement History</div>
+                <div class="engage-section">
+                    <div class="engage-header">
+                        <div class="engage-header-top">
+                            <div class="engage-title-wrap">
+                                <div class="card-icon"><i class="fi fi-rr-calendar"></i></div>
+                                <span class="engage-title">All Engagements</span>
+                            </div>
+                            <div class="engage-summary">
+                                <span class="sum-chip sum-chip-event"><span>2</span> Events</span>
+                                <span class="sum-chip sum-chip-workshop"><span>1</span> Workshop</span>
+                                <span class="sum-chip sum-chip-course"><span>1</span> Course</span>
+                            </div>
+                        </div>
+                        <div class="engage-tabs">
+                            <div class="etab tab-event active" onclick="switchTab('events',this)">
+                                <i class="fi fi-rr-calendar"></i> Events <span class="etab-count">2</span>
+                            </div>
+                            <div class="etab tab-workshop" onclick="switchTab('workshops',this)">
+                                <i class="fi fi-rr-chalkboard-user"></i> Workshops <span class="etab-count">1</span>
+                            </div>
+                            <div class="etab tab-course" onclick="switchTab('courses',this)">
+                                <i class="fi fi-ts-book-open-cover"></i> Courses <span class="etab-count">1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- EVENTS -->
+                    <div id="panel-events" class="tab-panel active">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                <th>Event Name</th>
+                                <th>Format</th>
+                                <th>Location</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Amount Paid</th>
+                                <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="theme-bold">PhD Info Webinar 2026</div>
+                                        <span class="light-text">Hosted by Research Café</span>
+                                    </td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
+                                    <td>
+                                        <div>01 Mar 2026</div>
+                                        <span class="light-text">10:00 AM GMT</span>
+                                    </td>
+                                    <td>
+                                        <div>01 Mar 2026</div>
+                                        <span class="light-text">12:00 AM GMT</span>
+                                    </td>
+                                    <td><span class="cell-amount free">Free</span></td>
+                                    <td><span class="gen-badge green"><span class="pill-dot"></span>Attended</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="theme-bold">Research Skills Bootcamp</div>
+                                        <span class="light-text">Hosted by Research Café</span>
+                                    </td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                    <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
+                                    <td>
+                                        <div>20 Mar 2026</div>
+                                        <span class="light-text">2:00 PM GMT</span>
+                                    </td>
+                                    <td>
+                                        <div>20 Mar 2026</div>
+                                        <span class="light-text">5:00 PM GMT</span>
+                                    </td>
+                                    <td><span class="cell-amount">£15.00</span></td>
+                                    <td><span class="gen-badge red"><span class="pill-dot"></span>Upcoming</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- WORKSHOPS -->
+                    <div id="panel-workshops" class="tab-panel">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                <th>Workshop Name</th>
+                                <th>Format</th>
+                                <th>Location</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Amount Paid</th>
+                                <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                <td>
+                                    <div class="theme-bold">Academic Writing 101</div>
+                                    <span class="light-text">Research Café Workshop Series</span>
+                                </td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
+                                <td>
+                                    <div>20 Mar 2026</div>
+                                    <span class="light-text">11:00 AM GMT</span>
+                                </td>
+                                <td>
+                                    <div>20 Mar 2026</div>
+                                    <span class="light-text">1:00 PM GMT</span>
+                                </td>
+                                <td><span class="cell-amount">£25.00</span></td>
+                                <td><span class="gen-badge red"><span class="pill-dot"></span>Upcoming</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- COURSES -->
+                    <div id="panel-courses" class="tab-panel">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                <th>Course Name</th>
+                                <th>Format</th>
+                                <th>Location</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Amount Paid</th>
+                                <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                <td>
+                                    <div class="theme-bold">PhD Application Masterclass</div>
+                                    <span class="light-text">Research Café · Self-paced</span>
+                                </td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span></td>
+                                <td><span class="fmt-badge fmt-online"><i class="fi fi-rr-globe"></i> Global</span></td>
+                                <td>
+                                    <div>01 Mar 2026</div>
+                                    <span class="light-text">Enrolled</span>
+                                </td>
+                                <td>
+                                    <div>30 Jun 2026</div>
+                                    <span class="light-text">Deadline</span>
+                                </td>
+                                <td><span class="cell-amount">£89.00</span></td>
+                                <td><span class="gen-badge blue"><span class="pill-dot"></span>In Progress</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@endsection
+
+@push('js')
+<script>
+
+    $(document).ready(function(){
+
+        $(".dob").flatpickr({
+            dateFormat: 'd-m-Y',
+            maxDate: "today",
+            allowInput: false,
+            defaultDate: document.querySelector(".dob").value
+        });
+
+        $(".edit-personal-box").hide();
+        $(".edit-personal").click(function () {
+            $(".personal-box").slideToggle(300);
+            $(".edit-personal-box").slideToggle(300);
+        });
+        $(".edit-personal-box-close").click(function () {
+            $(".edit-personal-box").slideUp(300);
+            $(".personal-box").slideToggle(300);
+        });
+
+        $(".edit-academic-box").hide();
+        $(".edit-academic").click(function () {
+            $(".academic-box").slideToggle(300);
+            $(".edit-academic-box").slideToggle(300);
+        });
+        $(".edit-academic-box-close").click(function () {
+            $(".edit-academic-box").slideUp(300);
+            $(".academic-box").slideToggle(300);
+        });
+
+    });
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
+
+    function showToast(msg = 'Changes saved') {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function saveModal(id) {
+        if (id === 'modal-personal') {
+        const map = { 'f-name': 'd-name', 'f-email': 'd-email', 'f-gender': 'd-gender' };
+        Object.entries(map).forEach(([inp, disp]) => { const el = document.getElementById(disp); if (el) el.textContent = document.getElementById(inp).value; });
+        const dobVal = document.getElementById('f-dob').value;
+        if (dobVal) { const d = new Date(dobVal); document.getElementById('d-dob').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+        const nat = document.getElementById('f-nationality').value;
+        document.getElementById('d-nationality').textContent = nat ? '🇹🇷 ' + nat : '';
+        }
+        closeModal(id); showToast('Changes saved');
+    }
+
+    function savePlatform() {
+        const memberVal  = document.getElementById('p-member').value;
+        const consultVal = document.getElementById('p-consultant').value;
+        const modVal     = document.getElementById('p-mod').value;
+        setToggle('g1', memberVal === 'Yes');
+        setToggle('g2', consultVal === 'Yes');
+        setToggle('g3', modVal === 'Yes');
+        syncModeratorBtn(modVal === 'Yes');
+        closeModal('modal-platform'); showToast('Platform roles updated');
+    }
+
+    function setToggle(group, isYes) {
+        document.querySelectorAll(`[data-group="${group}"]`).forEach(btn => {
+        btn.classList.remove('active-yes', 'active-no');
+        if (btn.textContent.trim() === 'Yes') btn.classList.toggle('active-yes', isYes);
+        else btn.classList.toggle('active-no', !isYes);
+        });
+    }
+
+    function toggle(clicked, val) {
+        const group = clicked.closest('.toggle-group');
+        group.querySelectorAll('.tog').forEach(b => b.classList.remove('active-yes','active-no'));
+        clicked.classList.add(val === 'yes' ? 'active-yes' : 'active-no');
+        if (clicked.dataset.group === 'g3') syncModeratorBtn(val === 'yes');
+        if (clicked.dataset.group === 'g1') document.getElementById('p-member').value    = val === 'yes' ? 'Yes' : 'No';
+        if (clicked.dataset.group === 'g2') document.getElementById('p-consultant').value = val === 'yes' ? 'Yes' : 'No';
+        if (clicked.dataset.group === 'g3') document.getElementById('p-mod').value        = val === 'yes' ? 'Yes' : 'No';
+    }
+
+    function syncModeratorBtn(isMod) {
+        const btn = document.getElementById('heroModBtn');
+        if (isMod) {
+        btn.innerHTML = `<i class="fi fi-rr-shield-exclamation"></i> Remove Moderator`;
+        btn.style.background = '#166634';
+        } else {
+        btn.innerHTML = `<i class="fi fi-rr-shield-check"></i> Make Moderator`;
+        btn.style.background = '';
+        }
+    }
+
+    function toggleModerator() {
+        const togYes = document.getElementById('modTogYes');
+        const togNo  = document.getElementById('modTogNo');
+        const isMod  = togYes.classList.contains('active-yes');
+        togYes.classList.remove('active-yes','active-no');
+        togNo.classList.remove('active-yes','active-no');
+        if (isMod) { togNo.classList.add('active-no'); syncModeratorBtn(false); document.getElementById('p-mod').value = 'No'; }
+        else { togYes.classList.add('active-yes'); syncModeratorBtn(true); document.getElementById('p-mod').value = 'Yes'; }
+    }
+
+    function openNoteEditor() {
+        const display = document.getElementById('noteDisplay');
+        const editWrap = document.getElementById('noteEditWrap');
+        document.getElementById('noteTextarea').value = display.dataset.note || '';
+        display.classList.add('hidden'); editWrap.classList.add('active');
+        document.getElementById('noteTextarea').focus();
+    }
+    function cancelNote() { document.getElementById('noteDisplay').classList.remove('hidden'); document.getElementById('noteEditWrap').classList.remove('active'); }
+    function saveNote() {
+        const val = document.getElementById('noteTextarea').value.trim();
+        const display = document.getElementById('noteDisplay');
+        display.dataset.note = val;
+        display.textContent = val || 'No admin notes added for this member yet.';
+        display.style.fontStyle = val ? 'normal' : 'italic';
+        display.style.color = val ? 'var(--text)' : '';
+        cancelNote(); showToast('Admin note saved');
+    }
+
+    function switchTab(name, el) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.etab').forEach(t => t.classList.remove('active'));
+        document.getElementById('panel-' + name).classList.add('active');
+        el.classList.add('active');
+    }
+</script>
+@endpush
