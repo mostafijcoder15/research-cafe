@@ -135,6 +135,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventDetailsAdmin'])
                 ->name('admin-cafe-manage-event-details');
 
+        Route::get('manage-event/details-new',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventDetailsAdminNew'])
+                ->name('admin-cafe-manage-event-details-new');
+
         Route::get('manage-workshop/details/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageWorkshopDetails'])
                 ->name('admin-cafe-manage-workshop-details');
