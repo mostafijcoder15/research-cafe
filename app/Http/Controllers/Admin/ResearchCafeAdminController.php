@@ -455,6 +455,10 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.event.manage_event_details', $data);
     }
 
+    public function researchManageEventDetailsAdminNew(){
+        return view('research_cafe.cafe_admin.event.manage_event_details_new');
+    }
+
     public function researchManageWorkshopAdmin(){
         $adminUser = Auth::guard('admin')->user();
         $workshops = Event::where('status', 1)

@@ -518,6 +518,12 @@ textarea {
 	border-color: var(--primary);
 	background: var(--primary-soft);
 }
+.upload-zone .fi-rr-picture {
+	font-size: 26px;
+    color: var(--primary);
+    margin: 0 auto;
+    width: fit-content;
+}
 .upload-zone .upload-title {
 	font-size: 14px;
 	font-weight: 700;
@@ -1645,7 +1651,7 @@ textarea {
                                         <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
                                             <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
                                             <div id="banner-placeholder">
-                                                <i class="fi fi-rr-picture d-flex" style="font-size:26px;color:var(--primary);"></i>
+                                                <i class="fi fi-rr-picture d-flex"></i>
                                                 <div class="upload-title">Upload Banner Image</div>
                                                 <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
                                             </div>
@@ -2302,11 +2308,11 @@ textarea {
                                         </div>
                                     </div>
                                     <div class="row g-3 mb-3">
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Format</div>
                                             <span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span>
                                         </div>
-                                        <div class="col">
+                                        <div class="col-md-9">
                                             <div class="review-meta-key">Session Link</div>
                                             <div class="review-meta-val-link">https://meet.example.com/ai-enterprise-2025</div>
                                         </div>
@@ -2332,30 +2338,30 @@ textarea {
                                     </div>
                                     <div class="review-divider"></div>
                                     <div class="row g-3 mb-3">
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Reg. Deadline</div>
                                             <div class="review-meta-val-lg">10 Aug 2025 · 11:59 PM</div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Timezone</div>
                                             <div class="review-meta-val-lg">IST (GMT+5:30)</div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Language</div>
                                             <div class="d-flex gap-2 mt-1"><span class="gen-badge">English</span><span class="gen-badge">Hindi</span></div>
                                         </div>
                                     </div>
                                     <div class="review-divider"></div>
                                     <div class="row g-3">
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Audience</div>
                                             <div class="review-meta-val">Members Only</div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Country</div>
                                             <div class="review-meta-val">All Countries</div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Capacity</div>
                                             <div class="review-meta-val">500 participants · 400 limit</div>
                                         </div>
@@ -2485,7 +2491,7 @@ textarea {
                                     </div>
                                     <div class="review-speaker-row">
                                         <div class="speaker-avatar-initials">
-                                            <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/ar.svg" class="img-fluid" alt="Flag" data-tooltip="Argentina">
+                                            <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina">
                                         </div>
                                         <div>
                                             <div class="review-speaker-name">Dr. Ananya Krishnan</div>
@@ -2495,7 +2501,7 @@ textarea {
                                     </div>
                                     <div class="review-speaker-row">
                                         <div class="speaker-avatar-initials">
-                                            <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/at.svg" class="img-fluid" alt="Flag" data-tooltip="Austria">
+                                            <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Australia">
                                         </div>
                                         <div>
                                             <div class="review-speaker-name">Marcus Reynolds</div>
@@ -2505,12 +2511,12 @@ textarea {
                                     </div>
                                     <div class="review-speaker-row">
                                         <div class="speaker-avatar-initials">
-                                            <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/az.svg" class="img-fluid" alt="Flag" data-tooltip="Azerbaijan">
+                                            <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Azerbaijan">
                                         </div>
                                         <div>
                                             <div class="review-speaker-name">Shreya Patel</div>
                                             <div class="review-speaker-role">Research Lead · DeepMind</div>
-                                            <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span><span class="gen-badge">Website</span></div>
+                                            <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span></div>
                                         </div>
                                     </div>
                                 </div>
