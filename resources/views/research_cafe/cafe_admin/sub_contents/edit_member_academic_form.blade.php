@@ -1,7 +1,7 @@
 <form class="academic_form" action="{{route('admin.ajax-post',['name'=>'update_member_academic_info'])}}" method="POST">
     {{ csrf_field() }}
     <input type="hidden" name="id" value="{{ $editData->id }}">
-    <div class="row">
+    <div class="row member-academic">
         <div class="col-md-6 form-group mb-3">
             <label class="form-label">Location</label>
             <select id="f-country" name="institute_country" class="form-control">
@@ -13,11 +13,11 @@
         </div>
         <div class="col-md-6 form-group mb-3">
             <label class="form-label">Institute / University</label>
-            <input type="text" name="university" id="university" class="form-control" value="" placeholder="Institute / University">
+            <input type="text" name="university" id="university" class="form-control" value="{{ $editData->university ?? '' }}" placeholder="Institute / University">
         </div>
         <div class="col-md-6 form-group mb-3">
             <label class="form-label">Current Status</label>
-            <select id="f-gender" class="form-control" disabled>
+            <select name="current_level" id="f-gender" class="form-control">
                 <option value="1" {{ $editData->current_level == 1 ? 'selected' : '' }}>
                     Student
                 </option>
@@ -92,7 +92,7 @@
         </div>
         <div class="col-md-6 form-group mb-3">
             <label class="form-label">Field of Study</label>
-            <input type="text" name="study_field" id="study_field" class="form-control" value="" placeholder="Not specified">
+            <input type="text" name="study_field" id="study_field" class="form-control" value="{{ $editData->study_field ?? '' }}" placeholder="Not specified">
         </div>
         <div class="col-md-6 form-group mb-3">
             <label class="form-label">Target PhD Country</label>
@@ -122,7 +122,7 @@
                     $purposes = $purposes ? [$purposes] : [];
                 }
             @endphp
-            <div class="radio_box">
+            <div class="member radio_box">
                 @if(in_array($editData->current_level, [1]))
                     <label>
                         <input type="checkbox" name="joining_purpose[]" value="1" {{ in_array(1, $purposes) ? 'checked' : '' }} id="advance_research_skill"/>
@@ -178,7 +178,7 @@
                     </label>
                 @endif
             </div>
-            <textarea name="others_joining_purpose_reaseons" id="others_reaseons" class="form-control mt-2 {{ in_array(9, $purposes) ? '' : 'd-none' }}" value="{{ old('others_joining_purpose_reaseons', $editData->others_joining_purpose_reaseons ?? '') }}" cols="30" rows="2" placeholder="Enter purposes, one per line"></textarea>
+            <textarea name="others_joining_purpose_reaseons" id="others_reaseons" class="form-control mt-2 {{ in_array(9, $purposes) ? '' : 'd-none' }}" cols="30" rows="2" placeholder="Enter purposes, one per line">{{ $editData->others_joining_purpose_reaseons ?? '' }}</textarea>
         </div>
     </div>
     <div class="btn-box">

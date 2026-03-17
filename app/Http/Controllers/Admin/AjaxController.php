@@ -571,7 +571,7 @@ class AjaxController extends Controller
                 ['msg'=>'Member deleted successfully.']
             );
         }elseif($name=="update_member_personal_info"){
-            
+
             $member = ResearchCafe::find($req->id);
             $member->first_name = $req->first_name;
             $member->last_name = $req->last_name;
@@ -583,6 +583,41 @@ class AjaxController extends Controller
 
             return response(
                 ['msg'=>'Member updated successfully.']
+            );
+        }elseif($name=="update_member_academic_info"){
+
+            $member = ResearchCafe::find($req->id);
+            $member->university = $req->university;
+            $member->institute_country = $req->institute_country;
+            $member->current_level = $req->current_level;
+            $member->height_academic_level = $req->height_academic_level;
+            $member->study_field = $req->study_field;
+            $member->target_phd_country = $req->target_phd_country;
+            $member->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+            $member->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons;
+            $member->update();
+
+            return response(
+                ['msg'=>'Member academic updated successfully.']
+            );
+        }elseif($name=="change_moderator_status"){
+
+            $moderator = ResearchCafe::find($req->id);
+            $moderator->moderator_status = $req->status;
+            $moderator->save();
+
+            return response(
+                ['msg'=>'Member status updated successfully.']
+            );
+
+        }elseif($name=="change_member_status"){
+
+            $moderator = ResearchCafe::find($req->id);
+            $moderator->account_status = $req->status;
+            $moderator->update();
+
+            return response(
+                ['msg'=>'Member type status updated successfully.']
             );
         }
     }

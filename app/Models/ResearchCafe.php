@@ -10,9 +10,9 @@ use Illuminate\Notifications\Notifiable;
 class ResearchCafe extends Authenticatable
 // class ResearchCafe extends Model
 {
-    use Notifiable;  
-    
-    // protected $guard = 'researchcafe'; 
+    use Notifiable;
+
+    // protected $guard = 'researchcafe';
     protected $table = 'research_cafes';
 
     protected $fillable = [
@@ -33,6 +33,10 @@ class ResearchCafe extends Authenticatable
         'is_research_professional',
         'joining_purpose',
         'others_joining_purpose_reaseons',
+        'study_field',
+        'target_phd_country',
+        'moderator_status', // 1 = Make Moderator; 2 = Remove Moderator
+        'account_status', // 1= Active; 2 = Suspend
         'status',
         'last_logged_timezone',
         'last_logged_at',
@@ -56,5 +60,9 @@ class ResearchCafe extends Authenticatable
     public function instituteCountry(){
         return $this->belongsTo('App\Country', 'institute_country');
     }
-    
+
+    public function targetCountry(){
+        return $this->belongsTo('App\Country', 'target_phd_country');
+    }
+
 }

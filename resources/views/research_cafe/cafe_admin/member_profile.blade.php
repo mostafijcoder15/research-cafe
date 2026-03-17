@@ -786,6 +786,44 @@
 	margin-top: 2px;
 }
 
+   .member-academic .radio_box {
+        /* display: flex; */
+        flex-wrap: wrap;
+    }
+    .member-academic .radio_box label {
+        display: flex;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        margin-top: 0.25rem;
+    }
+    .member-academic .radio_box label input {
+        position: absolute;
+        left: -9999px;
+    }
+    .member-academic .radio_box label input:checked + span:before {
+        box-shadow: inset 0 0 0 0.3em #50519e99;
+    }
+    .member-academic .radio_box label span {
+        display: flex;
+        align-items: center;
+        padding: 0 0.35em 0 0;
+        border-radius: .375rem;
+        transition: 0.25s ease;
+    }
+    .member-academic .radio_box label span:before {
+        display: flex;
+        flex-shrink: 0;
+        content: "";
+        background-color: #fff;
+        width: 1em;
+        height: 1em;
+        border-radius: .25rem;
+        margin-right: 0.375em;
+        transition: 0.25s ease;
+        box-shadow: inset 0 0 0 0.125em #50519e61;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -844,19 +882,30 @@
                                             <span style="width:1px;height:14px;background:rgba(91,91,214,0.2);display:inline-block;flex-shrink:0;"></span>
                                             <span class="gen-badge role-phd-applicant">{{ in_array($registeredMember->current_level, array_keys($levelMap)) ? $levelMap[$registeredMember->current_level] : '' }}</span>
                                         @endif
-                                        <span class="gen-badge green">
-                                            <span class="chip-dot"></span>
-                                            Active
+
+                                        <span class="gen-badge {{ $registeredMember->account_status == 1 ? 'green' : 'red' }}">
+                                            <span class="chip-dot {{ $registeredMember->account_status == 1 ? 'active' : 'suspended' }}"></span>
+                                            {{ $registeredMember->account_status == 1 ? 'Active' : 'Suspended' }}
                                         </span>
                                         <span class="gen-badge">Basic Member</span>
                                     </div>
                                 </div>
                                 <!-- Actions -->
                                 <div class="col-auto hero-actions-col">
-                                    <button class="btn-rc btn-rc-primary" id="heroModBtn" onclick="toggleModerator()">
+                                    {{-- <button class="btn-rc btn-rc-primary" id="heroModBtn" onclick="toggleModerator()">
                                         <i class="fi fi-rr-shield-check"></i>
                                         Make Moderator
-                                    </button>
+                                    </button> --}}
+                                    @if($registeredMember->moderator_status == 1)
+                                        <button class="btn-rc btn-rc-primary moderator_btn" data-id="{{ $registeredMember->id }}" data-val="2" id="heroModBtn">
+                                            <i class="fi fi-rr-shield-check"></i>
+                                            Make Moderator
+                                        </button>
+                                    @else
+                                        <button class="btn-rc btn-rc-primary moderator_btn" data-id="{{ $registeredMember->id }}" data-val="1" style="background: #166634;">
+                                        <i class="fi fi-rr-shield-exclamation"></i> Remove Moderator
+                                        </button>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -865,7 +914,12 @@
                         <div class="hero-stats-strip">
                             <div class="row g-0">
                                 <div class="col hstat">
-                                <div class="hstat-num" style="font-size:13px;font-weight:800;">🇹🇷 Turkey</div>
+                                <div class="hstat-num" style="font-size:13px;font-weight:800;">
+                                    @if(cn($registeredMember,'country'))
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'country.name','')}}" onerror="this.style.display='none';" style="width: 12px; height:12px;">
+                                        {{cn($registeredMember,'country.name')}}
+                                   @endif
+                               </div>
                                 <div class="hstat-label">Location</div>
                                 </div>
                                 <div class="col hstat">
@@ -889,7 +943,7 @@
                                 <div class="hstat-label">Courses Enrolled</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num" style="font-size:13px;font-weight:800;">01 Mar 2026</div>
+                                <div class="hstat-num" style="font-size:13px;font-weight:800;">{{ date('d M Y', strtotime($registeredMember->created_at))}}</div>
                                 <div class="hstat-label">Joined</div>
                                 </div>
                             </div>
@@ -953,8 +1007,8 @@
                                 <span class="card-title-rc">Membership Details</span>
                                 <div class="card-header-right">
                                     <div class="btn-group btn-group-sm" role="group" aria-label="Basic mixed styles example">
-                                        <button type="button" class="btn btn-outline-success">Active</button>
-                                        <button type="button" class="btn btn-outline-secondary">Suspended</button>
+                                        <button  class="btn @if($registeredMember->account_status == 1) btn-success  @else btn-outline-success @endif member_type"  data-id="{{ $registeredMember->id }}" data-val="1">Active</button>
+                                        <button class="btn member_type @if($registeredMember->account_status == 2) btn-secondary  @else btn-outline-secondary @endif" data-id="{{ $registeredMember->id }}" data-val="2">Suspended</button>
                                     </div>
                                 </div>
                             </div>
@@ -968,7 +1022,11 @@
                                 <div class="info-row">
                                     <span class="info-key">Account Status</span>
                                     <span class="info-val">
-                                        <span class="gen-badge green">✓ Active</span>
+                                        @if($registeredMember->account_status == 1)
+                                            <span class="gen-badge green">✓ Active</span>
+                                        @elseif($registeredMember->account_status == 2)
+                                            <span class="gen-badge red">✗ Suspended</span>
+                                        @endif
                                     </span>
                                 </div>
                                 <div class="info-row">
@@ -1047,8 +1105,20 @@
                                 <div class="info-row"><span class="info-key">Highest Qualification</span><span class="info-val">
                                     {{ $heightLevels[$registeredMember->height_academic_level] ?? 'Not specified' }}</span>
                                 </div>
-                                <div class="info-row"><span class="info-key">Field of Study</span><span class="info-val muted">Not specified</span></div>
-                                <div class="info-row"><span class="info-key">Target PhD Country</span><span class="info-val muted">Not specified</span></div>
+                                <div class="info-row"><span class="info-key">Field of Study</span>
+                                    @if($registeredMember->study_field)
+                                      <span class="info-val">{{ $registeredMember->study_field }}</span>
+                                    @else
+                                        <span class="info-val muted">Not specified</span>
+                                    @endif
+                                </div>
+                                <div class="info-row"><span class="info-key">Target PhD Country</span>
+                                    @if($registeredMember->target_phd_country)
+                                      <span class="info-val">{{ optional($registeredMember->targetCountry)->name ?? '' }}</span>
+                                    @else
+                                      <span class="info-val muted">Not specified</span>
+                                    @endif
+                                </div>
                                 @php
                                     $purposeTexts = [
                                         1 => 'To advance research skill for my dissertation',
@@ -1111,7 +1181,7 @@
                                 <div class="toggle-row">
                                     <span class="toggle-label">Type of Role?</span>
                                     <div class="toggle-group">
-                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Ambassador</button>
+                                    {{-- <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Ambassador</button> --}}
                                     <button class="tog active-no" onclick="toggle(this,'no')" data-group="g1">Moderator</button>
                                     </div>
                                 </div>
@@ -1417,6 +1487,70 @@
                 '#academic_form',
                 "{{ route('admin.sub-content', ['name'=>'edit_member_academic_form']) }}?id="+id
             );
+        });
+
+        $('.moderator_btn').on('click', function(){
+            var id = $(this).attr("data-id");
+            var status = $(this).attr("data-val");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                id: id,
+                status: status,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You want to change this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes!",
+                cancelButtonText: "No!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'change_moderator_status']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        setTimeout(function(){
+                            window.location.reload();
+                        }, 1500); // 1.5 seconds delay
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+
+        $('.member_type').on('click', function(){
+            var id = $(this).attr("data-id");
+            var status = $(this).attr("data-val");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                id: id,
+                status: status,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You want to change this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes!",
+                cancelButtonText: "No!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'change_member_status']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        setTimeout(function(){
+                            window.location.reload();
+                        }, 1500); // 1.5 seconds delay
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
         });
 
 
