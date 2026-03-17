@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
+use App\Country;
 use Carbon\Carbon;
 use Auth;
 use DB;
@@ -63,6 +64,12 @@ class SubContentController extends Controller
                 'registeredMemberList' => $registeredMemberList,
                 'page_sl' => $page_sl
             ];
+        }elseif($name=="edit_member_personal_form"){
+            $data['editData']= ResearchCafe::find($req->id);
+            $data['countries'] = Country::where('status',1)->orderBy('name','ASC')->get();
+        }elseif($name=="edit_member_academic_form"){
+            $data['editData']= ResearchCafe::find($req->id);
+            $data['countries'] = Country::where('status',1)->orderBy('name','ASC')->get();
         }
 
 		else $name='default';

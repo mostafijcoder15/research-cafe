@@ -46,7 +46,7 @@ use Auth;
 use Hash;
 use DB;
 use Illuminate\Support\Str;
- 
+
 
 
 class AjaxController extends Controller
@@ -55,7 +55,7 @@ class AjaxController extends Controller
     // {
     //     $this->middleware('admin.auth');
     // }
-    
+
     public function ajax_get($name, Request $req)
 	{
 		if(empty($name)){
@@ -569,6 +569,20 @@ class AjaxController extends Controller
             $eventMembership->delete();
             return response(
                 ['msg'=>'Member deleted successfully.']
+            );
+        }elseif($name=="update_member_personal_info"){
+            
+            $member = ResearchCafe::find($req->id);
+            $member->first_name = $req->first_name;
+            $member->last_name = $req->last_name;
+            $member->email = $req->email;
+            $member->dob = Carbon::parse($req->dob)->format('Y-m-d');
+            $member->nationality = $req->nationality;
+            $member->gender = $req->gender;
+            $member->save();
+
+            return response(
+                ['msg'=>'Member updated successfully.']
             );
         }
     }

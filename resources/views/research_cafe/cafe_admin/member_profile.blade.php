@@ -816,18 +816,34 @@
                                 <div class="col-auto avatar-col">
                                     <div class="avatar-wrap">
                                         <div class="avatar-ring">
-                                            <div class="avatar-inner">M</div>
+                                            <div class="avatar-inner">
+                                                {{ strtoupper(substr($registeredMember->first_name,0,1) . substr($registeredMember->last_name,0,1)) }}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- Name + chips -->
                                 <div class="col hero-info-col px-3">
                                     <div class="hero-eyebrow">Member Profile</div>
-                                    <div class="hero-name">Mostafijur Rahman</div>
+                                    <div class="hero-name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
                                     <div class="hero-meta">
-                                        <span class="gen-bdg-bold">26 02 00 07</span>
-                                        <span style="width:1px;height:14px;background:rgba(91,91,214,0.2);display:inline-block;flex-shrink:0;"></span>
-                                        <span class="gen-badge role-phd-applicant">PhD Applicant</span>
+                                        @if($registeredMember->membership_number)
+                                            <span class="gen-bdg-bold">{{$registeredMember->membership_number}}</span>
+                                        @endif
+                                        @php
+                                            $levelMap = [
+                                                1 => 'Student',
+                                                2 => 'PhD Applicant',
+                                                3 => 'PhD Student',
+                                                4 => 'Postdoctoral Researcher',
+                                                5 => 'Academic Faculty',
+                                                6 => 'Research Professional',
+                                            ];
+                                        @endphp
+                                        @if(!empty($registeredMember->current_level))
+                                            <span style="width:1px;height:14px;background:rgba(91,91,214,0.2);display:inline-block;flex-shrink:0;"></span>
+                                            <span class="gen-badge role-phd-applicant">{{ in_array($registeredMember->current_level, array_keys($levelMap)) ? $levelMap[$registeredMember->current_level] : '' }}</span>
+                                        @endif
                                         <span class="gen-badge green">
                                             <span class="chip-dot"></span>
                                             Active
@@ -838,7 +854,7 @@
                                 <!-- Actions -->
                                 <div class="col-auto hero-actions-col">
                                     <button class="btn-rc btn-rc-primary" id="heroModBtn" onclick="toggleModerator()">
-                                        <i class="fi fi-rr-shield-check"></i> 
+                                        <i class="fi fi-rr-shield-check"></i>
                                         Make Moderator
                                     </button>
                                 </div>
@@ -894,58 +910,36 @@
                                 </div>
                                 <span class="card-title-rc">Personal Information</span>
                                 <div class="card-header-right">
-                                    <button class="btn-edit edit-personal">
+                                    <button class="btn-edit edit-personal" id="edit_personal_form" data-id="{{ $registeredMember->id }}">
                                         <i class="fi fi-rr-pencil"></i> Edit
                                     </button>
                                 </div>
                             </div>
                             <div class="rc-card-body personal-box">
-                                <div class="info-row"><span class="info-key">Full Name</span><span class="info-val" id="d-name">Mostafijur Rahman</span></div>
-                                <div class="info-row"><span class="info-key">Email Address</span><span class="info-val" id="d-email">mostafizur@gmail.com</span></div>
-                                <div class="info-row"><span class="info-key">Date of Birth</span><span class="info-val" id="d-dob">11 March 1998</span></div>
-                                <div class="info-row"><span class="info-key">Gender</span><span class="info-val" id="d-gender">Male</span></div>
-                                <div class="info-row"><span class="info-key">Nationality</span><span class="info-val" id="d-nationality">🇹🇷 Turkish</span></div>
-                                <div class="info-row"><span class="info-key">Last Login</span><span class="info-val muted">02 Mar 2026 · 6:39 AM</span></div>
-                                <div class="info-row"><span class="info-key">Account Created</span><span class="info-val muted">01 Mar 2026</span></div>
+                                <div class="info-row"><span class="info-key">Full Name</span><span class="info-val" id="d-name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</span></div>
+                                <div class="info-row"><span class="info-key">Email Address</span><span class="info-val" id="d-email">{{$registeredMember->email }}</span></div>
+                                <div class="info-row"><span class="info-key">Date of Birth</span><span class="info-val" id="d-dob">{{date('d M Y', strtotime($registeredMember->dob))}}</span></div>
+                                <div class="info-row"><span class="info-key">Gender</span><span class="info-val" id="d-gender">{{
+                                $registeredMember->gender === 'male'
+                                    ? 'Male'
+                                    : ($registeredMember->gender === 'female' ? 'Female' : 'Not Specified')
+                                }}</span></div>
+                                @if(cn($registeredMember,'country'))
+                                    <div class="info-row"><span class="info-label">Nationality</span><span class="info-val" id="d-nationality">
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'country.name','')}}" onerror="this.style.display='none';" style="width: 12px; height:12px;">
+
+                                        {{cn($registeredMember,'country.name')}}
+                                    </span></div>
+                                @endif
+
+                                @if($registeredMember->last_logged_at)
+                                    <div class="info-row"><span class="info-label">Last Login</span><span class="info-val muted">{{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</span></div>
+                                @endif
+
+                                <div class="info-row"><span class="info-key">Account Created</span><span class="info-val muted">{{ date('d M Y', strtotime($registeredMember->created_at))}}</span></div>
                             </div>
                             <div class="rc-card-body edit-personal-box">
-                                <div class="row">
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Full Name</label>
-                                        <input type="text" class="form-control" id="f-name" value="Mostafijur Rahman">
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Email Address</label>
-                                        <input type="email" id="f-email" class="form-control" value="mostafijur20@gmail.com">
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Date of Birth</label>
-                                        <input type="text" id="dob" class="form-control dob" value="11-03-1998">
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Gender</label>
-                                        <select id="f-gender" class="form-control">
-                                            <option selected disabled>Select one</option>
-                                            <option >Male</option>
-                                            <option>Female</option>
-                                            <option>Non-binary</option>
-                                            <option>Prefer not to say</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-12 form-group">
-                                        <label class="form-label">Nationality</label>
-                                        <select id="f-nationality" class="form-control">
-                                            <option selected disabled>Select one</option>
-                                            <option >Bangladesh</option>
-                                            <option>United Kingdom</option>
-                                            <option>Nepal</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="btn-box">
-                                    <button class="btn-rc btn-rc-cancel edit-personal-box-close">Cancel</button>
-                                    <button class="btn-rc btn-rc-primary">Save Changes</button>
-                                </div>
+                                <div id="personal_form"></div>
                             </div>
                         </div>
                     </div>
@@ -965,8 +959,11 @@
                                 </div>
                             </div>
                             <div class="rc-card-body">
-                                <div class="info-row"><span class="info-key">Member ID</span><span class="info-val muted">26 02 00 07</span></div>
-                                <div class="info-row"><span class="info-key">Joining Date</span><span class="info-val">01 March 2026</span></div>
+                                @if($registeredMember->membership_number)
+                                    <div class="info-row"><span class="info-key">Member ID</span><span class="info-val muted">{{$registeredMember->membership_number}}</span></div>
+                                @endif
+
+                                <div class="info-row"><span class="info-key">Joining Date</span><span class="info-val">{{ date('d M Y', strtotime($registeredMember->created_at))}}</span></div>
                                 <div class="info-row"><span class="info-key">Membership Type</span><span class="info-val"><span class="gen-badge">Basic</span></span></div>
                                 <div class="info-row">
                                     <span class="info-key">Account Status</span>
@@ -997,74 +994,96 @@
                                 </div>
                                 <span class="card-title-rc">Academic &amp; Institute</span>
                                 <div class="card-header-right">
-                                    <button class="btn-edit edit-academic">
+                                    <button class="btn-edit edit-academic" id="edit_academic_form" data-id="{{ $registeredMember->id }}">
                                         <i class="fi fi-rr-pencil"></i> Edit
                                     </button>
                                 </div>
                             </div>
                             <div class="rc-card-body academic-box">
-                                <div class="info-row"><span class="info-key">Location</span><span class="info-val muted">N/A</span></div>
-                                <div class="info-row"><span class="info-key">Institute</span><span class="info-val muted">Not specified</span></div>
-                                <div class="info-row"><span class="info-key">User Type</span><span class="info-val"><span class="gen-badge role-phd-applicant">PhD Applicant</span></span></div>
-                                <div class="info-row"><span class="info-key">Highest Qualification</span><span class="info-val">Masters Degree</span></div>
+                                <div class="info-row"><span class="info-key">Location</span>
+                                    @if(!empty($registeredMember->institute_country))
+                                      <span class="info-val">{{ optional($registeredMember->instituteCountry)->name ?? ''}}</span>
+                                    @else
+                                        <span class="info-val muted">N/A</span>
+                                    @endif
+                                </div>
+                                <div class="info-row"><span class="info-key">Institute</span>
+                                    @if(!empty($registeredMember->university))
+                                       <span class="info-val">{{ $registeredMember->university }}</span>
+                                    @else
+                                       <span class="info-val muted">Not specified</span>
+                                    @endif
+                                </div>
+
+                                @php
+                                    $levelMap = [
+                                        1 => 'Student',
+                                        2 => 'PhD Applicant',
+                                        3 => 'PhD Student',
+                                        4 => 'Postdoctoral Researcher',
+                                        5 => 'Academic Faculty',
+                                        6 => 'Research Professional',
+                                    ];
+                                @endphp
+                                @if($registeredMember->current_level && $registeredMember->current_level != 0)
+                                    <div class="info-row"><span class="info-key">User Type</span><span class="info-val"><span class="gen-badge role-phd-applicant">{{ in_array($registeredMember->current_level, array_keys($levelMap)) ? $levelMap[$registeredMember->current_level] : '' }}</span></span></div>
+                                @endif
+
+                                @php
+                                    $heightLevels = [
+                                        '00' => 'Below Undergraduate',
+                                        '01' => 'Undergraduate',
+                                        '02' => 'PostGraduate',
+                                        '03' => 'PhD Student',
+                                        '04' => 'PhD Candidate',
+                                        '05' => 'Post PhD or Higher',
+                                        '06' => 'Degree',
+                                        '07' => 'Bachelor',
+                                        '08' => 'Masters',
+                                        '09' => 'MPhil',
+                                        '10' => 'Post Doctoral'
+                                    ];
+                                @endphp
+                                <div class="info-row"><span class="info-key">Highest Qualification</span><span class="info-val">
+                                    {{ $heightLevels[$registeredMember->height_academic_level] ?? 'Not specified' }}</span>
+                                </div>
                                 <div class="info-row"><span class="info-key">Field of Study</span><span class="info-val muted">Not specified</span></div>
                                 <div class="info-row"><span class="info-key">Target PhD Country</span><span class="info-val muted">Not specified</span></div>
+                                @php
+                                    $purposeTexts = [
+                                        1 => 'To advance research skill for my dissertation',
+                                        2 => 'To prepare for a PhD with insights and guidance',
+                                        3 => 'To learn research skills for freelancing work',
+                                        4 => 'To support my PhD Journey',
+                                        5 => 'To support my academic career as a teacher',
+                                        6 => 'To gain research skills for a non-academic career.',
+                                        7 => 'To advance my research skills for freelancing work.',
+                                        8 => 'To gain research skills for my career growth.',
+                                        9 => 'Others',
+                                    ];
+                                    $purposes = json_decode($registeredMember->joining_purpose, true);
+                                    if (!is_array($purposes)) {
+                                        $purposes = $purposes ? [$purposes] : [];
+                                    }
+                                @endphp
                                 <div class="inner-heading">Purpose of Joining</div>
-                                <ul class="purpose-list">
-                                    <li>To learn research skills for freelancing work</li>
-                                    <li>To support my PhD Journey</li>
-                                </ul>
+                                @if(!empty($purposes))
+                                    <ul class="purpose-list">
+                                        @foreach($purposes as $purpose)
+                                            @if(isset($purposeTexts[$purpose]))
+                                                <li>
+                                                    {{ $purposeTexts[$purpose] }}
+                                                    @if($purpose == 9 && !empty($registeredMember->others_joining_purpose_reaseons))
+                                                        – {{ $registeredMember->others_joining_purpose_reaseons }}
+                                                    @endif
+                                                </li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                @endif
                             </div>
                             <div class="rc-card-body edit-academic-box">
-                                <div class="row">
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Location</label>
-                                        <input type="text" class="form-control" id="location" value="" placeholder="City, Country">
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Institute / University</label>
-                                        <input type="text" id="institute" class="form-control" value="" placeholder="Not specified">
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Current Status</label>
-                                        <select id="f-gender" class="form-control">
-                                            <option selected disabled>Select one</option>
-                                            <option >PhD Applicant</option>
-                                            <option>PhD Student</option>
-                                            <option>Masters Student</option>
-                                            <option>Postdoctoral Researcher</option>
-                                            <option>Academic Faculty</option>
-                                            <option>Research Professional</option>
-                                            <option>Student</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Highest Qualification</label>
-                                        <select id="f-gender" class="form-control">
-                                            <option selected disabled>Select one</option>
-                                            <option >Bachelor's Degree</option>
-                                            <option>Masters Degree</option>
-                                            <option>PhD</option>
-                                            <option>Postdoctoral</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Field of Study</label>
-                                        <input type="text" id="study_field" class="form-control" value="" placeholder="Not specified">
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label">Target PhD Country</label>
-                                        <input type="text" id="target_country" class="form-control" value="" placeholder="Not specified">
-                                    </div>
-                                    <div class="col-md-12 form-group">
-                                        <label class="form-label">Purpose of Joining</label>
-                                        <textarea name="joining_purpose" class="form-control" id="" cols="30" rows="2" placeholder="Enter purposes, one per line"></textarea>
-                                    </div>
-                                </div>
-                                <div class="btn-box">
-                                    <button class="btn-rc btn-rc-cancel edit-academic-box-close">Cancel</button>
-                                    <button class="btn-rc btn-rc-primary">Save Changes</button>
-                                </div>
+                                <div id="academic_form"></div>
                             </div>
                         </div>
                     </div>
@@ -1077,7 +1096,7 @@
                                 </div>
                                 <span class="card-title-rc">Platform Roles</span>
                                 <div class="card-header-right">
-                                    
+
                                 </div>
                             </div>
                             <div class="rc-card-body">
@@ -1380,34 +1399,36 @@
 @push('js')
 <script>
 
-    $(document).ready(function(){
+    $(document).ready(function() {
 
-        $(".dob").flatpickr({
-            dateFormat: 'd-m-Y',
-            maxDate: "today",
-            allowInput: false,
-            defaultDate: document.querySelector(".dob").value
-        });
-
-        $(".edit-personal-box").hide();
-        $(".edit-personal").click(function () {
-            $(".personal-box").slideToggle(300);
-            $(".edit-personal-box").slideToggle(300);
-        });
-        $(".edit-personal-box-close").click(function () {
-            $(".edit-personal-box").slideUp(300);
-            $(".personal-box").slideToggle(300);
+        $("#edit_personal_form").click(function () {
+            $(".personal-box").hide();
+            var id = $(this).data('id');
+            fetch_sub_content(
+                '#personal_form',
+                "{{ route('admin.sub-content', ['name'=>'edit_member_personal_form']) }}?id="+id
+            );
         });
 
-        $(".edit-academic-box").hide();
-        $(".edit-academic").click(function () {
-            $(".academic-box").slideToggle(300);
-            $(".edit-academic-box").slideToggle(300);
+        $("#edit_academic_form").click(function () {
+            $(".academic-box").hide();
+            var id = $(this).data('id');
+            fetch_sub_content(
+                '#academic_form',
+                "{{ route('admin.sub-content', ['name'=>'edit_member_academic_form']) }}?id="+id
+            );
         });
-        $(".edit-academic-box-close").click(function () {
-            $(".edit-academic-box").slideUp(300);
-            $(".academic-box").slideToggle(300);
-        });
+
+
+        // $(".edit-academic-box").hide();
+        // $(".edit-academic").click(function () {
+        //     $(".academic-box").slideToggle(300);
+        //     $(".edit-academic-box").slideToggle(300);
+        // });
+        // $(".edit-academic-box-close").click(function () {
+        //     $(".edit-academic-box").slideUp(300);
+        //     $(".academic-box").slideToggle(300);
+        // });
 
     });
 
