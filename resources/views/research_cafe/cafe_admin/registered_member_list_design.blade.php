@@ -126,7 +126,7 @@
                                 <tr>
                                     <td><span class="sl-num">01</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex gap-3">
                                             <div class="avatar">
                                                 <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
                                             </div>
@@ -173,7 +173,7 @@
                                 <tr>
                                     <td><span class="sl-num">02</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex gap-3">
                                             <div class="avatar">
                                                 <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
                                             </div>
@@ -220,7 +220,7 @@
                                 <tr>
                                     <td><span class="sl-num">03</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex gap-3">
                                             <div class="avatar">
                                                 <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="">
                                             </div>
@@ -267,7 +267,7 @@
                                 <tr>
                                     <td><span class="sl-num">04</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex gap-3">
                                             <div class="avatar">
                                                 <img src="{{ asset('assets/img/flags/4x3/pk.svg') }}" class="img-fluid" alt="">
                                             </div>
@@ -314,7 +314,7 @@
                                 <tr>
                                     <td><span class="sl-num">05</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex gap-3">
                                             <div class="avatar">
                                                 <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
                                             </div>
@@ -361,7 +361,7 @@
                                 <tr>
                                     <td><span class="sl-num">06</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex gap-3">
                                             <div class="avatar">
                                                 <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
                                             </div>

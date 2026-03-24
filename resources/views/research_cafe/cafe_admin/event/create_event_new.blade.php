@@ -1187,9 +1187,9 @@ textarea {
 	border-bottom: none;
 }
 .speaker-avatar-initials {
-	width: 42px;
-	height: 42px;
-	border-radius: 12px;
+	width: 32px;
+	height: 32px;
+	border-radius: 4px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1198,7 +1198,7 @@ textarea {
 	flex-shrink: 0;
 }
 .speaker-avatar-initials img {
-	border-radius: 6px;
+	border-radius: 4px;
 }
 .review-speaker-name {
 	font-size: 13.5px;

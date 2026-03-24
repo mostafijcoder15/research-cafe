@@ -22,7 +22,7 @@
                             <tr>
                                 <td><span class="sl-num">{{ $page_sl->sl($key) }}</span></td>
                                 <td>
-                                    <div class="d-flex align-items-center gap-3">
+                                    <div class="d-flex gap-3">
                                         @if(cn($row,'natinality'))
                                             <div class="avatar">
                                                 <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
