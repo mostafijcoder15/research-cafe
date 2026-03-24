@@ -70,6 +70,12 @@ class SubContentController extends Controller
         }elseif($name=="edit_member_academic_form"){
             $data['editData']= ResearchCafe::find($req->id);
             $data['countries'] = Country::where('status',1)->orderBy('name','ASC')->get();
+        }elseif($name=="member_events_tab"){
+
+        }elseif($name=="member_workshops_tab"){
+
+        }elseif($name=="member_courses_tab"){
+
         }
 
 		else $name='default';
