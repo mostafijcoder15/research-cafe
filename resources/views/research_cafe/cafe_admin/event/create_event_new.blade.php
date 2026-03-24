@@ -261,74 +261,114 @@ textarea {
 /* ═══════════════════════════════════════
    RICH TEXT EDITOR
 ═══════════════════════════════════════ */
-.rich-editor-wrap {
-	border: 1.5px solid var(--border);
-	border-radius: var(--radius-sm);
-	overflow: hidden;
-	background: #fff;
+/* Fonts */
+.ql-font-sans { font-family: sans-serif; }
+.ql-font-serif { font-family: serif; }
+.ql-font-monospace { font-family: monospace; }
+.ql-font-arial { font-family: Arial, sans-serif; }
+.ql-font-roboto { font-family: 'Roboto', sans-serif; }
+.ql-font-times { font-family: 'Times New Roman', serif; }
+.ql-font-courier { font-family: 'Courier New', monospace; }
+.ql-font-georgia { font-family: Georgia, serif; }
+.ql-font-verdana { font-family: Verdana, sans-serif; }
+.ql-font-tahoma { font-family: Tahoma, sans-serif; }
+
+/* FONT LABELS */
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="sans-serif"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="sans-serif"]::before {
+    content: "sans-serif";
 }
-.rich-editor-wrap .rich-toolbar {
-	display: flex;
-	align-items: center;
-	gap: 2px;
-	padding: 6px 10px;
-	border-bottom: 1px solid var(--border);
-	background: var(--surface-alt);
-	flex-wrap: wrap;
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="serif"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="serif"]::before {
+    content: "serif";
 }
-.rich-editor-wrap .rich-toolbar select {
-	background-color: transparent;
-	border: none;
-	font-size: 12px;
-	padding: 4px 24px 4px 6px;
-	border-radius: 4px;
-	color: var(--text-muted);
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a779a' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-	background-repeat: no-repeat;
-	background-position: right 6px center;
-	-webkit-appearance: none;
-	appearance: none;
-	outline: none;
-	box-shadow: none;
-	cursor: pointer;
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="monospace"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="monospace"]::before {
+    content: "monospace";
 }
-.rich-editor-wrap .tb-sep {
-	width: 1px;
-	height: 20px;
-	background: var(--border);
-	margin: 0 4px;
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before {
+    content: "Arial, sans-serif";
 }
-.rich-editor-wrap .tb-btn {
-	width: 30px;
-	height: 30px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 4px;
-	cursor: pointer;
-	color: var(--text-muted);
-	font-size: 13px;
-	font-weight: 700;
-	font-family: var(--font);
-	border: none;
-	background: transparent;
-	transition: background 0.15s, color 0.15s;
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="roboto"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="roboto"]::before {
+    content: "'Roboto', sans-serif";
 }
-.rich-editor-wrap .tb-btn:hover {
-	background: var(--primary-soft);
-	color: var(--primary);
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times"]::before {
+    content: "'Times New Roman', serif";
 }
-.rich-editor-wrap .rich-area {
-	min-height: 180px;
-	padding: 16px;
-	font-size: 14px;
-	font-family: var(--font);
-	color: var(--text-placeholder);
-	line-height: 1.8;
-	outline: none;
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="courier"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="courier"]::before {
+    content: "'Courier New', monospace";
 }
-.rich-editor-wrap .rich-area:focus {
-	border-color: var(--border-focus);
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="georgia"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="georgia"]::before {
+    content: "Georgia, serif";
+}
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="verdana"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="verdana"]::before {
+    content: "Verdana, sans-serif";
+}
+
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="tahoma"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="tahoma"]::before {
+    content: "Tahoma, sans-serif";
+}
+
+/* SIZE LABELS */
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="10px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="10px"]::before {
+    content: "10";
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before {
+    content: "12";
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before {
+    content: "14";
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="16px"]::before {
+    content: "16";
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before {
+    content: "18";
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before {
+    content: "24";
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="32px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="32px"]::before {
+    content: "32";
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="48px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="48px"]::before {
+    content: "48";
+}
+
+/* Bold fix */
+.ql-editor strong,
+.ql-editor b {
+    font-weight: 700 !important;
 }
 
 /* ═══════════════════════════════════════
@@ -1530,10 +1570,6 @@ textarea {
                                         <span class="stat-value">Instant</span>
                                         <span class="stat-label">Publishing</span>
                                     </div>
-                                    <div class="stat-item">
-                                        <span class="stat-value">0</span>
-                                        <span class="stat-label">Moderators</span>
-                                    </div>
                                 </div>
                             </div>
                             <div class="col-lg-5">
@@ -1663,48 +1699,14 @@ textarea {
                             <div class="row">
                                 <div class="col-md-12 form-group">
                                     <label class="form-label">Description <span class="req">*</span></label>
-                                    <div class="rich-editor-wrap">
-                                        <div class="rich-toolbar">
-                                            <select id="rt-block" onchange="rtFormat('formatBlock',this.value)">
-                                                <option value="p">Normal</option>
-                                                <option value="h1">Heading 1</option>
-                                                <option value="h2">Heading 2</option>
-                                                <option value="h3">Heading 3</option>
-                                                <option value="blockquote">Quote</option>
-                                            </select>
-                                            <div class="tb-sep"></div>
-                                            <select id="rt-size" onchange="rtFontSize(this.value)">
-                                                <option value="">Size</option>
-                                                <option value="1">Small</option>
-                                                <option value="3">Normal</option>
-                                                <option value="5">Large</option>
-                                                <option value="7">X-Large</option>
-                                            </select>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Bold"          onclick="rtFormat('bold')"><b>B</b></button>
-                                            <button class="tb-btn" title="Italic"        onclick="rtFormat('italic')"><i>I</i></button>
-                                            <button class="tb-btn" title="Underline"     onclick="rtFormat('underline')" style="text-decoration:underline;">U</button>
-                                            <button class="tb-btn" title="Strikethrough" onclick="rtFormat('strikeThrough')" style="text-decoration:line-through;">S</button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Align Left"   onclick="rtFormat('justifyLeft')"><i class="fi fi-rr-align-left d-flex"></i></button>
-                                            <button class="tb-btn" title="Align Center" onclick="rtFormat('justifyCenter')"><i class="fi fi-rr-align-center d-flex"></i></button>
-                                            <button class="tb-btn" title="Align Right"  onclick="rtFormat('justifyRight')"><i class="fi fi-rr-align-right d-flex"></i></button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Ordered List"  onclick="rtFormat('insertOrderedList')"><i class="fi fi-rr-list-ol d-flex"></i></button>
-                                            <button class="tb-btn" title="Bullet List"   onclick="rtFormat('insertUnorderedList')"><i class="fi fi-rr-list d-flex"></i></button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Insert Link"       onclick="rtInsertLink()"><i class="fi fi-rr-link d-flex"></i></button>
-                                            <button class="tb-btn" title="Clear Formatting"  onclick="rtFormat('removeFormat')">T<sub style="font-size:7px;">×</sub></button>
-                                            <div class="tb-sep"></div>
-                                            <button class="tb-btn" title="Undo" onclick="rtFormat('undo')"><i class="fi fi-rr-undo d-flex"></i></button>
-                                            <button class="tb-btn" title="Redo" onclick="rtFormat('redo')"><i class="fi fi-rr-redo d-flex"></i></button>
-                                        </div>
-                                        <div id="desc-editor" class="rich-area" contenteditable="true"
-                                            onfocus="clearDescPlaceholder()"
-                                            onblur="restoreDescPlaceholder()"
-                                            onkeyup="syncDescToolbar()"
-                                            onmouseup="syncDescToolbar()">Add a full description of your event…
-                                        </div>
+                                    <textarea
+                                        class="form-control description"
+                                        name="description[]"
+                                        hidden
+                                    ></textarea>
+
+                                    <div class="editor" style="height:250px;">
+                                        <p>Add a Description ...</p>
                                     </div>
                                 </div>
                             </div>
@@ -1945,6 +1947,15 @@ textarea {
                                 <div class="form-group col-md-4" id="p1-price" style="display:none;">
                                     <label class="form-label">Ticket Price <span class="req">*</span></label>
                                     <input type="number" class="form-control" placeholder="0.00" min="0" step="0.01"/>
+                                </div>
+                                <div class="form-group col-md-4" id="p1-currency" style="display:none;">
+                                    <label class="form-label">Currency <span class="req">*</span></label>
+                                    <select name="admission_currency" class="form-control" id="">
+                                        <option selected="" disabled="">Select currency</option>
+                                        <option value="$">$</option>
+                                        <option value="£">£</option>
+                                        <option value="€">€</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -2267,19 +2278,19 @@ textarea {
                                     <div class="text-muted-sm lh-base mb-3">An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of AI in modern business.</div>
                                     <div class="review-divider"></div>
                                     <div class="row g-3 mb-3">
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Category</div>
                                             <div class="review-meta-val">Conference</div>
                                         </div>
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Level</div>
                                             <div class="review-meta-val">Intermediate</div>
                                         </div>
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Admission</div>
                                             <div class="gen-badge green">Free</div>
                                         </div>
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Featured</div>
                                             <div class="gen-badge green">Free</div>
                                         </div>
@@ -2381,19 +2392,19 @@ textarea {
                                         </div>
                                     </div>
                                     <div class="row g-3">
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Host Type</div>
                                             <div class="review-meta-val">Member</div>
                                         </div>
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Managed By</div>
                                             <div class="review-meta-val">Dr. Ananya Krishnan</div>
                                         </div>
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Cert. Completion</div>
                                             <span class="gen-badge green">Yes</span>
                                         </div>
-                                        <div class="col-auto">
+                                        <div class="col-md-3">
                                             <div class="review-meta-key">Cert. Participation</div>
                                             <span class="gen-badge green">Yes</span>
                                         </div>
@@ -2706,26 +2717,6 @@ textarea {
     pill.style.display = 'none';
     }
 
-    /* ─── Rich text editor ─── */
-    function rtFormat(cmd, val) { document.getElementById('desc-editor').focus(); document.execCommand(cmd, false, val || null); }
-    function rtFontSize(val)    { if (val) { document.getElementById('desc-editor').focus(); document.execCommand('fontSize', false, val); } }
-    function rtInsertLink() {
-    const url = prompt('Enter URL:');
-    if (url) { document.getElementById('desc-editor').focus(); document.execCommand('createLink', false, url); }
-    }
-    function clearDescPlaceholder() {
-    const el = document.getElementById('desc-editor');
-    if (!el.dataset.active) { el.innerHTML = ''; el.style.color = 'var(--text)'; el.dataset.active = '1'; }
-    }
-    function restoreDescPlaceholder() {
-    const el = document.getElementById('desc-editor');
-    if (!el.textContent.trim()) { el.innerHTML = 'Add a full description of your event…'; el.style.color = 'var(--text-placeholder)'; delete el.dataset.active; }
-    }
-    function syncDescToolbar() {
-    const sel = document.getElementById('rt-block');
-    if (sel) sel.value = { p:'p', h1:'h1', h2:'h2', h3:'h3', blockquote:'blockquote' }[(document.queryCommandValue('formatBlock') || '').toLowerCase()] || 'p';
-    }
-
     /* ─── Banner preview ─── */
     function previewBanner(input) {
     if (!input.files?.[0]) return;
@@ -2859,10 +2850,61 @@ textarea {
 
     /* ─── Admission radio ─── */
     document.querySelectorAll('input[name="adm"]').forEach(r => {
-    r.addEventListener('change', () => {
-        const pf = document.getElementById('p1-price');
-        if (pf) pf.style.display = r.value === 'paid' ? '' : 'none';
+        r.addEventListener('change', () => {
+            const pf = document.getElementById('p1-price');
+            const pc = document.getElementById('p1-currency');
+
+            if (pf) pf.style.display = r.value === 'paid' ? '' : 'none';
+            if (pc) pc.style.display = r.value === 'paid' ? '' : 'none';
+        });
     });
-    });
+
+    function initQuillEditors() {
+
+        var Font = Quill.import('formats/font');
+        Font.whitelist = [
+            'sans','serif','monospace','arial','roboto',
+            'times','courier','georgia','verdana','tahoma'
+        ];
+        Quill.register(Font, true);
+
+        var SizeStyle = Quill.import('attributors/style/size');
+        SizeStyle.whitelist = [
+            '10px','12px','14px','16px','18px','24px','32px','48px'
+        ];
+        Quill.register(SizeStyle, true);
+
+        var toolbarOptions = [
+            [{ header: [1, 2, false] }],
+            [{ font: Font.whitelist }],
+            [{ size: SizeStyle.whitelist }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ list: 'ordered' }, { list: 'bullet' }],
+            ['link'],
+            ['clean']
+        ];
+
+        $('.editor').each(function () {
+
+            if ($(this).data('quill')) return;
+
+            var editor = this;
+            var textarea = $(this).prev('.description')[0];
+
+            var quill = new Quill(editor, {
+                theme: 'snow',
+                modules: { toolbar: toolbarOptions }
+            });
+
+            $(this).data('quill', quill);
+
+            quill.on('text-change', function () {
+                textarea.value = quill.root.innerHTML;
+            });
+
+        });
+    }
+
+    initQuillEditors();
 </script>
 @endpush

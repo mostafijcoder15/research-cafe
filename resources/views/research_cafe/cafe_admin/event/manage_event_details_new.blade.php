@@ -55,6 +55,12 @@
 	color: var(--success);
 	font-weight: 700;
 }
+.hero .hero-content h1{
+    font-size: 1.25rem !important;
+    font-weight: 700;
+    color: #161c2d;
+    line-height: 1.5;
+}
 
 /* ── COUNTDOWN ── */
 .countdown-badge {
@@ -232,21 +238,21 @@
 }
 
 /* ── ABOUT ── */
-.about-body {
-	font-size: 14px;
-	font-weight: 400;
-	color: #3c3960;
-	line-height: 1.7;
-	margin-bottom: 18px;
+.review-banner-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #e8e8f8, #d4d4f5, #c8c8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
 }
-.about-det-lbl {
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-	color: #5a5780;
-	margin-bottom: 8px;
-	margin-top: 20px;
+.review-banner-placeholder .text-muted-sm {
+	font-size: 12px;
+	color: var(--text-muted);
 }
 .about-det-body {
 	font-size: 13px;
@@ -803,6 +809,7 @@
 	font-weight: 500;
 	color: var(--text-muted);
 	margin-top: 4px;
+    position: absolute;
 }
 .inline-form .inline-hint--warning {
 	color: var(--warning);
@@ -907,7 +914,7 @@
                                         Registration Open
                                     </span>
                                 </div>
-                                <h1>4th Event <em>Sample</em></h1>
+                                <h1>4th Event Sample</h1>
                                 <p class="hero-sub">We invite you to bring our platform to your campus and build a vibrant community of learners. Our team will provide full support, including resources and expertise, to help you succeed.</p>
                                 <div class="hero-id">
                                     <span class="hero-id__evtnum">#EVT-2026-0047</span>
@@ -974,9 +981,11 @@
                     <div class="col-lg-8">
                         <!-- About -->
                         <div class="rc-card pb mb-3">
-                            <div class="sec-label">About This Event</div>
-                            <p class="about-body">We invite you to bring our platform to your campus and build a vibrant community of learners. Our team will provide full support — including resources, mentorship, and expertise — to help you succeed every step of the way.</p>
-                            <div class="about-det-lbl">Event Details</div>
+                            <div class="sec-label">Event Details</div>
+                            <div class="review-banner-placeholder">
+                                <i class="fi fi-rr-picture d-flex"></i>
+                                <span class="text-muted-sm">Event Banner</span>
+                            </div>
                             <p class="about-det-body">To get started, simply gather a group of 10 students who are eager to develop their research skills, and we will guide you through every step of the way. Contact us to explore how we can collaborate and bring this initiative to your campus. This event is an excellent opportunity to network with peers, gain hands-on research experience, and earn a certificate of participation.</p>
                             <div class="meta-row">
                                 <div class="meta-item"><i class="fi fi-rr-comment-alt"></i> Language: <strong>Bangla, English</strong></div>
@@ -1163,7 +1172,7 @@
                             </div>
                         </div>
                         <!-- Organizer -->
-                        <div class="rc-card pb">
+                        <div class="rc-card pb mb-3">
                             <div class="sec-label sec-label--tight">Organizer</div>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="org-avatar">RC</div>
@@ -1171,6 +1180,17 @@
                                 <div class="org-name">Research Cafe Team</div>
                                 <div class="org-role">Primary Organizer</div>
                                 <div class="org-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e08596858e9493a0928593858192838883818685ce8f9287">[email&#160;protected]</a></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Host -->
+                        <div class="rc-card pb mb-3">
+                            <div class="sec-label sec-label--tight">Host</div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="org-avatar">RA</div>
+                                <div>
+                                <div class="org-name">Research Admission</div>
+                                <div class="org-role">Host</div>
                                 </div>
                             </div>
                         </div>
@@ -1245,31 +1265,31 @@
                             <button onclick="toggleAddForm()" class="inline-form__close">×</button>
                         </div>
                         <div class="row g-2 align-items-end">
-                            <div class="col-md-3">
-                                <div class="form-field-lbl">Membership No. <span class="form-field-lbl--required">*</span></div>
+                            <div class="col-md-3 form-group">
+                                <label class="form-label">Membership No. <span class="req">*</span></label>
                                 <div class="inline-input-wrap">
-                                <input id="inlineMembershipInput" type="text" class="inline-input" placeholder="e.g. MEM-00512" autocomplete="off" oninput="inlineLookup(this.value)"/>
+                                <input id="inlineMembershipInput" type="text" class="form-control inline-input" placeholder="e.g. MEM-00512" autocomplete="off" oninput="inlineLookup(this.value)"/>
                                 <div id="inlineSpinner" class="inline-spinner">
                                     <i class="fi fi-rr-rotate-right"></i>
                                 </div>
                                 </div>
                                 <div id="inlineHint" class="inline-hint">Enter membership number to lookup</div>
                             </div>
-                            <div class="col-md-3">
-                                <div class="form-field-lbl">Member Name</div>
-                                <input id="inlineNameInput" type="text" class="inline-input inline-input--ro" placeholder="Auto-filled" readonly/>
+                            <div class="col-md-3 form-group">
+                                <label class="form-label">Member Name</label>
+                                <input id="inlineNameInput" type="text" class="form-control inline-input inline-input--ro" placeholder="Auto-filled" readonly/>
                             </div>
-                            <div class="col-md-3">
-                                <div class="form-field-lbl">Payment <span class="form-field-lbl--required">*</span></div>
-                                <select id="inlinePayment" class="inline-sel">
+                            <div class="col-md-3 form-group">
+                                <label class="form-label">Payment <span class="req">*</span></label>
+                                <select id="inlinePayment" class="form-control inline-input">
                                 <option value="">— Select —</option>
                                 <option value="paid">Paid</option>
                                 <option value="waived">Waived</option>
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <div class="form-field-lbl">Note</div>
-                                <input id="inlineNote" type="text" class="inline-input" placeholder="Optional note…"/>
+                                <label class="form-label">Note</label>
+                                <input id="inlineNote" type="text" class="form-control inline-input" placeholder="Optional note…"/>
                             </div>
                         </div>
                         <div class="d-flex justify-content-end mt-3">
