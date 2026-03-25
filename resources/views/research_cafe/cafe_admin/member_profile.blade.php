@@ -210,10 +210,10 @@
 	background: var(--accent);
 	color: #fff;
 }
-.profile-hero .btn-rc-primary:hover {
+/* .profile-hero .btn-rc-primary:hover {
 	background: var(--accent-light);
 	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
-}
+} */
 /* stat strip */
 .profile-hero .hero-stats-strip {
 	position: relative;
@@ -887,7 +887,7 @@
                                             <span class="chip-dot {{ $registeredMember->account_status == 1 ? 'active' : 'suspended' }}"></span>
                                             {{ $registeredMember->account_status == 1 ? 'Active' : 'Suspended' }}
                                         </span>
-                                        <span class="gen-badge">Basic Member</span>
+                                        <span class="gen-badge">Basic</span>
                                     </div>
                                 </div>
                                 <!-- Actions -->
@@ -931,15 +931,15 @@
                                 <div class="hstat-label">Community Posts</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num hstat-accent">2</div>
+                                <div class="hstat-num hstat-accent">0</div>
                                 <div class="hstat-label">Events Booked</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num hstat-accent">1</div>
+                                <div class="hstat-num hstat-accent">0</div>
                                 <div class="hstat-label">Workshops Booked</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num hstat-accent">1</div>
+                                <div class="hstat-num hstat-accent">0</div>
                                 <div class="hstat-label">Courses Enrolled</div>
                                 </div>
                                 <div class="col hstat">
@@ -1032,7 +1032,7 @@
                                 <div class="info-row">
                                     <span class="info-key">Delete this account</span>
                                     <span class="info-val">
-                                        <button class="btn-delete-status">
+                                        <button class="btn-delete-status delete_member" data-id="{{ $registeredMember->id }}">
                                             <i class="fi fi-rr-trash"></i> Delete
                                         </button>
                                     </span>
@@ -1058,18 +1058,21 @@
                                 </div>
                             </div>
                             <div class="rc-card-body academic-box">
-                                <div class="info-row"><span class="info-key">Location</span>
-                                    @if(!empty($registeredMember->institute_country))
-                                      <span class="info-val">{{ optional($registeredMember->instituteCountry)->name ?? ''}}</span>
-                                    @else
-                                        <span class="info-val muted">N/A</span>
-                                    @endif
-                                </div>
+
                                 <div class="info-row"><span class="info-key">Institute</span>
                                     @if(!empty($registeredMember->university))
                                        <span class="info-val">{{ $registeredMember->university }}</span>
                                     @else
                                        <span class="info-val muted">Not specified</span>
+                                    @endif
+                                </div>
+
+                                <div class="info-row">
+                                    <span class="info-key">Institute's Location</span>
+                                    @if(!empty($registeredMember->institute_country))
+                                      <span class="info-val">{{ optional($registeredMember->instituteCountry)->name ?? ''}}</span>
+                                    @else
+                                        <span class="info-val muted">N/A</span>
                                     @endif
                                 </div>
 
@@ -1174,24 +1177,38 @@
                                 <div class="toggle-row">
                                     <span class="toggle-label">Staff Member of Research Admission?</span>
                                     <div class="toggle-group">
-                                    <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Yes</button>
-                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g1">No</button>
+                                        <button class="tog {{ $registeredMember->is_staff_member == 1 ? 'active-yes' : '' }}" data-id="{{ $registeredMember->id }}"  onclick="toggle(this,'yes')" data-group="g1">Yes</button>
+                                        <button class="tog {{ $registeredMember->is_staff_member == 0 ? 'active-no' : '' }}"  data-id="{{ $registeredMember->id }}"  onclick="toggle(this,'no')" data-group="g1">No</button>
                                     </div>
                                 </div>
-                                <div class="toggle-row">
-                                    <span class="toggle-label">Type of Role?</span>
-                                    <div class="toggle-group">
-                                    {{-- <button class="tog" onclick="toggle(this,'yes')" data-group="g1">Ambassador</button> --}}
-                                    <button class="tog active-no" onclick="toggle(this,'no')" data-group="g1">Moderator</button>
+                                @if($registeredMember->is_staff_member == 1)
+                                    <div class="toggle-row">
+                                        <span class="toggle-label">Type of Role?</span>
+                                        <div class="toggle-group">
+                                            <button class="tog {{ $registeredMember->staff_role_type == 'ambassador' ? 'active-yes' : '' }}" onclick="toggle_role(this,'yes')" data-id="{{ $registeredMember->id }}" data-group="g1">Ambassador</button>
+                                            <button class="tog {{ $registeredMember->staff_role_type == 'moderator' ? 'active-no' : '' }}" onclick="toggle_role(this,'no')" data-id="{{ $registeredMember->id }}" data-group="g1">Moderator</button>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="toggle-row">
-                                    <span class="toggle-label">Moderator Portal Access</span>
-                                    <div class="toggle-group">
-                                        <button class="tog" id="modTogYes" onclick="toggle(this,'yes')" data-group="g3">Yes</button>
-                                        <button class="tog active-no" id="modTogNo" onclick="toggle(this,'no')" data-group="g3">No</button>
-                                    </div>
-                                </div>
+                                    @if($registeredMember->staff_role_type == 'moderator')
+                                        <div class="toggle-row">
+                                            <span class="toggle-label">Moderator Portal Access</span>
+                                            <div class="toggle-group">
+                                                <button class="tog {{ $registeredMember->has_moderator_portal_access == 1 ? 'active-yes' : '' }}" id="modTogYes" onclick="toggle_moderator_portal(this,'yes')" data-id="{{ $registeredMember->id }}" data-group="g3">Yes</button>
+                                                <button class="tog {{ $registeredMember->has_moderator_portal_access == 0 ? 'active-no' : '' }}" id="modTogNo" onclick="toggle_moderator_portal(this,'no')" data-id="{{ $registeredMember->id }}" data-group="g3">No</button>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if($registeredMember->staff_role_type == 'ambassador')
+                                        <div class="toggle-row">
+                                            <span class="toggle-label">Ambassador Portal Access</span>
+                                            <div class="toggle-group">
+                                                <button class="tog {{ $registeredMember->has_ambassador_portal_access == 1 ? 'active-yes' : '' }}" id="modTogYes" onclick="toggle_ambassador_portal(this,'yes')" data-id="{{ $registeredMember->id }}" data-group="g3">Yes</button>
+                                                <button class="tog {{ $registeredMember->has_ambassador_portal_access == 0 ? 'active-no' : '' }}" id="modTogNo" onclick="toggle_ambassador_portal(this,'no')" data-id="{{ $registeredMember->id }}" data-group="g3">No</button>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endif
+
                                 <div class="toggle-row">
                                     <span class="toggle-label">Consultant of Research Cafe?</span>
                                     <div class="toggle-group">
@@ -1208,13 +1225,18 @@
                                 </div>
                                 <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
                                 <div class="note-wrap">
-                                    <div class="note-display" id="noteDisplay" onclick="openNoteEditor()" title="Click to add a note">No admin notes added for this member yet.</div>
+                                    <div class="note-display" id="noteDisplay" onclick="openNoteEditor()" data-note="{{ $registeredMember->admin_notes }}" title="Click to add a note">{{ $registeredMember->admin_notes ?: 'No admin notes added for this member yet.' }}</div>
                                     <div class="note-edit-wrap" id="noteEditWrap">
-                                    <textarea class="note-textarea" id="noteTextarea" placeholder="Add an admin note…"></textarea>
-                                    <div class="note-actions">
-                                        <button class="note-btn note-btn-cancel" onclick="cancelNote()">Cancel</button>
-                                        <button class="note-btn note-btn-save" onclick="saveNote()">Save Note</button>
-                                    </div>
+                                        <form class="note_form" action="{{route('admin.ajax-post',['name'=>'member_admin_note'])}}" method="POST">
+                                            {{ csrf_field() }}
+                                            <input type="hidden" name="id" value="{{ $registeredMember->id }}">
+                                            <textarea name="note" class="note-textarea" id="noteTextarea" placeholder="Add an admin note…">{{ $registeredMember->admin_notes }}</textarea>
+                                            <div class="note-actions">
+                                                <button type="button" class="note-btn note-btn-cancel" onclick="cancelNote()">Cancel</button>
+                                                {{-- <button class="note-btn note-btn-save" onclick="saveNote()">Save Note</button> --}}
+                                                <button type="submit" class="note-btn note-btn-save">Save Note</button>
+                                            </div>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
@@ -1306,7 +1328,7 @@
                     </div>
                 </div>
                 <!-- ── ENGAGEMENT HISTORY ── -->
-                <div class="sec-label" style="margin-top:8px;">Engagement History</div>
+                {{-- <div class="sec-label" style="margin-top:8px;">Engagement History</div>
                 <div class="engage-section">
                     <div class="engage-header">
                         <div class="engage-header-top">
@@ -1344,11 +1366,17 @@
                     <div id="panel-courses" class="tab-panel">
                         <div id="course_tab_table"></div>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </div>
 </div>
+
+<form id="deleteForm" method="POST" action="{{ route('admin.delete_reg_member') }}">
+    @csrf
+    @method('DELETE')
+    <input type="hidden" name="delete_id" id="delete_id">
+</form>
 
 @endsection
 
@@ -1439,6 +1467,47 @@
             });
         });
 
+        $(document).on('click', '.delete_member', function () {
+            let id = $(this).data('id');
+            $('#delete_id').val(id);
+
+            swal({
+                title: "Are you sure?",
+                text: "This data will be permanently deleted!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "Cancel"
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    $('#deleteForm').submit();
+                }
+            });
+        });
+
+        $('.note_form').on('submit', function(e){
+            e.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(res){
+                const val = document.getElementById('noteTextarea').value.trim();
+                const display = document.getElementById('noteDisplay');
+
+                display.dataset.note = val;
+                display.textContent = val || 'No admin notes added for this member yet.';
+                display.style.fontStyle = val ? 'normal' : 'italic';
+                display.style.color = val ? 'var(--text)' : '';
+
+                cancelNote();
+                showToast('Admin note saved');
+
+                // Optional: if you want editor to stay open after save without page reload
+                if(val) openNoteEditor();
+            });
+        });
+
+
 
         // $(".edit-academic-box").hide();
         // $(".edit-academic").click(function () {
@@ -1450,6 +1519,253 @@
         //     $(".academic-box").slideToggle(300);
         // });
 
+    });
+
+    function toggle(clicked, val) {
+
+        const isYes = val === 'yes';
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) {
+            return;
+        }
+
+        var id = $(clicked).data("id");
+        var status = isYes ? 1 : 0;
+
+        var form_data = {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            status: status,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: "You want to change this setting!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm){
+
+            if(isConfirm){
+
+                const group = clicked.closest('.toggle-group');
+
+                group.querySelectorAll('.tog').forEach(b => {
+                    b.classList.remove('active-yes','active-no');
+                });
+
+                clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'staff_member_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+
+                    // // Optional reload
+                    setTimeout(function(){
+                        window.location.reload();
+                    }, 1000);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
+
+            }
+        });
+    }
+
+    function toggle_role(clicked, val) {
+
+        const isYes = val === 'yes';
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) {
+            return;
+        }
+
+        var id = $(clicked).data("id");
+        var status = isYes ? 'ambassador' : 'moderator';
+
+        var form_data = {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            status: status,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: "You want to change this setting!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm){
+
+            if(isConfirm){
+
+                const group = clicked.closest('.toggle-group');
+
+                group.querySelectorAll('.tog').forEach(b => {
+                    b.classList.remove('active-yes','active-no');
+                });
+
+                clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'staff_role_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+
+                    // // Optional reload
+                    setTimeout(function(){
+                        window.location.reload();
+                    }, 1000);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
+
+            }
+        });
+    }
+
+    function toggle_moderator_portal(clicked, val) {
+
+        const isYes = val === 'yes';
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) {
+            return;
+        }
+
+        var id = $(clicked).data("id");
+        var status = isYes ? 1 : 0;
+
+        var form_data = {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            status: status,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: "You want to change this setting!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm){
+
+            if(isConfirm){
+
+                const group = clicked.closest('.toggle-group');
+
+                group.querySelectorAll('.tog').forEach(b => {
+                    b.classList.remove('active-yes','active-no');
+                });
+
+                clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'moderator_portal_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+
+                    // // Optional reload
+                    setTimeout(function(){
+                        window.location.reload();
+                    }, 1000);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
+
+            }
+        });
+    }
+
+    function toggle_ambassador_portal(clicked, val) {
+
+        const isYes = val === 'yes';
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) {
+            return;
+        }
+
+        var id = $(clicked).data("id");
+        var status = isYes ? 1 : 0;
+
+        var form_data = {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            status: status,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: "You want to change this setting!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm){
+
+            if(isConfirm){
+
+                const group = clicked.closest('.toggle-group');
+
+                group.querySelectorAll('.tog').forEach(b => {
+                    b.classList.remove('active-yes','active-no');
+                });
+
+                clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'ambassador_portal_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+
+                    // // Optional reload
+                    setTimeout(function(){
+                        window.location.reload();
+                    }, 1000);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
+
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Cancel button logic
+        document.querySelectorAll('.note-btn-cancel').forEach(btn => {
+            btn.addEventListener('click', function(e){
+                e.preventDefault(); // prevent form submission
+                cancelNote();
+            });
+        });
+
+        // On page load: if there's a note, open editor
+        const display = document.getElementById('noteDisplay');
+        const editWrap = document.getElementById('noteEditWrap');
+        if(display.dataset.note && display.dataset.note.trim() !== ''){
+            display.classList.add('active');
+            editWrap.classList.add('hidden');
+            document.getElementById('noteDisplay').focus();
+        }
     });
 
     function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
@@ -1493,15 +1809,15 @@
         });
     }
 
-    function toggle(clicked, val) {
-        const group = clicked.closest('.toggle-group');
-        group.querySelectorAll('.tog').forEach(b => b.classList.remove('active-yes','active-no'));
-        clicked.classList.add(val === 'yes' ? 'active-yes' : 'active-no');
-        if (clicked.dataset.group === 'g3') syncModeratorBtn(val === 'yes');
-        if (clicked.dataset.group === 'g1') document.getElementById('p-member').value    = val === 'yes' ? 'Yes' : 'No';
-        if (clicked.dataset.group === 'g2') document.getElementById('p-consultant').value = val === 'yes' ? 'Yes' : 'No';
-        if (clicked.dataset.group === 'g3') document.getElementById('p-mod').value        = val === 'yes' ? 'Yes' : 'No';
-    }
+    // function toggle(clicked, val) {
+    //     const group = clicked.closest('.toggle-group');
+    //     group.querySelectorAll('.tog').forEach(b => b.classList.remove('active-yes','active-no'));
+    //     clicked.classList.add(val === 'yes' ? 'active-yes' : 'active-no');
+    //     if (clicked.dataset.group === 'g3') syncModeratorBtn(val === 'yes');
+    //     if (clicked.dataset.group === 'g1') document.getElementById('p-member').value    = val === 'yes' ? 'Yes' : 'No';
+    //     if (clicked.dataset.group === 'g2') document.getElementById('p-consultant').value = val === 'yes' ? 'Yes' : 'No';
+    //     if (clicked.dataset.group === 'g3') document.getElementById('p-mod').value        = val === 'yes' ? 'Yes' : 'No';
+    // }
 
     function syncModeratorBtn(isMod) {
         const btn = document.getElementById('heroModBtn');
@@ -1532,15 +1848,15 @@
         document.getElementById('noteTextarea').focus();
     }
     function cancelNote() { document.getElementById('noteDisplay').classList.remove('hidden'); document.getElementById('noteEditWrap').classList.remove('active'); }
-    function saveNote() {
-        const val = document.getElementById('noteTextarea').value.trim();
-        const display = document.getElementById('noteDisplay');
-        display.dataset.note = val;
-        display.textContent = val || 'No admin notes added for this member yet.';
-        display.style.fontStyle = val ? 'normal' : 'italic';
-        display.style.color = val ? 'var(--text)' : '';
-        cancelNote(); showToast('Admin note saved');
-    }
+    // function saveNote() {
+    //     const val = document.getElementById('noteTextarea').value.trim();
+    //     const display = document.getElementById('noteDisplay');
+    //     display.dataset.note = val;
+    //     display.textContent = val || 'No admin notes added for this member yet.';
+    //     display.style.fontStyle = val ? 'normal' : 'italic';
+    //     display.style.color = val ? 'var(--text)' : '';
+    //     cancelNote(); showToast('Admin note saved');
+    // }
 
     function switchTab(name, el) {
         // Remove active classes

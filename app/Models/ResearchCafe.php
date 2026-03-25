@@ -37,6 +37,13 @@ class ResearchCafe extends Authenticatable
         'target_phd_country',
         'moderator_status', // 1 = Make Moderator; 2 = Remove Moderator
         'account_status', // 1= Active; 2 = Suspend
+        'is_staff_member',
+        'staff_role_type',
+        'has_moderator_portal_access',
+        'has_ambassador_portal_access',
+        // 'is_research_cafe_consultant',
+        // 'is_research_cafe_peer',
+        'admin_notes',
         'status',
         'last_logged_timezone',
         'last_logged_at',
