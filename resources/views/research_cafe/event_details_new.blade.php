@@ -3,6 +3,10 @@
 @push('css')
 <style>
 /* ── Hero ── */
+.hero {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
 .hero .hero-content h1 {
     font-size: 1.25rem !important;
     font-weight: 700;
@@ -13,7 +17,7 @@
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	background: var(--frosted-bg);
+	background: var(--surface);
 	backdrop-filter: blur(10px);
 	border: 1px solid rgba(91, 91, 214, 0.13);
 	border-radius: 10px;
@@ -67,8 +71,9 @@
 .status-bar {
 	background: var(--surface);
 	border-bottom: 1px solid var(--border);
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
 }
-
 .status-bar .container-fluid {
 	height: 46px;
 	padding: 0 36px;
@@ -112,22 +117,15 @@
     position: relative;
 }
 
-/* ── Main Wrap ── */
-.main-wrap {
-	padding: 28px 36px 80px;
-}
-
 /* ── Cards ── */
 .description {
 	font-size: 14px;
 	line-height: 1.85;
 	color: var(--text-prose);
 }
-
 .description p {
 	margin-bottom: 12px;
 }
-
 .description p:last-child {
 	margin-bottom: 0;
 }
@@ -144,7 +142,6 @@
 	color: var(--text);
 	line-height: 1.5;
 }
-
 .learn-item i {
 	color: var(--primary);
 	flex-shrink: 0;
@@ -157,16 +154,6 @@
 	flex-wrap: wrap;
 	gap: 7px;
 }
-
-.pill {
-	background: var(--tag-bg);
-	color: var(--tag-color);
-	font-size: 12px;
-	font-weight: 600;
-	padding: 5px 13px;
-	border-radius: 20px;
-}
-
 .req-item {
 	display: flex;
 	align-items: flex-start;
@@ -176,11 +163,9 @@
 	line-height: 1.5;
 	margin-bottom: 9px;
 }
-
 .req-item:last-child {
 	margin-bottom: 0;
 }
-
 .req-dot {
 	width: 7px;
 	height: 7px;
@@ -189,13 +174,11 @@
 	flex-shrink: 0;
 	margin-top: 6px;
 }
-
 .divider {
 	height: 1px;
 	background: var(--border);
 	margin: 20px 0;
 }
-
 .sub-label {
 	font-size: 11px;
 	font-weight: 800;
@@ -213,43 +196,25 @@
 	padding: 15px 0;
 	border-bottom: 1px solid var(--border);
 }
-
 .agenda-row:first-of-type {
 	padding-top: 0;
 }
-
 .agenda-row:last-child {
 	border-bottom: none;
 	padding-bottom: 0;
 }
-
-.ag-time {
-	min-width: 74px;
-	font-size: 11px;
-	font-weight: 700;
-	color: var(--primary);
-	background: var(--primary-soft);
-	border-radius: 6px;
-	padding: 5px 8px;
-	text-align: center;
-	line-height: 1.5;
-	flex-shrink: 0;
-}
-
-.ag-title {
+.agenda-row .ag-title {
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--text);
 }
-
-.ag-desc {
+.agenda-row .ag-desc {
 	font-size: 12px;
     color: var(--text-muted);
     margin-top: 3px;
     line-height: 1.5;
 }
-
-.ag-dur {
+.agenda-row .ag-dur {
 	font-size: 11px;
 	font-weight: 700;
 	color: var(--text-sublabel);
@@ -268,20 +233,18 @@
 	padding: 18px 0;
 	border-bottom: 1px solid var(--border);
 }
-
 .spk-row:first-of-type {
 	padding-top: 0;
 }
-
 .spk-row:last-child {
 	border-bottom: none;
 	padding-bottom: 0;
 }
 
-.spk-ava {
+.spk-row .spk-ava {
 	width: 42px;
 	height: 42px;
-	border-radius: 12px;
+	border-radius: 10px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -289,24 +252,20 @@
 	font-weight: 800;
 	flex-shrink: 0;
 }
-.spk-ava img {
+.spk-row .spk-ava img {
 	border-radius: 6px;
+    margin-top: 4px;
 }
-
-.spk-name {
+.spk-row .spk-name {
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--text);
-	margin-bottom: 3px;
 }
-
-.spk-role {
+.spk-row .spk-role {
 	font-size: 12px;
 	color: var(--text-muted);
-	margin-bottom: 8px;
 }
-
-.spk-bio {
+.spk-row .spk-bio {
 	font-size: 13px;
 	color: var(--text-body);
 	line-height: 1.7;
@@ -328,15 +287,13 @@
 	border: 1px solid var(--border);
 	box-shadow: 0 4px 24px rgba(91, 91, 214, 0.08);
 }
-
-.reg-card-hero {
+.reg-card .reg-card-hero {
 	padding: 22px 22px 20px;
 	background: linear-gradient(135deg, #232045 0%, #413b86 40%, #413b85 100%);
 	position: relative;
 	overflow: hidden;
 }
-
-.reg-card-hero::before {
+.reg-card .reg-card-hero::before {
 	content: '';
 	position: absolute;
 	width: 160px;
@@ -346,8 +303,7 @@
 	right: -40px;
 	top: -50px;
 }
-
-.reg-card-hero::after {
+.reg-card .reg-card-hero::after {
 	content: '';
 	position: absolute;
 	width: 80px;
@@ -357,8 +313,7 @@
 	right: 20px;
 	top: 10px;
 }
-
-.reg-fee-pill {
+.reg-card .reg-fee-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -372,12 +327,7 @@
 	border: 1px solid rgba(255, 255, 255, 0.22);
 	margin-bottom: 12px;
 }
-
-.reg-fee-pill i {
-	font-size: 14px;
-}
-
-.reg-heading {
+.reg-card .reg-heading {
 	font-size: 20px;
 	font-weight: 800;
 	color: #fff;
@@ -385,13 +335,11 @@
 	margin-bottom: 4px;
 	line-height: 1.2;
 }
-
-.reg-sub {
+.reg-card .reg-sub {
 	font-size: 12px;
 	color: rgba(255, 255, 255, 0.6);
 }
-
-.reg-deadline {
+.reg-card .reg-deadline {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -403,50 +351,44 @@
 	font-weight: 600;
 	color: var(--warning);
 }
-
-.reg-deadline i {
+.reg-card .reg-deadline i {
 	font-size: 15px;
+    top: 3px;
+    position: relative;
 }
-
-.reg-body {
+.reg-card .reg-body {
 	padding: 18px 22px 20px;
 }
-
-.cap-row {
+.reg-card .cap-row {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	margin-bottom: 6px;
 }
-
-.cap-label {
+.reg-card .cap-label {
 	font-size: 11px;
 	color: var(--text-muted);
 	font-weight: 500;
 }
-
-.cap-count {
+.reg-card .cap-count {
 	font-size: 12px;
 	font-weight: 700;
 	color: var(--navy);
 }
-
-.cap-track {
+.reg-card .cap-track {
 	height: 5px;
 	background: var(--primary-soft);
 	border-radius: 10px;
 	overflow: hidden;
 	margin-bottom: 16px;
 }
-
-.cap-fill {
+.reg-card .cap-fill {
 	height: 100%;
 	width: 64%;
 	background: linear-gradient(90deg, var(--primary), var(--primary-light));
 	border-radius: 10px;
 	animation: barFill 1.2s ease;
 }
-
 @keyframes barFill {
 	from {
 		width: 0;
@@ -456,8 +398,7 @@
 		width: 64%;
 	}
 }
-
-.reg-btn {
+.reg-card .reg-btn {
 	width: 100%;
 	font-family: var(--font);
 	font-size: 14px;
@@ -476,18 +417,17 @@
 	gap: 8px;
 	margin-bottom: 10px;
 }
-
-.reg-btn i {
+.reg-card .reg-btn i {
 	font-size: 16px;
+    top: 2px;
+    position: relative;
 }
-
-.reg-btn:hover {
+.reg-card .reg-btn:hover {
 	background: var(--accent-light);
 	transform: translateY(-1px);
 	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
 }
-
-.reg-note {
+.reg-card .reg-note {
 	font-size: 11px;
 	color: var(--text-muted);
 	text-align: center;
@@ -495,23 +435,7 @@
 	margin-bottom: 14px;
 }
 
-/* Info card */
-.info-card {
-	background: var(--surface);
-	border-radius: var(--radius);
-	padding: 20px 22px;
-	margin-bottom: 16px;
-}
-
-.info-card-title {
-	font-size: 11px;
-	font-weight: 800;
-	color: var(--navy);
-	text-transform: uppercase;
-	letter-spacing: 1.2px;
-	margin-bottom: 14px;
-}
-
+/* Event Details card */
 .info-row {
 	display: flex;
 	align-items: flex-start;
@@ -519,64 +443,50 @@
 	padding: 9px 0;
 	border-bottom: 1px solid var(--border);
 }
-
 .info-row:first-of-type {
 	padding-top: 0;
 }
-
 .info-row:last-child {
 	border-bottom: none;
 	padding-bottom: 0;
 }
-
-.info-icon {
+.info-row .info-icon {
 	color: var(--primary);
 	flex-shrink: 0;
 	margin-top: 1px;
 	font-size: 18px;
 }
-
-.info-key {
+.info-row .info-key {
 	font-size: 10px;
 	font-weight: 700;
-	color: var(--text-mid);
+	color: #5a5780;
 	text-transform: uppercase;
 	letter-spacing: 0.8px;
 	margin-bottom: 2px;
 }
-
-.info-val {
+.info-row .info-val {
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--navy);
 	line-height: 1.4;
 }
-
-.info-val.link {
+.info-row .info-val.link {
 	color: var(--primary);
 	cursor: pointer;
 	word-break: break-all;
 }
 
 /* Host card */
-.host-card {
-	background: var(--surface);
-	border-radius: var(--radius);
-	padding: 20px 22px;
-	margin-bottom: 16px;
-}
-
 .host-row {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	margin-bottom: 14px;
 }
-
-.host-ava {
+.host-row .host-ava {
 	width: 42px;
 	height: 42px;
-	border-radius: 50%;
+	border-radius: 10px;
 	background: var(--primary-soft);
 	color: var(--primary);
 	display: flex;
@@ -586,14 +496,12 @@
 	font-weight: 800;
 	flex-shrink: 0;
 }
-
-.host-name {
+.host-row .host-name {
 	font-size: 13px;
 	font-weight: 700;
 	color: var(--text);
 }
-
-.host-role {
+.host-row .host-role {
 	font-size: 11px;
 	color: var(--text-muted);
 	margin-top: 1px;
@@ -605,15 +513,13 @@
 	padding: 12px 10px;
 	text-align: center;
 }
-
 .cert-box i {
 	color: var(--primary);
 	display: block;
 	font-size: 20px;
 	margin-bottom: 4px;
 }
-
-.cert-box-lbl {
+.cert-box .cert-box-lbl {
 	font-size: 10px;
 	font-weight: 700;
 	color: var(--text-muted);
@@ -621,8 +527,7 @@
 	letter-spacing: 0.6px;
 	display: block;
 }
-
-.cert-box-val {
+.cert-box .cert-box-val {
 	font-size: 12px;
 	font-weight: 700;
 	color: var(--success);
@@ -631,12 +536,6 @@
 }
 
 /* Tags card */
-.tags-card {
-	background: var(--surface);
-	border-radius: var(--radius);
-	padding: 20px 22px;
-}
-
 @media (max-width: 960px) {
 	.sidebar-col {
 		position: static;
@@ -876,27 +775,34 @@
                             <div class="sec-label">Session Speakers</div>
                             <div class="spk-row">
                                 <div class="spk-ava">
-                                    <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina">
+                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
                                 </div>
                                 <div>
                                 <div class="spk-name">Dr. Ananya Krishnan</div>
                                 <div class="spk-role">Chief AI Officer · TechVision Global</div>
+                                <div class="spk-role mb-2">University of Cambridge, United Kingdom</div>
                                 <div class="spk-bio">Award-winning AI strategist with 15+ years leading AI transformation at Fortune 500 companies. Author of <em>Enterprise Intelligence</em> and a frequent keynote speaker at global tech conferences.</div>
                                 </div>
                             </div>
                             <div class="spk-row">
-                                <div class="spk-ava" style="background:#e3f4ec; color:var(--success);">MR</div>
+                                <div class="spk-ava">
+                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                </div>
                                 <div>
                                 <div class="spk-name">Marcus Reynolds</div>
                                 <div class="spk-role">VP Engineering · Nexora Inc.</div>
+                                <div class="spk-role mb-2">National University of Singapore, Singapore</div>
                                 <div class="spk-bio">Marcus leads a 200-person engineering organisation focused on ML infrastructure and platform reliability. Previously built AI systems for two unicorn startups.</div>
                                 </div>
                             </div>
                             <div class="spk-row">
-                                <div class="spk-ava" style="background:#fef3e3; color:#c97a10;">SP</div>
+                                <div class="spk-ava">
+                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                </div>
                                 <div>
                                 <div class="spk-name">Shreya Patel</div>
                                 <div class="spk-role">Research Lead · DeepMind</div>
+                                <div class="spk-role mb-2">Imperial College London, United Kingdom</div>
                                 <div class="spk-bio">Shreya's research focuses on safe AI deployment in high-stakes enterprise environments. She holds a PhD in Machine Learning from Cambridge University.</div>
                                 </div>
                             </div>
@@ -910,7 +816,6 @@
                             <div class="reg-card">
                                 <div class="reg-card-hero">
                                 <div class="reg-fee-pill">
-                                    <i class="fi fi-rr-sterling-sign"></i>
                                     Admission Fee: £50
                                 </div>
                                 <div class="reg-heading">Reserve Your Spot</div>
@@ -928,7 +833,7 @@
                                 <div class="cap-track">
                                     <div class="cap-fill"></div>
                                 </div>
-                                <button class="reg-btn" onclick="alert('Registering…')">
+                                <button class="reg-btn">
                                 <i class="fi fi-rr-check-circle"></i>
                                 Register Now — £50
                                 </button>
@@ -936,8 +841,8 @@
                                 </div>
                             </div>
                             <!-- Event Details -->
-                            <div class="info-card">
-                                <div class="info-card-title">Event Details</div>
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Event Details</div>
                                 <div class="info-row">
                                 <div class="info-icon"><i class="fi fi-rr-calendar"></i></div>
                                 <div>
@@ -989,8 +894,8 @@
                                 </div>
                             </div>
                             <!-- Host -->
-                            <div class="host-card">
-                                <div class="info-card-title">Hosted By</div>
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Hosted By</div>
                                 <div class="host-row">
                                 <div class="host-ava">AK</div>
                                 <div>
@@ -1016,14 +921,14 @@
                                 </div>
                             </div>
                             <!-- Tags -->
-                            <div class="tags-card">
-                                <div class="info-card-title">Tags</div>
+                            <div class="rc-card pb">
+                                <div class="sec-label">Tags</div>
                                 <div class="pill-row">
-                                <span class="pill">Artificial Intelligence</span>
-                                <span class="pill">Enterprise</span>
-                                <span class="pill">Strategy</span>
-                                <span class="pill">Leadership</span>
-                                <span class="pill">Digital Transformation</span>
+                                <span class="gen-badge">Artificial Intelligence</span>
+                                <span class="gen-badge">Enterprise</span>
+                                <span class="gen-badge">Strategy</span>
+                                <span class="gen-badge">Leadership</span>
+                                <span class="gen-badge">Digital Transformation</span>
                                 </div>
                             </div>
                         </div>
