@@ -37,12 +37,24 @@
 	background: rgba(64, 112, 64, 0.10) !important;
 	color: #3a6e3a;
 }
-.table-card td .online-dot {
+.table-card td .online-dot.online {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
 	background: #2a9e8a;
 	box-shadow: 0 0 6px rgba(42, 158, 138, 0.5);
+	display: inline-block;
+	flex-shrink: 0;
+    margin-right: 6px;
+}
+
+
+.table-card td .online-dot.offline {
+    width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #ccc;
+	box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
 	display: inline-block;
 	flex-shrink: 0;
     margin-right: 6px;
