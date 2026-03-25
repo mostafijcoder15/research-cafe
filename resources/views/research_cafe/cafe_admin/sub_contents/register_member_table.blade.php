@@ -82,8 +82,23 @@
                                 </td>
                                 <td>
                                     <div>{{$row->email }}</div>
-                                    @if($row->last_logged_at)
+                                    @php
+                                        $isActive = false;
+
+                                        if ($row->last_logged_at) {
+                                            $lastActive = \Carbon\Carbon::parse($row->last_logged_at);
+                                            $isActive = $lastActive->diffInMinutes(now()) <= 20;
+                                        }
+                                    @endphp
+                                    {{-- @if($row->last_logged_at)
                                         <div class="light-text"><span class="online-dot"></span>Active {{ utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</div>
+                                    @endif --}}
+
+                                    @if($row->last_logged_at)
+                                        <div class="light-text">
+                                            <span class="online-dot {{ $isActive ? 'online' : 'offline' }}"></span>
+                                            {{ utc_to_ltz($row->last_logged_at, 'd M Y g:i A', local_tz($adminUser)) }}
+                                        </div>
                                     @endif
                                 </td>
                                 <td>

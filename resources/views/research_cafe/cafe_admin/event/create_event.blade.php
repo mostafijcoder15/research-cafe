@@ -4,7 +4,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
- 
+
 <style>
     .create_event .white_box .radio_box {
         display: flex;
@@ -669,11 +669,11 @@
                         <div class="row" id="append_requirement"></div>
 
                         <!-- Saved Requirement List -->
-                        
+
                         <div class="col-md-12 mt-3">
                             <div class="list_item requirement"></div>
                         </div>
-                        
+
                         <!-- Hidden inputs (must be inside form) -->
                         <div id="requirement_hidden_inputs"></div>
 
@@ -716,7 +716,7 @@
                             <div class="list_item speaker_list"></div>
                         </div>
                     </div>
-                    
+
                     <div class="col-md-12 text-end mt-4">
                         <button type="button" class="btn gen_btn_cl back_btn">Back</button>
                         <button class="btn gen_btn next_btn">Save</button>
@@ -886,7 +886,7 @@
             }
 
             initQuillEditors();
-        /* FONT REGISTER */ 
+        /* FONT REGISTER */
 
     });
 </script>
