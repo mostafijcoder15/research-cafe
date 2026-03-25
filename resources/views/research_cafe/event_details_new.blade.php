@@ -118,6 +118,22 @@
 }
 
 /* ── Cards ── */
+.review-banner-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #e8e8f8, #d4d4f5, #c8c8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+.review-banner-placeholder .text-muted-sm {
+	font-size: 12px;
+	color: var(--text-muted);
+}
 .description {
 	font-size: 14px;
 	line-height: 1.85;
@@ -655,10 +671,20 @@
                         <!-- About -->
                         <div class="rc-card pb mb-3">
                             <div class="sec-label">About This Event</div>
-                            <div class="description">
-                                <p>An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of artificial intelligence in modern business operations.</p>
-                                <p>Whether you're just beginning your AI journey or scaling existing deployments, this event delivers actionable insights, real-world case studies, and peer-to-peer learning opportunities you won't find elsewhere.</p>
-                                <p>Attendees will walk away with a concrete understanding of where enterprise AI is headed, the tools to evaluate their own readiness, and a network of like-minded professionals committed to responsible innovation.</p>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="description">
+                                        <p>An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of artificial intelligence in modern business operations.</p>
+                                        <p>Whether you're just beginning your AI journey or scaling existing deployments, this event delivers actionable insights, real-world case studies, and peer-to-peer learning opportunities you won't find elsewhere.</p>
+                                        {{-- <p>Attendees will walk away with a concrete understanding of where enterprise AI is headed, the tools to evaluate their own readiness, and a network of like-minded professionals committed to responsible innovation.</p> --}}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="review-banner-placeholder">
+                                        <i class="fi fi-rr-picture d-flex"></i>
+                                        <span class="text-muted-sm">Event Banner</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <!-- What You'll Learn -->

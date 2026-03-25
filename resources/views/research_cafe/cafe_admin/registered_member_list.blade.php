@@ -2,6 +2,11 @@
 @push('title') Registered Members List @endpush
 @push('css')
 <style>
+.table-card td .member_ref{
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
 .table-card td .uni-country .avatar{
     width: 22px;
     height: 22px;

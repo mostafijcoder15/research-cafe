@@ -687,6 +687,11 @@
 	padding: 2px 9px;
 	border-radius: 20px;
 }
+.table-card td .member_ref{
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
 
 /* ── SEARCH / FILTER ── */
 .search-wrap {
@@ -1323,7 +1328,7 @@
                                             </div>
                                             <div class="d-flex flex-column gap-1">
                                                 <span class="theme-bold">Mostafijur Rahman</span>
-                                                <span class="gen-bdg-bold">2502-1008-02</span>
+                                                <span class="member_ref">2502-1008-02</span>
                                             </div>
                                         </div>
                                     </td>
@@ -1367,7 +1372,7 @@
                                             </div>
                                             <div class="d-flex flex-column gap-1">
                                                 <span class="theme-bold">Demo Researcher Account</span>
-                                                <span class="gen-bdg-bold">26 06 00 06</span>
+                                                <span class="member_ref">26 06 00 06</span>
                                             </div>
                                         </div>
                                     </td>
@@ -1411,7 +1416,7 @@
                                             </div>
                                             <div class="d-flex flex-column gap-1">
                                                 <span class="theme-bold">Demo Teacher Account</span>
-                                                <span class="gen-bdg-bold">26 05 00 05</span>
+                                                <span class="member_ref">26 05 00 05</span>
                                             </div>
                                         </div>
                                     </td>
@@ -1455,7 +1460,7 @@
                                             </div>
                                             <div class="d-flex flex-column gap-1">
                                                 <span class="theme-bold">Demo Post Doc Account</span>
-                                                <span class="gen-bdg-bold">26 04 00 04</span>
+                                                <span class="member_ref">26 04 00 04</span>
                                             </div>
                                         </div>
                                     </td>
@@ -1499,7 +1504,7 @@
                                             </div>
                                             <div class="d-flex flex-column gap-1">
                                                 <span class="theme-bold">Demo PhD Student</span>
-                                                <span class="gen-bdg-bold">26 03 00 03</span>
+                                                <span class="member_ref">26 03 00 03</span>
                                             </div>
                                         </div>
                                     </td>
@@ -1543,7 +1548,7 @@
                                             </div>
                                             <div class="d-flex flex-column gap-1">
                                                 <span class="theme-bold">Demo Student Account</span>
-                                                <span class="gen-bdg-bold">26 01 00 01</span>
+                                                <span class="member_ref">26 01 00 01</span>
                                             </div>
                                         </div>
                                     </td>
