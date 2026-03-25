@@ -619,6 +619,85 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Member type status updated successfully.']
             );
+        }elseif($name=="staff_member_settings"){
+
+            $staff = ResearchCafe::find($req->id);
+            $staff->is_staff_member = $req->status;
+            $staff->update();
+
+            return response(
+                ['msg'=>'Staff member status updated successfully.']
+            );
+        }elseif($name=="staff_role_settings"){
+
+            $staff = ResearchCafe::find($req->id);
+
+            if (!$staff) {
+                return response()->json([
+                    'msg' => 'Staff not found!'
+                ], 404);
+            }
+
+            $staff->staff_role_type = $req->status;
+            $staff->save();
+
+            return response()->json([
+                'msg' => 'Staff role updated successfully.'
+            ]);
+        }elseif($name=="moderator_portal_settings"){
+
+            $moderator = ResearchCafe::find($req->id);
+
+            if (!$moderator) {
+                return response()->json([
+                    'msg' => 'Moderator not found!'
+                ], 404);
+            }
+
+            $moderator->has_moderator_portal_access = $req->status;
+            $moderator->has_ambassador_portal_access = 0;
+            $moderator->save();
+
+            return response()->json([
+                'msg' => 'Moderator updated successfully.'
+            ]);
+        }elseif($name=="ambassador_portal_settings"){
+
+            $ambassador = ResearchCafe::find($req->id);
+
+            if (!$ambassador) {
+                return response()->json([
+                    'msg' => 'Ambassador not found!'
+                ], 404);
+            }
+
+            $ambassador->has_ambassador_portal_access = $req->status;
+            $ambassador->has_moderator_portal_access = 0;
+            $ambassador->save();
+
+            return response()->json([
+                'msg' => 'Ambassador updated successfully.'
+            ]);
+        }elseif($name=="member_admin_note"){
+
+            $validator=\Validator::make($req->all(), [
+                'note'       => 'required|string',
+            ], [
+                'note.required' => 'Admin note is required.',
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }
+
+            $member = ResearchCafe::find($req->id);
+            $member->admin_notes = $req->note;
+            $member->save();
+
+            return response(
+                ['msg'=>'Admin note saved successfully.']
+            );
         }
     }
 }
