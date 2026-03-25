@@ -118,6 +118,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateWorkshopAdmin'])
                 ->name('admin.create-workshop');
 
+        Route::get('workshop/create-new',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateWorkshopAdminNew'])
+                ->name('admin.create-workshop-new');
+
         Route::get('workshop/edit/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editWorkshop'])
                 ->name('admin.edit-workshop');
@@ -125,6 +129,10 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::get('course/create',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateCourseAdmin'])
                 ->name('admin.create-course');
+
+        Route::get('course/create-new',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateCourseAdminNew'])
+                ->name('admin.create-course-new');
 
         Route::get('course/edit/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editCourse'])

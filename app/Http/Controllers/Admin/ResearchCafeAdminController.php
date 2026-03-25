@@ -484,6 +484,10 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.workshop.create_workshop', $data);
     }
 
+    public function researchCreateWorkshopAdminNew(){
+        return view('research_cafe.cafe_admin.workshop.create_workshop_new');
+    }
+
     public function editWorkshop($id){
 
         $editWorkshop = Event::with([
@@ -584,6 +588,10 @@ class ResearchCafeAdminController extends Controller
             'countries'=> $countries,
         ];
         return view('research_cafe.cafe_admin.course.create_course', $data);
+    }
+
+    public function researchCreateCourseAdminNew(){
+        return view('research_cafe.cafe_admin.course.create_course_new');
     }
 
     public function editCourse($id){

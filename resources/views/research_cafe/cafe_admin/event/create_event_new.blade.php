@@ -76,8 +76,8 @@
 	color: var(--accent);
 }
 .hero-panel .hab-icon-green {
-	background: var(--success-soft);
-	color: var(--success);
+	background: var(--primary-soft);
+	color: var(--primary);
 }
 .hero-panel .hab-card-text {
 	display: flex;
@@ -1292,7 +1292,7 @@ textarea {
 	border-radius: var(--radius);
 	padding: 22px;
 	margin-bottom: 16px;
-    background: #50519e;
+    background: var(--primary);
 }
 
 .publish-panel-title {
@@ -1535,6 +1535,26 @@ textarea {
 }
 .fmt-badge .fi {
     margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════
+   For Event theme
+═══════════════════════════════════════ */
+.hero .hero-content h1 em {
+    color: var(--primary);
+}
+.hero .hero-content .sec-eyebrow{
+    color: var(--primary);
+}
+.hero .hero-content .sec-eyebrow::before{
+    background: var(--primary);
+}
+.btn-rc-primary {
+    background: var(--primary);
+}
+.btn-rc-primary:hover {
+    background: var(--primary-light);
+    box-shadow: 0 6px 20px rgba(124, 124, 231, 0.35);
 }
 
 </style>
