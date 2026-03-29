@@ -263,6 +263,11 @@ class ResearchCafeAdminController extends Controller
         ]);
     }
 
+    public function researchModeratorAdminNew()
+    {
+        return view('research_cafe.cafe_admin.moderator_new');
+    }
+
     public function researchEventDetailsAdmin(){
         return view('research_cafe.cafe_admin.event.event_details');
     }
