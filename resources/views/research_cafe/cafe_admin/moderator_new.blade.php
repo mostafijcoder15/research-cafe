@@ -242,26 +242,6 @@
 /* ============================================================
    DATA CARD (table wrapper)
    ============================================================ */
-.data-card {
-	background: #ffffff;
-	border-radius: 12px;
-	overflow: hidden;
-	border: none;
-}
-.data-card .card-header {
-	padding: 16px 20px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-.data-card .card-header .card-header-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #1e1b3a;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 .data-card .card-header.card-header-events .card-header-title {
     color: var(--primary);
 }
@@ -280,18 +260,71 @@
 .data-card .card-header.card-header-courses .card-header-title .fi {
     color: var(--accent);
 }
-.data-card .card-header .card-header-link {
+.admission-price {
     font-size: 12px;
+    font-weight: 700;
+    color: #c0392b;
+}
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.bar-track {
+	height: 5px;
+	background: #ece9f5;
+	border-radius: 10px;
+	overflow: hidden;
+}
+.bar-fill {
+	height: 100%;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #5b5bd6, #7c7ce8);
+	animation: barFill .8s ease-out both;
+}
+.bar-fill-high {
+	background: linear-gradient(90deg, #c0392b, #e04e3f);
+}
+@keyframes barFill {
+	from {
+		width: 0;
+	}
+}
+.reg-bar {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 100px;
+}
+.reg-label {
+	font-size: 12px;
+	font-weight: 700;
+	color: #1e1b3a;
+}
+.reg-pct-muted {
+	font-size: 10px;
 	font-weight: 600;
-	color: #5b5bd6;
-	text-decoration: none;
-	cursor: pointer;
+	color: #7a779a;
 }
-.data-card .card-header .card-header-link:hover {
-    color: #7c7ce8;
+.reg-pct-crimson {
+	font-size: 10px;
+	font-weight: 600;
+	color: #c0392b;
 }
-.data-card .table-card{
-    border-radius: 0;
+.reg-pct-green {
+	font-size: 10px;
+	font-weight: 600;
+	color: #2e9e61;
+}
+.empty-state {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c0392b;
+}
+.empty-state a { 
+    color: #5b5bd6; 
+    font-weight: 700; 
+    text-decoration: underline !important;
 }
 
 </style>
@@ -498,7 +531,7 @@
                 <div class="sec-label">
                     Manage Events
                 </div>
-                <div class="data-card">
+                <div class="data-card mb-4">
                     <div class="card-header card-header-events">
                         <div class="card-header-title">
                             <i class="fi fi-rr-clock d-flex"></i>
@@ -511,150 +544,473 @@
                         <div class="table-responsive">
                             <table class="table mb-0">
                                 <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Member</th>
-                                    <th>Country</th>
-                                    <th>Role</th>
-                                    <th>Payment</th>
-                                    <th>Attendance</th>
-                                    <th>Register Date</th>
-                                    <th class="text-center">Actions</th>
-                                </tr>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Event Title</th>
+                                        <th>Date / Time</th>
+                                        <th>Host</th>
+                                        <th>Admission</th>
+                                        <th>Registered</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                <!-- 1 -->
-                                <tr>
-                                    <td><span class="sl-num">01</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/gb.svg" class="img-fluid" alt="">
+                                    <tr>
+                                        <td><span class="sl-num">01</span></td>
+                                        <td>
+                                            <span class="theme-bold">4th Event Sample</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-marker"></i>
+                                                    Dhaka, Bangladesh
+                                                </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-users"></i>
+                                                    In Person
+                                                </span>
                                             </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Mostafijur Rahman</span>
-                                                <span class="member_ref">2502-1008-02</span>
+                                        </td>
+                                        <td>
+                                            10 Mar 2026
+                                            <span class="light-text d-block">3:00 PM</span>
+                                        </td>
+                                        <td>
+                                            Dr. Tariq Hassan
+                                            <br>
+                                            <span class="gen-badge mt-1">Member</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge green mb-1">Paid</span>
+                                            <br>
+                                            <span class="admission-price">£ 35.00</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">38 / 50</div>
+                                                <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
+                                                <span class="reg-pct-muted">76% full</span>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar"> 
-                                                    <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/tr.svg" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Turkey</span>
-                                                </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge green">Active</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-phd-applicant">PhD Applicant</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Paid</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Confirmed</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- 2 -->
-                                <tr>
-                                    <td><span class="sl-num">02</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/bd.svg" class="img-fluid" alt="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sl-num">02</span></td>
+                                        <td>
+                                            <span class="theme-bold">Research Methods Symposium</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-marker"></i>
+                                                    London, UK
+                                                </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
+                                                </span>
                                             </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Demo Researcher Account</span>
-                                                <span class="member_ref">26 06 00 06</span>
+                                        </td>
+                                        <td>
+                                            22 Mar 2026
+                                            <span class="light-text d-block">10:00 AM</span>
+                                        </td>
+                                        <td>
+                                            Student Research Community
+                                            <br>
+                                            <span class="gen-badge mt-1">Organisation</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge orange mb-1">Free</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">89 / 100</div>
+                                                <div class="bar-track"><div class="bar-fill bar-fill-high" style="width:89%"></div></div>
+                                                <span class="reg-pct-muted">89% full</span>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar">
-                                                    <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/om.svg" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Oman</span>
-                                                </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge green">Active</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-research"><span class="role-dot"></span>Research Professional</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Paid</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Confirmed</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- 3 -->
-                                <tr>
-                                    <td><span class="sl-num">03</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/az.svg" class="img-fluid" alt="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sl-num">03</span></td>
+                                        <td>
+                                            <span class="theme-bold">Annual Academic Conference</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-marker"></i>
+                                                    Edinburgh, UK
+                                                </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-users"></i>
+                                                    In Person
+                                                </span>
                                             </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Demo Teacher Account</span>
-                                                <span class="member_ref">26 05 00 05</span>
+                                        </td>
+                                        <td>
+                                            05 Apr 2026
+                                            <span class="light-text d-block">9:00 AM</span>
+                                        </td>
+                                        <td>
+                                            Dr. Fiona Reid
+                                            <br>
+                                            <span class="gen-badge mt-1">Member</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge green mb-1">Paid</span>
+                                            <br>
+                                            <span class="admission-price">£ 120.00</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">14 / 200</div>
+                                                <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
+                                                <span class="reg-pct-muted">7% full</span>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar">
-                                                    <img src="http://research-cafe.test/cafe/assets/img/flags/4x3/kw.svg" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Kuwait</span>
-                                                </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge orange">Draft</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-faculty"><span class="role-dot"></span>Academic Faculty</div>
-                                    </td>
-                                    <td>
-                                        -
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge orange">Pending</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="sec-label">
+                    Manage Workshops
+                </div>
+                <div class="data-card mb-4">
+                    <div class="card-header card-header-workshops">
+                        <div class="card-header-title">
+                            <i class="fi fi-rr-clock d-flex"></i>
+                            All Workshops
+                            <span class="gen-badge">6 Running</span>
+                        </div>
+                        <a class="card-header-link" href="javascript:void()">View all →</a>
+                    </div>
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Workshop Title</th>
+                                        <th>Date / Time</th>
+                                        <th>Host</th>
+                                        <th>Admission</th>
+                                        <th>Registered</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="sl-num">01</span></td>
+                                        <td>
+                                            <span class="theme-bold">Qualitative Research Methods</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    In Person
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            15 Mar 2026
+                                            <span class="light-text d-block">2:00 PM</span>
+                                        </td>
+                                        <td>
+                                            Dr. Priya Mehta
+                                            <br>
+                                            <span class="gen-badge mt-1">Member</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge green mb-1">Paid</span>
+                                            <br>
+                                            <span class="admission-price">£ 35.00</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">22 / 30</div>
+                                                <div class="bar-track"><div class="bar-fill" style="width:73%"></div></div>
+                                                <span class="reg-pct-muted">73% full</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge green">Active</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="8">
+                                            <div class="empty-state">No more Workshops available — <a href="#">Create one</a></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="sec-label">
+                    Manage Courses
+                </div>
+                <div class="data-card mb-4">
+                    <div class="card-header card-header-courses">
+                        <div class="card-header-title">
+                            <i class="fi fi-rr-clock d-flex"></i>
+                            All Courses
+                            <span class="gen-badge">5 Active</span>
+                        </div>
+                        <a class="card-header-link" href="javascript:void()">View all →</a>
+                    </div>
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Event Title</th>
+                                        <th>Date / Time</th>
+                                        <th>Host</th>
+                                        <th>Admission</th>
+                                        <th>Registered</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="sl-num">01</span></td>
+                                        <td>
+                                            <span class="theme-bold">Introduction to Academic Research</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            01 Apr 2026
+                                            <span class="light-text d-block">9:00 AM</span>
+                                        </td>
+                                        <td>
+                                            Student Research Community
+                                            <br>
+                                            <span class="gen-badge mt-1">Organisation</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge green mb-1">Paid</span>
+                                            <br>
+                                            <span class="admission-price">£ 85.00</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">41 / 60</div>
+                                                <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
+                                                <span class="reg-pct-muted">68% full</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge green">Active</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sl-num">02</span></td>
+                                        <td>
+                                            <span class="theme-bold">Data Analysis with SPSS & R</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            08 Apr 2026
+                                            <span class="light-text d-block">11:00 AM</span>
+                                        </td>
+                                        <td>
+                                            Dr. James Okonkwo
+                                            <br>
+                                            <span class="gen-badge mt-1">Member</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge green mb-1">Paid</span>
+                                            <br>
+                                            <span class="admission-price">£ 110.00</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">57 / 60</div>
+                                                <div class="bar-track"><div class="bar-fill bar-fill-high" style="width:95%"></div></div>
+                                                <span class="reg-pct-muted">95% full</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge green">Active</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sl-num">03</span></td>
+                                        <td>
+                                            <span class="theme-bold">Academic Writing & Publishing Skills</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-marker"></i>
+                                                    London, UK
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            05 Apr 2026
+                                            <span class="light-text d-block">9:00 AM</span>
+                                        </td>
+                                        <td>
+                                            Dr. Marcus Webb
+                                            <br>
+                                            <span class="gen-badge mt-1">Member</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge dark-blue mb-1">Free</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">28 / 40</div>
+                                                <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+                                                <span class="reg-pct-muted">70% full</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge green">Active</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sl-num">04</span></td>
+                                        <td>
+                                            <span class="theme-bold">Ethics in Social Science Research</span>
+                                            <div class="icon-text">
+                                                <span class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            20 Apr 2026
+                                            <span class="light-text d-block">10:00 AM</span>
+                                        </td>
+                                        <td>
+                                            Student Research Community
+                                            <br>
+                                            <span class="gen-badge mt-1">Organisation</span>
+                                        </td>
+                                        <td>
+                                            <span class="gen-badge green mb-1">Paid</span>
+                                            <br>
+                                            <span class="admission-price">£ 65.00</span>
+                                        </td>
+                                        <td>
+                                            <div class="reg-bar">
+                                                <div class="reg-label">12 / 50</div>
+                                                <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+                                                <span class="reg-pct-muted">40% full</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="gen-badge orange">Draft</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <a href="javascript:void()" class="act-btn" title="View">
+                                                    <i class="fi fi-rr-eye"></i>
+                                                </a>
+                                                <a href="javascript:void()" class="act-btn" title="Edit">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </a>
+                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
