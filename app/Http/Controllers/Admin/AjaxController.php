@@ -117,6 +117,8 @@ class AjaxController extends Controller
 
         }elseif($name=="store_content"){
 
+            info($req->all());
+
             $validator=\Validator::make($req->all(), [
 
                 // Basic info
@@ -163,144 +165,144 @@ class AjaxController extends Controller
 
             $user = Auth::guard('admin')->user();
 
-            $event = Event::create([
-                'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
-                'title'        => $req->title,
-                'summary'      => $req->summary,
-                'description'  => $req->description,
+            // $event = Event::create([
+            //     'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
+            //     'title'        => $req->title,
+            //     'summary'      => $req->summary,
+            //     'description'  => $req->description,
 
-                'session_format' => $req->session_format,
+            //     'session_format' => $req->session_format,
 
-                'venue_session_link'=> $req->venue_session_link,
-                'venue_address' => $req->venue_address,
-                'venue_city'    => $req->venue_city,
-                'venue_post_code'=> $req->venue_post_code,
-                'venue_country' => $req->venue_country,
+            //     'venue_session_link'=> $req->venue_session_link,
+            //     'venue_address' => $req->venue_address,
+            //     'venue_city'    => $req->venue_city,
+            //     'venue_post_code'=> $req->venue_post_code,
+            //     'venue_country' => $req->venue_country,
 
-                'start_date' => \Carbon\Carbon::createFromFormat('d-m-Y', $req->start_date)->format('Y-m-d'),
-                'start_time' => $req->start_time,
+            //     'start_date' => \Carbon\Carbon::createFromFormat('d-m-Y', $req->start_date)->format('Y-m-d'),
+            //     'start_time' => $req->start_time,
 
-                'end_date'   => \Carbon\Carbon::createFromFormat('d-m-Y', $req->end_date)->format('Y-m-d'),
-                'end_time'   => $req->end_time,
+            //     'end_date'   => \Carbon\Carbon::createFromFormat('d-m-Y', $req->end_date)->format('Y-m-d'),
+            //     'end_time'   => $req->end_time,
 
-                'registration_deadline' => !empty($req->registration_deadline)
-                        ? \Carbon\Carbon::createFromFormat('d-m-Y', $req->registration_deadline)->toDateString()
-                        : null,
+            //     'registration_deadline' => !empty($req->registration_deadline)
+            //             ? \Carbon\Carbon::createFromFormat('d-m-Y', $req->registration_deadline)->toDateString()
+            //             : null,
 
-                'registration_deadline_time' => $req->registration_deadline_time,
+            //     'registration_deadline_time' => $req->registration_deadline_time,
 
-                'level' => $req->level,
-                'capacity' => $req->capacity,
-                'max_reservation' => $req->max_reservation,
+            //     'level' => $req->level,
+            //     'capacity' => $req->capacity,
+            //     'max_reservation' => $req->max_reservation,
 
-                'admission_type' => $req->admission_type,
-                'admission_currency' => $req->admission_currency,
-                'admission_amount' => $req->admission_amount,
+            //     'admission_type' => $req->admission_type,
+            //     'admission_currency' => $req->admission_currency,
+            //     'admission_amount' => $req->admission_amount,
 
-                'certificate_completion' => $req->certificate_completion,
-                'certificate_participation' => $req->certificate_participation,
+            //     'certificate_completion' => $req->certificate_completion,
+            //     'certificate_participation' => $req->certificate_participation,
 
-                'host_type' => $req->host_type,
-                'host_member_id'  => $req->host_member_id,
-                'host_company_id' => $req->host_company_id,
-                'featured_status' => $req->featured_status,
-                'created_by'=> $user->id,
-            ]);
-
-
-            $languages = [];
-
-            if (!empty($req->language)) {
-                $languages = array_filter(array_map('trim', explode(',', $req->language)));
-            }
-
-            foreach ($languages as $lang) {
-                EventLanguage::create([
-                    'event_id' => $event->id,
-                    'language' => $lang,
-                ]);
-            }
+            //     'host_type' => $req->host_type,
+            //     'host_member_id'  => $req->host_member_id,
+            //     'host_company_id' => $req->host_company_id,
+            //     'featured_status' => $req->featured_status,
+            //     'created_by'=> $user->id,
+            // ]);
 
 
-            if ($req->filled('audience') && is_array($req->audience)) {
-                foreach ($req->audience as $aud) {
-                    EventAudience::create([
-                        'event_id' => $event->id,
-                        'audience' => $aud,
-                    ]);
-                }
-            }
+            // $languages = [];
+
+            // if (!empty($req->language)) {
+            //     $languages = array_filter(array_map('trim', explode(',', $req->language)));
+            // }
+
+            // foreach ($languages as $lang) {
+            //     EventLanguage::create([
+            //         'event_id' => $event->id,
+            //         'language' => $lang,
+            //     ]);
+            // }
 
 
-            if ($req->filled('aud_country') && is_array($req->aud_country)) {
-
-                foreach ($req->aud_country as $country) {
-                    EventAudienceCountry::create([
-                        'event_id' => $event->id,
-                        'country_id' => $country,
-                    ]);
-                }
-            }
-
-            if ($req->filled('learning') && is_array($req->learning)) {
-                foreach ($req->learning as $learn) {
-                    EventLearning::create([
-                        'event_id' => $event->id,
-                        'learning' => $learn,
-                    ]);
-                }
-            }
+            // if ($req->filled('audience') && is_array($req->audience)) {
+            //     foreach ($req->audience as $aud) {
+            //         EventAudience::create([
+            //             'event_id' => $event->id,
+            //             'audience' => $aud,
+            //         ]);
+            //     }
+            // }
 
 
-            $skills = [];
+            // if ($req->filled('aud_country') && is_array($req->aud_country)) {
 
-            if (!empty($req->skills)) {
-                $skills = array_filter(array_map('trim', explode(',', $req->skills)));
-            }
+            //     foreach ($req->aud_country as $country) {
+            //         EventAudienceCountry::create([
+            //             'event_id' => $event->id,
+            //             'country_id' => $country,
+            //         ]);
+            //     }
+            // }
 
-            foreach ($skills as $skill) {
-                EventSkill::create([
-                    'event_id' => $event->id,
-                    'skill' => $skill,
-                ]);
-            }
-
-
-            if ($req->filled('requirements') && is_array($req->requirements)) {
-                foreach ($req->requirements as $reqItem) {
-                    EventRequirement::create([
-                        'event_id' => $event->id,
-                        'requirement' => $reqItem,
-                    ]);
-                }
-            }
-
-            if (!empty($req->session) && is_array($req->session)) {
-                foreach ($req->session as $key => $session) {
-                    if (!$session) continue;
-
-                    EventSession::create([
-                        'event_id'     => $event->id,
-                        'session'      => trim($session),
-                        'session_time' => $req->session_time[$key] ?? null,
-                    ]);
-                }
-            }
+            // if ($req->filled('learning') && is_array($req->learning)) {
+            //     foreach ($req->learning as $learn) {
+            //         EventLearning::create([
+            //             'event_id' => $event->id,
+            //             'learning' => $learn,
+            //         ]);
+            //     }
+            // }
 
 
-            if (!empty($req->speakers) && !empty($req->speakers['name'])) {
-                foreach ($req->speakers['name'] as $key => $name) {
-                    if (!$name) continue;
+            // $skills = [];
 
-                    EventSpeaker::create([
-                        'event_id'    => $event->id,
-                        'name'        => trim($name),
-                        'designation' => $req->speakers['designation'][$key] ?? null,
-                        'university'  => $req->speakers['university'][$key] ?? null,
-                        'country_id'  => $req->speakers['country_id'][$key] ?? null,
-                    ]);
-                }
-            }
+            // if (!empty($req->skills)) {
+            //     $skills = array_filter(array_map('trim', explode(',', $req->skills)));
+            // }
+
+            // foreach ($skills as $skill) {
+            //     EventSkill::create([
+            //         'event_id' => $event->id,
+            //         'skill' => $skill,
+            //     ]);
+            // }
+
+
+            // if ($req->filled('requirements') && is_array($req->requirements)) {
+            //     foreach ($req->requirements as $reqItem) {
+            //         EventRequirement::create([
+            //             'event_id' => $event->id,
+            //             'requirement' => $reqItem,
+            //         ]);
+            //     }
+            // }
+
+            // if (!empty($req->session) && is_array($req->session)) {
+            //     foreach ($req->session as $key => $session) {
+            //         if (!$session) continue;
+
+            //         EventSession::create([
+            //             'event_id'     => $event->id,
+            //             'session'      => trim($session),
+            //             'session_time' => $req->session_time[$key] ?? null,
+            //         ]);
+            //     }
+            // }
+
+
+            // if (!empty($req->speakers) && !empty($req->speakers['name'])) {
+            //     foreach ($req->speakers['name'] as $key => $name) {
+            //         if (!$name) continue;
+
+            //         EventSpeaker::create([
+            //             'event_id'    => $event->id,
+            //             'name'        => trim($name),
+            //             'designation' => $req->speakers['designation'][$key] ?? null,
+            //             'university'  => $req->speakers['university'][$key] ?? null,
+            //             'country_id'  => $req->speakers['country_id'][$key] ?? null,
+            //         ]);
+            //     }
+            // }
 
 
             return response(
