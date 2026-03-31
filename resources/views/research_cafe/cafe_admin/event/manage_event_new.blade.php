@@ -438,6 +438,10 @@
                                                     <i class="fi fi-rr-computer"></i>
                                                     Online
                                                 </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-pending"></i>
+                                                    3 hours
+                                                </span>
                                             </div>
                                         </td>
                                         <td>

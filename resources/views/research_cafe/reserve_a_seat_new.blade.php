@@ -396,6 +396,277 @@
         display: block;
     }
 
+    /* Wallet balance banner inside payment section */
+    .wallet-pay-banner {
+        background: linear-gradient(135deg, #f8f6ff 0%, #eeeafc 100%);
+        border: 1.5px solid rgba(91, 91, 214, .22);
+        border-radius: var(--radius-sm);
+        padding: 16px 18px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+    .wpb-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .wpb-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        border: 1.5px solid rgba(91, 91, 214, .2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        color: var(--primary);
+        flex-shrink: 0;
+        box-shadow: 0 2px 10px rgba(91, 91, 214, .10);
+    }
+    .wpb-label {
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #6b689a;
+        margin-bottom: 3px;
+    }
+    .wpb-amount {
+        font-family: var(--mono);
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--navy);
+        letter-spacing: -0.5px;
+        line-height: 1;
+    }
+    .wpb-amount sup {
+        font-size: 13px;
+        color: var(--text-muted);
+        vertical-align: super;
+        font-weight: 400;
+        letter-spacing: 0;
+    }
+    .wpb-id {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--primary);
+        margin-top: 3px;
+    }
+    .wpb-status {
+        text-align: right;
+        flex-shrink: 0;
+    }
+    .wpb-verified {
+        font-size: 9.5px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: var(--success-soft);
+        color: var(--success);
+        border: 1px solid rgba(46, 158, 97, .2);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 4px;
+    }
+    .wpb-verified-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.35;
+        }
+    }
+    .wpb-topup {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--primary);
+        cursor: pointer;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        justify-content: flex-end;
+    }
+    .wpb-topup:hover {
+        color: var(--primary-light);
+    }
+    /* Wallet deduction breakdown */
+    .wallet-deduct-box {
+        background: var(--surface-alt);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        margin-bottom: 14px;
+    }
+    .wdb-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 14px;
+        font-size: 12.5px;
+        border-bottom: 1px solid var(--border);
+    }
+    .wdb-row:last-child {
+        border-bottom: none;
+        background: rgba(91, 91, 214, .04);
+        font-weight: 700;
+    }
+    .wdb-lbl {
+        color: #5a5780;
+        font-weight: 500;
+    }
+    .wdb-val {
+        color: var(--navy);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .wdb-val.green {
+        color: var(--success);
+    }
+    .wdb-val.total {
+        color: var(--navy);
+        font-weight: 800;
+        font-size: 14px;
+    }
+    .wdb-val.after {
+        color: var(--primary);
+    }
+    /* Wallet sufficient / insufficient states */
+    .wallet-state-ok {
+        background: var(--success-soft);
+        border: 1.5px solid rgba(46, 158, 97, .22);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--success);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .wallet-state-warn {
+        background: var(--warning-soft);
+        border: 1.5px solid rgba(201, 122, 16, .25);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--warning);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .wallet-state-err {
+        background: var(--accent-soft);
+        border: 1.5px solid rgba(192, 57, 43, .2);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    /* Wallet PIN entry */
+    .wallet-pin-section {
+        margin-top: 4px;
+    }
+    .wallet-pin-label {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .8px;
+        text-transform: uppercase;
+        color: #5a5780;
+        margin-bottom: 7px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .pin-inputs {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    .pin-input {
+        width: 44px;
+        height: 44px;
+        text-align: center;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border);
+        background: var(--surface-alt);
+        font-family: var(--mono);
+        font-size: 18px;
+        color: var(--navy);
+        outline: none;
+        transition: border-color .18s, box-shadow .18s;
+        -webkit-text-security: disc;
+    }
+    .pin-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(91, 91, 214, .12);
+    }
+    .pin-input.filled {
+        border-color: var(--primary);
+        background: #f0edfb;
+    }
+    .pin-sep {
+        font-size: 18px;
+        color: var(--border);
+        font-weight: 300;
+        margin: 0 2px;
+    }
+    .pin-hint {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .pin-hint a {
+        color: var(--primary);
+        font-weight: 600;
+        cursor: pointer;
+    }
+    /* Pay option — Wallet tab */
+    .reserve_a_seat .box_body .payment_select_box .pay_option.wallet-opt {
+        position: relative;
+    }
+    .wallet-opt-badge {
+        position: absolute;
+        top: -8px;
+        right: 8px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 8.5px;
+        font-weight: 800;
+        letter-spacing: .6px;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 20px;
+    }
+
 
 
 </style>
@@ -570,6 +841,11 @@
                                             Bank Transfer
                                             <i class="fi fi-rr-dot-circle"></i>
                                         </div>
+                                        <div class="pay_option wallet-opt" data-target="#wallet_form">
+                                            <span class="wallet-opt-badge">Instant</span>
+                                            RC Wallet
+                                            <i class="fi fi-rr-dot-circle"></i>
+                                        </div>
                                     </div>
                                     <div id="card_form" class="payment_details" style="display:none">
                                         <div class="row">
@@ -600,6 +876,71 @@
                                     </div>
                                     <div id="bank_form" class="payment_details" style="display:none">
                                         Bank Transfer
+                                    </div>
+                                    <div id="wallet_form" class="payment_details" style="display:none">
+                                        <div class="wallet-pay-banner">
+                                            <div class="wpb-left">
+                                                <div class="wpb-icon"><i class="fi fi-rr-wallet"></i></div>
+                                                <div>
+                                                    <div class="wpb-label">RC Wallet Balance</div>
+                                                    <div class="wpb-amount"><sup>£</sup><span id="walletBalDisplay">1,248</span><span style="font-size:14px;color:var(--text-muted)">.40</span></div>
+                                                    <div class="wpb-id">RCW-7A2F-9841</div>
+                                                </div>
+                                            </div>
+                                            <div class="wpb-status">
+                                                <div class="wpb-verified">
+                                                    <span class="wpb-verified-dot"></span>
+                                                    Verified
+                                                </div>
+                                                <a class="wpb-topup" onclick="openTopup()">
+                                                    <i class="fi fi-rr-add" style="font-size:11px;"></i>
+                                                    Top up
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="wallet-deduct-box">
+                                            <div class="wdb-row">
+                                                <span class="wdb-lbl">Seat × <span id="wdb-qty">1</span></span>
+                                                <span class="wdb-val">£<span id="wdb-subtotal">50.00</span></span>
+                                            </div>
+                                            <div class="wdb-row">
+                                                <span class="wdb-lbl">Booking fee</span>
+                                                <span class="wdb-val green">Free</span>
+                                            </div>
+                                            <div class="wdb-row">
+                                                <span class="wdb-lbl" style="font-weight:700;color:var(--navy);">Total Charge</span>
+                                                <span class="wdb-val total">£<span id="wdb-total">50.00</span></span>
+                                            </div>
+                                            <div class="wdb-row" style="border-bottom:none;">
+                                                <span class="wdb-lbl">Balance after payment</span>
+                                                <span class="wdb-val after">£<span id="wdb-after">1,198.40</span></span>
+                                            </div>
+                                        </div>
+                                        <div class="wallet-state-ok" id="walletStateOk">
+                                            <i class="fi fi-rr-shield-check" style="font-size:14px;flex-shrink:0;"></i>
+                                            Your wallet has sufficient funds for this booking.
+                                        </div>
+                                        <div class="wallet-state-err" id="walletStateErr" style="display:none;">
+                                            <i class="fi fi-rr-exclamation" style="font-size:14px;flex-shrink:0;"></i>
+                                            Insufficient funds. Please top up or choose another payment method.
+                                        </div>
+                                        <div class="wallet-pin-section" id="walletPinSection">
+                                            <div class="wallet-pin-label">
+                                                <i class="fi fi-rr-lock" style="font-size:11px;"></i>
+                                                Enter Wallet PIN
+                                            </div>
+                                            <div class="pin-inputs">
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin1" oninput="pinMove(this,'pin2')" onkeydown="pinBack(event,this,null)"/>
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin2" oninput="pinMove(this,'pin3')" onkeydown="pinBack(event,this,'pin1')"/>
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin3" oninput="pinMove(this,'pin4')" onkeydown="pinBack(event,this,'pin2')"/>
+                                                <span class="pin-sep">—</span>
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin4" oninput="pinMove(this,null)" onkeydown="pinBack(event,this,'pin3')"/>
+                                            </div>
+                                            <div class="pin-hint">
+                                                <i class="fi fi-rr-info" style="font-size:10px;"></i>
+                                                4-digit PIN set during wallet activation.&nbsp;<a onclick="showToastMsg('A PIN reset link has been sent to your email.','warn')">Forgot PIN?</a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -732,13 +1073,21 @@
         </div>
     </div>
 </div>
+
+<!-- TOAST -->
+<div class="rc-toast-wrap" id="rcToastWrap"></div>
 @endsection
 
 @push('js')
+
 <script>
 
     const filledSeats = 28;
     const totalSeats = 40;
+    const PRICE_PER_SEAT = 50;
+    const WALLET_BALANCE = 1248.40;
+
+    let walletBalance = WALLET_BALANCE;
 
     const leftSeats = totalSeats - filledSeats;
     const percentage = (filledSeats / totalSeats) * 100;
@@ -748,31 +1097,144 @@
     document.getElementById("left").innerText = leftSeats;
     document.getElementById("progress").style.width = percentage + "%";
 
+    // active payment method tracking
+    let activePayTarget = null;
+
     document.querySelectorAll(".pay_option").forEach(btn => {
-		btn.addEventListener("click", function () {
+        btn.addEventListener("click", function () {
+            document.querySelectorAll(".pay_option").forEach(i => i.classList.remove("active"));
+            this.classList.add("active");
 
-			// active UI
-			document.querySelectorAll(".pay_option").forEach(i => i.classList.remove("active"));
-			this.classList.add("active");
+            const target = this.getAttribute("data-target");
+            activePayTarget = target;
 
-			// show/hide forms
-			const target = this.getAttribute("data-target");
+            document.querySelectorAll(".payment_details").forEach(f => f.style.display = "none");
+            document.querySelector(target).style.display = "block";
 
-			document.querySelectorAll(".payment_details").forEach(f => f.style.display = "none");
-			document.querySelector(target).style.display = "block";
-		});
-	});
+            if (target === '#wallet_form') refreshWalletUI();
+        });
+    });
 
     let qtyInput = document.getElementById("qty");
 
     function increaseQty() {
-        qtyInput.value = parseInt(qtyInput.value) + 1;
+        const newVal = parseInt(qtyInput.value) + 1;
+        qtyInput.value = newVal;
+        if (activePayTarget === '#wallet_form') refreshWalletUI();
+        updateConfirmBtn();
     }
 
     function decreaseQty() {
         if (qtyInput.value > 1) {
             qtyInput.value = parseInt(qtyInput.value) - 1;
+            if (activePayTarget === '#wallet_form') refreshWalletUI();
+            updateConfirmBtn();
         }
+    }
+
+    function updateConfirmBtn() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * PRICE_PER_SEAT;
+        document.getElementById('confirmPayBtn').textContent = 'Confirm & Pay £ ' + total;
+    }
+
+    // ── Wallet UI refresh ──
+    function refreshWalletUI() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * PRICE_PER_SEAT;
+        const after = walletBalance - total;
+
+        document.getElementById('wdb-qty').textContent = qty;
+        document.getElementById('wdb-subtotal').textContent = total.toFixed(2);
+        document.getElementById('wdb-total').textContent = total.toFixed(2);
+        document.getElementById('walletBalDisplay').textContent = fmtGBP(walletBalance);
+        document.getElementById('wdb-after').textContent = fmtGBP(Math.max(after, 0));
+
+        const ok = walletBalance >= total;
+        document.getElementById('walletStateOk').style.display  = ok ? 'flex' : 'none';
+        document.getElementById('walletStateErr').style.display = ok ? 'none' : 'flex';
+        document.getElementById('walletPinSection').style.display = ok ? 'block' : 'none';
+    }
+
+    function fmtGBP(n) {
+        return n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // ── PIN move ──
+    function pinMove(el, nextId) {
+        el.classList.toggle('filled', el.value.length === 1);
+        if (el.value.length === 1 && nextId) {
+            document.getElementById(nextId).focus();
+        }
+    }
+    function pinBack(e, el, prevId) {
+        if (e.key === 'Backspace' && el.value === '' && prevId) {
+            document.getElementById(prevId).focus();
+        }
+    }
+
+    // ── Confirm handler ──
+    function handleConfirm(e) {
+        if (activePayTarget !== '#wallet_form') return; // let normal submit handle others
+        e.preventDefault();
+
+        const pins = ['pin1','pin2','pin3','pin4'].map(id => document.getElementById(id).value);
+        if (pins.some(p => p === '')) {
+            showToastMsg('Please enter your 4-digit wallet PIN.', 'danger');
+            return;
+        }
+
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * PRICE_PER_SEAT;
+
+        if (walletBalance < total) {
+            showToastMsg('Insufficient wallet balance. Please top up first.', 'danger');
+            return;
+        }
+
+        // Demo: simulate successful payment
+        walletBalance -= total;
+        showToastMsg('Payment of £' + total.toFixed(2) + ' confirmed via RC Wallet! Check your email for the joining link.', 'success');
+        refreshWalletUI();
+        ['pin1','pin2','pin3','pin4'].forEach(id => {
+            document.getElementById(id).value = '';
+            document.getElementById(id).classList.remove('filled');
+        });
+    }
+
+    // ── Top-up modal ──
+    let topupAmt = 0;
+    function openTopup() { document.getElementById('topupOverlay').classList.add('open'); }
+    function closeTopup() { document.getElementById('topupOverlay').classList.remove('open'); }
+    function setTopupAmt(a, btn) {
+        topupAmt = a;
+        document.getElementById('topupAmt').value = a.toFixed(2);
+        document.querySelectorAll('.ta-btn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+    }
+    function doTopup() {
+        const raw = parseFloat(document.getElementById('topupAmt').value) || topupAmt;
+        if (raw < 5) { showToastMsg('Minimum top-up is £5.', 'warn'); return; }
+        walletBalance += raw;
+        closeTopup();
+        showToastMsg('£' + raw.toFixed(2) + ' added to your RC Wallet.', 'success');
+        if (activePayTarget === '#wallet_form') refreshWalletUI();
+        document.getElementById('topupAmt').value = '';
+        document.querySelectorAll('.ta-btn').forEach(b => b.classList.remove('on'));
+    }
+
+    // ── Toast ──
+    function showToastMsg(msg, type) {
+        const wrap = document.getElementById('rcToastWrap');
+        const t = document.createElement('div');
+        t.className = 'rc-toast' + (type ? ' ' + type : '');
+        t.textContent = msg;
+        wrap.appendChild(t);
+        setTimeout(() => {
+            t.style.opacity = '0';
+            t.style.transition = 'opacity .3s';
+            setTimeout(() => t.remove(), 320);
+        }, 4000);
     }
 
 </script>

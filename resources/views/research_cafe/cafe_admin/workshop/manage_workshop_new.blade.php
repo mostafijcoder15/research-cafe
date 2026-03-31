@@ -383,6 +383,10 @@
                                                     <i class="fi fi-rr-computer"></i>
                                                     Online
                                                 </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-pending"></i>
+                                                    3 hours
+                                                </span>
                                             </div>
                                         </td>
                                         <td>
@@ -430,7 +434,7 @@
                             </table>
                             <!-- Pagination -->
                             <div class="pagination-bar">
-                                <span class="pagination-info">Showing <strong>1–3</strong> of <strong>3</strong> events</span>
+                                <span class="pagination-info">Showing <strong>1–3</strong> of <strong>3</strong> workshops</span>
                                 <div class="pagination-controls">
                                     <button class="page-btn" disabled><i class="fi fi-rr-angle-left d-flex fi-2"></i></button>
                                     <button class="page-btn active">1</button>

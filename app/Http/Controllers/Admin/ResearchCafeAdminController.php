@@ -595,6 +595,10 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.course.manage_course', $data);
     }
 
+    public function researchManageCourseAdminNew(){
+        return view('research_cafe.cafe_admin.course.manage_course_new');
+    }
+
     public function researchCreateCourseAdmin(){
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [

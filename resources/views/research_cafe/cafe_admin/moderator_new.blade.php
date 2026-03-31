@@ -620,6 +620,10 @@
                                                     <i class="fi fi-rr-computer"></i>
                                                     Online
                                                 </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-pending"></i>
+                                                    3 hours
+                                                </span>
                                             </div>
                                         </td>
                                         <td>
@@ -747,7 +751,11 @@
                                             <div class="icon-text">
                                                 <span class="item">
                                                     <i class="fi fi-rr-computer"></i>
-                                                    In Person
+                                                    Online
+                                                </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-pending"></i>
+                                                    3 hours
                                                 </span>
                                             </div>
                                         </td>
@@ -815,7 +823,7 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Event Title</th>
+                                        <th>Course Title</th>
                                         <th>Date / Time</th>
                                         <th>Host</th>
                                         <th>Admission</th>
@@ -833,6 +841,10 @@
                                                 <span class="item">
                                                     <i class="fi fi-rr-computer"></i>
                                                     Online
+                                                </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-pending"></i>
+                                                    3 hours
                                                 </span>
                                             </div>
                                         </td>
@@ -880,6 +892,10 @@
                                                 <span class="item">
                                                     <i class="fi fi-rr-computer"></i>
                                                     Online
+                                                </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-pending"></i>
+                                                    3 hours
                                                 </span>
                                             </div>
                                         </td>
@@ -972,6 +988,10 @@
                                                 <span class="item">
                                                     <i class="fi fi-rr-computer"></i>
                                                     Online
+                                                </span>
+                                                <span class="item">
+                                                    <i class="fi fi-rr-pending"></i>
+                                                    3 hours
                                                 </span>
                                             </div>
                                         </td>

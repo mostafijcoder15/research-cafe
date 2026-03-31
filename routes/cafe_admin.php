@@ -74,6 +74,9 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::get('manage-course',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageCourseAdmin'])
                 ->name('admin.manage-course');
+        Route::get('manage-course-new',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageCourseAdminNew'])
+                ->name('admin.manage-course-new');
         Route::get('manage-service',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageServiceAdmin'])
                 ->name('admin-cafe-manage-service');
