@@ -191,6 +191,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_details'); 
     }
 
+    public function researchMyBooking(){ 
+        return view('research_cafe.my_booking'); 
+    }
+
     public function header_resource_modal(){
         return view('research_cafe.header_resource_modal');
     }
