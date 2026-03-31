@@ -997,7 +997,7 @@
                                             <div class="right">£50</div>
                                         </div>
                                     </div>
-                                    <div class="light_text mb-3 light_title mt-4">What's Included</div>
+                                    {{-- <div class="light_text mb-3 light_title mt-4">What's Included</div>
                                     <ul class="tick_list">
                                         <li>
                                             <i class="fi fi-rr-check me-2"></i>
@@ -1048,7 +1048,7 @@
                                                 <div class="uni_name">UK Research Council</div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
 

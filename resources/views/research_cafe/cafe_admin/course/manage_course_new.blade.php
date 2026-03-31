@@ -100,14 +100,14 @@
     display: flex;
 }
 .filter-chip:hover {
-	border-color: var(--primary);
-	color: var(--primary);
-	background: var(--primary-soft);
+	color: #50519e;
+    border-color: #b2acc9;
+    background: #afaad659;
 }
 .filter-chip.active {
-	background: var(--primary);
-	color: #fff;
-	border-color: var(--primary);
+	border-color: #b2acc9;
+    background: #afaad659;
+    color: #50519e;
 }
 .filter-chip .fi{
     top: 1.5px;
@@ -116,10 +116,11 @@
     font-size: 12px;
 }
 .filter-count-badge {
-    background:rgba(255,255,255,0.3);
+    background:#fff;
     border-radius:10px;
     padding:0 6px;
     margin-left:4px;
+    color: #50519e;
 }
 .filter-divider {
 	width: 1px;
