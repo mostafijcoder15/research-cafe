@@ -117,7 +117,7 @@ class AjaxController extends Controller
 
         }elseif($name=="store_content"){
 
-            info($req->all());
+             
 
             $validator=\Validator::make($req->all(), [
 
