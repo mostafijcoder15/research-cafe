@@ -1708,7 +1708,7 @@ textarea {
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}" data-redirect="{{route('admin.manage-event')}}" class="content_form">
+                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}"  class="content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="create_type" value="event" /> <!--1 = event-->
                     <!-- ══════════════════════════════════════
@@ -1765,7 +1765,7 @@ textarea {
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Event Banner</label>
                                             <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
-                                                <input type="file" name="event_banner" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
+                                                <input type="file" name="banner" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
@@ -1866,19 +1866,19 @@ textarea {
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
-                                                            <input id="evt-start-date" name="start_date" class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                            <input id="evt-start-date" name="start_date_online" class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time <span class="req">*</span></label>
-                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
-                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Time <span class="req">*</span></label>
-                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1887,15 +1887,15 @@ textarea {
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Registration Deadline</label>
-                                                            <input type="date" name="registration_deadline" class="form-control reg_deadline"/>
+                                                            <input type="date" name="registration_deadline_online" class="form-control reg_deadline"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Deadline Time</label>
-                                                            <input type="time" name="registration_deadline_time" class="form-control"/>
+                                                            <input type="time" name="registration_deadline_time_online" class="form-control"/>
                                                         </div>
                                                         <div class="form-group col-12">
                                                             <label>Timezone</label>
-                                                            <select name="time_zone" class="form-control">
+                                                            <select name="time_zone_online" class="form-control">
                                                                 <option value="UTC">UTC (GMT+0)</option>
                                                                 <option value="America/New_York">EST (GMT-5)</option>
                                                                 <option value="America/Los_Angeles">PST (GMT-8)</option>
@@ -1913,31 +1913,31 @@ textarea {
                                                 <div class="row g-2">
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date-ip" type="date" name="start_date"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time-ip" type="time" name="start_time" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Date <span class="req">*</span></label>
-                                                        <input id="evt-end-date-ip" type="date" name="end_date" class="form-control end_date" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-end-date-ip" type="date" name="end_date_ip" class="form-control end_date" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Time <span class="req">*</span></label>
-                                                        <input id="evt-end-time-ip" type="time" name="end_time" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Registration Deadline</label>
-                                                        <input type="date" name="registration_deadline" class="form-control reg_deadline"/>
+                                                        <input type="date" name="registration_deadline_ip" class="form-control reg_deadline"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
-                                                        <input type="time" name="registration_deadline_time" class="form-control"/>
+                                                        <input type="time" name="registration_deadline_time_ip" class="form-control"/>
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>
-                                                        <select class="form-control">
+                                                        <select name="time_zone_ip" class="form-control">
                                                             <option value="UTC">UTC (GMT+0)</option>
                                                             <option value="America/New_York">EST (GMT-5)</option>
                                                             <option value="America/Los_Angeles">PST (GMT-8)</option>
@@ -2110,8 +2110,10 @@ textarea {
                                     <div class="form-group col-md-12">
                                         <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
                                         <div class="tag-input-wrap" id="p1-tags">
-                                        <input name="event_tags" class="tag-input" class="form-control" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTag(event,'p1-tags')"/>
-                                        </div>
+                                        <input  class="tag-input" class="form-control" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')"/>
+                                            <!-- Hidden container -->
+                                        <div id="tags-hidden"></div>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -2891,18 +2893,64 @@ textarea {
     }
 
     /* ─── Tag input ─── */
-    function addTag(e, wrapId) {
-        if (e.key !== 'Enter') return;
-        e.preventDefault();
-        const wrap  = document.getElementById(wrapId);
-        const input = wrap.querySelector('.tag-input');
-        const val   = input.value.trim();
-        if (!val) return;
-        const tag = document.createElement('div');
-        tag.className = 'tag';
-        tag.innerHTML = val + ' <span class="tag-x" onclick="this.closest(\'.tag\').remove()">×</span>';
-        wrap.insertBefore(tag, input);
-        input.value = '';
+    // function addTag(e, wrapId) {
+    //     if (e.key !== 'Enter') return;
+    //     e.preventDefault();
+    //     const wrap  = document.getElementById(wrapId);
+    //     const input = wrap.querySelector('.tag-input');
+    //     const val   = input.value.trim();
+    //     if (!val) return;
+    //     const tag = document.createElement('div');
+    //     tag.className = 'tag';
+    //     tag.innerHTML = val + ' <span class="tag-x" onclick="this.closest(\'.tag\').remove()">×</span>';
+    //     wrap.insertBefore(tag, input);
+    //     input.value = '';
+    // }
+
+    function addTags(e, wrapId) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            let input = e.target;
+            let value = input.value.trim();
+
+            if (value === '') return;
+
+            // Create tag
+            let tag = document.createElement('span');
+            tag.className = 'tag';
+
+            // Tag content + remove button
+            tag.innerHTML = value +
+                ' <span class="tag-x" onclick="removeTags(this)">×</span>';
+
+            document.getElementById(wrapId).insertBefore(tag, input);
+
+            // Hidden input
+            let hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'tags[]';
+            hidden.value = value;
+
+            // link hidden input with tag
+            tag.setAttribute('data-value', value);
+            tag.hiddenInput = hidden;
+
+            document.getElementById('tags-hidden').appendChild(hidden);
+
+            input.value = '';
+        }
+    }
+
+    function removeTags(el) {
+        let tag = el.closest('.tag');
+
+        // remove hidden input also
+        if (tag.hiddenInput) {
+            tag.hiddenInput.remove();
+        }
+
+        tag.remove();
     }
 
     function addTagSkills(e, wrapId) {
@@ -3037,6 +3085,14 @@ textarea {
         document.getElementById('dates-col').style.gridColumn = ip ? 'auto' : '1 / -1';
         document.getElementById('dates-online').style.display   = ip ? 'none' : '';
         document.getElementById('dates-inperson').style.display = ip ? '' : 'none';
+        toggleInputs('dates-online', !ip);
+        toggleInputs('dates-inperson', ip);
+    }
+
+    function toggleInputs(containerId, enable) {
+        document.querySelectorAll(`#${containerId} input, #${containerId} select`).forEach(el => {
+            el.disabled = !enable;
+        });
     }
 
     /* ─── Admission radio ─── */
