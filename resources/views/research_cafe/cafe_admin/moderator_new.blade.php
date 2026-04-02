@@ -497,7 +497,7 @@
                             All Events
                             <span class="gen-badge">12 Active</span>
                         </div>
-                        <a class="card-header-link" href="javascript:void()">View all →</a>
+                        <a class="act-link" href="javascript:void()">View all →</a>
                     </div>
                     <div class="table-card">
                         <div class="table-responsive">
@@ -685,7 +685,7 @@
                             All Workshops
                             <span class="gen-badge">6 Running</span>
                         </div>
-                        <a class="card-header-link" href="javascript:void()">View all →</a>
+                        <a class="act-link" href="javascript:void()">View all →</a>
                     </div>
                     <div class="table-card">
                         <div class="table-responsive">
@@ -774,7 +774,7 @@
                             All Courses
                             <span class="gen-badge">5 Active</span>
                         </div>
-                        <a class="card-header-link" href="javascript:void()">View all →</a>
+                        <a class="act-link" href="javascript:void()">View all →</a>
                     </div>
                     <div class="table-card">
                         <div class="table-responsive">

@@ -2,60 +2,6 @@
 @push('title') My Booking @endpush
 @push('css')
 <style>
-:root {
-    --bg:            #edeaf4;
-    --surface:       #ffffff;
-    --surface-alt:   #f4f2fb;
-    --navy:          #1e1b3a;
-    --navy-mid:      #2d2a52;
-    --primary:       #5b5bd6;
-    --primary-light: #7c7ce8;
-    --primary-soft:  #eaeaf9;
-    --accent:        #c0392b;
-    --accent-light:  #e04e3f;
-    --accent-soft:   #fdecea;
-    --text:          #1e1b3a;
-    --text-muted:    #7a779a;
-    --border:        #e0dcf2;
-    --success:       #2e9e61;
-    --success-soft:  #e4f7ee;
-    --warning:       #c97a10;
-    --warning-soft:  #fef4e4;
-    --tag-bg:        #eaeaf9;
-    --tag-color:     #4444aa;
-    --radius:        12px;
-    --radius-sm:     8px;
-    --font:          'Assistant', sans-serif;
-    --brand:         var(--navy);
-    --brand-md:      var(--primary);
-    --brand-lt:      var(--primary-soft);
-    --brand-bdr:     #c8c8f0;
-    --teal:          #1a8a7a;
-    --teal-lt:       #e8f8f5;
-    --teal-bdr:      #a8ddd5;
-    --green:         var(--success);
-    --green-lt:      var(--success-soft);
-    --green-bdr:     #a8dfc4;
-    --amber:         var(--warning);
-    --amber-lt:      var(--warning-soft);
-    --amber-bdr:     #f0d090;
-    --purple:        #6d4dc8;
-    --slate:         #5a5780;
-    --course-c:      #e8521a;
-    --course-lt:     #fdeee8;
-    --course-bdr:    #f5b89a;
-    --workshop-c:    #1a8a7a;
-    --workshop-lt:   #e8f8f5;
-    --workshop-bdr:  #a8ddd5;
-    --event-c:       var(--primary);
-    --event-lt:      var(--primary-soft);
-    --event-bdr:     #c8c8f0;
-    --border-md:     #ccc8e8;
-    --muted:         #7a779a;
-    --subtle:        #9a97b8;
-}
-
-
 /* ─────────────────────────────────────────
    TYPE LEGEND
 ───────────────────────────────────────── */
@@ -219,7 +165,7 @@
     border: 1px solid #f5b89a;
 }
 /* Link reveal box */
-.next-alert .next-body .next-info .link-reveal {
+.link-reveal {
 	display: flex;
 	align-items: center;
 	gap: .85rem;
@@ -228,12 +174,12 @@
 	border-radius: var(--radius-sm);
 	padding: .65rem 1rem;
 }
-.next-alert .next-body .next-info .link-reveal i {
+.link-reveal i {
 	font-size: 17px;
 	color: var(--success);
 	flex-shrink: 0;
 }
-.next-alert .next-body .next-info .link-reveal .lr-label {
+.link-reveal .lr-label {
 	font-size: 10px;
 	font-weight: 800;
 	text-transform: uppercase;
@@ -241,13 +187,13 @@
 	color: var(--success);
 	margin-bottom: 2px;
 }
-.next-alert .next-body .next-info .link-reveal .lr-url {
+.link-reveal .lr-url {
 	font-size: 13px;
 	color: var(--primary);
 	font-weight: 600;
 	text-decoration: none;
 }
-.next-alert .next-body .next-info .link-reveal .lr-url:hover {
+.link-reveal .lr-url:hover {
 	text-decoration: underline;
 }
 .next-alert .next-body .next-actions {
@@ -255,6 +201,27 @@
 	flex-direction: column;
 	gap: .6rem;
 	flex-shrink: 0;
+}
+.link-reveal.locked{
+    background: var(--surface-alt);
+    border: 1px dashed var(--border);
+}
+.link-reveal.locked .fi-rr-lock {
+    color: var(--text-muted);
+    top: 2px;
+    position: relative;
+}
+.link-reveal.locked .label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.link-reveal.locked .label .fi {
+    color: var(--text-muted);
+    font-size: 13px;
+    top: 2px;
+    position: relative;
+    margin-right: 6px;
 }
 
 /* ─────────────────────────────────────────
@@ -323,98 +290,68 @@
 	gap: 18px;
 }
 
-.bk-card {
-	background: var(--surface);
-	border-radius: var(--radius);
-	overflow: hidden;
-	transition: transform .2s, box-shadow .2s;
-}
-
-.bk-card:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 8px 28px rgba(91, 91, 214, 0.12);
-}
-
-.bk-card.past {
-	opacity: .82;
-}
-
 /* Date box */
-.bk-date {
+.big-date {
 	text-align: center;
 	flex-shrink: 0;
 }
-
-.date-box {
+.big-date .date-box {
 	border-radius: var(--radius-sm);
 	padding: .6rem .5rem;
 	border: 1px solid;
 	min-width: 58px;
 }
-
-.date-box .dy {
-	font-family: var(--font);
+.big-date .date-box .date {
 	font-size: 22px;
 	font-weight: 800;
 	line-height: 1;
 }
-
-.date-box .mo {
+.big-date .date-box .month {
 	font-size: 10px;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: .8px;
 }
-
-.date-box .yr {
+.big-date .date-box .year {
 	font-size: 10px;
 	color: var(--text-muted);
 	margin-top: 1px;
 	font-weight: 600;
 }
-
 /* Date box colour variants */
-.date-box--course {
-	background: var(--course-lt);
-	border-color: var(--course-bdr);
+.big-date .date-box.date-box-event {
+    background: var(--primary-soft);
+    border-color: #c8c8f0;
 }
-
-.date-box--course .dy,
-.date-box--course .mo {
-	color: var(--course-c);
+.big-date .date-box.date-box-event .date,
+.big-date .date-box.date-box-event .month {
+    color: var(--primary);
 }
-
-.date-box--workshop {
-	background: var(--workshop-lt);
-	border-color: var(--workshop-bdr);
+.big-date .date-box.date-box-workshop {
+    background: var(--success-soft);
+    border-color: #a8ddd5;
 }
-
-.date-box--workshop .dy,
-.date-box--workshop .mo {
-	color: var(--workshop-c);
+.big-date .date-box.date-box-workshop .date,
+.big-date .date-box.date-box-workshop .month {
+    color: var(--success);
 }
-
-.date-box--event {
-	background: var(--event-lt);
-	border-color: var(--event-bdr);
+.big-date .date-box.date-box-course {
+	background: var(--accent-soft);
+	border-color: #f5b89a;
 }
-
-.date-box--event .dy,
-.date-box--event .mo {
-	color: var(--event-c);
+.big-date .date-box.date-box-course .date,
+.big-date .date-box.date-box-course .month {
+	color: var(--accent);
 }
-
-.date-box--past {
+.big-date .date-box.date-box-past {
 	background: var(--surface-alt);
 	border-color: var(--border);
 }
-
-.date-box--past .dy,
-.date-box--past .mo {
+.big-date .date-box.date-box-past .date,
+.big-date .date-box.date-box-past .month {
 	color: var(--text-muted);
 }
-
-.bk-time {
+.big-date .time {
 	font-size: 11px;
 	color: var(--text-muted);
 	margin-top: .4rem;
@@ -424,8 +361,7 @@
 	justify-content: center;
 	gap: .2rem;
 }
-
-.bk-time i {
+.big-date .time i {
 	font-size: 10px;
 }
 
@@ -438,336 +374,57 @@
 	flex-wrap: wrap;
 }
 
-
-.fmt-tag {
-	display: flex;
-	align-items: center;
-	gap: .3rem;
-	font-size: 11px;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: .07em;
-	padding: 4px 12px;
-	border-radius: 20px;
-}
-
-.fmt-tag.online {
-	background: var(--primary-soft);
-	color: var(--primary);
-	border: 1px solid #c8c8f0;
-}
-
-.fmt-tag.inperson {
-	background: var(--teal-lt);
-	color: var(--teal);
-	border: 1px solid var(--teal-bdr);
-}
-
-.fmt-tag i {
-	font-size: 10px;
-}
-
-
-/* Card body */
-.bk-title {
-	font-family: var(--font);
-	font-size: 15px;
-	font-weight: 700;
-	color: var(--navy);
-	margin-bottom: .32rem;
-	line-height: 1.3;
-}
-
-.bk-host-row {
-	display: flex;
-	align-items: center;
-	gap: .5rem;
-	margin-bottom: .7rem;
-}
-
-/* Avatar colour variants */
-.av {
-	width: 24px;
-	height: 24px;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: .62rem;
-	font-weight: 800;
-	color: #fff;
-	flex-shrink: 0;
-}
-
-.av--purple {
-	background: #7c3aed;
-}
-
-.av--teal {
-	background: var(--teal);
-}
-
-.av--warning {
-	background: var(--warning);
-}
-
-.av--primary {
-	background: var(--primary);
-}
-
-.av--success {
-	background: var(--success);
-}
-
-.bk-host-row span {
-	font-size: 13px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-.bk-host-row strong {
-	color: var(--navy);
-	font-weight: 700;
-}
-
-.bk-details {
-	display: flex;
-	flex-wrap: wrap;
-	gap: .85rem;
-}
-
-.detail {
-	display: flex;
-	align-items: center;
-	gap: .35rem;
-	font-size: 13px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-.detail i {
-	font-size: 12px;
-}
-
-/* Access box */
-.access-box {
-	margin-top: .85rem;
-	padding: .7rem 1rem;
-	border-radius: var(--radius-sm);
-	display: flex;
-	align-items: center;
-	gap: .8rem;
-}
-
-.access-box.live {
-	background: var(--success-soft);
-	border: 1px solid var(--green-bdr);
-}
-
-.access-box.locked {
-	background: var(--surface-alt);
-	border: 1px dashed var(--border);
-}
-
-.access-box.venue-live {
-	background: var(--teal-lt);
-	border: 1px solid var(--teal-bdr);
-}
-
-.access-box i {
-	font-size: 17px;
-	flex-shrink: 0;
-}
-
-.access-box--icon-live {
-	color: var(--success);
-}
-
-.access-box--icon-locked {
-	color: var(--text-muted);
-}
-
-.ab-label {
-	font-size: 10px;
-	font-weight: 800;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	margin-bottom: 2px;
-	color: var(--success);
-}
-
-.ab-val {
-	font-size: 13px;
-	font-weight: 600;
-	color: var(--navy);
-}
-
-.ab-val a {
-	color: var(--primary);
-	text-decoration: none;
-}
-
-.ab-sub {
-	font-size: 11px;
-	color: var(--text-muted);
-	margin-top: 1px;
-	font-weight: 500;
-}
-
-.ab-lock-label {
-	font-size: 13px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-/* Card right / actions */
-.bk-actions {
-	display: flex;
-	flex-direction: column;
-	gap: .55rem;
-	align-items: flex-end;
-	flex-shrink: 0;
-}
-
-.paid-badge {
-	text-align: right;
-	margin-bottom: .2rem;
-}
-
-.paid-badge .amount {
-	font-size: 13px;
-	color: var(--success);
-	font-weight: 700;
-	display: flex;
-	align-items: center;
-	gap: .3rem;
-}
-
-.paid-badge .amount i {
-	font-size: 12px;
-}
-
-.paid-badge .lbl {
-	font-size: 11px;
-	color: var(--text-muted);
-	margin-top: 1px;
-	font-weight: 600;
-}
-
-
-/* ─────────────────────────────────────────
-   SIDEBAR
-───────────────────────────────────────── */
-.side-card {
-	background: var(--surface);
-	border-radius: var(--radius);
-	overflow: hidden;
-	margin-bottom: 18px;
-}
-
-.side-card-hdr {
-	padding: 1rem 1.2rem .8rem;
-	border-bottom: 1px solid var(--border);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.side-card-hdr h3 {
-	font-size: 12px !important;
-	font-weight: 800;
-	letter-spacing: 1.2px;
-	text-transform: uppercase;
-	color: var(--navy);
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin-bottom: 0;
-}
-
-.side-card-hdr h3::before {
-	content: '';
-	width: 3px;
-	height: 16px;
-	background: var(--accent);
-	border-radius: 2px;
-	display: block;
-}
-
-.side-card-hdr a {
-	font-size: 11px;
-	color: var(--primary);
-	text-decoration: none;
-	font-weight: 700;
-}
-
-.side-card-hdr a:hover {
-	text-decoration: underline;
-}
-
 /* Type summary */
-.type-summary {
-	padding: .85rem 1.2rem;
-}
-
-.ts-item {
+.type-summary .ts-item {
 	background: var(--surface-alt);
 	border-radius: var(--radius-sm);
-	padding: .6rem .7rem;
+	padding: .6rem .1rem;
 	text-align: center;
 	border: 1px solid var(--border);
 }
-
-.ts-n {
-	font-family: var(--font);
+.type-summary .ts-item .ts-n {
 	font-size: 16px;
 	font-weight: 800;
 	line-height: 1;
 }
-
-.ts-l {
+.type-summary .ts-item .ts-l {
 	font-size: 10px;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: .8px;
 	margin-top: 3px;
 }
-
-.ts-item--course .ts-n,
-.ts-item--course .ts-l {
-	color: var(--course-c);
+.type-summary .ts-item.ts-item-event .ts-n,
+.type-summary .ts-item.ts-item-event .ts-l {
+    color: var(--primary);
 }
-
-.ts-item--workshop .ts-n,
-.ts-item--workshop .ts-l {
-	color: var(--workshop-c);
+.type-summary .ts-item.ts-item-workshop .ts-n,
+.type-summary .ts-item.ts-item-workshop .ts-l {
+    color: var(--success);
 }
-
-.ts-item--event .ts-n,
-.ts-item--event .ts-l {
-	color: var(--event-c);
+.type-summary .ts-item.ts-item-course .ts-n,
+.type-summary .ts-item.ts-item-course .ts-l {
+	color: var(--accent);
 }
 
 /* Mini calendar */
-.mini-cal {
-	padding: 1rem 1.2rem;
+.sec-label .act-link{
+	right: 24px;
+    position: absolute;
 }
-
-.cal-nav {
+.mini-cal .cal-nav {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: .8rem;
 }
-
-.cal-nav h4 {
-	font-size: 13px;
+.mini-cal .cal-nav h4 {
+	font-size: 13px !important;
 	font-weight: 700;
 	color: var(--navy);
 	margin-bottom: 0;
 }
-
-.cal-nav button {
+.mini-cal .cal-nav button {
 	background: none;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-sm);
@@ -780,23 +437,19 @@
 	color: var(--text-muted);
 	transition: all .15s;
 }
-
-.cal-nav button:hover {
+.mini-cal .cal-nav button:hover {
 	border-color: var(--primary);
 	color: var(--primary);
 }
-
-.cal-nav button i {
+.mini-cal .cal-nav button i {
 	font-size: 11px;
 }
-
-.cal-grid {
+.mini-cal .cal-grid {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
 	gap: 2px;
 }
-
-.cal-dn {
+.mini-cal .cal-grid .cal-dn {
 	font-size: 10px;
 	font-weight: 800;
 	text-transform: uppercase;
@@ -805,8 +458,7 @@
 	padding: 2px 0;
 	letter-spacing: .8px;
 }
-
-.cal-d {
+.mini-cal .cal-grid .cal-d {
 	font-size: 13px;
 	color: var(--text-muted);
 	text-align: center;
@@ -817,24 +469,20 @@
 	position: relative;
 	font-weight: 500;
 }
-
-.cal-d:hover {
+.mini-cal .cal-grid .cal-d:hover {
 	background: var(--primary-soft);
 	color: var(--primary);
 }
-
-.cal-d.today {
+.mini-cal .cal-grid .cal-d.today {
 	background: var(--primary);
 	color: #fff;
 	font-weight: 800;
 }
-
-.cal-d.has-bk {
+.mini-cal .cal-grid .cal-d.has-bk {
 	color: var(--navy);
 	font-weight: 700;
 }
-
-.cal-d.has-bk::after {
+.mini-cal .cal-grid .cal-d.has-bk::after {
 	content: '';
 	position: absolute;
 	bottom: 2px;
@@ -845,150 +493,51 @@
 	border-radius: 50%;
 	background: var(--accent);
 }
-
-.cal-d.other {
+.mini-cal .cal-grid .cal-d.other {
 	color: var(--text-muted);
 	opacity: .5;
 }
 
 /* Booking references list */
-.ref-items {
-	padding: .5rem .6rem .7rem;
-}
-
-.ref-item {
+.ref-items .ref-item {
 	display: flex;
 	align-items: center;
 	gap: .8rem;
-	padding: .55rem .7rem;
+	padding: .55rem 0;
 	border-radius: var(--radius-sm);
 	transition: background .15s;
 }
-
-.ref-item:hover {
+/* .ref-items .ref-item:hover {
 	background: var(--surface-alt);
-}
-
-.ref-item--past {
+} */
+.ref-items .ref-item-past {
 	opacity: .6;
 }
-
-.ref-dot {
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	flex-shrink: 0;
+.ref-items .ref-item .ref-info .bold-line-sm {
+    line-height: 1.35;
 }
-
-.ref-dot--green {
-	background: var(--green);
-}
-
-.ref-dot--teal {
-	background: var(--teal);
-}
-
-.ref-dot--amber {
-	background: var(--amber);
-}
-
-.ref-dot--primary {
-	background: var(--primary);
-}
-
-.ref-dot--slate {
-	background: var(--slate);
-}
-
-.ref-info h4 {
-	font-size: 13px !important;
-	font-weight: 700;
-	color: var(--navy);
-	margin-bottom: 0;
-}
-
-.ref-info p {
-	font-size: 11px;
-	color: var(--text-muted);
-	margin-top: 1px;
-	font-weight: 500;
-	margin-bottom: 0;
-}
-
-.ref-code {
-	margin-left: auto;
-	font-size: 11px;
-	font-family: monospace;
-	background: var(--surface-alt);
-	border: 1px solid var(--border);
-	border-radius: 6px;
-	padding: 2px 7px;
-	color: var(--text-muted);
-	flex-shrink: 0;
-	font-weight: 600;
+.ref-items .ref-item .ref-info p {
+    line-height: 1.25;
+    margin-bottom: 0;
 }
 
 /* Payment summary */
-.pay-summary {
-	padding: .8rem 1.2rem 1rem;
-}
-
-.pay-row {
+.pay-summary .pay-row {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	padding: .42rem 0;
 	border-bottom: 1px solid var(--border);
 }
-
-.pay-row:last-of-type {
+.pay-summary .pay-row:last-of-type {
 	border-bottom: none;
 }
-
-.pay-row .pr-left {
+.pay-summary .pay-row .pr-left {
 	display: flex;
 	align-items: center;
 	gap: .5rem;
 }
-
-.pr-type {
-	font-size: 10px;
-	font-weight: 800;
-	text-transform: uppercase;
-	padding: 1px 6px;
-	border-radius: 4px;
-	flex-shrink: 0;
-	letter-spacing: .6px;
-}
-
-.pr-type.course {
-	background: var(--course-lt);
-	color: var(--course-c);
-}
-
-.pr-type.workshop {
-	background: var(--workshop-lt);
-	color: var(--workshop-c);
-}
-
-.pr-type.event {
-	background: var(--event-lt);
-	color: var(--event-c);
-}
-
-.pay-row span {
-	font-size: 13px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-.pay-row strong {
-	font-size: 13px;
-	font-weight: 700;
-	color: var(--navy);
-}
-
-.pay-total {
+.pay-summary .pay-total {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -998,7 +547,6 @@
 	border-radius: var(--radius-sm);
 	margin-top: .6rem;
 }
-
 .pay-total span {
 	font-size: 13px;
 	font-weight: 700;
@@ -1006,84 +554,6 @@
 }
 
 
-/* ─────────────────────────────────────────
-   ANIMATIONS
-───────────────────────────────────────── */
-@keyframes fadeUp {
-	from {
-		opacity: 0;
-		transform: translateY(14px)
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0)
-	}
-}
-
-.bk-card:nth-child(1) {
-	animation: fadeUp .5s .18s ease both
-}
-
-.bk-card:nth-child(2) {
-	animation: fadeUp .5s .24s ease both
-}
-
-.bk-card:nth-child(3) {
-	animation: fadeUp .5s .30s ease both
-}
-
-.bk-card:nth-child(4) {
-	animation: fadeUp .5s .36s ease both
-}
-
-.bk-card:nth-child(5) {
-	animation: fadeUp .5s .42s ease both
-}
-
-.bk-card:nth-child(6) {
-	animation: fadeUp .5s .48s ease both
-}
-
-/* Entry Pass button on booking cards */
-.btn-pass {
-	display: flex;
-	align-items: center;
-	gap: .35rem;
-	background: var(--teal-lt);
-	color: var(--teal);
-	border: 1.5px solid var(--teal-bdr);
-	border-radius: 6px;
-	padding: 5px 14px;
-	font-size: 12px;
-	font-weight: 700;
-	cursor: pointer;
-	font-family: var(--font);
-	transition: all .18s;
-	white-space: nowrap;
-}
-
-.btn-pass:hover {
-	background: var(--teal);
-	color: #fff;
-	border-color: var(--teal);
-}
-
-.btn-pass i {
-	font-size: 11px;
-}
-
-.btn-pass.past-pass {
-	background: var(--surface-alt);
-	color: var(--text-muted);
-	border-color: var(--border);
-}
-
-.btn-pass.past-pass:hover {
-	background: var(--surface-alt);
-	color: var(--text-muted);
-	cursor: default;
-}
 </style>
 @endpush
 @section('content')
@@ -1144,7 +614,7 @@
                     </div>
                     <div class="next-body">
                         <div class="fmt-icon fmt-icon--online">
-                            <i class="fi fi-rr-wifi"></i>
+                            <i class="fi fi-rr-computer"></i>
                             <small>Online</small>
                         </div>
                         <div class="next-info">
@@ -1158,7 +628,7 @@
                             <div class="link-reveal">
                                 <i class="fi fi-rr-video-camera"></i>
                                 <div>
-                                <div class="lr-label">🔓 Meeting Link — Now Active</div>
+                                <div class="lr-label">Meeting Link — Now Active</div>
                                 <a class="lr-url" href="#">https://meet.google.com/rc-qual-2026</a>
                                 </div>
                                 <button class="btn-rc-light-sm">Copy Link</button>
@@ -1203,15 +673,14 @@
                         <div class="booking-list">
                             <!-- 1 | COURSE · Online · Link LIVE -->
                             <div class="rc-card">
-                                <div class="p-3">
                                 <div class="row g-3 align-items-start">
-                                    <div class="col-auto bk-date">
-                                        <div class="date-box date-box--course">
-                                            <div class="dy">01</div>
-                                            <div class="mo">Mar</div>
-                                            <div class="yr">2026</div>
+                                    <div class="col-auto big-date">
+                                        <div class="date-box date-box-course">
+                                            <div class="date">01</div>
+                                            <div class="month">Mar</div>
+                                            <div class="year">2026</div>
                                         </div>
-                                        <div class="bk-time"><i class="fi fi-rr-clock"></i>14:00–17:00</div>
+                                        <div class="time"><i class="fi fi-rr-clock"></i>14:00–17:00</div>
                                     </div>
                                     <div class="col card-info">
                                         <div class="bk-top-row">
@@ -1219,256 +688,231 @@
                                             <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
                                             <span class="gen-bdg-bold">RC-2026-0301-A</span>
                                         </div>
-                                        <div class="bk-title">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis</div>
-                                        <div class="bk-host-row">
-                                            <div class="av av--purple">AN</div>
-                                            <span>Led by <strong>Prof. Amara Nwosu</strong> &nbsp;·&nbsp; Dept. of Social Science Research</span>
+                                        <div class="bold-line-sm">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Prof. Amara Nwosu</strong> &nbsp;·&nbsp; Dept. of Social Science Research</div>
                                         </div>
-                                        <div class="bk-details">
-                                            <div class="detail"><i class="fi fi-rr-clock"></i>3 hours</div>
-                                            <div class="detail"><i class="fi fi-rr-wifi"></i>Online</div>
-                                            <div class="detail"><i class="fi fi-rr-book-alt"></i>Expert level</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-clock"></i>3 hours</div>
+                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
+                                            <div class="item"><i class="fi fi-rr-book-alt"></i>Expert level</div>
                                         </div>
-                                        <div class="access-box live">
-                                            <i class="fi fi-rr-video-camera access-box--icon-live"></i>
+                                        <div class="link-reveal">
+                                            <i class="fi fi-rr-video-camera"></i>
                                             <div>
-                                            <div class="ab-label">🔓 Meeting Link — Active Now</div>
-                                            <div class="ab-val"><a href="#">https://meet.google.com/rc-qual-2026</a></div>
+                                            <div class="lr-label">Meeting Link — Now Active</div>
+                                            <a class="lr-url" href="#">https://meet.google.com/rc-qual-2026</a>
                                             </div>
-                                            <button class="copy-btn">Copy</button>
+                                            <button class="btn-rc-light-sm">Copy Link</button>
                                         </div>
                                     </div>
-                                    <div class="col-auto bk-actions">
-                                        <div class="paid-badge">
-                                            <div class="amount"><i class="fi fi-rr-check"></i>£85.00 Paid</div>
-                                            <div class="lbl">Admission fee</div>
+                                    <div class="col-auto text-end">
+                                        <div class="text-end mb-3">
+                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£85.00 Paid</div>
+                                            <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-primary-rc btn-primary-rc--sm"><i class="fi fi-rr-video-camera"></i>Join Now</button>
-                                        <button class="btn-ghost" onclick="openModal(0)">Confirmation</button>
+                                        <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button>
+                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
                                     </div>
-                                </div>
                                 </div>
                             </div>
                             <!-- 2 | WORKSHOP · In-Person · Venue Locked -->
-                            <div class="bk-card">
-                                <div class="p-3">
+                            <div class="rc-card">
                                 <div class="row g-3 align-items-start">
-                                    <div class="col-auto bk-date">
-                                        <div class="date-box date-box--workshop">
-                                            <div class="dy">08</div>
-                                            <div class="mo">Mar</div>
-                                            <div class="yr">2026</div>
+                                    <div class="col-auto big-date">
+                                        <div class="date-box date-box-workshop">
+                                            <div class="date">08</div>
+                                            <div class="month">Mar</div>
+                                            <div class="year">2026</div>
                                         </div>
-                                        <div class="bk-time"><i class="fi fi-rr-clock"></i>10:00–13:30</div>
+                                        <div class="time"><i class="fi fi-rr-clock"></i>10:00–13:30</div>
                                     </div>
                                     <div class="col card-info">
                                         <div class="bk-top-row">
-                                            <span class="type-tag workshop">Workshop</span>
-                                            <span class="status-tag confirmed">✓ Confirmed &amp; Paid</span>
-                                            <span class="ref-tag">RC-2026-0308-B</span>
+                                            <span class="gen-badge workshop">Workshop</span>
+                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
+                                            <span class="gen-bdg-bold">RC-2026-0308-B</span>
                                         </div>
-                                        <div class="bk-title">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
-                                        <div class="bk-host-row">
-                                            <div class="av av--teal">LM</div>
-                                            <span>Led by <strong>Dr. Leon Marchetti</strong> &nbsp;·&nbsp; Centre for Academic Communication</span>
+                                        <div class="bold-line-sm">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Dr. Leon Marchetti</strong> &nbsp;·&nbsp; Centre for Academic Communication</div>
                                         </div>
-                                        <div class="bk-details">
-                                            <div class="detail"><i class="fi fi-rr-clock"></i>3.5 hours</div>
-                                            <div class="detail"><i class="fi fi-rr-marker"></i>In-Person</div>
-                                            <div class="detail"><i class="fi fi-rr-tools"></i>Hands-on</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-clock"></i>3.5 hours</div>
+                                            <div class="item"><i class="fi fi-rr-marker"></i>In-Person</div>
+                                            <div class="item"><i class="fi fi-rr-tools"></i>Hands-on</div>
                                         </div>
-                                        <div class="access-box locked">
-                                            <i class="fi fi-rr-lock access-box--icon-locked"></i>
-                                            <div>
-                                            <div class="ab-lock-label">📍 Venue address will appear here 2 hours before the workshop</div>
-                                            </div>
+                                        <div class="link-reveal locked">
+                                            <i class="fi fi-rr-lock"></i>
+                                            <div class="label"><i class="fi fi-rr-marker"></i> Venue address will appear here 2 hours before the workshop</div>
                                         </div>
                                     </div>
-                                    <div class="col-auto bk-actions">
-                                        <div class="paid-badge">
-                                            <div class="amount"><i class="fi fi-rr-check"></i>£65.00 Paid</div>
-                                            <div class="lbl">Admission fee</div>
+                                    <div class="col-auto text-end">
+                                        <div class="text-end mb-3">
+                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£65.00 Paid</div>
+                                            <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-pass" onclick="openPass(1)"><i class="fi fi-rr-ticket"></i>Entry Pass</button>
-                                        <button class="btn-ghost" onclick="openModal(1)">Confirmation</button>
+                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
                                     </div>
-                                </div>
                                 </div>
                             </div>
                             <!-- 3 | EVENT · Online · Link Locked -->
-                            <div class="bk-card">
-                                <div class="p-3">
+                            <div class="rc-card">
                                 <div class="row g-3 align-items-start">
-                                    <div class="col-auto bk-date">
-                                        <div class="date-box date-box--event">
-                                            <div class="dy">14</div>
-                                            <div class="mo">Mar</div>
-                                            <div class="yr">2026</div>
+                                    <div class="col-auto big-date">
+                                        <div class="date-box date-box-event">
+                                            <div class="date">14</div>
+                                            <div class="month">Mar</div>
+                                            <div class="year">2026</div>
                                         </div>
-                                        <div class="bk-time"><i class="fi fi-rr-clock"></i>18:00–20:00</div>
+                                        <div class="time"><i class="fi fi-rr-clock"></i>18:00–20:00</div>
                                     </div>
                                     <div class="col card-info">
                                         <div class="bk-top-row">
-                                            <span class="type-tag event">Event</span>
-                                            <span class="status-tag confirmed">✓ Confirmed &amp; Paid</span>
-                                            <span class="ref-tag">RC-2026-0314-C</span>
+                                            <span class="gen-badge event">Event</span>
+                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
+                                            <span class="gen-bdg-bold">RC-2026-0314-C</span>
                                         </div>
-                                        <div class="bk-title">Keynote Lecture Series: The Future of AI in Research — Ethics, Applications &amp; Governance</div>
-                                        <div class="bk-host-row">
-                                            <div class="av av--warning">SO</div>
-                                            <span>Presented by <strong>Prof. Sarah O'Brien</strong> &nbsp;·&nbsp; Research Café Annual Keynote Series</span>
+                                        <div class="bold-line-sm">Keynote Lecture Series: The Future of AI in Research — Ethics, Applications &amp; Governance</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-user"></i>Presented by: <strong>Prof. Sarah O'Brien</strong> &nbsp;·&nbsp; Research Café Annual Keynote Series</div>
                                         </div>
-                                        <div class="bk-details">
-                                            <div class="detail"><i class="fi fi-rr-clock"></i>2 hours</div>
-                                            <div class="detail"><i class="fi fi-rr-wifi"></i>Online</div>
-                                            <div class="detail"><i class="fi fi-rr-star"></i>Keynote &amp; Q&amp;A</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-clock"></i>2 hours</div>
+                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
+                                            <div class="item"><i class="fi fi-rr-star"></i>Keynote &amp; Q&amp;A</div>
                                         </div>
-                                        <div class="access-box locked">
-                                            <i class="fi fi-rr-lock access-box--icon-locked"></i>
-                                            <div>
-                                            <div class="ab-lock-label">🔗 Meeting link will appear here 2 hours before the event</div>
-                                            </div>
+                                        <div class="link-reveal locked">
+                                            <i class="fi fi-rr-lock"></i>
+                                            <div class="label"><i class="fi fi-rr-link-alt"></i> Meeting link will appear here 2 hours before the event</div>
                                         </div>
                                     </div>
-                                    <div class="col-auto bk-actions">
-                                        <div class="paid-badge">
-                                            <div class="amount"><i class="fi fi-rr-check"></i>£25.00 Paid</div>
-                                            <div class="lbl">Event ticket</div>
+                                    <div class="col-auto text-end">
+                                        <div class="text-end mb-3">
+                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£25.00 Paid</div>
+                                            <div class="light-text mt-0">Event ticket</div>
                                         </div>
-                                        <button class="btn-ghost" onclick="openModal(2)">Confirmation</button>
+                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
                                     </div>
-                                </div>
                                 </div>
                             </div>
-                            <!-- 4 | COURSE · In-Person · Venue Locked -->
-                            <div class="bk-card">
-                                <div class="p-3">
+                            <div class="rc-card">
                                 <div class="row g-3 align-items-start">
-                                    <div class="col-auto bk-date">
-                                        <div class="date-box date-box--course">
-                                            <div class="dy">22</div>
-                                            <div class="mo">Mar</div>
-                                            <div class="yr">2026</div>
+                                    <div class="col-auto big-date">
+                                        <div class="date-box date-box-course">
+                                            <div class="date">01</div>
+                                            <div class="month">Mar</div>
+                                            <div class="year">2026</div>
                                         </div>
-                                        <div class="bk-time"><i class="fi fi-rr-clock"></i>09:30–13:00</div>
+                                        <div class="time"><i class="fi fi-rr-clock"></i>14:00–17:00</div>
                                     </div>
                                     <div class="col card-info">
                                         <div class="bk-top-row">
-                                            <span class="type-tag course">Course</span>
-                                            <span class="status-tag confirmed">✓ Confirmed &amp; Paid</span>
-                                            <span class="ref-tag">RC-2026-0322-D</span>
+                                            <span class="gen-badge course">Course</span>
+                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
+                                            <span class="gen-bdg-bold">RC-2026-0301-A</span>
                                         </div>
-                                        <div class="bk-title">Systematic Review &amp; Meta-Analysis: A Practitioner's Workshop</div>
-                                        <div class="bk-host-row">
-                                            <div class="av av--teal">RH</div>
-                                            <span>Led by <strong>Dr. Rania Hassan</strong> &nbsp;·&nbsp; Evidence Synthesis Research Unit</span>
+                                        <div class="bold-line-sm">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Prof. Amara Nwosu</strong> &nbsp;·&nbsp; Dept. of Social Science Research</div>
                                         </div>
-                                        <div class="bk-details">
-                                            <div class="detail"><i class="fi fi-rr-clock"></i>3.5 hours</div>
-                                            <div class="detail"><i class="fi fi-rr-marker"></i>In-Person</div>
-                                            <div class="detail"><i class="fi fi-rr-book-alt"></i>Expert level</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-clock"></i>3 hours</div>
+                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
+                                            <div class="item"><i class="fi fi-rr-book-alt"></i>Expert level</div>
                                         </div>
-                                        <div class="access-box locked">
-                                            <i class="fi fi-rr-lock access-box--icon-locked"></i>
-                                            <div>
-                                            <div class="ab-lock-label">📍 Venue address will appear here 2 hours before the session</div>
-                                            </div>
+                                        <div class="link-reveal locked">
+                                            <i class="fi fi-rr-lock"></i>
+                                            <div class="label"><i class="fi fi-rr-marker"></i> Venue address will appear here 2 hours before the workshop</div>
                                         </div>
                                     </div>
-                                    <div class="col-auto bk-actions">
-                                        <div class="paid-badge">
-                                            <div class="amount"><i class="fi fi-rr-check"></i>£120.00 Paid</div>
-                                            <div class="lbl">Admission fee</div>
+                                    <div class="col-auto text-end">
+                                        <div class="text-end mb-3">
+                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£85.00 Paid</div>
+                                            <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-pass" onclick="openPass(3)"><i class="fi fi-rr-ticket"></i>Entry Pass</button>
-                                        <button class="btn-ghost" onclick="openModal(3)">Confirmation</button>
+                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
                                     </div>
-                                </div>
                                 </div>
                             </div>
-                            <!-- 5 | WORKSHOP · Online · Link Locked -->
-                            <div class="bk-card">
-                                <div class="p-3">
+                            <!-- 2 | WORKSHOP · In-Person · Venue Locked -->
+                            <div class="rc-card">
                                 <div class="row g-3 align-items-start">
-                                    <div class="col-auto bk-date">
-                                        <div class="date-box date-box--workshop">
-                                            <div class="dy">29</div>
-                                            <div class="mo">Mar</div>
-                                            <div class="yr">2026</div>
+                                    <div class="col-auto big-date">
+                                        <div class="date-box date-box-workshop">
+                                            <div class="date">08</div>
+                                            <div class="month">Mar</div>
+                                            <div class="year">2026</div>
                                         </div>
-                                        <div class="bk-time"><i class="fi fi-rr-clock"></i>15:00–18:00</div>
+                                        <div class="time"><i class="fi fi-rr-clock"></i>10:00–13:30</div>
                                     </div>
                                     <div class="col card-info">
                                         <div class="bk-top-row">
-                                            <span class="type-tag workshop">Workshop</span>
-                                            <span class="status-tag confirmed">✓ Confirmed &amp; Paid</span>
-                                            <span class="ref-tag">RC-2026-0329-E</span>
+                                            <span class="gen-badge workshop">Workshop</span>
+                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
+                                            <span class="gen-bdg-bold">RC-2026-0308-B</span>
                                         </div>
-                                        <div class="bk-title">Data Visualisation Bootcamp: From Raw Data to Compelling Research Narratives</div>
-                                        <div class="bk-host-row">
-                                            <div class="av av--primary">JT</div>
-                                            <span>Led by <strong>Prof. James Thornton</strong> &nbsp;·&nbsp; Biomedical Data Science Institute</span>
+                                        <div class="bold-line-sm">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Dr. Leon Marchetti</strong> &nbsp;·&nbsp; Centre for Academic Communication</div>
                                         </div>
-                                        <div class="bk-details">
-                                            <div class="detail"><i class="fi fi-rr-clock"></i>3 hours</div>
-                                            <div class="detail"><i class="fi fi-rr-wifi"></i>Online</div>
-                                            <div class="detail"><i class="fi fi-rr-tools"></i>Hands-on</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-clock"></i>3.5 hours</div>
+                                            <div class="item"><i class="fi fi-rr-marker"></i>In-Person</div>
+                                            <div class="item"><i class="fi fi-rr-tools"></i>Hands-on</div>
                                         </div>
-                                        <div class="access-box locked">
-                                            <i class="fi fi-rr-lock access-box--icon-locked"></i>
-                                            <div>
-                                            <div class="ab-lock-label">🔗 Meeting link will appear here 2 hours before the workshop</div>
-                                            </div>
+                                        <div class="link-reveal locked">
+                                            <i class="fi fi-rr-lock"></i>
+                                            <div class="label"><i class="fi fi-rr-marker"></i> Venue address will appear here 2 hours before the workshop</div>
                                         </div>
                                     </div>
-                                    <div class="col-auto bk-actions">
-                                        <div class="paid-badge">
-                                            <div class="amount"><i class="fi fi-rr-check"></i>£55.00 Paid</div>
-                                            <div class="lbl">Admission fee</div>
+                                    <div class="col-auto text-end">
+                                        <div class="text-end mb-3">
+                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£65.00 Paid</div>
+                                            <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-ghost" onclick="openModal(4)">Confirmation</button>
+                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
                                     </div>
-                                </div>
                                 </div>
                             </div>
-                            <!-- 6 | EVENT · In-Person · Past / Attended -->
-                            <div class="bk-card past">
-                                <div class="p-3">
+                            <!-- 4 | EVENT · In-Person · Past / Attended -->
+                            <div class="rc-card past">
                                 <div class="row g-3 align-items-start">
-                                    <div class="col-auto bk-date">
-                                        <div class="date-box date-box--past">
-                                            <div class="dy">20</div>
-                                            <div class="mo">Feb</div>
-                                            <div class="yr">2026</div>
+                                    <div class="col-auto big-date">
+                                        <div class="date-box date-box-past">
+                                            <div class="date">20</div>
+                                            <div class="month">Feb</div>
+                                            <div class="year">2026</div>
                                         </div>
-                                        <div class="bk-time"><i class="fi fi-rr-clock"></i>10:00–16:00</div>
+                                        <div class="time"><i class="fi fi-rr-clock"></i>10:00–16:00</div>
                                     </div>
                                     <div class="col card-info">
                                         <div class="bk-top-row">
-                                            <span class="type-tag event">Event</span>
-                                            <span class="status-tag attended">✓ Attended</span>
-                                            <span class="ref-tag">RC-2026-0220-G</span>
+                                            <span class="gen-badge event">Event</span>
+                                            <span class="gen-badge">✓ Attended</span>
+                                            <span class="gen-bdg-bold">RC-2026-0220-G</span>
                                         </div>
-                                        <div class="bk-title">Research Ethics in the Digital Age: Annual Colloquium</div>
-                                        <div class="bk-host-row">
-                                            <div class="av av--success">RC</div>
-                                            <span>Hosted by <strong>Research Café</strong> &nbsp;·&nbsp; Imperial College London, Great Hall</span>
+                                        <div class="bold-line-sm">Research Ethics in the Digital Age: Annual Colloquium</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-user"></i>Hosted by: <strong>Research Café</strong> &nbsp;·&nbsp; Imperial College London, Great Hall</div>
                                         </div>
-                                        <div class="bk-details">
-                                            <div class="detail"><i class="fi fi-rr-marker"></i>Imperial College London, Great Hall</div>
-                                            <div class="detail"><i class="fi fi-rr-clock"></i>6 hours</div>
-                                            <div class="detail"><i class="fi fi-rr-marker"></i>In-Person</div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-marker"></i>Imperial College London, Great Hall</div>
+                                            <div class="item"><i class="fi fi-rr-clock"></i>6 hours</div>
+                                            <div class="item"><i class="fi fi-rr-marker"></i>In-Person</div>
                                         </div>
                                     </div>
-                                    <div class="col-auto bk-actions">
-                                        <div class="paid-badge">
-                                            <div class="amount"><i class="fi fi-rr-check"></i>£35.00 Paid</div>
+                                    <div class="col-auto text-end">
+                                        <div class="text-end mb-3">
+                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£35.00 Paid</div>
                                         </div>
-                                        <button class="btn-pass past-pass" onclick="openPass(5)"><i class="fi fi-rr-ticket"></i>Entry Pass</button>
-                                        <button class="btn-sm-rc"><i class="fi fi-rr-diploma"></i>Certificate</button>
-                                        <button class="btn-ghost" onclick="openModal(5)">Confirmation</button>
+                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button>
+                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
                                     </div>
-                                </div>
                                 </div>
                             </div>
                         </div>
@@ -1478,180 +922,174 @@
                     <!-- Sidebar -->
                     <div class="col-12 col-lg-4 col-xl-3">
                         <!-- Type summary -->
-                        <div class="side-card">
-                            <div class="side-card-hdr">
-                                <h3>Bookings by Type</h3>
+                        <div class="rc-card mb-4">
+                            <div class="sec-label">
+                                Bookings by Type
                             </div>
                             <div class="type-summary">
-                                <div class="row g-2 px-3 py-3">
-                                <div class="col-4">
-                                    <div class="ts-item ts-item--course">
-                                        <div class="ts-n">4</div>
-                                        <div class="ts-l">Courses</div>
+                                <div class="row g-1">
+                                    <div class="col-4">
+                                        <div class="ts-item ts-item-course">
+                                            <div class="ts-n">4</div>
+                                            <div class="ts-l">Courses</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="ts-item ts-item--workshop">
-                                        <div class="ts-n">3</div>
-                                        <div class="ts-l">Workshops</div>
+                                    <div class="col-4">
+                                        <div class="ts-item ts-item-workshop">
+                                            <div class="ts-n">3</div>
+                                            <div class="ts-l">Workshops</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="ts-item ts-item--event">
-                                        <div class="ts-n">4</div>
-                                        <div class="ts-l">Events</div>
+                                    <div class="col-4">
+                                        <div class="ts-item ts-item-event">
+                                            <div class="ts-n">4</div>
+                                            <div class="ts-l">Events</div>
+                                        </div>
                                     </div>
-                                </div>
                                 </div>
                             </div>
                         </div>
                         <!-- Mini Calendar -->
-                        <div class="side-card">
-                            <div class="side-card-hdr">
-                                <h3>Booking Calendar</h3>
-                                <a href="#">Full View</a>
+                        <div class="rc-card mb-4">
+                            <div class="sec-label">
+                                Booking Calendar
+                                <a href="#" class="act-link">Full view →</a>
                             </div>
                             <div class="mini-cal">
                                 <div class="cal-nav">
-                                <button><i class="fi fi-rr-angle-small-left"></i></button>
-                                <h4>March 2026</h4>
-                                <button><i class="fi fi-rr-angle-small-right"></i></button>
+                                    <button><i class="fi fi-rr-angle-small-left"></i></button>
+                                    <h4>March 2026</h4>
+                                    <button><i class="fi fi-rr-angle-small-right"></i></button>
                                 </div>
                                 <div class="cal-grid">
-                                <div class="cal-dn">M</div>
-                                <div class="cal-dn">T</div>
-                                <div class="cal-dn">W</div>
-                                <div class="cal-dn">T</div>
-                                <div class="cal-dn">F</div>
-                                <div class="cal-dn">S</div>
-                                <div class="cal-dn">S</div>
-                                <div class="cal-d other">23</div>
-                                <div class="cal-d other">24</div>
-                                <div class="cal-d other">25</div>
-                                <div class="cal-d other">26</div>
-                                <div class="cal-d other">27</div>
-                                <div class="cal-d other">28</div>
-                                <div class="cal-d has-bk today">1</div>
-                                <div class="cal-d">2</div>
-                                <div class="cal-d">3</div>
-                                <div class="cal-d">4</div>
-                                <div class="cal-d">5</div>
-                                <div class="cal-d">6</div>
-                                <div class="cal-d">7</div>
-                                <div class="cal-d has-bk">8</div>
-                                <div class="cal-d">9</div>
-                                <div class="cal-d">10</div>
-                                <div class="cal-d">11</div>
-                                <div class="cal-d">12</div>
-                                <div class="cal-d">13</div>
-                                <div class="cal-d has-bk">14</div>
-                                <div class="cal-d">15</div>
-                                <div class="cal-d">16</div>
-                                <div class="cal-d">17</div>
-                                <div class="cal-d">18</div>
-                                <div class="cal-d">19</div>
-                                <div class="cal-d">20</div>
-                                <div class="cal-d">21</div>
-                                <div class="cal-d has-bk">22</div>
-                                <div class="cal-d">23</div>
-                                <div class="cal-d">24</div>
-                                <div class="cal-d">25</div>
-                                <div class="cal-d">26</div>
-                                <div class="cal-d">27</div>
-                                <div class="cal-d">28</div>
-                                <div class="cal-d has-bk">29</div>
-                                <div class="cal-d">30</div>
-                                <div class="cal-d">31</div>
+                                    <div class="cal-dn">M</div>
+                                    <div class="cal-dn">T</div>
+                                    <div class="cal-dn">W</div>
+                                    <div class="cal-dn">T</div>
+                                    <div class="cal-dn">F</div>
+                                    <div class="cal-dn">S</div>
+                                    <div class="cal-dn">S</div>
+                                    <div class="cal-d other">23</div>
+                                    <div class="cal-d other">24</div>
+                                    <div class="cal-d other">25</div>
+                                    <div class="cal-d other">26</div>
+                                    <div class="cal-d other">27</div>
+                                    <div class="cal-d other">28</div>
+                                    <div class="cal-d has-bk today">1</div>
+                                    <div class="cal-d">2</div>
+                                    <div class="cal-d">3</div>
+                                    <div class="cal-d">4</div>
+                                    <div class="cal-d">5</div>
+                                    <div class="cal-d">6</div>
+                                    <div class="cal-d">7</div>
+                                    <div class="cal-d has-bk">8</div>
+                                    <div class="cal-d">9</div>
+                                    <div class="cal-d">10</div>
+                                    <div class="cal-d">11</div>
+                                    <div class="cal-d">12</div>
+                                    <div class="cal-d">13</div>
+                                    <div class="cal-d has-bk">14</div>
+                                    <div class="cal-d">15</div>
+                                    <div class="cal-d">16</div>
+                                    <div class="cal-d">17</div>
+                                    <div class="cal-d">18</div>
+                                    <div class="cal-d">19</div>
+                                    <div class="cal-d">20</div>
+                                    <div class="cal-d">21</div>
+                                    <div class="cal-d has-bk">22</div>
+                                    <div class="cal-d">23</div>
+                                    <div class="cal-d">24</div>
+                                    <div class="cal-d">25</div>
+                                    <div class="cal-d">26</div>
+                                    <div class="cal-d">27</div>
+                                    <div class="cal-d">28</div>
+                                    <div class="cal-d has-bk">29</div>
+                                    <div class="cal-d">30</div>
+                                    <div class="cal-d">31</div>
                                 </div>
                             </div>
                         </div>
                         <!-- Booking References -->
-                        <div class="side-card">
-                            <div class="side-card-hdr">
-                                <h3>Booking References</h3>
-                                <a href="#">All</a>
+                        <div class="rc-card mb-4">
+                            <div class="sec-label">
+                                Booking References
+                                <a href="#" class="act-link">All →</a>
                             </div>
                             <div class="ref-items">
                                 <div class="ref-item">
-                                <div class="ref-dot ref-dot--green"></div>
-                                <div class="ref-info">
-                                    <h4>Qualitative Research — Mar 1</h4>
-                                    <p>Course · Online · Link Active</p>
-                                </div>
-                                <span class="ref-code">0301-A</span>
-                                </div>
-                                <div class="ref-item">
-                                <div class="ref-dot ref-dot--teal"></div>
-                                <div class="ref-info">
-                                    <h4>Writing Clinic — Mar 8</h4>
-                                    <p>Workshop · In-Person · Confirmed</p>
-                                </div>
-                                <span class="ref-code">0308-B</span>
+                                    <div class="ref-info">
+                                        <div class="bold-line-sm">Qualitative Research — Mar 1</div>
+                                        <p class="light-text">Course · Online · Link Active</p>
+                                    </div>
+                                    <span class="gen-badge ms-auto">0301-A</span>
                                 </div>
                                 <div class="ref-item">
-                                <div class="ref-dot ref-dot--amber"></div>
-                                <div class="ref-info">
-                                    <h4>AI Keynote — Mar 14</h4>
-                                    <p>Event · Online · Confirmed</p>
-                                </div>
-                                <span class="ref-code">0314-C</span>
-                                </div>
-                                <div class="ref-item">
-                                <div class="ref-dot ref-dot--teal"></div>
-                                <div class="ref-info">
-                                    <h4>Systematic Review — Mar 22</h4>
-                                    <p>Course · In-Person · Confirmed</p>
-                                </div>
-                                <span class="ref-code">0322-D</span>
+                                    <div class="ref-info">
+                                        <div class="bold-line-sm">Writing Clinic — Mar 8</div>
+                                        <p class="light-text">Workshop · In-Person · Confirmed</p>
+                                    </div>
+                                    <span class="gen-badge ms-auto">0308-B</span>
                                 </div>
                                 <div class="ref-item">
-                                <div class="ref-dot ref-dot--primary"></div>
-                                <div class="ref-info">
-                                    <h4>Data Viz Bootcamp — Mar 29</h4>
-                                    <p>Workshop · Online · Confirmed</p>
+                                    <div class="ref-info">
+                                        <div class="bold-line-sm">AI Keynote — Mar 14</div>
+                                        <p class="light-text">Event · Online · Confirmed</p>
+                                    </div>
+                                    <span class="gen-badge ms-auto">0314-C</span>
                                 </div>
-                                <span class="ref-code">0329-E</span>
+                                <div class="ref-item">
+                                    <div class="ref-info">
+                                        <div class="bold-line-sm">Systematic Review — Mar 22</div>
+                                        <p class="light-text">Course · In-Person · Confirmed</p>
+                                    </div>
+                                    <span class="gen-badge ms-auto">0322-D</span>
                                 </div>
-                                <div class="ref-item ref-item--past">
-                                <div class="ref-dot ref-dot--slate"></div>
-                                <div class="ref-info">
-                                    <h4>Ethics Colloquium — Feb 20</h4>
-                                    <p>Event · In-Person · Attended</p>
+                                <div class="ref-item">
+                                    <div class="ref-info">
+                                        <div class="bold-line-sm">Data Viz Bootcamp — Mar 29</div>
+                                        <p class="light-text">Workshop · Online · Confirmed</p>
+                                    </div>
+                                    <span class="gen-badge ms-auto">0329-E</span>
                                 </div>
-                                <span class="ref-code">0220-G</span>
+                                <div class="ref-item ref-item-past">
+                                    <div class="ref-info">
+                                        <div class="bold-line-sm">Ethics Colloquium — Feb 20</div>
+                                        <p class="light-text">Event · In-Person · Attended</p>
+                                    </div>
+                                    <span class="gen-badge ms-auto">0220-G</span>
                                 </div>
                             </div>
                         </div>
                         <!-- Payment Summary -->
-                        <div class="side-card">
-                            <div class="side-card-hdr">
-                                <h3>Payment Summary</h3>
-                                <a href="#">Receipts</a>
+                        <div class="rc-card">
+                            <div class="sec-label">
+                                Payment Summary
+                                <a href="#" class="act-link">Receipts →</a>
                             </div>
                             <div class="pay-summary">
                                 <div class="pay-row">
-                                <div class="pr-left"><span class="pr-type course">Course</span><span>Qualitative Research</span></div>
-                                <strong>£85.00</strong>
+                                    <div class="pr-left"><span class="gen-badge course">Course</span><span class="light-text">Qualitative Research</span></div>
+                                    <span class="amount-gen-bold">£85.00</span>
                                 </div>
                                 <div class="pay-row">
-                                <div class="pr-left"><span class="pr-type workshop">Workshop</span><span>Writing Clinic</span></div>
-                                <strong>£65.00</strong>
+                                    <div class="pr-left"><span class="gen-badge workshop">Workshop</span><span class="light-text">Writing Clinic</span></div>
+                                    <span class="amount-gen-bold">£65.00</span>
                                 </div>
                                 <div class="pay-row">
-                                <div class="pr-left"><span class="pr-type event">Event</span><span>AI Keynote</span></div>
-                                <strong>£25.00</strong>
+                                    <div class="pr-left"><span class="gen-badge event">Event</span><span class="light-text">AI Keynote</span></div>
+                                    <span class="amount-gen-bold">£25.00</span>
                                 </div>
                                 <div class="pay-row">
-                                <div class="pr-left"><span class="pr-type course">Course</span><span>Systematic Review</span></div>
-                                <strong>£120.00</strong>
+                                    <div class="pr-left"><span class="gen-badge course">Course</span><span class="light-text">Systematic Review</span></div>
+                                    <span class="amount-gen-bold">£120.00</span>
                                 </div>
                                 <div class="pay-row">
-                                <div class="pr-left"><span class="pr-type workshop">Workshop</span><span>Data Viz Bootcamp</span></div>
-                                <strong>£55.00</strong>
+                                    <div class="pr-left"><span class="gen-badge workshop">Workshop</span><span class="light-text">Data Viz Bootcamp</span></div>
+                                    <span class="amount-gen-bold">£55.00</span>
                                 </div>
                                 <div class="pay-row">
-                                <div class="pr-left"><span class="pr-type event">Event</span><span>Ethics Colloquium</span></div>
-                                <strong>£35.00</strong>
+                                    <div class="pr-left"><span class="gen-badge event">Event</span><span class="light-text">Ethics Colloquium</span></div>
+                                    <span class="amount-gen-bold">£35.00</span>
                                 </div>
                                 <div class="pay-total"><span>Total Paid</span><span>£385.00</span></div>
                             </div>

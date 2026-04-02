@@ -316,7 +316,7 @@
                                 <button class="type-tab">Active</button>
                                 <button class="type-tab">Draft</button>
                             </div>
-                            <a class="card-header-link ms-3" href="#">Export CSV →</a>
+                            <a class="act-link ms-3" href="#">Export CSV →</a>
                         </div>
                     </div>
                     <div class="table-card">
