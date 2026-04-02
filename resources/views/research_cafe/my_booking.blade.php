@@ -40,7 +40,7 @@
 }
 .booking-type .type-chip.course {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 	border: 1px solid #f5b89a;
 }
 .booking-type .type-chip i {
@@ -152,17 +152,14 @@
 .gen-badge.event {
     background: var(--primary-soft);
     color: var(--primary);
-    border: 1px solid #c8c8f0;
 }
 .gen-badge.workshop {
     background: var(--success-soft);
     color: var(--success);
-    border: 1px solid #a8ddd5;
 }
 .gen-badge.course {
     background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid #f5b89a;
+    color: var(--accent-c);
 }
 /* Link reveal box */
 .link-reveal {
@@ -341,7 +338,7 @@
 }
 .big-date .date-box.date-box-course .date,
 .big-date .date-box.date-box-course .month {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .big-date .date-box.date-box-past {
 	background: var(--surface-alt);
@@ -404,7 +401,7 @@
 }
 .type-summary .ts-item.ts-item-course .ts-n,
 .type-summary .ts-item.ts-item-course .ts-l {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 
 /* Mini calendar */
