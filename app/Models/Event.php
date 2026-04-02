@@ -10,6 +10,7 @@ class Event extends Model
 {
     protected $fillable = [
         'create_type',
+        'action_type',
         'title',
         'summary',
         'description',
@@ -17,6 +18,7 @@ class Event extends Model
         'session_format', 
          
         'venue_session_link',
+        'venue_name',
         'venue_address',
         'venue_city',
         'venue_post_code',
@@ -29,6 +31,7 @@ class Event extends Model
 
         'registration_deadline',
         'registration_deadline_time',
+        'time_zone',
 
         'level',
         'capacity',
@@ -46,6 +49,7 @@ class Event extends Model
         'host_company_id',
         'status',
         'featured_status',
+        'banner',
         'created_by',
     ];
 
@@ -108,6 +112,11 @@ class Event extends Model
     public function venueCountry()
     {
         return $this->belongsTo(Country::class, 'venue_country');
+    }
+
+    public function tags()
+    {
+        return $this->hasMany(EventTag::class);
     }
 
 }

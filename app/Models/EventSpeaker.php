@@ -12,7 +12,9 @@ class EventSpeaker extends Model
         'name',
         'designation',
         'university',
-        'country_id'
+        'email',
+        'bio',
+        'social_link',
     ];
 
     public $timestamps = false;

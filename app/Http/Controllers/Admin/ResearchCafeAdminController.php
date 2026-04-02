@@ -183,6 +183,83 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.event.edit_event', $data);
     }
 
+
+    public function editEventAdminNew($id){
+
+        $editEvent = Event::with([
+            'languages',
+            //'audiences',
+            //'audienceCountries',
+            'tags',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
+        $tags = $editEvent->tags->pluck('tag')->implode(',') ?? '';
+        //$selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
+        //$selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
+
+        $learningList = $editEvent->learnings
+            ->pluck('learning', 'id')
+            ->toArray();
+
+        $requirementList = $editEvent->requirements
+            ->pluck('requirement', 'id')
+            ->toArray();
+
+        $sessionsBreakdownList = $editEvent->sessions
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'session' => $item->session, 
+                    'session_time' => $item->session_time,
+                    'description' => $item->description,
+                ];
+            });
+
+        $sessionsSpeakerList = $editEvent->speakers
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'name' => $item->name, 
+                    'email' => $item->email,
+                    'designation' => $item->designation,
+                    'university' => $item->university,
+                    'bio' => $item->bio,
+                    'social_link' => $item->social_link,
+                ];
+            });
+
+        $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? '';
+
+        $countries = Country::where('status',1)
+            ->orderBy('name','ASC')
+            ->get();
+
+        $data = [
+            'editEvent' => $editEvent,
+            'languageList' => $languageList,
+            'countries' => $countries,
+            //'selectedAudiences' => $selectedAudiences,
+            //'selectedCountries' => $selectedCountries,
+            'learningList' => $learningList,
+            'requirementList' => $requirementList,
+            'sessionsBreakdownList' => $sessionsBreakdownList,
+            'sessionsSpeakerList' => $sessionsSpeakerList,
+            'skillList'    => $skillList,
+            'tags'    => $tags,
+
+        ];
+
+        return view('research_cafe.cafe_admin.event.edit_event_new', $data);
+    }
+
     // Typeahead Search Member
     public function searchMember(Request $request){
 
