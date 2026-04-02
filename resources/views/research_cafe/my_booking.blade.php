@@ -54,180 +54,54 @@
     --muted:         #7a779a;
     --subtle:        #9a97b8;
 }
-/* ─────────────────────────────────────────
-   HERO
-───────────────────────────────────────── */
-.hero {
-	background:
-		radial-gradient(ellipse 55% 80% at -5% 40%, rgba(91, 91, 214, 0.13) 0%, transparent 55%),
-		radial-gradient(ellipse 50% 70% at 105% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 55%),
-		radial-gradient(ellipse 60% 50% at 50% 115%, rgba(91, 91, 214, 0.10) 0%, transparent 55%),
-		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
-	border-radius: var(--radius);
-	padding: 2.5rem 3rem;
-	margin-bottom: 1.8rem;
-	position: relative;
-	overflow: hidden;
-	border-bottom: 3px solid transparent;
-	border-image: linear-gradient(to right, transparent 0%, rgba(91, 91, 214, 0.25) 25%, rgba(139, 92, 246, 0.2) 50%, rgba(192, 57, 43, 0.18) 75%, transparent 100%) 1;
-	border-image-slice: 0 0 1 0;
-}
-
-.hero::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background-image: radial-gradient(circle, rgba(91, 91, 214, 0.18) 1px, transparent 1px);
-	background-size: 28px 28px;
-	mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-	pointer-events: none;
-}
-
-.hero::after {
-	content: '';
-	position: absolute;
-	right: -60px;
-	top: -60px;
-	width: 300px;
-	height: 300px;
-	background: radial-gradient(circle, rgba(192, 57, 43, 0.09) 0%, transparent 70%);
-	pointer-events: none;
-	filter: blur(36px);
-}
-
-.hero-left {
-	z-index: 1;
-}
-
-.hero-tag {
-	font-size: .68rem;
-	font-weight: 800;
-	text-transform: uppercase;
-	letter-spacing: 2px;
-	color: var(--accent);
-	display: flex;
-	align-items: center;
-	gap: .5rem;
-	margin-bottom: .7rem;
-}
-
-.hero-tag::before {
-	content: '';
-	width: 24px;
-	height: 1.5px;
-	background: var(--accent);
-	display: block;
-}
-
-.hero h1 {
-	font-family: var(--font);
-	font-size: 34px;
-	font-weight: 800;
-	color: var(--navy);
-	line-height: 1.18;
-	margin-bottom: .55rem;
-}
-
-.hero p {
-	color: #4e4b6e;
-	font-size: 13px;
-	font-weight: 500;
-	max-width: 440px;
-	line-height: 1.65;
-	margin-bottom: 0;
-}
-
-/* KPI cards */
-.hero-kpis {
-	display: flex;
-	gap: 1rem;
-	z-index: 1;
-	flex-shrink: 0;
-	flex-wrap: wrap;
-}
-
-.kpi {
-	background: rgba(255, 255, 255, 0.78);
-	backdrop-filter: blur(10px);
-	border: 1px solid rgba(91, 91, 214, 0.15);
-	border-radius: var(--radius);
-	padding: 1.1rem 1.4rem;
-	text-align: center;
-	box-shadow: 0 2px 18px rgba(91, 91, 214, 0.08);
-	min-width: 90px;
-}
-
-.kpi .n {
-	font-family: var(--font);
-	font-size: 16px;
-	font-weight: 800;
-	color: var(--navy);
-	line-height: 1;
-}
-
-.kpi .l {
-	font-size: 10px;
-	text-transform: uppercase;
-	letter-spacing: .8px;
-	color: #6b689a;
-	margin-top: 5px;
-	line-height: 1.3;
-	font-weight: 700;
-}
 
 
 /* ─────────────────────────────────────────
    TYPE LEGEND
 ───────────────────────────────────────── */
-.type-legend {
+.booking-type {
 	display: flex;
 	align-items: center;
 	gap: .6rem;
 	margin-bottom: 1.2rem;
 	flex-wrap: wrap;
 }
-
-.legend-label {
-	font-size: 10px;
-	font-weight: 700;
-	color: var(--text-muted);
-	margin-right: .2rem;
-	text-transform: uppercase;
-	letter-spacing: 1.2px;
+.booking-type .type-label {
+	font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
 }
-
-.legend-chip {
+.booking-type .type-chip {
 	display: flex;
 	align-items: center;
-	gap: .35rem;
-	font-size: 11px;
-	font-weight: 700;
+	gap: .5rem;
+	font-size: 12px;
+	font-weight: 600;
 	padding: 4px 12px;
-	border-radius: 20px;
+	border-radius: .375rem;
 }
-
-.legend-chip.course {
-	background: var(--course-lt);
-	color: var(--course-c);
-	border: 1px solid var(--course-bdr);
+.booking-type .type-chip.event {
+	background: var(--primary-soft);
+	color: var(--primary);
+	border: 1px solid #c8c8f0;
 }
-
-.legend-chip.workshop {
-	background: var(--workshop-lt);
-	color: var(--workshop-c);
-	border: 1px solid var(--workshop-bdr);
+.booking-type .type-chip.workshop {
+	background: var(--success-soft);
+	color: var(--success);
+	border: 1px solid #a8ddd5;
 }
-
-.legend-chip.event {
-	background: var(--event-lt);
-	color: var(--event-c);
-	border: 1px solid var(--event-bdr);
+.booking-type .type-chip.course {
+	background: var(--accent-soft);
+	color: var(--accent);
+	border: 1px solid #f5b89a;
 }
-
-.legend-chip i {
+.booking-type .type-chip i {
 	font-size: 11px;
+    top: 1px;
+    position: relative;
 }
-
 
 /* ─────────────────────────────────────────
    NEXT-UP ALERT
@@ -239,16 +113,14 @@
 	margin-bottom: 1.8rem;
 	box-shadow: 0 4px 32px rgba(91, 91, 214, 0.12);
 }
-
-.nsa-top {
+.next-alert .next-top {
 	background: linear-gradient(90deg, #1e1b3a 0%, #2d2a60 50%, #3a3580 100%);
 	padding: .55rem 1.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 }
-
-.nsa-top span {
+.next-alert .next-top span {
 	font-size: 11px;
 	font-weight: 700;
 	text-transform: uppercase;
@@ -258,8 +130,7 @@
 	align-items: center;
 	gap: .5rem;
 }
-
-.live-dot {
+.next-alert .next-top span .live-dot {
 	width: 7px;
 	height: 7px;
 	background: var(--success);
@@ -267,8 +138,7 @@
 	display: inline-block;
 	animation: pulse 1.4s infinite;
 }
-
-.countdown {
+.next-alert .next-top .countdown {
 	font-size: 11px;
 	color: rgba(255, 255, 255, .65);
 	display: flex;
@@ -276,8 +146,7 @@
 	gap: .6rem;
 	font-weight: 600;
 }
-
-.cd-unit {
+.next-alert .next-top .countdown .cd-unit {
 	background: rgba(255, 255, 255, .14);
 	border-radius: var(--radius-sm);
 	padding: 2px 8px;
@@ -285,7 +154,6 @@
 	color: #fff;
 	font-size: .78rem;
 }
-
 @keyframes pulse {
 
 	0%,
@@ -297,16 +165,14 @@
 		opacity: .35
 	}
 }
-
-.nsa-body {
+.next-alert .next-body {
 	padding: 1.4rem 1.5rem;
 	display: flex;
 	align-items: center;
 	gap: 1.5rem;
 }
-
 /* Format icon in NSA */
-.fmt-icon {
+.next-alert .next-body .fmt-icon {
 	width: 56px;
 	height: 56px;
 	border-radius: var(--radius);
@@ -317,80 +183,43 @@
 	gap: 2px;
 	flex-shrink: 0;
 }
-
-.fmt-icon i {
+.next-alert .next-body .fmt-icon i {
 	font-size: 22px;
 }
-
-.fmt-icon small {
+.next-alert .next-body .fmt-icon small {
 	font-size: .55rem;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 1px;
 }
-
-.fmt-icon--online {
+.next-alert .next-body .fmt-icon.fmt-icon--online {
 	background: var(--primary-soft);
 }
-
-.fmt-icon--online i,
-.fmt-icon--online small {
+.next-alert .next-body .fmt-icon.fmt-icon--online i,
+.next-alert .next-body .fmt-icon.fmt-icon--online small {
 	color: var(--primary);
 }
-
-.nsa-info {
+.next-alert .next-body .next-info {
 	flex: 1;
 }
-
-.nsa-info h3 {
-	font-family: var(--font);
-	font-size: 15px !important;
-	font-weight: 700;
-	color: var(--navy);
-	margin-bottom: .3rem;
-}
-
-.nsa-meta {
-	display: flex;
-	flex-wrap: wrap;
-	gap: .9rem;
-	margin-bottom: .7rem;
-}
-
-.nsa-meta-item {
-	display: flex;
-	align-items: center;
-	gap: .35rem;
-	font-size: 13px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-.nsa-meta-item i {
-	font-size: 13px;
-}
-
-.nsa-meta-item strong {
-	color: var(--navy);
-	font-weight: 600;
-}
-
 /* NSA inline course tag */
-.nsa-course-tag {
-	font-family: var(--font);
-	font-size: 11px;
-	font-weight: 700;
-	background: var(--course-lt);
-	color: var(--course-c);
-	border-left: 3px solid var(--course-c);
-	padding: 2px 8px;
-	border-radius: 3px;
-	vertical-align: middle;
-	margin-left: .4rem;
+.gen-badge.event {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #c8c8f0;
 }
-
+.gen-badge.workshop {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid #a8ddd5;
+}
+.gen-badge.course {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #f5b89a;
+}
 /* Link reveal box */
-.link-reveal {
+.next-alert .next-body .next-info .link-reveal {
 	display: flex;
 	align-items: center;
 	gap: .85rem;
@@ -399,14 +228,12 @@
 	border-radius: var(--radius-sm);
 	padding: .65rem 1rem;
 }
-
-.link-reveal i {
+.next-alert .next-body .next-info .link-reveal i {
 	font-size: 17px;
 	color: var(--success);
 	flex-shrink: 0;
 }
-
-.lr-label {
+.next-alert .next-body .next-info .link-reveal .lr-label {
 	font-size: 10px;
 	font-weight: 800;
 	text-transform: uppercase;
@@ -414,131 +241,20 @@
 	color: var(--success);
 	margin-bottom: 2px;
 }
-
-.lr-url {
+.next-alert .next-body .next-info .link-reveal .lr-url {
 	font-size: 13px;
 	color: var(--primary);
 	font-weight: 600;
 	text-decoration: none;
 }
-
-.lr-url:hover {
+.next-alert .next-body .next-info .link-reveal .lr-url:hover {
 	text-decoration: underline;
 }
-
-.lr-sub {
-	font-size: 11px;
-	color: var(--text-muted);
-	margin-top: 1px;
-	font-weight: 500;
-}
-
-.nsa-actions {
+.next-alert .next-body .next-actions {
 	display: flex;
 	flex-direction: column;
 	gap: .6rem;
 	flex-shrink: 0;
-}
-
-
-/* ─────────────────────────────────────────
-   BUTTONS
-───────────────────────────────────────── */
-.btn-primary-rc {
-	background: var(--accent);
-	color: #fff;
-	border: none;
-	border-radius: var(--radius-sm);
-	padding: 13px 1.4rem;
-	font-size: 14px;
-	font-weight: 700;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	gap: .45rem;
-	font-family: var(--font);
-	transition: background .18s, transform .15s, box-shadow .15s;
-	white-space: nowrap;
-}
-
-.btn-primary-rc:hover {
-	background: var(--accent-light);
-	transform: translateY(-1px);
-	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
-}
-
-.btn-primary-rc i {
-	font-size: 13px;
-}
-
-.btn-primary-rc--sm {
-	font-size: 12px;
-	padding: 8px 16px;
-}
-
-.btn-ghost {
-	background: transparent;
-	color: var(--primary);
-	border: 1.5px solid var(--primary);
-	border-radius: 6px;
-	padding: 5px 14px;
-	font-size: 12px;
-	font-weight: 600;
-	cursor: pointer;
-	font-family: var(--font);
-	transition: all .18s;
-	white-space: nowrap;
-}
-
-.btn-ghost:hover {
-	background: var(--primary-soft);
-	color: var(--primary);
-}
-
-.btn-sm-rc {
-	background: var(--primary-soft);
-	color: var(--primary);
-	border: 1.5px solid #c8c8f0;
-	border-radius: 6px;
-	padding: 5px 14px;
-	font-size: 12px;
-	font-weight: 600;
-	cursor: pointer;
-	font-family: var(--font);
-	transition: all .18s;
-	display: flex;
-	align-items: center;
-	gap: .3rem;
-	white-space: nowrap;
-}
-
-.btn-sm-rc:hover {
-	background: var(--primary);
-	color: #fff;
-}
-
-.btn-sm-rc i {
-	font-size: 11px;
-}
-
-.copy-btn {
-	margin-left: auto;
-	font-size: 11px;
-	font-weight: 700;
-	color: var(--primary);
-	background: var(--primary-soft);
-	border: 1px solid #c8c8f0;
-	border-radius: 6px;
-	padding: 3px 9px;
-	cursor: pointer;
-	flex-shrink: 0;
-	font-family: var(--font);
-	transition: background .15s;
-}
-
-.copy-btn:hover {
-	background: var(--primary);
-	color: #fff;
 }
 
 /* ─────────────────────────────────────────
@@ -552,8 +268,7 @@
 	margin-bottom: 1.4rem;
 	flex-wrap: wrap;
 }
-
-.tabs {
+.controls-row .tabs {
 	display: flex;
 	gap: .2rem;
 	background: var(--surface);
@@ -561,8 +276,7 @@
 	border-radius: var(--radius);
 	padding: 4px;
 }
-
-.tab {
+.controls-row .tabs .tab {
 	padding: .48rem 1.05rem;
 	border-radius: var(--radius-sm);
 	font-size: 13px;
@@ -578,91 +292,27 @@
 	align-items: center;
 	gap: .4rem;
 }
-
-.tab.active {
-	background: var(--primary);
+.controls-row .tabs .tab.active {
+	background: #50519e;
 	color: #fff;
 	box-shadow: 0 2px 8px rgba(91, 91, 214, 0.3);
 }
-
-.tab .cnt {
+.controls-row .tabs .tab .count {
 	font-size: 11px;
 	font-weight: 700;
 	background: rgba(255, 255, 255, .25);
 	border-radius: 20px;
 	padding: 1px 6px;
 }
-
-.tab:not(.active) .cnt {
+.controls-row .tabs .tab:not(.active) .count {
 	background: var(--primary-soft);
 	color: var(--primary);
 }
-
-.filter-row {
+.controls-row .filter-row {
 	display: flex;
 	gap: .6rem;
 	align-items: center;
 }
-
-.filter-select {
-	border: 1px solid var(--border);
-	border-radius: var(--radius-sm);
-	background: var(--surface);
-	color: var(--text);
-	font-size: 13px;
-	font-family: var(--font);
-	padding: .48rem .85rem;
-	cursor: pointer;
-	appearance: none;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%237a779a' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-	background-repeat: no-repeat;
-	background-position: right 10px center;
-	padding-right: 2rem;
-	transition: border-color .18s;
-	font-weight: 500;
-}
-
-.filter-select:focus {
-	outline: none;
-	border-color: var(--primary);
-}
-
-.search-wrap {
-	position: relative;
-}
-
-.search-wrap i {
-	position: absolute;
-	left: 10px;
-	top: 50%;
-	transform: translateY(-50%);
-	font-size: 13px;
-	color: var(--text-muted);
-}
-
-.search-input {
-	border: 1px solid var(--border);
-	border-radius: var(--radius-sm);
-	background: var(--surface);
-	color: var(--text);
-	font-size: 13px;
-	font-family: var(--font);
-	padding: .48rem .85rem .48rem 2rem;
-	width: 190px;
-	transition: border-color .18s, width .3s;
-	font-weight: 500;
-}
-
-.search-input::placeholder {
-	color: var(--text-muted);
-}
-
-.search-input:focus {
-	outline: none;
-	border-color: var(--primary);
-	width: 230px;
-}
-
 
 /* ─────────────────────────────────────────
    BOOKING CARDS
@@ -788,32 +438,6 @@
 	flex-wrap: wrap;
 }
 
-.type-tag {
-	font-size: 11px;
-	font-weight: 800;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	padding: 4px 12px;
-	border-radius: 4px;
-}
-
-.type-tag.course {
-	background: var(--course-lt);
-	color: var(--course-c);
-	border-left: 3px solid var(--course-c);
-}
-
-.type-tag.workshop {
-	background: var(--workshop-lt);
-	color: var(--workshop-c);
-	border-left: 3px solid var(--workshop-c);
-}
-
-.type-tag.event {
-	background: var(--event-lt);
-	color: var(--event-c);
-	border-left: 3px solid var(--event-c);
-}
 
 .fmt-tag {
 	display: flex;
@@ -843,38 +467,6 @@
 	font-size: 10px;
 }
 
-.status-tag {
-	font-size: 11px;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	padding: 4px 12px;
-	border-radius: 20px;
-}
-
-.status-tag.confirmed {
-	background: var(--success-soft);
-	color: var(--success);
-	border: 1px solid var(--green-bdr);
-}
-
-.status-tag.attended {
-	background: var(--surface-alt);
-	color: var(--text-muted);
-	border: 1px solid var(--border);
-}
-
-.ref-tag {
-	font-size: 11px;
-	color: var(--text-muted);
-	font-family: monospace;
-	letter-spacing: .05em;
-	background: var(--surface-alt);
-	border: 1px solid var(--border);
-	padding: 2px 8px;
-	border-radius: 6px;
-	font-weight: 600;
-}
 
 /* Card body */
 .bk-title {
@@ -1499,61 +1091,69 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
-                <!-- Hero -->
-                <div class="hero">
-                    <div class="row align-items-center g-4">
-                        <div class="col-auto hero-left">
-                            <div class="hero-tag">Courses · Workshops · Events</div>
-                            <h1>My Bookings</h1>
-                            <p>All your confirmed and paid bookings in one place. Your session link or venue address will appear directly in your booking confirmation 2 hours before each booking begins.</p>
-                        </div>
-                        <div class="col-auto ms-auto">
-                            <div class="hero-kpis">
-                                <div class="kpi">
-                                <div class="n">4</div>
-                                <div class="l">Upcoming</div>
-                                </div>
-                                <div class="kpi">
-                                <div class="n">7</div>
-                                <div class="l">Attended</div>
-                                </div>
-                                <div class="kpi">
-                                <div class="n">11</div>
-                                <div class="l">Total<br>Bookings</div>
-                                </div>
-                                <div class="kpi">
-                                <div class="n">£330</div>
-                                <div class="l">Total Paid</div>
+				<!-- ── Hero Banner ── -->
+                <div class="hero mb-4">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dots"></div>
+                    <div class="hero-stripes"></div>
+                    <div class="hero-blob-purple"></div>
+                    <div class="hero-blob-crimson"></div>
+                    <div class="px-4 hero-content">
+                        <div class="row align-items-center hero-inner">
+                            <div class="col">
+                                <div class="sec-eyebrow">Courses · Workshops · Events</div>
+                                <h1>My <em>Bookings</em></h1>
+                                <p class="hero-sub">All your confirmed and paid bookings in one place. Your session link or venue address will appear directly in your booking confirmation 2 hours before each booking begins.</p>
+                            </div>
+                            <div class="col-auto">
+                                <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <div class="stat-value">4</div>
+                                        <div class="stat-label">Upcoming</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">7</div>
+                                        <div class="stat-label">Attended</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">11</div>
+                                        <div class="stat-label">Total<br>Bookings</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value stat-value-warn">£330</div>
+                                        <div class="stat-label">Total Paid</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <div class="hero-rule"></div>
                 </div>
                 <!-- Type legend -->
-                <div class="type-legend">
-                    <span class="legend-label">Booking types:</span>
-                    <span class="legend-chip course"><i class="fi fi-rr-book-alt"></i>Course</span>
-                    <span class="legend-chip workshop"><i class="fi fi-rr-tools"></i>Workshop</span>
-                    <span class="legend-chip event"><i class="fi fi-rr-star"></i>Event</span>
+                <div class="booking-type">
+                    <span class="type-label">Booking types:</span>
+                    <span class="type-chip event"><i class="fi fi-rr-calendar"></i>Event</span>
+                    <span class="type-chip workshop"><i class="fi fi-rr-tools"></i>Workshop</span>
+                    <span class="type-chip course"><i class="fi fi-rr-book-alt"></i>Course</span>
                 </div>
                 <!-- NEXT-UP ALERT -->
                 <div class="next-alert">
-                    <div class="nsa-top">
+                    <div class="next-top">
                         <span><span class="live-dot"></span> Your next booking starts soon — access details are now live</span>
                         <div class="countdown">Starts in: <span class="cd-unit" id="cdH">01</span>h <span class="cd-unit" id="cdM">47</span>m <span class="cd-unit" id="cdS">22</span>s</div>
                     </div>
-                    <div class="nsa-body">
+                    <div class="next-body">
                         <div class="fmt-icon fmt-icon--online">
                             <i class="fi fi-rr-wifi"></i>
                             <small>Online</small>
                         </div>
-                        <div class="nsa-info">
-                            <h3>Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis <span class="nsa-course-tag">COURSE</span></h3>
-                            <div class="nsa-meta">
-                                <div class="nsa-meta-item"><i class="fi fi-rr-calendar"></i><strong>Sunday, 1 March 2026</strong></div>
-                                <div class="nsa-meta-item"><i class="fi fi-rr-clock"></i><strong>14:00 – 17:00 GMT</strong></div>
-                                <div class="nsa-meta-item"><i class="fi fi-rr-user"></i>Prof. Amara Nwosu</div>
-                                <div class="nsa-meta-item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>RC-2026-0301-A</strong></div>
+                        <div class="next-info">
+                            <div class="bold-line">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis <span class="gen-badge course ms-2">COURSE</span></div>
+                            <div class="icon-text mb-2">
+                                <div class="item"><i class="fi fi-rr-calendar"></i><strong>Sunday, 1 March 2026</strong></div>
+                                <div class="item"><i class="fi fi-rr-clock"></i><strong>14:00 – 17:00 GMT</strong></div>
+                                <div class="item"><i class="fi fi-rr-user"></i>Prof. Amara Nwosu</div>
+                                <div class="item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>RC-2026-0301-A</strong></div>
                             </div>
                             <div class="link-reveal">
                                 <i class="fi fi-rr-video-camera"></i>
@@ -1561,12 +1161,12 @@
                                 <div class="lr-label">🔓 Meeting Link — Now Active</div>
                                 <a class="lr-url" href="#">https://meet.google.com/rc-qual-2026</a>
                                 </div>
-                                <button class="copy-btn">Copy Link</button>
+                                <button class="btn-rc-light-sm">Copy Link</button>
                             </div>
                         </div>
-                        <div class="nsa-actions">
-                            <button class="btn-primary-rc"><i class="fi fi-rr-video-camera"></i>Join Now</button>
-                            <button class="btn-ghost">Confirmation</button>
+                        <div class="next-actions">
+                            <button class="btn-rc btn-rc-primary"><i class="fi fi-rr-video-camera"></i>Join Now</button>
+                            <button class="btn-rc-light">Confirmation</button>
                         </div>
                     </div>
                 </div>
@@ -1581,28 +1181,28 @@
                                 <button class="tab">Upcoming <span class="cnt">4</span></button>
                                 <button class="tab">Past <span class="cnt">7</span></button>
                             </div>
-                            <div class="filter-row">
+                            <div class="filter-row toolbar">
                                 <select class="filter-select">
-                                <option>All Types</option>
-                                <option>Course</option>
-                                <option>Workshop</option>
-                                <option>Event</option>
+									<option>All Types</option>
+									<option>Course</option>
+									<option>Workshop</option>
+									<option>Event</option>
                                 </select>
                                 <select class="filter-select">
-                                <option>All Formats</option>
-                                <option>Online</option>
-                                <option>In-Person</option>
+									<option>All Formats</option>
+									<option>Online</option>
+									<option>In-Person</option>
                                 </select>
                                 <div class="search-wrap">
-                                <i class="fi fi-rr-search"></i>
-                                <input class="search-input" type="text" placeholder="Search bookings…">
+									<i class="fi fi-rr-search"></i>
+									<input class="search-input" type="text" placeholder="Search bookings…">
                                 </div>
                             </div>
                         </div>
                         <!-- BOOKING CARDS -->
                         <div class="booking-list">
                             <!-- 1 | COURSE · Online · Link LIVE -->
-                            <div class="bk-card">
+                            <div class="rc-card">
                                 <div class="p-3">
                                 <div class="row g-3 align-items-start">
                                     <div class="col-auto bk-date">
@@ -1615,9 +1215,9 @@
                                     </div>
                                     <div class="col card-info">
                                         <div class="bk-top-row">
-                                            <span class="type-tag course">Course</span>
-                                            <span class="status-tag confirmed">✓ Confirmed &amp; Paid</span>
-                                            <span class="ref-tag">RC-2026-0301-A</span>
+                                            <span class="gen-badge course">Course</span>
+                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
+                                            <span class="gen-bdg-bold">RC-2026-0301-A</span>
                                         </div>
                                         <div class="bk-title">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis</div>
                                         <div class="bk-host-row">
@@ -2068,8 +1668,187 @@
 @endsection
 
 @push('js')
-
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
+// Countdown
+function tick() {
+  let h = parseInt(document.getElementById('cdH').textContent);
+  let m = parseInt(document.getElementById('cdM').textContent);
+  let s = parseInt(document.getElementById('cdS').textContent);
+  s--; if (s < 0) { s = 59; m--; }
+  if (m < 0) { m = 59; h--; }
+  if (h < 0) { h = 0; m = 0; s = 0; }
+  document.getElementById('cdH').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent = String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent = String(s).padStart(2,'0');
+}
+setInterval(tick, 1000);
 
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Confirmation modal data
+const bookings = [
+  { ref: 'RC-2026-0301-A', title: 'Advanced Qualitative Research: Grounded Theory & Narrative Analysis', date: 'Sunday, 1 March 2026', time: '14:00 – 17:00 GMT', format: 'Online', amount: '£85.00', host: 'Prof. Amara Nwosu · Dept. of Social Science Research', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+  { ref: 'RC-2026-0308-B', title: 'Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals', date: 'Sunday, 8 March 2026', time: '10:00 – 13:30 GMT', format: 'In-Person', amount: '£65.00', host: 'Dr. Leon Marchetti · Centre for Academic Communication', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+  { ref: 'RC-2026-0314-C', title: 'Keynote Lecture Series: The Future of AI in Research — Ethics, Applications & Governance', date: 'Saturday, 14 March 2026', time: '18:00 – 20:00 GMT', format: 'Online', amount: '£25.00', host: "Prof. Sarah O'Brien · Research Café Annual Keynote Series", status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+  { ref: 'RC-2026-0322-D', title: "Systematic Review & Meta-Analysis: A Practitioner's Workshop", date: 'Sunday, 22 March 2026', time: '09:30 – 13:00 GMT', format: 'In-Person', amount: '£120.00', host: 'Dr. Rania Hassan · Evidence Synthesis Research Unit', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+  { ref: 'RC-2026-0329-E', title: 'Data Visualisation Bootcamp: From Raw Data to Compelling Research Narratives', date: 'Sunday, 29 March 2026', time: '15:00 – 18:00 GMT', format: 'Online', amount: '£55.00', host: 'Prof. James Thornton · Biomedical Data Science Institute', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+  { ref: 'RC-2026-0220-G', title: 'Research Ethics in the Digital Age: Annual Colloquium', date: 'Friday, 20 February 2026', time: '10:00 – 16:00 GMT', format: 'In-Person', amount: '£35.00', host: 'Research Café · Imperial College London, Great Hall', status: '✓ Attended', statusSub: 'This booking has been completed. Thank you for attending.' }
+];
+
+let currentRef = '';
+
+function openModal(index) {
+  const b = bookings[index];
+  currentRef = b.ref;
+  document.getElementById('confModalTitle').textContent = b.title;
+  document.getElementById('confRef').textContent = b.ref;
+  document.getElementById('confSession').textContent = b.title;
+  document.getElementById('confDate').textContent = b.date;
+  document.getElementById('confTime').textContent = b.time;
+  document.getElementById('confFormat').textContent = b.format;
+  document.getElementById('confAmount').textContent = b.amount;
+  document.getElementById('confHost').textContent = b.host;
+  document.getElementById('confStatus').innerHTML = b.status;
+  document.getElementById('confStatusSub').textContent = b.statusSub;
+
+  const bar = document.querySelector('.conf-status-bar');
+  if (b.status.includes('Attended')) {
+    bar.style.background = 'var(--surface-alt)';
+    bar.style.borderColor = 'var(--border)';
+    bar.querySelectorAll('.conf-status-text, .conf-status-sub, .conf-status-dot').forEach(el => { el.style.color = 'var(--text-muted)'; });
+    bar.querySelector('.conf-status-dot').style.background = 'var(--text-muted)';
+    bar.querySelector('.conf-status-dot').style.animation = 'none';
+  } else {
+    bar.style.background = 'var(--success-soft)';
+    bar.style.borderColor = 'var(--green-bdr)';
+    bar.querySelectorAll('.conf-status-text, .conf-status-sub').forEach(el => { el.style.color = 'var(--success)'; });
+    bar.querySelector('.conf-status-dot').style.background = 'var(--success)';
+    bar.querySelector('.conf-status-dot').style.animation = 'pulse 2s infinite';
+  }
+
+  const copyBtn = document.getElementById('confRefCopy');
+  copyBtn.textContent = 'Copy';
+  copyBtn.classList.remove('copied');
+
+  document.getElementById('confModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('confModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function copyRef() {
+  navigator.clipboard.writeText(currentRef).catch(() => {});
+  const btn = document.getElementById('confRefCopy');
+  btn.textContent = 'Copied!';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+}
+
+function resendEmail() {
+  const btn = event.currentTarget;
+  const orig = btn.innerHTML;
+  btn.textContent = 'Sent ✓';
+  btn.style.color = 'var(--success)';
+  btn.style.borderColor = 'var(--green-bdr)';
+  btn.style.background = 'var(--success-soft)';
+  setTimeout(() => { btn.innerHTML = orig; btn.style = ''; }, 2500);
+}
+
+function downloadPDF() {
+  const btn = event.currentTarget;
+  const orig = btn.innerHTML;
+  btn.textContent = 'Preparing…';
+  setTimeout(() => { btn.innerHTML = orig; }, 1800);
+}
+
+document.getElementById('confModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePass(); } });
+
+// Entry Pass
+const passes = [
+  null,
+  { ref: 'RC-2026-0308-B', type: 'Workshop', title: 'Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals', date: 'Sunday, 8 March 2026', time: '10:00 – 13:30 GMT', venue: 'Centre for Academic Communication, London', host: 'Dr. Leon Marchetti', status: 'active' },
+  null,
+  { ref: 'RC-2026-0322-D', type: 'Course', title: "Systematic Review & Meta-Analysis: A Practitioner's Workshop", date: 'Sunday, 22 March 2026', time: '09:30 – 13:00 GMT', venue: 'Evidence Synthesis Research Unit, London', host: 'Dr. Rania Hassan', status: 'active' },
+  null,
+  { ref: 'RC-2026-0220-G', type: 'Event', title: 'Research Ethics in the Digital Age: Annual Colloquium', date: 'Friday, 20 February 2026', time: '10:00 – 16:00 GMT', venue: 'Imperial College London, Great Hall', host: 'Research Café', status: 'attended' }
+];
+
+let currentQR = null;
+
+function openPass(index) {
+  const p = passes[index];
+  if (!p) return;
+
+  document.getElementById('passEventName').textContent = p.title;
+  document.getElementById('passDate').textContent = p.date;
+  document.getElementById('passTime').textContent = p.time;
+  document.getElementById('passVenue').textContent = p.venue;
+  document.getElementById('passHost').textContent = p.host;
+  document.getElementById('passRef').textContent = p.ref;
+  document.getElementById('passTypeBadge').textContent = 'In-Person ' + p.type;
+
+  const dot = document.getElementById('passDot');
+  const pill = document.getElementById('passValidPill');
+  const pillLabel = document.getElementById('passValidLabel');
+
+  if (p.status === 'attended') {
+    dot.style.background = '#94a3b8';
+    dot.style.animation = 'none';
+    pill.style.background = 'var(--surface-alt)';
+    pill.style.color = 'var(--text-muted)';
+    pill.style.borderColor = 'var(--border)';
+    pillLabel.textContent = 'Event Attended';
+  } else {
+    dot.style.background = '#4ade80';
+    dot.style.animation = 'pulse 1.8s infinite';
+    pill.style.background = 'var(--success-soft)';
+    pill.style.color = 'var(--success)';
+    pill.style.borderColor = 'var(--green-bdr)';
+    pillLabel.textContent = 'Valid for Entry';
+  }
+
+  const qrBox = document.getElementById('passQrBox');
+  qrBox.innerHTML = '';
+  const qrData = `RC-PASS|REF:${p.ref}|ATTENDEE:DEMO-STUDENT|MEM:26010001|${p.date}`;
+  try {
+    currentQR = new QRCode(qrBox, { text: qrData, width: 104, height: 104, colorDark: '#1e1b3a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  } catch(e) {
+    qrBox.innerHTML = '<div style="font-size:9px;color:var(--text-muted);text-align:center;padding:8px;">QR unavailable</div>';
+  }
+
+  document.getElementById('passModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePass() {
+  document.getElementById('passModal').classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { document.getElementById('passQrBox').innerHTML = ''; currentQR = null; }, 300);
+}
+
+function downloadPass() {
+  const btn = event.currentTarget;
+  const orig = btn.innerHTML;
+  btn.textContent = 'Preparing…';
+  setTimeout(() => { btn.innerHTML = orig; }, 1800);
+}
+
+document.getElementById('passModal').addEventListener('click', function(e) {
+  if (e.target === this) closePass();
+});
 </script>
 @endpush

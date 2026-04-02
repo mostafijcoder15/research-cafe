@@ -20,47 +20,6 @@
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.35; }
 }
-.hero .hero-stats {
-	display: flex;
-	gap: 12px;
-	flex-shrink: 0;
-}
-.hero .stat-card {
-	background: rgba(255, 255, 255, 0.78);
-	backdrop-filter: blur(10px);
-	border: 1px solid rgba(91, 91, 214, 0.15);
-	border-radius: 12px;
-	box-shadow: 0 2px 18px rgba(91, 91, 214, 0.08);
-	padding: 16px 20px;
-	min-width: 110px;
-	text-align: center;
-}
-.hero .stat-value {
-	font-size: 26px;
-	font-weight: 800;
-	color: #1e1b3a;
-	line-height: 1;
-}
-.hero .stat-value-warn {
-	color: #c97a10;
-}
-.hero .stat-label {
-	font-size: 10px;
-	font-weight: 700;
-	color: #6b689a;
-	text-transform: uppercase;
-	letter-spacing: 0.8px;
-	margin-top: 5px;
-}
-.hero .stat-delta {
-	font-size: 11px;
-	font-weight: 600;
-	color: #2e9e61;
-	margin-top: 3px;
-}
-.hero .stat-delta-warn {
-	color: #c97a10;
-}
 
 /* ============================================================
    QUICK ACTION BUTTONS
