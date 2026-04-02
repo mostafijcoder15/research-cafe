@@ -116,6 +116,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEventAdmin'])
                 ->name('admin.edit-event');
 
+        Route::get('event/edit-new/{id}',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEventAdminNew'])
+                ->name('admin.edit-event-new');
+
         Route::get('/search-member/{search_terms}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'searchMember']);
 

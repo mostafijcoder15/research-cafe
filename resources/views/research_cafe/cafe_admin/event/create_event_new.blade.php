@@ -1710,7 +1710,10 @@ textarea {
                 </div>
                 <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}"  class="content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                    <input type="hidden" name="create_type" value="event" /> <!--1 = event-->
+                    <input type="hidden" name="create_type" value="event"/> 
+                    <input type="hidden" id="btn_action_type" name="action_type">
+                    <input type="hidden" id="current_step" name="current_step" value="1">
+                    <input type="hidden" name="content_id" id="content_id" value="">   
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
                     ══════════════════════════════════════ -->
@@ -1957,7 +1960,7 @@ textarea {
                                 <div class="row g-3">
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Level</label>
-                                        <select class="form-control">
+                                        <select class="form-control" name="level">
                                             <option selected disabled>Select one</option>
                                             <option value="beginner">Beginner</option>
                                             <option value="intermediate">Intermediate</option>
@@ -1967,7 +1970,7 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control">
+                                        <select class="form-control" name="audience">
                                             <option selected disabled>Select audience</option>
                                             <option value="Members Only">Members Only</option>
                                             <option value="Public">Public</option>
@@ -1976,7 +1979,7 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
-                                        <select class="form-control">
+                                        <select class="form-control" name="audience_country">
                                             <option selected disabled>All Countries</option>
                                             <option value="1">Bangladesh</option>
                                             <option value="2">United Kingdom</option>
@@ -1994,7 +1997,8 @@ textarea {
                                         <label class="form-label">Language</label>
                                         <div class="tag-input-wrap" id="p1-lang">
                                             {{-- <div class="tag">English <span class="tag-x" onclick="this.closest('.tag').remove()">×</span></div> --}}
-                                            <input name="language" class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTag(event,'p1-lang')"/>
+                                            <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')"/>
+                                            <div id="language-hidden"></div>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
@@ -2091,7 +2095,7 @@ textarea {
                                 <div class="row g-3">
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Event Category</label>
-                                        <select class="form-control">
+                                        <select class="form-control" name="event_category">
                                             <option selected disabled>Select category</option>
                                             <option value="Event">Event</option>
                                             <option value="Conference">Conference</option>
@@ -2104,7 +2108,7 @@ textarea {
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Featured Event</label>
                                         <div class="check-group">
-                                            <label class="check-item"><input type="checkbox" name="featured_event"/><span class="check-box"></span> Yes — promote on homepage</label>
+                                            <label class="check-item"><input type="checkbox" name="featured_status"/><span class="check-box"></span> Yes — promote on homepage</label>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-12">
@@ -2118,8 +2122,8 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <button class="btn-rc btn-rc-cancel">Cancel</button>
-                                <button class="btn-rc btn-outline">Save as Draft</button>
+                                <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
                                 <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
                                     Continue to Speakers &amp; Content
                                     <i class="fi fi-rr-arrow-right d-flex"></i>
@@ -2278,7 +2282,7 @@ textarea {
                             </div>
                             <div class="action-bar">
                                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                                <button class="btn-rc btn-outline">Save as Draft</button>
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
                                 <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(3)">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
                             </div>
                         </div>
@@ -2620,8 +2624,8 @@ textarea {
                                     <div class="review-action-bar">
                                         <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                                         <div class="d-flex gap-3">
-                                            <button class="btn-rc btn-outline">Save as Draft</button>
-                                            <button class="btn-rc btn-rc-primary" onclick="document.getElementById('pub-modal').classList.add('active')">
+                                            <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
+                                            <button class="btn-rc btn-rc-primary" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
                                             <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
                                             </button>
                                         </div>
@@ -2635,10 +2639,10 @@ textarea {
                                     <div class="publish-panel">
                                         <div class="publish-panel-title">Ready to go live?</div>
                                         <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
-                                        <button class="btn btn-white w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.add('active')">
+                                        <button class="btn btn-white w-100 justify-content-center" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
                                         <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
                                         </button>
-                                        <button class="btn-ghost-white w-100">Save as Draft</button>
+                                        <button class="btn-ghost-white w-100" name="action" value="draft">Save as Draft</button>
                                     </div>
                                     <!-- Completion -->
                                     <div class="sidebar-panel">
@@ -2750,27 +2754,17 @@ textarea {
     function goToPage(n) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById('page' + n).classList.add('active');
+        $('#current_step').val(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (n === 3) animateRing();
     }
 
-    /* ─── Progress ring ─── */
-    function animateRing() {
-    const ring = document.getElementById('prog-ring');
-    if (!ring) return;
-    const c = 2 * Math.PI * 35;
-    ring.style.strokeDasharray  = c;
-    ring.style.strokeDashoffset = c;
-    requestAnimationFrame(() => {
-        ring.style.transition      = 'stroke-dashoffset 1.2s ease';
-        ring.style.strokeDashoffset = c * 0.10;
-    });
-    }
+     
 
     /* ─── Close modal on backdrop click ─── */
     document.addEventListener('click', e => {
-    const modal = document.getElementById('pub-modal');
-    if (modal && e.target === modal) modal.classList.remove('active');
+        const modal = document.getElementById('pub-modal');
+        if (modal && e.target === modal) modal.classList.remove('active');
     });
 
     /* ─── Breakdown duration banner ─── */
@@ -2866,18 +2860,18 @@ textarea {
 
     /* ─── Banner preview ─── */
     function previewBanner(input) {
-    if (!input.files?.[0]) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        document.getElementById('banner-placeholder').style.display = 'none';
-        const img = document.getElementById('banner-preview');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        const zone = document.getElementById('banner-zone');
-        zone.style.padding = '0';
-        zone.style.border  = 'none';
-    };
-    reader.readAsDataURL(input.files[0]);
+        if (!input.files?.[0]) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            document.getElementById('banner-placeholder').style.display = 'none';
+            const img = document.getElementById('banner-preview');
+            img.src = e.target.result;
+            img.style.display = 'block';
+            const zone = document.getElementById('banner-zone');
+            zone.style.padding = '0';
+            zone.style.border  = 'none';
+        };
+        reader.readAsDataURL(input.files[0]);
     }
 
     /* ─── Summary word count ─── */
@@ -2906,6 +2900,52 @@ textarea {
     //     wrap.insertBefore(tag, input);
     //     input.value = '';
     // }
+
+    function addTagLanguage(e, wrapId) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            let input = e.target;
+            let value = input.value.trim();
+
+            if (value === '') return;
+
+            // Create tag
+            let tag = document.createElement('span');
+            tag.className = 'tag';
+
+            // Tag content + remove button
+            tag.innerHTML = value +
+                ' <span class="tag-x" onclick="removeTagLanguage(this)">×</span>';
+
+            document.getElementById(wrapId).insertBefore(tag, input);
+
+            // Hidden input
+            let hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'languages[]';
+            hidden.value = value;
+
+            // link hidden input with tag
+            tag.setAttribute('data-value', value);
+            tag.hiddenInput = hidden;
+
+            document.getElementById('language-hidden').appendChild(hidden);
+
+            input.value = '';
+        }
+    }
+
+    function removeTagLanguage(el) {
+        let tag = el.closest('.tag');
+
+        // remove hidden input also
+        if (tag.hiddenInput) {
+            tag.hiddenInput.remove();
+        }
+
+        tag.remove();
+    }
 
     function addTags(e, wrapId) {
         if (e.key === 'Enter') {
@@ -3255,12 +3295,22 @@ textarea {
             initTypeahead('member');
         });
 
+        
+        let contentId = null;
         $('.content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
-            ajax_form(self, function(self){
-               //window.location.reload();
-               //window.location.replace(res.data.redirect_url);
+            let action = document.activeElement.value; // clicked button 
+            console.log(action);
+            $('#btn_action_type').val(action); 
+            $('#current_step').val();
+            ajax_form(self, function(form, res){ 
+                contentId = res.content_id; 
+                console.log(contentId); 
+                $('#content_id').val(contentId);  
+                //$(".configure_btn").addClass('disable_btn');
+                const baseUrl = window.location.origin;
+                window.location.href = `${baseUrl}/cafe/admin/event/edit-new/${contentId}`;
             });
         });
 

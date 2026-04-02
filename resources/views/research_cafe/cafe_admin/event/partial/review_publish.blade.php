@@ -1,0 +1,527 @@
+<div class="page-container">
+    <div class="form-topbar">
+        <div class="form-topbar-left">
+            <div class="form-topbar-icon">
+            <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
+            </div>
+            <div>
+            <div class="form-topbar-title">Create Event</div>
+            <div class="form-topbar-sub">Step 4 of 4 — Review &amp; Publish</div>
+            </div>
+        </div>
+        <div class="step-trail">
+            <div class="step-node done">
+            <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
+            <div class="step-node-label">
+                <div class="step-node-name">Speakers &amp; Content</div>
+                <div class="step-node-status">Completed</div>
+            </div>
+            </div>
+            <div class="step-node active">
+            <div class="step-bubble">4</div>
+            <div class="step-node-label">
+                <div class="step-node-name">Review &amp; Publish</div>
+                <div class="step-node-status">In progress</div>
+            </div>
+            </div>
+        </div>
+    </div>
+    <!-- Almost ready notice -->
+    <div class="almost-ready-notice" id="almost-ready-notice">
+        <div class="almost-ready-stripe">
+            <i class="fi fi-rr-info d-flex" style="font-size:22px;color:#c0392b;"></i>
+        </div>
+        <div class="almost-ready-body">
+            <div>
+            <div class="almost-ready-title">{{ $editEvent->title }}</div>
+            <div class="almost-ready-desc">{!! $editEvent->description !!} You can publish now or go back to complete it.</div>
+            </div>
+            <button class="btn-pill-accent" onclick="goToPage(2)">
+            <i class="fi fi-rr-arrow-left d-flex"></i>
+            Complete Session Breakdown
+            </button>
+        </div>
+        <div class="almost-ready-dismiss">
+            <button class="btn-dismiss" onclick="document.getElementById('almost-ready-notice').style.display='none'">
+            <i class="fi fi-rr-cross d-flex"></i>
+            </button>
+        </div>
+    </div>
+    <div class="row g-4 align-items-start">
+        <!-- LEFT COLUMN -->
+        <div class="col-lg-8">
+            <!-- Basic Information -->
+            <div class="rc-card pb mb-3">
+                <div class="card-header-rc">
+                    <div class="card-icon">
+                        <i class="fi fi-rr-user"></i>
+                    </div>
+                    <span class="card-title-rc">Basic Information</span>
+                    <div class="card-header-right">
+                        <button class="btn-edit" onclick="goToPage(1)">
+                            <i class="fi fi-rr-pencil"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                {{-- <div class="review-section-header">
+                    <div class="review-section-title"><i class="fi fi-rr-info d-flex"></i>Basic Information</div>
+                    <button class="btn-pill-primary" onclick="goToPage(1)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
+                </div> --}}
+                <div class="review-banner-placeholder">
+                    <i class="fi fi-rr-picture d-flex"></i>
+                    <span class="text-muted-sm">Event Banner</span>
+                </div>
+                <div class="fw-bold fs-5 mb-2">The Future of AI in Enterprise: Strategies for 2025</div>
+                <div class="text-muted-sm lh-base mb-3">An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of AI in modern business.</div>
+                <div class="review-divider"></div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                        <div class="review-meta-key">Category</div>
+                        <div class="review-meta-val">{{ $editEvent->event_category }}</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="review-meta-key">Level</div>
+                         @php
+                           $level =[
+                                'beginner'=>'Beginner',
+                                'intermediate'=>'Intermediate',
+                                'advanced'=>'Advanced',
+                                'all_levels'=>'All Levels'
+                            ]; 
+                         @endphp
+                        <div class="review-meta-val">{{ $level[$editEvent->level] ?? $editEvent->level }}</div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="review-meta-key">Admission</div>
+                        <div class="gen-badge green">
+                            {{ $editEvent->admission_type == 'paid' ? 'Paid' : 'Free' }}
+                        </div>
+                    </div>
+                   
+                    <div class="col-md-3">
+                        <div class="review-meta-key">Featured</div>
+                        <div class="gen-badge green">
+                            {{ $editEvent->featured_status == 1 ? 'Yes' : 'No' }}
+                        </div>
+                    </div>
+                </div>
+                
+                @if($editEvent->tags && $editEvent->tags->count())
+                    <div class="review-divider"></div>
+                    <div class="review-meta-key mb-2">Tags</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach($editEvent->tags as $tg)
+                            <span class="gen-badge">{{ $tg->tag }}</span>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+            <!-- Session Details -->
+            <div class="rc-card pb mb-3">
+                <div class="card-header-rc">
+                    <div class="card-icon">
+                        <i class="fi fi-rr-calendar"></i>
+                    </div>
+                    <span class="card-title-rc">Session Details</span>
+                    <div class="card-header-right">
+                        <button class="btn-edit" onclick="goToPage(1)">
+                            <i class="fi fi-rr-pencil"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    @php 
+                        $isOnline = $editEvent->session_format == 'online';
+                        $isInPerson = $editEvent->session_format == 'in_person'; 
+                    @endphp 
+                    <div class="col-md-3">
+                        <div class="review-meta-key">Format</div>
+                        <span class="fmt-badge fmt-online">
+                            @if($isOnline)
+                                <i class="fi fi-rr-live-alt"></i>
+                            @else
+                                <i class="fi fi-rr-marker"></i>
+                            @endif
+                            {{ $isOnline ? 'Online' : 'In Person' }}
+                        </span>
+                    </div>
+                    <div class="col-md-9">
+                        @if(isset($editEvent->venue_session_link) && $editEvent->venue_session_link != '')
+                            <div class="review-meta-key">Session Link</div>
+                            <div class="review-meta-val-link">{{ $editEvent->venue_session_link }}</div>
+                        @endif
+                    </div>
+                </div>
+                <div class="review-divider"></div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-3">
+                        <div class="review-meta-key">Start Date</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->start_date ? date('d M Y', strtotime($editEvent->start_date)) : ''}}</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="review-meta-key">Start Time</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('H:i A') : '' }}</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="review-meta-key">End Date</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->end_date ? date('d M Y', strtotime($editEvent->end_date)) : ''}}</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="review-meta-key">End Time</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('H:i A') : '' }}</div>
+                    </div>
+                </div>
+                <div class="review-divider"></div>
+                <div class="row g-3 mb-3">
+                    @if(isset($editEvent->registration_deadline) && $editEvent->registration_deadline != '') 
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Reg. Deadline</div>
+                            <div class="review-meta-val-lg">{{ date('d M Y', strtotime($editEvent->registration_deadline))  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('H:i A') }}</div>
+                        </div>
+                    @endif
+                    @if(isset($editEvent->timezone) && $editEvent->timezone != '')
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Timezone</div>
+                            <div class="review-meta-val-lg">{{ $editEvent->timezone }}</div>
+                        </div>
+                    @endif
+                    @if($editEvent->languages && $editEvent->languages->count() > 0)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Language</div>
+                            <div class="d-flex gap-2 mt-1">
+                                @foreach($editEvent->languages as $lng)
+                                    <span class="gen-badge">{{ $lng->language}}</span> 
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                </div>
+                <div class="review-divider"></div>
+                <div class="row g-3">
+                    @if($editEvent->audience)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Audience</div>
+                            <div class="review-meta-val">{{ $editEvent->audience }}</div>
+                        </div>
+                    @endif
+                    @php
+                        $countries = [
+                            1 => 'Bangladesh',
+                            2 => 'United Kingdom',
+                            3 => 'Finland',
+                            4 => 'Spain',
+                            5 => 'Germany',
+                            6 => 'Switzerland',
+                            7 => 'India',
+                            8 => 'United States',
+                        ];
+                    @endphp
+
+                    @if($editEvent->audience_country)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Country</div>
+                            <div class="review-meta-val">
+                                {{ $countries[$editEvent->audience_country] ?? '—' }}
+                            </div>
+                        </div>
+                    @endif
+                    @if($editEvent->capacity && $editEvent->max_reservation > 0)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Capacity</div>
+                            <div class="review-meta-val">{{$editEvent->capacity}} participants · {{ $editEvent->max_reservation }} limit</div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+            <!-- Host & Certificates -->
+            @if(!empty($editEvent->host_member_id) || !empty($editEvent->host_company_id) )
+                <div class="rc-card pb mb-3">
+                    <div class="card-header-rc">
+                        <div class="card-icon">
+                            <i class="fi fi-rr-user"></i>
+                        </div>
+                        <span class="card-title-rc">Host &amp; Certificates</span>
+                        <div class="card-header-right">
+                            <button class="btn-edit" onclick="goToPage(1)">
+                                <i class="fi fi-rr-pencil"></i> Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Host Type</div>
+                            <div class="review-meta-val">{{ $editEvent->host_type == 'member' ? 'Member' : 'Company' }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Managed By</div>
+                            <div class="review-meta-val">
+                                 @if(!empty($editEvent->host_member_id))
+                                    {{ $editEvent->hostMember->first_name ?? '' }} {{ $editEvent->hostMember->last_name ?? '' }}
+                                @elseif(!empty($editEvent->host_company_id))
+                                    {{ $editEvent->hostCompany->name ?? '' }}
+                                @endif
+                            </div>
+                        </div>
+                        @php
+                            $isCompletion = $editEvent->certificate_completion;
+                            $isParticipation = $editEvent->certificate_participation;
+                        @endphp
+                        @if(!empty($isCompletion))
+                            <div class="col-md-3">
+                                <div class="review-meta-key">Cert. Completion</div>
+                                <span class="gen-badge green">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</span>
+                            </div>
+                        @endif
+                        @if(!empty($isParticipation)) 
+                            <div class="col-md-3">
+                                <div class="review-meta-key">Cert. Participation</div>
+                                <span class="gen-badge green">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @endif
+            <!-- What You'll Learn + Skills + Requirements -->
+            <div class="rc-card pb mb-3">
+                <div class="card-header-rc">
+                    <div class="card-icon">
+                        <i class="fi fi-rr-graduation-cap"></i>
+                    </div>
+                    <span class="card-title-rc">What You'll Learn</span>
+                    <div class="card-header-right">
+                        <button class="btn-edit" onclick="goToPage(2)">
+                            <i class="fi fi-rr-pencil"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                @if($editEvent->learnings && count($editEvent->learnings) > 0)
+                    <div class="d-flex flex-column gap-3 mb-3">
+                        @foreach($editEvent->learnings as $lgn)
+                            <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>
+                                {{ $lgn->learning }}
+                            </div>
+                        @endforeach 
+                    </div>
+                @endif
+                @if($editEvent->skills && count($editEvent->skills) > 0)
+                    <div class="review-divider"></div>
+                    <div class="review-meta-key mb-2">Skills You'll Gain</div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        @foreach($editEvent->skills as $skl)
+                            <span class="gen-badge">{{ $skl->skill }}</span>
+                        @endforeach
+                    </div>
+                @endif
+                @if($editEvent->requirements && count($editEvent->requirements) > 0)
+                    <div class="review-divider"></div>
+                    <div class="review-meta-key mb-2">Requirements</div>
+                    <div class="d-flex flex-column gap-2">
+                        @foreach($editEvent->requirements as $rk)
+                            <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>
+                                {{ $rk->requirement }}
+                            </div> 
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+            <!-- Session Breakdown -->
+            @if($editEvent->sessions && count($editEvent->sessions) > 0)
+                <div class="rc-card pb mb-3">
+                    <div class="card-header-rc">
+                        <div class="card-icon">
+                            <i class="fi fi-rr-clock"></i>
+                        </div>
+                        <span class="card-title-rc">Session Breakdown</span>
+                        <div class="card-header-right">
+                            <button type="button" class="btn-edit" onclick="goToPage(2)">
+                                <i class="fi fi-rr-pencil"></i> Edit
+                            </button>
+                        </div>
+                    </div>
+                    @foreach($editEvent->sessions as $sns)
+                        <div class="review-agenda-item">
+                            <div class="gen-bdg-bold"> {{ \Carbon\Carbon::parse($sns->session_time )->format('H:i A') }}</div>
+                            <div>
+                                <div class="review-agenda-title">{{ $sns->session}}</div>
+                                <div class="review-agenda-desc">{{ $sns->description }}</div>
+                            </div>
+                        </div>
+                    @endforeach
+                    {{-- <div class="review-agenda-item">
+                        <div class="gen-bdg-bold">09:30–11:00</div>
+                        <div>
+                            <div class="review-agenda-title">Panel: AI Adoption Journeys</div>
+                            <div class="review-agenda-desc">Three enterprise leaders share their first-hand deployment experiences.</div>
+                        </div>
+                    </div>
+                    <div class="review-agenda-item">
+                        <div class="gen-bdg-bold">11:15–13:00</div>
+                        <div>
+                            <div class="review-agenda-title">Workshop: Building Your AI Roadmap</div>
+                            <div class="review-agenda-desc">Hands-on group exercise with facilitated breakout rooms.</div>
+                        </div>
+                    </div>
+                    <div class="review-agenda-item">
+                        <div class="gen-bdg-bold">14:00–17:00</div>
+                        <div>
+                            <div class="review-agenda-title">Deep-Dive Tracks + Q&amp;A + Closing</div>
+                            <div class="review-agenda-desc">Parallel sessions on Data Governance, MLOps, and Responsible AI.</div>
+                        </div>
+                    </div> --}}
+                </div>
+             @endif
+            <!-- Speakers -->
+            @if($editEvent->speakers && count($editEvent->speakers) > 0)
+                <div class="rc-card pb mb-3">
+                    <div class="card-header-rc">
+                        <div class="card-icon">
+                            <i class="fi fi-rr-users"></i>
+                        </div>
+                        <span class="card-title-rc">Session Speakers</span>
+                        <div class="card-header-right">
+                            <button type="button" class="btn-edit" onclick="goToPage(2)">
+                                <i class="fi fi-rr-pencil"></i> Edit
+                            </button>
+                        </div>
+                    </div>
+                    @foreach($editEvent->speakers as $spk)
+                        <div class="review-speaker-row">
+                            <div class="speaker-avatar-initials">
+                                <i class="fi fi-rr-user"></i>
+                                {{-- <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina"> --}}
+                            </div>
+                            <div>
+                                <div class="review-speaker-name">{{ $spk->name}}</div>
+                                <div class="review-speaker-role">{{ $spk->designation }} · {{ $spk->university}}</div>
+                                <div class="review-speaker-role">{{ $spk->social_link }}</div>
+                                {{-- <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span>
+                                    <span class="gen-badge">Twitter</span>
+                                </div> --}}
+                            </div>
+                        </div>
+                    @endforeach
+                    {{-- <div class="review-speaker-row">
+                        <div class="speaker-avatar-initials">
+                            <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Australia">
+                        </div>
+                        <div>
+                            <div class="review-speaker-name">Marcus Reynolds</div>
+                            <div class="review-speaker-role">VP Engineering · Nexora Inc.</div>
+                            <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span></div>
+                        </div>
+                    </div>
+                    <div class="review-speaker-row">
+                        <div class="speaker-avatar-initials">
+                            <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Azerbaijan">
+                        </div>
+                        <div>
+                            <div class="review-speaker-name">Shreya Patel</div>
+                            <div class="review-speaker-role">Research Lead · DeepMind</div>
+                            <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span></div>
+                        </div>
+                    </div> --}}
+                </div>
+            @endif
+            <div class="review-action-bar">
+                <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
+                <div class="d-flex gap-3">
+                    <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
+                    <button class="btn-rc btn-rc-primary" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
+                    <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- /col-lg-8 -->
+        <!-- SIDEBAR -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top:24px;">
+            <!-- Publish panel -->
+            <div class="publish-panel">
+                <div class="publish-panel-title">Ready to go live?</div>
+                <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
+                <button class="btn btn-white w-100 justify-content-center" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
+                <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
+                </button>
+                <button class="btn-ghost-white w-100" name="action" value="draft">Save as Draft</button>
+            </div>
+            <!-- Completion -->
+            <div class="sidebar-panel">
+                <div class="sidebar-panel-title">Completion Status</div>
+                <div class="d-flex flex-column align-items-center mb-3 gap-2">
+                    <div class="completion-ring">
+                        <svg width="80" height="80" viewBox="0 0 80 80">
+                        <circle cx="40" cy="40" r="35" fill="none" stroke="var(--border)" stroke-width="6"/>
+                        <circle id="prog-ring" cx="40" cy="40" r="35" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="219.9"/>
+                        </svg>
+                        <div class="completion-ring-inner">
+                        <span class="completion-pct">90%</span>
+                        <span class="completion-label">complete</span>
+                        </div>
+                    </div>
+                    <span class="completion-count">9 of 10 sections filled</span>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Title &amp; Summary
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Description
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Date &amp; Time
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Session Format
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Host Information
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Audience &amp; Access
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Learning Outcomes
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Speakers Added
+                    </div>
+                    <div class="completion-item">
+                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                        Banner Uploaded
+                    </div>
+                    <div class="completion-item text-warning">
+                        <div class="completion-icon completion-icon-warn"><i class="fi fi-rr-info d-flex"></i></div>
+                        Session Breakdown
+                    </div>
+                </div>
+            </div>
+            <!-- Snapshot -->
+            <div class="sidebar-panel">
+                <div class="sidebar-panel-title">Event Snapshot</div>
+                <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">15 Aug 2025</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Duration</span><span class="snapshot-val">8 hours</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Format</span><span class="snapshot-val snapshot-val-primary">Online</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Admission</span><span class="snapshot-val snapshot-val-success">Free</span></div>
+                <div class="review-divider"></div>
+                <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">500</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">400</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">3</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Certificates</span><span class="snapshot-val snapshot-val-success">Both</span></div>
+                <div class="review-divider"></div>
+                <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">10 Aug 2025</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Timezone</span><span class="snapshot-val">IST</span></div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
