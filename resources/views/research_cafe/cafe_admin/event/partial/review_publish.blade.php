@@ -33,16 +33,16 @@
         </div>
         <div class="almost-ready-body">
             <div>
-            <div class="almost-ready-title">{{ $editEvent->title }}</div>
-            <div class="almost-ready-desc">{!! $editEvent->description !!} You can publish now or go back to complete it.</div>
+            <div class="almost-ready-title">Almost ready to publish!</div>
+            <div class="almost-ready-desc">Session Breakdown is optional but helps attendees know what to expect. You can publish now or go back to complete it.</div>
             </div>
-            <button class="btn-pill-accent" onclick="goToPage(2)">
+            <button type="button" class="btn-pill-accent" onclick="goToPage(2)">
             <i class="fi fi-rr-arrow-left d-flex"></i>
             Complete Session Breakdown
             </button>
         </div>
         <div class="almost-ready-dismiss">
-            <button class="btn-dismiss" onclick="document.getElementById('almost-ready-notice').style.display='none'">
+            <button type="button" class="btn-dismiss" onclick="document.getElementById('almost-ready-notice').style.display='none'">
             <i class="fi fi-rr-cross d-flex"></i>
             </button>
         </div>
@@ -68,11 +68,14 @@
                     <button class="btn-pill-primary" onclick="goToPage(1)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
                 </div> --}}
                 <div class="review-banner-placeholder">
-                    <i class="fi fi-rr-picture d-flex"></i>
-                    <span class="text-muted-sm">Event Banner</span>
+                    <img src="{{ $editEvent->banner ? tmp_aws_media($editEvent->banner) : asset('/web/images/1200360.png') }}"
+                        class="img-fluid rounded"
+                        alt="">
+                    {{-- <i class="fi fi-rr-picture d-flex"></i>
+                    <span class="text-muted-sm">Event Banner</span> --}}
                 </div>
-                <div class="fw-bold fs-5 mb-2">The Future of AI in Enterprise: Strategies for 2025</div>
-                <div class="text-muted-sm lh-base mb-3">An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of AI in modern business.</div>
+                <div class="fw-bold fs-5 mb-2">{{ $editEvent->title }}</div>
+                <div class="text-muted-sm lh-base mb-3">{{ $editEvent->summary }}</div>
                 <div class="review-divider"></div>
                 <div class="row g-3 mb-3">
                     <div class="col-md-3">

@@ -1117,7 +1117,7 @@ textarea {
 ═══════════════════════════════════════ */
 .review-banner-placeholder {
 	width: 100%;
-	aspect-ratio: 16 / 7;
+	aspect-ratio: 16 / 4;
 	border-radius: var(--radius-sm);
 	background: linear-gradient(135deg, #e8e8f8, #d4d4f5, #c8c8f0);
 	display: flex;
@@ -1637,7 +1637,7 @@ textarea {
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">
-                                        <span class="stat-value">4</span>
+                                        <span class="stat-value">3</span>
                                         <span class="stat-label">Steps Total</span>
                                     </div>
                                     <div class="stat-item">
@@ -1724,20 +1724,20 @@ textarea {
                                     <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
                                     </div>
                                     <div>
-                                    <div class="form-topbar-title">Create Event</div>
+                                    <div class="form-topbar-title">Edit Event</div>
                                     <div class="form-topbar-sub">Step 2 of 4 — Session Details</div>
                                     </div>
                                 </div>
                                 <div class="step-trail">
                                     <div class="step-node done">
-                                    <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
+                                    <div class="step-bubble"><i class="fi  d-flex {{ $completion['basic_info'] ? 'fi-rr-check' : 'fi-rr-cross' }}"></i></div>
                                     <div class="step-node-label">
                                         <div class="step-node-name">Basic Info</div>
-                                        <div class="step-node-status">Completed</div>
+                                        <div class="step-node-status">{{ $completion['basic_info'] ? 'Completed' : 'In progress' }}</div>
                                     </div>
                                     </div>
                                     <div class="step-node active">
-                                    <div class="step-bubble">2</div>
+                                    <div class="step-bubble">1</div>
                                     <div class="step-node-label">
                                         <div class="step-node-name">Session Details</div>
                                         <div class="step-node-status">In progress</div>
@@ -2335,7 +2335,7 @@ textarea {
                         <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--success);"></i></div>
                         <div class="pub-modal-title">Event Published!</div>
                         <div class="pub-modal-desc">Your event <strong>"The Future of AI in Enterprise"</strong> is now live and visible to your selected audience.</div>
-                        <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
+                        <button type="button" class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
                         View Event →
                         </button>
                     </div>

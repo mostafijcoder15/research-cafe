@@ -2123,11 +2123,11 @@ textarea {
                             </div>
                             <div class="action-bar">
                                 <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
-                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
-                                <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button>
+                                {{-- <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
                                     Continue to Speakers &amp; Content
                                     <i class="fi fi-rr-arrow-right d-flex"></i>
-                                </button>
+                                </button> --}}
                             </div>
                         </div>
                     </div>

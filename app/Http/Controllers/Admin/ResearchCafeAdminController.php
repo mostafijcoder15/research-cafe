@@ -243,6 +243,7 @@ class ResearchCafeAdminController extends Controller
             ->get(); 
 
         $completion = [
+            'basic_info'         => !empty($editEvent->title) && !empty($editEvent->description) && !empty($editEvent->summary),
             'title_summary'      => !empty($editEvent->title) && !empty($editEvent->summary),
             'description'        => !empty($editEvent->description),
             'date_time'          => !empty($editEvent->start_date) && !empty($editEvent->end_date),
@@ -252,7 +253,7 @@ class ResearchCafeAdminController extends Controller
             'learning_outcomes'  => $editEvent->learnings()->count() > 0,
             'speakers'           => $editEvent->speakers()->count() > 0,
             'banner'             => !empty($editEvent->banner),
-            'session_breakdown'  => $editEvent->sessions()->count() > 0,
+            'session_breakdown'  => $editEvent->sessions()->count() > 0, 
         ];
 
         // count completed
