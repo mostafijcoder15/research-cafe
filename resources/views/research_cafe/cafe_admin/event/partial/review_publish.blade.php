@@ -5,8 +5,8 @@
             <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
             </div>
             <div>
-            <div class="form-topbar-title">Create Event</div>
-            <div class="form-topbar-sub">Step 4 of 4 — Review &amp; Publish</div>
+            <div class="form-topbar-title">Rreview Event</div>
+            <div class="form-topbar-sub">Step 3 of 3 — Review &amp; Publish</div>
             </div>
         </div>
         <div class="step-trail">
@@ -14,14 +14,14 @@
             <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
             <div class="step-node-label">
                 <div class="step-node-name">Speakers &amp; Content</div>
-                <div class="step-node-status">Completed</div>
+                <div class="step-node-status">{{ $completion['speakers'] ? 'Completed' : 'In progress' }}</div>
             </div>
             </div>
             <div class="step-node active">
-            <div class="step-bubble">4</div>
+            <div class="step-bubble">3</div>
             <div class="step-node-label">
                 <div class="step-node-name">Review &amp; Publish</div>
-                <div class="step-node-status">In progress</div>
+                <div class="step-node-status">{{ $completion['review_pulished'] ? 'Completed' : 'In progress' }}</div>
             </div>
             </div>
         </div>
@@ -511,18 +511,61 @@
             <!-- Snapshot -->
             <div class="sidebar-panel">
                 <div class="sidebar-panel-title">Event Snapshot</div>
-                <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">15 Aug 2025</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Duration</span><span class="snapshot-val">8 hours</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Format</span><span class="snapshot-val snapshot-val-primary">Online</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Admission</span><span class="snapshot-val snapshot-val-success">Free</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">{{ $editEvent->start_date ?  date('d M Y', strtotime($editEvent->start_date)) : ''}}</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Duration</span>
+                    @php
+                        $start = \Carbon\Carbon::parse($editEvent->start_date.' '.$editEvent->start_time);
+                        $end = \Carbon\Carbon::parse($editEvent->end_date.' '.$editEvent->end_time);
+                        $now = \Carbon\Carbon::now(); 
+                        $isEnded = $now->greaterThan($end);
+                    @endphp
+                    @if($isEnded)
+                        <span class="snapshot-val">Event ended</span> 
+                    @else
+                        @php
+                            $totalMinutes = $start->diffInMinutes($end);
+                            $hours = intdiv($totalMinutes, 60);
+                            $minutes = $totalMinutes % 60; 
+                        @endphp
+                        <span class="snapshot-va">
+                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
+                        </span>
+                    @endif 
+                </div>
+                <div class="snapshot-row"><span class="snapshot-label">Format</span>
+                    @php 
+                        $isOnline = $editEvent->session_format == 'online';
+                        $isInPerson = $editEvent->session_format == 'in_person'; 
+                    @endphp 
+                    <span class="snapshot-val snapshot-val-primary">{{ $isOnline ? 'Online' : 'In Person' }}</span>
+                </div>
+                <div class="snapshot-row"><span class="snapshot-label">Admission</span> 
+                    <span class="snapshot-val snapshot-val-success">{{ $editEvent->admission_type == "free" ? "Free" : "Paid"}}</span>
+                </div>
                 <div class="review-divider"></div>
-                <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">500</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">400</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">3</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Certificates</span><span class="snapshot-val snapshot-val-success">Both</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">{{ $editEvent->capacity }}</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">{{$editEvent->max_reservation}}</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">{{ $editEvent->speakers()->count() }}</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Certificates</span>
+                    @php
+                       $certificate_com = $editEvent->certificate_completion == 1;
+                       $certificate_part = $editEvent->certificate_participation == 1;
+                    @endphp
+                    <span class="snapshot-val snapshot-val-success">
+                        @if($certificate_com && $certificate_part)
+                            Both
+                        @elseif($certificate_com)
+                            Completion
+                        @elseif($certificate_part)
+                            Participation
+                        @else
+                            
+                        @endif
+                    </span>
+                </div>
                 <div class="review-divider"></div>
-                <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">10 Aug 2025</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Timezone</span><span class="snapshot-val">IST</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">{{ !empty($editEvent->registration_deadline) ? date('d M Y', strtotime($editEvent->registration_deadline)) : '' }}</span></div>
+                <div class="snapshot-row"><span class="snapshot-label">Timezone</span><span class="snapshot-val">{{ $editEvent->time_zone ?? '-' }}</span></div>
             </div>
             </div>
         </div>
