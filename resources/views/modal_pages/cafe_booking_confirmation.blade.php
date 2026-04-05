@@ -1,87 +1,149 @@
 @extends('modal_pages.base')
 <style>
-    .list_item{
-        border-bottom: 1px dotted #d9dbdd;
-        padding-bottom: 1rem;
-        margin-bottom: 1rem;
-    }
-    .list_item:last-child{
-        border-bottom: none;
-        padding-bottom: 0;
-        margin-bottom: 0;
-    }
-    .list_item .top_flex{
+    .conf-status-bar {
         display: flex;
-        gap: .75rem;
+        align-items: center;
+        gap: 10px;
+        background: var(--success-soft);
+        border: 1px solid #a8dfc4;
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        margin-bottom: 18px;
     }
-    .list_item .top_flex .left{
-        width: 3rem;
+    .conf-status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        flex-shrink: 0;
+        animation: pulse 2s infinite;
     }
-    .list_item .top_flex .left img{
-        width: 3rem;
-        border-radius: .375rem;
-        margin-top: 0.25rem;
+    .conf-status-text {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--success);
     }
-    .list_item .top_flex .right{
-        width: calc(100% - 3rem);
+    .conf-status-sub {
+        font-size: 11px;
+        color: var(--success);
+        opacity: .75;
+        margin-top: 1px;
+        font-weight: 500;
     }
-    .list_item .top_flex .right .bold_line{
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
+
+    .gray-box {
+        align-items: center;
+        justify-content: space-between;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        position: relative;
+    }
+    .gray-box .label {
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .9px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+    }
+    .gray-box .value {
+        font-size: 13px;
         font-weight: 600;
-        margin-bottom: 0.1rem;
+        color: var(--navy);
+        line-height: 1.35;
     }
-    .list_item .top_flex .right .bold_line a{
-        color: #585757;
+    .gray-box .btn-rc-light-sm {
+        font-size: 11px;
+        font-weight: 700;
+        color: #372580;
+        background: var(--primary-soft);
+        border: 1px solid #c8c8f0;
+        border-radius: 6px;
+        padding: 3px 9px;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background .15s;
+        position: absolute;
+        top: 10px;
+        right: 14px;
     }
-    .list_item .top_flex .right .bold_line:hover a{
-        color: #f57629;
-    }
-    .list_item .top_flex .btn-group{
-        height: fit-content;
-    }
-    .list_item .top_flex .btn-group .btn{
-        padding: .05rem .5rem;
-        font-size: .8rem;
-        border-color: #afaad66b;
+    .gray-box .btn-rc-light-sm:hover {
+        background: #372580;
+        color: #fff;
     }
 </style>
 @section('main')
-<div class="container" style="background-color: white; border-radius: 6px;">
+<div class="body-inner">
     <div class="row">
-        <div class="co-md-12 p-3">
-            <form class="modal-form" action="{{ url()->current() }}" method="POST" enctype="multipart/form-data">
-            {{ csrf_field() }}
-            <input type="hidden" id="last_logged_timezone" name="last_logged_timezone"/>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="mb-3">
-                            <label class="form-label"></label>
-                            <div class="form-icon position-relative">
-                                <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" required autocomplete="off" placeholder="Email Address">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-12" style="margin-top:-18px;">
-                        <div class="mb-3">
-                            <label class="form-label"></label>
-                            <div class="form-icon position-relative">
-                                <input id="password" type="password" class="form-control" name="password" required autocomplete="off" placeholder="Password">
-                            </div>
-                        </div>
-                    </div><!--end col-->
-
-                    <div class="col-md-12">
-                        <div class="mt-2 text-center">
-                            <button type="submit" class="btn btn1" style="padding: 3px 18px; width:20%; ">
-                                {{ __('Login') }}
-                            </button>
-                        </div>
+        <div class="col-md-12">
+            <div class="conf-status-bar">
+                <div class="conf-status-dot"></div>
+                <div>
+                    <div class="conf-status-text" id="confStatus">✓ Confirmed &amp; Paid</div>
+                    <div class="conf-status-sub" id="confStatusSub">Your place is secured. A confirmation was sent to your registered email.</div>
+                </div>
+            </div>
+            <div class="gray-box mb-3">
+                <div>
+                    <div class="label">Booking Reference</div>
+                    <div class="value">RC-2026-0308-B</div>
+                </div>
+                <button class="btn-rc-light-sm">Copy</button>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-12">
+                    <div class="gray-box">
+                        <div class="label">Session</div>
+                        <div class="value" id="confSession">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
                     </div>
                 </div>
-            </form>
+                <div class="col-6">
+                    <div class="gray-box">
+                        <div class="label">Date</div>
+                        <div class="value" id="confDate">Sunday, 8 March 2026</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="gray-box">
+                        <div class="label">Time</div>
+                        <div class="value" id="confTime">10:00 – 13:30 GMT</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="gray-box">
+                        <div class="label">Format</div>
+                        <div class="value" id="confFormat">In-Person</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="gray-box">
+                        <div class="label">Amount Paid</div>
+                        <div class="value" id="confAmount">£65.00</div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="gray-box">
+                        <div class="label">Instructor / Host</div>
+                        <div class="value" id="confHost">Dr. Leon Marchetti · Centre for Academic Communication</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+</div>
+<div class="modal-footer-rc">
+    <div class="modal-footer-actions">
+        <button class="btn-rc-light">
+            <i class="fi fi-rr-envelope"></i>
+            Resend Email
+        </button>
+        <button class="btn-rc-light">
+            <i class="fi fi-rr-download"></i>
+            Download PDF
+        </button>
+    </div>
+    <button class="btn-modal-rc" onclick="closeModal()">Done</button>
 </div>
 @endsection
