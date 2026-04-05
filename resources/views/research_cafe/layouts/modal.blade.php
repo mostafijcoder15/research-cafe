@@ -164,7 +164,7 @@ $(function(){
         });
 
         });
-    $(document).on('click', '.open_modal_page_center', function(){ 
+    $(document).on('click', '.open_modal_page', function(){ 
         let url=$(this).data('url');  
         let title=$(this).data('title'); 
         if(!title) title='Modal Form'; 
