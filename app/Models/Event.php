@@ -51,6 +51,7 @@ class Event extends Model
         'featured_status',
         'banner',
         'created_by',
+        'updated_by',
     ];
 
     /* ================= Relationships ================= */

@@ -58,7 +58,7 @@
                     </div>
                     <span class="card-title-rc">Basic Information</span>
                     <div class="card-header-right">
-                        <button class="btn-edit" onclick="goToPage(1)">
+                        <button type="button" class="btn-edit" onclick="goToPage(1)">
                             <i class="fi fi-rr-pencil"></i> Edit
                         </button>
                     </div>
@@ -125,7 +125,7 @@
                     </div>
                     <span class="card-title-rc">Session Details</span>
                     <div class="card-header-right">
-                        <button class="btn-edit" onclick="goToPage(1)">
+                        <button type="button" class="btn-edit" onclick="goToPage(1)">
                             <i class="fi fi-rr-pencil"></i> Edit
                         </button>
                     </div>
@@ -243,7 +243,7 @@
                         </div>
                         <span class="card-title-rc">Host &amp; Certificates</span>
                         <div class="card-header-right">
-                            <button class="btn-edit" onclick="goToPage(1)">
+                            <button type="button" class="btn-edit" onclick="goToPage(1)">
                                 <i class="fi fi-rr-pencil"></i> Edit
                             </button>
                         </div>
@@ -290,7 +290,7 @@
                     </div>
                     <span class="card-title-rc">What You'll Learn</span>
                     <div class="card-header-right">
-                        <button class="btn-edit" onclick="goToPage(2)">
+                        <button type="button" class="btn-edit" onclick="goToPage(2)">
                             <i class="fi fi-rr-pencil"></i> Edit
                         </button>
                     </div>
@@ -456,51 +456,51 @@
                         <circle id="prog-ring" cx="40" cy="40" r="35" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="219.9"/>
                         </svg>
                         <div class="completion-ring-inner">
-                        <span class="completion-pct">90%</span>
+                        <span class="completion-pct">{{ $percentage }}%</span>
                         <span class="completion-label">complete</span>
                         </div>
                     </div>
-                    <span class="completion-count">9 of 10 sections filled</span>
+                    <span class="completion-count">{{ $completed }} of {{ $total }} sections filled</span>
                 </div>
                 <div class="d-flex flex-column gap-2">
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['title_summary'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['title_summary'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi {{ $completion['title_summary'] ? 'fi-rr-check' : 'fi-rr-info' }} d-flex"></i></div>
                         Title &amp; Summary
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['description'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['description'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-check d-flex"></i></div>
                         Description
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['date_time'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['date_time'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-check d-flex"></i></div>
                         Date &amp; Time
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['session_format'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['session_format'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-check d-flex"></i></div>
                         Session Format
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['host_info'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['host_info'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-check d-flex"></i></div>
                         Host Information
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['audience_access'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['audience_access'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-check d-flex"></i></div>
                         Audience &amp; Access
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['learning_outcomes'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['learning_outcomes'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-check d-flex"></i></div>
                         Learning Outcomes
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['speakers'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['speakers'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-check d-flex"></i></div>
                         Speakers Added
                     </div>
-                    <div class="completion-item">
-                        <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
+                    <div class="completion-item {{ $completion['banner'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['banner'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi {{ $completion['banner'] ? 'fi-rr-check' : 'fi-rr-info' }} d-flex"></i></div>
                         Banner Uploaded
                     </div>
-                    <div class="completion-item text-warning">
-                        <div class="completion-icon completion-icon-warn"><i class="fi fi-rr-info d-flex"></i></div>
+                    <div class="completion-item {{ $completion['session_breakdown'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['session_breakdown'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi fi-rr-info d-flex"></i></div>
                         Session Breakdown
                     </div>
                 </div>
