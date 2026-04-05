@@ -1708,7 +1708,7 @@ textarea {
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event')}}  class="content_form">
+                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event')}}"  class="content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="id" value="{{ $editEvent->id }}" />
                     <input type="hidden" id="btn_action_type" name="action_type">
@@ -3166,10 +3166,10 @@ textarea {
             $('#btn_action_type').val(action); 
             $('#current_step').val();
             ajax_form(self, function(self){ 
-                projectId = res.project_id; 
-                $('#project_id').val(projectId);  
-                const baseUrl = window.location.origin;
-                window.location.href = `${baseUrl}/supervisor/edit-new-project/${projectId}`;
+                //projectId = res.project_id; 
+                //$('#project_id').val(projectId);  
+               // const baseUrl = window.location.origin;
+                //window.location.href = `${baseUrl}/supervisor/edit-new-project/${projectId}`;
             });
         });
 
