@@ -69,15 +69,15 @@
 }
 .hero-panel .hab-icon-indigo {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .hero-panel .hab-icon-crimson {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .hero-panel .hab-icon-green {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .hero-panel .hab-card-text {
 	display: flex;
@@ -152,7 +152,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: var(--accent);
+	color: var(--accent-c);
 	flex-shrink: 0;
 }
 .form-topbar .form-topbar-title {
@@ -209,11 +209,11 @@
 .form-topbar .step-node.done .step-bubble {
 	background: var(--accent-soft);
 	border-color: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .form-topbar .step-node.active .step-bubble {
-	background: var(--accent);
-	border-color: var(--accent);
+	background: var(--accent-c);
+	border-color: var(--accent-c);
 	color: #fff;
 	box-shadow: 0 2px 10px rgba(91, 91, 214, 0.3);
 }
@@ -235,17 +235,17 @@
 	opacity: 0.85;
 }
 .form-topbar .step-node.active .step-node-name {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .form-topbar .step-node.active .step-node-status {
-	color: var(--accent);
+	color: var(--accent-c);
 	opacity: 0.8;
 }
 .form-topbar .step-node.done .step-node-name {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .form-topbar .step-node.done .step-node-status {
-	color: var(--accent);
+	color: var(--accent-c);
 	opacity: 1;
 }
 
@@ -398,9 +398,9 @@ textarea {
 	display: none;
 }
 .radio-group .radio-card:has(input:checked) {
-	border-color: var(--accent);
+	border-color: var(--accent-c);
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 	box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
 }
 .radio-group .radio-dot {
@@ -412,8 +412,8 @@ textarea {
 	transition: all 0.15s;
 }
 .radio-group .radio-card:has(input:checked) .radio-dot {
-	border-color: var(--accent);
-	background: var(--accent);
+	border-color: var(--accent-c);
+	background: var(--accent-c);
 }
 
 /* ═══════════════════════════════════════
@@ -450,8 +450,8 @@ textarea {
 	transition: all 0.15s;
 }
 .check-group .check-item input:checked~.check-box {
-	background: var(--accent);
-	border-color: var(--accent);
+	background: var(--accent-c);
+	border-color: var(--accent-c);
 }
 .check-group .check-item input:checked~.check-box::after {
 	content: '';
@@ -555,12 +555,12 @@ textarea {
 	justify-content: center;
 }
 .upload-zone:hover {
-	border-color: var(--accent);
+	border-color: var(--accent-c);
 	background: var(--accent-soft);
 }
 .upload-zone .fi-rr-picture {
 	font-size: 26px;
-    color: var(--accent);
+    color: var(--accent-c);
     margin: 0 auto;
     width: fit-content;
 }
@@ -616,8 +616,8 @@ textarea {
 }
 .btn-outline {
 	background: transparent;
-	color: var(--accent);
-	border: 1.5px solid var(--accent);
+	color: var(--accent-c);
+	border: 1.5px solid var(--accent-c);
 	font-size: 12px;
 	font-weight: 600;
 }
@@ -626,7 +626,7 @@ textarea {
 }
 .almost-ready-notice .btn-pill-accent {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 	border: 1.5px solid rgba(192, 57, 43, 0.18);
 	border-radius: 20px;
 	padding: 6px 14px;
@@ -673,7 +673,7 @@ textarea {
 }
 .publish-panel .btn-white {
 	background: #fff;
-	color: var(--accent);
+	color: var(--accent-c);
 	border: none;
 }
 .publish-panel .btn-white:hover {
@@ -748,10 +748,10 @@ textarea {
 	text-transform: uppercase;
 }
 .date-section-header.text-primary {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .date-section-header.text-accent {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .dates-divider {
 	width: 1px;
@@ -812,7 +812,7 @@ textarea {
 	gap: 12px;
 }
 .accordion .acc-icon {
-	color: var(--accent);
+	color: var(--accent-c);
 	display: flex;
 	align-items: center;
 }
@@ -836,14 +836,14 @@ textarea {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: var(--accent);
+	color: var(--accent-c);
 	transition: all 0.2s;
 	flex-shrink: 0;
 }
 .accordion .acc-header.open .acc-toggle {
-	background: var(--accent);
+	background: var(--accent-c);
 	color: #fff;
-	border-color: var(--accent);
+	border-color: var(--accent-c);
 	transform: rotate(45deg);
 }
 .accordion .acc-body {
@@ -887,7 +887,7 @@ textarea {
 .entry-card .entry-card-title {
 	font-size: 13px;
 	font-weight: 700;
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .entry-card .entry-remove {
 	width: 26px;
@@ -904,8 +904,8 @@ textarea {
 }
 .entry-card .entry-remove:hover {
 	background: var(--accent-soft);
-	border-color: var(--accent);
-	color: var(--accent);
+	border-color: var(--accent-c);
+	color: var(--accent-c);
 }
 .accordion .add-btn {
 	display: flex;
@@ -914,7 +914,7 @@ textarea {
 	font-family: var(--font);
 	font-size: 13px;
 	font-weight: 600;
-	color: var(--accent);
+	color: var(--accent-c);
 	background: var(--accent-soft);
 	border: 1.5px dashed var(--accent-light);
 	border-radius: var(--radius-sm);
@@ -946,13 +946,13 @@ textarea {
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	color: var(--accent);
+	color: var(--accent-c);
 	flex-shrink: 0;
 	overflow: hidden;
 	transition: background 0.15s;
 }
 .speaker-avatar:hover {
-	background: var(--accent);
+	background: var(--accent-c);
 	color: #fff;
 }
 .speaker-form {
@@ -1002,7 +1002,7 @@ textarea {
 	transition: color 0.15s;
 }
 .learn-del:hover {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 
 /* ═══════════════════════════════════════
@@ -1047,7 +1047,7 @@ textarea {
 	font-weight: 800;
 	letter-spacing: 1.2px;
 	text-transform: uppercase;
-	color: var(--accent);
+	color: var(--accent-c);
 	white-space: nowrap;
 }
 .breakdown-bar .breakdown-bar-body {
@@ -1068,7 +1068,7 @@ textarea {
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.9px;
-	color: var(--accent);
+	color: var(--accent-c);
 	opacity: 0.7;
 }
 .breakdown-bar .breakdown-bar-part-val {
@@ -1083,7 +1083,7 @@ textarea {
 .breakdown-bar .breakdown-duration-pill {
 	display: none;
 	background: rgba(91, 91, 214, 0.12);
-	color: var(--accent);
+	color: var(--accent-c);
 	font-size: 11px;
 	font-weight: 700;
 	padding: 3px 10px;
@@ -1095,7 +1095,7 @@ textarea {
 	border-left: 1.5px solid rgba(91, 91, 214, 0.12);
 	flex-shrink: 0;
 	font-size: 11px;
-	color: var(--accent);
+	color: var(--accent-c);
 	font-weight: 500;
 	opacity: 0.75;
 }
@@ -1147,7 +1147,7 @@ textarea {
 .review-meta-val-link {
 	font-size: 13px;
 	font-weight: 500;
-	color: var(--accent);
+	color: var(--accent-c);
 	word-break: break-all;
 }
 .review-divider {
@@ -1292,7 +1292,7 @@ textarea {
 	border-radius: var(--radius);
 	padding: 22px;
 	margin-bottom: 16px;
-    background: var(--accent);
+    background: var(--accent-c);
 }
 
 .publish-panel-title {
@@ -1372,7 +1372,7 @@ textarea {
 }
 .completion-icon-ok {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .completion-icon-warn {
 	background: #fef3c7;
@@ -1398,10 +1398,10 @@ textarea {
 	color: var(--text);
 }
 .snapshot-val-primary {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 .snapshot-val-success {
-	color: var(--accent);
+	color: var(--accent-c);
 }
 
 /* ═══════════════════════════════════════
@@ -1541,16 +1541,16 @@ textarea {
    For Course theme
 ═══════════════════════════════════════ */
 .hero .hero-content h1 em {
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .hero .hero-content .sec-eyebrow{
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .hero .hero-content .sec-eyebrow::before{
-    background: var(--accent);
+    background: var(--accent-c);
 }
 .btn-rc-primary {
-    background: var(--accent);
+    background: var(--accent-c);
 }
 .btn-rc-primary:hover {
     background: var(--accent-light);
@@ -2580,7 +2580,7 @@ textarea {
                                         <div class="completion-ring">
                                             <svg width="80" height="80" viewBox="0 0 80 80">
                                             <circle cx="40" cy="40" r="35" fill="none" stroke="var(--border)" stroke-width="6"/>
-                                            <circle id="prog-ring" cx="40" cy="40" r="35" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="219.9"/>
+                                            <circle id="prog-ring" cx="40" cy="40" r="35" fill="none" stroke="var(--accent-c)" stroke-width="6" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="219.9"/>
                                             </svg>
                                             <div class="completion-ring-inner">
                                             <span class="completion-pct">90%</span>
@@ -2656,7 +2656,7 @@ textarea {
                 <!-- Publish Modal -->
                 <div id="pub-modal" class="pub-modal-overlay">
                     <div class="pub-modal">
-                        <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--accent);"></i></div>
+                        <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--accent-c);"></i></div>
                         <div class="pub-modal-title">Course Published!</div>
                         <div class="pub-modal-desc">Your event <strong>"The Future of AI in Enterprise"</strong> is now live and visible to your selected audience.</div>
                         <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">

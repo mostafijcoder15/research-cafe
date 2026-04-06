@@ -208,7 +208,7 @@
     color: var(--success);
 }
 .data-card .card-header.card-header-courses .card-header-title {
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .data-card .card-header.card-header-events .card-header-title .fi {
     color: var(--primary);
@@ -217,7 +217,7 @@
     color: var(--success);
 }
 .data-card .card-header.card-header-courses .card-header-title .fi {
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .admission-price {
     font-size: 12px;
@@ -284,6 +284,23 @@
     color: #5b5bd6; 
     font-weight: 700; 
     text-decoration: underline !important;
+}
+
+.table-card th:first-child{
+    width: 5%;
+}
+.table-card th:nth-child(2){
+    width: 25%;
+}
+.table-card th:nth-child(4){
+    width: 20%;
+}
+.table-card th:nth-child(3),
+.table-card th:nth-child(5),
+.table-card th:nth-child(6),
+.table-card th:nth-child(7),
+.table-card th:nth-child(8) {
+  width: 10%;
 }
 
 </style>
