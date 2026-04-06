@@ -517,6 +517,10 @@
     line-height: 1.25;
     margin-bottom: 0;
 }
+.ref-items .ref-item .ref-info .light-text .fi {
+    top: 2px;
+    position: relative;
+}
 
 /* Payment summary */
 .pay-summary .pay-row {
@@ -749,8 +753,8 @@
                                             <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£65.00 Paid</div>
                                             <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
+                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
                                     </div>
                                 </div>
                             </div>
@@ -790,7 +794,7 @@
                                             <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£25.00 Paid</div>
                                             <div class="light-text mt-0">Event ticket</div>
                                         </div>
-                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
+                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
                                     </div>
                                 </div>
                             </div>
@@ -829,8 +833,8 @@
                                             <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£85.00 Paid</div>
                                             <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
+                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
                                     </div>
                                 </div>
                             </div>
@@ -870,8 +874,8 @@
                                             <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£65.00 Paid</div>
                                             <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
+                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
                                     </div>
                                 </div>
                             </div>
@@ -906,9 +910,9 @@
                                         <div class="text-end mb-3">
                                             <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£35.00 Paid</div>
                                         </div>
-                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
                                         <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button>
-                                        <button class="btn-rc-light" onclick="openModal(0)">Confirmation</button>
+                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
                                     </div>
                                 </div>
                             </div>
@@ -1016,44 +1020,62 @@
                                 <div class="ref-item">
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Qualitative Research — Mar 1</div>
-                                        <p class="light-text">Course · Online · Link Active</p>
+                                        <p class="light-text">
+                                            <span class="gen-badge course">Course</span> · 
+                                            <i class="fi fi-rr-computer"></i> · 
+                                            RC-2026-0314-C
+                                        </p>
                                     </div>
-                                    <span class="gen-badge ms-auto">0301-A</span>
                                 </div>
                                 <div class="ref-item">
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Writing Clinic — Mar 8</div>
-                                        <p class="light-text">Workshop · In-Person · Confirmed</p>
+                                        <p class="light-text">
+                                            <span class="gen-badge workshop">Workshop</span> · 
+                                            <i class="fi fi-rr-marker"></i> · 
+                                            RC-2026-0314-C
+                                        </p>
                                     </div>
-                                    <span class="gen-badge ms-auto">0308-B</span>
                                 </div>
                                 <div class="ref-item">
                                     <div class="ref-info">
                                         <div class="bold-line-sm">AI Keynote — Mar 14</div>
-                                        <p class="light-text">Event · Online · Confirmed</p>
+                                        <p class="light-text">
+                                            <span class="gen-badge event">Event</span> · 
+                                            <i class="fi fi-rr-computer"></i> · 
+                                            RC-2026-0314-C
+                                        </p>
                                     </div>
-                                    <span class="gen-badge ms-auto">0314-C</span>
                                 </div>
                                 <div class="ref-item">
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Systematic Review — Mar 22</div>
-                                        <p class="light-text">Course · In-Person · Confirmed</p>
+                                        <p class="light-text">
+                                            <span class="gen-badge course">Course</span> · 
+                                            <i class="fi fi-rr-marker"></i> · 
+                                            RC-2026-0314-C
+                                        </p>
                                     </div>
-                                    <span class="gen-badge ms-auto">0322-D</span>
                                 </div>
                                 <div class="ref-item">
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Data Viz Bootcamp — Mar 29</div>
-                                        <p class="light-text">Workshop · Online · Confirmed</p>
+                                        <p class="light-text">
+                                            <span class="gen-badge workshop">Workshop</span> · 
+                                            <i class="fi fi-rr-computer"></i> · 
+                                            RC-2026-0314-C
+                                        </p>
                                     </div>
-                                    <span class="gen-badge ms-auto">0329-E</span>
                                 </div>
                                 <div class="ref-item ref-item-past">
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Ethics Colloquium — Feb 20</div>
-                                        <p class="light-text">Event · In-Person · Attended</p>
+                                        <p class="light-text">
+                                            <span class="gen-badge event">Event</span> · 
+                                            <i class="fi fi-rr-marker"></i> · 
+                                            RC-2026-0314-C
+                                        </p>
                                     </div>
-                                    <span class="gen-badge ms-auto">0220-G</span>
                                 </div>
                             </div>
                         </div>

@@ -122,6 +122,21 @@
       margin-right: 6px;
       font-size: 12px;
   }
+
+  .body-inner .text-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+  }
+  .body-inner .text-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.35;
+  }
 </style>
 
 <div class="modal fade" id="modal_page" aria-hidden="true" aria-labelledby="exampleModalLabel" tabindex="-1" data-bs-backdrop="static">

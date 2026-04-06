@@ -30,7 +30,6 @@
         margin-top: 1px;
         font-weight: 500;
     }
-
     .gray-box {
         align-items: center;
         justify-content: space-between;
@@ -39,20 +38,6 @@
         border-radius: var(--radius-sm);
         padding: 10px 14px;
         position: relative;
-    }
-    .gray-box .label {
-        font-size: 10px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: .9px;
-        color: var(--text-muted);
-        margin-bottom: 4px;
-    }
-    .gray-box .value {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--navy);
-        line-height: 1.35;
     }
     .gray-box .btn-rc-light-sm {
         font-size: 11px;
@@ -87,46 +72,46 @@
             </div>
             <div class="gray-box mb-3">
                 <div>
-                    <div class="label">Booking Reference</div>
-                    <div class="value">RC-2026-0308-B</div>
+                    <div class="text-label">Booking Reference</div>
+                    <div class="text-value">RC-2026-0308-B</div>
                 </div>
                 <button class="btn-rc-light-sm">Copy</button>
             </div>
             <div class="row g-2 mb-3">
                 <div class="col-12">
                     <div class="gray-box">
-                        <div class="label">Session</div>
-                        <div class="value" id="confSession">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
+                        <div class="text-label">Session</div>
+                        <div class="text-value" id="confSession">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="gray-box">
-                        <div class="label">Date</div>
-                        <div class="value" id="confDate">Sunday, 8 March 2026</div>
+                        <div class="text-label">Date</div>
+                        <div class="text-value" id="confDate">Sunday, 8 March 2026</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="gray-box">
-                        <div class="label">Time</div>
-                        <div class="value" id="confTime">10:00 – 13:30 GMT</div>
+                        <div class="text-label">Time</div>
+                        <div class="text-value" id="confTime">10:00 – 13:30 GMT</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="gray-box">
-                        <div class="label">Format</div>
-                        <div class="value" id="confFormat">In-Person</div>
+                        <div class="text-label">Format</div>
+                        <div class="text-value" id="confFormat">In-Person</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="gray-box">
-                        <div class="label">Amount Paid</div>
-                        <div class="value" id="confAmount">£65.00</div>
+                        <div class="text-label">Amount Paid</div>
+                        <div class="text-value" id="confAmount">£65.00</div>
                     </div>
                 </div>
                 <div class="col-12">
                     <div class="gray-box">
-                        <div class="label">Instructor / Host</div>
-                        <div class="value" id="confHost">Dr. Leon Marchetti · Centre for Academic Communication</div>
+                        <div class="text-label">Instructor / Host</div>
+                        <div class="text-value" id="confHost">Dr. Leon Marchetti · Centre for Academic Communication</div>
                     </div>
                 </div>
             </div>

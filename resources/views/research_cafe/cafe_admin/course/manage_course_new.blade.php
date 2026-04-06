@@ -4,13 +4,13 @@
 <style>
 /* ── Hero Banner ── */
 .hero .hero-content .sec-eyebrow {
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .hero .hero-content .sec-eyebrow::before {
-    background: var(--accent);
+    background: var(--accent-c);
 }
 .hero .hero-content h1 em {
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .hero .gen-badge .pulse-dot {
   width: 6px;
@@ -125,10 +125,10 @@
    DATA CARD (table wrapper)
    ============================================================ */
 .data-card .card-header.card-header-courses .card-header-title {
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .data-card .card-header.card-header-courses .card-header-title .fi {
-    color: var(--accent);
+    color: var(--accent-c);
 }
 .card-header-right { 
     display: flex; 
