@@ -773,8 +773,7 @@ class AjaxController extends Controller
             
             $editEvent = Event::findOrFail($req->id);
 
-            $editEvent->update([
-                'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
+            $editEvent->update([ 
                 'action_type'  => $req->action_type, 
                 'title'        => $req->title,
                 'summary'      => $req->summary,

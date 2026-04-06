@@ -307,7 +307,7 @@
                         <div class="card-header-title">
                             <i class="fi fi-rr-clock d-flex"></i>
                             Events List
-                            <span class="gen-badge">3 records</span>
+                            <span class="gen-badge">{{ $events->total() }} records</span>
                         </div>
                         <div class="card-header-right">
                             <div class="type-tabs">
@@ -333,171 +333,147 @@
                                         <th class="text-center">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><span class="sl-num">01</span></td>
-                                        <td>
-                                            <span class="theme-bold">4th Event Sample</span>
-                                            <div class="icon-text">
-                                                <span class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    Dhaka, Bangladesh
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-users"></i>
-                                                    In Person
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            10 Mar 2026
-                                            <span class="light-text d-block">3:00 PM</span>
-                                        </td>
-                                        <td>
-                                            Dr. Tariq Hassan
-                                            <br>
-                                            <span class="gen-badge mt-1">Member</span>
-                                        </td>
-                                        <td>
-                                            <span class="gen-badge green mb-1">Paid</span>
-                                            <br>
-                                            <span class="admission-price">£ 35.00</span>
-                                        </td>
-                                        <td>
-                                            <div class="reg-bar">
-                                                <div class="reg-label">38 / 50</div>
-                                                <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
-                                                <span class="reg-pct-muted">76% full</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="gen-badge green">Active</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="View">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Edit">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </a>
-                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="sl-num">02</span></td>
-                                        <td>
-                                            <span class="theme-bold">Research Methods Symposium</span>
-                                            <div class="icon-text">
-                                                <span class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    London, UK
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-computer"></i>
-                                                    Online
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-pending"></i>
-                                                    3 hours
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            22 Mar 2026
-                                            <span class="light-text d-block">10:00 AM</span>
-                                        </td>
-                                        <td>
-                                            Student Research Community
-                                            <br>
-                                            <span class="gen-badge mt-1">Organisation</span>
-                                        </td>
-                                        <td>
-                                            <span class="gen-badge orange mb-1">Free</span>
-                                        </td>
-                                        <td>
-                                            <div class="reg-bar">
-                                                <div class="reg-label">89 / 100</div>
-                                                <div class="bar-track"><div class="bar-fill bar-fill-high" style="width:89%"></div></div>
-                                                <span class="reg-pct-muted">89% full</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="gen-badge green">Active</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="View">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Edit">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </a>
-                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="sl-num">03</span></td>
-                                        <td>
-                                            <span class="theme-bold">Annual Academic Conference</span>
-                                            <div class="icon-text">
-                                                <span class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    Edinburgh, UK
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-users"></i>
-                                                    In Person
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            05 Apr 2026
-                                            <span class="light-text d-block">9:00 AM</span>
-                                        </td>
-                                        <td>
-                                            Dr. Fiona Reid
-                                            <br>
-                                            <span class="gen-badge mt-1">Member</span>
-                                        </td>
-                                        <td>
-                                            <span class="gen-badge green mb-1">Paid</span>
-                                            <br>
-                                            <span class="admission-price">£ 120.00</span>
-                                        </td>
-                                        <td>
-                                            <div class="reg-bar">
-                                                <div class="reg-label">14 / 200</div>
-                                                <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
-                                                <span class="reg-pct-muted">7% full</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="gen-badge orange">Draft</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="View">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Edit">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </a>
-                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
+                                @if(count($events) > 0)
+                                   @foreach($events as $key => $event)
+                                        <tbody>
+                                            <tr>
+                                                <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>
+                                                <td>
+                                                    <span class="theme-bold">{{ $event->title }}</span>
+                                                    <div class="icon-text">
+                                                        @if($event->venue_city != '' && $event->venue_country != '')
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i> 
+                                                                {{ $event->venue_city }}, {{ optional($event->venueCountry)->name ?? '' }}
+                                                            </span>
+                                                        @endif
+                                                        @if($event->session_format == 'online')
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-computer"></i>
+                                                                Online
+                                                            </span>
+                                                        @endif
+                                                        @if($event->session_format == 'in_person')
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-users"></i>
+                                                                In Person
+                                                            </span>
+                                                        @endif
+                                                        @php
+                                                            $start = \Carbon\Carbon::parse($event->start_date.' '.$event->start_time);
+                                                            $end = \Carbon\Carbon::parse($event->end_date.' '.$event->end_time);
+                                                            $now = \Carbon\Carbon::now(); 
+                                                            $isEnded = $now->greaterThan($end);
+                                                        @endphp
+
+                                                        @if($isEnded)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pending"></i>
+                                                                Event ended
+                                                            </span> 
+                                                        @else
+                                                            @php
+                                                                $totalMinutes = $start->diffInMinutes($end);
+                                                                $hours = intdiv($totalMinutes, 60);
+                                                                $minutes = $totalMinutes % 60; 
+                                                            @endphp
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pending"></i>
+                                                                {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
+                                                            </span> 
+                                                        @endif 
+                                                        
+                                                    </div>
+                                                </td>
+                                                <td> 
+                                                    {{ $event->start_date ?  date('d M Y', strtotime($event->start_date)) : ''}}
+                                                    <span class="light-text d-block">
+                                                        {{ utc_to_ltz($event->start_time, 'g:i A', local_tz($adminUser)) }}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                   @if(!empty($event->host_member_id))
+                                                        {{ $event->hostMember->first_name ?? '' }} {{ $event->hostMember->last_name ?? '' }}
+                                                    @elseif(!empty($event->host_company_id))
+                                                        {{ $event->hostCompany->name ?? '' }}
+                                                    @endif
+                                                    <br>
+                                                    <span class="gen-badge mt-1">{{ $event->host_type == 'member' ? 'Member' : 'Organisation'}}</span>
+                                                </td>
+                                                <td> 
+                                                    <span class="gen-badge {{ $event->admission_type == 'free' ? 'orange' : 'green' }} mb-1">
+                                                        {{ $event->admission_type == "free" ? "Free" : "Paid"}}
+                                                    </span>
+                                                    <br>
+                                                    <span class="admission-price">{{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}</span>
+                                                </td>
+                                                <td> 
+                                                    @php
+                                                        $progress = $event->completion_stats;
+                                                        $percentage = $progress['percentage'];
+
+                                                        if ($percentage <= 79) {
+                                                            $barClass = 'bar-fill-low';
+                                                        } elseif ($percentage >= 80) {
+                                                            $barClass = 'bar-fill-high';
+                                                        }
+                                                    @endphp
+
+                                                    <div class="reg-bar">
+                                                        <div class="reg-label">
+                                                            {{ $progress['filled'] }} / {{ $progress['total'] }}
+                                                        </div>
+
+                                                        <div class="bar-track">
+                                                            <div class="bar-fill {{ $barClass }}" 
+                                                                style="width: {{ $percentage }}%">
+                                                            </div>
+                                                        </div>
+
+                                                        <span class="reg-pct-muted">
+                                                            {{ $percentage }}% full
+                                                        </span>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
+                                                    @if($event->action_type =='publish')
+                                                        <span class="gen-badge green">Active</span>
+                                                    @else 
+                                                        <span class="gen-badge orange">Draft</span>
+                                                    @endif
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="d-inline-flex gap-1">
+                                                        <a href="{{ url('admin/manage-event/details/'.$event->id) }}" class="act-btn" title="View">
+                                                            <i class="fi fi-rr-eye"></i>
+                                                        </a>
+                                                        <a href="{{ url('/admin/event/edit-new/'.$event->id)}}" class="act-btn" title="Edit">
+                                                            <i class="fi fi-rr-pencil"></i>
+                                                        </a>
+                                                        <button class="act-btn danger delete_event" data-id="{{$event->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            
+                                        </tbody>
+                                    @endforeach
+                                @endif
                             </table>
                             <!-- Pagination -->
                             <div class="pagination-bar">
-                                <span class="pagination-info">Showing <strong>1–3</strong> of <strong>3</strong> events</span>
+                                <span class="pagination-info">
+                                    @if($events->count())
+                                        Showing 
+                                        <strong>{{ $events->firstItem() }}–{{ $events->lastItem() }}</strong> 
+                                        of 
+                                        <strong>{{ $events->total() }}</strong> events
+                                    @else
+                                        Showing <strong>0</strong> events
+                                    @endif
+                                </span>
+
                                 <div class="pagination-controls">
-                                    <button class="page-btn" disabled><i class="fi fi-rr-angle-left d-flex fi-2"></i></button>
-                                    <button class="page-btn active">1</button>
-                                    <button class="page-btn" disabled><i class="fi fi-rr-angle-right d-flex fi-2"></i></button>
+                                    {{ $events->appends(request()->all())->links() }}
                                 </div>
                             </div>
                         </div>
@@ -511,6 +487,35 @@
  
 @push('js')
  <script>
+    $(function(){
+        $('.delete_event').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!", 
+            }, function(isConfirm){ 
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_content']) }}",form_data
+                    ).done(function(res){ 
+                        pop_up_msg(res.msg);
+                        window.location.reload(); 
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            }); 
+        });
+    });
     // Filter chip toggle
     document.querySelectorAll('.filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {

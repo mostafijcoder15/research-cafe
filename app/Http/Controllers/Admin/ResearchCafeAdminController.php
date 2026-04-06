@@ -254,6 +254,7 @@ class ResearchCafeAdminController extends Controller
             'speakers'           => $editEvent->speakers()->count() > 0,
             'banner'             => !empty($editEvent->banner),
             'session_breakdown'  => $editEvent->sessions()->count() > 0, 
+            'review_pulished'  => $editEvent->action_type == 'publish', 
         ];
 
         // count completed
@@ -530,7 +531,31 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function researchManageEventAdminNew(){
-        return view('research_cafe.cafe_admin.event.manage_event_new');
+
+        $adminUser = Auth::guard('admin')->user();
+        $events = Event::with([
+            'languages', 
+            'tags',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->where('status', 1)
+        ->where('create_type',  '=', 'event') // Event
+        ->orderBy('created_at','DESC')
+        ->paginate(50);
+
+        $page_sl = new PageSL($events);
+
+        $data = [
+            'events'  => $events,
+            'page_sl' => $page_sl,
+            'adminUser' => $adminUser,
+        ];
+        return view('research_cafe.cafe_admin.event.manage_event_new', $data);
     }
 
     public function researchManageEventDetailsAdmin($id){

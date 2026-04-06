@@ -1708,7 +1708,7 @@ textarea {
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event')}}"  class="content_form">
+                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event-new')}}"  class="content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="id" value="{{ $editEvent->id }}" />
                     <input type="hidden" id="btn_action_type" name="action_type">
@@ -1740,7 +1740,7 @@ textarea {
                                     <div class="step-bubble">1</div>
                                     <div class="step-node-label">
                                         <div class="step-node-name">Session Details</div>
-                                        <div class="step-node-status">In progress</div>
+                                        <div class="step-node-status">{{ $completion['session_format'] ? 'Completed' : 'In progress' }}</div>
                                     </div>
                                     </div>
                                 </div>
@@ -2177,7 +2177,7 @@ textarea {
                                     <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
                                     </div>
                                     <div>
-                                    <div class="form-topbar-title">Create Event</div>
+                                    <div class="form-topbar-title">Edit Event</div>
                                     <div class="form-topbar-sub">Step 3 of 4 — Speakers &amp; Content</div>
                                     </div>
                                 </div>
@@ -2186,14 +2186,14 @@ textarea {
                                     <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
                                     <div class="step-node-label">
                                         <div class="step-node-name">Session Details</div>
-                                        <div class="step-node-status">Completed</div>
+                                        <div class="step-node-status">{{ $completion['session_format'] ? 'Completed' : 'In progress' }}</div>
                                     </div>
                                     </div>
                                     <div class="step-node active">
-                                    <div class="step-bubble">3</div>
+                                    <div class="step-bubble">{{ $completion['speakers'] }}</div>
                                     <div class="step-node-label">
                                         <div class="step-node-name">Speakers &amp; Content</div>
-                                        <div class="step-node-status">In progress</div>
+                                        <div class="step-node-status">{{ $completion['speakers'] ? 'Completed' : 'In progress' }}</div>
                                     </div>
                                     </div>
                                     <div class="step-node">
