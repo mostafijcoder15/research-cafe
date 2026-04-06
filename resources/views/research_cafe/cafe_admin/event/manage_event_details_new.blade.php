@@ -993,8 +993,19 @@
                             </div>
                             <p class="about-det-body">To get started, simply gather a group of 10 students who are eager to develop their research skills, and we will guide you through every step of the way. Contact us to explore how we can collaborate and bring this initiative to your campus. This event is an excellent opportunity to network with peers, gain hands-on research experience, and earn a certificate of participation.</p>
                             <div class="meta-row">
-                                <div class="meta-item"><i class="fi fi-rr-comment-alt"></i> Language: <strong>Bangla, English</strong></div>
-                                <div class="meta-item"><i class="fi fi-rr-users"></i> Suitable for: <strong>Students</strong></div>
+                                @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
+                                    <div class="meta-item">
+                                        <i class="fi fi-rr-comment-alt"></i> 
+                                        Language: 
+                                        <strong>{{ $eventDetails->languages->pluck('language')->implode(', ') }}</strong>
+                                    </div>
+                                @endif
+                                @if($eventDetails->audience)
+                                    <div class="meta-item">
+                                        <i class="fi fi-rr-users"></i> 
+                                        Suitable for: <strong>{{ $eventDetails->audience }}</strong>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <!-- Agenda -->
@@ -1101,70 +1112,158 @@
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
-                                <span class="info-val">10 Mar 2026</span>
+                                <span class="info-val">{{ $eventDetails->start_date ?  date('d M Y', strtotime($eventDetails->start_date)) : ''}}</span>
                                 </div>
                                 <div class="info-row">
-                                <i class="fi fi-rr-clock info-icon"></i>
-                                <span class="info-key">Time</span>
-                                <span class="info-val">3:00 – 5:00 PM</span>
+                                    <i class="fi fi-rr-clock info-icon"></i>
+                                    <span class="info-key">Time</span>
+                                    <span class="info-val">
+                                        {{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}
+                                            - 
+                                        {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
+                                    </span>
                                 </div>
-                                <div class="info-row">
-                                <i class="fi fi-rr-marker info-icon"></i>
-                                <span class="info-key">Format</span>
-                                <span class="info-val info-val--primary">In Person</span>
+                                @php 
+                                    $isOnline = $eventDetails->session_format == 'online';
+                                    $isInPerson = $eventDetails->session_format == 'in_person'; 
+                                @endphp 
+                                <div class="info-row"> 
+                                    @if($isOnline)
+                                        <i class="fi fi-rr-video-camera-alt info-icon"></i> 
+                                    @else
+                                        <i class="fi fi-rr-marker info-icon"></i>
+                                    @endif
+                                    <span class="info-key">Format</span>
+                                    <span class="info-val info-val--primary">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                                 </div>
-                                <div class="info-row info-row--block">
-                                <div class="info-row-inner">
-                                    <i class="fi fi-rr-home info-icon"></i>
-                                    <span class="info-key">Venue</span>
-                                    <span class="info-val ms-auto">Dhaka, Bangladesh</span>
-                                </div>
-                                <div class="info-hint">TBA — confirmed on registration</div>
-                                </div>
-                                <div class="info-row">
-                                <i class="fi fi-rr-money-bill-wave info-icon"></i>
-                                <span class="info-key">Fee</span>
-                                <span class="info-val info-val--accent">£ 50</span>
-                                </div>
-                                <div class="info-row">
-                                <i class="fi fi-rr-hourglass info-icon"></i>
-                                <span class="info-key">Duration</span>
-                                <span class="info-val">2 hrs</span>
-                                </div>
-                                <div class="info-row info-row--block">
-                                <div class="info-row-inner">
-                                    <i class="fi fi-rr-users info-icon"></i>
-                                    <span class="info-key">Capacity</span>
-                                    <span class="info-val ms-auto">8 / 30</span>
-                                </div>
-                                <div class="capacity-bar-wrap">
-                                    <div class="capacity-bar-track">
-                                        <div class="capacity-bar-fill"></div>
+                                @if($isInPerson)
+                                    <div class="info-row info-row--block">
+                                        <div class="info-row-inner">
+                                            <i class="fi fi-rr-home info-icon"></i>
+                                            <span class="info-key">Venue</span>
+                                            <span class="info-val ms-auto">
+                                                {{ $eventDetails->venue_city }}, 
+                                                {{ $eventDetails->venueCountry->name ?? ''}}
+                                            </span>
+                                        </div>
+                                        <div class="info-hint">TBA — confirmed on registration</div>
                                     </div>
-                                    <div class="capacity-remaining">22 seats remaining</div>
+                                @endif
+                                @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                    <div class="info-row">
+                                        <i class="fi fi-rr-money-bill-wave info-icon"></i>
+                                        <span class="info-key">Fee</span>
+                                        <span class="info-val info-val--accent">
+                                            {{ $eventDetails->admission_currency ?? ''}} 
+                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                         </span>
+                                    </div>
+                                @endif
+                                @php
+                                    $start = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
+                                    $end = \Carbon\Carbon::parse($eventDetails->end_date.' '.$eventDetails->end_time);
+                                    $now = \Carbon\Carbon::now(); 
+                                    $isEnded = $now->greaterThan($end);
+                                @endphp
+                                <div class="info-row">
+                                    <i class="fi fi-rr-hourglass info-icon"></i>
+                                    <span class="info-key">Duration</span>
+                                    @if($isEnded)
+                                       <span class="info-val"> Event ended </span>
+                                    @else
+                                        @php
+                                            $totalMinutes = $start->diffInMinutes($end);
+                                            $hours = intdiv($totalMinutes, 60);
+                                            $minutes = $totalMinutes % 60; 
+                                        @endphp
+                                        <span class="info-val">
+                                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
+                                        </span>
+                                    @endif
+                                     
                                 </div>
+                                @php
+                                    $capacity = $eventDetails->capacity ?? 0;
+                                    $max = $eventDetails->max_reservation ?? 1; // avoid divide by 0
+
+                                    $filledPercent = ($capacity / $max) * 100;
+                                    $remaining = $max - $capacity;
+                                @endphp
+
+                                <div class="info-row info-row--block">
+                                    <div class="info-row-inner">
+                                        <i class="fi fi-rr-users info-icon"></i>
+                                        <span class="info-key">Capacity</span>
+                                        <span class="info-val ms-auto">
+                                            {{ $capacity }} / {{ $max }}
+                                        </span>
+                                    </div>
+
+                                    <div class="capacity-bar-wrap">
+                                        <div class="capacity-bar-track">
+                                            <div class="capacity-bar-fill" 
+                                                style="width: {{ min(100, $filledPercent) }}%;">
+                                            </div>
+                                        </div>
+
+                                        <div class="capacity-remaining">
+                                            {{ $remaining > 0 ? $remaining . ' seats remaining' : 'Fully booked' }}
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="info-row info-row--block-sm">
-                                <div class="info-row-inner">
-                                    <i class="fi fi-rr-calendar-clock info-icon"></i>
-                                    <span class="info-key">Reg. Deadline</span>
-                                    <span class="info-val info-val--warning ms-auto">08 Mar 2026</span>
-                                </div>
-                                <div class="info-hint--warning">2 days remaining</div>
+                                    <div class="info-row-inner">
+                                        <i class="fi fi-rr-calendar-clock info-icon"></i>
+                                        <span class="info-key">Reg. Deadline</span>
+                                        <span class="info-val info-val--warning ms-auto">
+                                            {{ !empty($eventDetails->registration_deadline) ? date('d M Y', strtotime($eventDetails->registration_deadline)) : '' }}
+                                        </span>
+                                    </div>
+                                    @php 
+                                        $daysRemaining = null;
+                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
+
+                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                        $now = \Carbon\Carbon::now();
+
+                                        $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                    @endphp
+                                    @if($deadline->isPast())
+                                        <div class="info-hint--warning">Registration closed</div>
+
+                                    @elseif($daysRemaining == 0)
+                                        <div class="info-hint--warning">Deadline is today</div> 
+                                    @else
+                                        <div class="info-hint--warning">
+                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                        </div>
+                                    @endif 
                                 </div>
                             </div>
                         </div>
                         <!-- Credentials -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label sec-label--tight">Credentials</div>
-                            <div class="cert-box">
-                                <div class="cert-icon"><i class="fi fi-rr-diploma"></i></div>
-                                <div>
-                                <div class="cert-title">Certificate of Participation</div>
-                                <div class="cert-desc">Issued to all attendees upon completion</div>
+                        @php
+                            $isCompletion = $eventDetails->certificate_completion;
+                            $isParticipation = $eventDetails->certificate_participation;
+                        @endphp 
+                        @if(!empty($isCompletion) || !empty($isParticipation))
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label sec-label--tight">Credentials</div>
+                                <div class="cert-box">
+                                    <div class="cert-icon"><i class="fi fi-rr-diploma"></i></div>
+                                    <div>
+                                        @if($isCompletion)
+                                            <div class="cert-title">Certificate of Completion</div>
+                                            <div class="cert-desc">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</div>
+                                        @endif
+                                        @if($isParticipation) 
+                                            <div class="cert-title">Certificate of Participation</div>
+                                            <div class="cert-desc">{{ $isParticipation == 1 ? 'Yes' : 'No'}}</div>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        @endif
                         <!-- Share -->
                         <div class="rc-card pb mb-3">
                             <div class="d-flex align-items-center justify-content-between">

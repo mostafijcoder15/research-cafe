@@ -247,31 +247,41 @@
                                 <div class="sec-eyebrow">All Platform Events</div>
                                 <h1>Manage <em>Events</em></h1>
                                 <p class="hero-sub">Review registrations, update statuses, and oversee all active and draft events.</p>
+                                
                                 <div class="hero-badges">
-                                <span class="gen-badge green"><span class="pulse-dot"></span>3 Live Now</span>
-                                <span class="gen-badge dark-blue ms-1">89 Registrations Today</span>
-                                <span class="gen-badge orange ms-1">2 Awaiting Approval</span>
+                                    @if($liveEventCount > 0)
+                                        <span class="gen-badge green">
+                                            <span class="pulse-dot"></span>
+                                            {{ $liveEventCount }} Live Now ({{ $liveEventMemberCount }} joined)
+                                        </span>
+                                    @endif
+                                    @if($todayRegisteredMemberCount > 0)
+                                        <span class="gen-badge dark-blue ms-1">{{ $todayRegisteredMemberCount }} Registrations Today</span>
+                                    @endif
+                                    @if($draftEventCount > 0)
+                                        <span class="gen-badge orange ms-1">{{ $draftEventCount }} Awaiting Approval</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">3</div>
+                                        <div class="stat-value">{{$allEventCount}}</div>
                                         <div class="stat-label">Total Events</div>
-                                        <div class="stat-delta">↑ 1 this week</div>
+                                        <div class="stat-delta"> {{ $thisWeekEventCount }} this week</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">141</div>
+                                        <div class="stat-value">{{ $registeredMemberCount }}</div>
                                         <div class="stat-label">Registered</div>
-                                        <div class="stat-delta">↑ 12.3%</div>
+                                        <div class="stat-delta">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">2</div>
+                                        <div class="stat-value">{{$activeEventCount}}</div>
                                         <div class="stat-label">Active</div>
                                         <div class="stat-delta">Running</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">1</div>
+                                        <div class="stat-value stat-value-warn">{{$draftEventCount}}</div>
                                         <div class="stat-label">Draft</div>
                                         <div class="stat-delta">Needs publish</div>
                                     </div>
@@ -288,18 +298,18 @@
                 <!-- Filter Bar -->
                 <div class="filter-bar mb-4">
                     <span class="filter-label">Filter:</span>
-                    <button class="filter-chip active">All <span class="filter-count-badge">3</span></button>
-                    <button class="filter-chip active-green">Active <span class="filter-count-badge">2</span></button>
-                    <button class="filter-chip">Draft</button>
-                    <button class="filter-chip">Paid</button>
-                    <button class="filter-chip">Free</button>
+                    <button class="filter-chip active filter_section" data-status="all">All @if($allEventCount > 0)<span class="filter-count-badge">{{$allEventCount}}</span> @endif</button>
+                    <button class="filter-chip active-green filter_section" data-status="publish">Active @if($activeEventCount > 0)<span class="filter-count-badge">{{$activeEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="draft">Draft @if($draftEventCount > 0)<span class="filter-count-badge">{{$draftEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="paid">Paid @if($paidEventCount > 0)<span class="filter-count-badge filter_section">{{$paidEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="free">Free @if($freeEventCount > 0)<span class="filter-count-badge">{{$freeEventCount}}</span> @endif</button>
                     <div class="filter-divider"></div>
-                    <button class="filter-chip"><i class="fi fi-rr-users d-flex fi-2"></i>In Person</button>
-                    <button class="filter-chip"><i class="fi fi-rr-computer d-flex fi-2"></i>Online</button>
+                    <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person @if($inPersonEventCount > 0)<span class="filter-count-badge">{{$inPersonEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="online"><i class="fi fi-rr-computer d-flex fi-2"></i>Online @if($onlineEventCount > 0)<span class="filter-count-badge">{{$onlineEventCount}}</span> @endif</button>
                     <div class="filter-divider"></div>
                     <div class="search-box ms-auto">
                         <i class="fi fi-rr-search d-flex"></i>
-                        <input type="text" placeholder="Search events…"/>
+                        <input type="text" class="search_section" placeholder="Search events…"/>
                     </div>
                 </div>
                 <div class="data-card">
@@ -307,177 +317,18 @@
                         <div class="card-header-title">
                             <i class="fi fi-rr-clock d-flex"></i>
                             Events List
-                            <span class="gen-badge">{{ $events->total() }} records</span>
+                            <span class="gen-badge">{{ $allEventCount }} events</span>
                         </div>
                         <div class="card-header-right">
                             <div class="type-tabs">
-                                <button class="type-tab active">All</button>
-                                <button class="type-tab">Active</button>
-                                <button class="type-tab">Draft</button>
+                                <button class="type-tab active filter_section" data-status="all">All</button>
+                                <button class="type-tab filter_section" data-status="publish">Active</button>
+                                <button class="type-tab filter_section" data-status="draft">Draft</button>
                             </div>
                             <a class="act-link ms-3" href="#">Export CSV →</a>
                         </div>
                     </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Event Title</th>
-                                        <th>Date / Time</th>
-                                        <th>Host</th>
-                                        <th>Admission</th>
-                                        <th>Registered</th>
-                                        <th class="text-center">Status</th>
-                                        <th class="text-center">Actions</th>
-                                    </tr>
-                                </thead>
-                                @if(count($events) > 0)
-                                   @foreach($events as $key => $event)
-                                        <tbody>
-                                            <tr>
-                                                <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>
-                                                <td>
-                                                    <span class="theme-bold">{{ $event->title }}</span>
-                                                    <div class="icon-text">
-                                                        @if($event->venue_city != '' && $event->venue_country != '')
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-marker"></i> 
-                                                                {{ $event->venue_city }}, {{ optional($event->venueCountry)->name ?? '' }}
-                                                            </span>
-                                                        @endif
-                                                        @if($event->session_format == 'online')
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-computer"></i>
-                                                                Online
-                                                            </span>
-                                                        @endif
-                                                        @if($event->session_format == 'in_person')
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-users"></i>
-                                                                In Person
-                                                            </span>
-                                                        @endif
-                                                        @php
-                                                            $start = \Carbon\Carbon::parse($event->start_date.' '.$event->start_time);
-                                                            $end = \Carbon\Carbon::parse($event->end_date.' '.$event->end_time);
-                                                            $now = \Carbon\Carbon::now(); 
-                                                            $isEnded = $now->greaterThan($end);
-                                                        @endphp
-
-                                                        @if($isEnded)
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-pending"></i>
-                                                                Event ended
-                                                            </span> 
-                                                        @else
-                                                            @php
-                                                                $totalMinutes = $start->diffInMinutes($end);
-                                                                $hours = intdiv($totalMinutes, 60);
-                                                                $minutes = $totalMinutes % 60; 
-                                                            @endphp
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-pending"></i>
-                                                                {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
-                                                            </span> 
-                                                        @endif 
-                                                        
-                                                    </div>
-                                                </td>
-                                                <td> 
-                                                    {{ $event->start_date ?  date('d M Y', strtotime($event->start_date)) : ''}}
-                                                    <span class="light-text d-block">
-                                                        {{ utc_to_ltz($event->start_time, 'g:i A', local_tz($adminUser)) }}
-                                                    </span>
-                                                </td>
-                                                <td>
-                                                   @if(!empty($event->host_member_id))
-                                                        {{ $event->hostMember->first_name ?? '' }} {{ $event->hostMember->last_name ?? '' }}
-                                                    @elseif(!empty($event->host_company_id))
-                                                        {{ $event->hostCompany->name ?? '' }}
-                                                    @endif
-                                                    <br>
-                                                    <span class="gen-badge mt-1">{{ $event->host_type == 'member' ? 'Member' : 'Organisation'}}</span>
-                                                </td>
-                                                <td> 
-                                                    <span class="gen-badge {{ $event->admission_type == 'free' ? 'orange' : 'green' }} mb-1">
-                                                        {{ $event->admission_type == "free" ? "Free" : "Paid"}}
-                                                    </span>
-                                                    <br>
-                                                    <span class="admission-price">{{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}</span>
-                                                </td>
-                                                <td> 
-                                                    @php
-                                                        $progress = $event->completion_stats;
-                                                        $percentage = $progress['percentage'];
-
-                                                        if ($percentage <= 79) {
-                                                            $barClass = 'bar-fill-low';
-                                                        } elseif ($percentage >= 80) {
-                                                            $barClass = 'bar-fill-high';
-                                                        }
-                                                    @endphp
-
-                                                    <div class="reg-bar">
-                                                        <div class="reg-label">
-                                                            {{ $progress['filled'] }} / {{ $progress['total'] }}
-                                                        </div>
-
-                                                        <div class="bar-track">
-                                                            <div class="bar-fill {{ $barClass }}" 
-                                                                style="width: {{ $percentage }}%">
-                                                            </div>
-                                                        </div>
-
-                                                        <span class="reg-pct-muted">
-                                                            {{ $percentage }}% full
-                                                        </span>
-                                                    </div>
-                                                </td>
-                                                <td class="text-center">
-                                                    @if($event->action_type =='publish')
-                                                        <span class="gen-badge green">Active</span>
-                                                    @else 
-                                                        <span class="gen-badge orange">Draft</span>
-                                                    @endif
-                                                </td>
-                                                <td class="text-center">
-                                                    <div class="d-inline-flex gap-1">
-                                                        <a href="{{ url('admin/manage-event/details/'.$event->id) }}" class="act-btn" title="View">
-                                                            <i class="fi fi-rr-eye"></i>
-                                                        </a>
-                                                        <a href="{{ url('/admin/event/edit-new/'.$event->id)}}" class="act-btn" title="Edit">
-                                                            <i class="fi fi-rr-pencil"></i>
-                                                        </a>
-                                                        <button class="act-btn danger delete_event" data-id="{{$event->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            
-                                        </tbody>
-                                    @endforeach
-                                @endif
-                            </table>
-                            <!-- Pagination -->
-                            <div class="pagination-bar">
-                                <span class="pagination-info">
-                                    @if($events->count())
-                                        Showing 
-                                        <strong>{{ $events->firstItem() }}–{{ $events->lastItem() }}</strong> 
-                                        of 
-                                        <strong>{{ $events->total() }}</strong> events
-                                    @else
-                                        Showing <strong>0</strong> events
-                                    @endif
-                                </span>
-
-                                <div class="pagination-controls">
-                                    {{ $events->appends(request()->all())->links() }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="manage_event_list"></div> 
                 </div>
             </div>
         </div>
@@ -488,33 +339,44 @@
 @push('js')
  <script>
     $(function(){
-        $('.delete_event').on('click', function(){
-            var id = $(this).attr("data-id");
-            var form_data={
-                _token: "{{ csrf_token() }}",
-                delete_id: id,
+        fetch_sub_content(
+            '#manage_event_list',
+            "{!! route('admin.sub-content', ['name'=>'manage_event_list']) !!}"
+        );
+
+        $(".filter_section").on("click", function(){
+
+            var filter_status = $(this).attr("data-status");
+
+            var obj ={
+                'filter_status':filter_status, 
             }
-            swal({
-                title: "Are you sure?",
-                text: "You will not be able to recover this data!",
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonClass: "btn-danger",
-                cancelButtonClass: "btn-info",
-                confirmButtonText: "Yes, delete!",
-                cancelButtonText: "No, cancel!", 
-            }, function(isConfirm){ 
-                if(isConfirm){
-                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_content']) }}",form_data
-                    ).done(function(res){ 
-                        pop_up_msg(res.msg);
-                        window.location.reload(); 
-                    }).fail(function(err){
-                        pop_up_msg(err_msg(err), 'error');
-                    });
-                }
-            }); 
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_event_list']) }}?"+form_data;  
+
+            fetch_sub_content(
+                '#manage_event_list',url 
+            );
+        })
+
+        $(".search_section").on("keyup", function(){
+            var search_value = $(this).val();
+            var obj ={
+                'search_value':search_value, 
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_event_list']) }}?"+form_data;  
+
+            fetch_sub_content(
+                '#manage_event_list',url
+            );
         });
+
+        
     });
     // Filter chip toggle
     document.querySelectorAll('.filter-chip').forEach(chip => {

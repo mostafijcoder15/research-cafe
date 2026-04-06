@@ -315,18 +315,18 @@ class AjaxController extends Controller
  
                 ]); 
 
-                // if($req->banner instanceof \Illuminate\Http\UploadedFile){
+                if($req->banner instanceof \Illuminate\Http\UploadedFile){
 
-                //     $media = upload_aws_media($req->banner,[
-                //         'model' =>get_class($event),
-                //         'model_id'=>$event->id,
-                //         'document_type'=>'event_banner'
-                //     ]);
+                    $media = upload_aws_media($req->banner,[
+                        'model' =>get_class($event),
+                        'model_id'=>$event->id,
+                        'document_type'=>'event_banner'
+                    ]);
 
-                //     $event_data = Event::find($event->id); 
-                //     $event_data->banner = $media->id;
-                //     $event_data->update();
-                // }
+                    $event_data = Event::find($event->id); 
+                    $event_data->banner = $media->id;
+                    $event_data->update();
+                }
 
                 $eventId = $event->id;
 

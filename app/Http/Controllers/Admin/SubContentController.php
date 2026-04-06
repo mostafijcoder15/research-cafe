@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
+use App\Models\Event;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -76,6 +77,63 @@ class SubContentController extends Controller
 
         }elseif($name=="member_courses_tab"){
 
+        }elseif($name=="manage_event_list"){
+
+            $adminUser = Auth::guard('admin')->user(); 
+
+            $events = Event::with([
+                'languages', 
+                'tags',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])
+            ->where('status', 1)
+            ->where('create_type', Event::TYPE_EVENT)
+
+            ->when($req->filled('search_value'), function ($q) use ($req) {
+                $q->where('title', 'like', '%' . $req->search_value . '%');
+            })
+            
+            ->when($req->filter_status === 'publish', function ($q) {
+                $q->where('action_type', Event::ACTION_PUBLISH);
+            })
+            
+            ->when($req->filter_status === 'draft', function ($q) {
+                $q->where('action_type', Event::ACTION_DRAFT);
+            })
+            
+            ->when($req->filter_status === 'paid', function ($q) {
+                $q->where('admission_type', Event::ADMISSION_PAID);
+            })
+            
+            ->when($req->filter_status === 'free', function ($q) {
+                $q->where('admission_type', Event::ADMISSION_FREE);
+            })
+            
+            ->when($req->filter_status === 'in_person', function ($q) {
+                $q->where('session_format', Event::FORMAT_IN_PERSON);
+            })
+            
+            ->when($req->filter_status === 'online', function ($q) {
+                $q->where('session_format', Event::FORMAT_ONLINE);
+            })
+
+            ->orderByDesc('created_at')
+            ->paginate(50);
+
+
+            $page_sl = new PageSL($events);
+
+            $data = [
+                'events'  => $events,
+                'page_sl' => $page_sl,
+                'adminUser' => $adminUser,
+            ];
         }
 
 		else $name='default';

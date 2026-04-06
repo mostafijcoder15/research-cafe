@@ -1637,7 +1637,7 @@ textarea {
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">
-                                        <span class="stat-value">4</span>
+                                        <span class="stat-value">3</span>
                                         <span class="stat-label">Steps Total</span>
                                     </div>
                                     <div class="stat-item">
@@ -1719,7 +1719,7 @@ textarea {
                     ══════════════════════════════════════ -->
                     <div id="page1" class="page active">
                         <div class="page-container">
-                            <div class="form-topbar">
+                            {{-- <div class="form-topbar">
                                 <div class="form-topbar-left">
                                     <div class="form-topbar-icon">
                                     <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
@@ -1731,10 +1731,10 @@ textarea {
                                 </div>
                                 <div class="step-trail">
                                     <div class="step-node done">
-                                    <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
+                                    <div class="step-bubble"><i class="fi fi-rr-cross d-flex"></i></div>
                                     <div class="step-node-label">
                                         <div class="step-node-name">Basic Info</div>
-                                        <div class="step-node-status">Completed</div>
+                                        <div class="step-node-status">In progress</div>
                                     </div>
                                     </div>
                                     <div class="step-node active">
@@ -1745,7 +1745,7 @@ textarea {
                                     </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <!-- Basic Info -->
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label">Basic Information</div>

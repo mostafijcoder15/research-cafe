@@ -8,6 +8,17 @@ use App\Models\Company;
 
 class Event extends Model
 {
+    const TYPE_EVENT = 'event';
+
+    const ACTION_PUBLISH = 'publish';
+    const ACTION_DRAFT   = 'draft';
+
+    const ADMISSION_PAID = 'paid';
+    const ADMISSION_FREE = 'free';
+
+    const FORMAT_ONLINE     = 'online';
+    const FORMAT_IN_PERSON  = 'in_person';
+
     protected $fillable = [
         'create_type',
         'action_type',
@@ -121,104 +132,11 @@ class Event extends Model
         return $this->hasMany(EventTag::class);
     }
 
-    public function getCompletionStatsAttribute()
+    public function event_reg_members()
     {
-        $score = 0;
-        $total = 100;
-
-        // ✅ Base Fields (always required)
-        $baseWeights = [
-            'title' => 8,
-            'summary' => 6,
-            'description' => 10,
-            'session_format' => 5,
-            'admission_type' => 5,
-            'host_type' => 5,
-            'banner' => 4,
-        ];
-
-        foreach ($baseWeights as $field => $weight) {
-            if (!empty($this->$field)) {
-                $score += $weight;
-            }
-        }
-
-        // ✅ Session Format ভিত্তিক
-        if ($this->session_format == 'online') {
-
-            $onlineWeights = [
-                'start_date' => 6,
-                'start_time' => 4,
-                'end_date' => 6,
-                'end_time' => 4,
-                'venue_session_link' => 8,
-            ];
-
-            foreach ($onlineWeights as $field => $weight) {
-                if (!empty($this->$field)) {
-                    $score += $weight;
-                }
-            }
-
-        } elseif ($this->session_format == 'in_person') {
-
-            $offlineWeights = [
-                'start_date' => 6,
-                'start_time' => 4,
-                'end_date' => 6,
-                'end_time' => 4,
-                'venue_name' => 5,
-                'venue_address' => 5,
-                'venue_city' => 3,
-                'venue_post_code' => 2,
-                'venue_country' => 3,
-            ];
-
-            foreach ($offlineWeights as $field => $weight) {
-                if (!empty($this->$field)) {
-                    $score += $weight;
-                }
-            }
-        }
-
-        // ✅ Paid Event
-        if ($this->admission_type == 'paid') {
-
-            $paidWeights = [
-                'admission_amount' => 6,
-                'admission_currency' => 4,
-            ];
-
-            foreach ($paidWeights as $field => $weight) {
-                if (!empty($this->$field)) {
-                    $score += $weight;
-                }
-            }
-        }
-
-        // ✅ Relations (important blocks)
-        $relationWeights = [
-            'sessions' => 6,
-            'speakers' => 4,
-            'requirements' => 3,
-            'learnings' => 3,
-            'skills' => 3,
-        ];
-
-        foreach ($relationWeights as $relation => $weight) {
-            if ($this->$relation && $this->$relation->count() > 0) {
-                $score += $weight;
-            }
-        }
-
-        // ✅ Final শতাংশ (max 100)
-        $percentage = min(round($score), 100);
-
-        return [
-            'filled' => $score,
-            'total' => $total,
-            'percentage' => $percentage
-        ];
+        return $this->hasMany(EventMembership::class);
     }
+ 
+    
 
 }

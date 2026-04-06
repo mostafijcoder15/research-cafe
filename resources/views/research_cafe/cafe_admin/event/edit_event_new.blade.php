@@ -1633,7 +1633,7 @@ textarea {
                         <div class="row align-items-end g-4">
                             <div class="col-lg-7">
                                 <div class="sec-eyebrow">Research Café · Event Creator</div>
-                                <h1>Create &amp; Publish <em>The Next Event</em></h1>
+                                <h1>Update &amp; Publish <em>The Next Event</em></h1>
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">
@@ -1718,7 +1718,7 @@ textarea {
                     ══════════════════════════════════════ -->
                     <div id="page1" class="page active">
                         <div class="page-container">
-                            <div class="form-topbar">
+                            {{-- <div class="form-topbar">
                                 <div class="form-topbar-left">
                                     <div class="form-topbar-icon">
                                     <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
@@ -1744,7 +1744,7 @@ textarea {
                                     </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <!-- Basic Info -->
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label">Basic Information</div>
@@ -2171,7 +2171,7 @@ textarea {
                     ══════════════════════════════════════ -->
                     <div id="page2" class="page">
                         <div class="page-container">
-                            <div class="form-topbar">
+                            {{-- <div class="form-topbar">
                                 <div class="form-topbar-left">
                                     <div class="form-topbar-icon">
                                     <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
@@ -2204,7 +2204,7 @@ textarea {
                                     </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <!-- What You'll Learn -->
                             <div class="accordion">
                                 <div class="acc-header open" onclick="toggleAcc(this)">
