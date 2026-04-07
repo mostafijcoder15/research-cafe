@@ -43,8 +43,7 @@
                                         $start = \Carbon\Carbon::parse($event->start_date.' '.$event->start_time);
                                         $end = \Carbon\Carbon::parse($event->end_date.' '.$event->end_time);
                                         $now = \Carbon\Carbon::now(); 
-                                        $isEnded = $now->greaterThan($end);
-                                        $isLive = $now->between($start, $end);
+                                        $isEnded = $now->greaterThan($end); 
                                     @endphp
 
                                     @if($isEnded)
@@ -70,10 +69,12 @@
                                 {{ $event->start_date ?  date('d M Y', strtotime($event->start_date)) : ''}}
                                 <span class="light-text d-block">
                                     {{ utc_to_ltz($event->start_time, 'g:i A', local_tz($adminUser)) }}
+                                    -
+                                    {{ utc_to_ltz($event->end_time, 'g:i A', local_tz($adminUser)) }}
                                 </span>
-                                @if($isLive)
+                                @if($event->is_live)
                                     <span class="gen-badge green mt-1">
-                                        <span class="pulse-dot"></span> Live Now
+                                        <span class="pulse-dot"></span> Live
                                     </span>
                                 @endif
                             </td>

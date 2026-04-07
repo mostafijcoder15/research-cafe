@@ -1316,6 +1316,7 @@ class AjaxController extends Controller
             EventMembership::create([
                 'event_id'=> $req->event_id,
                 'member_id'=> $req->member_id,
+                'inline_payment'=> $req->inline_payment,
                 'comments'=> $req->comments,
                 'created_by'=> $adminUser->id,
             ]);
