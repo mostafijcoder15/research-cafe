@@ -25,6 +25,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
                 ->name('cafe-dashboard');
 
+        Route::get('/dashboard-new',
+                [App\Http\Controllers\ResearchCafeController::class,'researchDashboardNew'])
+                ->name('cafe-dashboard-new');
+
         // Route::get('event-details',
         //         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])
         //         ->name('cafe-event-details');

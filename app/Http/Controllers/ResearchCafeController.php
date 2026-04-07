@@ -79,6 +79,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.dashboard', $data);
     }
 
+    public function researchDashboardNew(){ 
+        return view('research_cafe.dashboard_new');
+    }
+
     public function researchEventDetails(){ 
         return view('research_cafe.event_details');
     }
