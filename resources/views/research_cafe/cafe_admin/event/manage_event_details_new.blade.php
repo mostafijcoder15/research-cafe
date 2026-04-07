@@ -1359,6 +1359,7 @@
                             </div>
                         </div>
                         <!-- Organizer -->
+                         @if(!empty($eventDetails->host_company_id) || !empty($eventDetails->host_member_id))
                         <div class="rc-card pb mb-3">
                             @if(!empty($eventDetails->host_company_id))
                                 <div class="sec-label sec-label--tight">Organizer</div>
@@ -1372,23 +1373,24 @@
                                     </div>
                                 </div>
                             @endif
-                        <!-- Host -->
-                        @if(!empty($eventDetails->host_member_id))
-                            <div class="rc-card pb mb-3">
-                                <div class="sec-label sec-label--tight">Host</div>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="org-avatar">
-                                        {{ isset($eventDetails->hostMember->first_name) ? strtoupper(substr($eventDetails->hostMember->first_name, 0, 1)) : '' }}
-                                        {{ isset($eventDetails->hostMember->last_name) ? strtoupper(substr($eventDetails->hostMember->last_name, 0, 1)) : '' }}
-                                    </div>
-                                    <div>
-                                    <div class="org-name">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</div>
-                                    <div class="org-role">{{ $eventDetails->hostMember->email ?? '' }}</div>
+                            <!-- Host -->
+                            @if(!empty($eventDetails->host_member_id))
+                                <div class="rc-card pb mb-3">
+                                    <div class="sec-label sec-label--tight">Host</div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="org-avatar">
+                                            {{ isset($eventDetails->hostMember->first_name) ? strtoupper(substr($eventDetails->hostMember->first_name, 0, 1)) : '' }}
+                                            {{ isset($eventDetails->hostMember->last_name) ? strtoupper(substr($eventDetails->hostMember->last_name, 0, 1)) : '' }}
+                                        </div>
+                                        <div>
+                                        <div class="org-name">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</div>
+                                        <div class="org-role">{{ $eventDetails->hostMember->email ?? '' }}</div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        @endif
-                    </div>
+                            @endif 
+                        </div>
+                     @endif
                     <!-- /col-lg-4 -->
                 </div>
                 <!-- /row -->

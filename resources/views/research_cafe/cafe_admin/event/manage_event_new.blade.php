@@ -293,7 +293,12 @@
                 </div>
                 <!-- Events Table -->
                 <div class="sec-label">
-                    All Events
+                    <div class="col-md-10"> 
+                        All Events 
+                    </div>
+                    <div class="col-md-2">
+                        <a href="{{ route('admin.create-event-new') }}" type="button" class="btn gen_btn">Create New Event</a>
+                    </div> 
                 </div>
                 <!-- Filter Bar -->
                 <div class="filter-bar mb-4">
