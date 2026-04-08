@@ -131,7 +131,7 @@
 .flex-box:last-child {
 	border-bottom: none;
 }
-.flex-box.big .text-box {
+.flex-box.big .avatar-box {
 	width: 44px;
 	height: 44px;
 	border-radius: 6px;
@@ -145,6 +145,9 @@
 	color: var(--primary);
 	flex-shrink: 0;
 	letter-spacing: -0.5px;
+}
+.flex-box.big .avatar-box img {
+	border-radius: 6px;
 }
 .flex-box.big .flex-icon {
 	width: 44px;
@@ -368,70 +371,53 @@
 	box-shadow: 0 0 0 2px rgba(232, 82, 26, 0.4);
 	flex-shrink: 0;
 }
-
 /* Feat body */
-.feat-body {
+.featured-section .feat-body {
 	position: relative;
 	z-index: 2;
 }
-.feat-col {
+.featured-section .feat-body .feat-col {
 	padding: 22px 24px;
+    border-right: 1px solid #ceceeb;
 }
-.feat-col-first {
+.featured-section .feat-body .feat-col:last-child {
+    border-right: none;
+}
+.featured-section .feat-body .feat-col-first {
 	padding-left: 28px;
 }
-.feat-col-last {
+.featured-section .feat-body .feat-col-last {
 	padding-right: 28px;
 }
-.feat-divider {
-	background: rgba(68, 68, 170, 0.12);
-	width: 1px;
-	padding: 0;
-}
-
-.feat-title {
-	font-size: 16px;
-	font-weight: 800;
-	color: var(--navy);
-	letter-spacing: -0.2px;
-	line-height: 1.25;
-	margin-bottom: 10px;
-}
-
-.feat-desc {
+.featured-section .feat-body .feat-desc {
 	font-size: 13px;
 	font-weight: 500;
 	color: #3c3960;
 	line-height: 1.62;
 	margin-bottom: 18px;
 }
-
-.feat-info-table {
+.featured-section .feat-body .feat-info-table {
 	width: 100%;
 	border-collapse: collapse;
 	margin-bottom: 6px;
 }
-.feat-info-table .flex-box .flex-info .flex-label {
+.featured-section .feat-body .feat-info-table .flex-box .flex-info .flex-label {
 	font-weight: 600;
 }
-
-.feat-info-table tr {
+.featured-section .feat-body .feat-info-table tr {
 	border-bottom: 1px solid rgba(68, 68, 170, 0.10);
 }
-
-.feat-info-table tr:last-child {
+.featured-section .feat-body .feat-info-table tr:last-child {
 	border-bottom: none;
 }
-
-.feat-info-table td {
+.featured-section .feat-body .feat-info-table td {
 	padding: 9px 0;
 	vertical-align: middle;
 }
-
-.feat-body .flex-box .flex-icon{
+.featured-section .feat-body .flex-box .flex-icon{
     border: 1px solid rgba(68, 68, 170, 0.15);
 }
-.part-label {
+.featured-section .feat-body .part-label {
 	font-size: 10px;
 	font-weight: 700;
 	text-transform: uppercase;
@@ -439,31 +425,29 @@
 	color: var(--text-muted);
 	margin-bottom: 14px;
 }
-.event-details .flex-box{
+.featured-section .feat-body .event-details .flex-box{
     margin-bottom: 6px;
 }
-.event-details .flex-box .flex-info{
+.featured-section .feat-body .event-details .flex-box .flex-info{
     align-self: flex-start;
 }
-.event-details .flex-box .flex-info .bold-line-sm{
+.featured-section .feat-body .event-details .flex-box .flex-info .bold-line-sm{
     font-size: 12px !important;
     font-weight: 600;
 }
-.inline-divider {
+.featured-section .feat-body .inline-divider {
     height: 1px;
     background: rgba(123,110,200,0.12);
     margin: 14px 0 12px;
 }
-
-.uni-name {
+.featured-section .feat-body .flex-box .flex-info .uni-name {
 	font-size: 12px;
 	font-weight: 600;
 	color: #4444aa;
 	margin-top: 1px;
 }
-
 /* Feat footer */
-.feat-footer {
+.featured-section .feat-footer {
 	position: relative;
 	z-index: 2;
 	border-top: 1px solid rgba(68, 68, 170, 0.12);
@@ -471,12 +455,276 @@
 	background: rgba(255, 255, 255, 0.70);
 	backdrop-filter: blur(12px);
 }
-.feat-footer .gen-badge .fi{
+.featured-section .feat-footer .gen-badge .fi{
     font-size: 11px;
     top: 1px;
     position: relative;
     margin-right: 6px;
 }
+/* ─── UPCOMING SECTION ─── */
+.upcoming-section .view-all {
+    font-size: 11px;
+    font-weight: 800;
+    color: #3d1f6e;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1px solid #d0ede8;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-left: auto;
+    margin-top: -10px;
+}
+.upcoming-section .view-all:hover {
+	background: #ede9f9;
+    border-color: rgba(123, 110, 200, 0.45);
+}
+.upcoming-section .view-all .fi {
+	font-size: 12px;
+    top: 2px;
+    position: relative;
+}
+.upcoming-section.event .view-all {
+	color: var(--primary);
+}
+.upcoming-section.event .view-all:hover {
+	background: var(--primary-soft);
+	border: 1px solid #c8c8f0;
+}
+.upcoming-section.workshop .view-all {
+	color: var(--success);
+}
+.upcoming-section.workshop .view-all:hover {
+	background: var(--success-soft);
+	border: 1px solid #a8ddd5;
+}
+.upcoming-section.course .view-all {
+	color: var(--accent-c);
+}
+.upcoming-section.course .view-all:hover {
+	background: var(--accent-soft);
+	border: 1px solid #f5b89a;
+}
+/* ─── CARDS ─── */
+.upcoming-section .card {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius);
+	border: none;
+	transition: transform 0.2s, box-shadow 0.2s;
+	display: flex;
+	flex-direction: column;
+	background:
+		radial-gradient(ellipse 55% 80% at -5% 40%, rgba(91, 91, 214, 0.13) 0%, transparent 55%),
+		radial-gradient(ellipse 50% 70% at 105% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 55%),
+		radial-gradient(ellipse 60% 50% at 50% 115%, rgba(91, 91, 214, 0.10) 0%, transparent 55%),
+		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
+}
+.upcoming-section .card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 32px rgba(91, 91, 214, 0.16);
+}
+.upcoming-section .card .card-thumb {
+	position: relative;
+	height: 120px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+.upcoming-section .card .card-thumb .thumb-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden; /* important for cropping like background */
+    position: relative;
+}
+.upcoming-section .card .card-thumb .thumb-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* this replaces background-size: cover */
+    object-position: center; /* same as background-position */
+    transition: transform 0.32s;
+}
+.upcoming-section .card:hover .thumb-bg {
+	transform: scale(1.04);
+}
+.upcoming-section .card .card-thumb .thumb-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(30, 27, 58, 0.28) 0%, transparent 40%, rgba(30, 27, 58, 0.38) 85%);
+}
+.upcoming-section .card .card-thumb .thumb-badges {
+	position: absolute;
+	top: 9px;
+	left: 9px;
+	right: 9px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge {
+	font-size: 14px;
+	font-weight: 800;
+	color: #fff;
+	background: rgba(30, 27, 58, 0.72);
+	padding: 5px 11px;
+	border-radius: 7px;
+	backdrop-filter: blur(10px);
+	line-height: 1.25;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
+	font-size: 10px;
+	font-weight: 600;
+	opacity: 0.82;
+	display: block;
+	margin-top: 1px;
+}
+.upcoming-section .card .card-thumb .thumb-badges .price {
+	font-size: 12px;
+	font-weight: 700;
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format {
+	position: absolute;
+    bottom: 9px;
+    left: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format .fi {
+	top: 1px;
+    font-size: 10px;
+    position: relative;
+}
+.upcoming-section .card .card-body {
+	padding: 12px 14px 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+}
+.upcoming-section .card .card-body .title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--navy);
+	line-height: 1.35;
+	margin-bottom: 10px;
+}
+.upcoming-section .card .card-body .icon-text {
+	flex-direction: column;
+    gap: 2px;
+}
+.upcoming-section .card .card-body .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 13px;
+    border-top: 1px solid rgba(91, 91, 214, 0.15);
+    margin-top: auto;
+    background: transparent;
+}
+.upcoming-section .card .card-body .card-footer .speakers {
+	display: flex;
+	align-items: center;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	border: 2px solid var(--surface);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 9px;
+	font-weight: 800;
+	flex-shrink: 0;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker:not(:first-child) {
+	margin-left: -8px;
+}
+/* ─── Event ─── */
+.upcoming-section.event .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(91, 91, 214, 0.32);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.upcoming-section.event .card .card-thumb .thumb-badges .price {
+	background: var(--primary);
+}
+.upcoming-section.event .card .card-thumb .thumb-format {
+	background: var(--primary);
+}
+.upcoming-section.event .card .card-body .gen-badge.event {
+    background: var(--primary-soft);
+    color: var(--primary);
+    width: fit-content;
+}
+.upcoming-section.event .card .card-body .icon-text .fi {
+	color: var(--primary);
+}
+.upcoming-section.event .card .card-body .card-footer .speakers .speaker {
+	background: var(--primary-soft);
+	color: var(--primary);
+}
+/* ─── Workshop ─── */
+.upcoming-section.workshop .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(2, 44, 34, 0.70);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.upcoming-section.workshop .card .card-thumb .thumb-badges .price {
+	background: var(--success);
+}
+.upcoming-section.workshop .card .card-thumb .thumb-format {
+	background: var(--success);
+}
+.upcoming-section.workshop .card .card-body .gen-badge.workshop {
+    background: var(--success-soft);
+    color: var(--success);
+    width: fit-content;
+}
+.upcoming-section.workshop .card .card-body .icon-text .fi {
+	color: var(--success);
+}
+.upcoming-section.workshop .card .card-body .card-footer .speakers .speaker {
+	background: var(--success-soft);
+	color: var(--success);
+}
+/* ─── Course ─── */
+.upcoming-section.course .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(80, 20, 5, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.upcoming-section.course .card .card-thumb .thumb-badges .price {
+	background: var(--accent-c);
+}
+.upcoming-section.course .card .card-thumb .thumb-format {
+	background: var(--accent-c);
+}
+.upcoming-section.course .card .card-body .gen-badge.course {
+    background: var(--accent-soft);
+    color: var(--accent-c);
+    width: fit-content;
+}
+.upcoming-section.course .card .card-body .icon-text .fi {
+	color: var(--accent-c);
+}
+.upcoming-section.course .card .card-body .card-footer .speakers .speaker {
+	background: var(--accent-soft);
+	color: var(--accent-c);
+}
+
 
 </style>
 @endpush
@@ -501,7 +749,7 @@
                         <div class="col-lg-4 col-md-5">
                             <div class="membership-card">
                                 <div class="flex-box big">
-                                    <div class="text-box">DS</div>
+                                    <div class="avatar-box">DS</div>
                                     <div class="flex-info">
                                         <div class="bold-line mb-0">Demo Student Account</div>
                                         <div class="flex-label">You're our 110th member</div>
@@ -621,7 +869,7 @@
                     <div class="feat-body">
                         <div class="row g-0">
                             <!-- Col 1: Event info -->
-                            <div class="col-lg-5 feat-col feat-col-first">
+                            <div class="col-lg-6 feat-col feat-col-first">
                                 <p class="feat-desc">We invite you to bring our platform to your campus and build a vibrant community of learners. Our team will provide full support, including resources and expertise, to help you succeed.</p>
                                 <table class="feat-info-table">
                                 <tr>
@@ -702,7 +950,6 @@
                                 </tr>
                                 </table>
                             </div>
-                            <div class="col-auto feat-divider"></div>
                             <!-- Col 2: Event details -->
                             <div class="col-lg-3 feat-col">
                                 <div class="part-label">Event Details</div>
@@ -760,12 +1007,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-auto feat-divider"></div>
                             <!-- Col 3: Speakers -->
                             <div class="col-lg-3 feat-col feat-col-last">
                                 <div class="part-label">Speakers</div>
                                 <div class="flex-box big">
-                                    <div class="text-box">DN</div>
+                                    <div class="avatar-box">
+                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                    </div>
+                                    {{-- <div class="avatar-box">DN</div> --}}
                                     <div class="flex-info">
                                         <div class="bold-line-sm">Demo Name</div>
                                         <div class="flex-label">Lecturer</div>
@@ -774,7 +1023,9 @@
                                 </div>
                                 <div class="inline-divider"></div>
                                 <div class="flex-box big">
-                                    <div class="text-box">DT</div>
+                                    <div class="avatar-box">
+                                        <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
+                                    </div>
                                     <div class="flex-info">
                                         <div class="bold-line-sm">Demo Teacher</div>
                                         <div class="flex-label">Sr. Lecturer</div>
@@ -809,6 +1060,718 @@
                         </div>
                     </div>
                     <div class="featured-bottomline"></div>
+                </div>
+                <!-- Upcoming Events -->
+                <div class="upcoming-section event mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Upcoming Events</div>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="#" class="view-all">
+                                View All 
+                                <i class="fi fi-rr-angle-small-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Collaborative Research Methods Workshop</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 90 minutes</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 15 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Open Data & Reproducible Science Symposium</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Upcoming Workshop -->
+                <div class="upcoming-section workshop mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Research Skill Development — Workshops</div>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="#" class="view-all">
+                                View All 
+                                <i class="fi fi-rr-angle-small-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <style>
+                        /* ─── WORKSHOP STRIP ─── */
+                        .strip-area {
+                            position: relative;
+                            overflow: hidden;
+                            border-radius: var(--radius);
+                            margin-top: 16px;
+                            min-height: 148px;
+                            display: flex;
+                            align-items: stretch;
+                            background: #ffffff;
+                            border: 1px solid var(--border);
+                        }
+                        .strip-area::after {
+                            content: '';
+                            position: absolute;
+                            right: 0;
+                            top: 0;
+                            width: 55%;
+                            height: 100%;
+                            pointer-events: none;
+                            z-index: 0;
+                        }
+                        .strip-area .content {
+                            position: relative;
+                            z-index: 1;
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            padding: 0;
+                            gap: 0;
+                            min-width: 0;
+                        }
+                        .strip-area .content .top-row {
+                            padding: 18px 24px 14px 28px;
+                        }
+                        .strip-area .content .top-row .left {
+                            min-width: 0;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 6px;
+                        }
+                        .strip-area .content .top-row .right {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-end;
+                            justify-content: flex-start;
+                            gap: 8px;
+                            padding-top: 4px;
+                        }
+                        .strip-area .content .top-row .left .eyebrow {
+                            font-size: 9px;
+                            font-weight: 800;
+                            letter-spacing: 1.2px;
+                            text-transform: uppercase;
+                            display: flex;
+                            align-items: center;
+                            gap: 6px;
+                        }
+                        .strip-area .content .top-row .left .eyebrow::before {
+                            content: '';
+                            display: block;
+                            width: 12px;
+                            height: 2px;
+                            border-radius: 2px;
+                        }
+                        .strip-area .content .top-row .left .title {
+                            font-size: 16px;
+                            font-weight: 800;
+                            color: var(--navy);
+                            letter-spacing: -0.2px;
+                            line-height: 1.25;
+                            display: -webkit-box;
+                            -webkit-line-clamp: 2;
+                            -webkit-box-orient: vertical;
+                            overflow: hidden;
+                        }
+                        .strip-area .content .top-row .right .gen-badge {
+                            border: 1px solid rgba(68, 68, 170, 0.15);
+                        }
+                        .strip-area .content .top-row .right .gen-badge.left {
+                            background: var(--success-soft);
+                            color: var(--success);
+                            border: 1px solid #a8ddd5;
+                        }
+                        
+
+
+                        .strip-area.workshop::after {
+                            background:
+                                repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(15, 118, 93, 0.055) 20px, rgba(15, 118, 93, 0.055) 22px),
+                                repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(5, 150, 105, 0.04) 32px, rgba(5, 150, 105, 0.04) 34px);
+                            mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+                            -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+                        }
+                        .strip-area.workshop .blob-purple {
+                            display: block;
+                            position: absolute;
+                            top: -70px;
+                            right: 40px;
+                            width: 260px;
+                            height: 260px;
+                            border-radius: 50%;
+                            pointer-events: none;
+                            background: radial-gradient(circle, rgba(5, 150, 105, 0.16) 0%, transparent 65%);
+                            filter: blur(44px);
+                            z-index: 0;
+                        }
+                        .strip-area.workshop .blob-crimson {
+                            display: block;
+                            position: absolute;
+                            bottom: -50px;
+                            right: -20px;
+                            width: 200px;
+                            height: 200px;
+                            border-radius: 50%;
+                            pointer-events: none;
+                            background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 65%);
+                            filter: blur(36px);
+                            z-index: 0;
+                        }
+                        .strip-area.workshop .dot-grid {
+                            position: absolute;
+                            inset: 0;
+                            pointer-events: none;
+                            z-index: 0;
+                            background-image: radial-gradient(circle, rgba(5, 150, 105, 0.18) 1px, transparent 1px);
+                            background-size: 26px 26px;
+                            mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+                            -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+                        }
+                        .strip-area.workshop .content .top-row .left .eyebrow {
+                            color: #059669;
+                        }
+                        .strip-area.workshop .content .top-row .left .eyebrow::before {
+                            background: #059669;
+                        }
+                        .strip-area.workshop .content .top-row .right .btn-rc-primary {
+                            background: var(--success);
+                        }
+                        .strip-area.workshop .content .top-row .right .btn-rc-primary:hover {
+                            background: var(--success-light);
+                            box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
+                        }
+
+                        .strip-area.workshop .content .divider-row {
+                            padding: 7px 24px 12px;
+                            position: relative;
+                            z-index: 1;
+                        }
+
+                        .strip-area.workshop .content .divider-row::before {
+                            content: '';
+                            position: absolute;
+                            top: 0;
+                            left: 28px;
+                            right: 24px;
+                            height: 1px;
+                            background: rgba(5, 150, 105, 0.22);
+                        }
+
+                        .strip-area.workshop .content .divider-row .reg-close .item {
+                            color: var(--success);
+                        }
+                        .strip-area.workshop .content .divider-row .reg-close .item strong {
+                            color: var(--success);
+                        }
+                        .strip-area.workshop .content .divider-row .speaker .item .fi {
+                            color: var(--success);
+                        }
+                        .strip-area.workshop .content .divider-row .speaker .item strong {
+                            color: var(--success);
+                        }
+
+                        .workshop-reg-close .fi {
+                            font-size: 11px;
+                        }
+
+                        .workshop-speakers {
+                            display: flex;
+                            align-items: center;
+                            gap: 6px;
+                            flex-shrink: 0;
+                        }
+
+                        .workshop-spk-icon .fi {
+                            color: #059669;
+                            font-size: 13px;
+                        }
+
+                        .workshop-spk-instructor {
+                            font-size: 9px;
+                            font-weight: 800;
+                            text-transform: uppercase;
+                            letter-spacing: 1px;
+                            color: #059669;
+                        }
+
+                        .workshop-spk-sep {
+                            width: 3px;
+                            height: 3px;
+                            border-radius: 50%;
+                            background: rgba(0, 0, 0, 0.25);
+                            flex-shrink: 0;
+                        }
+
+                        .workshop-spk-name {
+                            font-size: 12px;
+                            font-weight: 400;
+                            color: #1a1a1a;
+                        }
+
+                        .workshop-spk-role {
+                            font-size: 12px;
+                            font-weight: 400;
+                            color: #1a1a1a;
+                        }
+
+                        
+
+                        .workshop-chips {
+                            display: flex;
+                            align-items: center;
+                            gap: 5px;
+                            flex-wrap: wrap;
+                            justify-content: flex-end;
+                        }
+
+                        .workshop-chip {
+                            font-size: 9px;
+                            font-weight: 700;
+                            padding: 2px 8px;
+                            border-radius: 20px;
+                            white-space: nowrap;
+                        }
+
+                        .workshop-chip-crimson {
+                            background: #d1fae5;
+                            color: #065f46;
+                            border: 1px solid rgba(5, 150, 105, 0.25);
+                        }
+
+                        .workshop-chip-neutral {
+                            background: rgba(255, 255, 255, 0.75);
+                            color: var(--text-muted);
+                            border: 1px solid var(--border);
+                        }
+
+                        .workshop-cta {
+                            background: #059669;
+                            color: #fff;
+                            font-size: 11px;
+                            font-weight: 700;
+                            border: none;
+                            cursor: pointer;
+                            border-radius: var(--radius-sm);
+                            padding: 8px 14px;
+                            font-family: var(--font);
+                            transition: all 0.2s;
+                            white-space: nowrap;
+                            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+                        }
+
+                        .workshop-cta:hover {
+                            background: #047857;
+                        }
+                    </style>
+                    <!-- Featured Workshop Strip -->
+                    <div class="strip-area workshop mb-4">
+                        <div class="blob-purple"></div>
+                        <div class="blob-crimson"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Featured Workshop</div>
+                                        <div class="title">2nd Event Sample — Collaborative Research Methods</div>
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-calendar"></i>18 Mar 2026</div>
+                                            <div class="item"><i class="fi fi-rr-clock"></i>10:00 – 11:00 AM</div>
+                                            <div class="item"><i class="fi fi-rr-user"></i>In Person</div>
+                                        </div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item"><i class="fi fi-rr-marker"></i>King's College London</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge left">Only 12 seats left</span>
+                                            <span class="gen-badge ms-2">Max 40</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Reserve a Seat — £ 50</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="divider-row">
+                                <div class="row align-items-center g-2">
+                                    <div class="col-auto">
+                                        <div class="icon-text reg-close">
+                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration Closes 18 Mar 2026, 10:00 AM</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="col d-flex justify-content-end">
+                                        <div class="icon-text speaker">
+                                            <div class="item">
+                                                <i class="fi fi-rr-user"></i>
+                                                <strong>Instructor</strong> · 
+                                                Demo Name · Lecturer · Demo University
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge workshop mb-2">Workshop</div>
+                                    <div class="title">Collaborative Research Methods Workshop</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 90 minutes</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 15 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge workshop mb-2">Workshop</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge workshop mb-2">Workshop</div>
+                                    <div class="title">Open Data & Reproducible Science Symposium</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Upcoming Course -->
+                <div class="upcoming-section course mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Research Skill Development — Courses</div>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="#" class="view-all">
+                                View All 
+                                <i class="fi fi-rr-angle-small-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge course mb-2">Course</div>
+                                    <div class="title">Advanced Doctoral Research Methodology</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>8 weeks</strong> Enrolment Closes 22 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge course mb-2">Course</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>6 weeks</strong> Enrolment Closes 28 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge course mb-2">Course</div>
+                                    <div class="title">Introduction to Open Research & Data Management</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>4 weeks</strong> Enrolment Closes 07 Apr 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">JK</div>
+                                            <div class="speaker">ML</div>
+                                            <div class="speaker">AR</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
