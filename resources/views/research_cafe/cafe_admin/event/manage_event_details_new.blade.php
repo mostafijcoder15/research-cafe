@@ -894,6 +894,64 @@
 	animation-delay: .15s;
 }
 
+/* ------------------------------------------------------------------------------
+  *
+  *  # Twiter Typeahead
+  *
+  *  Styles for typeahead.bundle.min.js - input suggestion engine
+  *
+  * ---------------------------------------------------------------------------- */
+    .twitter-typeahead {
+        width: 100%;
+    }
+    .tt-hint {
+        color: #999;
+    }
+    .tt-menu {
+        width: 100%;
+        margin-top: 0.125rem;
+        min-width: 11.25rem;
+        padding: 0.5rem 0;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        max-height: 350px;
+        overflow-y: auto;
+        border-radius: 0.1875rem;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+    .typeahead-scrollable .tt-menu {
+        max-height: 250px;
+    }
+    .tt-suggestion {
+        color: #333;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: all ease-in-out 0.15s;
+    }
+    @media screen and (prefers-reduced-motion: reduce) {
+        .tt-suggestion {
+        transition: none;
+        }
+    }
+    .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
+        color: #333;
+        background-color: #f5f5f5;
+    }
+    .tt-heading {
+        padding: 0.5rem 1rem;
+        display: block;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .tt-dataset-group:first-child .tt-heading:first-child {
+        margin-top: 0;
+    }
+    .typeahead-template .empty-message {
+        padding: 0.5rem 1rem;
+        text-align: center;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -924,9 +982,15 @@
                                 <div class="hero-id">
                                     <span class="hero-id__evtnum">#EVT-2026-0047</span>
                                     <span class="hero-id__sep">·</span>
-                                    <span>Created 20 Feb 2026</span>
+                                    <span>Created {{ date('d M Y', strtotime($eventDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
-                                    <span class="hero-id__status">Active</span>
+                                    <span class="hero-id__status">
+                                        @if($eventDetails->action_type =='publish')
+                                            Active
+                                        @else 
+                                            Draft
+                                        @endif
+                                    </span>
                                 </div>
                                 <div class="stats-glass">
                                     <div class="stat-item">
@@ -966,13 +1030,15 @@
                                         <div class="cd-sep">:</div>
                                         <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit-lbl">Secs</span></div>
                                     </div>
-                                    <div class="cd-footer">
-                                        <strong>27 Mar 2026</strong>
-                                        <div class="cd-footer-dot"></div>
-                                        <span>3:00 PM</span>
-                                        <div class="cd-footer-dot"></div>
-                                        <span>Dhaka</span>
-                                    </div>
+                                    @if($eventDetails->start_date)
+                                        <div class="cd-footer">
+                                            <strong>{{ $eventDetails->start_date ?  date('d M Y', strtotime($eventDetails->start_date)) : ''}}</strong>
+                                            <div class="cd-footer-dot"></div>
+                                            <span>{{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}</span>
+                                            <div class="cd-footer-dot"></div>
+                                            <span> {{ $eventDetails->venue_city }}</span>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -988,10 +1054,16 @@
                         <div class="rc-card pb mb-3">
                             <div class="sec-label">Event Details</div>
                             <div class="review-banner-placeholder">
-                                <i class="fi fi-rr-picture d-flex"></i>
-                                <span class="text-muted-sm">Event Banner</span>
+                                @if(!empty($eventDetails->banner))
+                                    <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
+                                    class="img-fluid rounded"
+                                    alt="">
+                                @else
+                                    <i class="fi fi-rr-picture d-flex"></i>
+                                    <span class="text-muted-sm">Event Banner</span>
+                                @endif 
                             </div>
-                            <p class="about-det-body">To get started, simply gather a group of 10 students who are eager to develop their research skills, and we will guide you through every step of the way. Contact us to explore how we can collaborate and bring this initiative to your campus. This event is an excellent opportunity to network with peers, gain hands-on research experience, and earn a certificate of participation.</p>
+                            <p class="about-det-body">{!! $eventDetails->description !!}</p>
                             <div class="meta-row">
                                 @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
                                     <div class="meta-item">
@@ -1009,98 +1081,109 @@
                             </div>
                         </div>
                         <!-- Agenda -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Session Agenda</div>
-                            <div class="agenda-item">
-                                <div class="gen-bdg-bold">3:00 PM</div>
-                                <div>
-                                <div class="agenda-title">Welcome &amp; Orientation</div>
-                                <div class="agenda-desc">Introduction to Research Café, platform overview, and goals of the session.</div>
+                        @if($eventDetails->sessions && count($eventDetails->sessions) > 0)
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Session Agenda</div>
+                                @foreach($eventDetails->sessions as $sns)
+                                    <div class="agenda-item">
+                                        <div class="gen-bdg-bold">
+                                            {{ \Carbon\Carbon::parse($sns->session_time)->setTimezone($eventDetails->time_zone ?? 'UTC')->format('h:i A') }}
+                                        </div>
+                                        <div>
+                                        <div class="agenda-title">{{ $sns->session}}</div>
+                                        <div class="agenda-desc">{{ $sns->description }}</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                                {{-- <div class="agenda-item">
+                                    <div class="gen-bdg-bold">3:20 PM</div>
+                                    <div>
+                                    <div class="agenda-title">Keynote: Research in the Modern Age</div>
+                                    <div class="agenda-desc">A deep-dive into contemporary research methodologies and tools available for students.</div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="agenda-item">
-                                <div class="gen-bdg-bold">3:20 PM</div>
-                                <div>
-                                <div class="agenda-title">Keynote: Research in the Modern Age</div>
-                                <div class="agenda-desc">A deep-dive into contemporary research methodologies and tools available for students.</div>
+                                <div class="agenda-item">
+                                    <div class="gen-bdg-bold">4:00 PM</div>
+                                    <div>
+                                    <div class="agenda-title">Hands-on Workshop</div>
+                                    <div class="agenda-desc">Interactive group exercise — students explore a real research brief with facilitator guidance.</div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="agenda-item">
-                                <div class="gen-bdg-bold">4:00 PM</div>
-                                <div>
-                                <div class="agenda-title">Hands-on Workshop</div>
-                                <div class="agenda-desc">Interactive group exercise — students explore a real research brief with facilitator guidance.</div>
+                                <div class="agenda-item">
+                                    <div class="gen-bdg-bold">4:40 PM</div>
+                                    <div>
+                                    <div class="agenda-title">Q&amp;A + Open Discussion</div>
+                                    <div class="agenda-desc">Open floor for questions, campus collaboration opportunities, and next steps.</div>
+                                    </div>
                                 </div>
+                                <div class="agenda-item">
+                                    <div class="gen-bdg-bold">5:00 PM</div>
+                                    <div>
+                                    <div class="agenda-title">Wrap-up &amp; Certificate Distribution</div>
+                                    <div class="agenda-desc">Closing remarks, certificate of participation, and group photo.</div>
+                                    </div>
+                                </div> --}}
                             </div>
-                            <div class="agenda-item">
-                                <div class="gen-bdg-bold">4:40 PM</div>
-                                <div>
-                                <div class="agenda-title">Q&amp;A + Open Discussion</div>
-                                <div class="agenda-desc">Open floor for questions, campus collaboration opportunities, and next steps.</div>
-                                </div>
-                            </div>
-                            <div class="agenda-item">
-                                <div class="gen-bdg-bold">5:00 PM</div>
-                                <div>
-                                <div class="agenda-title">Wrap-up &amp; Certificate Distribution</div>
-                                <div class="agenda-desc">Closing remarks, certificate of participation, and group photo.</div>
-                                </div>
-                            </div>
-                        </div>
+                        @endif
                         <!-- Speakers -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Speakers</div>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                <div class="speaker-card">
-                                    <div class="sp-av">
-                                        <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina">
+                        @if($eventDetails->speakers && count($eventDetails->speakers) > 0)
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Speakers</div>
+                                <div class="row g-3">
+                                    @foreach($eventDetails->speakers as $spk)
+                                        <div class="col-md-6">
+                                            <div class="speaker-card">
+                                                <div class="sp-av">
+                                                    <i class="fi fi-rr-user" style="color: #272727;"></i>
+                                                    {{-- <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina"> --}}
+                                                </div>
+                                                <div>
+                                                    <div class="sp-name">{{ $spk->name}}    </div>
+                                                    <div class="sp-role">{{ $spk->designation }}</div>
+                                                    <div class="sp-org"><i class="fi fi-rr-building"></i> {{ $spk->university}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                    {{-- <div class="col-md-6">
+                                        <div class="speaker-card">
+                                            <div class="sp-av">
+                                                <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Azerbaijan">
+                                            </div>
+                                            <div>
+                                                <div class="sp-name">Sara Chowdhury</div>
+                                                <div class="sp-role">Associate Professor, Data Science</div>
+                                                <div class="sp-org"><i class="fi fi-rr-building"></i> BRAC University</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <div class="sp-name">Dr. Rafiqul Islam</div>
-                                        <div class="sp-role">Professor of Research Methodology</div>
-                                        <div class="sp-org"><i class="fi fi-rr-building"></i> University of Dhaka</div>
+                                    <div class="col-md-6">
+                                        <div class="speaker-card">
+                                            <div class="sp-av">
+                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag" data-tooltip="United kingdom">
+                                            </div>
+                                            <div>
+                                                <div class="sp-name">Dr. Mehedi Ahmed</div>
+                                                <div class="sp-role">Head of Academic Affairs</div>
+                                                <div class="sp-org"><i class="fi fi-rr-building"></i> North South University</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                </div>
-                                <div class="col-md-6">
-                                <div class="speaker-card">
-                                    <div class="sp-av">
-                                        <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Azerbaijan">
-                                    </div>
-                                    <div>
-                                        <div class="sp-name">Sara Chowdhury</div>
-                                        <div class="sp-role">Associate Professor, Data Science</div>
-                                        <div class="sp-org"><i class="fi fi-rr-building"></i> BRAC University</div>
-                                    </div>
-                                </div>
-                                </div>
-                                <div class="col-md-6">
-                                <div class="speaker-card">
-                                    <div class="sp-av">
-                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag" data-tooltip="United kingdom">
-                                    </div>
-                                    <div>
-                                        <div class="sp-name">Dr. Mehedi Ahmed</div>
-                                        <div class="sp-role">Head of Academic Affairs</div>
-                                        <div class="sp-org"><i class="fi fi-rr-building"></i> North South University</div>
-                                    </div>
-                                </div>
-                                </div>
-                                <div class="col-md-6">
-                                <div class="speaker-card">
-                                    <div class="sp-av">
-                                        <img src="{{ asset('assets/img/flags/4x3/dz.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Algeria">
-                                    </div>
-                                    <div>
-                                        <div class="sp-name">Tahmina Haque</div>
-                                        <div class="sp-role">Senior Research Fellow</div>
-                                        <div class="sp-org"><i class="fi fi-rr-building"></i> Independent University Bangladesh</div>
-                                    </div>
-                                </div>
+                                    <div class="col-md-6">
+                                        <div class="speaker-card">
+                                            <div class="sp-av">
+                                                <img src="{{ asset('assets/img/flags/4x3/dz.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Algeria">
+                                            </div>
+                                            <div>
+                                                <div class="sp-name">Tahmina Haque</div>
+                                                <div class="sp-role">Senior Research Fellow</div>
+                                                <div class="sp-org"><i class="fi fi-rr-building"></i> Independent University Bangladesh</div>
+                                            </div>
+                                        </div>
+                                    </div> --}}
                                 </div>
                             </div>
-                        </div>
+                        @endif
                     </div>
                     <!-- /col-lg-8 -->
                     <!-- ── SIDEBAR ── -->
@@ -1146,7 +1229,7 @@
                                                 {{ $eventDetails->venueCountry->name ?? ''}}
                                             </span>
                                         </div>
-                                        <div class="info-hint">TBA — confirmed on registration</div>
+                                        {{-- <div class="info-hint">TBA — confirmed on registration</div> --}}
                                     </div>
                                 @endif
                                 @if($eventDetails->admission_currency && $eventDetails->admission_amount)
@@ -1183,11 +1266,11 @@
                                      
                                 </div>
                                 @php
-                                    $capacity = $eventDetails->capacity ?? 0;
-                                    $max = $eventDetails->max_reservation ?? 1; // avoid divide by 0
+                                    $totalReg = $eventDetails->event_reg_members()->count(); 
+                                    $maxCapacity = $eventDetails->capacity ?? 1; // avoid divide by 0
 
-                                    $filledPercent = ($capacity / $max) * 100;
-                                    $remaining = $max - $capacity;
+                                    $filledPercent = ($totalReg / $maxCapacity) * 100;
+                                    $remaining = $maxCapacity - $totalReg;
                                 @endphp
 
                                 <div class="info-row info-row--block">
@@ -1195,7 +1278,7 @@
                                         <i class="fi fi-rr-users info-icon"></i>
                                         <span class="info-key">Capacity</span>
                                         <span class="info-val ms-auto">
-                                            {{ $capacity }} / {{ $max }}
+                                            {{ $totalReg }} / {{ $maxCapacity }}
                                         </span>
                                     </div>
 
@@ -1276,29 +1359,38 @@
                             </div>
                         </div>
                         <!-- Organizer -->
+                         @if(!empty($eventDetails->host_company_id) || !empty($eventDetails->host_member_id))
                         <div class="rc-card pb mb-3">
-                            <div class="sec-label sec-label--tight">Organizer</div>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="org-avatar">RC</div>
-                                <div>
-                                <div class="org-name">Research Cafe Team</div>
-                                <div class="org-role">Primary Organizer</div>
-                                <div class="org-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e08596858e9493a0928593858192838883818685ce8f9287">[email&#160;protected]</a></div>
+                            @if(!empty($eventDetails->host_company_id))
+                                <div class="sec-label sec-label--tight">Organizer</div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="org-avatar">{{ isset($eventDetails->hostCompany->name) ? strtoupper(substr($eventDetails->hostCompany->name, 0, 1)) : '' }}</div>
+                                        <div>
+                                        <div class="org-name">{{ $eventDetails->hostCompany->name ?? '' }}</div>
+                                        {{-- <div class="org-role">Primary Organizer</div> --}}
+                                        <div class="org-email">{{ $eventDetails->hostCompany->email ?? '' }}</div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <!-- Host -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label sec-label--tight">Host</div>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="org-avatar">RA</div>
-                                <div>
-                                <div class="org-name">Research Admission</div>
-                                <div class="org-role">Host</div>
+                            @endif
+                            <!-- Host -->
+                            @if(!empty($eventDetails->host_member_id))
+                                <div class="rc-card pb mb-3">
+                                    <div class="sec-label sec-label--tight">Host</div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="org-avatar">
+                                            {{ isset($eventDetails->hostMember->first_name) ? strtoupper(substr($eventDetails->hostMember->first_name, 0, 1)) : '' }}
+                                            {{ isset($eventDetails->hostMember->last_name) ? strtoupper(substr($eventDetails->hostMember->last_name, 0, 1)) : '' }}
+                                        </div>
+                                        <div>
+                                        <div class="org-name">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</div>
+                                        <div class="org-role">{{ $eventDetails->hostMember->email ?? '' }}</div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
+                            @endif 
                         </div>
-                    </div>
+                     @endif
                     <!-- /col-lg-4 -->
                 </div>
                 <!-- /row -->
@@ -1306,9 +1398,9 @@
                 <div class="row g-3 mb-4">
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
-                            <div class="stat-num">8</div>
+                            <div class="stat-num">{{ $eventDetails->event_reg_members()->count()  }}</div>
                             <div class="stat-lbl">Registered Members</div>
-                            <div class="stat-sub">of 30 capacity</div>
+                            <div class="stat-sub">of {{ $eventDetails->capacity  }} capacity</div>
                         </div>
                     </div>
                     <div class="col-6 col-lg-3">
@@ -1342,7 +1434,7 @@
                             <div class="tbl-title">
                                 <i class="fi fi-rr-users"></i>
                                 Registered Members List
-                                <span class="cnt-badge">8</span>
+                               @if($eventDetails->event_reg_members()->count() > 0) <span class="cnt-badge"> ({{ $eventDetails->event_reg_members()->count() }})</span> @endif
                             </div>
                         </div>
                         <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">
@@ -1368,332 +1460,46 @@
                             <span class="inline-form__title">Add New Member</span>
                             <button onclick="toggleAddForm()" class="inline-form__close">×</button>
                         </div>
-                        <div class="row g-2 align-items-end">
-                            <div class="col-md-3 form-group">
-                                <label class="form-label">Membership No. <span class="req">*</span></label>
-                                <div class="inline-input-wrap">
-                                <input id="inlineMembershipInput" type="text" class="form-control inline-input" placeholder="e.g. MEM-00512" autocomplete="off" oninput="inlineLookup(this.value)"/>
-                                <div id="inlineSpinner" class="inline-spinner">
-                                    <i class="fi fi-rr-rotate-right"></i>
+                        <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
+                            <div class="row g-2 align-items-end"> 
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                                <input type="hidden" name="event_id" value="{{ $eventDetails->id }}" />
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">Membership No. <span class="req">*</span></label>
+                                    <div class="inline-input-wrap">
+                                    <input id="typeahead" type="text" class="form-control inline-input" placeholder="e.g. MEM-00512" autocomplete="off"/>
+                                    <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id') }}">
+                                    <div id="inlineSpinner" class="inline-spinner">
+                                        <i class="fi fi-rr-rotate-right"></i>
+                                    </div>
+                                    </div>
+                                    <div id="inlineHint" class="inline-hint">Enter membership number to lookup</div>
                                 </div>
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">Member Name</label>
+                                    <input id="inlineNameInput" type="text" class="form-control inline-input inline-input--ro member_name" placeholder="Auto-filled" disabled/>
                                 </div>
-                                <div id="inlineHint" class="inline-hint">Enter membership number to lookup</div>
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">Payment <span class="req">*</span></label>
+                                    <select name="inline_payment" id="inlinePayment" class="form-control inline-input">
+                                        <option selected disabled>— Select —</option>
+                                        <option value="paid">Paid</option>
+                                        <option value="waived">Waived</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Note</label>
+                                    <input id="inlineNote" type="text" name="comments" class="form-control inline-input" placeholder="Optional note…"/>
+                                </div> 
                             </div>
-                            <div class="col-md-3 form-group">
-                                <label class="form-label">Member Name</label>
-                                <input id="inlineNameInput" type="text" class="form-control inline-input inline-input--ro" placeholder="Auto-filled" readonly/>
+                            <div class="d-flex justify-content-end mt-3">
+                                <button class="btn-rc btn-rc-primary submit-btn">Add Member</button>
                             </div>
-                            <div class="col-md-3 form-group">
-                                <label class="form-label">Payment <span class="req">*</span></label>
-                                <select id="inlinePayment" class="form-control inline-input">
-                                <option value="">— Select —</option>
-                                <option value="paid">Paid</option>
-                                <option value="waived">Waived</option>
-                                </select>
-                            </div>
-                            <div class="col-md-3">
-                                <label class="form-label">Note</label>
-                                <input id="inlineNote" type="text" class="form-control inline-input" placeholder="Optional note…"/>
-                            </div>
-                        </div>
-                        <div class="d-flex justify-content-end mt-3">
-                            <button onclick="submitInlineForm()" class="btn-rc btn-rc-primary submit-btn">Add Member</button>
-                        </div>
+                        </form> 
                         <div id="inlineError" class="inline-error" style="display:none;"></div>
                     </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0">
-                                <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Member</th>
-                                    <th>Country</th>
-                                    <th>Role</th>
-                                    <th>Payment</th>
-                                    <th>Attendance</th>
-                                    <th>Register Date</th>
-                                    <th class="text-center">Actions</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <!-- 1 -->
-                                <tr>
-                                    <td><span class="sl-num">01</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Mostafijur Rahman</span>
-                                                <span class="member_ref">2502-1008-02</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar"> 
-                                                    <img src="{{ asset('assets/img/flags/4x3/tr.svg') }}" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Turkey</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-phd-applicant">PhD Applicant</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Paid</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Confirmed</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- 2 -->
-                                <tr>
-                                    <td><span class="sl-num">02</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Demo Researcher Account</span>
-                                                <span class="member_ref">26 06 00 06</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/om.svg') }}" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Oman</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-research"><span class="role-dot"></span>Research Professional</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Paid</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Confirmed</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- 3 -->
-                                <tr>
-                                    <td><span class="sl-num">03</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Demo Teacher Account</span>
-                                                <span class="member_ref">26 05 00 05</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/kw.svg') }}" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Kuwait</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-faculty"><span class="role-dot"></span>Academic Faculty</div>
-                                    </td>
-                                    <td>
-                                        -
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge orange">Pending</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- 4 -->
-                                <tr>
-                                    <td><span class="sl-num">04</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="{{ asset('assets/img/flags/4x3/pk.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Demo Post Doc Account</span>
-                                                <span class="member_ref">26 04 00 04</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/ng.svg') }}" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Nigeria</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-postdoc"><span class="role-dot"></span>Postdoctoral Researcher</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Paid</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge red">Cancelled</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- 5 -->
-                                <tr>
-                                    <td><span class="sl-num">05</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Demo PhD Student</span>
-                                                <span class="member_ref">26 03 00 03</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">United Kingdom</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-phd-student"><span class="role-dot"></span>PhD Student</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge dark_blue">Waived</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Confirmed</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- 6 -->
-                                <tr>
-                                    <td><span class="sl-num">06</span></td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar">
-                                                <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="theme-bold">Demo Student Account</span>
-                                                <span class="member_ref">26 01 00 01</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="uni-cell">
-                                            <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="light-text">Bangladesh</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge role-student"><span class="role-dot"></span>Student</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Paid</div>
-                                    </td>
-                                    <td>
-                                        <div class="gen-badge green">Confirmed</div>
-                                    </td>
-                                    <td>
-                                        22 Feb 2026
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <!-- PAGINATION -->
-                        <div class="table-pagination d-flex align-items-center justify-content-between">
-                            <span class="page-info">Showing 1–6 of 6 members</span>
-                            <div class="d-flex gap-1">
-                                <button class="page-btn"><i class="fi fi-rr-angle-left"></i></button>
-                                <button class="page-btn active">1</button>
-                                <button class="page-btn"><i class="fi fi-rr-angle-right"></i></button>
-                            </div>
-                        </div>
-                    </div>
+
+                    <div id="event_member_list"></div>
                 </div>
 
             </div>
@@ -1703,159 +1509,140 @@
 @endsection
 
 @push('js')
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+{{-- <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script> --}}
+<!-- typeahead -->
+<script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 <script>
     // ── COUNTDOWN ──
-    (function(){
-    const target = new Date('2026-03-27T15:00:00');
-    const pad = n => String(n).padStart(2,'0');
-    function tick(){
-        const diff = target - new Date();
-        if(diff <= 0){ document.getElementById('countdown-units').innerHTML = '<div style="font-size:13px;font-weight:700;color:var(--accent);padding:8px 0;">Event has started!</div>'; return; }
-        const d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000),
-            m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
-        document.getElementById('cd-days').textContent  = pad(d);
-        document.getElementById('cd-hours').textContent = pad(h);
-        document.getElementById('cd-mins').textContent  = pad(m);
-        document.getElementById('cd-secs').textContent  = pad(s);
-    }
-    tick(); setInterval(tick,1000);
-    })();
-
-    // ── MEMBERS DB ──
-    const memberDB = {
-    'MEM-00512': 'Farhan Kabir',
-    'MEM-00518': 'Taslima Akter',
-    'MEM-00524': 'Sabbir Ahmed',
-    'MEM-00531': 'Roksana Parvin',
-    'MEM-00537': 'Nasim Uddin',
-    'MEM-00543': 'Mithila Chowdhury',
-    'MEM-00549': 'Zahirul Islam',
-    'MEM-00555': 'Ayasha Siddiqua',
-    };
-
-    const registeredNums = new Set([
-    'MEM-00421','MEM-00435','MEM-00448','MEM-00461','MEM-00477',
-    'MEM-00489','MEM-00492','MEM-00505'
-    ]);
-
-    // ── INLINE FORM ──
     function toggleAddForm() {
-    const form = document.getElementById('inlineAddForm');
-    const isHidden = form.style.display === 'none';
-    form.style.display = isHidden ? 'block' : 'none';
-    if (isHidden) {
-        document.getElementById('inlineMembershipInput').value = '';
-        document.getElementById('inlineNameInput').value = '';
-        document.getElementById('inlinePayment').value = '';
-        document.getElementById('inlineNote').value = '';
-        document.getElementById('inlineError').style.display = 'none';
-        document.getElementById('inlineHint').textContent = 'Enter membership number to lookup';
-        document.getElementById('inlineHint').style.color = 'var(--text-muted)';
-        setTimeout(() => document.getElementById('inlineMembershipInput').focus(), 50);
-    }
-    }
-
-    let inlineLookupTimer;
-    function inlineLookup(val) {
-    clearTimeout(inlineLookupTimer);
-    val = val.trim().toUpperCase();
-    const nameField = document.getElementById('inlineNameInput');
-    const hint      = document.getElementById('inlineHint');
-    const spinner   = document.getElementById('inlineSpinner');
-    nameField.value = '';
-    if (!val) {
-        hint.textContent = 'Enter membership number to lookup';
-        hint.style.color = 'var(--text-muted)';
-        return;
-    }
-    spinner.style.display = 'block';
-    hint.textContent = 'Searching…';
-    hint.style.color = 'var(--text-muted)';
-    inlineLookupTimer = setTimeout(() => {
-        spinner.style.display = 'none';
-        if (registeredNums.has(val)) {
-        hint.textContent = 'Already registered for this event.';
-        hint.style.color = 'var(--warning)';
-        } else if (memberDB[val]) {
-        nameField.value = memberDB[val];
-        hint.textContent = '✓ Member found';
-        hint.style.color = 'var(--success)';
+        const form = document.getElementById('inlineAddForm');
+        // Toggle display between 'none' and 'block'
+        if (form.style.display === 'none' || form.style.display === '') {
+            form.style.display = 'block';
         } else {
-        hint.textContent = 'No member found with this number.';
-        hint.style.color = 'var(--accent)';
+            form.style.display = 'none';
         }
-    }, 400);
     }
 
-    function submitInlineForm() {
-    const num     = document.getElementById('inlineMembershipInput').value.trim().toUpperCase();
-    const name    = document.getElementById('inlineNameInput').value.trim();
-    const payment = document.getElementById('inlinePayment').value;
-    const note    = document.getElementById('inlineNote').value.trim() || '—';
-    const errBox  = document.getElementById('inlineError');
-    errBox.style.display = 'none';
-    if (!num)     { errBox.textContent = 'Please enter a membership number.'; errBox.style.display = 'block'; return; }
-    if (!name)    { errBox.textContent = 'Member not found — enter a valid membership number.'; errBox.style.display = 'block'; return; }
-    if (!payment) { errBox.textContent = 'Please select a payment status.'; errBox.style.display = 'block'; return; }
-    if (registeredNums.has(num)) { errBox.textContent = 'This member is already registered.'; errBox.style.display = 'block'; return; }
-    addRow(num, name, payment, note);
-    registeredNums.add(num);
-    toggleAddForm();
-    }
+    $(function(){
 
-    function addRow(num, name, payment, note) {
-    const tbody   = document.getElementById('membersBody');
-    const rows    = tbody.querySelectorAll('tr');
-    const sl      = String(rows.length + 1).padStart(2, '0');
-    const dateStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
-    const payLabel = payment.charAt(0).toUpperCase() + payment.slice(1);
-    const tr = document.createElement('tr');
-    tr.style.animation = 'fadeUp 0.25s ease-out both';
-    tr.innerHTML = `
-        <td>${sl}</td>
-        <td><span class="member-name-cell"><span class="flag-emoji">🇧🇩</span><div><strong style="color:var(--navy);display:block;">${name}</strong><span style="font-size:11px;color:var(--text-muted);font-family:monospace;">${num}</span></div></span></td>
-        <td><span style="font-size:13px;font-weight:600;color:var(--navy);">🇧🇩 Bangladesh</span></td>
-        <td><span class="user-type-pill student">Student</span></td>
-        <td><span class="pay-status ${payment}">${payLabel}</span></td>
-        <td><span class="att-status pending">Pending</span></td>
-        <td>${dateStr}</td>
-        <td><span style="font-size:12px;color:var(--text-muted);">${note || '—'}</span></td>
-        <td><button class="remove-btn" onclick="removeRow(this)">Remove</button></td>
-    `;
-    tbody.appendChild(tr);
-    renumber();
-    }
+        // Bloodhound Configuration
+        var states = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace('first_name', 'last_name','membership_number'),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-member-number/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
 
-    function removeRow(btn) {
-    const tr = btn.closest('tr');
-    const memSpan = tr.querySelector('td:nth-child(2) span[style*="monospace"]');
-    const num = memSpan ? memSpan.textContent.trim() : '';
-    registeredNums.delete(num);
-    tr.style.transition = 'opacity 0.2s';
-    tr.style.opacity = '0';
-    setTimeout(() => { tr.remove(); renumber(); }, 200);
-    }
+        // Typeahead Initialization
+        $('#typeahead').typeahead({
+            hint: true,
+            highlight: true,
+            minLength: 1
+        },
+        {
+            name: 'states',
+            source: states,
+            display: function(item) {
+                return item.membership_number;
+            },
+            limit: 10,
+            templates: {
+                suggestion: function(row){
+                    return "<div class='text-left'>" + row.membership_number  + "</div>";
+                }
+            }
+        }).on('typeahead:selected', function(event, suggestion) {
+            $('#typeahead').val(suggestion.membership_number);
+            $('#member_id').val(suggestion.id);
+            $('.member_name').val(suggestion.first_name + (suggestion.last_name ? ' ' + suggestion.last_name : ''));
+        }); 
+        
+        $('.member_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(self){
+               window.location.reload();
+            });
+        });
 
-    function renumber() {
-    document.querySelectorAll('#membersBody tr').forEach((tr, i) => {
-        tr.cells[0].textContent = String(i + 1).padStart(2, '0');
+        var event_id = "{{ $eventDetails->id }}";
+        fetch_sub_content(
+            '#event_member_list',
+            "{!! route('admin.sub-content', ['name'=>'event_member_list']) !!}" + "?event_id=" + event_id,
+        );
+
+    // function submitInlineForm() {
+    //     const num     = document.getElementById('inlineMembershipInput').value.trim().toUpperCase();
+    //     const name    = document.getElementById('inlineNameInput').value.trim();
+    //     const payment = document.getElementById('inlinePayment').value;
+    //     const note    = document.getElementById('inlineNote').value.trim() || '—';
+    //     const errBox  = document.getElementById('inlineError');
+    //     errBox.style.display = 'none';
+    //     if (!num)     { errBox.textContent = 'Please enter a membership number.'; errBox.style.display = 'block'; return; }
+    //     if (!name)    { errBox.textContent = 'Member not found — enter a valid membership number.'; errBox.style.display = 'block'; return; }
+    //     if (!payment) { errBox.textContent = 'Please select a payment status.'; errBox.style.display = 'block'; return; }
+    //     if (registeredNums.has(num)) { errBox.textContent = 'This member is already registered.'; errBox.style.display = 'block'; return; }
+    //     addRow(num, name, payment, note);
+    //     registeredNums.add(num);
+    //     toggleAddForm();
+    // }
+
+    // function addRow(num, name, payment, note) {
+    //     const tbody   = document.getElementById('membersBody');
+    //     const rows    = tbody.querySelectorAll('tr');
+    //     const sl      = String(rows.length + 1).padStart(2, '0');
+    //     const dateStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+    //     const payLabel = payment.charAt(0).toUpperCase() + payment.slice(1);
+    //     const tr = document.createElement('tr');
+    //     tr.style.animation = 'fadeUp 0.25s ease-out both';
+    //     tr.innerHTML = `
+    //         <td>${sl}</td>
+    //         <td><span class="member-name-cell"><span class="flag-emoji">🇧🇩</span><div><strong style="color:var(--navy);display:block;">${name}</strong><span style="font-size:11px;color:var(--text-muted);font-family:monospace;">${num}</span></div></span></td>
+    //         <td><span style="font-size:13px;font-weight:600;color:var(--navy);">🇧🇩 Bangladesh</span></td>
+    //         <td><span class="user-type-pill student">Student</span></td>
+    //         <td><span class="pay-status ${payment}">${payLabel}</span></td>
+    //         <td><span class="att-status pending">Pending</span></td>
+    //         <td>${dateStr}</td>
+    //         <td><span style="font-size:12px;color:var(--text-muted);">${note || '—'}</span></td>
+    //         <td><button class="remove-btn" onclick="removeRow(this)">Remove</button></td>
+    //     `;
+    //     tbody.appendChild(tr);
+    //     renumber();
+    // }
+
+    // function removeRow(btn) {
+    //     const tr = btn.closest('tr');
+    //     const memSpan = tr.querySelector('td:nth-child(2) span[style*="monospace"]');
+    //     const num = memSpan ? memSpan.textContent.trim() : '';
+    //     registeredNums.delete(num);
+    //     tr.style.transition = 'opacity 0.2s';
+    //     tr.style.opacity = '0';
+    //     setTimeout(() => { tr.remove(); renumber(); }, 200);
+    // }
+
+    // function renumber() {
+    //     document.querySelectorAll('#membersBody tr').forEach((tr, i) => {
+    //         tr.cells[0].textContent = String(i + 1).padStart(2, '0');
+    //     });
+    // }
+
+    // function filterMembers(query) {
+    //     const q = query.toLowerCase();
+    //     document.querySelectorAll('#membersBody tr').forEach(tr => {
+    //         const name = tr.cells[1] ? tr.cells[1].textContent.toLowerCase() : '';
+    //         tr.style.display = name.includes(q) ? '' : 'none';
+    //     });
+    // }
+
+    // function filterByType(type) {
+    //     document.querySelectorAll('#membersBody tr').forEach(tr => {
+    //         const pill = tr.querySelector('.user-type-pill');
+    //         tr.style.display = (!type || (pill && pill.textContent.trim() === type)) ? '' : 'none';
+    //     });
     });
-    }
-
-    function filterMembers(query) {
-    const q = query.toLowerCase();
-    document.querySelectorAll('#membersBody tr').forEach(tr => {
-        const name = tr.cells[1] ? tr.cells[1].textContent.toLowerCase() : '';
-        tr.style.display = name.includes(q) ? '' : 'none';
-    });
-    }
-
-    function filterByType(type) {
-    document.querySelectorAll('#membersBody tr').forEach(tr => {
-        const pill = tr.querySelector('.user-type-pill');
-        tr.style.display = (!type || (pill && pill.textContent.trim() === type)) ? '' : 'none';
-    });
-    }
 </script>
 @endpush

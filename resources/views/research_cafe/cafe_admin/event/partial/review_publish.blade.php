@@ -570,9 +570,13 @@
                         @endif
                     </span>
                 </div>
-                <div class="review-divider"></div>
-                <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">{{ !empty($editEvent->registration_deadline) ? date('d M Y', strtotime($editEvent->registration_deadline)) : '' }}</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Timezone</span><span class="snapshot-val">{{ $editEvent->time_zone ?? '-' }}</span></div>
+                @if(!empty($editEvent->registration_deadline))
+                    <div class="review-divider"></div>
+                    <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">{{ !empty($editEvent->registration_deadline) ? date('d M Y', strtotime($editEvent->registration_deadline)) : '' }}</span></div>
+                    @if(!empty($editEvent->time_zone))
+                        <div class="snapshot-row"><span class="snapshot-label">Timezone</span><span class="snapshot-val">{{ $editEvent->time_zone ?? '-' }}</span></div>
+                    @endif
+                @endif
             </div>
             </div>
         </div>

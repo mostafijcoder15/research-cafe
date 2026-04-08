@@ -9,6 +9,7 @@ class EventMembership extends Model
     protected $fillable = [
         'event_id',
         'member_id',
+        'inline_payment',
         'comments',
         'created_by',
     ];

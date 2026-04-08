@@ -313,9 +313,9 @@
         <div id="navigation">
             <!-- Navigation Menu-->
             <ul class="navigation-menu nav-light"> 
-                @if (Request::is(['admin/moderator', 'admin/moderator/*', 'admin/manage-event', 'admin/manage-workshop', 'admin/manage-course', 'admin/manage-service', 'admin/create-event', 'admin/create-workshop', 'admin/create-course', 'admin/manage-event-details']))
+                @if (Request::is(['admin/moderator', 'admin/moderator/*', 'admin/manage-event-new', 'admin/manage-workshop', 'admin/manage-course', 'admin/manage-service', 'admin/create-event-new', 'admin/create-workshop', 'admin/create-course', 'admin/manage-event-details-new']))
                     <li><a href="{{ url('admin/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
-                    <li class="{{ request()->is(['admin/create-event', 'admin/manage-event-details']) ? 'active' : '' }}"><a href="{{ url('admin/manage-event') }}" class="sub-menu-item">Manage Event</a></li>
+                    <li class="{{ request()->is(['admin/create-event', 'admin/manage-event-details-new']) ? 'active' : '' }}"><a href="{{ url('admin/manage-event-new') }}" class="sub-menu-item">Manage Event</a></li>
                     <li class="{{ request()->is(['admin/create-workshop']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
                     <li class="{{ request()->is(['admin/create-course']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                     {{-- <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li> --}}

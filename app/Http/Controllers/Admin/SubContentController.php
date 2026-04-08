@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
 use App\Models\Event;
+use App\Models\EventMembership;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -81,6 +82,9 @@ class SubContentController extends Controller
 
             $adminUser = Auth::guard('admin')->user(); 
 
+            $timezone = local_tz($adminUser); // user timezone
+            $now = Carbon::now($timezone); 
+
             $events = Event::with([
                 'languages', 
                 'tags',
@@ -126,6 +130,23 @@ class SubContentController extends Controller
             ->orderByDesc('created_at')
             ->paginate(50);
 
+            $events->getCollection()->transform(function ($event) {
+
+                $tz = $event->time_zone ?? 'UTC';
+
+                $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)
+                            ->setTimezone('UTC');
+
+                $end = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)
+                            ->setTimezone('UTC');
+
+                $now = Carbon::now('UTC');
+
+                $event->is_live = $now->between($start, $end);
+
+                return $event;
+            }); 
+
 
             $page_sl = new PageSL($events);
 
@@ -134,6 +155,10 @@ class SubContentController extends Controller
                 'page_sl' => $page_sl,
                 'adminUser' => $adminUser,
             ];
+        }elseif($name=="event_member_list"){
+            $data['eventMemberList'] = EventMembership::with('member')
+            ->where('event_id', $req->event_id)
+            ->get();
         }
 
 		else $name='default';
