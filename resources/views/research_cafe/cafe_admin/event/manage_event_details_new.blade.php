@@ -1346,32 +1346,35 @@
                                     </div>
                                 </div>
                                 <div class="info-row info-row--block-sm">
-                                    <div class="info-row-inner">
-                                        <i class="fi fi-rr-calendar-clock info-icon"></i>
-                                        <span class="info-key">Reg. Deadline</span>
-                                        <span class="info-val info-val--warning ms-auto">
-                                            {{ !empty($eventDetails->registration_deadline) ? date('d M Y', strtotime($eventDetails->registration_deadline)) : '' }}
-                                        </span>
-                                    </div>
-                                    @php 
-                                        $daysRemaining = null;
-                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
-
-                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                        $now = \Carbon\Carbon::now();
-
-                                        $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
-                                    @endphp
-                                    @if($deadline->isPast())
-                                        <div class="info-hint--warning">Registration closed</div>
-
-                                    @elseif($daysRemaining == 0)
-                                        <div class="info-hint--warning">Deadline is today</div> 
-                                    @else
-                                        <div class="info-hint--warning">
-                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                    @if(!empty($eventDetails->registration_deadline))
+                                        <div class="info-row-inner">
+                                            <i class="fi fi-rr-calendar-clock info-icon"></i>
+                                            <span class="info-key">Reg. Deadline</span>
+                                            <span class="info-val info-val--warning ms-auto">
+                                                {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
+                                            </span>
                                         </div>
-                                    @endif 
+                                    
+                                        @php 
+                                            $daysRemaining = null;
+                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
+
+                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                            $now = \Carbon\Carbon::now();
+
+                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                        @endphp
+                                        @if($deadline->isPast())
+                                            <div class="info-hint--warning">Registration closed</div>
+
+                                        @elseif($daysRemaining == 0)
+                                            <div class="info-hint--warning">Deadline is today</div> 
+                                        @else
+                                            <div class="info-hint--warning">
+                                                {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                            </div>
+                                        @endif 
+                                    @endif
                                 </div>
                             </div>
                         </div>

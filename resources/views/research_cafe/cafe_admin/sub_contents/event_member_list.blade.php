@@ -62,8 +62,10 @@
                                             5 => 'role-faculty', 
                                         ];
                                     @endphp
-                                    @if($member->current_level)
-                                        <div class="gen-badge {{ $classMap[$member->current_level] }}">{{ in_array($member->current_level, array_keys($levelMap)) ? $levelMap[$member->current_level] : '' }}</div>
+                                    @if($member->current_level && isset($levelMap[$member->current_level]))
+                                        <div class="gen-badge {{ $classMap[$member->current_level] }}">
+                                            {{ $levelMap[$member->current_level] }}
+                                        </div>
                                     @endif
                                 </td>
                                 <td>

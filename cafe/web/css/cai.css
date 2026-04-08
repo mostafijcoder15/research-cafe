@@ -155,7 +155,7 @@ body{
 	border-right: none;
 }
 .hero .hero-content .stat-value {
-	font-size: 20px;
+	font-size: 19px;
 	font-weight: 800;
 	color: var(--navy);
 	line-height: 1;

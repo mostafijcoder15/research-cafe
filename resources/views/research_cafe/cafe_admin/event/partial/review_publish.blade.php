@@ -81,22 +81,30 @@
                 <div class="text-muted-sm lh-base mb-3">{{ $editEvent->summary }}</div>
                 <div class="review-divider"></div>
                 <div class="row g-3 mb-3">
-                    <div class="col-md-3">
-                        <div class="review-meta-key">Category</div>
-                        <div class="review-meta-val">{{ $editEvent->event_category }}</div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="review-meta-key">Level</div>
-                         @php
-                           $level =[
-                                'beginner'=>'Beginner',
-                                'intermediate'=>'Intermediate',
-                                'advanced'=>'Advanced',
-                                'all_levels'=>'All Levels'
-                            ]; 
-                         @endphp
-                        <div class="review-meta-val">{{ $level[$editEvent->level] ?? $editEvent->level }}</div>
-                    </div>
+                    @if($editEvent->event_category)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Category</div>
+                            <div class="review-meta-val">{{ $editEvent->event_category }}</div>
+                        </div>
+                    @endif
+
+                    @php
+                        $level = [
+                            'beginner' => 'Beginner',
+                            'intermediate' => 'Intermediate',
+                            'advanced' => 'Advanced',
+                            'all_levels' => 'All Levels'
+                        ];
+                    @endphp
+
+                    @if($editEvent->level)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Level</div>
+                            <div class="review-meta-val">
+                                {{ $level[$editEvent->level] ?? $editEvent->level }}
+                            </div>
+                        </div>
+                    @endif
                     
                     <div class="col-md-3">
                         <div class="review-meta-key">Admission</div>
@@ -159,26 +167,40 @@
                         @endif
                         @if($isInPerson)
                             <div class="row g-3 mb-3">
-                                <div class="col-6 col-md-2">
-                                    <div class="review-meta-key">Venue Name</div>
-                                    <div class="review-meta-val">{{ $editEvent->venue_name }}</div>
-                                </div>
-                                <div class="col-6 col-md-4">
-                                    <div class="review-meta-key">Street Address</div>
-                                    <div class="review-meta-val">{{ $editEvent->venue_address }} </div>
-                                 </div>
-                                <div class="col-6 col-md-2">
-                                    <div class="review-meta-key">City</div>
-                                    <div class="review-meta-val">{{ $editEvent->venue_city }}</div>
-                                </div>
-                                <div class="col-6 col-md-2">
-                                    <div class="review-meta-key">Postcode</div>
-                                    <div class="review-meta-val">{{ $editEvent->venue_post_code }}</div>
-                                </div>
-                                <div class="col-6 col-md-2">
-                                    <div class="review-meta-key">Country</div>
-                                    <div class="review-meta-val">{{ optional($editEvent->venueCountry)->name ?? '' }}</div>
-                                </div>
+                                @if($editEvent->venue_name)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">Venue Name</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_name }}</div>
+                                    </div>
+                                @endif
+
+                                @if($editEvent->venue_address)
+                                    <div class="col-6 col-md-4">
+                                        <div class="review-meta-key">Street Address</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_address }}</div>
+                                    </div>
+                                @endif
+
+                                @if($editEvent->venue_city)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">City</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_city }}</div>
+                                    </div>
+                                @endif
+
+                                @if($editEvent->venue_post_code)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">Postcode</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_post_code }}</div>
+                                    </div>
+                                @endif
+
+                                @if(optional($editEvent->venueCountry)->name)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">Country</div>
+                                        <div class="review-meta-val">{{ optional($editEvent->venueCountry)->name }}</div>
+                                    </div>
+                                @endif
                             </div>
                         @endif
                     </div>
@@ -313,8 +335,8 @@
                 </div>
             @endif
             <!-- What You'll Learn + Skills + Requirements -->
-            @if($editEvent->learnings || $editEvent->skills || $editEvent->requirements)
-                <div class="rc-card pb mb-3">
+            @if(($editEvent->learnings && count($editEvent->learnings) > 0) || ($editEvent->skills && count($editEvent->skills) > 0) || ($editEvent->requirements && count($editEvent->requirements) > 0))
+                <div class="rc-card pb mb-3"> 
                     <div class="card-header-rc">
                         <div class="card-icon">
                             <i class="fi fi-rr-graduation-cap"></i>
