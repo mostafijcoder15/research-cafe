@@ -976,7 +976,7 @@ class AjaxController extends Controller
 
             DB::transaction(function() use ($eventId, $ids, $titles, $hours, $minutes, $descriptions) {
 
-                $keepIds = []; // ✅ track IDs to keep
+                $keepIds = []; //  track IDs to keep
 
                 foreach ($titles as $index => $title) {
 
@@ -1004,7 +1004,7 @@ class AjaxController extends Controller
                             'description'  => $descriptions[$index] ?? null,
                         ]);
 
-                        $keepIds[] = $session->id; // ✅ include new ID
+                        $keepIds[] = $session->id; //  include new ID
                     }
                 }
 
@@ -1025,7 +1025,7 @@ class AjaxController extends Controller
 
             DB::transaction(function() use ($eventId, $speakerIds, $names, $designations, $organisations, $emails, $bios, $socials) {
 
-                $keepIds = []; // ✅ track IDs to keep
+                $keepIds = []; //  track IDs to keep
 
                 foreach ($names as $index => $name) {
 
@@ -1059,7 +1059,7 @@ class AjaxController extends Controller
                             'social_link' => $socials[$index] ?? null,
                         ]);
 
-                        $keepIds[] = $speaker->id; // ✅ include new ID
+                        $keepIds[] = $speaker->id; //  include new ID
                     }
                 }
 
@@ -1284,14 +1284,15 @@ class AjaxController extends Controller
             $event = Event::findOrFail($req->delete_id);
 
             // Delete related data first
-            $event->audiences()->delete();
-            $event->audienceCountries()->delete();
+            //$event->audiences()->delete();
+            //$event->audienceCountries()->delete();
             $event->languages()->delete();
             $event->learnings()->delete();
             $event->requirements()->delete();
             $event->sessions()->delete();
             $event->skills()->delete();
             $event->speakers()->delete();
+            $event->tags()->delete();
 
             // Finally delete event
             $event->delete();

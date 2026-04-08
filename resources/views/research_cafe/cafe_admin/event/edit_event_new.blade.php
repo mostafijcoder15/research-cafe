@@ -1708,7 +1708,7 @@ textarea {
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event-new')}}"  class="content_form">
+                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event-new')}}"  class="update_content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="id" value="{{ $editEvent->id }}" />
                     <input type="hidden" id="btn_action_type" name="action_type">
@@ -1917,27 +1917,27 @@ textarea {
                                                 <div class="row g-2">
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{ $editEvent->start_date ? date('Y-m-d', strtotime($editEvent->start_date)) : ''}}"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : ''}}"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{ $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{ $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('h:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Date <span class="req">*</span></label>
-                                                        <input id="evt-end-date-ip" type="date" name="end_date_ip" value="{{ $editEvent->end_date ? date('Y-m-d', strtotime($editEvent->end_date)) : ''}}" class="form-control end_date" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-end-date-ip" type="date" name="end_date_ip" value="{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('Y-m-d') : ''}}" class="form-control end_date" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Time <span class="req">*</span></label>
-                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" value="{{ $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" value="{{ $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('h:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Registration Deadline</label>
-                                                        <input type="date" name="registration_deadline_ip" value="{{ $editEvent->registration_deadline ? date('Y-m-d', strtotime($editEvent->registration_deadline)) : ''}}" class="form-control reg_deadline"/>
+                                                        <input type="date" name="registration_deadline_ip" value="{{ $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->format('Y-m-d') : ''}}" class="form-control reg_deadline"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
-                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('H:i') : '' }}" class="form-control"/>
+                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('h:i') : '' }}" class="form-control"/>
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>
@@ -3159,7 +3159,7 @@ textarea {
 
         
 
-        $('.content_form').on('submit', function(event){
+        $('.update_content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
             let action = document.activeElement.value; // clicked button 
