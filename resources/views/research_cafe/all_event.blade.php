@@ -1,76 +1,187 @@
 @extends('research_cafe.layouts.master')
-@push('title') All Events @endpush
+@push('title') All Event @endpush
 @push('css')
 <style>
-    .event_list .event_box{
-        background: #fff;
-        padding: 1.5rem;
-        border-radius: 0.375rem;
-        font-size: .85rem;
-        border: 1px solid #afaad64a;
-        display: flex;
-        width: 100%;
-        margin-bottom: 1.5rem;
-    }
-    .event_list .event_box .left{
-        width: calc(100% - 20rem);
-        border-right: 1px solid #afaad652;
-        padding-right: 1.5rem;
-    }
-    .event_list .event_box .right{
-        width: 20rem;
-        align-self: center;
-    }
-    .event_list .event_box .left .flex_box{
-        display: flex;
-        gap: 1.5rem;
-        width: 100%;
-    }
-    .event_list .event_box .left .flex_box .flex_left{
-        width: 15rem;
-    }
-    .event_list .event_box .left .flex_box .flex_right{
-        width: calc(100% - 15rem);
-    }
-    .event_list .event_box .left .flex_box .flex_left img{
-        width: 100%;
-        aspect-ratio: 5.5 / 5;
-        object-fit: cover;
-        border-radius: 0.375rem;
-    }
-    .event_list .event_box .left .flex_box .flex_right .date{
-        font-weight: 400;
-    }
-    .event_list .event_box .left .flex_box .flex_right .date .fi{
-        color: #50519e;
-        top: .15rem;
-        position: relative;
-        margin-right: .25rem;
-    }
-    .event_list .event_box .left .flex_box .flex_right .event_title {
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        line-height: 1.25;
-        margin-top: 1rem;
-    }
-    .event_list .event_box .right .infos {
-        width: fit-content;
-        margin: 0 auto;
-    }
-    .event_list .event_box .right .infos .item {
-        padding-bottom: .5rem;
-    }
-    .event_list .event_box .right .infos .item .fi {
-        position: relative;
-        top: 0.15rem;
-        margin-right: .75rem;
-        color: #50519e;
-    }
-    .event_list .event_box .right .infos .item .bold {
-        font-weight: 500;
-        font-size: .85rem;
-    }
+.hero .hero-content .sec-eyebrow {
+    color: var(--primary);
+}
+.hero .hero-content .sec-eyebrow::before {
+    background: var(--primary);
+}
+.hero .hero-content h1 em {
+    color: var(--primary);
+}
+/* ─── CARDS ─── */
+.upcoming-section .card {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius);
+	border: none;
+	transition: transform 0.2s, box-shadow 0.2s;
+	display: flex;
+	flex-direction: column;
+	background:
+		radial-gradient(ellipse 55% 80% at -5% 40%, rgba(91, 91, 214, 0.13) 0%, transparent 55%),
+		radial-gradient(ellipse 50% 70% at 105% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 55%),
+		radial-gradient(ellipse 60% 50% at 50% 115%, rgba(91, 91, 214, 0.10) 0%, transparent 55%),
+		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
+}
+.upcoming-section .card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 32px rgba(91, 91, 214, 0.16);
+}
+.upcoming-section .card .card-thumb {
+	position: relative;
+	height: 120px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+.upcoming-section .card .card-thumb .thumb-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden; /* important for cropping like background */
+    position: relative;
+}
+.upcoming-section .card .card-thumb .thumb-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* this replaces background-size: cover */
+    object-position: center; /* same as background-position */
+    transition: transform 0.32s;
+}
+.upcoming-section .card:hover .thumb-bg {
+	transform: scale(1.04);
+}
+.upcoming-section .card .card-thumb .thumb-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(30, 27, 58, 0.28) 0%, transparent 40%, rgba(30, 27, 58, 0.38) 85%);
+}
+.upcoming-section .card .card-thumb .thumb-badges {
+	position: absolute;
+	top: 9px;
+	left: 9px;
+	right: 9px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge {
+	font-size: 14px;
+	font-weight: 800;
+	color: #fff;
+	background: rgba(30, 27, 58, 0.72);
+	padding: 5px 11px;
+	border-radius: 7px;
+	backdrop-filter: blur(10px);
+	line-height: 1.25;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
+	font-size: 10px;
+	font-weight: 600;
+	opacity: 0.82;
+	display: block;
+	margin-top: 1px;
+}
+.upcoming-section .card .card-thumb .thumb-badges .price {
+	font-size: 12px;
+	font-weight: 700;
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format {
+	position: absolute;
+    bottom: 9px;
+    left: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format .fi {
+	top: 1px;
+    font-size: 10px;
+    position: relative;
+}
+.upcoming-section .card .card-body {
+	padding: 12px 14px 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+}
+.upcoming-section .card .card-body .title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--navy);
+	line-height: 1.35;
+	margin-bottom: 10px;
+}
+.upcoming-section .card .card-body .icon-text {
+	flex-direction: column;
+    gap: 2px;
+}
+.upcoming-section .card .card-body .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 13px;
+    border-top: 1px solid rgba(91, 91, 214, 0.15);
+    margin-top: auto;
+    background: transparent;
+}
+.upcoming-section .card .card-body .card-footer .icon-text .item strong {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+}
+.upcoming-section .card .card-body .card-footer .speakers {
+	display: flex;
+	align-items: center;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker {
+	width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    line-height: 26px;
+    border: 1px solid var(--border) !important;
+    background: #fff;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker:not(:first-child) {
+	margin-left: -8px;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker img {
+	border-radius: 50%;
+}
+/* ─── Event ─── */
+.upcoming-section.event .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(91, 91, 214, 0.32);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.upcoming-section.event .card .card-thumb .thumb-badges .price {
+	background: var(--primary);
+}
+.upcoming-section.event .card .card-thumb .thumb-format {
+	background: var(--primary);
+}
+.upcoming-section.event .card .card-body .gen-badge.event {
+    background: var(--primary-soft);
+    color: var(--primary);
+    width: fit-content;
+}
+.upcoming-section.event .card .card-body .icon-text .fi {
+	color: var(--primary);
+}
 </style>
 @endpush
 @section('content')
@@ -78,137 +189,465 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
-                <h6 class="page_title">
-                    <i class="fi fi-rr-calendar-image"></i>
-                    All Events
-                </h6>
-                <div class="event_list">
-
-                    <div class="event_box">
-                        <div class="left">
-                            <div class="flex_box">
-                                <div class="flex_left">
-                                    <img src="{{ asset('web/images/background.jpg') }}" class="img-fluid" alt="">
-                                </div>
-                                <div class="flex_right">
-                                    <div class="date">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        13 Dec 2025
-                                    </div>
-                                    <div class="event_title">
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Doloremque aut ducimus esse!
-                                    </div>
-                                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid quos aliquam voluptates, doloremque hic consequuntur officia odio sunt ratione consequatur eveniet minus quo reprehenderit illo!</p>
-                                    <a href="javascript:void()" type="button" class="btn gen_btn">Details</a>
-                                </div>
+				<!-- ── Hero Banner ── -->
+                <div class="hero mb-4">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dots"></div>
+                    <div class="hero-stripes"></div>
+                    <div class="hero-blob-purple"></div>
+                    <div class="hero-blob-crimson"></div>
+                    <div class="px-4 hero-content">
+                        <div class="row align-items-center hero-inner">
+                            <div class="col">
+                                <div class="sec-eyebrow">Event</div>
+                                <h1>All <em>Events</em></h1>
+                                <p class="hero-sub">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet aut totam quia voluptatibus sed repudiandae debitis. Dicta velit ullam laborum praesentium sunt debitis odio eos.</p>
                             </div>
-                        </div>
-                        <div class="right">
-                            <div class="infos">
-                                <div class="item">
-                                    <i class="fi fi-rr-clock"></i>
-                                    Time: <span class="bold">4:45 PM</span>
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format: <span class="bold">Online</span>
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-fee-receipt"></i>
-                                    Admission Fees: <span class="bold">£50</span>
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-calendar-exclamation"></i>
-                                    Deadline: <span class="bold">10 Days left</span>
+                            <div class="col-auto">
+                                <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <div class="stat-value">9</div>
+                                        <div class="stat-label">Total</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">3</div>
+                                        <div class="stat-label">Today</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">6</div>
+                                        <div class="stat-label">This Week</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="event_box">
-                        <div class="left">
-                            <div class="flex_box">
-                                <div class="flex_left">
-                                    <img src="{{ asset('web/images/background.jpg') }}" class="img-fluid" alt="">
+                    <div class="hero-rule"></div>
+                </div>
+                <!-- Upcoming Events -->
+                <div class="upcoming-section event mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Upcoming Events</div>
+                        </div>
+                        <div class="col-md-2">
+                            
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
                                 </div>
-                                <div class="flex_right">
-                                    <div class="date">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        13 Dec 2025
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Collaborative Research Methods Workshop</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 90 minutes</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 15 Mar 2026</div>
                                     </div>
-                                    <div class="event_title">
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Doloremque aut ducimus esse!
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
                                     </div>
-                                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid quos aliquam voluptates, doloremque hic consequuntur officia odio sunt ratione consequatur eveniet minus quo reprehenderit illo!</p>
-                                    <a href="javascript:void()" type="button" class="btn gen_btn">Details</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="right">
-                            <div class="infos">
-                                <div class="item">
-                                    <i class="fi fi-rr-clock"></i>
-                                    Time: <span class="bold">4:45 PM</span>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format: <span class="bold">Online</span>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-fee-receipt"></i>
-                                    Admission Fees: <span class="bold">£50</span>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-calendar-exclamation"></i>
-                                    Deadline: <span class="bold">10 Days left</span>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Open Data & Reproducible Science Symposium</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Collaborative Research Methods Workshop</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 90 minutes</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 15 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Open Data & Reproducible Science Symposium</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Collaborative Research Methods Workshop</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 90 minutes</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 15 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Open Data & Reproducible Science Symposium</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="event_box">
-                        <div class="left">
-                            <div class="flex_box">
-                                <div class="flex_left">
-                                    <img src="{{ asset('web/images/background.jpg') }}" class="img-fluid" alt="">
-                                </div>
-                                <div class="flex_right">
-                                    <div class="date">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        13 Dec 2025
-                                    </div>
-                                    <div class="event_title">
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Doloremque aut ducimus esse!
-                                    </div>
-                                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid quos aliquam voluptates, doloremque hic consequuntur officia odio sunt ratione consequatur eveniet minus quo reprehenderit illo!</p>
-                                    <a href="javascript:void()" type="button" class="btn gen_btn">Details</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="right">
-                            <div class="infos">
-                                <div class="item">
-                                    <i class="fi fi-rr-clock"></i>
-                                    Time: <span class="bold">4:45 PM</span>
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                    Session Format: <span class="bold">Online</span>
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-fee-receipt"></i>
-                                    Admission Fees: <span class="bold">£50</span>
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-calendar-exclamation"></i>
-                                    Deadline: <span class="bold">10 Days left</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- <div class="no_info_box">No Event available</div> --}}
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 @endsection
+
+@push('js')
+<script>
+
+</script>
+@endpush
