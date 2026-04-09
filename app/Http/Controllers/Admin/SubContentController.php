@@ -155,10 +155,28 @@ class SubContentController extends Controller
                 'page_sl' => $page_sl,
                 'adminUser' => $adminUser,
             ];
-        }elseif($name=="event_member_list"){
+        }elseif($name=="event_member_list"){ 
+
             $data['eventMemberList'] = EventMembership::with('member')
-            ->where('event_id', $req->event_id)
-            ->get();
+                ->where('event_id', $req->event_id)
+                // Filter by dropdown value
+                ->when($req->has('value') && $req->value, function ($query) use ($req) {
+                    $query->whereHas('member', function ($q) use ($req) {
+                        $q->where('current_level', $req->value);
+                    });
+                })
+                // Filter by search input
+                ->when($req->has('search') && $req->search, function ($query) use ($req) {
+                    $query->whereHas('member', function ($q) use ($req) {
+                        $q->where(function ($q2) use ($req) {
+                            $q2->where('first_name', 'like', '%' . $req->search . '%')
+                            ->orWhere('last_name', 'like', '%' . $req->search . '%')
+                            ->orWhere('email', 'like', '%' . $req->search . '%')
+                            ->orWhere('membership_number', 'like', '%' . $req->search . '%');
+                        });
+                    });
+                })
+                ->paginate(20);
         }
 
 		else $name='default';

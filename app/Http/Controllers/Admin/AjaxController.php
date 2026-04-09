@@ -306,7 +306,7 @@ class AjaxController extends Controller
                     'host_company_id' => $req->host_company_id,
 
                     'event_category' => $req->event_category,
-                    'featured_status' => $featured_status,
+                    'featured_status' => $featured_status ?? 0,
 
                     'audience' => $req->audience,
                     'audience_country' => $req->audience_country,
@@ -656,11 +656,11 @@ class AjaxController extends Controller
                 $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
                 $rules['end_time_ip']   = 'required';
 
-                $rules['venue_name']    = 'required';
-                $rules['venue_address'] = 'required';
-                $rules['venue_city']    = 'required';
-                $rules['venue_post_code']= 'required';
-                $rules['venue_country'] = 'required';
+                // $rules['venue_name']    = 'required';
+                // $rules['venue_address'] = 'required';
+                // $rules['venue_city']    = 'required';
+                // $rules['venue_post_code']= 'required';
+                // $rules['venue_country'] = 'required';
             }
 
             if($req->admission_type == 'paid'){
@@ -698,11 +698,11 @@ class AjaxController extends Controller
                 'venue_session_link.required' => 'Session link is required for online event.',
                 'venue_session_link.url'      => 'Please enter a valid URL.',
 
-                'venue_name.required'    => 'Venue name is required.',
-                'venue_address.required' => 'Venue address is required.',
-                'venue_city.required'    => 'City is required.',
-                'venue_post_code.required'=> 'Post code is required.',
-                'venue_country.required' => 'Country is required.',  
+                // 'venue_name.required'    => 'Venue name is required.',
+                // 'venue_address.required' => 'Venue address is required.',
+                // 'venue_city.required'    => 'City is required.',
+                // 'venue_post_code.required'=> 'Post code is required.',
+                // 'venue_country.required' => 'Country is required.',  
 
                 'admission_type.required' => 'Admission type is required.', 
                 'admission_amount.required' => 'Ticket price field is required.', 
@@ -766,6 +766,8 @@ class AjaxController extends Controller
                 $time_zone = $req->time_zone_ip;
             }
 
+             
+
             if($req->featured_status == 'on'){
                 $featured_status = 1;
             }
@@ -815,7 +817,7 @@ class AjaxController extends Controller
                 'host_company_id' => $req->host_company_id,
 
                 'event_category' => $req->event_category,
-                'featured_status' => $featured_status,
+                'featured_status' => $featured_status ?? 0,
 
                 'audience' => $req->audience,
                 'audience_country' => $req->audience_country,
@@ -976,7 +978,7 @@ class AjaxController extends Controller
 
             DB::transaction(function() use ($eventId, $ids, $titles, $hours, $minutes, $descriptions) {
 
-                $keepIds = []; // ✅ track IDs to keep
+                $keepIds = []; //  track IDs to keep
 
                 foreach ($titles as $index => $title) {
 
@@ -1004,7 +1006,7 @@ class AjaxController extends Controller
                             'description'  => $descriptions[$index] ?? null,
                         ]);
 
-                        $keepIds[] = $session->id; // ✅ include new ID
+                        $keepIds[] = $session->id; //  include new ID
                     }
                 }
 
@@ -1025,7 +1027,7 @@ class AjaxController extends Controller
 
             DB::transaction(function() use ($eventId, $speakerIds, $names, $designations, $organisations, $emails, $bios, $socials) {
 
-                $keepIds = []; // ✅ track IDs to keep
+                $keepIds = []; //  track IDs to keep
 
                 foreach ($names as $index => $name) {
 
@@ -1059,7 +1061,7 @@ class AjaxController extends Controller
                             'social_link' => $socials[$index] ?? null,
                         ]);
 
-                        $keepIds[] = $speaker->id; // ✅ include new ID
+                        $keepIds[] = $speaker->id; //  include new ID
                     }
                 }
 
@@ -1284,14 +1286,15 @@ class AjaxController extends Controller
             $event = Event::findOrFail($req->delete_id);
 
             // Delete related data first
-            $event->audiences()->delete();
-            $event->audienceCountries()->delete();
+            //$event->audiences()->delete();
+            //$event->audienceCountries()->delete();
             $event->languages()->delete();
             $event->learnings()->delete();
             $event->requirements()->delete();
             $event->sessions()->delete();
             $event->skills()->delete();
             $event->speakers()->delete();
+            $event->tags()->delete();
 
             // Finally delete event
             $event->delete();

@@ -255,13 +255,14 @@ class ResearchCafeAdminController extends Controller
             'banner'             => !empty($editEvent->banner),
             'session_breakdown'  => $editEvent->sessions()->count() > 0, 
             // 'review_pulished'    => $editEvent->action_type == 'publish', 
-            'tags'               => $editEvent->tags()->count() > 0, 
+            'event_tags'               => $editEvent->tags()->count() > 0, 
         ]; 
 
         // count completed
         $total = count($completion);
         $completed = collect($completion)->filter()->count();
-        $percentage = round(($completed / $total) * 100); 
+        $percentage = round(($completed / $total) * 100);  
+       
 
         $data = [
             'editEvent' => $editEvent,

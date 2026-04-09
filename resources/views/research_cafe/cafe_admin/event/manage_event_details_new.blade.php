@@ -994,25 +994,51 @@
                                 </div>
                                 <div class="stats-glass">
                                     <div class="stat-item">
-                                        <span class="stat-value">27 Mar</span>
+                                        <span class="stat-value">
+                                            {{ $eventDetails->start_date  ? \Carbon\Carbon::parse($eventDetails->start_date)->format('d M') : '' }}
+                                        </span>
                                         <span class="stat-label">Date</span>
                                     </div>
                                     <div class="stat-item">
-                                        <span class="stat-value">3–5 PM</span>
+                                        @php
+                                            $tz = 'UTC';
+
+                                            $start = $eventDetails->start_time 
+                                                ? \Carbon\Carbon::parse($eventDetails->start_time, 'UTC')->setTimezone($tz) 
+                                                : null;
+
+                                            $end = $eventDetails->end_time 
+                                                ? \Carbon\Carbon::parse($eventDetails->end_time, 'UTC')->setTimezone($tz) 
+                                                : null;
+                                            if ($start && $end && $end->lessThan($start)) {
+                                                $end->addDay(); // handle overnight event
+                                            }
+                                        @endphp
+                                        <span class="stat-value">
+                                            {{ $start && $end 
+                                            ? $start->format('g') . '–' . $end->format('g A') 
+                                            : ($start ? $start->format('g A') : '') }}
+                                        </span>
                                         <span class="stat-label">Time</span>
                                     </div>
                                     <div class="stat-item">
-                                        <span class="stat-value">2 hrs</span>
+                                        <span class="stat-value">
+                                           {{ ($start && $end) ? $start->diff($end)->format('%h hrs %i min') : '' }}
+                                        </span>
                                         <span class="stat-label">Duration</span>
                                     </div>
+                                    @if($eventDetails->admission_amount)
+                                        <div class="stat-item">
+                                            <span class="stat-value">{{ $eventDetails->admission_currency ?? ''}} {{ $eventDetails->admission_amount ?? ''}}</span>
+                                            <span class="stat-label">Fee</span>
+                                        </div>
+                                    @endif
+                                    @if($eventDetails->venue_city)
                                     <div class="stat-item">
-                                        <span class="stat-value">£50</span>
-                                        <span class="stat-label">Fee</span>
-                                    </div>
-                                    <div class="stat-item">
-                                        <span class="stat-value">Dhaka</span>
+                                        <span class="stat-value">{{ $eventDetails->venue_city }}</span>
                                         <span class="stat-label">Location</span>
                                     </div>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-lg-5 col-xl-5 d-flex justify-content-lg-end">
@@ -1021,9 +1047,27 @@
                                         <div class="cd-dot"></div>
                                         <div class="cd-label">Event Starts In</div>
                                     </div>
+                                    @php
+                                        $tz = 'UTC'; 
+                                        $startDateTime = $eventDetails->start_date && $eventDetails->start_time
+                                            ? \Carbon\Carbon::parse($eventDetails->start_date . ' ' . $eventDetails->start_time, 'UTC')
+                                                ->setTimezone($tz)
+                                                ->format('Y-m-d H:i:s')
+                                            : null;
+                                        
+                                        $endDateTime = $eventDetails->end_date && $eventDetails->end_time
+                                            ? \Carbon\Carbon::parse($eventDetails->end_date . ' ' . $eventDetails->end_time, 'UTC')
+                                                ->setTimezone($tz)
+                                                ->format('Y-m-d H:i:s')
+                                            : null;
+
+                                        $startDate = \Carbon\Carbon::parse($eventDetails->start_date)->toDateTimeString(); // e.g., '2026-04-08 16:00:00'
+                                        $endDate   = \Carbon\Carbon::parse($eventDetails->end_date)->toDateTimeString(); 
+ 
+                                    @endphp
                                     <div class="cd-units" id="countdown-units">
-                                        <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div>
-                                        <div class="cd-sep">:</div>
+                                        {{-- <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div> --}}
+                                        {{-- <div class="cd-sep">:</div> --}}
                                         <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit-lbl">Hours</span></div>
                                         <div class="cd-sep">:</div>
                                         <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit-lbl">Mins</span></div>
@@ -1032,9 +1076,11 @@
                                     </div>
                                     @if($eventDetails->start_date)
                                         <div class="cd-footer">
-                                            <strong>{{ $eventDetails->start_date ?  date('d M Y', strtotime($eventDetails->start_date)) : ''}}</strong>
+                                            <strong>{{ $eventDetails->start_date  ? \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : '' }}</strong>
                                             <div class="cd-footer-dot"></div>
-                                            <span>{{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}</span>
+                                            <span>{{ $eventDetails->start_time 
+                                                ? \Carbon\Carbon::parse($eventDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                : null }}</span>
                                             <div class="cd-footer-dot"></div>
                                             <span> {{ $eventDetails->venue_city }}</span>
                                         </div>
@@ -1195,15 +1241,20 @@
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
-                                <span class="info-val">{{ $eventDetails->start_date ?  date('d M Y', strtotime($eventDetails->start_date)) : ''}}</span>
+                                <span class="info-val">{{ $eventDetails->start_date ?  \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : ''}}</span>
                                 </div>
                                 <div class="info-row">
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Time</span>
                                     <span class="info-val">
-                                        {{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}
+                                        {{ $eventDetails->start_time 
+                                                ? \Carbon\Carbon::parse($eventDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                : null }}
                                             - 
-                                        {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
+                                        {{-- {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }} --}}
+                                        {{ $eventDetails->start_time 
+                                                ? \Carbon\Carbon::parse($eventDetails->end_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                : null }}
                                     </span>
                                 </div>
                                 @php 
@@ -1295,32 +1346,35 @@
                                     </div>
                                 </div>
                                 <div class="info-row info-row--block-sm">
-                                    <div class="info-row-inner">
-                                        <i class="fi fi-rr-calendar-clock info-icon"></i>
-                                        <span class="info-key">Reg. Deadline</span>
-                                        <span class="info-val info-val--warning ms-auto">
-                                            {{ !empty($eventDetails->registration_deadline) ? date('d M Y', strtotime($eventDetails->registration_deadline)) : '' }}
-                                        </span>
-                                    </div>
-                                    @php 
-                                        $daysRemaining = null;
-                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
-
-                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                        $now = \Carbon\Carbon::now();
-
-                                        $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
-                                    @endphp
-                                    @if($deadline->isPast())
-                                        <div class="info-hint--warning">Registration closed</div>
-
-                                    @elseif($daysRemaining == 0)
-                                        <div class="info-hint--warning">Deadline is today</div> 
-                                    @else
-                                        <div class="info-hint--warning">
-                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                    @if(!empty($eventDetails->registration_deadline))
+                                        <div class="info-row-inner">
+                                            <i class="fi fi-rr-calendar-clock info-icon"></i>
+                                            <span class="info-key">Reg. Deadline</span>
+                                            <span class="info-val info-val--warning ms-auto">
+                                                {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
+                                            </span>
                                         </div>
-                                    @endif 
+                                    
+                                        @php 
+                                            $daysRemaining = null;
+                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
+
+                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
+                                            $now = \Carbon\Carbon::now();
+
+                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                        @endphp
+                                        @if($deadline->isPast())
+                                            <div class="info-hint--warning">Registration closed</div>
+
+                                        @elseif($daysRemaining == 0)
+                                            <div class="info-hint--warning">Deadline is today</div> 
+                                        @else
+                                            <div class="info-hint--warning">
+                                                {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
+                                            </div>
+                                        @endif 
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -1348,7 +1402,7 @@
                             </div>
                         @endif
                         <!-- Share -->
-                        <div class="rc-card pb mb-3">
+                        {{-- <div class="rc-card pb mb-3">
                             <div class="d-flex align-items-center justify-content-between">
                                 <span class="share-lbl">Share this event</span>
                                 <div class="d-flex gap-2">
@@ -1357,40 +1411,40 @@
                                 <button class="share-btn" title="Download"><i class="fi fi-rr-download"></i></button>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         <!-- Organizer -->
-                         @if(!empty($eventDetails->host_company_id) || !empty($eventDetails->host_member_id))
-                        <div class="rc-card pb mb-3">
-                            @if(!empty($eventDetails->host_company_id))
-                                <div class="sec-label sec-label--tight">Organizer</div>
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="org-avatar">{{ isset($eventDetails->hostCompany->name) ? strtoupper(substr($eventDetails->hostCompany->name, 0, 1)) : '' }}</div>
-                                        <div>
-                                        <div class="org-name">{{ $eventDetails->hostCompany->name ?? '' }}</div>
-                                        {{-- <div class="org-role">Primary Organizer</div> --}}
-                                        <div class="org-email">{{ $eventDetails->hostCompany->email ?? '' }}</div>
+                        @if(!empty($eventDetails->host_company_id) || !empty($eventDetails->host_member_id))
+                            <div class="rc-card pb mb-3">
+                                @if(!empty($eventDetails->host_company_id))
+                                    <div class="sec-label sec-label--tight">Organizer</div>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="org-avatar">{{ isset($eventDetails->hostCompany->name) ? strtoupper(substr($eventDetails->hostCompany->name, 0, 1)) : '' }}</div>
+                                            <div>
+                                            <div class="org-name">{{ $eventDetails->hostCompany->name ?? '' }}</div>
+                                            {{-- <div class="org-role">Primary Organizer</div> --}}
+                                            <div class="org-email">{{ $eventDetails->hostCompany->email ?? '' }}</div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endif
-                            <!-- Host -->
-                            @if(!empty($eventDetails->host_member_id))
-                                <div class="rc-card pb mb-3">
-                                    <div class="sec-label sec-label--tight">Host</div>
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="org-avatar">
-                                            {{ isset($eventDetails->hostMember->first_name) ? strtoupper(substr($eventDetails->hostMember->first_name, 0, 1)) : '' }}
-                                            {{ isset($eventDetails->hostMember->last_name) ? strtoupper(substr($eventDetails->hostMember->last_name, 0, 1)) : '' }}
-                                        </div>
-                                        <div>
-                                        <div class="org-name">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</div>
-                                        <div class="org-role">{{ $eventDetails->hostMember->email ?? '' }}</div>
+                                @endif
+                                <!-- Host -->
+                                @if(!empty($eventDetails->host_member_id))
+                                    <div class="rc-card pb mb-3">
+                                        <div class="sec-label sec-label--tight">Host</div>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="org-avatar">
+                                                {{ isset($eventDetails->hostMember->first_name) ? strtoupper(substr($eventDetails->hostMember->first_name, 0, 1)) : '' }}
+                                                {{ isset($eventDetails->hostMember->last_name) ? strtoupper(substr($eventDetails->hostMember->last_name, 0, 1)) : '' }}
+                                            </div>
+                                            <div>
+                                            <div class="org-name">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</div>
+                                            <div class="org-role">{{ $eventDetails->hostMember->email ?? '' }}</div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endif 
-                        </div>
-                     @endif
+                                @endif 
+                            </div>
+                        @endif
                     <!-- /col-lg-4 -->
                 </div>
                 <!-- /row -->
@@ -1419,9 +1473,14 @@
                     </div>
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
-                            <div class="stat-num stat-num--warning">3</div>
+                            <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
                             <div class="stat-lbl">Days to Event</div>
-                            <div class="stat-sub">10 Mar 2026, 3:00 PM</div>
+                            <div class="stat-sub">
+                                {{ $eventDetails->start_date ?  \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : ''}},
+                                {{ $eventDetails->start_time 
+                                    ? \Carbon\Carbon::parse($eventDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                    : null }}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1440,14 +1499,14 @@
                         <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">
                             <div class="search-wrap">
                                 <i class="fi fi-rr-search"></i>
-                                <input type="text" class="search-input" placeholder="Search members…" oninput="filterMembers(this.value)"/>
+                                <input type="text" class="search-input" id="search_input" placeholder="Search members…"/>
                             </div>
-                            <select class="filter-select" onchange="filterByType(this.value)">
+                            <select class="filter-select" id="type_filtering">
                                 <option value="">All Types</option>
-                                <option value="Student">Student</option>
-                                <option value="PhD Applicant">PhD Applicant</option>
-                                <option value="Faculty">Faculty</option>
-                                <option value="PhD Candidate">PhD Candidate</option>
+                                <option value="1">Student</option>
+                                <option value="2">PhD Applicant</option>
+                                <option value="5">Faculty</option>
+                                <option value="4">PhD Candidate</option>
                             </select>
                             <button class="btn-rc btn-rc-primary add-btn" onclick="toggleAddForm()">
                             <i class="fi fi-rr-plus"></i> Add New
@@ -1513,6 +1572,154 @@
 <!-- typeahead -->
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+{{-- <script>
+    const eventStartStr = "{{ $startDateTime }}";
+    const eventEndStr   = "{{ $endDateTime }}";
+
+    const eventStart = eventStartStr ? new Date(eventStartStr).getTime() : null;
+    const eventEnd   = eventEndStr ? new Date(eventEndStr).getTime() : null;
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+
+        // ❗ Event Ended (CHECK FIRST)
+        if (eventEnd && now >= eventEnd) {
+            document.getElementById("countdown-units").innerHTML = "<strong>✅ Event Ended</strong>";
+            return;
+        }
+
+        // 🔴 Live Event
+        if (eventStart && now >= eventStart && (!eventEnd || now < eventEnd)) {
+            document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
+            return;
+        }
+
+        // ⏳ Countdown
+        if (eventStart) {
+            const diff = eventStart - now;
+
+            if (diff <= 0) return;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("cd-days").innerText = days;
+            document.getElementById("cd-hours").innerText = hours;
+            document.getElementById("cd-mins").innerText = mins;
+            document.getElementById("cd-secs").innerText = secs;
+        }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+</script> --}}  
+ 
+
+<script>
+    const eventStartStr = "{{ $startDateTime }}"; // 'YYYY-MM-DD HH:mm:ss'
+    const eventEndStr   = "{{ $endDateTime }}";   // 'YYYY-MM-DD HH:mm:ss'
+
+    const eventStart = eventStartStr ? new Date(eventStartStr.replace(' ', 'T')) : null;
+    const eventEnd   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null;
+
+    function updateCountdown() {
+        const now = new Date();
+
+        if (!eventStart || !eventEnd) return;
+
+        const nowTime = now.getTime();
+        const startTime = eventStart.getTime();
+        const endTime   = eventEnd.getTime();
+
+        // 4️⃣ Event ended
+        if (nowTime >= endTime) {
+            document.getElementById("countdown-units").innerHTML = "<strong>✅ Event Ended</strong>";
+            return;
+        }
+
+        // 3️⃣ Event live (between start and end)
+        if (nowTime >= startTime && nowTime < endTime) {
+            document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
+            return;
+        }
+
+        // Extract only date portion for comparison
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const eventDay = new Date(eventStart.getFullYear(), eventStart.getMonth(), eventStart.getDate());
+
+        // 2️⃣ On event day (show live countdown)
+        if (today.getTime() === eventDay.getTime()) {
+            const diff = startTime - nowTime;
+
+            if (diff > 0) {
+                // Countdown until event start
+                // const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins  = Math.floor((diff / (1000 * 60)) % 60);
+                const secs  = Math.floor((diff / 1000) % 60);
+
+                document.getElementById("cd-hours").innerText = hours;
+                document.getElementById("cd-mins").innerText  = mins;
+                document.getElementById("cd-secs").innerText  = secs;
+            } else {
+                // Event started → show Live Now
+                document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
+            }
+            return;
+        }
+
+        // 1️⃣ Before event day → show message
+        if (today.getTime() < eventDay.getTime()) {
+            document.getElementById("countdown-units").innerHTML = "<strong>⏳ Countdown starts on event day</strong>";
+            return;
+        }
+    }
+
+    // Initial call
+    updateCountdown();
+
+    // Update every second
+    setInterval(updateCountdown, 1000);
+ 
+
+    function autoDayCountdown() {
+        var now = new Date().getTime();
+        var countdownEl = document.getElementById('countdown');
+
+        // Normalize today (remove time)
+        var today = new Date();
+        today.setHours(0,0,0,0);
+
+        var startDay = new Date(eventStart);
+        startDay.setHours(0,0,0,0);
+
+        var diffDays = Math.ceil((startDay - today) / (1000 * 60 * 60 * 24));
+
+        if (now > eventEnd) {
+            countdownEl.innerText = "Ended";
+        } 
+        else if (now >= eventStart && now <= eventEnd) {
+            countdownEl.innerText = "Live";
+        } 
+        else if (diffDays > 1) {
+            countdownEl.innerText = diffDays; // 5,4,3...
+        } 
+        else if (diffDays === 1) {
+            countdownEl.innerText = "1";
+        } 
+        else if (diffDays === 0) {
+            countdownEl.innerText = "Today";
+        } 
+        else {
+            countdownEl.innerText = "Ended";
+        }
+    }
+
+    autoDayCountdown();
+    setInterval(autoDayCountdown, 60 * 60 * 1000);
+</script>
 <script>
     // ── COUNTDOWN ──
     function toggleAddForm() {
@@ -1573,76 +1780,36 @@
         fetch_sub_content(
             '#event_member_list',
             "{!! route('admin.sub-content', ['name'=>'event_member_list']) !!}" + "?event_id=" + event_id,
-        );
+        ); 
 
-    // function submitInlineForm() {
-    //     const num     = document.getElementById('inlineMembershipInput').value.trim().toUpperCase();
-    //     const name    = document.getElementById('inlineNameInput').value.trim();
-    //     const payment = document.getElementById('inlinePayment').value;
-    //     const note    = document.getElementById('inlineNote').value.trim() || '—';
-    //     const errBox  = document.getElementById('inlineError');
-    //     errBox.style.display = 'none';
-    //     if (!num)     { errBox.textContent = 'Please enter a membership number.'; errBox.style.display = 'block'; return; }
-    //     if (!name)    { errBox.textContent = 'Member not found — enter a valid membership number.'; errBox.style.display = 'block'; return; }
-    //     if (!payment) { errBox.textContent = 'Please select a payment status.'; errBox.style.display = 'block'; return; }
-    //     if (registeredNums.has(num)) { errBox.textContent = 'This member is already registered.'; errBox.style.display = 'block'; return; }
-    //     addRow(num, name, payment, note);
-    //     registeredNums.add(num);
-    //     toggleAddForm();
-    // }
+        $("#type_filtering").on("change", function () {
 
-    // function addRow(num, name, payment, note) {
-    //     const tbody   = document.getElementById('membersBody');
-    //     const rows    = tbody.querySelectorAll('tr');
-    //     const sl      = String(rows.length + 1).padStart(2, '0');
-    //     const dateStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
-    //     const payLabel = payment.charAt(0).toUpperCase() + payment.slice(1);
-    //     const tr = document.createElement('tr');
-    //     tr.style.animation = 'fadeUp 0.25s ease-out both';
-    //     tr.innerHTML = `
-    //         <td>${sl}</td>
-    //         <td><span class="member-name-cell"><span class="flag-emoji">🇧🇩</span><div><strong style="color:var(--navy);display:block;">${name}</strong><span style="font-size:11px;color:var(--text-muted);font-family:monospace;">${num}</span></div></span></td>
-    //         <td><span style="font-size:13px;font-weight:600;color:var(--navy);">🇧🇩 Bangladesh</span></td>
-    //         <td><span class="user-type-pill student">Student</span></td>
-    //         <td><span class="pay-status ${payment}">${payLabel}</span></td>
-    //         <td><span class="att-status pending">Pending</span></td>
-    //         <td>${dateStr}</td>
-    //         <td><span style="font-size:12px;color:var(--text-muted);">${note || '—'}</span></td>
-    //         <td><button class="remove-btn" onclick="removeRow(this)">Remove</button></td>
-    //     `;
-    //     tbody.appendChild(tr);
-    //     renumber();
-    // }
+            var value = $(this).val();
 
-    // function removeRow(btn) {
-    //     const tr = btn.closest('tr');
-    //     const memSpan = tr.querySelector('td:nth-child(2) span[style*="monospace"]');
-    //     const num = memSpan ? memSpan.textContent.trim() : '';
-    //     registeredNums.delete(num);
-    //     tr.style.transition = 'opacity 0.2s';
-    //     tr.style.opacity = '0';
-    //     setTimeout(() => { tr.remove(); renumber(); }, 200);
-    // }
+            var url = "{{ route('admin.sub-content', ['name'=>'event_member_list']) }}" + "?event_id=" + event_id;
 
-    // function renumber() {
-    //     document.querySelectorAll('#membersBody tr').forEach((tr, i) => {
-    //         tr.cells[0].textContent = String(i + 1).padStart(2, '0');
-    //     });
-    // }
+            // Only add param if value exists
+            if (value) {
+                url += "&value=" + encodeURIComponent(value);
+            }
 
-    // function filterMembers(query) {
-    //     const q = query.toLowerCase();
-    //     document.querySelectorAll('#membersBody tr').forEach(tr => {
-    //         const name = tr.cells[1] ? tr.cells[1].textContent.toLowerCase() : '';
-    //         tr.style.display = name.includes(q) ? '' : 'none';
-    //     });
-    // }
+            fetch_sub_content('#event_member_list', url);
+        });
 
-    // function filterByType(type) {
-    //     document.querySelectorAll('#membersBody tr').forEach(tr => {
-    //         const pill = tr.querySelector('.user-type-pill');
-    //         tr.style.display = (!type || (pill && pill.textContent.trim() === type)) ? '' : 'none';
-    //     });
+        $("#search_input").on("keyup", function () {
+
+            var search = $(this).val();
+
+            var url = "{{ route('admin.sub-content', ['name'=>'event_member_list']) }}" + "?event_id=" + event_id;
+
+            // Only add param if value exists
+            if (search) {
+                url += "&search=" + encodeURIComponent(search);
+            }
+
+            fetch_sub_content('#event_member_list', url);
+        });
+     
     });
 </script>
 @endpush

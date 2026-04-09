@@ -81,22 +81,30 @@
                 <div class="text-muted-sm lh-base mb-3">{{ $editEvent->summary }}</div>
                 <div class="review-divider"></div>
                 <div class="row g-3 mb-3">
-                    <div class="col-md-3">
-                        <div class="review-meta-key">Category</div>
-                        <div class="review-meta-val">{{ $editEvent->event_category }}</div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="review-meta-key">Level</div>
-                         @php
-                           $level =[
-                                'beginner'=>'Beginner',
-                                'intermediate'=>'Intermediate',
-                                'advanced'=>'Advanced',
-                                'all_levels'=>'All Levels'
-                            ]; 
-                         @endphp
-                        <div class="review-meta-val">{{ $level[$editEvent->level] ?? $editEvent->level }}</div>
-                    </div>
+                    @if($editEvent->event_category)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Category</div>
+                            <div class="review-meta-val">{{ $editEvent->event_category }}</div>
+                        </div>
+                    @endif
+
+                    @php
+                        $level = [
+                            'beginner' => 'Beginner',
+                            'intermediate' => 'Intermediate',
+                            'advanced' => 'Advanced',
+                            'all_levels' => 'All Levels'
+                        ];
+                    @endphp
+
+                    @if($editEvent->level)
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Level</div>
+                            <div class="review-meta-val">
+                                {{ $level[$editEvent->level] ?? $editEvent->level }}
+                            </div>
+                        </div>
+                    @endif
                     
                     <div class="col-md-3">
                         <div class="review-meta-key">Admission</div>
@@ -153,9 +161,47 @@
                         </span>
                     </div>
                     <div class="col-md-9">
-                        @if(isset($editEvent->venue_session_link) && $editEvent->venue_session_link != '')
+                        @if($isOnline && isset($editEvent->venue_session_link) && $editEvent->venue_session_link != '')
                             <div class="review-meta-key">Session Link</div>
                             <div class="review-meta-val-link">{{ $editEvent->venue_session_link }}</div>
+                        @endif
+                        @if($isInPerson)
+                            <div class="row g-3 mb-3">
+                                @if($editEvent->venue_name)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">Venue Name</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_name }}</div>
+                                    </div>
+                                @endif
+
+                                @if($editEvent->venue_address)
+                                    <div class="col-6 col-md-4">
+                                        <div class="review-meta-key">Street Address</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_address }}</div>
+                                    </div>
+                                @endif
+
+                                @if($editEvent->venue_city)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">City</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_city }}</div>
+                                    </div>
+                                @endif
+
+                                @if($editEvent->venue_post_code)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">Postcode</div>
+                                        <div class="review-meta-val">{{ $editEvent->venue_post_code }}</div>
+                                    </div>
+                                @endif
+
+                                @if(optional($editEvent->venueCountry)->name)
+                                    <div class="col-6 col-md-2">
+                                        <div class="review-meta-key">Country</div>
+                                        <div class="review-meta-val">{{ optional($editEvent->venueCountry)->name }}</div>
+                                    </div>
+                                @endif
+                            </div>
                         @endif
                     </div>
                 </div>
@@ -163,19 +209,19 @@
                 <div class="row g-3 mb-3">
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Date</div>
-                        <div class="review-meta-val-lg">{{ $editEvent->start_date ? date('d M Y', strtotime($editEvent->start_date)) : ''}}</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('d M Y') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Time</div>
-                        <div class="review-meta-val-lg">{{ $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('H:i A') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Date</div>
-                        <div class="review-meta-val-lg">{{ $editEvent->end_date ? date('d M Y', strtotime($editEvent->end_date)) : ''}}</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('d M Y') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Time</div>
-                        <div class="review-meta-val-lg">{{ $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('H:i A') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
                     </div>
                 </div>
                 <div class="review-divider"></div>
@@ -183,7 +229,7 @@
                     @if(isset($editEvent->registration_deadline) && $editEvent->registration_deadline != '') 
                         <div class="col-md-3">
                             <div class="review-meta-key">Reg. Deadline</div>
-                            <div class="review-meta-val-lg">{{ date('d M Y', strtotime($editEvent->registration_deadline))  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('H:i A') }}</div>
+                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i') }}</div>
                         </div>
                     @endif
                     @if(isset($editEvent->timezone) && $editEvent->timezone != '')
@@ -289,48 +335,50 @@
                 </div>
             @endif
             <!-- What You'll Learn + Skills + Requirements -->
-            <div class="rc-card pb mb-3">
-                <div class="card-header-rc">
-                    <div class="card-icon">
-                        <i class="fi fi-rr-graduation-cap"></i>
+            @if(($editEvent->learnings && count($editEvent->learnings) > 0) || ($editEvent->skills && count($editEvent->skills) > 0) || ($editEvent->requirements && count($editEvent->requirements) > 0))
+                <div class="rc-card pb mb-3"> 
+                    <div class="card-header-rc">
+                        <div class="card-icon">
+                            <i class="fi fi-rr-graduation-cap"></i>
+                        </div>
+                        <span class="card-title-rc">What You'll Learn</span>
+                        <div class="card-header-right">
+                            <button type="button" class="btn-edit" onclick="goToPage(2)">
+                                <i class="fi fi-rr-pencil"></i> Edit
+                            </button>
+                        </div>
                     </div>
-                    <span class="card-title-rc">What You'll Learn</span>
-                    <div class="card-header-right">
-                        <button type="button" class="btn-edit" onclick="goToPage(2)">
-                            <i class="fi fi-rr-pencil"></i> Edit
-                        </button>
-                    </div>
+                    @if($editEvent->learnings && count($editEvent->learnings) > 0)
+                        <div class="d-flex flex-column gap-3 mb-3">
+                            @foreach($editEvent->learnings as $lgn)
+                                <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>
+                                    {{ $lgn->learning }}
+                                </div>
+                            @endforeach 
+                        </div>
+                    @endif
+                    @if($editEvent->skills && count($editEvent->skills) > 0)
+                        <div class="review-divider"></div>
+                        <div class="review-meta-key mb-2">Skills You'll Gain</div>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            @foreach($editEvent->skills as $skl)
+                                <span class="gen-badge">{{ $skl->skill }}</span>
+                            @endforeach
+                        </div>
+                    @endif
+                    @if($editEvent->requirements && count($editEvent->requirements) > 0)
+                        <div class="review-divider"></div>
+                        <div class="review-meta-key mb-2">Requirements</div>
+                        <div class="d-flex flex-column gap-2">
+                            @foreach($editEvent->requirements as $rk)
+                                <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>
+                                    {{ $rk->requirement }}
+                                </div> 
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
-                @if($editEvent->learnings && count($editEvent->learnings) > 0)
-                    <div class="d-flex flex-column gap-3 mb-3">
-                        @foreach($editEvent->learnings as $lgn)
-                            <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>
-                                {{ $lgn->learning }}
-                            </div>
-                        @endforeach 
-                    </div>
-                @endif
-                @if($editEvent->skills && count($editEvent->skills) > 0)
-                    <div class="review-divider"></div>
-                    <div class="review-meta-key mb-2">Skills You'll Gain</div>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                        @foreach($editEvent->skills as $skl)
-                            <span class="gen-badge">{{ $skl->skill }}</span>
-                        @endforeach
-                    </div>
-                @endif
-                @if($editEvent->requirements && count($editEvent->requirements) > 0)
-                    <div class="review-divider"></div>
-                    <div class="review-meta-key mb-2">Requirements</div>
-                    <div class="d-flex flex-column gap-2">
-                        @foreach($editEvent->requirements as $rk)
-                            <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>
-                                {{ $rk->requirement }}
-                            </div> 
-                        @endforeach
-                    </div>
-                @endif
-            </div>
+            @endif
             <!-- Session Breakdown -->
             @if($editEvent->sessions && count($editEvent->sessions) > 0)
                 <div class="rc-card pb mb-3">
@@ -509,8 +557,8 @@
                         <div class="completion-icon {{ $completion['session_breakdown'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi {{ $completion['session_breakdown'] ? 'fi-rr-check' : 'fi-rr-info' }} d-flex"></i></div>
                         Session Breakdown
                     </div>
-                    <div class="completion-item {{ $completion['tags'] ? '' : 'text-warning' }}">
-                        <div class="completion-icon {{ $completion['tags'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi {{ $completion['tags'] ? 'fi-rr-check' : 'fi-rr-info' }} d-flex"></i></div>
+                    <div class="completion-item {{ $completion['event_tags'] ? '' : 'text-warning' }}">
+                        <div class="completion-icon {{ $completion['event_tags'] ? 'completion-icon-ok' : 'completion-icon-warn' }}"><i class="fi {{ $completion['event_tags'] ? 'fi-rr-check' : 'fi-rr-info' }} d-flex"></i></div>
                         Tags
                     </div>
                 </div>
