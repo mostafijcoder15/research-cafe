@@ -91,7 +91,7 @@
                     @endforeach
                 @else
                     <tr>
-                        <td colspan="5" class="text-center text-danger">No Member available</td>
+                        <td colspan="8" class="text-center text-danger">No Member available</td>
                     </tr>          
                 @endif 
             </tbody>

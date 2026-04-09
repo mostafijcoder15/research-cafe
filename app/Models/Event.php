@@ -27,7 +27,7 @@ class Event extends Model
         'description',
 
         'session_format', 
-         
+        'audience_country',
         'venue_session_link',
         'venue_name',
         'venue_address',
@@ -108,10 +108,10 @@ class Event extends Model
         return $this->hasMany(EventAudience::class);
     }
 
-    public function audienceCountries()
-    {
-        return $this->hasMany(EventAudienceCountry::class);
-    }
+    // public function audienceCountries()
+    // {
+    //     return $this->hasMany(EventAudienceCountry::class);
+    // }
 
     public function hostMember()
     {
@@ -125,6 +125,11 @@ class Event extends Model
     public function venueCountry()
     {
         return $this->belongsTo(Country::class, 'venue_country');
+    }
+
+    public function audienceCountry()
+    {
+        return $this->belongsTo(Country::class, 'audience_country');
     }
 
     public function tags()

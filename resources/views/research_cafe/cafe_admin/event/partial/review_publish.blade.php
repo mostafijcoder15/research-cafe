@@ -251,30 +251,36 @@
                 </div>
                 <div class="review-divider"></div>
                 <div class="row g-3">
-                    @if($editEvent->audience)
+                    @if($editEvent->audiences && $editEvent->audiences->isNotEmpty())
                         <div class="col-md-3">
                             <div class="review-meta-key">Audience</div>
-                            <div class="review-meta-val">{{ $editEvent->audience }}</div>
-                        </div>
-                    @endif
-                    @php
-                        $countries = [
-                            1 => 'Bangladesh',
-                            2 => 'United Kingdom',
-                            3 => 'Finland',
-                            4 => 'Spain',
-                            5 => 'Germany',
-                            6 => 'Switzerland',
-                            7 => 'India',
-                            8 => 'United States',
-                        ];
-                    @endphp
+                            <div class="review-meta-val">
+                                @php
+                                        $audienceList = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant',
+                                            3 => 'PhD Candidate',
+                                            4 => 'Post Doctoral Researcher',
+                                            5 => 'Academic Faculty',
+                                            6 => 'Research Professional',
+                                        ];
+                                    @endphp
 
-                    @if($editEvent->audience_country)
+                                    {{
+                                        $editEvent->audiences
+                                            ->pluck('audience')
+                                            ->map(fn ($id) => $audienceList[$id] ?? '')
+                                            ->implode(', ')
+                                    }}
+                            </div>
+                        </div>
+                    @endif 
+
+                    @if($editEvent->audienceCountry)
                         <div class="col-md-3">
                             <div class="review-meta-key">Country</div>
                             <div class="review-meta-val">
-                                {{ $countries[$editEvent->audience_country] ?? '—' }}
+                                {{ optional($editEvent->audienceCountry)->name ?? '' }}
                             </div>
                         </div>
                     @endif
