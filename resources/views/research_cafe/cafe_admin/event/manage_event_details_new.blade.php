@@ -959,6 +959,12 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb bg-white rounded p-2 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('/admin/manage-event-new') }}">Manage Event</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Details</li>
+                    </ul>
+                </nav>
                 <!-- ── HERO ── -->
                 <div class="hero mb-4">
                     <div class="hero-bg"></div>
@@ -980,7 +986,7 @@
                                 <h1>{{ $eventDetails->title }}</h1>
                                 <p class="hero-sub">{{ $eventDetails->summary }}</p>
                                 <div class="hero-id">
-                                    <span class="hero-id__evtnum">#EVT-2026-0047</span>
+                                    <span class="hero-id__evtnum"># {{ $eventDetails->generate_code }}</span>
                                     <span class="hero-id__sep">·</span>
                                     <span>Created {{ date('d M Y', strtotime($eventDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
@@ -1066,8 +1072,8 @@
  
                                     @endphp
                                     <div class="cd-units" id="countdown-units">
-                                        {{-- <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div> --}}
-                                        {{-- <div class="cd-sep">:</div> --}}
+                                        <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div>
+                                        <div class="cd-sep">:</div>
                                         <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit-lbl">Hours</span></div>
                                         <div class="cd-sep">:</div>
                                         <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit-lbl">Mins</span></div>
@@ -1391,6 +1397,17 @@
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </div>
                                         @endif 
+                                    @endif 
+                                </div>
+                                <div class="info-row info-row--block-sm">
+                                    @if($eventDetails->action_type =='publish')
+                                        <div class="info-row-inner">
+                                            <span class="gen-badge green">Publish</span>
+                                        </div>
+                                    @else 
+                                        <div class="info-row-inner">
+                                            <span class="gen-badge orange">Draft</span>
+                                        </div>
                                     @endif
                                 </div>
                             </div>
@@ -1402,19 +1419,27 @@
                         @endphp 
                         @if(!empty($isCompletion) || !empty($isParticipation))
                             <div class="rc-card pb mb-3">
-                                <div class="sec-label sec-label--tight">Credentials</div>
+                                <div class="sec-label sec-label--tight">Certification</div>
                                 <div class="cert-box">
-                                    <div class="cert-icon"><i class="fi fi-rr-diploma"></i></div>
-                                    <div>
-                                        @if($isCompletion)
+                                    @if($isCompletion)
+                                        <div class="cert-icon">
+                                            <i class="fi fi-rr-shield-trust"></i>
+                                        </div>
+                                        <div> 
                                             <div class="cert-title">Certificate of Completion</div>
-                                            <div class="cert-desc">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</div>
-                                        @endif
-                                        @if($isParticipation) 
+                                            <div class="cert-desc">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</div>  
+                                        </div>
+                                    @endif
+                                    @if($isParticipation)
+                                        <div class="cert-icon">
+                                            <i class="fi fi-rr-diploma"></i>
+                                        </div>
+                                        <div> 
                                             <div class="cert-title">Certificate of Participation</div>
-                                            <div class="cert-desc">{{ $isParticipation == 1 ? 'Yes' : 'No'}}</div>
-                                        @endif
-                                    </div>
+                                            <div class="cert-desc">{{ $isParticipation == 1 ? 'Yes' : 'No'}}</div> 
+                                        </div>
+                                    @endif
+                                    
                                 </div>
                             </div>
                         @endif
@@ -1454,8 +1479,10 @@
                                                 {{ isset($eventDetails->hostMember->last_name) ? strtoupper(substr($eventDetails->hostMember->last_name, 0, 1)) : '' }}
                                             </div>
                                             <div>
-                                            <div class="org-name">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</div>
-                                            <div class="org-role">{{ $eventDetails->hostMember->email ?? '' }}</div>
+                                            <div class="org-name">
+                                                <a href="{{ url('admin/member-profile')}}/{{$eventDetails->hostMember->id}}">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</a>
+                                            </div>
+                                            <div class="org-role">{{ $eventDetails->hostMember->membership_number ?? '' }}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -1589,7 +1616,7 @@
 <!-- typeahead -->
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
-{{-- <script>
+ <script>
     const eventStartStr = "{{ $startDateTime }}";
     const eventEndStr   = "{{ $endDateTime }}";
 
@@ -1631,52 +1658,9 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
-</script> --}}  
- 
 
-<script>
-    const eventStartStr = "{{ $startDateTime }}"; // 'YYYY-MM-DD HH:mm:ss'
-    const eventEndStr   = "{{ $endDateTime }}";   // 'YYYY-MM-DD HH:mm:ss'
-
-    const eventStart = eventStartStr ? new Date(eventStartStr.replace(' ', 'T')) : null;
-    const eventEnd   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null; 
-   
-
-    function updateCountdown() {
-        const now = new Date().getTime();
-
-        // ❗ Event Ended (CHECK FIRST)
-        if (eventEnd && now >= eventEnd) {
-            document.getElementById("countdown-units").innerHTML = "<strong>✅ Event Ended</strong>";
-            return;
-        }
-
-        // 🔴 Live Event
-        if (eventStart && now >= eventStart && (!eventEnd || now < eventEnd)) {
-            document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
-            return;
-        }
-
-        // ⏳ Countdown
-        if (eventStart) {
-            const diff = eventStart - now;
-
-            if (diff <= 0) return;
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / (1000 * 60)) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-
-            document.getElementById("cd-days").innerText = days;
-            document.getElementById("cd-hours").innerText = hours;
-            document.getElementById("cd-mins").innerText = mins;
-            document.getElementById("cd-secs").innerText = secs;
-        }
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    const eventStartAuto = eventStartStr ? new Date(eventStartStr.replace(' ', 'T')) : null;
+    const eventEndAuto   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null; 
  
 
     // function updateCountdown() {
@@ -1738,6 +1722,7 @@
     // // Update every second
     // setInterval(updateCountdown, 1000);
  
+    
 
     function autoDayCountdown() {
         var now = new Date().getTime();
@@ -1747,15 +1732,15 @@
         var today = new Date();
         today.setHours(0,0,0,0);
 
-        var startDay = new Date(eventStart);
+        var startDay = new Date(eventStartAuto);
         startDay.setHours(0,0,0,0);
 
         var diffDays = Math.ceil((startDay - today) / (1000 * 60 * 60 * 24));
 
-        if (now > eventEnd) {
+        if (now > eventEndAuto) {
             countdownEl.innerText = "Ended";
         } 
-        else if (now >= eventStart && now <= eventEnd) {
+        else if (now >= eventStart && now <= eventEndAuto) {
             countdownEl.innerText = "Live";
         } 
         else if (diffDays > 1) {

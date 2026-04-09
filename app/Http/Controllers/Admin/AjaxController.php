@@ -261,8 +261,27 @@ class AjaxController extends Controller
                     $featured_status = 1;
                 } 
 
+                $year = Carbon::now()->format('Y');
+
+     
+                $lastSerial = DB::table('events')
+                    ->where('create_type', 'event')
+                    ->whereYear('created_at', $year)
+                    ->max('content_serial');
+
+                $next = $lastSerial ? $lastSerial + 1 : 1; 
+                
+                $formattedSequence = str_pad($next, 3, '0', STR_PAD_LEFT);
+
+                $generateCode = [
+                    'code' => "EVT-{$year}-{$formattedSequence}",
+                    'serial' => $next
+                ];
+
                 $event = Event::create([
                     'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
+                    'generate_code'=> $generateCode['code'], 
+                    'content_serial'=> $generateCode['serial'], 
                     'action_type'  => $req->action_type, 
                     'title'        => $req->title,
                     'summary'      => $req->summary,

@@ -33,7 +33,7 @@ class ResearchCafeController extends Controller
         $baseQuery = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -106,7 +106,7 @@ class ResearchCafeController extends Controller
         $eventDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',

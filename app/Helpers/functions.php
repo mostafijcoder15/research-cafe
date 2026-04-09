@@ -390,7 +390,7 @@ function membershipNumber($selectedLevel, $isProfessional =NULL){
     //$membershipNumber = "{$yearPrefix} {$selectedLevel} {$formattedSequence}";  
 
     //return $membershipNumber;
-}
+} 
 
 
 // if (!function_exists('auth_user')) {
