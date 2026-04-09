@@ -1801,11 +1801,10 @@ textarea {
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}" data-redirect="{{route('admin.manage-event-new')}}"  class="update_content_form">
+                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}"  class="update_content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="id" value="{{ $editEvent->id }}" />
-                    <input type="hidden" id="btn_action_type" name="action_type">
-                    <input type="hidden" id="current_step" name="current_step" value="1">
+                    <input type="hidden" id="btn_action_type" name="action_type"> 
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
                     ══════════════════════════════════════ -->
@@ -2268,7 +2267,7 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <a href="{{ url('admin/manage-event-new')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button> --}}
                                 <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
                                     Continue to Speakers &amp; Content
@@ -2429,7 +2428,7 @@ textarea {
                             <div class="action-bar">
                                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                                 <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
-                                <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(3)">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
+                                <button type="button" class="btn-rc btn-rc-primary continue_to_review">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
                             </div>
                         </div>
                     </div>
@@ -2437,7 +2436,8 @@ textarea {
                     PAGE 3 — Review & Publish
                     ══════════════════════════════════════ -->
                     <div id="page3" class="page">
-                        @include('research_cafe.cafe_admin.event.partial.review_publish') 
+                        <div id="review_publish"></div>
+                        {{-- @include('research_cafe.cafe_admin.event.partial.review_publish')  --}}
                     </div>
                 </form>
                 <!-- Publish Modal -->
@@ -2479,6 +2479,18 @@ textarea {
         $('#current_step').val(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (n === 3) animateRing();
+    }
+
+    function animateRing() {
+        const ring = document.getElementById('prog-ring');
+        if (!ring) return;
+        const c = 2 * Math.PI * 35;
+        ring.style.strokeDasharray  = c;
+        ring.style.strokeDashoffset = c;
+        requestAnimationFrame(() => {
+            ring.style.transition      = 'stroke-dashoffset 1.2s ease';
+            ring.style.strokeDashoffset = c * 0.10;
+        });
     }
 
      
@@ -3170,10 +3182,7 @@ textarea {
 
     document.addEventListener("DOMContentLoaded", function () {
 
-        let selected = document.querySelector('input[name="session_format"]:checked');
-
-        console.log(selected); // debug
-
+        let selected = document.querySelector('input[name="session_format"]:checked');  
         if (selected) {
             toggleVenueFields(selected.value);
         }
@@ -3357,19 +3366,34 @@ textarea {
             initTypeahead('member');
         });
 
-        
+        var event_id = "{{ $editEvent->id }}";
+        fetch_sub_content(
+            '#review_publish',
+            "{!! route('admin.sub-content', ['name'=>'content_review_publish_section']) !!}" + "?event_id=" + event_id,
+        ); 
+
+        $(".continue_to_review").on('click', function(e){
+            e.preventDefault();
+            var event_id = "{{ $editEvent->id }}";
+            fetch_sub_content(
+                '#review_publish',
+                "{!! route('admin.sub-content', ['name'=>'content_review_publish_section']) !!}" + "?event_id=" + event_id,
+            );
+
+            goToPage(3);
+        })
+
+        var baseUrl = "{{ url('/') }}";
 
         $('.update_content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
-            let action = document.activeElement.value; // clicked button 
-            $('#btn_action_type').val(action); 
-            $('#current_step').val();
-            ajax_form(self, function(self){ 
-                //projectId = res.project_id; 
-                //$('#project_id').val(projectId);  
-               // const baseUrl = window.location.origin;
-                //window.location.href = `${baseUrl}/supervisor/edit-new-project/${projectId}`;
+            let action = document.activeElement.value;
+            $('#btn_action_type').val(action);  
+            ajax_form(self, function(form, res){  
+                if(res.action_type && res.action_type.trim().toLowerCase() === 'publish'){  
+                    window.location.href = baseUrl + '/admin/manage-event-new';
+                } 
             });
         });
 

@@ -1300,8 +1300,10 @@ class AjaxController extends Controller
             //     }
             // }
 
-            return response(
-                ['msg'=>'Updated successfully.']
+            return response([
+                'msg'=>'Updated successfully.',
+                'action_type' => $req->action_type
+            ]
             );
 
 

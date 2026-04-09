@@ -106,12 +106,7 @@ class Event extends Model
     public function audiences()
     {
         return $this->hasMany(EventAudience::class);
-    }
-
-    // public function audienceCountries()
-    // {
-    //     return $this->hasMany(EventAudienceCountry::class);
-    // }
+    }  
 
     public function hostMember()
     {
