@@ -2,6 +2,15 @@
 @push('title') All Course @endpush
 @push('css')
 <style>
+.hero .hero-content .sec-eyebrow {
+    color: var(--accent-c);
+}
+.hero .hero-content .sec-eyebrow::before {
+    background: var(--accent-c);
+}
+.hero .hero-content h1 em {
+    color: var(--accent-c);
+}
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;

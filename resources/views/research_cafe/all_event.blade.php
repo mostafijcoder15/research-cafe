@@ -2,6 +2,15 @@
 @push('title') All Event @endpush
 @push('css')
 <style>
+.hero .hero-content .sec-eyebrow {
+    color: var(--primary);
+}
+.hero .hero-content .sec-eyebrow::before {
+    background: var(--primary);
+}
+.hero .hero-content h1 em {
+    color: var(--primary);
+}
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;
