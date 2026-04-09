@@ -977,8 +977,8 @@
                                         Registration Open
                                     </span>
                                 </div>
-                                <h1>4th Event Sample</h1>
-                                <p class="hero-sub">We invite you to bring our platform to your campus and build a vibrant community of learners. Our team will provide full support, including resources and expertise, to help you succeed.</p>
+                                <h1>{{ $eventDetails->title }}</h1>
+                                <p class="hero-sub">{{ $eventDetails->summary }}</p>
                                 <div class="hero-id">
                                     <span class="hero-id__evtnum">#EVT-2026-0047</span>
                                     <span class="hero-id__sep">·</span>
@@ -1099,16 +1099,15 @@
                         <!-- About -->
                         <div class="rc-card pb mb-3">
                             <div class="sec-label">Event Details</div>
-                            <div class="review-banner-placeholder">
                                 @if(!empty($eventDetails->banner))
-                                    <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
-                                    class="img-fluid rounded"
-                                    alt="">
-                                @else
-                                    <i class="fi fi-rr-picture d-flex"></i>
-                                    <span class="text-muted-sm">Event Banner</span>
+                                    <div class="review-banner-placeholder"> 
+                                        <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
+                                        class="img-fluid rounded"
+                                        alt=""> 
+                                        {{-- <i class="fi fi-rr-picture d-flex"></i>
+                                        <span class="text-muted-sm">Event Banner</span>  --}}
+                                    </div>
                                 @endif 
-                            </div>
                             <p class="about-det-body">{!! $eventDetails->description !!}</p>
                             <div class="meta-row">
                                 @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
@@ -1640,66 +1639,104 @@
     const eventEndStr   = "{{ $endDateTime }}";   // 'YYYY-MM-DD HH:mm:ss'
 
     const eventStart = eventStartStr ? new Date(eventStartStr.replace(' ', 'T')) : null;
-    const eventEnd   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null;
+    const eventEnd   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null; 
+   
 
     function updateCountdown() {
-        const now = new Date();
+        const now = new Date().getTime();
 
-        if (!eventStart || !eventEnd) return;
-
-        const nowTime = now.getTime();
-        const startTime = eventStart.getTime();
-        const endTime   = eventEnd.getTime();
-
-        // 4️⃣ Event ended
-        if (nowTime >= endTime) {
+        // ❗ Event Ended (CHECK FIRST)
+        if (eventEnd && now >= eventEnd) {
             document.getElementById("countdown-units").innerHTML = "<strong>✅ Event Ended</strong>";
             return;
         }
 
-        // 3️⃣ Event live (between start and end)
-        if (nowTime >= startTime && nowTime < endTime) {
+        // 🔴 Live Event
+        if (eventStart && now >= eventStart && (!eventEnd || now < eventEnd)) {
             document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
             return;
         }
 
-        // Extract only date portion for comparison
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const eventDay = new Date(eventStart.getFullYear(), eventStart.getMonth(), eventStart.getDate());
+        // ⏳ Countdown
+        if (eventStart) {
+            const diff = eventStart - now;
 
-        // 2️⃣ On event day (show live countdown)
-        if (today.getTime() === eventDay.getTime()) {
-            const diff = startTime - nowTime;
+            if (diff <= 0) return;
 
-            if (diff > 0) {
-                // Countdown until event start
-                // const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const mins  = Math.floor((diff / (1000 * 60)) % 60);
-                const secs  = Math.floor((diff / 1000) % 60);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
 
-                document.getElementById("cd-hours").innerText = hours;
-                document.getElementById("cd-mins").innerText  = mins;
-                document.getElementById("cd-secs").innerText  = secs;
-            } else {
-                // Event started → show Live Now
-                document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
-            }
-            return;
-        }
-
-        // 1️⃣ Before event day → show message
-        if (today.getTime() < eventDay.getTime()) {
-            document.getElementById("countdown-units").innerHTML = "<strong>⏳ Countdown starts on event day</strong>";
-            return;
+            document.getElementById("cd-days").innerText = days;
+            document.getElementById("cd-hours").innerText = hours;
+            document.getElementById("cd-mins").innerText = mins;
+            document.getElementById("cd-secs").innerText = secs;
         }
     }
 
-    // Initial call
     updateCountdown();
-
-    // Update every second
     setInterval(updateCountdown, 1000);
+ 
+
+    // function updateCountdown() {
+    //     const now = new Date();
+
+    //     if (!eventStart || !eventEnd) return;
+
+    //     const nowTime = now.getTime();
+    //     const startTime = eventStart.getTime();
+    //     const endTime   = eventEnd.getTime();
+
+    //     // 4️⃣ Event ended
+    //     if (nowTime >= endTime) {
+    //         document.getElementById("countdown-units").innerHTML = "<strong>✅ Event Ended</strong>";
+    //         return;
+    //     }
+
+    //     // 3️⃣ Event live (between start and end)
+    //     if (nowTime >= startTime && nowTime < endTime) {
+    //         document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
+    //         return;
+    //     }
+
+    //     // Extract only date portion for comparison
+    //     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    //     const eventDay = new Date(eventStart.getFullYear(), eventStart.getMonth(), eventStart.getDate());
+
+    //     // 2️⃣ On event day (show live countdown)
+    //     if (today.getTime() === eventDay.getTime()) {
+    //         const diff = startTime - nowTime;
+
+    //         if (diff > 0) {
+    //             // Countdown until event start
+    //             // const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+    //             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    //             const mins  = Math.floor((diff / (1000 * 60)) % 60);
+    //             const secs  = Math.floor((diff / 1000) % 60);
+
+    //             document.getElementById("cd-hours").innerText = hours;
+    //             document.getElementById("cd-mins").innerText  = mins;
+    //             document.getElementById("cd-secs").innerText  = secs;
+    //         } else {
+    //             // Event started → show Live Now
+    //             document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
+    //         }
+    //         return;
+    //     }
+
+    //     // 1️⃣ Before event day → show message
+    //     if (today.getTime() < eventDay.getTime()) {
+    //         document.getElementById("countdown-units").innerHTML = "<strong>⏳ Countdown starts on event day</strong>";
+    //         return;
+    //     }
+    // }
+
+    // Initial call
+    // updateCountdown();
+
+    // // Update every second
+    // setInterval(updateCountdown, 1000);
  
 
     function autoDayCountdown() {

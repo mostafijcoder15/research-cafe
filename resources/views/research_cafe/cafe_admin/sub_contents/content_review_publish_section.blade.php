@@ -67,16 +67,16 @@
                     <div class="review-section-title"><i class="fi fi-rr-info d-flex"></i>Basic Information</div>
                     <button class="btn-pill-primary" onclick="goToPage(1)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
                 </div> --}}
-                <div class="review-banner-placeholder">
-                    @if(!empty($editEvent->banner))
+                @if(!empty($editEvent->banner))
+                    <div class="review-banner-placeholder"> 
                         <img src="{{ $editEvent->banner ? tmp_aws_media($editEvent->banner) : asset('/web/images/1200360.png') }}"
                         class="img-fluid rounded"
                         alt="">
-                    @else
+                    
                         <i class="fi fi-rr-picture d-flex"></i>
-                        <span class="text-muted-sm">Event Banner</span>
-                    @endif
-                </div>
+                        <span class="text-muted-sm">Event Banner</span> 
+                    </div>
+                @endif
                 <div class="fw-bold fs-5 mb-2">{{ $editEvent->title }}</div>
                 <div class="text-muted-sm lh-base mb-3">{{ $editEvent->summary }}</div>
                 <div class="review-divider"></div>
