@@ -229,7 +229,7 @@
                     @if(isset($editEvent->registration_deadline) && $editEvent->registration_deadline != '') 
                         <div class="col-md-3">
                             <div class="review-meta-key">Reg. Deadline</div>
-                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i') }}</div>
+                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i A') }}</div>
                         </div>
                     @endif
                     @if(isset($editEvent->timezone) && $editEvent->timezone != '')

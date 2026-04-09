@@ -20,7 +20,9 @@
                             <tr>
                                 <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>
                                 <td>
-                                    <span class="theme-bold">{{ $event->title }}</span>
+                                    <span class="theme-bold">
+                                    <a href="{{ url('admin/manage-event/details-new/'.$event->id) }}" class="bold_text hov_clr d-block me-2">{{ $event->title }}</a>
+                                    </span>
                                     <div class="icon-text">
                                         @if($event->venue_city != '' && $event->venue_country != '')
                                             <span class="item">
