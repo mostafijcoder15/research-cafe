@@ -188,8 +188,8 @@ class ResearchCafeAdminController extends Controller
 
         $editEvent = Event::with([
             'languages',
-            //'audiences',
-            //'audienceCountries',
+            'audiences',
+            'audienceCountry',
             'tags',
             'hostMember',
             'hostCompany',
@@ -202,7 +202,7 @@ class ResearchCafeAdminController extends Controller
 
         $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
         $tags = $editEvent->tags->pluck('tag')->implode(',') ?? '';
-        //$selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
+        $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
         //$selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
 
         $learningList = $editEvent->learnings
@@ -268,7 +268,7 @@ class ResearchCafeAdminController extends Controller
             'editEvent' => $editEvent,
             'languageList' => $languageList,
             'countries' => $countries,
-            //'selectedAudiences' => $selectedAudiences,
+            'selectedAudiences' => $selectedAudiences,
             //'selectedCountries' => $selectedCountries,
             'learningList' => $learningList,
             'requirementList' => $requirementList,
@@ -467,7 +467,7 @@ class ResearchCafeAdminController extends Controller
         $eventDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -650,7 +650,7 @@ class ResearchCafeAdminController extends Controller
         $eventDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',

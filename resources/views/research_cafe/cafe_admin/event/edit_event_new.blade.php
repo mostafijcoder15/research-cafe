@@ -1615,6 +1615,99 @@ textarea {
         text-align: center;
     }
 
+    .select2-container--bootstrap-5 .select2-selection {
+        padding: .375rem .75rem;
+        min-height: calc(1.1em + .75rem + 2px);
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search .select2-search__field {
+        font-size: .8rem;
+        line-height: 16px;
+        padding: 0;
+    }
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+        border-color: #afaad6 !important;
+        box-shadow: none;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+        height: 0.5rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+        padding: .25em .5em;
+        font-size: .8rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+        width: .5rem;
+        height: .5rem;
+        margin-right: .35rem;
+        margin-top: .025rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+        padding: .3rem .75rem;
+        font-weight: 300;
+        line-height: 1.25;
+        font-size: .85rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+
+    /* #banner-zone {
+        position: relative;
+    }
+
+    #banner-remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: red;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        display: none;
+        z-index: 10;
+    }
+
+    #banner-remove:hover {
+        background: darkred;
+    } */
+
+    #banner-zone {
+        position: relative;
+        cursor: pointer;
+        border: 2px dashed #ddd;
+        padding: 20px;
+        text-align: center;
+    }
+
+    #banner-preview {
+        width: 100%;
+        border-radius: 6px;
+    }
+
+    #banner-remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: none;
+        z-index: 10;
+        background: red;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1766,7 +1859,7 @@ textarea {
                                     <div class="col-md-6 d-flex flex-column">
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Event Banner</label>
-                                            <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
+                                            {{-- <div class="upload-zone flex-grow-1" id="banner-zone">
                                                 <input type="file" name="banner" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
@@ -1774,6 +1867,27 @@ textarea {
                                                     <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
                                                 </div>
                                                 <img id="banner-preview" class="upload-preview"/>
+                                            </div> --}}
+                                             <!-- OLD IMAGE -->
+                                            <input type="hidden" name="old_banner" id="old-banner"
+                                                value="{{ isset($editEvent->banner) ? tmp_aws_media($editEvent->banner) : '' }}">
+
+                                            <!-- REMOVE FLAG -->
+                                            <input type="hidden" name="remove_banner" id="remove-banner" value="0">
+                                            <div class="upload-zone flex-grow-1" id="banner-zone">
+    
+                                                <input type="file" name="banner" id="banner-input"
+                                                    accept="image/*" style="display:none;" />
+
+                                                <div id="banner-placeholder">
+                                                    <i class="fi fi-rr-picture d-flex"></i>
+                                                    <div class="upload-title">Upload Banner Image</div>
+                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                </div>
+
+                                                <img id="banner-preview" class="upload-preview" style="display:none;" />
+
+                                                <button type="button" id="banner-remove">✕</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1972,25 +2086,22 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control" name="audience">
-                                            <option selected disabled>Select audience</option>
-                                            <option value="Members Only" {{ $editEvent->audience == 'Members Only' ? 'selected' : ''}}>Members Only</option>
-                                            <option value="Public" {{ $editEvent->audience == 'Public' ? 'selected' : ''}}>Public</option>
-                                            <option value="Invitees" {{ $editEvent->audience == 'Invitees' ? 'selected' : ''}}>Invitees</option>
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
+                                            <option value="1" {{ in_array(1, $selectedAudiences) ? 'selected' : '' }}>Student</option>
+                                            <option value="2" {{ in_array(2, $selectedAudiences) ? 'selected' : '' }}>PhD Applicant</option>
+                                            <option value="3" {{ in_array(3, $selectedAudiences) ? 'selected' : '' }}>PhD Candidate</option>
+                                            <option value="4" {{ in_array(4, $selectedAudiences) ? 'selected' : '' }}>Post Doctoral Researcher</option>
+                                            <option value="5" {{ in_array(5, $selectedAudiences) ? 'selected' : '' }}>Academic Faculty</option>
+                                            <option value="6" {{ in_array(6, $selectedAudiences) ? 'selected' : '' }}>Research Professional</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
                                         <select class="form-control" name="audience_country">
-                                            <option selected disabled>All Countries</option>
-                                            <option value="1" {{ $editEvent->audience_country == 1 ? 'selected' : ''}}>Bangladesh</option>
-                                            <option value="2" {{ $editEvent->audience_country == 2 ? 'selected' : ''}}>United Kingdom</option>
-                                            <option value="3" {{ $editEvent->audience_country == 3 ? 'selected' : ''}}>Finland</option>
-                                            <option value="4" {{ $editEvent->audience_country == 4 ? 'selected' : ''}}>Spain</option>
-                                            <option value="5" {{ $editEvent->audience_country == 5 ? 'selected' : ''}}>Germany</option>
-                                            <option value="6" {{ $editEvent->audience_country == 6 ? 'selected' : ''}}>Switzerland</option>
-                                            <option value="7" {{ $editEvent->audience_country == 7 ? 'selected' : ''}}>India</option>
-                                            <option value="8" {{ $editEvent->audience_country == 8 ? 'selected' : ''}}>United States</option>
+                                            <option selected disabled>All Countries</option> 
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}" {{ $editEvent->audience_country == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -2354,6 +2465,13 @@ textarea {
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 
 <script>
+    $(document).ready(function () {
+        $('.select2-multiple').select2({
+            theme: 'bootstrap-5',
+            placeholder: "Select Audiance",
+            allowClear: true
+        });
+    });
     /* ─── Navigation ─── */
     function goToPage(n) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -2463,20 +2581,102 @@ textarea {
     }
 
     /* ─── Banner preview ─── */
-    function previewBanner(input) {
-        if (!input.files?.[0]) return;
-        const reader = new FileReader();
-        reader.onload = e => {
-            document.getElementById('banner-placeholder').style.display = 'none';
+    // function previewBanner(input) {
+    //     if (!input.files?.[0]) return;
+    //     const reader = new FileReader();
+    //     reader.onload = e => {
+    //         document.getElementById('banner-placeholder').style.display = 'none';
+    //         const img = document.getElementById('banner-preview');
+    //         img.src = e.target.result;
+    //         img.style.display = 'block';
+    //         const zone = document.getElementById('banner-zone');
+    //         zone.style.padding = '0';
+    //         zone.style.border  = 'none';
+    //     };
+    //     reader.readAsDataURL(input.files[0]);
+    // }
+
+    // CLICK ZONE → OPEN FILE
+    document.getElementById('banner-zone').addEventListener('click', function(e) {
+        if (e.target.closest('#banner-remove')) return;
+        document.getElementById('banner-input').click();
+    });
+
+    // ON LOAD → SHOW OLD IMAGE (EDIT MODE)
+    window.addEventListener('DOMContentLoaded', function () {
+        const oldImage = document.getElementById('old-banner').value;
+
+        if (oldImage) {
             const img = document.getElementById('banner-preview');
-            img.src = e.target.result;
+            img.src = oldImage;
             img.style.display = 'block';
-            const zone = document.getElementById('banner-zone');
-            zone.style.padding = '0';
-            zone.style.border  = 'none';
+
+            document.getElementById('banner-placeholder').style.display = 'none';
+            document.getElementById('banner-remove').style.display = 'block';
+        }
+    });
+
+    // FILE CHANGE → PREVIEW NEW IMAGE
+    document.getElementById('banner-input').addEventListener('change', function () {
+        previewBanner(this);
+    });
+
+    function previewBanner(input) {
+        const file = input.files?.[0];
+        if (!file) return;
+
+        const imgCheck = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        imgCheck.onload = function () {
+            const width = imgCheck.width;
+            const height = imgCheck.height;
+
+            // ✅ DIMENSION CHECK
+            if (width !== 1200 || height !== 630) {
+                pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`, 'error');
+                input.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('banner-placeholder').style.display = 'none';
+
+                const img = document.getElementById('banner-preview');
+                img.src = e.target.result;
+                img.style.display = 'block';
+
+                document.getElementById('banner-remove').style.display = 'block';
+
+                // 🔥 CLEAR OLD IMAGE FLAG
+                document.getElementById('old-banner').value = "";
+                document.getElementById('remove-banner').value = "0";
+            };
+            reader.readAsDataURL(file);
         };
-        reader.readAsDataURL(input.files[0]);
+
+        imgCheck.src = objectUrl;
     }
+
+    // REMOVE BUTTON
+    document.getElementById('banner-remove').addEventListener('click', function(e) {
+        e.stopPropagation();
+
+        const input = document.getElementById('banner-input');
+        const img = document.getElementById('banner-preview');
+
+        input.value = "";
+        img.src = "";
+        img.style.display = "none";
+
+        document.getElementById('banner-placeholder').style.display = 'block';
+        this.style.display = 'none';
+
+        // 🔥 MARK FOR DELETE
+        document.getElementById('old-banner').value = "";
+        document.getElementById('remove-banner').value = "1";
+    });
 
     /* ─── Summary word count ─── */
     function updateSummaryCount(el) {

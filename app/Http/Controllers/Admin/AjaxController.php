@@ -259,60 +259,43 @@ class AjaxController extends Controller
 
                 if($req->featured_status == 'on'){
                     $featured_status = 1;
-                }
-
-                
+                } 
 
                 $event = Event::create([
                     'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
                     'action_type'  => $req->action_type, 
                     'title'        => $req->title,
                     'summary'      => $req->summary,
-                    'description'  => $req->description,
-
-                    'session_format' => $req->session_format,
-
+                    'description'  => $req->description, 
+                    'session_format' => $req->session_format, 
                     'venue_session_link'=> $req->venue_session_link,
                     'venue_name'    => $req->venue_name,
                     'venue_address' => $req->venue_address,
                     'venue_city'    => $req->venue_city,
                     'venue_post_code'=> $req->venue_post_code,
-                    'venue_country' => $req->venue_country,
-
+                    'venue_country' => $req->venue_country, 
                     'start_date' => $start_date,
-                    'start_time' => $start_time,
-
+                    'start_time' => $start_time, 
                     'end_date'   => $end_date,
-                    'end_time'   => $end_time,
-
-                    'registration_deadline' => $registration_deadline,
-
+                    'end_time'   => $end_time, 
+                    'registration_deadline' => $registration_deadline, 
                     'registration_deadline_time' => $registration_deadline_time,
-                    'time_zone' => $time_zone,
-
+                    'time_zone' => $time_zone, 
                     'level' => $req->level,
                     'capacity' => $req->capacity,
-                    'max_reservation' => $req->max_reservation,
-
+                    'max_reservation' => $req->max_reservation, 
                     'admission_type' => $req->admission_type,
                     'admission_currency' => $req->admission_currency,
-                    'admission_amount' => $req->admission_amount,
-
+                    'admission_amount' => $req->admission_amount, 
                     'certificate_completion' => $req->certificate_completion,
-                    'certificate_participation' => $req->certificate_participation,
-
+                    'certificate_participation' => $req->certificate_participation, 
                     'host_type'       => $req->host_type,
                     'host_member_id'  => $req->host_member_id,
-                    'host_company_id' => $req->host_company_id,
-
+                    'host_company_id' => $req->host_company_id, 
                     'event_category' => $req->event_category,
-                    'featured_status' => $featured_status ?? 0,
-
-                    'audience' => $req->audience,
-                    'audience_country' => $req->audience_country,
-
-                    'created_by'=> $user->id, 
- 
+                    'featured_status' => $featured_status ?? 0, 
+                    'audience_country' => $req->audience_country, 
+                    'created_by'=> $user->id,  
                 ]); 
 
                 if($req->banner instanceof \Illuminate\Http\UploadedFile){
@@ -329,6 +312,16 @@ class AjaxController extends Controller
                 }
 
                 $eventId = $event->id;
+
+                if ($req->filled('audience') && is_array($req->audience)) {
+                    foreach ($req->audience as $aud) {
+                        if (empty(trim($aud))) continue;
+                        EventAudience::create([
+                            'event_id' => $eventId,
+                            'audience' => $aud,
+                        ]);
+                    }
+                }
 
                 if ($req->filled('languages') && is_array($req->languages)) {
                     foreach ($req->languages as $lang) {
@@ -779,72 +772,103 @@ class AjaxController extends Controller
                 'action_type'  => $req->action_type, 
                 'title'        => $req->title,
                 'summary'      => $req->summary,
-                'description'  => $req->description,
-
-                'session_format' => $req->session_format,
-
+                'description'  => $req->description, 
+                'session_format' => $req->session_format, 
                 'venue_session_link'=> $req->venue_session_link,
                 'venue_name'    => $req->venue_name,
                 'venue_address' => $req->venue_address,
                 'venue_city'    => $req->venue_city,
                 'venue_post_code'=> $req->venue_post_code,
-                'venue_country' => $req->venue_country,
-
+                'venue_country' => $req->venue_country, 
                 'start_date' => $start_date,
-                'start_time' => $start_time,
-
+                'start_time' => $start_time, 
                 'end_date'   => $end_date,
-                'end_time'   => $end_time,
-
-                'registration_deadline' => $registration_deadline,
-
+                'end_time'   => $end_time, 
+                'registration_deadline' => $registration_deadline, 
                 'registration_deadline_time' => $registration_deadline_time,
-                'time_zone' => $time_zone,
-
+                'time_zone' => $time_zone, 
                 'level' => $req->level,
                 'capacity' => $req->capacity,
-                'max_reservation' => $req->max_reservation,
-
+                'max_reservation' => $req->max_reservation, 
                 'admission_type' => $req->admission_type,
                 'admission_currency' => $req->admission_currency,
-                'admission_amount' => $req->admission_amount,
-
+                'admission_amount' => $req->admission_amount, 
                 'certificate_completion' => $req->certificate_completion,
-                'certificate_participation' => $req->certificate_participation,
-
+                'certificate_participation' => $req->certificate_participation, 
                 'host_type'       => $req->host_type,
                 'host_member_id'  => $req->host_member_id,
-                'host_company_id' => $req->host_company_id,
-
+                'host_company_id' => $req->host_company_id, 
                 'event_category' => $req->event_category,
-                'featured_status' => $featured_status ?? 0,
-
-                'audience' => $req->audience,
-                'audience_country' => $req->audience_country,
-
+                'featured_status' => $featured_status ?? 0, 
+                'audience_country' => $req->audience_country, 
                 'updated_by'=> $user->id, 
 
             ]);  
 
-            if($req->banner instanceof \Illuminate\Http\UploadedFile){
+            // CASE 1: New image upload
+            if ($req->banner instanceof \Illuminate\Http\UploadedFile) {
 
-                if($editEvent->banner){
+                // delete old image
+                if ($editEvent->banner) {
                     delete_aws_media($editEvent->banner);
                 }
 
-                $media = upload_aws_media($req->banner,[
-                    'model' =>get_class($editEvent),
-                    'model_id'=>$editEvent->id,
-                    'document_type'=>'event_banner'
-                ]); 
+                // upload new image
+                $media = upload_aws_media($req->banner, [
+                    'model' => get_class($editEvent),
+                    'model_id' => $editEvent->id,
+                    'document_type' => 'event_banner'
+                ]);
 
                 $editEvent->update([
                     'banner' => $media->id
                 ]);
             }
 
+            // CASE 2: Remove button clicked (from frontend)
+            elseif ($req->remove_banner == "1") {
+
+                if ($editEvent->banner) {
+                    delete_aws_media($editEvent->banner);
+                }
+
+                $editEvent->update([
+                    'banner' => null
+                ]);
+            }
+
+            // CASE 3: Do nothing (keep old image)
+
+             
+
             $eventId = $editEvent->id;
 
+            // Audience
+            $newAudience = collect($req->audience)
+                ->filter(fn($aud) => !empty(trim($aud)))
+                ->map(fn($aud) => trim($aud))
+                ->unique()
+                ->values();
+
+            $existingAudience = EventAudience::where('event_id', $eventId)
+                ->pluck('audience');
+
+                // Delete removed ones
+            EventAudience::where('event_id', $eventId)
+                ->whereNotIn('audience', $newAudience)
+                ->delete();  
+
+            // Insert new ones
+            foreach ($newAudience as $aud) {
+                if (!$existingAudience->contains($aud)) {
+                    EventAudience::create([
+                        'event_id' => $eventId,
+                        'audience' => $aud,
+                    ]);
+                }
+            } 
+            
+            // Languages
             $newLanguages = collect($req->languages)
                 ->filter(fn($lang) => !empty(trim($lang)))
                 ->map(fn($lang) => trim($lang))
@@ -1286,7 +1310,7 @@ class AjaxController extends Controller
             $event = Event::findOrFail($req->delete_id);
 
             // Delete related data first
-            //$event->audiences()->delete();
+            $event->audiences()->delete();
             //$event->audienceCountries()->delete();
             $event->languages()->delete();
             $event->learnings()->delete();
@@ -1295,6 +1319,7 @@ class AjaxController extends Controller
             $event->skills()->delete();
             $event->speakers()->delete();
             $event->tags()->delete();
+            $event->event_reg_members()->delete();
 
             // Finally delete event
             $event->delete();
