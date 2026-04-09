@@ -724,6 +724,403 @@
 	background: var(--accent-soft);
 	color: var(--accent-c);
 }
+/* ─── STRIP ─── */
+.strip-area {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    min-height: 148px;
+    display: flex;
+    align-items: stretch;
+    background: #ffffff;
+    border: 1px solid var(--border);
+}
+.strip-area::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.strip-area .content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    min-width: 0;
+}
+.strip-area .content .top-row {
+    padding: 18px 24px 14px 28px;
+}
+.strip-area .content .top-row .left {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.strip-area .content .top-row .right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-top: 4px;
+}
+.strip-area .content .top-row .left .eyebrow {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.strip-area .content .top-row .left .eyebrow::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+}
+.strip-area .content .top-row .left .title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.strip-area .content .top-row .left p {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4a4770;
+    line-height: 1.55;
+    max-width: 430px;
+}
+.strip-area .content .top-row .right .gen-badge {
+    border: 1px solid rgba(68, 68, 170, 0.15);
+}
+.strip-area .content .divider-row {
+    padding: 7px 24px 12px;
+    position: relative;
+    z-index: 1;
+}
+.strip-area .content .divider-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 24px;
+    height: 1px;
+}
+
+/* ─── WORKSHOP STRIP ─── */
+.strip-area.workshop::after {
+    background:
+        repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(15, 118, 93, 0.055) 20px, rgba(15, 118, 93, 0.055) 22px),
+        repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(5, 150, 105, 0.04) 32px, rgba(5, 150, 105, 0.04) 34px);
+    mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+}
+.strip-area.workshop .blob-purple {
+    display: block;
+    position: absolute;
+    top: -70px;
+    right: 40px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(5, 150, 105, 0.16) 0%, transparent 65%);
+    filter: blur(44px);
+    z-index: 0;
+}
+.strip-area.workshop .blob-crimson {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -20px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.workshop .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(5, 150, 105, 0.18) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.workshop .content .top-row .left .eyebrow {
+    color: #059669;
+}
+.strip-area.workshop .content .top-row .left .eyebrow::before {
+    background: #059669;
+}
+.strip-area.workshop .content .top-row .right .gen-badge.left {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid #a8ddd5;
+}
+.strip-area.workshop .content .top-row .right .btn-rc-primary {
+    background: var(--success);
+}
+.strip-area.workshop .content .top-row .right .btn-rc-primary:hover {
+    background: var(--success-light);
+    box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
+}
+.strip-area.workshop .content .divider-row::before {
+    background: rgba(5, 150, 105, 0.22);
+}
+.strip-area.workshop .content .divider-row .reg-close .item {
+    color: var(--success);
+}
+.strip-area.workshop .content .divider-row .reg-close .item strong {
+    color: var(--success);
+}
+.strip-area.workshop .content .divider-row .speaker .item .fi {
+    color: var(--success);
+}
+.strip-area.workshop .content .divider-row .speaker .item strong {
+    color: var(--success);
+}
+/* ─── COURSE STRIP ─── */
+.strip-area.course::after {
+    background:
+        repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(232, 82, 26, 0.055) 20px, rgba(232, 82, 26, 0.055) 22px),
+        repeating-linear-gradient(42deg, transparent, transparent 34px, rgba(196, 62, 14, 0.035) 34px, rgba(196, 62, 14, 0.035) 36px);
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 100%);
+}
+.strip-area.course .blob-amber {
+    display: block;
+    position: absolute;
+    top: -70px;
+    right: 40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(232, 82, 26, 0.16) 0%, transparent 65%);
+    filter: blur(44px);
+    z-index: 0;
+}
+.strip-area.course .blob-gold {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -20px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 140, 90, 0.12) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.course .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(232, 82, 26, 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.course .content .top-row .left .eyebrow {
+    color: #e8521a;
+}
+.strip-area.course .content .top-row .left .eyebrow::before {
+    background: #e8521a;
+}
+.strip-area.course .content .top-row .right .gen-badge.left {
+    background: var(--accent-soft);
+    color: var(--accent-c);
+    border: 1px solid #f5b89a;
+}
+.strip-area.course .content .top-row .right .btn-rc-primary {
+    background: var(--accent-c);
+}
+.strip-area.course .content .top-row .right .btn-rc-primary:hover {
+    background: var(--accent-light);
+    box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
+}
+.strip-area.course .content .divider-row::before {
+    background: rgba(232,82,26,0.22);
+}
+.strip-area.course .content .divider-row .reg-close .item {
+    color: var(--accent-c);
+}
+.strip-area.course .content .divider-row .reg-close .item strong {
+    color: var(--accent-c);
+}
+.strip-area.course .content .divider-row .speaker .item .fi {
+    color: var(--accent-c);
+}
+.strip-area.course .content .divider-row .speaker .item strong {
+    color: var(--accent-c);
+}
+/* ─── Internship STRIP ─── */
+.strip-area.internship {
+    background: linear-gradient(135deg, #f8f8ff 0%, #f2f2fe 40%, #f5f5ff 70%, #f8f8ff 100%);
+}
+.strip-area.internship::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, rgba(91,91,214,0.35) 30%, rgba(192,57,43,0.25) 70%, transparent 100%);
+    z-index: 2;
+}
+.strip-area.internship::after {
+    background: repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(91, 91, 214, 0.05) 20px, rgba(91, 91, 214, 0.05) 22px), repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(70, 70, 190, 0.04) 32px, rgba(70, 70, 190, 0.04) 34px);
+    mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+}
+.strip-area.internship .blob-indigo {
+    display: block;
+    position: absolute;
+    top: -60px;
+    right: 60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(91, 91, 214, 0.1) 0%, transparent 65%);
+    filter: blur(48px);
+    z-index: 0;
+}
+.strip-area.internship .blob-crimson {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -10px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(192, 57, 43, 0.18) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.internship .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(91, 91, 214, 0.15) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.internship .content .top-row .left .eyebrow {
+    color: #5b5bd6;
+}
+.strip-area.internship .content .top-row .left .eyebrow::before {
+    background: #5b5bd6;
+}
+.strip-area.internship .content .top-row .right .btn-rc-primary {
+    background: var(--primary);
+}
+.strip-area.internship .content .top-row .right .btn-rc-primary:hover {
+    background: var(--primary-light);
+    box-shadow: 0 6px 20px rgba(124, 124, 231, 0.35);
+}
+/* ─── Freelance STRIP ─── */
+.strip-area.freelance {
+    background: linear-gradient(135deg, #f0faf5 0%, #e4f5ec 40%, #edf9f2 70%, #f0faf5 100%);
+}
+.strip-area.freelance::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent 0%, rgba(20, 140, 80, 0.4) 30%, rgba(192, 57, 43, 0.25) 70%, transparent 100%);
+    z-index: 2;
+}
+.strip-area.freelance::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(20, 140, 80, 0.06) 20px, rgba(20, 140, 80, 0.06) 22px), repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(10, 110, 60, 0.04) 32px, rgba(10, 110, 60, 0.04) 34px);
+    mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+}
+.strip-area.freelance .blob-main {
+    display: block;
+    position: absolute;
+    top: -60px;
+    right: 60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(20, 140, 80, 0.12) 0%, transparent 65%);
+    filter: blur(48px);
+    z-index: 0;
+}
+.strip-area.freelance .blob-accent {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -10px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(192, 57, 43, 0.06) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.freelance .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(20, 140, 80, 0.18) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.freelance .content .top-row .left .eyebrow {
+    color: #0e6035;
+}
+.strip-area.freelance .content .top-row .left .eyebrow::before {
+    background: #0e6035;
+}
+.strip-area.freelance .content .top-row .right .btn-rc-primary {
+    background: var(--success);
+}
+.strip-area.freelance .content .top-row .right .btn-rc-primary:hover {
+    background: var(--success-light);
+    box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
+}
 
 
 </style>
@@ -1207,274 +1604,7 @@
                             </a>
                         </div>
                     </div>
-                    <style>
-                        /* ─── WORKSHOP STRIP ─── */
-                        .strip-area {
-                            position: relative;
-                            overflow: hidden;
-                            border-radius: var(--radius);
-                            margin-top: 16px;
-                            min-height: 148px;
-                            display: flex;
-                            align-items: stretch;
-                            background: #ffffff;
-                            border: 1px solid var(--border);
-                        }
-                        .strip-area::after {
-                            content: '';
-                            position: absolute;
-                            right: 0;
-                            top: 0;
-                            width: 55%;
-                            height: 100%;
-                            pointer-events: none;
-                            z-index: 0;
-                        }
-                        .strip-area .content {
-                            position: relative;
-                            z-index: 1;
-                            flex: 1;
-                            display: flex;
-                            flex-direction: column;
-                            padding: 0;
-                            gap: 0;
-                            min-width: 0;
-                        }
-                        .strip-area .content .top-row {
-                            padding: 18px 24px 14px 28px;
-                        }
-                        .strip-area .content .top-row .left {
-                            min-width: 0;
-                            display: flex;
-                            flex-direction: column;
-                            gap: 6px;
-                        }
-                        .strip-area .content .top-row .right {
-                            display: flex;
-                            flex-direction: column;
-                            align-items: flex-end;
-                            justify-content: flex-start;
-                            gap: 8px;
-                            padding-top: 4px;
-                        }
-                        .strip-area .content .top-row .left .eyebrow {
-                            font-size: 9px;
-                            font-weight: 800;
-                            letter-spacing: 1.2px;
-                            text-transform: uppercase;
-                            display: flex;
-                            align-items: center;
-                            gap: 6px;
-                        }
-                        .strip-area .content .top-row .left .eyebrow::before {
-                            content: '';
-                            display: block;
-                            width: 12px;
-                            height: 2px;
-                            border-radius: 2px;
-                        }
-                        .strip-area .content .top-row .left .title {
-                            font-size: 16px;
-                            font-weight: 800;
-                            color: var(--navy);
-                            letter-spacing: -0.2px;
-                            line-height: 1.25;
-                            display: -webkit-box;
-                            -webkit-line-clamp: 2;
-                            -webkit-box-orient: vertical;
-                            overflow: hidden;
-                        }
-                        .strip-area .content .top-row .right .gen-badge {
-                            border: 1px solid rgba(68, 68, 170, 0.15);
-                        }
-                        .strip-area .content .top-row .right .gen-badge.left {
-                            background: var(--success-soft);
-                            color: var(--success);
-                            border: 1px solid #a8ddd5;
-                        }
-                        
-
-
-                        .strip-area.workshop::after {
-                            background:
-                                repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(15, 118, 93, 0.055) 20px, rgba(15, 118, 93, 0.055) 22px),
-                                repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(5, 150, 105, 0.04) 32px, rgba(5, 150, 105, 0.04) 34px);
-                            mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
-                            -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
-                        }
-                        .strip-area.workshop .blob-purple {
-                            display: block;
-                            position: absolute;
-                            top: -70px;
-                            right: 40px;
-                            width: 260px;
-                            height: 260px;
-                            border-radius: 50%;
-                            pointer-events: none;
-                            background: radial-gradient(circle, rgba(5, 150, 105, 0.16) 0%, transparent 65%);
-                            filter: blur(44px);
-                            z-index: 0;
-                        }
-                        .strip-area.workshop .blob-crimson {
-                            display: block;
-                            position: absolute;
-                            bottom: -50px;
-                            right: -20px;
-                            width: 200px;
-                            height: 200px;
-                            border-radius: 50%;
-                            pointer-events: none;
-                            background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 65%);
-                            filter: blur(36px);
-                            z-index: 0;
-                        }
-                        .strip-area.workshop .dot-grid {
-                            position: absolute;
-                            inset: 0;
-                            pointer-events: none;
-                            z-index: 0;
-                            background-image: radial-gradient(circle, rgba(5, 150, 105, 0.18) 1px, transparent 1px);
-                            background-size: 26px 26px;
-                            mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
-                            -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
-                        }
-                        .strip-area.workshop .content .top-row .left .eyebrow {
-                            color: #059669;
-                        }
-                        .strip-area.workshop .content .top-row .left .eyebrow::before {
-                            background: #059669;
-                        }
-                        .strip-area.workshop .content .top-row .right .btn-rc-primary {
-                            background: var(--success);
-                        }
-                        .strip-area.workshop .content .top-row .right .btn-rc-primary:hover {
-                            background: var(--success-light);
-                            box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
-                        }
-
-                        .strip-area.workshop .content .divider-row {
-                            padding: 7px 24px 12px;
-                            position: relative;
-                            z-index: 1;
-                        }
-
-                        .strip-area.workshop .content .divider-row::before {
-                            content: '';
-                            position: absolute;
-                            top: 0;
-                            left: 28px;
-                            right: 24px;
-                            height: 1px;
-                            background: rgba(5, 150, 105, 0.22);
-                        }
-
-                        .strip-area.workshop .content .divider-row .reg-close .item {
-                            color: var(--success);
-                        }
-                        .strip-area.workshop .content .divider-row .reg-close .item strong {
-                            color: var(--success);
-                        }
-                        .strip-area.workshop .content .divider-row .speaker .item .fi {
-                            color: var(--success);
-                        }
-                        .strip-area.workshop .content .divider-row .speaker .item strong {
-                            color: var(--success);
-                        }
-
-                        .workshop-reg-close .fi {
-                            font-size: 11px;
-                        }
-
-                        .workshop-speakers {
-                            display: flex;
-                            align-items: center;
-                            gap: 6px;
-                            flex-shrink: 0;
-                        }
-
-                        .workshop-spk-icon .fi {
-                            color: #059669;
-                            font-size: 13px;
-                        }
-
-                        .workshop-spk-instructor {
-                            font-size: 9px;
-                            font-weight: 800;
-                            text-transform: uppercase;
-                            letter-spacing: 1px;
-                            color: #059669;
-                        }
-
-                        .workshop-spk-sep {
-                            width: 3px;
-                            height: 3px;
-                            border-radius: 50%;
-                            background: rgba(0, 0, 0, 0.25);
-                            flex-shrink: 0;
-                        }
-
-                        .workshop-spk-name {
-                            font-size: 12px;
-                            font-weight: 400;
-                            color: #1a1a1a;
-                        }
-
-                        .workshop-spk-role {
-                            font-size: 12px;
-                            font-weight: 400;
-                            color: #1a1a1a;
-                        }
-
-                        
-
-                        .workshop-chips {
-                            display: flex;
-                            align-items: center;
-                            gap: 5px;
-                            flex-wrap: wrap;
-                            justify-content: flex-end;
-                        }
-
-                        .workshop-chip {
-                            font-size: 9px;
-                            font-weight: 700;
-                            padding: 2px 8px;
-                            border-radius: 20px;
-                            white-space: nowrap;
-                        }
-
-                        .workshop-chip-crimson {
-                            background: #d1fae5;
-                            color: #065f46;
-                            border: 1px solid rgba(5, 150, 105, 0.25);
-                        }
-
-                        .workshop-chip-neutral {
-                            background: rgba(255, 255, 255, 0.75);
-                            color: var(--text-muted);
-                            border: 1px solid var(--border);
-                        }
-
-                        .workshop-cta {
-                            background: #059669;
-                            color: #fff;
-                            font-size: 11px;
-                            font-weight: 700;
-                            border: none;
-                            cursor: pointer;
-                            border-radius: var(--radius-sm);
-                            padding: 8px 14px;
-                            font-family: var(--font);
-                            transition: all 0.2s;
-                            white-space: nowrap;
-                            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
-                        }
-
-                        .workshop-cta:hover {
-                            background: #047857;
-                        }
-                    </style>
-                    <!-- Featured Workshop Strip -->
+                    <!-- Workshop Strip -->
                     <div class="strip-area workshop mb-4">
                         <div class="blob-purple"></div>
                         <div class="blob-crimson"></div>
@@ -1523,7 +1653,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row g-3">
+                    <div class="row g-3 mb-4">
                         <!-- Card 1 -->
                         <div class="col-lg-4 col-md-6">
                             <div class="card h-100">
@@ -1642,6 +1772,34 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Internship Strip -->
+                    <div class="strip-area internship mb-4">
+                        <div class="blob-indigo"></div>
+                        <div class="blob-crimson"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Research Internship</div>
+                                        <div class="title">3-Month Research Internship Programme</div>
+                                        <p class="mb-0">Hands-on research experience led by PhD mentors — exclusively for Research Café Members. Build your academic portfolio and professional network in a structured, certificate-bearing programme.</p>
+                                        <div class="d-flex">
+                                            <span class="gen-badge me-2">✓ 3-month programme</span>
+                                            <span class="gen-badge me-2">✓ PhD mentor-led</span>
+                                            <span class="gen-badge">✓ Certificate of completion</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge red">Members Only</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Coming Soon</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- Upcoming Course -->
                 <div class="upcoming-section course mb-4">
@@ -1656,7 +1814,56 @@
                             </a>
                         </div>
                     </div>
-                    <div class="row g-3">
+                    <!-- Course Strip -->
+                    <div class="strip-area course mb-4">
+                        <div class="blob-amber"></div>
+                        <div class="blob-gold"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Featured Course</div>
+                                        <div class="title">Advanced Doctoral Research — Methodology & Academic Impact</div>
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-calendar"></i>Starts 25 Mar 2026</div>
+                                            <div class="item"><i class="fi fi-rr-clock"></i>8 weeks · Self-paced</div>
+                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
+                                        </div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item"><i class="fi fi-rr-wifi"></i>Zoom + LMS</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge left">30 seats left</span>
+                                            <span class="gen-badge ms-2">Max 100</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Enroll Now — £ 120</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="divider-row">
+                                <div class="row align-items-center g-2">
+                                    <div class="col-auto">
+                                        <div class="icon-text reg-close">
+                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment Closes 22 Mar 2026, 11:59 PM</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="col d-flex justify-content-end">
+                                        <div class="icon-text speaker">
+                                            <div class="item">
+                                                <i class="fi fi-rr-user"></i>
+                                                <strong>Instructor</strong> · 
+                                                Demo Name · Professor · Demo University
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
                         <!-- Card 1 -->
                         <div class="col-lg-4 col-md-6">
                             <div class="card h-100">
@@ -1767,6 +1974,34 @@
                                             <div class="speaker">ML</div>
                                             <div class="speaker">AR</div>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Freelance Strip -->
+                    <div class="strip-area freelance">
+                        <div class="blob-indigo"></div>
+                        <div class="blob-crimson"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Research Freelance</div>
+                                        <div class="title">Earn from Your Expertise</div>
+                                        <p class="mb-0">We're launching freelance research assignments exclusively for Research Café Members — part-time and full-time opportunities available.</p>
+                                        <div class="d-flex">
+                                            <span class="gen-badge me-2">✓ Flexible remote work</span>
+                                            <span class="gen-badge me-2">✓ Competitive pay rates</span>
+                                            <span class="gen-badge">✓ PhD mentor collaboration</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge red">Members Only</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Coming Soon</button>
                                     </div>
                                 </div>
                             </div>
