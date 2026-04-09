@@ -1118,10 +1118,28 @@
                                         <strong>{{ $eventDetails->languages->pluck('language')->implode(', ') }}</strong>
                                     </div>
                                 @endif
-                                @if($eventDetails->audience)
+                                @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
                                     <div class="meta-item">
                                         <i class="fi fi-rr-users"></i> 
-                                        Suitable for: <strong>{{ $eventDetails->audience }}</strong>
+                                        Suitable for: 
+                                        <strong>
+                                            @php
+                                                $audienceList = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Candidate',
+                                                    4 => 'Post Doctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                            @endphp 
+                                            {{
+                                                $eventDetails->audiences
+                                                    ->pluck('audience')
+                                                    ->map(fn ($id) => $audienceList[$id] ?? '')
+                                                    ->implode(', ')
+                                            }}
+                                        </strong>
                                     </div>
                                 @endif
                             </div>

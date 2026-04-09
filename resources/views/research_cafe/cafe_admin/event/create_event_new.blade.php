@@ -1615,6 +1615,72 @@ textarea {
         text-align: center;
     }
 
+
+    .select2-container--bootstrap-5 .select2-selection {
+        padding: .375rem .75rem;
+        min-height: calc(1.1em + .75rem + 2px);
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search .select2-search__field {
+        font-size: .8rem;
+        line-height: 16px;
+        padding: 0;
+    }
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+        border-color: #afaad6 !important;
+        box-shadow: none;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+        height: 0.5rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+        padding: .25em .5em;
+        font-size: .8rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+        width: .5rem;
+        height: .5rem;
+        margin-right: .35rem;
+        margin-top: .025rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+        padding: .3rem .75rem;
+        font-weight: 300;
+        line-height: 1.25;
+        font-size: .85rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+
+    #banner-zone {
+        position: relative;
+    }
+
+    #banner-remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: red;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        display: none;
+        z-index: 10;
+    }
+
+    #banner-remove:hover {
+        background: darkred;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1767,14 +1833,33 @@ textarea {
                                     <div class="col-md-6 d-flex flex-column">
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Event Banner</label>
-                                            <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
+                                            {{-- <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
                                                 <input type="file" name="banner" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
                                                     <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
                                                 </div>
-                                                <img id="banner-preview" class="upload-preview"/>
+                                                <img id="banner-preview" class="upload-preview" style="display:none;"/>
+                                                <button type="button" id="banner-remove" onclick="removeBanner(event)" style="display:none;">
+                                                    ✕
+                                                </button>
+                                            </div> --}}
+                                           
+                                            <div class="upload-zone flex-grow-1" id="banner-zone">
+    
+                                                <input type="file" name="banner" id="banner-input"
+                                                    accept="image/*" style="display:none;" />
+
+                                                <div id="banner-placeholder">
+                                                    <i class="fi fi-rr-picture d-flex"></i>
+                                                    <div class="upload-title">Upload Banner Image</div>
+                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                </div>
+
+                                                <img id="banner-preview" class="upload-preview" style="display:none;" />
+
+                                                <button type="button" id="banner-remove">✕</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1970,25 +2055,22 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control" name="audience">
-                                            <option selected disabled>Select audience</option>
-                                            <option value="Members Only">Members Only</option>
-                                            <option value="Public">Public</option>
-                                            <option value="Invitees">Invitees</option>
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple"> 
+                                            <option value="1">Student</option>
+                                            <option value="2">PhD Applicant</option>
+                                            <option value="3">PhD Candidate</option>
+                                            <option value="4">Post Doctoral Researcher</option>
+                                            <option value="5">Academic Faculty</option>
+                                            <option value="6">Research Professional</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
                                         <select class="form-control" name="audience_country">
-                                            <option selected disabled>All Countries</option>
-                                            <option value="1">Bangladesh</option>
-                                            <option value="2">United Kingdom</option>
-                                            <option value="3">Finland</option>
-                                            <option value="4">Spain</option>
-                                            <option value="5">Germany</option>
-                                            <option value="6">Switzerland</option>
-                                            <option value="7">India</option>
-                                            <option value="8">United States</option>
+                                            <option selected disabled>All Countries</option> 
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -2750,6 +2832,13 @@ textarea {
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 
 <script>
+    $(document).ready(function () {
+        $('.select2-multiple').select2({
+            theme: 'bootstrap-5',
+            placeholder: "Select Audiance",
+            allowClear: true
+        });
+    });
     /* ─── Navigation ─── */
     function goToPage(n) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -2859,31 +2948,92 @@ textarea {
     }
 
     /* ─── Banner preview ─── */
-    function previewBanner(input) {
-        if (!input.files?.[0]) return;
-        const reader = new FileReader();
-        reader.onload = e => {
-            document.getElementById('banner-placeholder').style.display = 'none';
+    // function previewBanner(input) {
+    //     if (!input.files?.[0]) return;
+    //     const reader = new FileReader();
+    //     reader.onload = e => {
+    //         document.getElementById('banner-placeholder').style.display = 'none';
+    //         const img = document.getElementById('banner-preview');
+    //         img.src = e.target.result;
+    //         img.style.display = 'block';
+    //         const zone = document.getElementById('banner-zone');
+    //         zone.style.padding = '0';
+    //         zone.style.border  = 'none';
+    //     };
+    //     reader.readAsDataURL(input.files[0]);
+    // }
+
+    // CLICK TO OPEN FILE
+        document.getElementById('banner-zone').addEventListener('click', function(e) {
+            if (e.target.closest('#banner-remove')) return;
+            document.getElementById('banner-input').click();
+        });
+
+        // FILE CHANGE → PREVIEW
+        document.getElementById('banner-input').addEventListener('change', function () {
+            previewBanner(this);
+        });
+
+        function previewBanner(input) {
+            const file = input.files?.[0];
+            if (!file) return;
+
+            const imgCheck = new Image();
+            const objectUrl = URL.createObjectURL(file);
+
+            imgCheck.onload = function () {
+                const width = imgCheck.width;
+                const height = imgCheck.height;
+
+                //  dimension check
+                if (width !== 1200 || height !== 630) {
+                    // alert(`Image must be 1200×630. Got ${width}×${height}`);
+                     pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`,'error');
+                    input.value = "";
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('banner-placeholder').style.display = 'none';
+
+                    const img = document.getElementById('banner-preview');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+
+                    document.getElementById('banner-remove').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            };
+
+            imgCheck.src = objectUrl;
+        }
+
+        // REMOVE BUTTON
+        document.getElementById('banner-remove').addEventListener('click', function(e) {
+            e.stopPropagation();
+
+            const input = document.getElementById('banner-input');
             const img = document.getElementById('banner-preview');
-            img.src = e.target.result;
-            img.style.display = 'block';
-            const zone = document.getElementById('banner-zone');
-            zone.style.padding = '0';
-            zone.style.border  = 'none';
-        };
-        reader.readAsDataURL(input.files[0]);
-    }
+
+            input.value = "";
+            img.src = "";
+            img.style.display = "none";
+
+            document.getElementById('banner-placeholder').style.display = 'block';
+            this.style.display = 'none';
+        });
 
     /* ─── Summary word count ─── */
     function updateSummaryCount(el) {
-    const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
-    document.getElementById('summary-count').textContent = words + ' / 150 words';
+        const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
+        document.getElementById('summary-count').textContent = words + ' / 150 words';
     }
 
     /* ─── Accordion ─── */
     function toggleAcc(header) {
-    header.classList.toggle('open');
-    header.nextElementSibling.classList.toggle('open');
+        header.classList.toggle('open');
+        header.nextElementSibling.classList.toggle('open');
     }
 
     /* ─── Tag input ─── */
