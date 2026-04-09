@@ -435,6 +435,9 @@
     font-size: 12px !important;
     font-weight: 600;
 }
+.featured-section .feat-body .feat-col-last .flex-box .flex-info{
+    line-height: 1.25;
+}
 .featured-section .feat-body .inline-divider {
     height: 1px;
     background: rgba(123,110,200,0.12);
@@ -636,24 +639,32 @@
     margin-top: auto;
     background: transparent;
 }
+.upcoming-section .card .card-body .card-footer .icon-text .item strong {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+}
 .upcoming-section .card .card-body .card-footer .speakers {
 	display: flex;
 	align-items: center;
 }
 .upcoming-section .card .card-body .card-footer .speakers .speaker {
 	width: 26px;
-	height: 26px;
-	border-radius: 50%;
-	border: 2px solid var(--surface);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 9px;
-	font-weight: 800;
-	flex-shrink: 0;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    line-height: 26px;
+    border: 1px solid var(--border) !important;
+    background: #fff;
 }
 .upcoming-section .card .card-body .card-footer .speakers .speaker:not(:first-child) {
 	margin-left: -8px;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker img {
+	border-radius: 50%;
 }
 /* ─── Event ─── */
 .upcoming-section.event .card .card-thumb .thumb-badges .date-badge {
@@ -672,10 +683,6 @@
     width: fit-content;
 }
 .upcoming-section.event .card .card-body .icon-text .fi {
-	color: var(--primary);
-}
-.upcoming-section.event .card .card-body .card-footer .speakers .speaker {
-	background: var(--primary-soft);
 	color: var(--primary);
 }
 /* ─── Workshop ─── */
@@ -697,10 +704,6 @@
 .upcoming-section.workshop .card .card-body .icon-text .fi {
 	color: var(--success);
 }
-.upcoming-section.workshop .card .card-body .card-footer .speakers .speaker {
-	background: var(--success-soft);
-	color: var(--success);
-}
 /* ─── Course ─── */
 .upcoming-section.course .card .card-thumb .thumb-badges .date-badge {
 	background: rgba(80, 20, 5, 0.72);
@@ -718,10 +721,6 @@
     width: fit-content;
 }
 .upcoming-section.course .card .card-body .icon-text .fi {
-	color: var(--accent-c);
-}
-.upcoming-section.course .card .card-body .card-footer .speakers .speaker {
-	background: var(--accent-soft);
 	color: var(--accent-c);
 }
 /* ─── STRIP ─── */
@@ -771,6 +770,8 @@
     justify-content: flex-start;
     gap: 8px;
     padding-top: 4px;
+    align-self: center;
+    margin-top: 0;
 }
 .strip-area .content .top-row .left .eyebrow {
     font-size: 9px;
@@ -806,8 +807,15 @@
     line-height: 1.55;
     max-width: 430px;
 }
+.strip-area .content .top-row .gen-badge {
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
 .strip-area .content .top-row .right .gen-badge {
-    border: 1px solid rgba(68, 68, 170, 0.15);
+    background: rgba(255, 255, 255, 0.75) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border) !important;
 }
 .strip-area .content .divider-row {
     padding: 7px 24px 12px;
@@ -874,9 +882,9 @@
     background: #059669;
 }
 .strip-area.workshop .content .top-row .right .gen-badge.left {
-    background: var(--success-soft);
-    color: var(--success);
-    border: 1px solid #a8ddd5;
+    background: var(--success-soft) !important;
+    color: var(--success) !important;
+    border: 1px solid #a8ddd5 !important;
 }
 .strip-area.workshop .content .top-row .right .btn-rc-primary {
     background: var(--success);
@@ -951,9 +959,9 @@
     background: #e8521a;
 }
 .strip-area.course .content .top-row .right .gen-badge.left {
-    background: var(--accent-soft);
-    color: var(--accent-c);
-    border: 1px solid #f5b89a;
+    background: var(--accent-soft) !important;
+    color: var(--accent-c) !important;
+    border: 1px solid #f5b89a !important;
 }
 .strip-area.course .content .top-row .right .btn-rc-primary {
     background: var(--accent-c);
@@ -1038,6 +1046,11 @@
 .strip-area.internship .content .top-row .left .eyebrow::before {
     background: #5b5bd6;
 }
+.strip-area.internship .content .top-row .gen-badge {
+    color: #4040a0;
+    background: rgba(91, 91, 214, 0.1);
+    border: 1px solid rgba(91, 91, 214, 0.22);
+}
 .strip-area.internship .content .top-row .right .btn-rc-primary {
     background: var(--primary);
 }
@@ -1113,6 +1126,11 @@
 }
 .strip-area.freelance .content .top-row .left .eyebrow::before {
     background: #0e6035;
+}
+.strip-area.freelance .content .top-row .gen-badge {
+    color: #0e5030;
+    background: rgba(20, 140, 80, 0.12);
+    border: 1px solid rgba(20, 140, 80, 0.25);
 }
 .strip-area.freelance .content .top-row .right .btn-rc-primary {
     background: var(--success);
@@ -1503,9 +1521,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1542,9 +1566,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1581,9 +1611,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1685,9 +1721,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1724,9 +1766,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1763,9 +1811,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1894,9 +1948,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1932,9 +1992,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1970,9 +2036,15 @@
                                             <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
                                         </div>
                                         <div class="speakers">
-                                            <div class="speaker">JK</div>
-                                            <div class="speaker">ML</div>
-                                            <div class="speaker">AR</div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
