@@ -401,7 +401,11 @@
                     </div>
                     @foreach($editEvent->sessions as $sns)
                         <div class="review-agenda-item">
-                            <div class="gen-bdg-bold"> {{ \Carbon\Carbon::parse($sns->session_time )->format('H:i A') }}</div>
+                            <div class="gen-bdg-bold">
+                                {{ \Carbon\Carbon::parse($sns->start_time )->format('h:i A') }}
+                                 -
+                                {{ \Carbon\Carbon::parse($sns->end_time )->format('h:i A') }}
+                            </div>
                             <div>
                                 <div class="review-agenda-title">{{ $sns->session}}</div>
                                 <div class="review-agenda-desc">{{ $sns->description }}</div>

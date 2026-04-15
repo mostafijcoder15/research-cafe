@@ -1156,22 +1156,18 @@
                                 @foreach($eventDetails->sessions as $sns)
                                     <div class="agenda-item">
                                         <div class="gen-bdg-bold">
-                                            {{ \Carbon\Carbon::parse($sns->session_time)->setTimezone($eventDetails->time_zone ?? 'UTC')->format('h:i A') }}
+                                            {{ \Carbon\Carbon::parse($sns->start_time)->format('h:i A') }}
+                                            -
+                                            {{ \Carbon\Carbon::parse($sns->end_time)->format('h:i A') }} 
                                         </div>
-                                        <div>
-                                        <div class="agenda-title">{{ $sns->session}}</div>
-                                        <div class="agenda-desc">{{ $sns->description }}</div>
+                                        <div style="flex: 1;">
+                                            <div class="agenda-title">{{ $sns->session}}</div>
+                                            <div class="agenda-desc">{{ $sns->description }}</div>
                                         </div>
-                                    </div>
+                                    </div>  
                                 @endforeach
-                                {{-- <div class="agenda-item">
-                                    <div class="gen-bdg-bold">3:20 PM</div>
-                                    <div>
-                                    <div class="agenda-title">Keynote: Research in the Modern Age</div>
-                                    <div class="agenda-desc">A deep-dive into contemporary research methodologies and tools available for students.</div>
-                                    </div>
-                                </div>
-                                <div class="agenda-item">
+                                 
+                               {{-- <div class="agenda-item">
                                     <div class="gen-bdg-bold">4:00 PM</div>
                                     <div>
                                     <div class="agenda-title">Hands-on Workshop</div>
@@ -1207,7 +1203,7 @@
                                                     {{-- <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina"> --}}
                                                 </div>
                                                 <div>
-                                                    <div class="sp-name">{{ $spk->name}}    </div>
+                                                    <div class="sp-name">{{ $spk->name}}</div>
                                                     <div class="sp-role">{{ $spk->designation }}</div>
                                                     <div class="sp-org"><i class="fi fi-rr-building"></i> {{ $spk->university}}</div>
                                                 </div>
@@ -1400,15 +1396,19 @@
                                     @endif 
                                 </div>
                                 <div class="info-row info-row--block-sm">
-                                    @if($eventDetails->action_type =='publish')
-                                        <div class="info-row-inner">
-                                            <span class="gen-badge green">Publish</span>
-                                        </div>
-                                    @else 
-                                        <div class="info-row-inner">
-                                            <span class="gen-badge orange">Draft</span>
-                                        </div>
-                                    @endif
+                                    @php 
+                                        $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
+                                    @endphp
+                                    
+                                    <div class="info-row-inner">
+                                        <span class="gen-badge {{ $classType }}">
+                                            @if($eventDetails->action_type =='publish')
+                                                Published
+                                            @else 
+                                                Draft
+                                            @endif
+                                        </span>
+                                    </div> 
                                 </div>
                             </div>
                         </div>
@@ -1417,11 +1417,11 @@
                             $isCompletion = $eventDetails->certificate_completion;
                             $isParticipation = $eventDetails->certificate_participation;
                         @endphp 
-                        @if(!empty($isCompletion) || !empty($isParticipation))
+                        @if(!is_null($isCompletion) || !is_null($isParticipation))
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label sec-label--tight">Certification</div>
                                 <div class="cert-box">
-                                    @if($isCompletion)
+                                    @if(!is_null($isCompletion))
                                         <div class="cert-icon">
                                             <i class="fi fi-rr-shield-trust"></i>
                                         </div>
@@ -1430,7 +1430,7 @@
                                             <div class="cert-desc">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</div>  
                                         </div>
                                     @endif
-                                    @if($isParticipation)
+                                    @if(!is_null($isParticipation))
                                         <div class="cert-icon">
                                             <i class="fi fi-rr-diploma"></i>
                                         </div>

@@ -218,7 +218,8 @@ class ResearchCafeAdminController extends Controller
                 return [
                     'id' => $item->id,
                     'session' => $item->session, 
-                    'session_time' => $item->session_time,
+                    'start_time' => $item->start_time,
+                    'end_time'   => $item->end_time,
                     'description' => $item->description,
                 ];
             });

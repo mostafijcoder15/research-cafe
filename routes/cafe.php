@@ -21,13 +21,13 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchCafeProfile'])
                 ->name('cafe-profile');
 
-        Route::get('/dashboard',
-                [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
-                ->name('cafe-dashboard');
+        // Route::get('/dashboard',
+        //         [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
+        //         ->name('cafe-dashboard');
 
-        Route::get('/dashboard-new',
+        Route::get('/dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchDashboardNew'])
-                ->name('cafe-dashboard-new');
+                ->name('cafe-dashboard');
 
         // Route::get('event-details',
         //         [App\Http\Controllers\ResearchCafeController::class,'researchEventDetails'])

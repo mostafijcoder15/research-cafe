@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class EventSession extends Model
 {
-    protected $fillable = ['event_id', 'session', 'session_time','description'];
+    protected $fillable = ['event_id', 'session', 'start_time', 'end_time', 'description'];
     public $timestamps = false;
 
 }

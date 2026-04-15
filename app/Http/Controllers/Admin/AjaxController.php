@@ -362,87 +362,87 @@ class AjaxController extends Controller
                     }
                 } 
 
-                if ($req->filled('learning') && is_array($req->learning)) {
-                    foreach ($req->learning as $learn) {
-                        if (empty(trim($learn))) continue;
-                        EventLearning::create([
-                            'event_id' => $eventId,
-                            'learning' => $learn,
-                        ]);
-                    }
-                } 
+                // if ($req->filled('learning') && is_array($req->learning)) {
+                //     foreach ($req->learning as $learn) {
+                //         if (empty(trim($learn))) continue;
+                //         EventLearning::create([
+                //             'event_id' => $eventId,
+                //             'learning' => $learn,
+                //         ]);
+                //     }
+                // } 
                 
-                if ($req->filled('skills') && is_array($req->skills)) {
-                   foreach ($req->skills as $skill) { 
-                       if (empty(trim($skill))) continue; 
-                        EventSkill::create([
-                            'event_id' => $eventId,
-                            'skill' => $skill,
-                        ]);
-                    }
-                } 
+                // if ($req->filled('skills') && is_array($req->skills)) {
+                //    foreach ($req->skills as $skill) { 
+                //        if (empty(trim($skill))) continue; 
+                //         EventSkill::create([
+                //             'event_id' => $eventId,
+                //             'skill' => $skill,
+                //         ]);
+                //     }
+                // } 
 
-                if ($req->filled('requirements') && is_array($req->requirements)) {
+                // if ($req->filled('requirements') && is_array($req->requirements)) {
 
-                    foreach ($req->requirements as $reqItem) { 
+                //     foreach ($req->requirements as $reqItem) { 
 
-                        if (empty(trim($reqItem))) continue; 
+                //         if (empty(trim($reqItem))) continue; 
 
-                        EventRequirement::create([
-                            'event_id' => $eventId,
-                            'requirement' => $reqItem,
-                        ]);
-                    }
-                }
+                //         EventRequirement::create([
+                //             'event_id' => $eventId,
+                //             'requirement' => $reqItem,
+                //         ]);
+                //     }
+                // }
                 
 
-                $titles = $req->input('session_title', []);
-                $hours  = $req->input('session_hour', []);
-                $minutes= $req->input('session_time', []);
-                $descriptions = $req->input('session_description', []);    
+                // $titles = $req->input('session_title', []);
+                // $hours  = $req->input('session_hour', []);
+                // $minutes= $req->input('session_time', []);
+                // $descriptions = $req->input('session_description', []);    
 
-                DB::transaction(function() use ($eventId, $titles, $hours, $minutes, $descriptions) {
+                // DB::transaction(function() use ($eventId, $titles, $hours, $minutes, $descriptions) {
 
-                    foreach ($titles as $index => $title) {
+                //     foreach ($titles as $index => $title) {
 
-                        if (empty($title)) continue;
+                //         if (empty($title)) continue;
                         
-                        $duration = sprintf('%02d:%02d:00', $hours[$index] ?? 0, $minutes[$index] ?? 0);
+                //         $duration = sprintf('%02d:%02d:00', $hours[$index] ?? 0, $minutes[$index] ?? 0);
 
-                        EventSession::create([
-                            'event_id'     => $eventId,
-                            'session'      => $title,
-                            'session_time' => $duration,
-                            'description' => $descriptions[$index] ?? null,
-                        ]);
-                    }
-                });
+                //         EventSession::create([
+                //             'event_id'     => $eventId,
+                //             'session'      => $title,
+                //             'session_time' => $duration,
+                //             'description' => $descriptions[$index] ?? null,
+                //         ]);
+                //     }
+                // });
 
 
                 
-                $names = $req->input('speakers_name', []);
-                $designations = $req->input('speakers_designation', []);
-                $organisations = $req->input('speakers_organisation', []);
-                $emails = $req->input('speakers_email', []);
-                $bios = $req->input('speakers_bio', []);
-                $socials = $req->input('speakers_social_link', []);
+                // $names = $req->input('speakers_name', []);
+                // $designations = $req->input('speakers_designation', []);
+                // $organisations = $req->input('speakers_organisation', []);
+                // $emails = $req->input('speakers_email', []);
+                // $bios = $req->input('speakers_bio', []);
+                // $socials = $req->input('speakers_social_link', []);
 
-                DB::transaction(function() use ($eventId, $names, $designations, $organisations, $emails, $bios, $socials) {
-                    foreach ($names as $index => $name) { 
+                // DB::transaction(function() use ($eventId, $names, $designations, $organisations, $emails, $bios, $socials) {
+                //     foreach ($names as $index => $name) { 
 
-                        if (empty(trim($name))) continue;
+                //         if (empty(trim($name))) continue;
 
-                        EventSpeaker::create([
-                            'event_id'    => $eventId,
-                            'name'        => $name,
-                            'designation' => $designations[$index] ?? null,
-                            'university'  => $organisations[$index] ?? null,
-                            'email'       => $emails[$index] ?? null,
-                            'bio'         => $bios[$index] ?? null,
-                            'social_link' => $socials[$index] ?? null,
-                        ]);
-                    }
-                }); 
+                //         EventSpeaker::create([
+                //             'event_id'    => $eventId,
+                //             'name'        => $name,
+                //             'designation' => $designations[$index] ?? null,
+                //             'university'  => $organisations[$index] ?? null,
+                //             'email'       => $emails[$index] ?? null,
+                //             'bio'         => $bios[$index] ?? null,
+                //             'social_link' => $socials[$index] ?? null,
+                //         ]);
+                //     }
+                // }); 
 
                 return response([
                     'msg'=>'Saved successfully.',
@@ -784,11 +784,17 @@ class AjaxController extends Controller
                 $featured_status = 1;
             }
 
+            if($req->action_type == 'publish'){
+                $published_at = Carbon::now();
+            }
+
             
             $editEvent = Event::findOrFail($req->id);
+            
 
             $editEvent->update([ 
                 'action_type'  => $req->action_type, 
+                'published_at' => $published_at ?? null, 
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description, 
@@ -856,9 +862,7 @@ class AjaxController extends Controller
                 ]);
             }
 
-            // CASE 3: Do nothing (keep old image)
-
-             
+            // CASE 3: Do nothing (keep old image) 
 
             $eventId = $editEvent->id;
 
@@ -1015,11 +1019,13 @@ class AjaxController extends Controller
 
             $ids          = $req->input('session_id', []); // existing session IDs
             $titles       = $req->input('session_title', []);
-            $hours        = $req->input('session_hour', []);
-            $minutes      = $req->input('session_time', []);
+            $shours       = $req->input('from_hour', []);
+            $sminutes     = $req->input('from_minute', []);
+            $ehours       = $req->input('to_hour', []);
+            $eminutes     = $req->input('to_minute', []);
             $descriptions = $req->input('session_description', []);
 
-            DB::transaction(function() use ($eventId, $ids, $titles, $hours, $minutes, $descriptions) {
+            DB::transaction(function() use ($eventId, $ids, $titles, $shours, $sminutes, $ehours, $eminutes, $descriptions) {
 
                 $keepIds = []; //  track IDs to keep
 
@@ -1027,15 +1033,17 @@ class AjaxController extends Controller
 
                     if (empty($title)) continue;
 
-                    $duration = sprintf('%02d:%02d:00', $hours[$index] ?? 0, $minutes[$index] ?? 0);
+                    $start = sprintf('%02d:%02d:00', $shours[$index] ?? 0, $sminutes[$index] ?? 0);
+                    $end = sprintf('%02d:%02d:00', $ehours[$index] ?? 0, $eminutes[$index] ?? 0);
 
                     if (!empty($ids[$index])) {
                         // Update existing session
                         EventSession::where('id', $ids[$index])
                                     ->update([
-                                        'session'      => $title,
-                                        'session_time' => $duration,
-                                        'description'  => $descriptions[$index] ?? null,
+                                        'session'    => $title,
+                                        'start_time' => $start,
+                                        'end_time'   => $end,
+                                        'description'=> $descriptions[$index] ?? null,
                                     ]);
 
                         $keepIds[] = $ids[$index]; // keep existing ID
@@ -1043,10 +1051,11 @@ class AjaxController extends Controller
                     } else {
                         // Create new session
                         $session = EventSession::create([
-                            'event_id'     => $eventId,
-                            'session'      => $title,
-                            'session_time' => $duration,
-                            'description'  => $descriptions[$index] ?? null,
+                            'event_id'   => $eventId,
+                            'session'    => $title,
+                            'start_time' => $start,
+                            'end_time'   => $end,
+                            'description'=> $descriptions[$index] ?? null,
                         ]);
 
                         $keepIds[] = $session->id; //  include new ID

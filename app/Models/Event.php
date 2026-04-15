@@ -64,6 +64,7 @@ class Event extends Model
         'status',
         'featured_status',
         'banner',
+        'published_at',
         'created_by',
         'updated_by',
     ];
@@ -137,6 +138,10 @@ class Event extends Model
     public function event_reg_members()
     {
         return $this->hasMany(EventMembership::class);
+    }
+
+    public function added_by(){
+       return $this->belongsTo(Admin::class, 'created_by');
     }
  
     

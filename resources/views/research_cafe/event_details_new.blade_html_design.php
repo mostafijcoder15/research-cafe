@@ -1,0 +1,979 @@
+@extends('research_cafe.layouts.master')
+@push('title') Event Details @endpush
+@push('css')
+<style>
+/* ── Hero ── */
+.hero {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.hero .hero-content h1 {
+    font-size: 1.25rem !important;
+    font-weight: 700;
+    color: #161c2d;
+    line-height: 1.5;
+}
+.hero-stat {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: var(--surface);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(91, 91, 214, 0.13);
+	border-radius: 10px;
+	padding: 10px 16px 10px 12px;
+	box-shadow: 0 2px 12px rgba(91, 91, 214, 0.07);
+}
+.hero-stat-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	flex-shrink: 0;
+	display: flex;
+	justify-content: center;
+	font-size: 14px;
+    line-height: 36px;
+    background: rgba(91, 91, 214, 0.1);
+}
+.hero-stat-icon .fi {
+	color: var(--primary);
+}
+.hero-stat-icon.fee {
+	background: rgba(192, 57, 43, 0.1);
+}
+.hero-stat-icon.fee .fi {
+	color: var(--accent);
+}
+.hero-stat-val {
+	font-size: 16px;
+	font-weight: 800;
+	color: var(--navy);
+	line-height: 1;
+	letter-spacing: -0.2px;
+}
+.hero-stat-val.red {
+	color: var(--accent);
+}
+
+/* ── Status Bar ── */
+@keyframes pulse {
+
+	0%,
+	100% {
+		opacity: 1
+	}
+
+	50% {
+		opacity: 0.3
+	}
+}
+
+.status-bar {
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+.status-bar .container-fluid {
+	height: 46px;
+	padding: 0 36px;
+}
+.status-bar .s-dot {
+	width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+    margin-right: 5px;
+}
+.status-bar .s-info {
+	font-size: 12px;
+	color: var(--text-mid);
+	font-weight: 600;
+}
+.status-bar .s-action {
+	font-family: var(--font);
+	font-size: 12px;
+	font-weight: 600;
+	background: transparent;
+	color: var(--text-muted);
+	border: 1.5px solid var(--border);
+	border-radius: 6px;
+	padding: 5px 12px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	transition: all 0.15s;
+}
+.status-bar .s-action:hover {
+	background: var(--surface-alt);
+	color: var(--text);
+	border-color: var(--primary);
+}
+.status-bar .s-action i {
+	font-size: 10px;
+    top: 2px;
+    position: relative;
+}
+
+/* ── Cards ── */
+.review-banner-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #e8e8f8, #d4d4f5, #c8c8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+.review-banner-placeholder .text-muted-sm {
+	font-size: 12px;
+	color: var(--text-muted);
+}
+.description {
+	font-size: 14px;
+	line-height: 1.85;
+	color: var(--text-prose);
+}
+.description p {
+	margin-bottom: 12px;
+}
+.description p:last-child {
+	margin-bottom: 0;
+}
+
+/* Learn grid */
+.learn-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	background: var(--surface-alt);
+	border-radius: var(--radius-sm);
+	padding: 12px 14px;
+	font-size: 13px;
+	color: var(--text);
+	line-height: 1.5;
+}
+.learn-item i {
+	color: var(--primary);
+	flex-shrink: 0;
+	font-size: 16px;
+	margin-top: 1px;
+}
+
+.pill-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+}
+.req-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 13px;
+	color: var(--text);
+	line-height: 1.5;
+	margin-bottom: 9px;
+}
+.req-item:last-child {
+	margin-bottom: 0;
+}
+.req-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent);
+	flex-shrink: 0;
+	margin-top: 6px;
+}
+.divider {
+	height: 1px;
+	background: var(--border);
+	margin: 20px 0;
+}
+.sub-label {
+	font-size: 11px;
+	font-weight: 800;
+	color: var(--text-sublabel);
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin-bottom: 10px;
+}
+
+/* Agenda */
+.agenda-row {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	padding: 15px 0;
+	border-bottom: 1px solid var(--border);
+}
+.agenda-row:first-of-type {
+	padding-top: 0;
+}
+.agenda-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+.agenda-row .ag-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text);
+}
+.agenda-row .ag-desc {
+	font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+.agenda-row .ag-dur {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--text-sublabel);
+	background: var(--surface-alt);
+	padding: 3px 9px;
+	border-radius: 4px;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+/* Speakers */
+.spk-row {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 18px 0;
+	border-bottom: 1px solid var(--border);
+}
+.spk-row:first-of-type {
+	padding-top: 0;
+}
+.spk-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.spk-row .spk-ava {
+	width: 42px;
+	height: 42px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 15px;
+	font-weight: 800;
+	flex-shrink: 0;
+}
+.spk-row .spk-ava img {
+	border-radius: 6px;
+    margin-top: 4px;
+}
+.spk-row .spk-name {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text);
+}
+.spk-row .spk-role {
+	font-size: 12px;
+	color: var(--text-muted);
+}
+.spk-row .spk-bio {
+	font-size: 13px;
+	color: var(--text-body);
+	line-height: 1.7;
+	font-weight: 500;
+}
+
+/* ── Sidebar ── */
+.sidebar-col {
+	position: sticky;
+	top: 76px;
+}
+
+/* Reg card */
+.reg-card {
+	background: var(--surface);
+	border-radius: var(--radius);
+	overflow: hidden;
+	margin-bottom: 16px;
+	border: 1px solid var(--border);
+	box-shadow: 0 4px 24px rgba(91, 91, 214, 0.08);
+}
+.reg-card .reg-card-hero {
+	padding: 22px 22px 20px;
+	background: linear-gradient(135deg, #232045 0%, #413b86 40%, #413b85 100%);
+	position: relative;
+	overflow: hidden;
+}
+.reg-card .reg-card-hero::before {
+	content: '';
+	position: absolute;
+	width: 160px;
+	height: 160px;
+	border-radius: 50%;
+	border: 28px solid rgba(255, 255, 255, 0.08);
+	right: -40px;
+	top: -50px;
+}
+.reg-card .reg-card-hero::after {
+	content: '';
+	position: absolute;
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	border: 16px solid rgba(255, 255, 255, 0.06);
+	right: 20px;
+	top: 10px;
+}
+.reg-card .reg-fee-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(255, 255, 255, 0.15);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.4px;
+	padding: 5px 14px;
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	margin-bottom: 12px;
+}
+.reg-card .reg-heading {
+	font-size: 20px;
+	font-weight: 800;
+	color: #fff;
+	letter-spacing: -0.3px;
+	margin-bottom: 4px;
+	line-height: 1.2;
+}
+.reg-card .reg-sub {
+	font-size: 12px;
+	color: rgba(255, 255, 255, 0.6);
+}
+.reg-card .reg-deadline {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 22px;
+	background: var(--warning-soft);
+	border-top: 1px solid rgba(201, 122, 16, 0.18);
+	border-bottom: 1px solid var(--border);
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--warning);
+}
+.reg-card .reg-deadline i {
+	font-size: 15px;
+    top: 3px;
+    position: relative;
+}
+.reg-card .reg-body {
+	padding: 18px 22px 20px;
+}
+.reg-card .cap-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 6px;
+}
+.reg-card .cap-label {
+	font-size: 11px;
+	color: var(--text-muted);
+	font-weight: 500;
+}
+.reg-card .cap-count {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--navy);
+}
+.reg-card .cap-track {
+	height: 5px;
+	background: var(--primary-soft);
+	border-radius: 10px;
+	overflow: hidden;
+	margin-bottom: 16px;
+}
+.reg-card .cap-fill {
+	height: 100%;
+	width: 64%;
+	background: linear-gradient(90deg, var(--primary), var(--primary-light));
+	border-radius: 10px;
+	animation: barFill 1.2s ease;
+}
+@keyframes barFill {
+	from {
+		width: 0;
+	}
+
+	to {
+		width: 64%;
+	}
+}
+.reg-card .reg-btn {
+	width: 100%;
+	font-family: var(--font);
+	font-size: 14px;
+	font-weight: 700;
+	background: var(--accent);
+	color: #fff;
+	border: none;
+	border-radius: var(--radius-sm);
+	padding: 13px;
+	cursor: pointer;
+	transition: all 0.18s;
+	letter-spacing: 0.2px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+.reg-card .reg-btn i {
+	font-size: 16px;
+    top: 2px;
+    position: relative;
+}
+.reg-card .reg-btn:hover {
+	background: var(--accent-light);
+	transform: translateY(-1px);
+	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
+}
+.reg-card .reg-note {
+	font-size: 11px;
+	color: var(--text-muted);
+	text-align: center;
+	line-height: 1.5;
+	margin-bottom: 14px;
+}
+
+/* Event Details card */
+.info-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 9px 0;
+	border-bottom: 1px solid var(--border);
+}
+.info-row:first-of-type {
+	padding-top: 0;
+}
+.info-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+.info-row .info-icon {
+	color: var(--primary);
+	flex-shrink: 0;
+	margin-top: 1px;
+	font-size: 18px;
+}
+.info-row .info-key {
+	font-size: 10px;
+	font-weight: 700;
+	color: #5a5780;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	margin-bottom: 2px;
+}
+.info-row .info-val {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--navy);
+	line-height: 1.4;
+}
+.info-row .info-val.link {
+	color: var(--primary);
+	cursor: pointer;
+	word-break: break-all;
+}
+
+/* Host card */
+.host-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+.host-row .host-ava {
+	width: 42px;
+	height: 42px;
+	border-radius: 10px;
+	background: var(--primary-soft);
+	color: var(--primary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 800;
+	flex-shrink: 0;
+}
+.host-row .host-name {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--text);
+}
+.host-row .host-role {
+	font-size: 11px;
+	color: var(--text-muted);
+	margin-top: 1px;
+}
+
+.cert-box {
+	background: var(--surface-alt);
+	border-radius: 8px;
+	padding: 12px 10px;
+	text-align: center;
+}
+.cert-box i {
+	color: var(--primary);
+	display: block;
+	font-size: 20px;
+	margin-bottom: 4px;
+}
+.cert-box .cert-box-lbl {
+	font-size: 10px;
+	font-weight: 700;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	display: block;
+}
+.cert-box .cert-box-val {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--success);
+	margin-top: 3px;
+	display: block;
+}
+
+/* Tags card */
+@media (max-width: 960px) {
+	.sidebar-col {
+		position: static;
+	}
+}
+
+@media (max-width: 600px) {
+	.main-wrap {
+		padding: 16px 16px 60px;
+	}
+
+	.hero-content,
+	.status-bar .container-fluid {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+</style>
+@endpush
+@section('content')
+<div class="row details_page">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- ── Hero Banner ── -->
+                <div class="hero">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dots"></div>
+                    <div class="hero-stripes"></div>
+                    <div class="hero-blob-1"></div>
+                    <div class="hero-blob-2"></div>
+                    <div class="hero-rule"></div>
+                    <div class="px-4 hero-content">
+                        <div class="sec-eyebrow">Event Details</div>
+                        <h1>
+                            The Future of AI in Enterprise: <em>Strategies for 2025</em>
+                        </h1>
+                        <p class="hero-sub">
+                            An immersive full-day conference for industry leaders, AI researchers, and enterprise decision-makers exploring the transformative potential of AI in modern business.
+                        </p>
+                        <!-- Stats row -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <div class="hero-stat">
+                                <div class="hero-stat-icon">
+                                    <i class="fi fi-rr-calendar"></i>
+                                </div>
+                                <div>
+                                    <div class="stat-label">Event Date</div>
+                                    <div class="hero-stat-val">15 Aug 2025</div>
+                                </div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-icon">
+                                    <i class="fi fi-rr-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="stat-label">Time</div>
+                                    <div class="hero-stat-val">09:00 – 17:00 IST</div>
+                                </div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-icon">
+                                    <i class="fi fi-rr-users"></i>
+                                </div>
+                                <div>
+                                    <div class="stat-label">Speakers</div>
+                                    <div class="hero-stat-val">3</div>
+                                </div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-icon">
+                                    <i class="fi fi-rr-globe"></i>
+                                </div>
+                                <div>
+                                    <div class="stat-label">Format</div>
+                                    <div class="hero-stat-val">Online</div>
+                                </div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-icon fee">
+                                    <i class="fi fi-rr-sterling-sign"></i>
+                                </div>
+                                <div>
+                                    <div class="stat-label">Admission Fee</div>
+                                    <div class="hero-stat-val red">£50</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ── Status Bar ── -->
+                <div class="status-bar mb-4">
+                    <div class="container-fluid d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="gen-badge green"><span class="s-dot"></span> Published</div>
+                            <div class="s-info">Published 1 Jul 2025 · Edited 2 days ago</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="s-action" onclick="copyLink()">
+                            <i class="fi fi-rr-copy-alt"></i>
+                            <span id="copy-label">Copy Link</span>
+                            </button>
+                            <button class="s-action">
+                            <i class="fi fi-rr-share"></i>
+                            Share
+                            </button>
+                            <button class="s-action">
+                            <i class="fi fi-rr-download"></i>
+                            Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 align-items-start">
+                    <!-- ── LEFT COLUMN ── -->
+                    <div class="col-12 col-lg-8 col-xl-9">
+                        <!-- About -->
+                        <div class="rc-card pb mb-3">
+                            <div class="sec-label">About This Event</div>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="description">
+                                        <p>An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of artificial intelligence in modern business operations.</p>
+                                        <p>Whether you're just beginning your AI journey or scaling existing deployments, this event delivers actionable insights, real-world case studies, and peer-to-peer learning opportunities you won't find elsewhere.</p>
+                                        {{-- <p>Attendees will walk away with a concrete understanding of where enterprise AI is headed, the tools to evaluate their own readiness, and a network of like-minded professionals committed to responsible innovation.</p> --}}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="review-banner-placeholder">
+                                        <i class="fi fi-rr-picture d-flex"></i>
+                                        <span class="text-muted-sm">Event Banner</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- What You'll Learn -->
+                        <div class="rc-card pb mb-3">
+                            <div class="sec-label">What You'll Learn</div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-12 col-md-6">
+                                <div class="learn-item">
+                                    <i class="fi fi-rr-check-circle"></i>
+                                    Understand how enterprise AI strategies differ from academic or startup contexts
+                                </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                <div class="learn-item">
+                                    <i class="fi fi-rr-check-circle"></i>
+                                    Evaluate leading AI tools and frameworks for large-scale deployment
+                                </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                <div class="learn-item">
+                                    <i class="fi fi-rr-check-circle"></i>
+                                    Build a roadmap for responsible AI integration within your organisation
+                                </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                <div class="learn-item">
+                                    <i class="fi fi-rr-check-circle"></i>
+                                    Identify common failure points and mitigation strategies in AI rollouts
+                                </div>
+                                </div>
+                            </div>
+                            <div class="divider"></div>
+                            <div class="sub-label">Skills You'll Gain</div>
+                            <div class="pill-row mb-3">
+                                <span class="gen-badge">AI Strategy</span>
+                                <span class="gen-badge">Change Management</span>
+                                <span class="gen-badge">Data Governance</span>
+                                <span class="gen-badge">ML Ops</span>
+                                <span class="gen-badge">Stakeholder Communication</span>
+                            </div>
+                            <div class="divider"></div>
+                            <div class="sub-label">Requirements</div>
+                            <div class="req-item">
+                                <div class="req-dot"></div>
+                                Basic familiarity with technology concepts or business operations
+                            </div>
+                            <div class="req-item">
+                                <div class="req-dot"></div>
+                                Laptop or desktop device for interactive sessions
+                            </div>
+                        </div>
+                        <!-- Agenda -->
+                        <div class="rc-card pb mb-3">
+                            <div class="sec-label">Session Agenda</div>
+                            <div class="agenda-row">
+                                <div class="gen-bdg-bold">09:00-09:30</div>
+                                <div class="flex-grow-1">
+                                <div class="ag-title">Opening Keynote</div>
+                                <div class="ag-desc">Welcome address and vision for the day. Introduction to the themes, goals, and format of the conference.</div>
+                                </div>
+                                <div class="ag-dur">30 min</div>
+                            </div>
+                            <div class="agenda-row">
+                                <div class="gen-bdg-bold">09:30-11:00</div>
+                                <div class="flex-grow-1">
+                                <div class="ag-title">Panel: AI Adoption Journeys</div>
+                                <div class="ag-desc">Three enterprise leaders share first-hand experiences deploying AI at scale — what worked, what didn't, and what they'd do differently.</div>
+                                </div>
+                                <div class="ag-dur">90 min</div>
+                            </div>
+                            <div class="agenda-row">
+                                <div class="gen-bdg-bold">11:00-11:15</div>
+                                <div class="flex-grow-1">
+                                <div class="ag-title">Networking Break</div>
+                                <div class="ag-desc">Coffee break and open networking via breakout rooms.</div>
+                                </div>
+                                <div class="ag-dur">15 min</div>
+                            </div>
+                            <div class="agenda-row">
+                                <div class="gen-bdg-bold">11:15-13:00</div>
+                                <div class="flex-grow-1">
+                                <div class="ag-title">Workshop: Building Your AI Roadmap</div>
+                                <div class="ag-desc">Hands-on group exercise with facilitated breakout rooms. Teams will map AI readiness and define 90-day action plans.</div>
+                                </div>
+                                <div class="ag-dur">1h 45m</div>
+                            </div>
+                            <div class="agenda-row">
+                                <div class="gen-bdg-bold">13:00-14:00</div>
+                                <div class="flex-grow-1">
+                                <div class="ag-title">Lunch Break</div>
+                                <div class="ag-desc">Informal lunch and peer networking.</div>
+                                </div>
+                                <div class="ag-dur">60 min</div>
+                            </div>
+                            <div class="agenda-row">
+                                <div class="gen-bdg-bold">14:00-16:00</div>
+                                <div class="flex-grow-1">
+                                <div class="ag-title">Deep-Dive Tracks</div>
+                                <div class="ag-desc">Parallel sessions — choose from Data Governance, MLOps in Production, and Responsible AI Frameworks.</div>
+                                </div>
+                                <div class="ag-dur">2 hours</div>
+                            </div>
+                            <div class="agenda-row">
+                                <div class="gen-bdg-bold">16:00-17:00</div>
+                                <div class="flex-grow-1">
+                                <div class="ag-title">Q&amp;A Panel + Closing Remarks</div>
+                                <div class="ag-desc">Open Q&amp;A with all speakers, synthesis of the day's themes, and closing remarks.</div>
+                                </div>
+                                <div class="ag-dur">60 min</div>
+                            </div>
+                        </div>
+                        <!-- Speakers -->
+                        <div class="rc-card pb mb-3">
+                            <div class="sec-label">Session Speakers</div>
+                            <div class="spk-row">
+                                <div class="spk-ava">
+                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                </div>
+                                <div>
+                                <div class="spk-name">Dr. Ananya Krishnan</div>
+                                <div class="spk-role">Chief AI Officer · TechVision Global</div>
+                                <div class="spk-role mb-2">University of Cambridge, United Kingdom</div>
+                                <div class="spk-bio">Award-winning AI strategist with 15+ years leading AI transformation at Fortune 500 companies. Author of <em>Enterprise Intelligence</em> and a frequent keynote speaker at global tech conferences.</div>
+                                </div>
+                            </div>
+                            <div class="spk-row">
+                                <div class="spk-ava">
+                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                </div>
+                                <div>
+                                <div class="spk-name">Marcus Reynolds</div>
+                                <div class="spk-role">VP Engineering · Nexora Inc.</div>
+                                <div class="spk-role mb-2">National University of Singapore, Singapore</div>
+                                <div class="spk-bio">Marcus leads a 200-person engineering organisation focused on ML infrastructure and platform reliability. Previously built AI systems for two unicorn startups.</div>
+                                </div>
+                            </div>
+                            <div class="spk-row">
+                                <div class="spk-ava">
+                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                </div>
+                                <div>
+                                <div class="spk-name">Shreya Patel</div>
+                                <div class="spk-role">Research Lead · DeepMind</div>
+                                <div class="spk-role mb-2">Imperial College London, United Kingdom</div>
+                                <div class="spk-bio">Shreya's research focuses on safe AI deployment in high-stakes enterprise environments. She holds a PhD in Machine Learning from Cambridge University.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /left col -->
+                    <!-- ── SIDEBAR ── -->
+                    <div class="col-12 col-lg-4 col-xl-3">
+                        <div class="sidebar-col">
+                            <!-- Registration Card -->
+                            <div class="reg-card">
+                                <div class="reg-card-hero">
+                                <div class="reg-fee-pill">
+                                    Admission Fee: £50
+                                </div>
+                                <div class="reg-heading">Reserve Your Spot</div>
+                                <div class="reg-sub">Members only · Open registration</div>
+                                </div>
+                                <div class="reg-deadline">
+                                <i class="fi fi-rr-clock"></i>
+                                Registration closes 10 Aug 2025
+                                </div>
+                                <div class="reg-body">
+                                <div class="cap-row">
+                                    <span class="cap-label">Seats filled</span>
+                                    <span class="cap-count">318 / 500</span>
+                                </div>
+                                <div class="cap-track">
+                                    <div class="cap-fill"></div>
+                                </div>
+                                <button class="reg-btn">
+                                <i class="fi fi-rr-check-circle"></i>
+                                Register Now — £50
+                                </button>
+                                <div class="reg-note">You can cancel your registration any time before the event.</div>
+                                </div>
+                            </div>
+                            <!-- Event Details -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Event Details</div>
+                                <div class="info-row">
+                                <div class="info-icon"><i class="fi fi-rr-calendar"></i></div>
+                                <div>
+                                    <div class="info-key">Date</div>
+                                    <div class="info-val">Friday, 15 August 2025</div>
+                                </div>
+                                </div>
+                                <div class="info-row">
+                                <div class="info-icon"><i class="fi fi-rr-clock"></i></div>
+                                <div>
+                                    <div class="info-key">Time</div>
+                                    <div class="info-val">09:00 AM – 05:00 PM IST</div>
+                                </div>
+                                </div>
+                                <div class="info-row">
+                                <div class="info-icon"><i class="fi fi-rr-globe"></i></div>
+                                <div>
+                                    <div class="info-key">Format</div>
+                                    <div class="info-val">Online</div>
+                                </div>
+                                </div>
+                                <div class="info-row">
+                                <div class="info-icon"><i class="fi fi-rr-link"></i></div>
+                                <div>
+                                    <div class="info-key">Session Link</div>
+                                    <div class="info-val link" onclick="alert('Opening…')">meet.example.com/ai-enterprise-25</div>
+                                </div>
+                                </div>
+                                <div class="info-row">
+                                <div class="info-icon"><i class="fi fi-rr-envelope"></i></div>
+                                <div>
+                                    <div class="info-key">Language</div>
+                                    <div class="info-val">English, Hindi</div>
+                                </div>
+                                </div>
+                                <div class="info-row">
+                                <div class="info-icon"><i class="fi fi-rr-user"></i></div>
+                                <div>
+                                    <div class="info-key">Audience</div>
+                                    <div class="info-val">Members · All Countries</div>
+                                </div>
+                                </div>
+                                <div class="info-row">
+                                <div class="info-icon"><i class="fi fi-rr-box-open"></i></div>
+                                <div>
+                                    <div class="info-key">Category</div>
+                                    <div class="info-val">Conference · Intermediate</div>
+                                </div>
+                                </div>
+                            </div>
+                            <!-- Host -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Hosted By</div>
+                                <div class="host-row">
+                                <div class="host-ava">AK</div>
+                                <div>
+                                    <div class="host-name">Dr. Ananya Krishnan</div>
+                                    <div class="host-role">Chief AI Officer · TechVision Global</div>
+                                </div>
+                                </div>
+                                <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="cert-box">
+                                        <i class="fi fi-rr-diploma"></i>
+                                        <span class="cert-box-lbl">Completion</span>
+                                        <span class="cert-box-val">✓ Issued</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="cert-box">
+                                        <i class="fi fi-rr-document"></i>
+                                        <span class="cert-box-lbl">Participation</span>
+                                        <span class="cert-box-val">✓ Issued</span>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                            <!-- Tags -->
+                            <div class="rc-card pb">
+                                <div class="sec-label">Tags</div>
+                                <div class="pill-row">
+                                <span class="gen-badge">Artificial Intelligence</span>
+                                <span class="gen-badge">Enterprise</span>
+                                <span class="gen-badge">Strategy</span>
+                                <span class="gen-badge">Leadership</span>
+                                <span class="gen-badge">Digital Transformation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /sidebar col -->
+                </div>
+                <!-- /row -->
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+
+@push('js')
+<script>
+    function copyLink() {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+        const lbl = document.getElementById('copy-label');
+        if (lbl) { lbl.textContent = 'Copied!'; setTimeout(() => lbl.textContent = 'Copy Link', 2000); }
+    }
+</script>
+@endpush
