@@ -234,6 +234,7 @@ class ResearchCafeAdminController extends Controller
                     'university' => $item->university,
                     'bio' => $item->bio,
                     'social_link' => $item->social_link,
+                    'photo' => $item->photo ? tmp_aws_media($item->photo) : null,
                 ];
             });
 

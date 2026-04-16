@@ -1076,29 +1076,66 @@ class AjaxController extends Controller
             $emails        = $req->input('speakers_email', []);
             $bios          = $req->input('speakers_bio', []);
             $socials       = $req->input('speakers_social_link', []);
+            $photos        = $req->file('speakers_photo', []);
 
-            DB::transaction(function() use ($eventId, $speakerIds, $names, $designations, $organisations, $emails, $bios, $socials) {
+            DB::transaction(function() use ($eventId, $speakerIds, $names, $designations, $organisations, $emails, $bios, $socials, $photos) {
 
-                $keepIds = []; //  track IDs to keep
+                $keepIds = []; //  track IDs to keep  
 
                 foreach ($names as $index => $name) {
 
                     if (empty(trim($name))) continue;
 
-                    if (!empty($speakerIds[$index])) {
+                    $photoFile = $photos[$index] ?? null;
+                    $photoId = null;
+
+                    if ($photoFile instanceof \Illuminate\Http\UploadedFile) {
+
+                        $media = upload_aws_media($photoFile, [
+                            'model' => EventSpeaker::class,
+                            'model_id' => $eventId,
+                            'document_type' => 'speaker_photo'
+                        ]);
+
+                        $photoId = $media->id;
+                    }
+
+                    if (!empty($speakerIds[$index])) { 
+
+                        $speaker = EventSpeaker::find($speakerIds[$index]);
+
+                        if ($speaker) {
+
+                            // delete old photo if new uploaded
+                            if ($photoId && $speaker->photo) {
+                                delete_aws_media($speaker->photo);
+                            }
+
+                            $speaker->update([
+                                'name'        => $name,
+                                'designation' => $designations[$index] ?? null,
+                                'university'  => $organisations[$index] ?? null,
+                                'email'       => $emails[$index] ?? null,
+                                'bio'         => $bios[$index] ?? null,
+                                'social_link' => $socials[$index] ?? null,
+                                'photo'       => $photoId ?? $speaker->photo,
+                            ]);
+
+                            $keepIds[] = $speaker->id;
+                        }
 
                         // Update
-                        EventSpeaker::where('id', $speakerIds[$index])
-                                    ->update([
-                                        'name'        => $name,
-                                        'designation' => $designations[$index] ?? null,
-                                        'university'  => $organisations[$index] ?? null,
-                                        'email'       => $emails[$index] ?? null,
-                                        'bio'         => $bios[$index] ?? null,
-                                        'social_link' => $socials[$index] ?? null,
-                                    ]);
+                        // EventSpeaker::where('id', $speakerIds[$index])
+                        //             ->update([
+                        //                 'name'        => $name,
+                        //                 'designation' => $designations[$index] ?? null,
+                        //                 'university'  => $organisations[$index] ?? null,
+                        //                 'email'       => $emails[$index] ?? null,
+                        //                 'bio'         => $bios[$index] ?? null,
+                        //                 'social_link' => $socials[$index] ?? null,
+                        //             ]);
 
-                        $keepIds[] = $speakerIds[$index]; // keep existing ID
+                        // $keepIds[] = $speakerIds[$index]; // keep existing ID
 
                     } else {
 
@@ -1111,6 +1148,7 @@ class AjaxController extends Controller
                             'email'       => $emails[$index] ?? null,
                             'bio'         => $bios[$index] ?? null,
                             'social_link' => $socials[$index] ?? null,
+                            'photo'       => $photoId,
                         ]);
 
                         $keepIds[] = $speaker->id; //  include new ID

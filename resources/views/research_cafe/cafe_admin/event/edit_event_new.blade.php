@@ -3175,9 +3175,9 @@ textarea {
 
     let speakerData = @json($sessionsSpeakerList);
 
-    let spkCount = 0;
+    let spkCount = 0;   
 
-    function addSpeaker(name = '', designation = '', university = '', email = '', bio = '', social_link = '', id = '') {
+    function addSpeaker(name = '', designation = '', university = '', email = '', bio = '', social_link = '', id = '', photo = '') {
         spkCount++;
         const div = document.createElement('div');
         div.className = 'entry-card';
@@ -3190,8 +3190,35 @@ textarea {
                     <i class="fi fi-rr-cross d-flex"></i>
                 </div>
             </div>
-            <div class="speaker-form">
-                <div class="speaker-avatar" title="Upload photo"><i class="fi fi-rr-user" style="font-size:20px;"></i></div>
+            <div class="speaker-form"> 
+                <div class="speaker-avatar"
+                    onclick="this.nextElementSibling.querySelector('input').click()"
+                    style="cursor:pointer; margin-bottom:10px;">
+
+                    <img src="${photo ? photo : ''}"
+                        class="speaker-preview"
+                        style="width:50px;height:50px;border-radius:50%;object-fit:cover;display:${photo ? 'block' : 'none'};">
+
+                 
+                    <div class="upload-placeholder"
+                        style="display:${photo ? 'none' : 'flex'};
+                            flex-direction:column;
+                            align-items:center;
+                            justify-content:center;
+                            font-size:10px;
+                            line-height:1.1;
+                            text-align:center;">
+
+                        <i class="fi fi-rr-camera" style="font-size:16px;"></i>
+                        <span>Upload</span>
+                        <span>Photo</span>
+                    </div>
+                </div>
+
+                <div class="d-none">
+                    <input type="file" name="speakers_photo[]" accept="image/*"
+                        onchange="previewSpeakerImage(this)">
+                </div>
                 <div class="speaker-fields">
                     <div class="row g-3">
                         <div class="form-group col-md-6">
@@ -3232,11 +3259,34 @@ textarea {
         div.querySelector('input').focus();
     }
 
+    // IMAGE PREVIEW
+    function previewSpeakerImage(input) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            const card = input.closest('.entry-card');
+            const img = card.querySelector('.speaker-preview');
+            const placeholder = card.querySelector('.upload-placeholder');
+
+            // show image
+            img.src = e.target.result;
+            img.style.display = 'block';
+
+            // hide placeholder بالكامل
+            if (placeholder) placeholder.style.display = 'none';
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    // LOAD EXISTING DATA
     document.addEventListener('DOMContentLoaded', function () {
         const spkList = document.getElementById('speakers-list');
-
         if (speakerData && speakerData.length > 0) {
-            speakerData.forEach(function(item) {
+            speakerData.forEach(item => {
                 addSpeaker(
                     item.name,
                     item.designation,
@@ -3244,21 +3294,21 @@ textarea {
                     item.email,
                     item.bio,
                     item.social_link,
-                    item.id
+                    item.id,
+                    item.photo // AWS URL from DB
                 );
-            });
 
-            // open accordion automatically
+             // open accordion automatically
             const accBody = spkList.closest('.acc-body');
             accBody.classList.add('open');
             const accHeader = accBody.previousElementSibling;
             accHeader.classList.add('open');
             // accHeader.querySelector('.acc-toggle i').classList.replace('fi-rr-plus', 'fi-rr-minus');
-
+            });
         } else {
-            addSpeaker(); // optional empty field
+            addSpeaker();
         }
-    }); 
+    });
 
     /* ─── Venue toggle ─── */
 

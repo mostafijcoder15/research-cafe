@@ -10,6 +10,7 @@ class EventSpeaker extends Model
     protected $fillable = [
         'event_id',
         'name',
+        'photo',
         'designation',
         'university',
         'email',
