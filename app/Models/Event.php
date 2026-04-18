@@ -8,15 +8,30 @@ use App\Models\Company;
 
 class Event extends Model
 {
+    const TYPE_EVENT = 'event';
+
+    const ACTION_PUBLISH = 'publish';
+    const ACTION_DRAFT   = 'draft';
+
+    const ADMISSION_PAID = 'paid';
+    const ADMISSION_FREE = 'free';
+
+    const FORMAT_ONLINE     = 'online';
+    const FORMAT_IN_PERSON  = 'in_person';
+
     protected $fillable = [
         'create_type',
+        'action_type',
+        'generate_code',
+        'content_serial',
         'title',
         'summary',
         'description',
 
         'session_format', 
-         
+        'audience_country',
         'venue_session_link',
+        'venue_name',
         'venue_address',
         'venue_city',
         'venue_post_code',
@@ -29,10 +44,12 @@ class Event extends Model
 
         'registration_deadline',
         'registration_deadline_time',
+        'time_zone',
 
         'level',
         'capacity',
         'max_reservation',
+        'event_category',
 
         'certificate_completion',
         'certificate_participation',
@@ -46,7 +63,10 @@ class Event extends Model
         'host_company_id',
         'status',
         'featured_status',
+        'banner',
+        'published_at',
         'created_by',
+        'updated_by',
     ];
 
     /* ================= Relationships ================= */
@@ -89,12 +109,7 @@ class Event extends Model
     public function audiences()
     {
         return $this->hasMany(EventAudience::class);
-    }
-
-    public function audienceCountries()
-    {
-        return $this->hasMany(EventAudienceCountry::class);
-    }
+    }  
 
     public function hostMember()
     {
@@ -109,5 +124,26 @@ class Event extends Model
     {
         return $this->belongsTo(Country::class, 'venue_country');
     }
+
+    public function audienceCountry()
+    {
+        return $this->belongsTo(Country::class, 'audience_country');
+    }
+
+    public function tags()
+    {
+        return $this->hasMany(EventTag::class);
+    }
+
+    public function event_reg_members()
+    {
+        return $this->hasMany(EventMembership::class);
+    }
+
+    public function added_by(){
+       return $this->belongsTo(Admin::class, 'created_by');
+    }
+ 
+    
 
 }

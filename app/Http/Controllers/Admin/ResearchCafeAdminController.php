@@ -37,7 +37,7 @@ class ResearchCafeAdminController extends Controller
         $baseQuery = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -140,12 +140,57 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.event.create_event_new', $data);
     }
 
-    public function editEventAdmin($id){
+    // public function editEventAdmin($id){
+
+    //     $editEvent = Event::with([
+    //         'languages',
+    //         'audiences',
+    //         'audienceCountry',
+    //         'hostMember',
+    //         'hostCompany',
+    //         'learnings',
+    //         'skills',
+    //         'requirements',
+    //         'sessions',
+    //         'speakers',
+    //     ])->findOrFail($id);
+
+    //     $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
+    //     $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
+    //     $selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
+
+    //     $learningList = $editEvent->learnings
+    //         ->pluck('learning', 'id')
+    //         ->toArray();
+
+    //     $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? '';
+
+    //     $countries = Country::where('status',1)
+    //         ->orderBy('name','ASC')
+    //         ->get();
+
+    //     $data = [
+    //         'editEvent' => $editEvent,
+    //         'languageList' => $languageList,
+    //         'countries' => $countries,
+    //         'selectedAudiences' => $selectedAudiences,
+    //         'selectedCountries' => $selectedCountries,
+    //         'learningList' => $learningList,
+    //         'skillList'    => $skillList,
+
+    //     ];
+
+    //     return view('research_cafe.cafe_admin.event.edit_event', $data);
+    // }
+
+
+    public function editEventAdminNew($id){
 
         $editEvent = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
+            'tags',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -156,31 +201,64 @@ class ResearchCafeAdminController extends Controller
         ])->findOrFail($id);
 
         $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
+        $tags = $editEvent->tags->pluck('tag')->implode(',') ?? '';
         $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
-        $selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
+        //$selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
 
         $learningList = $editEvent->learnings
             ->pluck('learning', 'id')
             ->toArray();
 
+        $requirementList = $editEvent->requirements
+            ->pluck('requirement', 'id')
+            ->toArray();
+
+        $sessionsBreakdownList = $editEvent->sessions
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'session' => $item->session, 
+                    'start_time' => $item->start_time,
+                    'end_time'   => $item->end_time,
+                    'description' => $item->description,
+                ];
+            });
+
+        $sessionsSpeakerList = $editEvent->speakers
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'name' => $item->name, 
+                    'email' => $item->email,
+                    'designation' => $item->designation,
+                    'university' => $item->university,
+                    'bio' => $item->bio,
+                    'social_link' => $item->social_link,
+                    'photo' => $item->photo ? tmp_aws_media($item->photo) : null,
+                ];
+            });
+
         $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? '';
 
         $countries = Country::where('status',1)
             ->orderBy('name','ASC')
-            ->get();
+            ->get();  
+       
 
         $data = [
             'editEvent' => $editEvent,
             'languageList' => $languageList,
             'countries' => $countries,
-            'selectedAudiences' => $selectedAudiences,
-            'selectedCountries' => $selectedCountries,
+            'selectedAudiences' => $selectedAudiences, 
             'learningList' => $learningList,
+            'requirementList' => $requirementList,
+            'sessionsBreakdownList' => $sessionsBreakdownList,
+            'sessionsSpeakerList' => $sessionsSpeakerList,
             'skillList'    => $skillList,
-
+            'tags'    => $tags, 
         ];
 
-        return view('research_cafe.cafe_admin.event.edit_event', $data);
+        return view('research_cafe.cafe_admin.event.edit_event_new', $data);
     }
 
     // Typeahead Search Member
@@ -240,7 +318,7 @@ class ResearchCafeAdminController extends Controller
         $events = Event::with([
                 'languages',
                 'audiences',
-                'audienceCountries',
+                'audienceCountry',
                 'hostMember',
                 'hostCompany',
                 'learnings',
@@ -279,7 +357,7 @@ class ResearchCafeAdminController extends Controller
         $allEvents = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -308,7 +386,7 @@ class ResearchCafeAdminController extends Controller
         $allCourse = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -337,7 +415,7 @@ class ResearchCafeAdminController extends Controller
         $allWorkshop = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -365,7 +443,7 @@ class ResearchCafeAdminController extends Controller
         $eventDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -430,8 +508,86 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.event.manage_event', $data);
     }
 
-    public function researchManageEventAdminNew(){
-        return view('research_cafe.cafe_admin.event.manage_event_new');
+    public function researchManageEventAdminNew(){ 
+
+        $adminUser = Auth::guard('admin')->user(); 
+
+        $startOfWeek = Carbon::now()->startOfWeek(); // Monday
+        $endOfWeek   = Carbon::now()->endOfWeek();   // Sunday
+        $nowUtc      = Carbon::now('UTC');
+
+        // ---------------------------
+        // Main Event Counts
+        // ---------------------------
+        $counts = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('create_type', 'event')
+            ->selectRaw("
+                COUNT(*) as allEventCount,
+                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as activeEventCount,
+                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as draftEventCount,
+                SUM(CASE WHEN admission_type = 'paid' THEN 1 ELSE 0 END) as paidEventCount,
+                SUM(CASE WHEN admission_type = 'free' THEN 1 ELSE 0 END) as freeEventCount,
+                SUM(CASE WHEN session_format = 'in_person' THEN 1 ELSE 0 END) as inPersonEventCount,
+                SUM(CASE WHEN session_format = 'online' THEN 1 ELSE 0 END) as onlineEventCount,
+                SUM(CASE WHEN created_at BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
+            ", [$startOfWeek, $endOfWeek])
+            ->first();
+
+        // ---------------------------
+        // Registered Members
+        // ---------------------------
+        $registeredMemberCount = EventMembership::where('created_by', $adminUser->id)->count();
+
+        $todayRegisteredMemberCount = EventMembership::where('created_by', $adminUser->id)
+            ->whereBetween('created_at', [
+                Carbon::today()->startOfDay(),
+                Carbon::today()->endOfDay()
+            ])
+            ->count();
+
+        // ---------------------------
+        // Live Events + Members
+        // --------------------------- 
+        $events = Event::where('status', 1)
+            ->where('created_by', $adminUser->id)
+            ->where('create_type', 'event')
+            ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
+
+        // Filter live events
+        $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
+            $tz = $event->time_zone ?? 'UTC';
+            
+            $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)->utc();
+            $end   = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)->utc();
+
+            return $nowUtc->between($start, $end);
+        })->pluck('id');
+
+        $liveEventCount = $liveEventIds->count();
+        $liveEventMemberCount = EventMembership::whereIn('event_id', $liveEventIds)->count();
+
+        // ---------------------------
+        // Prepare Data for View
+        // ---------------------------
+        $data = [
+            'allEventCount'            => $counts->allEventCount,
+            'thisWeekEventCount'       => $counts->thisWeekEventCount,
+            'activeEventCount'         => $counts->activeEventCount,
+            'draftEventCount'          => $counts->draftEventCount,
+            'paidEventCount'           => $counts->paidEventCount,
+            'freeEventCount'           => $counts->freeEventCount,
+            'inPersonEventCount'       => $counts->inPersonEventCount,
+            'onlineEventCount'         => $counts->onlineEventCount,
+            'registeredMemberCount'    => $registeredMemberCount,
+            'todayRegisteredMemberCount'=> $todayRegisteredMemberCount,
+            'liveEventCount'           => $liveEventCount,
+            'liveEventMemberCount'     => $liveEventMemberCount,
+            'adminUser'                => $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.event.manage_event_new', $data);
     }
 
     public function researchManageEventDetailsAdmin($id){
@@ -441,7 +597,7 @@ class ResearchCafeAdminController extends Controller
         $eventDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -464,8 +620,28 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.event.manage_event_details', $data);
     }
 
-    public function researchManageEventDetailsAdminNew(){
-        return view('research_cafe.cafe_admin.event.manage_event_details_new');
+    public function researchManageEventDetailsAdminNew($id){
+        $adminUser = Auth::guard('admin')->user();
+
+        $eventDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountry',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id); 
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'eventDetails' => $eventDetails, 
+        ];
+
+        return view('research_cafe.cafe_admin.event.manage_event_details_new', $data);
     }
 
     public function researchManageWorkshopAdmin(){
@@ -506,7 +682,7 @@ class ResearchCafeAdminController extends Controller
         $editWorkshop = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -518,7 +694,7 @@ class ResearchCafeAdminController extends Controller
 
         $languageList = $editWorkshop->languages->pluck('language')->implode(',') ?? '';
         $selectedAudiences = $editWorkshop->audiences->pluck('audience')->toArray();
-        $selectedCountries = $editWorkshop->audienceCountries->pluck('country_id')->toArray();
+        //$selectedCountries = $editWorkshop->audienceCountries->pluck('country_id')->toArray();
 
         $learningList = $editWorkshop->learnings
             ->pluck('learning', 'id')
@@ -535,7 +711,7 @@ class ResearchCafeAdminController extends Controller
             'languageList' => $languageList,
             'countries' => $countries,
             'selectedAudiences' => $selectedAudiences,
-            'selectedCountries' => $selectedCountries,
+            //'selectedCountries' => $selectedCountries,
             'learningList' => $learningList,
             'skillList'    => $skillList,
 
@@ -552,7 +728,7 @@ class ResearchCafeAdminController extends Controller
         $workshopDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -616,7 +792,7 @@ class ResearchCafeAdminController extends Controller
         $editCourse = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -628,7 +804,7 @@ class ResearchCafeAdminController extends Controller
 
         $languageList = $editCourse->languages->pluck('language')->implode(',') ?? '';
         $selectedAudiences = $editCourse->audiences->pluck('audience')->toArray();
-        $selectedCountries = $editCourse->audienceCountries->pluck('country_id')->toArray();
+        //$selectedCountries = $editCourse->audienceCountries->pluck('country_id')->toArray();
 
         $learningList = $editCourse->learnings
             ->pluck('learning', 'id')
@@ -645,7 +821,7 @@ class ResearchCafeAdminController extends Controller
             'languageList' => $languageList,
             'countries' => $countries,
             'selectedAudiences' => $selectedAudiences,
-            'selectedCountries' => $selectedCountries,
+            //'selectedCountries' => $selectedCountries,
             'learningList' => $learningList,
             'skillList'    => $skillList,
 
@@ -661,7 +837,7 @@ class ResearchCafeAdminController extends Controller
         $courseDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',

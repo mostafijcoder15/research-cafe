@@ -1602,11 +1602,11 @@
                                             @if($latestEvent->host_member_id || $latestEvent->host_company_id)
                                                 <div class="flex_item">
                                                     <div class="left"> 
-                                                        @if(!empty($course->host_member_id))
+                                                        @if(!empty($latestEvent->host_member_id))
                                                             <div class="host_logo">
                                                                 <i class="fi fi-rr-user"></i>
                                                             </div>
-                                                        @elseif(!empty($course->host_company_id))
+                                                        @elseif(!empty($latestEvent->host_company_id))
                                                             <div class="host_logo">
                                                                 <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
                                                             </div>

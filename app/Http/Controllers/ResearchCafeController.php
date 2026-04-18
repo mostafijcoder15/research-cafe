@@ -33,7 +33,7 @@ class ResearchCafeController extends Controller
         $baseQuery = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -79,6 +79,67 @@ class ResearchCafeController extends Controller
         return view('research_cafe.dashboard', $data);
     }
 
+    public function researchDashboardNew(){ 
+
+        $cafeUser = Auth::guard('researchcafe')->user(); 
+
+        $myMembershipPosition = ResearchCafe::where('status', 1)
+            ->where('created_at', '<=', $cafeUser->created_at)
+            ->count();
+
+        $member_science = Carbon::parse($cafeUser->created_at)->format('F Y');
+
+        $baseQuery = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountry',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])
+        ->where('status', 1);    
+
+        $latestEvent = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->where('featured_status', 1)
+            ->orderBy('created_at', 'desc')
+            ->first();
+
+        $upcomingEvents = (clone $baseQuery)
+            ->where('create_type', 'event')
+            ->whereDate('start_date', '>=', Carbon::today())
+            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
+            ->orderBy('start_date', 'asc')
+            ->get();  
+
+        $courseQuery = (clone $baseQuery)
+            ->where('create_type', 'course') 
+            ->orderBy('created_at', 'desc') 
+            ->get();
+
+
+        $workshopQuery = (clone $baseQuery)
+            ->where('create_type', 'workshop')
+            ->orderBy('created_at', 'desc')  
+            ->get();
+
+
+        $data = [
+            'cafeUser' => $cafeUser,
+            'myMembershipPosition' => $myMembershipPosition,
+            'member_science' => $member_science,
+            'latestEvent' => $latestEvent,
+            'upcomingEvents' => $upcomingEvents,
+            'courseContent' => $courseQuery,
+            'workshopContent' => $workshopQuery,
+        ];
+        return view('research_cafe.dashboard_new', $data);
+    }
+
     public function researchEventDetails(){ 
         return view('research_cafe.event_details');
     }
@@ -102,7 +163,7 @@ class ResearchCafeController extends Controller
         $eventDetails = Event::with([
             'languages',
             'audiences',
-            'audienceCountries',
+            'audienceCountry',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -189,6 +250,10 @@ class ResearchCafeController extends Controller
 
     public function researchMyCommunityDetails(){ 
         return view('research_cafe.my_community_details'); 
+    }
+
+    public function researchMyBooking(){ 
+        return view('research_cafe.my_booking'); 
     }
 
     public function header_resource_modal(){

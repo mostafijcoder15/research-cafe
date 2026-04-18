@@ -569,6 +569,13 @@
 		padding-right: 16px;
 	}
 }
+
+.gen-badge.orange {
+    color: #dc2626;
+}
+.gen-badge.orange .s-dot {
+    background-color: #dc2626;
+}
 </style>
 @endpush
 @section('content')
@@ -587,10 +594,11 @@
                     <div class="px-4 hero-content">
                         <div class="sec-eyebrow">Event Details</div>
                         <h1>
-                            The Future of AI in Enterprise: <em>Strategies for 2025</em>
+                            {{ $eventDetails->title }}
+                            {{-- : <em>Strategies for 2025</em> --}}
                         </h1>
                         <p class="hero-sub">
-                            An immersive full-day conference for industry leaders, AI researchers, and enterprise decision-makers exploring the transformative potential of AI in modern business.
+                            {{ $eventDetails->summary }}
                         </p>
                         <!-- Stats row -->
                         <div class="d-flex flex-wrap gap-2">
@@ -600,7 +608,7 @@
                                 </div>
                                 <div>
                                     <div class="stat-label">Event Date</div>
-                                    <div class="hero-stat-val">15 Aug 2025</div>
+                                    <div class="hero-stat-val">{{ \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') }}</div>
                                 </div>
                             </div>
                             <div class="hero-stat">
@@ -609,36 +617,73 @@
                                 </div>
                                 <div>
                                     <div class="stat-label">Time</div>
-                                    <div class="hero-stat-val">09:00 – 17:00 IST</div>
+                                    @php
+                                        $tz = $eventDetails->time_zone ?? 'UTC';
+                                        $now = \Carbon\Carbon::now($tz); 
+                                        $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date . ' ' . $eventDetails->start_time, $tz);
+                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date . ' ' . $eventDetails->end_time, $tz);  
+                                        $isEnded = $now->greaterThan($endDateTime); 
+
+                                        $timeZone = [
+                                            'UTC' =>'UTC',
+                                            'America/New_York' =>'EST',
+                                            'America/Los_Angeles' =>'PST',
+                                            'Asia/Kolkata' =>'IST',
+                                            'Europe/Paris' =>'CET', 
+                                        ];
+                                    @endphp  
+                                    
+                                    <div class="hero-stat-val">
+                                        {{ $startDateTime->format('g:i A') }} 
+                                        -
+                                        {{ $endDateTime->format('g:i A') }} 
+
+                                        {{ $timeZone[$eventDetails->time_zone] }}
+                                    </div>
                                 </div>
                             </div>
-                            <div class="hero-stat">
-                                <div class="hero-stat-icon">
-                                    <i class="fi fi-rr-users"></i>
+                            @php
+                               $totalSpeakers = $eventDetails->speakers->count();
+                            @endphp
+                            @if( $totalSpeakers > 0 )
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-users"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Speakers</div>
+                                        <div class="hero-stat-val">{{ $totalSpeakers }}</div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="stat-label">Speakers</div>
-                                    <div class="hero-stat-val">3</div>
-                                </div>
-                            </div>
+                            @endif
+
+                            @php 
+                                $isOnline = $eventDetails->session_format == 'online';
+                                $isInPerson = $eventDetails->session_format == 'in_person'; 
+                            @endphp 
                             <div class="hero-stat">
                                 <div class="hero-stat-icon">
                                     <i class="fi fi-rr-globe"></i>
                                 </div>
                                 <div>
                                     <div class="stat-label">Format</div>
-                                    <div class="hero-stat-val">Online</div>
+                                    <div class="hero-stat-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                                 </div>
                             </div>
-                            <div class="hero-stat">
-                                <div class="hero-stat-icon fee">
-                                    <i class="fi fi-rr-sterling-sign"></i>
+                            @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon fee">
+                                        <i class="fi fi-rr-sterling-sign"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Admission Fee</div>
+                                        <div class="hero-stat-val red">
+                                            {{ $eventDetails->admission_currency ?? ''}} 
+                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                        </div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="stat-label">Admission Fee</div>
-                                    <div class="hero-stat-val red">£50</div>
-                                </div>
-                            </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -646,10 +691,24 @@
                 <div class="status-bar mb-4">
                     <div class="container-fluid d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="gen-badge green"><span class="s-dot"></span> Published</div>
-                            <div class="s-info">Published 1 Jul 2025 · Edited 2 days ago</div>
+                            @php 
+                                $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
+                            @endphp
+                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span> 
+                                @if($eventDetails->action_type =='publish')
+                                    Published
+                                @else 
+                                    Draft
+                                @endif
+                            </div>
+                            @if($eventDetails->action_type == 'publish')
+                            <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}} 
+                                {{-- · 
+                                Edited 2 days ago --}}
+                            </div>
+                            @endif
                         </div>
-                        <div class="d-flex gap-2">
+                        {{-- <div class="d-flex gap-2">
                             <button class="s-action" onclick="copyLink()">
                             <i class="fi fi-rr-copy-alt"></i>
                             <span id="copy-label">Copy Link</span>
@@ -662,7 +721,7 @@
                             <i class="fi fi-rr-download"></i>
                             Export
                             </button>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
                 <div class="row g-4 align-items-start">
@@ -672,167 +731,192 @@
                         <div class="rc-card pb mb-3">
                             <div class="sec-label">About This Event</div>
                             <div class="row g-2">
-                                <div class="col-md-6">
+                                <div class="{{ !empty($eventDetails->banner) ? 'col-md-6' : 'col-md-12' }}">
                                     <div class="description">
-                                        <p>An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of artificial intelligence in modern business operations.</p>
-                                        <p>Whether you're just beginning your AI journey or scaling existing deployments, this event delivers actionable insights, real-world case studies, and peer-to-peer learning opportunities you won't find elsewhere.</p>
-                                        {{-- <p>Attendees will walk away with a concrete understanding of where enterprise AI is headed, the tools to evaluate their own readiness, and a network of like-minded professionals committed to responsible innovation.</p> --}}
+                                        {!! $eventDetails->description !!}  
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="review-banner-placeholder">
-                                        <i class="fi fi-rr-picture d-flex"></i>
-                                        <span class="text-muted-sm">Event Banner</span>
+                                @if(!empty($eventDetails->banner))
+                                    <div class="col-md-6">
+                                        <div class="review-banner-placeholder">
+                                            <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
+                                            class="img-fluid rounded"
+                                            alt=""> 
+                                            {{-- <i class="fi fi-rr-picture d-flex"></i>
+                                            <span class="text-muted-sm">Event Banner</span> --}}
+                                        </div>
                                     </div>
-                                </div>
+                                @endif
                             </div>
                         </div>
-                        <!-- What You'll Learn -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">What You'll Learn</div>
-                            <div class="row g-2 mb-3">
-                                <div class="col-12 col-md-6">
-                                <div class="learn-item">
-                                    <i class="fi fi-rr-check-circle"></i>
-                                    Understand how enterprise AI strategies differ from academic or startup contexts
-                                </div>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                <div class="learn-item">
-                                    <i class="fi fi-rr-check-circle"></i>
-                                    Evaluate leading AI tools and frameworks for large-scale deployment
-                                </div>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                <div class="learn-item">
-                                    <i class="fi fi-rr-check-circle"></i>
-                                    Build a roadmap for responsible AI integration within your organisation
-                                </div>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                <div class="learn-item">
-                                    <i class="fi fi-rr-check-circle"></i>
-                                    Identify common failure points and mitigation strategies in AI rollouts
-                                </div>
-                                </div>
-                            </div>
-                            <div class="divider"></div>
-                            <div class="sub-label">Skills You'll Gain</div>
-                            <div class="pill-row mb-3">
-                                <span class="gen-badge">AI Strategy</span>
-                                <span class="gen-badge">Change Management</span>
-                                <span class="gen-badge">Data Governance</span>
-                                <span class="gen-badge">ML Ops</span>
-                                <span class="gen-badge">Stakeholder Communication</span>
-                            </div>
-                            <div class="divider"></div>
-                            <div class="sub-label">Requirements</div>
-                            <div class="req-item">
-                                <div class="req-dot"></div>
-                                Basic familiarity with technology concepts or business operations
-                            </div>
-                            <div class="req-item">
-                                <div class="req-dot"></div>
-                                Laptop or desktop device for interactive sessions
-                            </div>
-                        </div>
+                        <!-- What You'll Learn --> 
+                            <div class="rc-card pb mb-3">
+                                @if($eventDetails->learnings && $eventDetails->learnings->isNotEmpty())
+                                    <div class="sec-label">What You'll Learn</div>
+                                    <div class="row g-2 mb-3">
+                                        @foreach($eventDetails->learnings as $row)
+                                            <div class="col-12 col-md-6">
+                                                <div class="learn-item">
+                                                    <i class="fi fi-rr-check-circle"></i>
+                                                    {{ $row->learning }}
+                                                </div>
+                                            </div>
+                                        @endforeach 
+                                    </div>
+                                @endif 
+                                @if($eventDetails->skills && $eventDetails->skills->isNotEmpty())
+                                    <div class="divider"></div>
+                                    <div class="sub-label">Skills You'll Gain</div>
+                                    <div class="pill-row mb-3">
+                                        @foreach($eventDetails->skills as $row)
+                                            <span class="gen-badge">{{ $row->skill }}</span>
+                                        @endforeach 
+                                    </div>
+                                @endif
+                                @if($eventDetails->requirements && $eventDetails->requirements->isNotEmpty())
+                                    <div class="divider"></div>
+                                    <div class="sub-label">Requirements</div>
+                                    @foreach($eventDetails->requirements as $row)
+                                        <div class="req-item">
+                                            <div class="req-dot"></div>
+                                            {{ $row->requirement }}
+                                        </div>
+                                    @endforeach 
+                                @endif
+                            </div> 
                         <!-- Agenda -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Session Agenda</div>
-                            <div class="agenda-row">
-                                <div class="gen-bdg-bold">09:00-09:30</div>
-                                <div class="flex-grow-1">
-                                <div class="ag-title">Opening Keynote</div>
-                                <div class="ag-desc">Welcome address and vision for the day. Introduction to the themes, goals, and format of the conference.</div>
+                        @if($eventDetails->sessions && count($eventDetails->sessions) > 0)
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Session Agenda</div>
+                                @foreach($eventDetails->sessions as $sns)
+                                    <div class="agenda-row">
+                                        <div class="gen-bdg-bold">
+                                            {{ \Carbon\Carbon::parse($sns->start_time )->format('h:i A') }}
+                                            -
+                                            {{ \Carbon\Carbon::parse($sns->end_time )->format('h:i A') }}
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="ag-title">{{ $sns->session}}</div>
+                                            <div class="ag-desc">{{ $sns->description }}</div>
+                                        </div>
+                                        @php
+                                            $start = \Carbon\Carbon::parse($sns->start_time);
+                                            $end = \Carbon\Carbon::parse($sns->end_time);
+
+                                            $totalMinutes = $start->diffInMinutes($end);
+
+                                            $hours = floor($totalMinutes / 60);
+                                            $minutes = $totalMinutes % 60;
+                                        @endphp
+                                        <div class="ag-dur">
+                                            @if($hours > 0)
+                                                {{ $hours }} hr{{ $hours > 1 ? 's' : '' }}
+                                            @endif
+
+                                            @if($minutes > 0)
+                                                {{ $minutes }} min
+                                            @endif
+                                        </div>
+                                    </div>
+                                @endforeach
+                                {{-- <div class="agenda-row">
+                                    <div class="gen-bdg-bold">09:30-11:00</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                                {{-- <div class="agenda-row">
+                                    <div class="gen-bdg-bold">09:30-11:00</div>
+                                    <div class="flex-grow-1">
+                                    <div class="ag-title">Panel: AI Adoption Journeys</div>
+                                    <div class="ag-desc">Three enterprise leaders share first-hand experiences deploying AI at scale — what worked, what didn't, and what they'd do differently.</div>
+                                    </div>
+                                    <div class="ag-dur">90 min</div>
                                 </div>
-                                <div class="ag-dur">30 min</div>
-                            </div>
-                            <div class="agenda-row">
-                                <div class="gen-bdg-bold">09:30-11:00</div>
-                                <div class="flex-grow-1">
-                                <div class="ag-title">Panel: AI Adoption Journeys</div>
-                                <div class="ag-desc">Three enterprise leaders share first-hand experiences deploying AI at scale — what worked, what didn't, and what they'd do differently.</div>
+                                <div class="agenda-row">
+                                    <div class="gen-bdg-bold">11:00-11:15</div>
+                                    <div class="flex-grow-1">
+                                    <div class="ag-title">Networking Break</div>
+                                    <div class="ag-desc">Coffee break and open networking via breakout rooms.</div>
+                                    </div>
+                                    <div class="ag-dur">15 min</div>
                                 </div>
-                                <div class="ag-dur">90 min</div>
-                            </div>
-                            <div class="agenda-row">
-                                <div class="gen-bdg-bold">11:00-11:15</div>
-                                <div class="flex-grow-1">
-                                <div class="ag-title">Networking Break</div>
-                                <div class="ag-desc">Coffee break and open networking via breakout rooms.</div>
+                                <div class="agenda-row">
+                                    <div class="gen-bdg-bold">11:15-13:00</div>
+                                    <div class="flex-grow-1">
+                                    <div class="ag-title">Workshop: Building Your AI Roadmap</div>
+                                    <div class="ag-desc">Hands-on group exercise with facilitated breakout rooms. Teams will map AI readiness and define 90-day action plans.</div>
+                                    </div>
+                                    <div class="ag-dur">1h 45m</div>
                                 </div>
-                                <div class="ag-dur">15 min</div>
-                            </div>
-                            <div class="agenda-row">
-                                <div class="gen-bdg-bold">11:15-13:00</div>
-                                <div class="flex-grow-1">
-                                <div class="ag-title">Workshop: Building Your AI Roadmap</div>
-                                <div class="ag-desc">Hands-on group exercise with facilitated breakout rooms. Teams will map AI readiness and define 90-day action plans.</div>
+                                <div class="agenda-row">
+                                    <div class="gen-bdg-bold">13:00-14:00</div>
+                                    <div class="flex-grow-1">
+                                    <div class="ag-title">Lunch Break</div>
+                                    <div class="ag-desc">Informal lunch and peer networking.</div>
+                                    </div>
+                                    <div class="ag-dur">60 min</div>
                                 </div>
-                                <div class="ag-dur">1h 45m</div>
-                            </div>
-                            <div class="agenda-row">
-                                <div class="gen-bdg-bold">13:00-14:00</div>
-                                <div class="flex-grow-1">
-                                <div class="ag-title">Lunch Break</div>
-                                <div class="ag-desc">Informal lunch and peer networking.</div>
+                                <div class="agenda-row">
+                                    <div class="gen-bdg-bold">14:00-16:00</div>
+                                    <div class="flex-grow-1">
+                                    <div class="ag-title">Deep-Dive Tracks</div>
+                                    <div class="ag-desc">Parallel sessions — choose from Data Governance, MLOps in Production, and Responsible AI Frameworks.</div>
+                                    </div>
+                                    <div class="ag-dur">2 hours</div>
                                 </div>
-                                <div class="ag-dur">60 min</div>
+                                <div class="agenda-row">
+                                    <div class="gen-bdg-bold">16:00-17:00</div>
+                                    <div class="flex-grow-1">
+                                    <div class="ag-title">Q&amp;A Panel + Closing Remarks</div>
+                                    <div class="ag-desc">Open Q&amp;A with all speakers, synthesis of the day's themes, and closing remarks.</div>
+                                    </div>
+                                    <div class="ag-dur">60 min</div>
+                                </div> --}}
                             </div>
-                            <div class="agenda-row">
-                                <div class="gen-bdg-bold">14:00-16:00</div>
-                                <div class="flex-grow-1">
-                                <div class="ag-title">Deep-Dive Tracks</div>
-                                <div class="ag-desc">Parallel sessions — choose from Data Governance, MLOps in Production, and Responsible AI Frameworks.</div>
-                                </div>
-                                <div class="ag-dur">2 hours</div>
-                            </div>
-                            <div class="agenda-row">
-                                <div class="gen-bdg-bold">16:00-17:00</div>
-                                <div class="flex-grow-1">
-                                <div class="ag-title">Q&amp;A Panel + Closing Remarks</div>
-                                <div class="ag-desc">Open Q&amp;A with all speakers, synthesis of the day's themes, and closing remarks.</div>
-                                </div>
-                                <div class="ag-dur">60 min</div>
-                            </div>
-                        </div>
+                        @endif
                         <!-- Speakers -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Session Speakers</div>
-                            <div class="spk-row">
-                                <div class="spk-ava">
-                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                        @if($eventDetails->speakers && count($eventDetails->speakers) > 0)
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Session Speakers</div>
+                                @foreach($eventDetails->speakers as $spk)
+                                    <div class="spk-row">
+                                        <div class="spk-ava">
+                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                        </div>
+                                        <div>
+                                            <div class="spk-name">{{ $spk->name}}</div>
+                                            <div class="spk-role">{{ $spk->designation }}</div>
+                                            <div class="spk-role mb-2">
+                                                {{ $spk->university}}
+                                            </div>
+                                            <div class="spk-bio">{{ $spk->bio }}</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                                {{-- <div class="spk-row">
+                                    <div class="spk-ava">
+                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                    </div>
+                                    <div>
+                                    <div class="spk-name">Marcus Reynolds</div>
+                                    <div class="spk-role">VP Engineering · Nexora Inc.</div>
+                                    <div class="spk-role mb-2">National University of Singapore, Singapore</div>
+                                    <div class="spk-bio">Marcus leads a 200-person engineering organisation focused on ML infrastructure and platform reliability. Previously built AI systems for two unicorn startups.</div>
+                                    </div>
                                 </div>
-                                <div>
-                                <div class="spk-name">Dr. Ananya Krishnan</div>
-                                <div class="spk-role">Chief AI Officer · TechVision Global</div>
-                                <div class="spk-role mb-2">University of Cambridge, United Kingdom</div>
-                                <div class="spk-bio">Award-winning AI strategist with 15+ years leading AI transformation at Fortune 500 companies. Author of <em>Enterprise Intelligence</em> and a frequent keynote speaker at global tech conferences.</div>
-                                </div>
+                                <div class="spk-row">
+                                    <div class="spk-ava">
+                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                    </div>
+                                    <div>
+                                    <div class="spk-name">Shreya Patel</div>
+                                    <div class="spk-role">Research Lead · DeepMind</div>
+                                    <div class="spk-role mb-2">Imperial College London, United Kingdom</div>
+                                    <div class="spk-bio">Shreya's research focuses on safe AI deployment in high-stakes enterprise environments. She holds a PhD in Machine Learning from Cambridge University.</div>
+                                    </div>
+                                </div> --}}
                             </div>
-                            <div class="spk-row">
-                                <div class="spk-ava">
-                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
-                                </div>
-                                <div>
-                                <div class="spk-name">Marcus Reynolds</div>
-                                <div class="spk-role">VP Engineering · Nexora Inc.</div>
-                                <div class="spk-role mb-2">National University of Singapore, Singapore</div>
-                                <div class="spk-bio">Marcus leads a 200-person engineering organisation focused on ML infrastructure and platform reliability. Previously built AI systems for two unicorn startups.</div>
-                                </div>
-                            </div>
-                            <div class="spk-row">
-                                <div class="spk-ava">
-                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
-                                </div>
-                                <div>
-                                <div class="spk-name">Shreya Patel</div>
-                                <div class="spk-role">Research Lead · DeepMind</div>
-                                <div class="spk-role mb-2">Imperial College London, United Kingdom</div>
-                                <div class="spk-bio">Shreya's research focuses on safe AI deployment in high-stakes enterprise environments. She holds a PhD in Machine Learning from Cambridge University.</div>
-                                </div>
-                            </div>
-                        </div>
+                        @endif
                     </div>
                     <!-- /left col -->
                     <!-- ── SIDEBAR ── -->
@@ -841,29 +925,44 @@
                             <!-- Registration Card -->
                             <div class="reg-card">
                                 <div class="reg-card-hero">
-                                <div class="reg-fee-pill">
-                                    Admission Fee: £50
+                                    @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                        <div class="reg-fee-pill">
+                                            Admission Fee:  {{ $eventDetails->admission_currency ?? ''}} 
+                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                        </div>
+                                    @endif
+                                    <div class="reg-heading">Reserve Your Spot</div>
+                                    <div class="reg-sub">Members only · Open registration</div>
                                 </div>
-                                <div class="reg-heading">Reserve Your Spot</div>
-                                <div class="reg-sub">Members only · Open registration</div>
-                                </div>
-                                <div class="reg-deadline">
-                                <i class="fi fi-rr-clock"></i>
-                                Registration closes 10 Aug 2025
-                                </div>
+                                @if(!empty($eventDetails->registration_deadline))
+                                    <div class="reg-deadline">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Registration closes {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
+                                    </div>
+                                @endif
                                 <div class="reg-body">
-                                <div class="cap-row">
-                                    <span class="cap-label">Seats filled</span>
-                                    <span class="cap-count">318 / 500</span>
-                                </div>
-                                <div class="cap-track">
-                                    <div class="cap-fill"></div>
-                                </div>
-                                <button class="reg-btn">
-                                <i class="fi fi-rr-check-circle"></i>
-                                Register Now — £50
-                                </button>
-                                <div class="reg-note">You can cancel your registration any time before the event.</div>
+                                    @php
+                                        $totalReg = $eventDetails->event_reg_members()->count(); 
+                                        $maxCapacity = $eventDetails->capacity ?? 1; // avoid divide by 0
+
+                                        $filledPercent = ($totalReg / $maxCapacity) * 100;
+                                        $remaining = $maxCapacity - $totalReg;
+                                    @endphp
+                                    <div class="cap-row">
+                                        <span class="cap-label">Seats filled</span>
+                                        <span class="cap-count">{{ $totalReg }} / {{ $maxCapacity }}</span>
+                                    </div>
+                                    <div class="cap-track">
+                                        <div class="cap-fill" style="width: {{ min(100, $filledPercent) }}%;" ></div>
+                                    </div>
+                                    @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                        <button class="reg-btn">
+                                            <i class="fi fi-rr-check-circle"></i>
+                                            Register Now — {{ $eventDetails->admission_currency ?? ''}} 
+                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                        </button>
+                                        <div class="reg-note">You can cancel your registration any time before the event.</div>
+                                    @endif
                                 </div>
                             </div>
                             <!-- Event Details -->
@@ -873,90 +972,170 @@
                                 <div class="info-icon"><i class="fi fi-rr-calendar"></i></div>
                                 <div>
                                     <div class="info-key">Date</div>
-                                    <div class="info-val">Friday, 15 August 2025</div>
+                                    @php
+                                      $eventDate = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
+                                    @endphp
+                                    <div class="info-val">{{ $eventDate->format('l')}}, {{ $eventDate->format('d M Y')}}</div>
                                 </div>
                                 </div>
                                 <div class="info-row">
                                 <div class="info-icon"><i class="fi fi-rr-clock"></i></div>
                                 <div>
                                     <div class="info-key">Time</div>
-                                    <div class="info-val">09:00 AM – 05:00 PM IST</div>
+                                    <div class="info-val">{{ $startDateTime->format('g:i A') }} 
+                                        -
+                                        {{ $endDateTime->format('g:i A') }}  {{ $timeZone[$eventDetails->time_zone] }}</div>
                                 </div>
                                 </div>
                                 <div class="info-row">
-                                <div class="info-icon"><i class="fi fi-rr-globe"></i></div>
-                                <div>
-                                    <div class="info-key">Format</div>
-                                    <div class="info-val">Online</div>
+                                    <div class="info-icon"><i class="fi fi-rr-globe"></i></div>
+                                    <div>
+                                        <div class="info-key">Format</div>
+                                        <div class="info-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
+                                    </div>
                                 </div>
-                                </div>
-                                <div class="info-row">
-                                <div class="info-icon"><i class="fi fi-rr-link"></i></div>
-                                <div>
-                                    <div class="info-key">Session Link</div>
-                                    <div class="info-val link" onclick="alert('Opening…')">meet.example.com/ai-enterprise-25</div>
-                                </div>
-                                </div>
-                                <div class="info-row">
-                                <div class="info-icon"><i class="fi fi-rr-envelope"></i></div>
-                                <div>
-                                    <div class="info-key">Language</div>
-                                    <div class="info-val">English, Hindi</div>
-                                </div>
-                                </div>
-                                <div class="info-row">
-                                <div class="info-icon"><i class="fi fi-rr-user"></i></div>
-                                <div>
-                                    <div class="info-key">Audience</div>
-                                    <div class="info-val">Members · All Countries</div>
-                                </div>
-                                </div>
-                                <div class="info-row">
-                                <div class="info-icon"><i class="fi fi-rr-box-open"></i></div>
-                                <div>
-                                    <div class="info-key">Category</div>
-                                    <div class="info-val">Conference · Intermediate</div>
-                                </div>
-                                </div>
+                                @if($isOnline && $eventDetails->venue_session_link)
+                                    <div class="info-row">
+                                        <div class="info-icon"><i class="fi fi-rr-link"></i></div>
+                                        <div>
+                                            <div class="info-key">Session Link</div>
+                                            <div class="info-val link" onclick="alert('Opening…')">{{ $eventDetails->venue_session_link }}</div>
+                                        </div>
+                                    </div>
+                                @endif
+                                @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
+                                    <div class="info-row">
+                                        <div class="info-icon"><i class="fi fi-rr-envelope"></i></div>
+                                        <div>
+                                            <div class="info-key">Language</div>
+                                            <div class="info-val">{{ $eventDetails->languages->pluck('language')->implode(', ') }}</div>
+                                        </div>
+                                    </div>
+                                @endif
+                                @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
+                                    <div class="info-row">
+                                        <div class="info-icon"><i class="fi fi-rr-user"></i></div>
+                                        <div>
+                                            <div class="info-key">Audience</div>
+                                            <div class="info-val">
+                                                @php
+                                                $audienceList = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Candidate',
+                                                    4 => 'Post Doctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                            @endphp 
+                                            {{
+                                                $eventDetails->audiences
+                                                    ->pluck('audience')
+                                                    ->map(fn ($id) => $audienceList[$id] ?? '')
+                                                    ->implode(', ')
+                                            }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+                                @if($eventDetails->event_category || $eventDetails->level)
+                                    @php
+                                        $eventCategory = $eventDetails->event_category;
+                                       
+                                        $levelMaping =[
+                                            'beginner'=> 'Beginner',
+                                            'intermediate'=> 'Intermediate',
+                                            'advanced'=> 'Advanced',
+                                            'all_levels'=> 'All Levels'
+                                        ];
+
+                                        $levelString = $levelMaping[$eventDetails->level] ? $levelMaping[$eventDetails->level] : null;
+                                    @endphp
+                                    <div class="info-row">
+                                        <div class="info-icon"><i class="fi fi-rr-box-open"></i></div>
+                                        <div>
+                                            <div class="info-key">Category</div>
+                                            <div class="info-val">{{ $eventCategory ? $eventCategory : '' }}{{ ($eventCategory && $levelString) ? ' · ' : '' }} {{  $levelString }}</div>
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
                             <!-- Host -->
                             <div class="rc-card pb mb-3">
-                                <div class="sec-label">Hosted By</div>
-                                <div class="host-row">
-                                <div class="host-ava">AK</div>
-                                <div>
-                                    <div class="host-name">Dr. Ananya Krishnan</div>
-                                    <div class="host-role">Chief AI Officer · TechVision Global</div>
-                                </div>
-                                </div>
-                                <div class="row g-2">
-                                <div class="col-6">
-                                    <div class="cert-box">
-                                        <i class="fi fi-rr-diploma"></i>
-                                        <span class="cert-box-lbl">Completion</span>
-                                        <span class="cert-box-val">✓ Issued</span>
+                                @if($eventDetails->host_member_id || $eventDetails->host_company_id)
+                                    <div class="sec-label">Hosted By</div>
+                                    <div class="host-row">
+                                        <div class="host-ava">AK</div>
+                                        <div>
+                                            <div class="host-name">
+                                                @if($eventDetails->host_member_id)
+                                                    {{ optional($eventDetails->hostMember)->first_name }}
+                                                    {{ optional($eventDetails->hostMember)->last_name }}
+
+                                                @elseif($eventDetails->host_company_id)
+                                                    {{ optional($eventDetails->hostCompany)->name }} 
+                                                @endif
+                                            </div> 
+                                            {{-- <div class="host-name">Dr. Ananya Krishnan</div> --}}
+                                            {{-- <div class="host-role">Chief AI Officer · TechVision Global</div> --}}
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-6">
-                                    <div class="cert-box">
-                                        <i class="fi fi-rr-document"></i>
-                                        <span class="cert-box-lbl">Participation</span>
-                                        <span class="cert-box-val">✓ Issued</span>
+                                @endif
+                                @php
+                                    $isCompletion = $eventDetails->certificate_completion;
+                                    $isParticipation = $eventDetails->certificate_participation;
+                                @endphp
+
+                                @if(!is_null($isCompletion) || !is_null($isParticipation))
+                                    <div class="row g-2">
+
+                                        {{-- Completion --}}
+                                        @if(!is_null($isCompletion))
+                                            <div class="col-6">
+                                                <div class="cert-box">
+                                                    <i class="fi fi-rr-diploma"></i>
+                                                    <span class="cert-box-lbl">Completion</span>
+
+                                                    @if($isCompletion == 1)
+                                                        <span class="cert-box-val text-success">✓ Issued</span>
+                                                    @elseif($isCompletion == 0)
+                                                        <span class="cert-box-val text-danger">✗ Not Issued</span>
+                                                    @endif 
+                                                </div>
+                                            </div>
+                                        @endif
+
+                                        {{-- Participation --}}
+                                        @if(!is_null($isParticipation))
+                                            <div class="col-6">
+                                                <div class="cert-box">
+                                                    <i class="fi fi-rr-document"></i>
+                                                    <span class="cert-box-lbl">Participation</span>
+
+                                                    @if($isParticipation == 1)
+                                                        <span class="cert-box-val text-success">✓ Issued</span>
+                                                    @elseif($isParticipation == 0)
+                                                        <span class="cert-box-val text-danger">✗ Not Issued</span>
+                                                    @endif
+
+                                                </div>
+                                            </div>
+                                        @endif 
                                     </div>
-                                </div>
-                                </div>
+                                @endif
                             </div>
+                           
                             <!-- Tags -->
-                            <div class="rc-card pb">
-                                <div class="sec-label">Tags</div>
-                                <div class="pill-row">
-                                <span class="gen-badge">Artificial Intelligence</span>
-                                <span class="gen-badge">Enterprise</span>
-                                <span class="gen-badge">Strategy</span>
-                                <span class="gen-badge">Leadership</span>
-                                <span class="gen-badge">Digital Transformation</span>
+                            @if($eventDetails->tags && $eventDetails->tags != '')
+                                <div class="rc-card pb">
+                                    <div class="sec-label">Tags</div>
+                                    <div class="pill-row">
+                                        @foreach($eventDetails->tags as $tg)
+                                            <span class="gen-badge">{{ $tg->tag }}</span>
+                                        @endforeach 
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                         </div>
                     </div>
                     <!-- /sidebar col -->

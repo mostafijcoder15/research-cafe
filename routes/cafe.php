@@ -21,8 +21,12 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchCafeProfile'])
                 ->name('cafe-profile');
 
+        // Route::get('/dashboard',
+        //         [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
+        //         ->name('cafe-dashboard');
+
         Route::get('/dashboard',
-                [App\Http\Controllers\ResearchCafeController::class,'researchDashboard'])
+                [App\Http\Controllers\ResearchCafeController::class,'researchDashboardNew'])
                 ->name('cafe-dashboard');
 
         // Route::get('event-details',
@@ -96,6 +100,10 @@ Route::middleware(['cafe.auth'])->group(function () {
         Route::get('my-community-details',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
                 ->name('cafe-my-community-details'); 
+
+        Route::get('my-booking',
+                [App\Http\Controllers\ResearchCafeController::class,'researchMyBooking'])
+                ->name('cafe-my-booking'); 
 
         Route::get('header-resource-modal', 
                         [App\Http\Controllers\ResearchCafeController::class,'header_resource_modal'])

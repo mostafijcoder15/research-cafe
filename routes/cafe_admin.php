@@ -116,6 +116,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEventAdmin'])
                 ->name('admin.edit-event');
 
+        Route::get('event/edit-new/{id}',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEventAdminNew'])
+                ->name('admin.edit-event-new');
+
         Route::get('/search-member/{search_terms}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'searchMember']);
 
@@ -155,7 +159,7 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventDetailsAdmin'])
                 ->name('admin-cafe-manage-event-details');
 
-        Route::get('manage-event/details-new',
+        Route::get('manage-event/details-new/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventDetailsAdminNew'])
                 ->name('admin-cafe-manage-event-details-new');
 

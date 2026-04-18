@@ -1,0 +1,2377 @@
+@extends('research_cafe.layouts.master')
+@push('title') Dashboard @endpush
+@push('css')
+<style>
+/* ─── WELCOME HERO ─── */
+.welcome-hero {
+	border-radius: var(--radius);
+	margin-bottom: 24px;
+	position: relative;
+	overflow: hidden;
+	min-height: 224px;
+	border: none;s
+	box-shadow: none;
+	background: linear-gradient(135deg, #ffffff 0%, #f4f2fb 30%, #eaeaf9 60%, #e0dcf2 100%);
+}
+.welcome-hero::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 55% 85% at 5% 55%, rgba(91, 91, 214, 0.08) 0%, transparent 60%),
+		radial-gradient(ellipse 35% 55% at 100% 5%, rgba(192, 57, 43, 0.04) 0%, transparent 50%);
+	pointer-events: none;
+	z-index: 0;
+}
+.welcome-hero::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(circle, rgba(91, 91, 214, 0.15) 1px, transparent 1px);
+	background-size: 28px 28px;
+	-webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
+	mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
+	pointer-events: none;
+	z-index: 0;
+}
+.welcome-hero .hero-bottomline {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(to right,
+			rgba(91, 91, 214, 0.0) 0%,
+			rgba(91, 91, 214, 0.5) 20%,
+			rgba(91, 91, 214, 0.7) 55%,
+			rgba(91, 91, 214, 0.35) 82%,
+			rgba(91, 91, 214, 0.0) 100%);
+	z-index: 5;
+}
+.welcome-hero .hero-left {
+	padding: 36px 32px 36px 40px;
+	position: relative;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	height: 100%;
+}
+.welcome-hero .hero-left .greeting-block {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+.welcome-hero .hero-left .greeting-block .greeting-eyebrow {
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	color: var(--text-muted);
+	margin-bottom: 10px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.welcome-hero .hero-left .greeting-block .greeting-eyebrow span {
+	display: inline-block;
+	width: 18px;
+	height: 1.5px;
+	background: rgba(91, 91, 214, 0.4);
+	border-radius: 2px;
+}
+.welcome-hero .hero-left .greeting-block h1 {
+	font-size: 30px !important;
+	font-weight: 800;
+	color: var(--navy);
+	line-height: 1.16;
+	letter-spacing: -0.5px;
+	margin-bottom: 10px;
+	text-shadow: none;
+}
+.welcome-hero .hero-left .greeting-block h1 em {
+	font-style: normal;
+	color: var(--primary);
+}
+.welcome-hero .hero-left .greeting-block p {
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--text-muted);
+	line-height: 1.72;
+	max-width: 400px;
+}
+/* Hero membership card */
+.welcome-hero .membership-card {
+	position: relative;
+	z-index: 3;
+	margin: 0;
+	background: rgba(255, 255, 255, 0.75);
+	border-left: 1px solid rgba(91, 91, 214, 0.15);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	backdrop-filter: blur(16px);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	min-height: 224px;
+}
+.welcome-hero .membership-card .profile-rows {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	justify-content: center;
+}
+
+.flex-box {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	transition: background 0.15s;
+}
+.flex-box:last-child {
+	border-bottom: none;
+}
+.flex-box.big .avatar-box {
+	width: 44px;
+	height: 44px;
+	border-radius: 6px;
+	background: var(--primary-soft);
+	border: 1.5px solid rgba(91, 91, 214, 0.2);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 15px;
+	font-weight: 800;
+	color: var(--primary);
+	flex-shrink: 0;
+	letter-spacing: -0.5px;
+}
+.flex-box.big .avatar-box img {
+	border-radius: 6px;
+}
+.flex-box.big .flex-icon {
+	width: 44px;
+	height: 44px;
+	border-radius: 6px;
+	border: 1.5px solid rgba(91, 91, 214, 0.2);
+    line-height: 44px;
+}
+.flex-box.big .flex-icon .fi {
+	font-size: 16px;
+}
+.flex-box .flex-icon {
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+	border-radius: 8px;
+	background: var(--primary-soft);
+	line-height: 32px;
+    text-align: center;
+}
+.flex-box .flex-icon .fi {
+	font-size: 14px;
+	color: var(--primary);
+}
+.flex-box .flex-info {
+	flex: 1;
+	min-width: 0;
+}
+.flex-box .flex-info .flex-label {
+	font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.welcome-hero .membership-card .flex-box{
+    padding: 11px 20px;
+    border-bottom: 1px solid rgba(91, 91, 214, 0.08);
+}
+/* ─── QUICK ACCESS GRID ─── */
+.quick-grid .flex-box {
+	transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+.quick-grid .flex-box::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	border-radius: var(--radius) var(--radius) 0 0;
+}
+.quick-grid .flex-box:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 24px rgba(30, 27, 58, 0.09);
+}
+.quick-grid .flex-box .flex-icon {
+    align-self: start;
+    margin-top: 3px;
+}
+.quick-grid .flex-box .flex-info .bold-line {
+	font-size: 13.5px !important;
+}
+.quick-grid .flex-box.qc-indigo {
+	border: 1px solid rgba(91, 91, 214, 0.15);
+}
+.quick-grid .flex-box.qc-indigo::before {
+	background: linear-gradient(to right, transparent 0%, rgba(91, 91, 214, 0.3) 25%, rgba(91, 91, 214, 0.6) 50%, rgba(91, 91, 214, 0.3) 75%, transparent 100%);
+}
+.quick-grid .flex-box.qc-indigo .flex-info .bold-line {
+	color: var(--primary);
+}
+.quick-grid .flex-box.qc-indigo .flex-info .gen-badge {
+	background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(91, 91, 214, 0.25);
+}
+.quick-grid .flex-box.qc-teal {
+	border: 1px solid rgba(13, 148, 136, 0.15);
+}
+.quick-grid .flex-box.qc-teal::before {
+	background: linear-gradient(to right, transparent 0%, rgba(13, 148, 136, 0.3) 25%, rgba(13, 148, 136, 0.6) 50%, rgba(13, 148, 136, 0.3) 75%, transparent 100%);
+}
+.quick-grid .flex-box.qc-teal .flex-icon {
+    background: #e6f7f5;
+}
+.quick-grid .flex-box.qc-teal .flex-icon .fi {
+    color: #059669;
+}
+.quick-grid .flex-box.qc-teal .flex-info .bold-line {
+	color: #0d9488;
+}
+.quick-grid .flex-box.qc-teal .flex-info .gen-badge {
+	background: #e6f7f5;
+    color: #0d9488;
+    border: 1px solid rgba(13, 148, 136, 0.25);
+}
+.quick-grid .flex-box.qc-orange {
+	border: 1px solid rgba(232, 82, 26, 0.15);
+}
+.quick-grid .flex-box.qc-orange::before {
+	background: linear-gradient(to right, transparent 0%, rgba(232, 82, 26, 0.3) 25%, rgba(232, 82, 26, 0.6) 50%, rgba(232, 82, 26, 0.3) 75%, transparent 100%);
+}
+.quick-grid .flex-box.qc-orange .flex-icon {
+    background: #fff0eb;
+}
+.quick-grid .flex-box.qc-orange .flex-icon .fi {
+    color: #e8521a;
+}
+.quick-grid .flex-box.qc-orange .flex-info .bold-line {
+	color: #e8521a;
+}
+.quick-grid .flex-box.qc-orange .flex-info .gen-badge {
+	background: #fff0eb;
+    color: #e8521a;
+    border: 1px solid rgba(232, 82, 26, 0.25);
+}
+.quick-grid .flex-box.qc-amber {
+	border: 1px solid rgba(217, 119, 6, 0.15);
+}
+.quick-grid .flex-box.qc-amber::before {
+	background: linear-gradient(to right, transparent 0%, rgba(217, 119, 6, 0.3) 25%, rgba(217, 119, 6, 0.6) 50%, rgba(217, 119, 6, 0.3) 75%, transparent 100%);
+}
+.quick-grid .flex-box.qc-amber .flex-icon {
+    background: #fef9e7;
+}
+.quick-grid .flex-box.qc-amber .flex-icon .fi {
+    color: #d97706;
+}
+.quick-grid .flex-box.qc-amber .flex-info .bold-line {
+	color: #d97706;
+}
+.quick-grid .flex-box.qc-amber .flex-info .gen-badge {
+	background: #fef9e7;
+    color: #d97706;
+    border: 1px solid rgba(217, 119, 6, 0.25);
+}
+/* ─── FEATURED SECTION ─── */
+.featured-section {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius);
+	background: linear-gradient(145deg, #ffffff 0%, #f4f4fd 25%, #ebebfa 55%, #e4e4f7 100%);
+}
+.featured-section::before {
+	content: '';
+	position: absolute;
+	left: -120px;
+	bottom: -100px;
+	width: 600px;
+	height: 500px;
+	border-radius: 50%;
+	pointer-events: none;
+	z-index: 0;
+	background: radial-gradient(ellipse, rgba(68, 68, 170, 0.10) 0%, rgba(68, 68, 170, 0.04) 40%, transparent 70%);
+	filter: blur(48px);
+}
+.featured-section .featured-blob-purple {
+	display: block;
+	position: absolute;
+	top: -80px;
+	right: 20px;
+	width: 380px;
+	height: 380px;
+	border-radius: 50%;
+	pointer-events: none;
+	background: radial-gradient(circle, rgba(68, 68, 170, 0.08) 0%, rgba(68, 68, 170, 0.03) 50%, transparent 70%);
+	filter: blur(55px);
+	z-index: 0;
+}
+.featured-section .featured-blob-violet {
+	display: block;
+	position: absolute;
+	bottom: -60px;
+	right: -40px;
+	width: 280px;
+	height: 280px;
+	border-radius: 50%;
+	pointer-events: none;
+	background: radial-gradient(circle, rgba(68, 68, 170, 0.06) 0%, transparent 65%);
+	filter: blur(40px);
+	z-index: 0;
+}
+.featured-section .featured-bottomline {
+	position: relative;
+	z-index: 2;
+	height: 2px;
+	background: linear-gradient(to right,
+			transparent 0%, rgba(68, 68, 170, 0.3) 20%,
+			rgba(68, 68, 170, 0.55) 50%, rgba(68, 68, 170, 0.25) 78%, transparent 100%);
+}
+/* Feature header */
+.featured-section .feat-header {
+	position: relative;
+	z-index: 2;
+	padding: 16px 28px 12px;
+	border-bottom: 1px solid rgba(68, 68, 170, 0.14);
+}
+.featured-section .feat-header .feat-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 1.4px;
+	text-transform: uppercase;
+	background: linear-gradient(135deg, #2a2880 0%, #4444aa 100%);
+	color: #fff;
+	border: none;
+	padding: 5px 14px 5px 10px;
+	border-radius: 20px;
+	box-shadow: 0 2px 10px rgba(68, 68, 170, 0.25);
+}
+.featured-section .feat-header .feat-badge::before {
+	content: '';
+	display: block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #e8521a;
+	box-shadow: 0 0 0 2px rgba(232, 82, 26, 0.4);
+	flex-shrink: 0;
+}
+/* Feat body */
+.featured-section .feat-body {
+	position: relative;
+	z-index: 2;
+}
+.featured-section .feat-body .feat-col {
+	padding: 22px 24px;
+    border-right: 1px solid #ceceeb;
+}
+.featured-section .feat-body .feat-col:last-child {
+    border-right: none;
+}
+.featured-section .feat-body .feat-col-first {
+	padding-left: 28px;
+}
+.featured-section .feat-body .feat-col-last {
+	padding-right: 28px;
+}
+.featured-section .feat-body .feat-desc {
+	font-size: 13px;
+	font-weight: 500;
+	color: #3c3960;
+	line-height: 1.62;
+	margin-bottom: 18px;
+}
+.featured-section .feat-body .feat-info-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 6px;
+}
+.featured-section .feat-body .feat-info-table .flex-box .flex-info .flex-label {
+	font-weight: 600;
+}
+.featured-section .feat-body .feat-info-table tr {
+	border-bottom: 1px solid rgba(68, 68, 170, 0.10);
+}
+.featured-section .feat-body .feat-info-table tr:last-child {
+	border-bottom: none;
+}
+.featured-section .feat-body .feat-info-table td {
+	padding: 9px 0;
+	vertical-align: middle;
+}
+.featured-section .feat-body .flex-box .flex-icon{
+    border: 1px solid rgba(68, 68, 170, 0.15);
+}
+.featured-section .feat-body .part-label {
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1.2px;
+	color: var(--text-muted);
+	margin-bottom: 14px;
+}
+.featured-section .feat-body .event-details .flex-box{
+    margin-bottom: 6px;
+}
+.featured-section .feat-body .event-details .flex-box .flex-info{
+    align-self: flex-start;
+}
+.featured-section .feat-body .event-details .flex-box .flex-info .bold-line-sm{
+    font-size: 12px !important;
+    font-weight: 600;
+}
+.featured-section .feat-body .feat-col-last .flex-box .flex-info{
+    line-height: 1.25;
+}
+.featured-section .feat-body .inline-divider {
+    height: 1px;
+    background: rgba(123,110,200,0.12);
+    margin: 14px 0 12px;
+}
+.featured-section .feat-body .flex-box .flex-info .uni-name {
+	font-size: 12px;
+	font-weight: 600;
+	color: #4444aa;
+	margin-top: 1px;
+}
+/* Feat footer */
+.featured-section .feat-footer {
+	position: relative;
+	z-index: 2;
+	border-top: 1px solid rgba(68, 68, 170, 0.12);
+	padding: 14px 28px;
+	background: rgba(255, 255, 255, 0.70);
+	backdrop-filter: blur(12px);
+}
+.featured-section .feat-footer .gen-badge .fi{
+    font-size: 11px;
+    top: 1px;
+    position: relative;
+    margin-right: 6px;
+}
+/* ─── UPCOMING SECTION ─── */
+.upcoming-section .view-all {
+    font-size: 11px;
+    font-weight: 800;
+    color: #3d1f6e;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1px solid #d0ede8;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-left: auto;
+    margin-top: -10px;
+}
+.upcoming-section .view-all:hover {
+	background: #ede9f9;
+    border-color: rgba(123, 110, 200, 0.45);
+}
+.upcoming-section .view-all .fi {
+	font-size: 12px;
+    top: 2px;
+    position: relative;
+}
+.upcoming-section.event .view-all {
+	color: var(--primary);
+}
+.upcoming-section.event .view-all:hover {
+	background: var(--primary-soft);
+	border: 1px solid #c8c8f0;
+}
+.upcoming-section.workshop .view-all {
+	color: var(--success);
+}
+.upcoming-section.workshop .view-all:hover {
+	background: var(--success-soft);
+	border: 1px solid #a8ddd5;
+}
+.upcoming-section.course .view-all {
+	color: var(--accent-c);
+}
+.upcoming-section.course .view-all:hover {
+	background: var(--accent-soft);
+	border: 1px solid #f5b89a;
+}
+/* ─── CARDS ─── */
+.upcoming-section .card {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius);
+	border: none;
+	transition: transform 0.2s, box-shadow 0.2s;
+	display: flex;
+	flex-direction: column;
+	background:
+		radial-gradient(ellipse 55% 80% at -5% 40%, rgba(91, 91, 214, 0.13) 0%, transparent 55%),
+		radial-gradient(ellipse 50% 70% at 105% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 55%),
+		radial-gradient(ellipse 60% 50% at 50% 115%, rgba(91, 91, 214, 0.10) 0%, transparent 55%),
+		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
+}
+.upcoming-section .card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 32px rgba(91, 91, 214, 0.16);
+}
+.upcoming-section .card .card-thumb {
+	position: relative;
+	height: 120px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+.upcoming-section .card .card-thumb .thumb-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden; /* important for cropping like background */
+    position: relative;
+}
+.upcoming-section .card .card-thumb .thumb-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* this replaces background-size: cover */
+    object-position: center; /* same as background-position */
+    transition: transform 0.32s;
+}
+.upcoming-section .card:hover .thumb-bg {
+	transform: scale(1.04);
+}
+.upcoming-section .card .card-thumb .thumb-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(30, 27, 58, 0.28) 0%, transparent 40%, rgba(30, 27, 58, 0.38) 85%);
+}
+.upcoming-section .card .card-thumb .thumb-badges {
+	position: absolute;
+	top: 9px;
+	left: 9px;
+	right: 9px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge {
+	font-size: 14px;
+	font-weight: 800;
+	color: #fff;
+	background: rgba(30, 27, 58, 0.72);
+	padding: 5px 11px;
+	border-radius: 7px;
+	backdrop-filter: blur(10px);
+	line-height: 1.25;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
+	font-size: 10px;
+	font-weight: 600;
+	opacity: 0.82;
+	display: block;
+	margin-top: 1px;
+}
+.upcoming-section .card .card-thumb .thumb-badges .price {
+	font-size: 12px;
+	font-weight: 700;
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format {
+	position: absolute;
+    bottom: 9px;
+    left: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format .fi {
+	top: 1px;
+    font-size: 10px;
+    position: relative;
+}
+.upcoming-section .card .card-body {
+	padding: 12px 14px 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+}
+.upcoming-section .card .card-body .title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--navy);
+	line-height: 1.35;
+	margin-bottom: 10px;
+}
+.upcoming-section .card .card-body .icon-text {
+	flex-direction: column;
+    gap: 2px;
+}
+.upcoming-section .card .card-body .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 13px;
+    border-top: 1px solid rgba(91, 91, 214, 0.15);
+    margin-top: auto;
+    background: transparent;
+}
+.upcoming-section .card .card-body .card-footer .icon-text .item strong {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+}
+.upcoming-section .card .card-body .card-footer .speakers {
+	display: flex;
+	align-items: center;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker {
+	width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    line-height: 26px;
+    border: 1px solid var(--border) !important;
+    background: #fff;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker:not(:first-child) {
+	margin-left: -8px;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker img {
+	border-radius: 50%;
+}
+/* ─── Event ─── */
+.upcoming-section.event .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(91, 91, 214, 0.32);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.upcoming-section.event .card .card-thumb .thumb-badges .price {
+	background: var(--primary);
+}
+.upcoming-section.event .card .card-thumb .thumb-format {
+	background: var(--primary);
+}
+.upcoming-section.event .card .card-body .gen-badge.event {
+    background: var(--primary-soft);
+    color: var(--primary);
+    width: fit-content;
+}
+.upcoming-section.event .card .card-body .icon-text .fi {
+	color: var(--primary);
+}
+/* ─── Workshop ─── */
+.upcoming-section.workshop .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(2, 44, 34, 0.70);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.upcoming-section.workshop .card .card-thumb .thumb-badges .price {
+	background: var(--success);
+}
+.upcoming-section.workshop .card .card-thumb .thumb-format {
+	background: var(--success);
+}
+.upcoming-section.workshop .card .card-body .gen-badge.workshop {
+    background: var(--success-soft);
+    color: var(--success);
+    width: fit-content;
+}
+.upcoming-section.workshop .card .card-body .icon-text .fi {
+	color: var(--success);
+}
+/* ─── Course ─── */
+.upcoming-section.course .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(80, 20, 5, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.upcoming-section.course .card .card-thumb .thumb-badges .price {
+	background: var(--accent-c);
+}
+.upcoming-section.course .card .card-thumb .thumb-format {
+	background: var(--accent-c);
+}
+.upcoming-section.course .card .card-body .gen-badge.course {
+    background: var(--accent-soft);
+    color: var(--accent-c);
+    width: fit-content;
+}
+.upcoming-section.course .card .card-body .icon-text .fi {
+	color: var(--accent-c);
+}
+/* ─── STRIP ─── */
+.strip-area {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    min-height: 148px;
+    display: flex;
+    align-items: stretch;
+    background: #ffffff;
+    border: 1px solid var(--border);
+}
+.strip-area::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.strip-area .content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    min-width: 0;
+}
+.strip-area .content .top-row {
+    padding: 18px 24px 14px 28px;
+}
+.strip-area .content .top-row .left {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.strip-area .content .top-row .right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-top: 4px;
+    align-self: center;
+    margin-top: 0;
+}
+.strip-area .content .top-row .left .eyebrow {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.strip-area .content .top-row .left .eyebrow::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+}
+.strip-area .content .top-row .left .title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.strip-area .content .top-row .left p {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4a4770;
+    line-height: 1.55;
+    max-width: 430px;
+}
+.strip-area .content .top-row .gen-badge {
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+.strip-area .content .top-row .right .gen-badge {
+    background: rgba(255, 255, 255, 0.75) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border) !important;
+}
+.strip-area .content .divider-row {
+    padding: 7px 24px 12px;
+    position: relative;
+    z-index: 1;
+}
+.strip-area .content .divider-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 24px;
+    height: 1px;
+}
+
+/* ─── WORKSHOP STRIP ─── */
+.strip-area.workshop::after {
+    background:
+        repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(15, 118, 93, 0.055) 20px, rgba(15, 118, 93, 0.055) 22px),
+        repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(5, 150, 105, 0.04) 32px, rgba(5, 150, 105, 0.04) 34px);
+    mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+}
+.strip-area.workshop .blob-purple {
+    display: block;
+    position: absolute;
+    top: -70px;
+    right: 40px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(5, 150, 105, 0.16) 0%, transparent 65%);
+    filter: blur(44px);
+    z-index: 0;
+}
+.strip-area.workshop .blob-crimson {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -20px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.workshop .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(5, 150, 105, 0.18) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.workshop .content .top-row .left .eyebrow {
+    color: #059669;
+}
+.strip-area.workshop .content .top-row .left .eyebrow::before {
+    background: #059669;
+}
+.strip-area.workshop .content .top-row .right .gen-badge.left {
+    background: var(--success-soft) !important;
+    color: var(--success) !important;
+    border: 1px solid #a8ddd5 !important;
+}
+.strip-area.workshop .content .top-row .right .btn-rc-primary {
+    background: var(--success);
+}
+.strip-area.workshop .content .top-row .right .btn-rc-primary:hover {
+    background: var(--success-light);
+    box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
+}
+.strip-area.workshop .content .divider-row::before {
+    background: rgba(5, 150, 105, 0.22);
+}
+.strip-area.workshop .content .divider-row .reg-close .item {
+    color: var(--success);
+}
+.strip-area.workshop .content .divider-row .reg-close .item strong {
+    color: var(--success);
+}
+.strip-area.workshop .content .divider-row .speaker .item .fi {
+    color: var(--success);
+}
+.strip-area.workshop .content .divider-row .speaker .item strong {
+    color: var(--success);
+}
+/* ─── COURSE STRIP ─── */
+.strip-area.course::after {
+    background:
+        repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(232, 82, 26, 0.055) 20px, rgba(232, 82, 26, 0.055) 22px),
+        repeating-linear-gradient(42deg, transparent, transparent 34px, rgba(196, 62, 14, 0.035) 34px, rgba(196, 62, 14, 0.035) 36px);
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 100%);
+}
+.strip-area.course .blob-amber {
+    display: block;
+    position: absolute;
+    top: -70px;
+    right: 40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(232, 82, 26, 0.16) 0%, transparent 65%);
+    filter: blur(44px);
+    z-index: 0;
+}
+.strip-area.course .blob-gold {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -20px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 140, 90, 0.12) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.course .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(232, 82, 26, 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.course .content .top-row .left .eyebrow {
+    color: #e8521a;
+}
+.strip-area.course .content .top-row .left .eyebrow::before {
+    background: #e8521a;
+}
+.strip-area.course .content .top-row .right .gen-badge.left {
+    background: var(--accent-soft) !important;
+    color: var(--accent-c) !important;
+    border: 1px solid #f5b89a !important;
+}
+.strip-area.course .content .top-row .right .btn-rc-primary {
+    background: var(--accent-c);
+}
+.strip-area.course .content .top-row .right .btn-rc-primary:hover {
+    background: var(--accent-light);
+    box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
+}
+.strip-area.course .content .divider-row::before {
+    background: rgba(232,82,26,0.22);
+}
+.strip-area.course .content .divider-row .reg-close .item {
+    color: var(--accent-c);
+}
+.strip-area.course .content .divider-row .reg-close .item strong {
+    color: var(--accent-c);
+}
+.strip-area.course .content .divider-row .speaker .item .fi {
+    color: var(--accent-c);
+}
+.strip-area.course .content .divider-row .speaker .item strong {
+    color: var(--accent-c);
+}
+/* ─── Internship STRIP ─── */
+.strip-area.internship {
+    background: linear-gradient(135deg, #f8f8ff 0%, #f2f2fe 40%, #f5f5ff 70%, #f8f8ff 100%);
+}
+.strip-area.internship::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, rgba(91,91,214,0.35) 30%, rgba(192,57,43,0.25) 70%, transparent 100%);
+    z-index: 2;
+}
+.strip-area.internship::after {
+    background: repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(91, 91, 214, 0.05) 20px, rgba(91, 91, 214, 0.05) 22px), repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(70, 70, 190, 0.04) 32px, rgba(70, 70, 190, 0.04) 34px);
+    mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+}
+.strip-area.internship .blob-indigo {
+    display: block;
+    position: absolute;
+    top: -60px;
+    right: 60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(91, 91, 214, 0.1) 0%, transparent 65%);
+    filter: blur(48px);
+    z-index: 0;
+}
+.strip-area.internship .blob-crimson {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -10px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(192, 57, 43, 0.18) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.internship .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(91, 91, 214, 0.15) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.internship .content .top-row .left .eyebrow {
+    color: #5b5bd6;
+}
+.strip-area.internship .content .top-row .left .eyebrow::before {
+    background: #5b5bd6;
+}
+.strip-area.internship .content .top-row .gen-badge {
+    color: #4040a0;
+    background: rgba(91, 91, 214, 0.1);
+    border: 1px solid rgba(91, 91, 214, 0.22);
+}
+.strip-area.internship .content .top-row .right .btn-rc-primary {
+    background: var(--primary);
+}
+.strip-area.internship .content .top-row .right .btn-rc-primary:hover {
+    background: var(--primary-light);
+    box-shadow: 0 6px 20px rgba(124, 124, 231, 0.35);
+}
+/* ─── Freelance STRIP ─── */
+.strip-area.freelance {
+    background: linear-gradient(135deg, #f0faf5 0%, #e4f5ec 40%, #edf9f2 70%, #f0faf5 100%);
+}
+.strip-area.freelance::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent 0%, rgba(20, 140, 80, 0.4) 30%, rgba(192, 57, 43, 0.25) 70%, transparent 100%);
+    z-index: 2;
+}
+.strip-area.freelance::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(-48deg, transparent, transparent 20px, rgba(20, 140, 80, 0.06) 20px, rgba(20, 140, 80, 0.06) 22px), repeating-linear-gradient(42deg, transparent, transparent 32px, rgba(10, 110, 60, 0.04) 32px, rgba(10, 110, 60, 0.04) 34px);
+    mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 100%);
+}
+.strip-area.freelance .blob-main {
+    display: block;
+    position: absolute;
+    top: -60px;
+    right: 60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(20, 140, 80, 0.12) 0%, transparent 65%);
+    filter: blur(48px);
+    z-index: 0;
+}
+.strip-area.freelance .blob-accent {
+    display: block;
+    position: absolute;
+    bottom: -50px;
+    right: -10px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(192, 57, 43, 0.06) 0%, transparent 65%);
+    filter: blur(36px);
+    z-index: 0;
+}
+.strip-area.freelance .dot-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, rgba(20, 140, 80, 0.18) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 25%, transparent 65%);
+}
+.strip-area.freelance .content .top-row .left .eyebrow {
+    color: #0e6035;
+}
+.strip-area.freelance .content .top-row .left .eyebrow::before {
+    background: #0e6035;
+}
+.strip-area.freelance .content .top-row .gen-badge {
+    color: #0e5030;
+    background: rgba(20, 140, 80, 0.12);
+    border: 1px solid rgba(20, 140, 80, 0.25);
+}
+.strip-area.freelance .content .top-row .right .btn-rc-primary {
+    background: var(--success);
+}
+.strip-area.freelance .content .top-row .right .btn-rc-primary:hover {
+    background: var(--success-light);
+    box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
+}
+
+
+</style>
+@endpush
+@section('content')
+<div class="row">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- Welcome Hero -->
+                <div class="welcome-hero">
+                    <div class="hero-bottomline"></div>
+                    <div class="row g-0 align-items-stretch row-height-full">
+                        <div class="col-lg-8 col-md-7">
+                            <div class="hero-left">
+                                <div class="greeting-block">
+                                    <div class="greeting-eyebrow"><span></span>Member Dashboard</div>
+                                    <h1>Welcome back,<br><em>{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</em></h1>
+                                    <p>Pick up where you left off. Your courses, upcoming events, and the Research Café community are all here.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-5">
+                            <div class="membership-card">
+                                <div class="flex-box big">
+                                    <div class="avatar-box">
+                                        {{ strtoupper(substr($cafeUser->first_name, 0, 1)) }}
+                                        {{ strtoupper(substr($cafeUser->last_name, 0, 1)) }} 
+                                    </div>
+                                    <div class="flex-info">
+                                        <div class="bold-line mb-0">{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</div>
+                                        <div class="flex-label">You're our {{ ordinal($myMembershipPosition) }} member</div>
+                                    </div>
+                                </div>
+                                <div class="profile-rows">
+                                    <div class="flex-box">
+                                        <div class="flex-icon"><i class="fi fi-rr-calendar"></i></div>
+                                        <div class="flex-info">
+                                            <div class="flex-label">Member Since</div>
+                                            <div class="bold-line-sm">{{ $member_science }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-box">
+                                        <div class="flex-icon"><i class="fi fi-rr-graduation-cap"></i></div>
+                                        <div class="flex-info">
+                                            <div class="flex-label">Member Type</div>
+                                            @php
+                                                $levelMap = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Student',
+                                                    4 => 'Postdoctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                            @endphp
+                                            <div class="bold-line-sm">{{ $levelMap[$cafeUser->current_level]}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-box">
+                                        <div class="flex-icon"><i class="fi fi-rr-credit-card"></i></div>
+                                        <div class="flex-info">
+                                            <div class="flex-label">Membership Number</div>
+                                            <div class="bold-line-sm">{{$cafeUser->membership_number}}</div>
+                                        </div>
+                                    </div>
+                                    @php
+                                        $location = optional($cafeUser->presentLocation)->name;
+                                        $country = optional($cafeUser->country)->name;
+                                    @endphp
+                                    @if($location || $country)
+                                        <div class="flex-box">
+                                            <div class="flex-icon"><i class="fi fi-rr-marker"></i></div>
+                                            <div class="flex-info"> 
+                                                <div class="flex-label">Your Current Location</div>
+                                                <div class="bold-line-sm"> 
+                                                    {{ $location }}{{ ($location && $country) ? ', ' : '' }}{{ $country }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quick Access -->
+                <div class="sec-label">Quick Access</div>
+                <div class="quick-grid mb-4">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="flex-box rc-card qc-indigo">
+                                <div class="flex-icon">
+                                    <i class="fi fi-rr-interrogation"></i>
+                                </div>
+                                <div class="flex-info">
+                                    <div class="flex-label">Got a Research Question?</div>
+                                    <div class="bold-line">Ask the Community</div>
+                                    <span class="gen-badge mt-2">Coming Soon</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="flex-box rc-card qc-teal">
+                                <div class="flex-icon">
+                                    <i class="fi fi-rr-headset"></i>
+                                </div>
+                                <div class="flex-info">
+                                    <div class="flex-label">Need professional support?</div>
+                                    <div class="bold-line">Book a Service</div>
+                                    <span class="gen-badge mt-2">Coming Soon</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="flex-box rc-card qc-orange">
+                                <div class="flex-icon">
+                                    <i class="fi fi-rr-users"></i>
+                                </div>
+                                <div class="flex-info">
+                                    <div class="flex-label">Need guidance from faculty?</div>
+                                    <div class="bold-line">Consult a Mentor</div>
+                                    <span class="gen-badge mt-2">Coming Soon</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="flex-box rc-card qc-amber">
+                                <div class="flex-icon">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <div class="flex-info">
+                                    <div class="flex-label">Get support from a PhD student</div>
+                                    <div class="bold-line">Consult a Peer</div>
+                                    <span class="gen-badge mt-2">Coming Soon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Featured Event -->
+                @if($latestEvent && !empty($latestEvent))
+                    <div class="featured-section mb-4">
+                        <div class="featured-blob-purple"></div>
+                        <div class="featured-blob-violet"></div>
+                        <div class="featured-bottomline"></div>
+                        <!-- Featured header -->
+                        <div class="feat-header">
+                            <div class="row align-items-center g-2">
+                                <div class="col">
+                                    <div class="bold-line">
+                                        <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title" style="color: #272727;">{{ $latestEvent->title }}</a>
+                                    </div>
+                                </div>
+                                <div class="col-auto d-flex">
+                                    <span class="icon-text me-3">
+                                        <span class="item">
+                                            <i class="fi fi-rr-marker"></i>
+                                            {{ optional($latestEvent->venueCountry)->name }}
+                                        </span>
+                                    </span>
+                                    <span class="feat-badge">Featured Event</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 3-column body -->
+                        <div class="feat-body">
+                            <div class="row g-0">
+                                <!-- Col 1: Event info -->
+                                <div class="col-lg-6 feat-col feat-col-first">
+                                    <p class="feat-desc">{{ $latestEvent->summary }}</p>
+                                    <table class="feat-info-table">
+                                        <tr>
+                                            <td>
+                                                <div class="flex-box">
+                                                    <div class="flex-icon">
+                                                        <i class="fi fi-rr-calendar"></i>
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Date</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $eventStartDate = \Carbon\Carbon::parse($latestEvent->start_date);
+                                                    $eventEndDate = \Carbon\Carbon::parse($latestEvent->end_date);
+                                                @endphp
+                                                <span class="bold-line-sm">
+                                                    {{ $eventStartDate->format('d M Y') }}
+                                                </span>
+                                                <span class="gen-badge ms-2">{{ $eventStartDate->format('l') }}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="flex-box">
+                                                    <div class="flex-icon">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Time &amp; Duration</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="bold-line-sm">
+                                                    @php
+                                                        $tz = 'UTC';
+                                                        $now = \Carbon\Carbon::now($tz); 
+                                                        $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date . ' ' . $latestEvent->start_time, $tz);
+                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date . ' ' . $latestEvent->end_time, $tz);  
+                                                        $isEnded = $now->greaterThan($endDateTime); 
+                                                    @endphp  
+                                                    
+                                                    {{ $startDateTime->format('g:i A') }} 
+                                                    -
+                                                    {{ $endDateTime->format('g:i A') }}
+                                                    
+                                                </span>
+                                                @if($isEnded)
+                                                <span class="gen-badge red ms-2">
+                                                    Event ended
+                                                </span>
+                                                @else
+                                                    @php 
+                                                        $duration = $startDateTime->diff($endDateTime);
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                    @endphp
+
+                                                    @if($hours > 0 || $minutes > 0)
+                                                        <span class="gen-badge red ms-2">
+                                                            @if($hours > 0)
+                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
+                                                            @endif 
+                                                            @if($minutes > 0)  
+                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                            @endif
+                                                        </span>
+                                                    @endif
+                                                @endif
+                                                {{-- <span class="gen-badge red ms-2">193 hrs</span> --}} 
+                                            </td>
+                                        </tr>
+                                        @php
+                                            $isOnline = $latestEvent->session_format == 'online';
+                                            $isInPerson = $latestEvent->session_format == 'in_person';
+                                        @endphp
+                                        @if($isOnline || $isInPerson)
+                                            <tr>
+                                                <td>
+                                                    <div class="flex-box">
+                                                        <div class="flex-icon">
+                                                            @if($isOnline)
+                                                                <i class="fi fi-rr-video-camera-alt"></i> 
+                                                            @else
+                                                                <i class="fi fi-rr-marker"></i>
+                                                            @endif
+                                                        </div>
+                                                        <div class="flex-info">
+                                                            <div class="flex-label">Event Format</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="bold-line-sm">{{ $isOnline ? 'Online' : 'In Person' }} </span></td>
+                                            </tr>
+                                        @endif
+                                        @if($latestEvent->venue_name || $latestEvent->venue_city || $latestEvent->venue_address)
+                                            <tr>
+                                                <td>
+                                                    <div class="flex-box">
+                                                        <div class="flex-icon">
+                                                            <i class="fi fi-rr-marker"></i>
+                                                        </div>
+                                                        <div class="flex-info">
+                                                            <div class="flex-label">Venue</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    @if($latestEvent->venue_name)
+                                                        <span class="bold-line-sm">{{ $latestEvent->venue_name }}</span> 
+                                                        @if($latestEvent->venue_city || $latestEvent->venue_address)
+                                                            <br>
+                                                        @endif
+                                                    @endif
+                                                    @php 
+                                                        $addressParts = array_filter([$latestEvent->venue_city, $latestEvent->venue_address]);
+                                                        $addressString = implode(', ', $addressParts);
+                                                    @endphp
+
+                                                    @if($addressString)
+                                                        <span class="light-text">{{ $addressString }}</span>
+                                                    @endif 
+                                                </td>
+                                            </tr>
+                                        @endif
+                                        @if(!empty($latestEvent->registration_deadline))
+                                            @php   
+                                                $deadlineStr = $latestEvent->registration_deadline . ' ' . ($latestEvent->registration_deadline_time ?? '00:00');
+                                                $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC'); 
+                                            @endphp
+                                            <tr>
+                                                <td>
+                                                    <div class="flex-box">
+                                                        <div class="flex-icon">
+                                                            <i class="fi fi-rr-clock"></i>
+                                                        </div>
+                                                        <div class="flex-info">
+                                                            <div class="flex-label">Reg. Closes</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="bold-line-sm">{{ $deadlineDate->format('d M Y, g:i A') }}</span>
+                                                </td>
+                                            </tr> 
+                                        @endif 
+                                    </table>
+                                </div>
+                                <!-- Col 2: Event details -->
+                                <div class="col-lg-3 feat-col">
+                                    <div class="part-label">Event Details</div>
+                                    <div class="event-details">
+                                        @if($latestEvent->languages && $latestEvent->languages->isNotEmpty())
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-globe"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <span class="flex-label">Language: </span>
+                                                    <span class="bold-line-sm">{{ $latestEvent->languages->pluck('language')->implode(', ') ?? ''}}</span>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        @if($latestEvent->audiences && $latestEvent->audiences->isNotEmpty())
+                                        @php
+                                            $audienceList = [
+                                                1 => 'Student',
+                                                2 => 'PhD Applicant',
+                                                3 => 'PhD Candidate',
+                                                4 => 'Post Doctoral Researcher',
+                                                5 => 'Academic Faculty',
+                                                6 => 'Research Professional',
+                                            ];
+                                        @endphp
+                                        <div class="flex-box">
+                                            <div class="flex-icon">
+                                                <i class="fi fi-rr-user"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <span class="flex-label">Suitable for: </span>
+                                                <span class="bold-line-sm">
+                                                    {{
+                                                        $latestEvent->audiences
+                                                            ->pluck('audience')
+                                                            ->map(fn ($id) => $audienceList[$id] ?? '')
+                                                            ->implode(', ')
+                                                    }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        @endif
+                                        @if($latestEvent->level)
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-stats"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <span class="flex-label">Level: </span>
+                                                    <span class="bold-line-sm">
+                                                        @if($latestEvent->level == 'beginner')
+                                                            Beginner
+                                                        @elseif($latestEvent->level == 'intermediate')
+                                                            Intermediate
+                                                        @elseif($latestEvent->level == 'advanced')
+                                                            Advanced
+                                                        @elseif($latestEvent->level == 'all_levels')
+                                                            All Levels
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        @php
+                                            $isCompletion = $latestEvent->certificate_completion;
+                                            $isParticipation = $latestEvent->certificate_participation;
+                                        @endphp
+                                        @if($isCompletion == 1 || $isParticipation == 1)
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-diploma"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <span class="flex-label">Certificate: </span>
+                                                    @if($isCompletion == 1)
+                                                        <span class="bold-line-sm">Of Completion</span>
+                                                    @elseif($isParticipation == 1)
+                                                        <span class="bold-line-sm">Of Participation</span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    @if($latestEvent->admission_currency && $latestEvent->admission_amount)
+                                        <div class="inline-divider"></div>
+                                        <div class="flex-box mb-2">
+                                            <div class="flex-icon"><i class="fi fi-rr-ticket"></i></div>
+                                            <div class="flex-info">
+                                                <div class="flex-label">Admission Fees</div>
+                                                <div class="bold-line-sm">{{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}</div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if($latestEvent->host_member_id || $latestEvent->host_company_id)
+                                        <div class="flex-box">
+                                            <div class="flex-icon">
+                                                @if(!empty($latestEvent->host_member_id))
+                                                    <i class="fi fi-rr-user"></i>
+                                                @elseif(!empty($latestEvent->host_company_id)) 
+                                                    <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                                @endif
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="flex-label">Hosted By</div>
+                                                <div class="bold-line-sm">
+                                                    @if($latestEvent->host_member_id)
+                                                        {{ optional($latestEvent->hostMember)->first_name }}
+                                                        {{ optional($latestEvent->hostMember)->last_name }}
+
+                                                    @elseif($latestEvent->host_company_id)
+                                                        {{ optional($latestEvent->hostCompany)->name }} 
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+                                <!-- Col 3: Speakers -->
+                                @php
+                                    $hasSpeakersContent = $latestEvent->speakers && $latestEvent->speakers->isNotEmpty();
+                                @endphp
+                                @if($hasSpeakersContent)
+                                    <div class="col-lg-3 feat-col feat-col-last">
+                                        <div class="part-label">Speakers</div>
+                                        @foreach($latestEvent->speakers as $speaker)
+                                            <div class="flex-box big">
+                                                <div class="avatar-box">
+                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                                </div>
+                                                {{-- <div class="avatar-box">DN</div> --}}
+                                                <div class="flex-info">
+                                                    <div class="bold-line-sm">{{ $speaker->name }}</div>
+                                                    <div class="flex-label">{{ $speaker->designation }}</div>
+                                                    <div class="uni-name">{{ $speaker->university }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="inline-divider"></div>
+                                            {{-- <div class="flex-box big">
+                                                <div class="avatar-box">
+                                                    <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="bold-line-sm">Demo Teacher</div>
+                                                    <div class="flex-label">Sr. Lecturer</div>
+                                                    <div class="uni-name">Demo University</div>
+                                                </div>
+                                            </div> --}}
+                                        @endforeach 
+                                    </div> 
+                                @endif
+                            </div>
+                        </div>
+                        <!-- Footer bar -->
+                        <div class="feat-footer">
+                            <div class="row align-items-center g-2">
+                                <div class="col-auto">
+                                    @if(!empty($latestEvent->host_company_id) || !empty($latestEvent->host_member_id))
+                                        <div class="flex-box big">
+                                            <div class="flex-icon">
+                                                <i class="fi fi-rr-home"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="flex-label">Event By</div>
+                                                <div class="bold-line-sm">
+                                                    @if($latestEvent->host_member_id)
+                                                        {{ optional($latestEvent->hostMember)->first_name }}
+                                                        {{ optional($latestEvent->hostMember)->last_name }}
+
+                                                    @elseif($latestEvent->host_company_id)
+                                                        {{ optional($latestEvent->hostCompany)->name }} 
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+                                
+                                @php
+                                    $totalReg = $latestEvent->event_reg_members()->count(); 
+                                    $maxCapacity = $latestEvent->capacity ?? 0;
+
+                                    $remaining = max($maxCapacity - $totalReg, 0); // never negative
+                                    $isFull = $remaining === 0;
+                                @endphp
+                               
+                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                    <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
+                                        <i class="fi fi-rr-user"></i>
+                                        @if($isFull)
+                                            Full · Max {{ $maxCapacity }}
+                                        @else
+                                            Only {{ $remaining }} seats left · Max {{ $maxCapacity }}
+                                        @endif 
+                                    </span>
+                                    <span class="gen-badge">Live Q&amp;A</span>
+                                    <button class="btn-rc btn-rc-primary" {{ $isFull ? 'disabled' : '' }}>
+                                        {{ $isFull ? 'Sold Out' : 'Reserve a Seat' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="featured-bottomline"></div>
+                    </div>
+                @endif
+                <!-- Upcoming Events -->
+                @if($upcomingEvents->count() > 0)
+                <div class="upcoming-section event mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Upcoming Events</div>
+                        </div>
+                        @if($upcomingEvents->count() > 3)
+                            <div class="col-md-2">
+                                <a href="{{ url('/all-event') }}" class="view-all">
+                                    View All 
+                                    <i class="fi fi-rr-angle-small-right"></i>
+                                </a>
+                            </div>
+                        @endif
+                    </div>
+                    <div class="row g-3"> 
+                        <!-- Card 1 -->
+                        @forelse($upcomingEvents as $event)
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-thumb">
+                                        <div class="thumb-bg">
+                                            <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                        </div>
+                                        <div class="thumb-overlay"></div>
+                                        <div class="thumb-badges">
+                                            @php
+                                                $tz = 'UTC';
+                                                $now = \Carbon\Carbon::now($tz);  
+                                                $startDateTime = \Carbon\Carbon::parse($event->start_date . ' ' . $event->start_time, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date . ' ' . $event->end_time, $tz);  
+                                                $isEnded = $now->greaterThan($endDateTime);
+                                            @endphp
+                                            <div class="date-badge">
+                                                {{ $startDateTime->format('d M Y') }}
+                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
+                                            </div>
+                                            @if($event->admission_currency && $event->admission_amount)
+                                                <span class="gen-badge price">
+                                                    {{ $event->admission_currency }}
+                                                    {{ number_format($event->admission_amount) }}
+                                                </span>
+                                            @else
+                                                <span class="gen-badge price">Free</span>
+                                            @endif
+                                        </div>
+                                        @php
+                                            $isOnline = $event->session_format == 'online';
+                                            $isInPerson = $event->session_format == 'in_person';
+                                        @endphp
+                                        <div class="thumb-format">
+                                            @if($isOnline)
+                                                <i class="fi fi-rr-computer"></i>
+                                            @elseif($isInPerson)
+                                                <i class="fi fi-rr-marker"></i>
+                                            @endif
+                                            {{ $isOnline ? 'Online' : 'In Person' }}
+                                            @if($isInPerson)
+                                                · {{ $event->venue_city }}, {{ optional($event->venueCountry)->name }}
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="gen-badge event mb-2">Event</div>
+                                        <div class="title">
+                                            <a href="{{ url('/event/details/'. $event->id) }}" style="color: #272727;">{{ $event->title }}</a>
+                                        </div>
+                                        <div class="icon-text mb-2">
+                                            <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
+                                                 
+                                                @if($isEnded) 
+                                                    Event ended 
+                                                @else
+                                                    @php 
+                                                        $duration = $startDateTime->diff($endDateTime);
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                    @endphp
+
+                                                    @if($hours > 0 || $minutes > 0) 
+                                                        @if($hours > 0)
+                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}  
+                                                        @endif
+                                                        @if($minutes > 0)  
+                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                        @endif 
+                                                    @endif
+                                                @endif
+                                            </div>
+                                            @if(!empty($event->registration_deadline))
+                                                @php   
+                                                    $deadlineStr = $event->registration_deadline . ' ' . ($event->registration_deadline_time ?? '00:00');
+                                                    $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC'); 
+                                                @endphp
+                                                <div class="item">
+                                                    <i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 
+                                                    {{ $deadlineDate->format('d M Y')}}
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <div class="card-footer"> 
+                                            <div class="icon-text">
+                                                @if(!empty($event->host_company_id) || !empty($event->host_member_id))
+                                                    <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;
+                                                        <strong>
+                                                            {{-- {{ optional($event->added_by)->name}} --}}
+                                                            @if($event->host_member_id)
+                                                                {{ optional($event->hostMember)->first_name }}
+                                                                {{ optional($event->hostMember)->last_name }}
+
+                                                            @elseif($event->host_company_id)
+                                                                {{ optional($event->hostCompany)->name }} 
+                                                            @endif
+                                                        </strong>
+                                                    </div> 
+                                                @endif 
+                                            </div>
+                                            @if($event->speakers && count($event->speakers) > 0)
+                                                <div class="speakers">
+                                                    {{-- <div class="speaker">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                                    </div>
+                                                    <div class="speaker">
+                                                        <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                                    </div> --}}
+                                                    @foreach($event->speakers as $spk)
+                                                        @php
+                                                            $nameParts = explode(' ', trim($spk->name));
+                                                            $first = strtoupper(substr($nameParts[0], 0, 1));
+                                                            $last = count($nameParts) > 1 
+                                                                ? strtoupper(substr(end($nameParts), 0, 1)) 
+                                                                : '';
+                                                            $initials = $first . $last;
+                                                        @endphp
+                                                        <div class="speaker">
+                                                            <span class="speaker-initial" data-tooltip="{{ $spk->name }}">
+                                                                {{ $initials }}
+                                                            </span>
+                                                            {{-- <i class="fi fi-rr-user" data-tooltip="{{ $spk->name }}"></i> --}}
+                                                        </div>
+                                                    @endforeach
+                                                    {{-- <div class="speaker">
+                                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                                    </div> --}}
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                        <!-- Card 2 -->
+                        {{-- <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge event mb-2">Event</div>
+                                    <div class="title">Open Data & Reproducible Science Symposium</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> --}}
+                    </div>
+                </div>
+                @endif
+                <!-- Upcoming Workshop -->
+                <div class="upcoming-section workshop mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Research Skill Development — Workshops</div>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="#" class="view-all">
+                                View All 
+                                <i class="fi fi-rr-angle-small-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Workshop Strip -->
+                    <div class="strip-area workshop mb-4">
+                        <div class="blob-purple"></div>
+                        <div class="blob-crimson"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Featured Workshop</div>
+                                        <div class="title">2nd Event Sample — Collaborative Research Methods</div>
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-calendar"></i>18 Mar 2026</div>
+                                            <div class="item"><i class="fi fi-rr-clock"></i>10:00 – 11:00 AM</div>
+                                            <div class="item"><i class="fi fi-rr-user"></i>In Person</div>
+                                        </div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item"><i class="fi fi-rr-marker"></i>King's College London</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge left">Only 12 seats left</span>
+                                            <span class="gen-badge ms-2">Max 40</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Reserve a Seat — £ 50</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="divider-row">
+                                <div class="row align-items-center g-2">
+                                    <div class="col-auto">
+                                        <div class="icon-text reg-close">
+                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration Closes 18 Mar 2026, 10:00 AM</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="col d-flex justify-content-end">
+                                        <div class="icon-text speaker">
+                                            <div class="item">
+                                                <i class="fi fi-rr-user"></i>
+                                                <strong>Instructor</strong> · 
+                                                Demo Name · Lecturer · Demo University
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge workshop mb-2">Workshop</div>
+                                    <div class="title">Collaborative Research Methods Workshop</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 90 minutes</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 15 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge workshop mb-2">Workshop</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge workshop mb-2">Workshop</div>
+                                    <div class="title">Open Data & Reproducible Science Symposium</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Internship Strip -->
+                    <div class="strip-area internship mb-4">
+                        <div class="blob-indigo"></div>
+                        <div class="blob-crimson"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Research Internship</div>
+                                        <div class="title">3-Month Research Internship Programme</div>
+                                        <p class="mb-0">Hands-on research experience led by PhD mentors — exclusively for Research Café Members. Build your academic portfolio and professional network in a structured, certificate-bearing programme.</p>
+                                        <div class="d-flex">
+                                            <span class="gen-badge me-2">✓ 3-month programme</span>
+                                            <span class="gen-badge me-2">✓ PhD mentor-led</span>
+                                            <span class="gen-badge">✓ Certificate of completion</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge red">Members Only</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Coming Soon</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Upcoming Course -->
+                <div class="upcoming-section course mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Research Skill Development — Courses</div>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="#" class="view-all">
+                                View All 
+                                <i class="fi fi-rr-angle-small-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Course Strip -->
+                    <div class="strip-area course mb-4">
+                        <div class="blob-amber"></div>
+                        <div class="blob-gold"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Featured Course</div>
+                                        <div class="title">Advanced Doctoral Research — Methodology & Academic Impact</div>
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-calendar"></i>Starts 25 Mar 2026</div>
+                                            <div class="item"><i class="fi fi-rr-clock"></i>8 weeks · Self-paced</div>
+                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
+                                        </div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item"><i class="fi fi-rr-wifi"></i>Zoom + LMS</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge left">30 seats left</span>
+                                            <span class="gen-badge ms-2">Max 100</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Enroll Now — £ 120</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="divider-row">
+                                <div class="row align-items-center g-2">
+                                    <div class="col-auto">
+                                        <div class="icon-text reg-close">
+                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment Closes 22 Mar 2026, 11:59 PM</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="col d-flex justify-content-end">
+                                        <div class="icon-text speaker">
+                                            <div class="item">
+                                                <i class="fi fi-rr-user"></i>
+                                                <strong>Instructor</strong> · 
+                                                Demo Name · Professor · Demo University
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge course mb-2">Course</div>
+                                    <div class="title">Advanced Doctoral Research Methodology</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>8 weeks</strong> Enrolment Closes 22 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">£ 50</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge course mb-2">Course</div>
+                                    <div class="title">Academic Writing & Publication Strategies</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>6 weeks</strong> Enrolment Closes 28 Mar 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100">
+                                <div class="card-thumb">
+                                    <div class="thumb-bg">
+                                        <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                    </div>
+                                    <div class="thumb-overlay"></div>
+                                    <div class="thumb-badges">
+                                        <div class="date-badge">
+                                            18 Mar 2026
+                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                                        </div>
+                                        <span class="gen-badge price">Free</span>
+                                    </div>
+                                    <div class="thumb-format">
+                                        <i class="fi fi-rr-computer"></i> Online
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="gen-badge course mb-2">Course</div>
+                                    <div class="title">Introduction to Open Research & Data Management</div>
+                                    <div class="icon-text mb-2">
+                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>4 weeks</strong> Enrolment Closes 07 Apr 2026</div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="icon-text">
+                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
+                                        </div>
+                                        <div class="speakers">
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                            <div class="speaker">
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
+                                            </div>
+                                            <div class="speaker">
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Freelance Strip -->
+                    <div class="strip-area freelance">
+                        <div class="blob-indigo"></div>
+                        <div class="blob-crimson"></div>
+                        <div class="dot-grid"></div>
+                        <div class="content">
+                            <div class="top-row">
+                                <div class="row align-items-start g-3">
+                                    <div class="col left">
+                                        <div class="eyebrow">Research Freelance</div>
+                                        <div class="title">Earn from Your Expertise</div>
+                                        <p class="mb-0">We're launching freelance research assignments exclusively for Research Café Members — part-time and full-time opportunities available.</p>
+                                        <div class="d-flex">
+                                            <span class="gen-badge me-2">✓ Flexible remote work</span>
+                                            <span class="gen-badge me-2">✓ Competitive pay rates</span>
+                                            <span class="gen-badge">✓ PhD mentor collaboration</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto right">
+                                        <div class="d-flex">
+                                            <span class="gen-badge red">Members Only</span>
+                                        </div>
+                                        <button class="btn-rc btn-rc-primary">Coming Soon</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@endsection
+
+@push('js')
+<script>
+
+</script>
+@endpush

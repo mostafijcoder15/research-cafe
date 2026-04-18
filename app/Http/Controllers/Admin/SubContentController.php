@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
+use App\Models\Event;
+use App\Models\EventMembership;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -76,6 +78,150 @@ class SubContentController extends Controller
 
         }elseif($name=="member_courses_tab"){
 
+        }elseif($name=="manage_event_list"){
+
+            $adminUser = Auth::guard('admin')->user(); 
+
+            $timezone = local_tz($adminUser); // user timezone
+            $now = Carbon::now($timezone); 
+
+            $events = Event::with([
+                'languages', 
+                'tags',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])
+            ->where('status', 1)
+            ->where('create_type', Event::TYPE_EVENT)
+
+            ->when($req->filled('search_value'), function ($q) use ($req) {
+                $q->where('title', 'like', '%' . $req->search_value . '%');
+            })
+            
+            ->when($req->filter_status === 'publish', function ($q) {
+                $q->where('action_type', Event::ACTION_PUBLISH);
+            })
+            
+            ->when($req->filter_status === 'draft', function ($q) {
+                $q->where('action_type', Event::ACTION_DRAFT);
+            })
+            
+            ->when($req->filter_status === 'paid', function ($q) {
+                $q->where('admission_type', Event::ADMISSION_PAID);
+            })
+            
+            ->when($req->filter_status === 'free', function ($q) {
+                $q->where('admission_type', Event::ADMISSION_FREE);
+            })
+            
+            ->when($req->filter_status === 'in_person', function ($q) {
+                $q->where('session_format', Event::FORMAT_IN_PERSON);
+            })
+            
+            ->when($req->filter_status === 'online', function ($q) {
+                $q->where('session_format', Event::FORMAT_ONLINE);
+            })
+
+            ->orderByDesc('created_at')
+            ->paginate(50);
+
+            $events->getCollection()->transform(function ($event) {
+
+                $tz = $event->time_zone ?? 'UTC';
+
+                $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)
+                            ->setTimezone('UTC');
+
+                $end = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)
+                            ->setTimezone('UTC');
+
+                $now = Carbon::now('UTC');
+
+                $event->is_live = $now->between($start, $end);
+
+                return $event;
+            }); 
+
+
+            $page_sl = new PageSL($events);
+
+            $data = [
+                'events'  => $events,
+                'page_sl' => $page_sl,
+                'adminUser' => $adminUser,
+            ];
+        }elseif($name=="event_member_list"){ 
+
+            $data['eventMemberList'] = EventMembership::with('member')
+                ->where('event_id', $req->event_id)
+                // Filter by dropdown value
+                ->when($req->has('value') && $req->value, function ($query) use ($req) {
+                    $query->whereHas('member', function ($q) use ($req) {
+                        $q->where('current_level', $req->value);
+                    });
+                })
+                // Filter by search input
+                ->when($req->has('search') && $req->search, function ($query) use ($req) {
+                    $query->whereHas('member', function ($q) use ($req) {
+                        $q->where(function ($q2) use ($req) {
+                            $q2->where('first_name', 'like', '%' . $req->search . '%')
+                            ->orWhere('last_name', 'like', '%' . $req->search . '%')
+                            ->orWhere('email', 'like', '%' . $req->search . '%')
+                            ->orWhere('membership_number', 'like', '%' . $req->search . '%');
+                        });
+                    });
+                })
+                ->paginate(20);
+
+        }elseif($name=="content_review_publish_section"){
+
+            $editEvent = Event::with([
+                'languages',
+                'audiences',
+                'audienceCountry',
+                'tags',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])->findOrFail($req->event_id); 
+ 
+
+            $completion = [ 
+                'title_summary'      => !empty($editEvent->title) && !empty($editEvent->summary),
+                'description'        => !empty($editEvent->description),
+                'date_time'          => !empty($editEvent->start_date) && !empty($editEvent->end_date),
+                'session_format'     => !empty($editEvent->session_format),
+                'host_info'          => !empty($editEvent->host_member_id) || !empty($editEvent->host_company_id),
+                'audience_access'    => !empty($editEvent->audience) || !empty($editEvent->audience_country),
+                'learning_outcomes'  => $editEvent->learnings()->count() > 0,
+                'speakers'           => $editEvent->speakers()->count() > 0,
+                'banner'             => !empty($editEvent->banner),
+                'session_breakdown'  => $editEvent->sessions()->count() > 0,  
+                'event_tags'               => $editEvent->tags()->count() > 0, 
+            ]; 
+
+            // count completed
+            $total = count($completion);
+            $completed = collect($completion)->filter()->count();
+            $percentage = round(($completed / $total) * 100);  
+        
+
+            $data = [
+                'editEvent' => $editEvent,  
+                'total'    => $total,
+                'completed' => $completed,
+                'percentage'=> $percentage, 
+                'completion'=> $completion, 
+            ];
         }
 
 		else $name='default';

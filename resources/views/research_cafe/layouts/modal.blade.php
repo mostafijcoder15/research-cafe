@@ -1,66 +1,163 @@
 <style>
-  .modal-header{
-    color: #fff;
-    background: #141639;
+  /* .modal{
+      height: calc(100% - 78px);
+  } */
+  .modal.show .modal-dialog {
+      max-width: 540px;
   }
-  .modal-title{
-    font-weight: 400;
-    font-size: 1.1rem !important;
-    letter-spacing: 0.016rem;
-  }
-  .modal-body{
-    background: #afaad678;
-  }
-  .modal-header .btn-close {
-    margin: -.5rem 0rem -.5rem auto;
-    background: #afaad652;
-    color: #f5650c;
-    opacity: 1;
-  }
-  .modal-body .radius_tbl_box .line_tbl thead tr th{
-    padding: 0.5rem 0.5rem 0.25rem !important;
-  }
-
-  .modal-content{
-    background-color: #e5e4f291;
-    border-radius: 1rem;
+  .modal-content {
+      background-color: transparent;
+      border-radius: 12px;
   }
   .modal-header {
-    color: #372580;
-    background: #fff;
-    border-top-left-radius: 1rem;
-    border-top-right-radius: 1rem;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      display: block;
+      background: linear-gradient(90deg, #1e1b3a 0%, #2d2a60 50%, #3a3580 100%);
+      padding: 20px 24px 18px;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
   }
-  .modal-body{
-    background: transparent;
+  .modal-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(91,91,214,0.28) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(ellipse 80% 100% at 50% 50%, black 30%, transparent 100%);
+      pointer-events: none;
+  }
+  .modal-eye_brow {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: rgba(255, 255, 255, .55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+  }
+  .modal-eye_brow::before {
+      content: '';
+      width: 16px;
+      height: 1.5px;
+      background: var(--accent);
+      display: block;
+  }
+  .modal-title{
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+      max-width: 380px;
   }
   .modal-header .btn-close {
-    border-radius: 50%;
-    color: #50519e;
+      border-radius: 50%;
+      color: #50519e;
+      z-index: 1;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: rgba(255, 255, 255, .75);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s, color .15s;
+      margin-top: 2px;
+      padding: 0;
+      margin: 0;
+      color: #fff;
   }
-  .modal_back_box {
-    background: #fff;
-    padding: 16px;
-    border-radius: 1rem;
+  .modal-header .btn-close .fi {
+      font-size: 10px;
   }
-  .modal{
-    height: calc(100% - 78px);
+  .modal-body{
+    background: #ffffff;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    padding: 0;
   }
-  /* .modal.modal-static .modal-dialog {
-    transform: scale(1.02); 
-  } */
+
+  .modal-body .body-inner{
+      padding: 16px 24px 20px;
+  }
+  .modal-footer-rc {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+  }
+  .modal-footer-rc .modal-footer-actions {
+      display: flex;
+      gap: 8px;
+  }
+  .modal-footer-rc .btn-modal-rc {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: #1e1b3a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 20px;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: background .15s;
+  }
+  .modal-footer-rc .btn-modal-rc:hover {
+      background: #2d2a52;
+  }
+  .modal-footer-rc .btn-rc-light .fi {
+      top: 1.5px;
+      position: relative;
+      margin-right: 6px;
+      font-size: 12px;
+  }
+
+  .body-inner .text-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+  }
+  .body-inner .text-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.35;
+  }
 </style>
 
 <div class="modal fade" id="modal_page" aria-hidden="true" aria-labelledby="exampleModalLabel" tabindex="-1" data-bs-backdrop="static">
   <div class="modal-dialog modal-lg">
       <div class="modal-content">
           <div class="modal-header">
-              <h6 class="modal-title" id="exampleModalLabel"></h6>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-                <i class="fi fi-rr-cross"></i>
-              </button>
+            <div class="row">
+              <div class="col-md-11">
+                <div class="modal-eye_brow light_text"></div>
+                <h6 class="modal-title" id="exampleModalLabel"></h6>
+              </div>
+              <div class="col-md-1 text-end">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                  <i class="fi fi-rr-cross"></i>
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="modal-body"></div>
+          <div class="modal-body">
+            <div class="body-inner"></div>
+          </div>
       </div>
   </div>
 </div>
@@ -164,12 +261,15 @@ $(function(){
         });
 
         });
-    $(document).on('click', '.open_modal_page_center', function(){ 
+    $(document).on('click', '.open_modal_page', function(){ 
         let url=$(this).data('url');  
         let title=$(this).data('title'); 
         if(!title) title='Modal Form'; 
         $('.modal-title').html(title); 
         //$('#modal_page').modal({show:true});
+        let eye_brow = $(this).data('eye_brow'); 
+        if(!eye_brow) eye_brow = ''; 
+        $('.modal-eye_brow').html(eye_brow);
 
         let open_modal = new bootstrap.Modal('#modal_page', {
           keyboard: false

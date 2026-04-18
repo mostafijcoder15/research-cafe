@@ -777,7 +777,8 @@
                     @else --}}
                         <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                         <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
-                        <li class="has-submenu parent-menu-item">
+                        <li><a href="{{ url('/my-booking') }}" class="sub-menu-item">My Booking</a></li>
+                        {{-- <li class="has-submenu parent-menu-item">
                             <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
                             <ul class="submenu">
                                 <li>
@@ -829,7 +830,7 @@
                                     </a>
                                 </li>
                             </ul>
-                        </li>
+                        </li> --}}
                         <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Café Community</a></li>
                         {{-- <li><a href="javascript:void()" class="sub-menu-item modal_view" data-link="{{ url('header-resource-modal') }}">Resource</a></li> --}}
                         {{-- @php

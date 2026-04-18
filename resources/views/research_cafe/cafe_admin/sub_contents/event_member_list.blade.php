@@ -1,0 +1,157 @@
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Member</th>
+                <th>Country</th>
+                <th>Role</th>
+                <th>Payment</th>
+                <th>Attendance</th>
+                <th>Register Date</th>
+                <th class="text-center">Actions</th>
+            </tr>
+            </thead>
+            <tbody> 
+                @if($eventMemberList->count() > 0)
+                    @foreach($eventMemberList as $key => $eventMember)
+                        @php
+                            $member = $eventMember->member;
+                        @endphp
+                        @if($member)
+                            <tr>
+                                <td><span class="sl-num">{{ $key + 1 }}</span></td>
+                                <td>
+                                    <div class="d-flex gap-3">
+                                        @if(cn($member,'natinality'))
+                                            <div class="avatar">
+                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'country.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="">
+                                            </div>
+                                        @endif
+                                        <div class="d-flex flex-column gap-1">
+                                            <span class="theme-bold">{{ $member->first_name }} {{ $member->last_name }}</span>
+                                            <span class="member_ref">{{ $member->membership_number }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="uni-cell">
+                                        <div class="d-flex align-items-center gap-2 uni-country">
+                                            <div class="avatar"> 
+                                                <img src="{{ asset('assets/img/flags/4x3/tr.svg') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                <span class="light-text">Turkey</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                     @php
+                                        $levelMap = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant', 
+                                            4 => 'Postdoctoral Researcher',
+                                            5 => 'Academic Faculty', 
+                                        ];
+                                        $classMap = [
+                                            1 => 'role-student',
+                                            2 => 'role-phd-applicant', 
+                                            4 => 'role-postdoc',
+                                            5 => 'role-faculty', 
+                                        ];
+                                    @endphp
+                                    @if($member->current_level && isset($levelMap[$member->current_level]))
+                                        <div class="gen-badge {{ $classMap[$member->current_level] }}">
+                                            {{ $levelMap[$member->current_level] }}
+                                        </div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($eventMember->inline_payment =='paid')
+                                    <div class="gen-badge green">Paid</div>
+                                    @elseif($eventMember->inline_payment =='waived')
+                                    <div class="gen-badge dark_blue">Waived</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    <div class="gen-badge green">Confirmed</div>
+                                </td>
+                                <td>
+                                    {{ !empty($eventMember->created_at) ? date('d M Y', strtotime($eventMember->created_at)) : '' }}
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-inline-flex gap-1">
+                                        <button class="act-btn danger delete_member" data-id="{{$eventMember->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif 
+                    @endforeach
+                @else
+                    <tr>
+                        <td colspan="8" class="text-center text-danger">No Member available</td>
+                    </tr>          
+                @endif 
+            </tbody>
+        </table>
+    </div>
+    <!-- PAGINATION -->
+    <div class="table-pagination d-flex align-items-center justify-content-between">
+        @if($eventMemberList->count())
+            <span class="page-info">
+            Showing 
+            <strong>{{ $eventMemberList->firstItem() }}–{{ $eventMemberList->lastItem() }}</strong> 
+            of 
+            <strong>{{ $eventMemberList->total() }}</strong> members
+            </span>
+        @else
+            <span class="page-info">
+                Showing <strong>0</strong> members
+            </span>
+        @endif
+         
+        <div class="d-flex gap-1">
+            {{ $eventMemberList->appends(request()->all())->links() }}
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function(){
+
+        $('.page-link').on('click',function(ev) {
+            ev.preventDefault();
+            $('#event_member_list').load($(this).attr('href'));
+        });
+
+        $('.delete_member').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_event_membership']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+    });
+</script>

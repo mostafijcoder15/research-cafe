@@ -10,9 +10,12 @@ class EventSpeaker extends Model
     protected $fillable = [
         'event_id',
         'name',
+        'photo',
         'designation',
         'university',
-        'country_id'
+        'email',
+        'bio',
+        'social_link',
     ];
 
     public $timestamps = false;

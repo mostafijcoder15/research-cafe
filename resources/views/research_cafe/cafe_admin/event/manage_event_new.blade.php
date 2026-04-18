@@ -25,47 +25,6 @@
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.35; }
 }
-.hero .hero-stats {
-	display: flex;
-	gap: 12px;
-	flex-shrink: 0;
-}
-.hero .stat-card {
-	background: rgba(255, 255, 255, 0.78);
-	backdrop-filter: blur(10px);
-	border: 1px solid rgba(91, 91, 214, 0.15);
-	border-radius: 12px;
-	box-shadow: 0 2px 18px rgba(91, 91, 214, 0.08);
-	padding: 16px 20px;
-	min-width: 110px;
-	text-align: center;
-}
-.hero .stat-value {
-	font-size: 26px;
-	font-weight: 800;
-	color: #1e1b3a;
-	line-height: 1;
-}
-.hero .stat-value-warn {
-	color: #c97a10;
-}
-.hero .stat-label {
-	font-size: 10px;
-	font-weight: 700;
-	color: #6b689a;
-	text-transform: uppercase;
-	letter-spacing: 0.8px;
-	margin-top: 5px;
-}
-.hero .stat-delta {
-	font-size: 11px;
-	font-weight: 600;
-	color: #2e9e61;
-	margin-top: 3px;
-}
-.hero .stat-delta-warn {
-	color: #c97a10;
-}
 
 /* ── Filter Bar ── */
 .filter-bar {
@@ -100,14 +59,14 @@
     display: flex;
 }
 .filter-chip:hover {
-	border-color: var(--primary);
-	color: var(--primary);
-	background: var(--primary-soft);
+	color: #50519e;
+    border-color: #b2acc9;
+    background: #afaad659;
 }
 .filter-chip.active {
-	background: var(--primary);
-	color: #fff;
-	border-color: var(--primary);
+	border-color: #b2acc9;
+    background: #afaad659;
+    color: #50519e;
 }
 .filter-chip .fi{
     top: 1.5px;
@@ -116,10 +75,11 @@
     font-size: 12px;
 }
 .filter-count-badge {
-    background:rgba(255,255,255,0.3);
+    background:#fff;
     border-radius:10px;
     padding:0 6px;
     margin-left:4px;
+    color: #50519e;
 }
 .filter-divider {
 	width: 1px;
@@ -287,31 +247,41 @@
                                 <div class="sec-eyebrow">All Platform Events</div>
                                 <h1>Manage <em>Events</em></h1>
                                 <p class="hero-sub">Review registrations, update statuses, and oversee all active and draft events.</p>
+                                
                                 <div class="hero-badges">
-                                <span class="gen-badge green"><span class="pulse-dot"></span>3 Live Now</span>
-                                <span class="gen-badge dark-blue ms-1">89 Registrations Today</span>
-                                <span class="gen-badge orange ms-1">2 Awaiting Approval</span>
+                                    @if($liveEventCount > 0)
+                                        <span class="gen-badge green">
+                                            <span class="pulse-dot"></span>
+                                            {{ $liveEventCount }} Live Now ({{ $liveEventMemberCount }} joined)
+                                        </span>
+                                    @endif
+                                    @if($todayRegisteredMemberCount > 0)
+                                        <span class="gen-badge dark-blue ms-1">{{ $todayRegisteredMemberCount }} Registrations Today</span>
+                                    @endif
+                                    @if($draftEventCount > 0)
+                                        <span class="gen-badge orange ms-1">{{ $draftEventCount }} Awaiting Approval</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">3</div>
+                                        <div class="stat-value">{{$allEventCount}}</div>
                                         <div class="stat-label">Total Events</div>
-                                        <div class="stat-delta">↑ 1 this week</div>
+                                        <div class="stat-delta"> {{ $thisWeekEventCount }} this week</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">141</div>
+                                        <div class="stat-value">{{ $registeredMemberCount }}</div>
                                         <div class="stat-label">Registered</div>
-                                        <div class="stat-delta">↑ 12.3%</div>
+                                        <div class="stat-delta">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">2</div>
+                                        <div class="stat-value">{{$activeEventCount}}</div>
                                         <div class="stat-label">Active</div>
                                         <div class="stat-delta">Running</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">1</div>
+                                        <div class="stat-value stat-value-warn">{{$draftEventCount}}</div>
                                         <div class="stat-label">Draft</div>
                                         <div class="stat-delta">Needs publish</div>
                                     </div>
@@ -323,23 +293,28 @@
                 </div>
                 <!-- Events Table -->
                 <div class="sec-label">
-                    All Events
+                    <div class="col-md-10"> 
+                        All Events 
+                    </div>
+                    <div class="col-md-2">
+                        <a href="{{ route('admin.create-event-new') }}" type="button" class="btn gen_btn">Create New Event</a>
+                    </div> 
                 </div>
                 <!-- Filter Bar -->
                 <div class="filter-bar mb-4">
                     <span class="filter-label">Filter:</span>
-                    <button class="filter-chip active">All <span class="filter-count-badge">3</span></button>
-                    <button class="filter-chip active-green">Active <span class="filter-count-badge">2</span></button>
-                    <button class="filter-chip">Draft</button>
-                    <button class="filter-chip">Paid</button>
-                    <button class="filter-chip">Free</button>
+                    <button class="filter-chip active filter_section" data-status="all">All @if($allEventCount > 0)<span class="filter-count-badge">{{$allEventCount}}</span> @endif</button>
+                    <button class="filter-chip active-green filter_section" data-status="publish">Active @if($activeEventCount > 0)<span class="filter-count-badge">{{$activeEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="draft">Draft @if($draftEventCount > 0)<span class="filter-count-badge">{{$draftEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="paid">Paid @if($paidEventCount > 0)<span class="filter-count-badge filter_section">{{$paidEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="free">Free @if($freeEventCount > 0)<span class="filter-count-badge">{{$freeEventCount}}</span> @endif</button>
                     <div class="filter-divider"></div>
-                    <button class="filter-chip"><i class="fi fi-rr-users d-flex fi-2"></i>In Person</button>
-                    <button class="filter-chip"><i class="fi fi-rr-computer d-flex fi-2"></i>Online</button>
+                    <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person @if($inPersonEventCount > 0)<span class="filter-count-badge">{{$inPersonEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="online"><i class="fi fi-rr-computer d-flex fi-2"></i>Online @if($onlineEventCount > 0)<span class="filter-count-badge">{{$onlineEventCount}}</span> @endif</button>
                     <div class="filter-divider"></div>
                     <div class="search-box ms-auto">
                         <i class="fi fi-rr-search d-flex"></i>
-                        <input type="text" placeholder="Search events…"/>
+                        <input type="text" class="search_section" placeholder="Search events…"/>
                     </div>
                 </div>
                 <div class="data-card">
@@ -347,201 +322,18 @@
                         <div class="card-header-title">
                             <i class="fi fi-rr-clock d-flex"></i>
                             Events List
-                            <span class="gen-badge">3 records</span>
+                            <span class="gen-badge">{{ $allEventCount }} events</span>
                         </div>
                         <div class="card-header-right">
                             <div class="type-tabs">
-                                <button class="type-tab active">All</button>
-                                <button class="type-tab">Active</button>
-                                <button class="type-tab">Draft</button>
+                                <button class="type-tab active filter_section" data-status="all">All</button>
+                                <button class="type-tab filter_section" data-status="publish">Active</button>
+                                <button class="type-tab filter_section" data-status="draft">Draft</button>
                             </div>
-                            <a class="card-header-link ms-3" href="#">Export CSV →</a>
+                            <a class="act-link ms-3" href="#">Export CSV →</a>
                         </div>
                     </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Event Title</th>
-                                        <th>Date / Time</th>
-                                        <th>Host</th>
-                                        <th>Admission</th>
-                                        <th>Registered</th>
-                                        <th class="text-center">Status</th>
-                                        <th class="text-center">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><span class="sl-num">01</span></td>
-                                        <td>
-                                            <span class="theme-bold">4th Event Sample</span>
-                                            <div class="icon-text">
-                                                <span class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    Dhaka, Bangladesh
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-users"></i>
-                                                    In Person
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            10 Mar 2026
-                                            <span class="light-text d-block">3:00 PM</span>
-                                        </td>
-                                        <td>
-                                            Dr. Tariq Hassan
-                                            <br>
-                                            <span class="gen-badge mt-1">Member</span>
-                                        </td>
-                                        <td>
-                                            <span class="gen-badge green mb-1">Paid</span>
-                                            <br>
-                                            <span class="admission-price">£ 35.00</span>
-                                        </td>
-                                        <td>
-                                            <div class="reg-bar">
-                                                <div class="reg-label">38 / 50</div>
-                                                <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
-                                                <span class="reg-pct-muted">76% full</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="gen-badge green">Active</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="View">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Edit">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </a>
-                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="sl-num">02</span></td>
-                                        <td>
-                                            <span class="theme-bold">Research Methods Symposium</span>
-                                            <div class="icon-text">
-                                                <span class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    London, UK
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-computer"></i>
-                                                    Online
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-pending"></i>
-                                                    3 hours
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            22 Mar 2026
-                                            <span class="light-text d-block">10:00 AM</span>
-                                        </td>
-                                        <td>
-                                            Student Research Community
-                                            <br>
-                                            <span class="gen-badge mt-1">Organisation</span>
-                                        </td>
-                                        <td>
-                                            <span class="gen-badge orange mb-1">Free</span>
-                                        </td>
-                                        <td>
-                                            <div class="reg-bar">
-                                                <div class="reg-label">89 / 100</div>
-                                                <div class="bar-track"><div class="bar-fill bar-fill-high" style="width:89%"></div></div>
-                                                <span class="reg-pct-muted">89% full</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="gen-badge green">Active</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="View">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Edit">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </a>
-                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="sl-num">03</span></td>
-                                        <td>
-                                            <span class="theme-bold">Annual Academic Conference</span>
-                                            <div class="icon-text">
-                                                <span class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    Edinburgh, UK
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-users"></i>
-                                                    In Person
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            05 Apr 2026
-                                            <span class="light-text d-block">9:00 AM</span>
-                                        </td>
-                                        <td>
-                                            Dr. Fiona Reid
-                                            <br>
-                                            <span class="gen-badge mt-1">Member</span>
-                                        </td>
-                                        <td>
-                                            <span class="gen-badge green mb-1">Paid</span>
-                                            <br>
-                                            <span class="admission-price">£ 120.00</span>
-                                        </td>
-                                        <td>
-                                            <div class="reg-bar">
-                                                <div class="reg-label">14 / 200</div>
-                                                <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
-                                                <span class="reg-pct-muted">7% full</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="gen-badge orange">Draft</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="View">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Edit">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </a>
-                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <!-- Pagination -->
-                            <div class="pagination-bar">
-                                <span class="pagination-info">Showing <strong>1–3</strong> of <strong>3</strong> events</span>
-                                <div class="pagination-controls">
-                                    <button class="page-btn" disabled><i class="fi fi-rr-angle-left d-flex fi-2"></i></button>
-                                    <button class="page-btn active">1</button>
-                                    <button class="page-btn" disabled><i class="fi fi-rr-angle-right d-flex fi-2"></i></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="manage_event_list"></div> 
                 </div>
             </div>
         </div>
@@ -551,6 +343,46 @@
  
 @push('js')
  <script>
+    $(function(){
+        fetch_sub_content(
+            '#manage_event_list',
+            "{!! route('admin.sub-content', ['name'=>'manage_event_list']) !!}"
+        );
+
+        $(".filter_section").on("click", function(){
+
+            var filter_status = $(this).attr("data-status");
+
+            var obj ={
+                'filter_status':filter_status, 
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_event_list']) }}?"+form_data;  
+
+            fetch_sub_content(
+                '#manage_event_list',url 
+            );
+        })
+
+        $(".search_section").on("keyup", function(){
+            var search_value = $(this).val();
+            var obj ={
+                'search_value':search_value, 
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_event_list']) }}?"+form_data;  
+
+            fetch_sub_content(
+                '#manage_event_list',url
+            );
+        });
+
+        
+    });
     // Filter chip toggle
     document.querySelectorAll('.filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {

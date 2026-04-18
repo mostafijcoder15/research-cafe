@@ -51,6 +51,10 @@ class ModalController extends Controller{
             
         }elseif($name=="event_create"){
             
+        }elseif($name=="cafe_booking_confirmation"){
+
+        }elseif($name=="cafe_booking_entry_pass"){
+
         }else $name='default';
 
 

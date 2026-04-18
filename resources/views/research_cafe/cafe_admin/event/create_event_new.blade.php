@@ -1615,6 +1615,72 @@ textarea {
         text-align: center;
     }
 
+
+    .select2-container--bootstrap-5 .select2-selection {
+        padding: .375rem .75rem;
+        min-height: calc(1.1em + .75rem + 2px);
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search .select2-search__field {
+        font-size: .8rem;
+        line-height: 16px;
+        padding: 0;
+    }
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+        border-color: #afaad6 !important;
+        box-shadow: none;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+        height: 0.5rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+        padding: .25em .5em;
+        font-size: .8rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+        width: .5rem;
+        height: .5rem;
+        margin-right: .35rem;
+        margin-top: .025rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+        padding: .3rem .75rem;
+        font-weight: 300;
+        line-height: 1.25;
+        font-size: .85rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+
+    #banner-zone {
+        position: relative;
+    }
+
+    #banner-remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: red;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        display: none;
+        z-index: 10;
+    }
+
+    #banner-remove:hover {
+        background: darkred;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1637,7 +1703,7 @@ textarea {
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">
-                                        <span class="stat-value">4</span>
+                                        <span class="stat-value">3</span>
                                         <span class="stat-label">Steps Total</span>
                                     </div>
                                     <div class="stat-item">
@@ -1710,13 +1776,16 @@ textarea {
                 </div>
                 <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}"  class="content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                    <input type="hidden" name="create_type" value="event" /> <!--1 = event-->
+                    <input type="hidden" name="create_type" value="event"/> 
+                    <input type="hidden" id="btn_action_type" name="action_type">
+                    <input type="hidden" id="current_step" name="current_step" value="1">
+                    <input type="hidden" name="content_id" id="content_id" value="">   
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
                     ══════════════════════════════════════ -->
                     <div id="page1" class="page active">
                         <div class="page-container">
-                            <div class="form-topbar">
+                            {{-- <div class="form-topbar">
                                 <div class="form-topbar-left">
                                     <div class="form-topbar-icon">
                                     <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
@@ -1728,10 +1797,10 @@ textarea {
                                 </div>
                                 <div class="step-trail">
                                     <div class="step-node done">
-                                    <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
+                                    <div class="step-bubble"><i class="fi fi-rr-cross d-flex"></i></div>
                                     <div class="step-node-label">
                                         <div class="step-node-name">Basic Info</div>
-                                        <div class="step-node-status">Completed</div>
+                                        <div class="step-node-status">In progress</div>
                                     </div>
                                     </div>
                                     <div class="step-node active">
@@ -1742,7 +1811,7 @@ textarea {
                                     </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <!-- Basic Info -->
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label">Basic Information</div>
@@ -1764,14 +1833,33 @@ textarea {
                                     <div class="col-md-6 d-flex flex-column">
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Event Banner</label>
-                                            <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
+                                            {{-- <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
                                                 <input type="file" name="banner" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
                                                     <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
                                                 </div>
-                                                <img id="banner-preview" class="upload-preview"/>
+                                                <img id="banner-preview" class="upload-preview" style="display:none;"/>
+                                                <button type="button" id="banner-remove" onclick="removeBanner(event)" style="display:none;">
+                                                    ✕
+                                                </button>
+                                            </div> --}}
+                                           
+                                            <div class="upload-zone flex-grow-1" id="banner-zone">
+    
+                                                <input type="file" name="banner" id="banner-input"
+                                                    accept="image/*" style="display:none;" />
+
+                                                <div id="banner-placeholder">
+                                                    <i class="fi fi-rr-picture d-flex"></i>
+                                                    <div class="upload-title">Upload Banner Image</div>
+                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                </div>
+
+                                                <img id="banner-preview" class="upload-preview" style="display:none;" />
+
+                                                <button type="button" id="banner-remove">✕</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1957,7 +2045,7 @@ textarea {
                                 <div class="row g-3">
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Level</label>
-                                        <select class="form-control">
+                                        <select class="form-control" name="level">
                                             <option selected disabled>Select one</option>
                                             <option value="beginner">Beginner</option>
                                             <option value="intermediate">Intermediate</option>
@@ -1967,25 +2055,22 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control">
-                                            <option selected disabled>Select audience</option>
-                                            <option value="Members Only">Members Only</option>
-                                            <option value="Public">Public</option>
-                                            <option value="Invitees">Invitees</option>
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple"> 
+                                            <option value="1">Student</option>
+                                            <option value="2">PhD Applicant</option>
+                                            <option value="3">PhD Candidate</option>
+                                            <option value="4">Post Doctoral Researcher</option>
+                                            <option value="5">Academic Faculty</option>
+                                            <option value="6">Research Professional</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
-                                        <select class="form-control">
-                                            <option selected disabled>All Countries</option>
-                                            <option value="1">Bangladesh</option>
-                                            <option value="2">United Kingdom</option>
-                                            <option value="3">Finland</option>
-                                            <option value="4">Spain</option>
-                                            <option value="5">Germany</option>
-                                            <option value="6">Switzerland</option>
-                                            <option value="7">India</option>
-                                            <option value="8">United States</option>
+                                        <select class="form-control" name="audience_country">
+                                            <option selected disabled>All Countries</option> 
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -1994,7 +2079,8 @@ textarea {
                                         <label class="form-label">Language</label>
                                         <div class="tag-input-wrap" id="p1-lang">
                                             {{-- <div class="tag">English <span class="tag-x" onclick="this.closest('.tag').remove()">×</span></div> --}}
-                                            <input name="language" class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTag(event,'p1-lang')"/>
+                                            <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')"/>
+                                            <div id="language-hidden"></div>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
@@ -2091,7 +2177,7 @@ textarea {
                                 <div class="row g-3">
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Event Category</label>
-                                        <select class="form-control">
+                                        <select class="form-control" name="event_category">
                                             <option selected disabled>Select category</option>
                                             <option value="Event">Event</option>
                                             <option value="Conference">Conference</option>
@@ -2104,7 +2190,7 @@ textarea {
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Featured Event</label>
                                         <div class="check-group">
-                                            <label class="check-item"><input type="checkbox" name="featured_event"/><span class="check-box"></span> Yes — promote on homepage</label>
+                                            <label class="check-item"><input type="checkbox" name="featured_status"/><span class="check-box"></span> Yes — promote on homepage</label>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-12">
@@ -2118,12 +2204,12 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <button class="btn-rc btn-rc-cancel">Cancel</button>
-                                <button class="btn-rc btn-outline">Save as Draft</button>
-                                <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
+                                <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button>
+                                {{-- <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
                                     Continue to Speakers &amp; Content
                                     <i class="fi fi-rr-arrow-right d-flex"></i>
-                                </button>
+                                </button> --}}
                             </div>
                         </div>
                     </div>
@@ -2278,7 +2364,7 @@ textarea {
                             </div>
                             <div class="action-bar">
                                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                                <button class="btn-rc btn-outline">Save as Draft</button>
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
                                 <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(3)">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
                             </div>
                         </div>
@@ -2620,8 +2706,8 @@ textarea {
                                     <div class="review-action-bar">
                                         <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                                         <div class="d-flex gap-3">
-                                            <button class="btn-rc btn-outline">Save as Draft</button>
-                                            <button class="btn-rc btn-rc-primary" onclick="document.getElementById('pub-modal').classList.add('active')">
+                                            <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
+                                            <button class="btn-rc btn-rc-primary" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
                                             <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
                                             </button>
                                         </div>
@@ -2635,10 +2721,10 @@ textarea {
                                     <div class="publish-panel">
                                         <div class="publish-panel-title">Ready to go live?</div>
                                         <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
-                                        <button class="btn btn-white w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.add('active')">
+                                        <button class="btn btn-white w-100 justify-content-center" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
                                         <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
                                         </button>
-                                        <button class="btn-ghost-white w-100">Save as Draft</button>
+                                        <button class="btn-ghost-white w-100" name="action" value="draft">Save as Draft</button>
                                     </div>
                                     <!-- Completion -->
                                     <div class="sidebar-panel">
@@ -2746,31 +2832,28 @@ textarea {
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 
 <script>
+    $(document).ready(function () {
+        $('.select2-multiple').select2({
+            theme: 'bootstrap-5',
+            placeholder: "Select Audiance",
+            allowClear: true
+        });
+    });
     /* ─── Navigation ─── */
     function goToPage(n) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById('page' + n).classList.add('active');
+        $('#current_step').val(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (n === 3) animateRing();
     }
 
-    /* ─── Progress ring ─── */
-    function animateRing() {
-    const ring = document.getElementById('prog-ring');
-    if (!ring) return;
-    const c = 2 * Math.PI * 35;
-    ring.style.strokeDasharray  = c;
-    ring.style.strokeDashoffset = c;
-    requestAnimationFrame(() => {
-        ring.style.transition      = 'stroke-dashoffset 1.2s ease';
-        ring.style.strokeDashoffset = c * 0.10;
-    });
-    }
+     
 
     /* ─── Close modal on backdrop click ─── */
     document.addEventListener('click', e => {
-    const modal = document.getElementById('pub-modal');
-    if (modal && e.target === modal) modal.classList.remove('active');
+        const modal = document.getElementById('pub-modal');
+        if (modal && e.target === modal) modal.classList.remove('active');
     });
 
     /* ─── Breakdown duration banner ─── */
@@ -2865,31 +2948,92 @@ textarea {
     }
 
     /* ─── Banner preview ─── */
-    function previewBanner(input) {
-    if (!input.files?.[0]) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        document.getElementById('banner-placeholder').style.display = 'none';
-        const img = document.getElementById('banner-preview');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        const zone = document.getElementById('banner-zone');
-        zone.style.padding = '0';
-        zone.style.border  = 'none';
-    };
-    reader.readAsDataURL(input.files[0]);
-    }
+    // function previewBanner(input) {
+    //     if (!input.files?.[0]) return;
+    //     const reader = new FileReader();
+    //     reader.onload = e => {
+    //         document.getElementById('banner-placeholder').style.display = 'none';
+    //         const img = document.getElementById('banner-preview');
+    //         img.src = e.target.result;
+    //         img.style.display = 'block';
+    //         const zone = document.getElementById('banner-zone');
+    //         zone.style.padding = '0';
+    //         zone.style.border  = 'none';
+    //     };
+    //     reader.readAsDataURL(input.files[0]);
+    // }
+
+    // CLICK TO OPEN FILE
+        document.getElementById('banner-zone').addEventListener('click', function(e) {
+            if (e.target.closest('#banner-remove')) return;
+            document.getElementById('banner-input').click();
+        });
+
+        // FILE CHANGE → PREVIEW
+        document.getElementById('banner-input').addEventListener('change', function () {
+            previewBanner(this);
+        });
+
+        function previewBanner(input) {
+            const file = input.files?.[0];
+            if (!file) return;
+
+            const imgCheck = new Image();
+            const objectUrl = URL.createObjectURL(file);
+
+            imgCheck.onload = function () {
+                const width = imgCheck.width;
+                const height = imgCheck.height;
+
+                //  dimension check
+                if (width !== 1200 || height !== 630) {
+                    // alert(`Image must be 1200×630. Got ${width}×${height}`);
+                     pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`,'error');
+                    input.value = "";
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('banner-placeholder').style.display = 'none';
+
+                    const img = document.getElementById('banner-preview');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+
+                    document.getElementById('banner-remove').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            };
+
+            imgCheck.src = objectUrl;
+        }
+
+        // REMOVE BUTTON
+        document.getElementById('banner-remove').addEventListener('click', function(e) {
+            e.stopPropagation();
+
+            const input = document.getElementById('banner-input');
+            const img = document.getElementById('banner-preview');
+
+            input.value = "";
+            img.src = "";
+            img.style.display = "none";
+
+            document.getElementById('banner-placeholder').style.display = 'block';
+            this.style.display = 'none';
+        });
 
     /* ─── Summary word count ─── */
     function updateSummaryCount(el) {
-    const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
-    document.getElementById('summary-count').textContent = words + ' / 150 words';
+        const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
+        document.getElementById('summary-count').textContent = words + ' / 150 words';
     }
 
     /* ─── Accordion ─── */
     function toggleAcc(header) {
-    header.classList.toggle('open');
-    header.nextElementSibling.classList.toggle('open');
+        header.classList.toggle('open');
+        header.nextElementSibling.classList.toggle('open');
     }
 
     /* ─── Tag input ─── */
@@ -2906,6 +3050,52 @@ textarea {
     //     wrap.insertBefore(tag, input);
     //     input.value = '';
     // }
+
+    function addTagLanguage(e, wrapId) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            let input = e.target;
+            let value = input.value.trim();
+
+            if (value === '') return;
+
+            // Create tag
+            let tag = document.createElement('span');
+            tag.className = 'tag';
+
+            // Tag content + remove button
+            tag.innerHTML = value +
+                ' <span class="tag-x" onclick="removeTagLanguage(this)">×</span>';
+
+            document.getElementById(wrapId).insertBefore(tag, input);
+
+            // Hidden input
+            let hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'languages[]';
+            hidden.value = value;
+
+            // link hidden input with tag
+            tag.setAttribute('data-value', value);
+            tag.hiddenInput = hidden;
+
+            document.getElementById('language-hidden').appendChild(hidden);
+
+            input.value = '';
+        }
+    }
+
+    function removeTagLanguage(el) {
+        let tag = el.closest('.tag');
+
+        // remove hidden input also
+        if (tag.hiddenInput) {
+            tag.hiddenInput.remove();
+        }
+
+        tag.remove();
+    }
 
     function addTags(e, wrapId) {
         if (e.key === 'Enter') {
@@ -3255,12 +3445,22 @@ textarea {
             initTypeahead('member');
         });
 
+        
+        let contentId = null;
         $('.content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
-            ajax_form(self, function(self){
-               //window.location.reload();
-               //window.location.replace(res.data.redirect_url);
+            let action = document.activeElement.value; // clicked button 
+            console.log(action);
+            $('#btn_action_type').val(action); 
+            $('#current_step').val();
+            ajax_form(self, function(form, res){ 
+                contentId = res.content_id; 
+                console.log(contentId); 
+                $('#content_id').val(contentId);  
+                //$(".configure_btn").addClass('disable_btn');
+                const baseUrl = window.location.origin;
+                window.location.href = `${baseUrl}/cafe/admin/event/edit-new/${contentId}`;
             });
         });
 
