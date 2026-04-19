@@ -1588,7 +1588,11 @@
                                         @foreach($latestEvent->speakers as $speaker)
                                             <div class="flex-box big">
                                                 <div class="avatar-box">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                                    @if($speaker->photo)
+                                                        <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
+                                                    @else
+                                                        <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
+                                                    @endif  
                                                 </div>
                                                 {{-- <div class="avatar-box">DN</div> --}}
                                                 <div class="flex-info">
@@ -1792,20 +1796,24 @@
                                                         <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
                                                     </div> --}}
                                                     @foreach($event->speakers as $spk)
-                                                        @php
+                                                        @if(!empty($spk->photo))
+                                                            <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="{{ $spk->name }}">
+                                                        @else
+                                                           <i class="fi fi-rr-user" data-tooltip="{{ $spk->name }}"></i>
+                                                        @endif
+                                                        {{-- @php
                                                             $nameParts = explode(' ', trim($spk->name));
                                                             $first = strtoupper(substr($nameParts[0], 0, 1));
                                                             $last = count($nameParts) > 1 
                                                                 ? strtoupper(substr(end($nameParts), 0, 1)) 
                                                                 : '';
                                                             $initials = $first . $last;
-                                                        @endphp
-                                                        <div class="speaker">
+                                                        @endphp --}}
+                                                        {{-- <div class="speaker">
                                                             <span class="speaker-initial" data-tooltip="{{ $spk->name }}">
                                                                 {{ $initials }}
-                                                            </span>
-                                                            {{-- <i class="fi fi-rr-user" data-tooltip="{{ $spk->name }}"></i> --}}
-                                                        </div>
+                                                            </span> 
+                                                        </div> --}}
                                                     @endforeach
                                                     {{-- <div class="speaker">
                                                         <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">

@@ -881,7 +881,11 @@
                                 @foreach($eventDetails->speakers as $spk)
                                     <div class="spk-row">
                                         <div class="spk-ava">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                            @if($spk->photo)
+                                                <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
+                                            @else
+                                                <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
+                                            @endif 
                                         </div>
                                         <div>
                                             <div class="spk-name">{{ $spk->name}}</div>

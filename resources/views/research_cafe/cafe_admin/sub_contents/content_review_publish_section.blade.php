@@ -452,8 +452,11 @@
                     @foreach($editEvent->speakers as $spk)
                         <div class="review-speaker-row">
                             <div class="speaker-avatar-initials">
-                                <i class="fi fi-rr-user"></i>
-                                {{-- <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina"> --}}
+                                @if($spk->photo)
+                                    <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
+                                @else
+                                    <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
+                                @endif
                             </div>
                             <div>
                                 <div class="review-speaker-name">{{ $spk->name}}</div>
