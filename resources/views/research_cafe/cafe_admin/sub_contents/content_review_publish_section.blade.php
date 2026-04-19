@@ -73,8 +73,8 @@
                         class="img-fluid rounded"
                         alt="">
                     
-                        <i class="fi fi-rr-picture d-flex"></i>
-                        <span class="text-muted-sm">Event Banner</span> 
+                        {{-- <i class="fi fi-rr-picture d-flex"></i>
+                        <span class="text-muted-sm">Event Banner</span>  --}}
                     </div>
                 @endif
                 <div class="fw-bold fs-5 mb-2">{{ $editEvent->title }}</div>
@@ -232,10 +232,10 @@
                             <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i A') }}</div>
                         </div>
                     @endif
-                    @if(isset($editEvent->timezone) && $editEvent->timezone != '')
+                    @if(isset($editEvent->time_zone) && $editEvent->time_zone != '')
                         <div class="col-md-3">
                             <div class="review-meta-key">Timezone</div>
-                            <div class="review-meta-val-lg">{{ $editEvent->timezone }}</div>
+                            <div class="review-meta-val-lg">{{ $editEvent->time_zone }}</div>
                         </div>
                     @endif
                     @if($editEvent->languages && $editEvent->languages->count() > 0)

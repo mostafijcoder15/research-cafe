@@ -2144,7 +2144,7 @@ textarea {
                                             </label>
                                         </div>
                                     </div>
-                                    <div class="form-group col-md-4" id="p1-price" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}>
+                                    <div class="form-group col-md-4" id="p1-price" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}">
                                         <label class="form-label">Ticket Price <span class="req">*</span></label>
                                         <input type="number" name="admission_amount" value="{{ $admissionAmount }}" class="form-control" placeholder="0.00" min="0" step="0.01"/>
                                     </div>
@@ -2436,8 +2436,7 @@ textarea {
                     PAGE 3 — Review & Publish
                     ══════════════════════════════════════ -->
                     <div id="page3" class="page">
-                        <div id="review_publish"></div>
-                        {{-- @include('research_cafe.cafe_admin.event.partial.review_publish')  --}}
+                        <div id="review_publish"></div> 
                     </div>
                 </form>
                 <!-- Publish Modal -->
@@ -3019,50 +3018,7 @@ textarea {
     /* ─── Session breakdown ─── */
     let breakdownData = @json($sessionsBreakdownList); 
 
-    let bdCount = 0;
-
-    // function addBreakdownItem(session = '', hour = '', minute = '', description = '', id = '') {
-    //     bdCount++;
-    //     const div = document.createElement('div');
-    //     div.className = 'entry-card';
-        
-    //     div.innerHTML = `
-    //         <input type="hidden" name="session_id[]" value="${id}">
-    //         <div class="entry-card-header">
-    //             <span class="entry-card-title">Segment ${bdCount}</span>
-    //             <div class="entry-remove" onclick="this.closest('.entry-card').remove()">
-    //                 <i class="fi fi-rr-cross d-flex"></i>
-    //             </div>
-    //         </div>
-    //         <div class="row g-2 mb-3">
-    //             <div class="form-group col-md-6">
-    //                 <label class="form-label">Topic / Title</label>
-    //                 <input type="text" name="session_title[]" class="form-control" placeholder="e.g. Opening Keynote" value="${session}"/>
-    //             </div>
-    //             <div class="form-group col-md-3">
-    //                 <label class="form-label">Duration From</label>
-    //                 <div class="time-pair">
-    //                     <input type="number" name="from_hour[]" class="form-control" placeholder="HH" min="0" max="23" value="${hour}"/>
-    //                     <input type="number" name="from_time[]" class="form-control" placeholder="MM" min="0" max="59" value="${minute}"/>
-    //                 </div>
-    //             </div>
-    //             <div class="form-group col-md-3">
-    //                 <label class="form-label">Duration To</label>
-    //                 <div class="time-pair">
-    //                     <input type="number" name="to_hour[]" class="form-control" placeholder="HH" min="0" max="23" value="${hour}"/>
-    //                     <input type="number" name="to_time[]" class="form-control" placeholder="MM" min="0" max="59" value="${minute}"/>
-    //                 </div>
-    //             </div>
-    //         </div>
-    //         <div class="form-group col-md-12 field-group">
-    //             <label class="form-label">Description <span class="hint">Optional</span></label>
-    //             <textarea name="session_description[]" class="form-control" placeholder="Brief description of what happens in this segment…" rows="2">${description}</textarea>
-    //         </div>
-    //     `;
-
-    //     document.getElementById('breakdown-list').appendChild(div);
-    //     div.querySelector('input').focus();
-    // }
+    let bdCount = 0; 
 
     function addBreakdownItem(
         session = '',
@@ -3093,16 +3049,16 @@ textarea {
                 <div class="form-group col-md-3">
                     <label class="form-label">From</label>
                     <div class="time-pair">
-                        <input type="number" name="from_hour[]" class="form-control" value="${from_hour}" placeholder="HH" min="0" max="23"/>
-                        <input type="number" name="from_time[]" class="form-control" value="${from_minute}" placeholder="MM" min="0" max="59"/>
+                        <input type="number" name="from_hour[]" class="form-control" value="${from_hour !== '' ? from_hour : ''}" placeholder="HH" min="0" max="23"/>
+                        <input type="number" name="from_minute[]" class="form-control" value="${from_minute !== '' ? from_minute : ''}" placeholder="MM" min="0" max="59"/>
                     </div>
                 </div>
 
                 <div class="form-group col-md-3">
                     <label class="form-label">To</label>
                     <div class="time-pair">
-                        <input type="number" name="to_hour[]" class="form-control" value="${to_hour}" placeholder="HH" min="0" max="23"/>
-                        <input type="number" name="to_time[]" class="form-control" value="${to_minute}" placeholder="MM" min="0" max="59"/>
+                        <input type="number" name="to_hour[]" class="form-control" value="${to_hour !== '' ? to_hour : ''}" placeholder="HH" min="0" max="23"/>
+                        <input type="number" name="to_minute[]" class="form-control" value="${to_minute !== '' ? to_minute : ''}" placeholder="MM" min="0" max="59"/>
                     </div>
                 </div>
             </div>
@@ -3122,52 +3078,46 @@ textarea {
             breakdownData.forEach(function(item) {
 
                 let from_hour = '', from_minute = '';
-                let to_hour = '', to_minute = '';
+                let to_hour = '', to_minute = '';  
 
-                if(item.from_time) {
-                    const f = item.from_time.split(':');
-                    from_hour = f[0] || '';
-                    from_minute = f[1] || '';
+                //  start_time → From
+                if (item.start_time) {
+                    const f = item.start_time.split(':');
+
+                    from_hour = f[0] ?? '';
+                    from_minute = f[1] ?? '';
                 }
 
-                if(item.to_time) {
-                    const t = item.to_time.split(':');
-                    to_hour = t[0] || '';
-                    to_minute = t[1] || '';
+                //  end_time → To
+                if (item.end_time) {
+                    const t = item.end_time.split(':');
+
+                    to_hour = t[0] ?? '';
+                    to_minute = t[1] ?? '';
                 }
 
                 addBreakdownItem(
-                    item.session,
-                    from_hour, from_minute,
-                    to_hour, to_minute,
-                    item.description,
-                    item.id
+                    item.session ?? '',
+                    from_hour,
+                    from_minute,
+                    to_hour,
+                    to_minute,
+                    item.description ?? '',
+                    item.id ?? ''
                 );
-            });
+            }); 
+            // auto-open accordion 
 
-            // breakdownData.forEach(function(item) {
-            //     // split session_time "HH:MM:SS"
-            //     let hour = '';
-            //     let minute = '';
-            //     if(item.session_time) {
-            //         const parts = item.session_time.split(':');
-            //         hour = parts[0] || '';
-            //         minute = parts[1] || '';
-            //     }
-
-            //     addBreakdownItem(item.session, hour, minute, item.description, item.id);
-            // });
-
-            // auto-open accordion
             const accBody = bdList.closest('.acc-body');
-            accBody.classList.add('open');
-            const accHeader = accBody.previousElementSibling;
-            accHeader.classList.add('open');
-            // accHeader.querySelector('.acc-toggle i').classList.replace('fi-rr-plus', 'fi-rr-minus');
+            if (accBody) {
+                accBody.classList.add('open');
+                const accHeader = accBody.previousElementSibling;
+                if (accHeader) accHeader.classList.add('open');
+            }
 
         } else {
             addBreakdownItem(); // optional empty field
-        }
+        } 
 
     });
 

@@ -1557,6 +1557,131 @@ textarea {
     box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
 }
 
+
+/* ------------------------------------------------------------------------------
+  *
+  *  # Twiter Typeahead
+  *
+  *  Styles for typeahead.bundle.min.js - input suggestion engine
+  *
+  * ---------------------------------------------------------------------------- */
+    .twitter-typeahead {
+        width: 100%;
+    }
+    .tt-hint {
+        color: #999;
+    }
+    .tt-menu {
+        width: 100%;
+        margin-top: 0.125rem;
+        min-width: 11.25rem;
+        padding: 0.5rem 0;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        max-height: 350px;
+        overflow-y: auto;
+        border-radius: 0.1875rem;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+    .typeahead-scrollable .tt-menu {
+        max-height: 250px;
+    }
+    .tt-suggestion {
+        color: #333;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: all ease-in-out 0.15s;
+    }
+    @media screen and (prefers-reduced-motion: reduce) {
+        .tt-suggestion {
+        transition: none;
+        }
+    }
+    .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
+        color: #333;
+        background-color: #f5f5f5;
+    }
+    .tt-heading {
+        padding: 0.5rem 1rem;
+        display: block;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .tt-dataset-group:first-child .tt-heading:first-child {
+        margin-top: 0;
+    }
+    .typeahead-template .empty-message {
+        padding: 0.5rem 1rem;
+        text-align: center;
+    }
+
+
+    .select2-container--bootstrap-5 .select2-selection {
+        padding: .375rem .75rem;
+        min-height: calc(1.1em + .75rem + 2px);
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search .select2-search__field {
+        font-size: .8rem;
+        line-height: 16px;
+        padding: 0;
+    }
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+        border-color: #afaad6 !important;
+        box-shadow: none;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+        height: 0.5rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+        padding: .25em .5em;
+        font-size: .8rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+        width: .5rem;
+        height: .5rem;
+        margin-right: .35rem;
+        margin-top: .025rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+        padding: .3rem .75rem;
+        font-weight: 300;
+        line-height: 1.25;
+        font-size: .85rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+
+    #banner-zone {
+        position: relative;
+    }
+
+    #banner-remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: red;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        display: none;
+        z-index: 10;
+    }
+
+    #banner-remove:hover {
+        background: darkred;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1579,7 +1704,7 @@ textarea {
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">
-                                        <span class="stat-value">4</span>
+                                        <span class="stat-value">3</span>
                                         <span class="stat-label">Steps Total</span>
                                     </div>
                                     <div class="stat-item">
@@ -1650,1010 +1775,434 @@ textarea {
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-
-                <!-- ══════════════════════════════════════
-                PAGE 1 — Session Details
-                ══════════════════════════════════════ -->
-                <div id="page1" class="page active">
-                    <div class="page-container">
-                        <div class="form-topbar">
-                            <div class="form-topbar-left">
-                                <div class="form-topbar-icon">
-                                <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
-                                </div>
-                                <div>
-                                <div class="form-topbar-title">Create Workshop</div>
-                                <div class="form-topbar-sub">Step 2 of 4 — Session Details</div>
-                                </div>
-                            </div>
-                            <div class="step-trail">
-                                <div class="step-node done">
-                                <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Basic Info</div>
-                                    <div class="step-node-status">Completed</div>
-                                </div>
-                                </div>
-                                <div class="step-node active">
-                                <div class="step-bubble">2</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Session Details</div>
-                                    <div class="step-node-status">In progress</div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Basic Info -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Basic Information</div>
-                            <div class="row">
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label">Title <span class="req">*</span></label>
-                                    <input type="text" class="form-control" placeholder="Enter a clear, descriptive event title"/>
-                                </div>
-                            </div>
-                            <div class="row g-3">
-                                <div class="col-md-6 d-flex flex-column">
-                                    <div class="field-group flex-grow-1">
-                                        <label class="form-label">Summary <span class="req">*</span> <span class="hint">Words Limit: 0/150</span></label>
-                                        <textarea id="summary-input" class="form-control" placeholder="Brief overview of what attendees can expect…"
-                                            oninput="updateSummaryCount(this)" class="flex-grow-1" style="resize:none; min-height:140px;"></textarea>
-                                        <div class="field-footer"><span id="summary-count">0 / 150 words</span></div>
+                <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}"  class="content_form">
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                    <input type="hidden" name="create_type" value="workshop"/> 
+                    <input type="hidden" id="btn_action_type" name="action_type">
+                    <input type="hidden" id="current_step" name="current_step" value="1">
+                    <input type="hidden" name="content_id" id="content_id" value="">
+                    <!-- ══════════════════════════════════════
+                    PAGE 1 — Session Details
+                    ══════════════════════════════════════ -->
+                    <div id="page1" class="page active">
+                        <div class="page-container">
+                            {{-- <div class="form-topbar">
+                                <div class="form-topbar-left">
+                                    <div class="form-topbar-icon">
+                                    <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
+                                    </div>
+                                    <div>
+                                    <div class="form-topbar-title">Create Workshop</div>
+                                    <div class="form-topbar-sub">Step 2 of 4 — Session Details</div>
                                     </div>
                                 </div>
-                                <div class="col-md-6 d-flex flex-column">
-                                    <div class="field-group flex-grow-1">
-                                        <label class="form-label">Workshop Banner</label>
-                                        <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
-                                            <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
-                                            <div id="banner-placeholder">
-                                                <i class="fi fi-rr-picture d-flex"></i>
-                                                <div class="upload-title">Upload Banner Image</div>
-                                                <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                <div class="step-trail">
+                                    <div class="step-node done">
+                                    <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
+                                    <div class="step-node-label">
+                                        <div class="step-node-name">Basic Info</div>
+                                        <div class="step-node-status">Completed</div>
+                                    </div>
+                                    </div>
+                                    <div class="step-node active">
+                                    <div class="step-bubble">2</div>
+                                    <div class="step-node-label">
+                                        <div class="step-node-name">Session Details</div>
+                                        <div class="step-node-status">In progress</div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div> --}}
+                            <!-- Basic Info -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Basic Information</div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label">Title <span class="req">*</span></label>
+                                        <input type="text" name="title" class="form-control" placeholder="Enter a clear, descriptive event title"/>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6 d-flex flex-column">
+                                        <div class="field-group flex-grow-1">
+                                            <label class="form-label">Summary <span class="req">*</span> <span class="hint">Words Limit: 0/150</span></label>
+                                            <textarea name="summary" id="summary-input" class="form-control" placeholder="Brief overview of what attendees can expect…"
+                                                oninput="updateSummaryCount(this)" class="flex-grow-1" style="resize:none; min-height:140px;"></textarea>
+                                            <div class="field-footer"><span id="summary-count">0 / 150 words</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 d-flex flex-column">
+                                        <div class="field-group flex-grow-1">
+                                            <label class="form-label">Workshop Banner</label>
+                                            <div class="upload-zone flex-grow-1" id="banner-zone">
+                                                <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;"/>
+                                                <div id="banner-placeholder">
+                                                    <i class="fi fi-rr-picture d-flex"></i>
+                                                    <div class="upload-title">Upload Banner Image</div>
+                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                </div>
+                                                <img id="banner-preview" class="upload-preview" style="display:none;"/>
+                                                <button type="button" id="banner-remove">✕</button>
                                             </div>
-                                            <img id="banner-preview" class="upload-preview"/>
+
+                                            {{-- <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
+                                                <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
+                                                <div id="banner-placeholder">
+                                                    <i class="fi fi-rr-picture d-flex"></i>
+                                                    <div class="upload-title">Upload Banner Image</div>
+                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                </div>
+                                                <img id="banner-preview" class="upload-preview"/>
+                                            </div> --}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group">
+                                        <label class="form-label">Description <span class="req">*</span></label>
+                                        <textarea
+                                            class="form-control description"
+                                            name="description"
+                                            hidden
+                                        ></textarea>
+
+                                        <div class="editor" style="height:250px;">
+                                            <p>Add a Description ...</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-12 form-group">
-                                    <label class="form-label">Description <span class="req">*</span></label>
-                                    <textarea
-                                        class="form-control description"
-                                        name="description[]"
-                                        hidden
-                                    ></textarea>
-
-                                    <div class="editor" style="height:250px;">
-                                        <p>Add a Description ...</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Session Details -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Session Details</div>
-                            <div class="row">
-                                <div class="col-md-12 form-group mb-3">
-                                    <label class="form-label">Session Format <span class="req">*</span></label>
-                                    <div class="radio-group">
-                                        <label class="radio-card">
-                                            <input type="radio" name="fmt" value="online" checked onchange="toggleVenueFields(this.value)"/>
-                                            <div class="radio-dot"></div>
-                                            <i class="fi fi-rr-globe d-flex"></i> Online
-                                        </label>
-                                        <label class="radio-card">
-                                            <input type="radio" name="fmt" value="inperson" onchange="toggleVenueFields(this.value)"/>
-                                            <div class="radio-dot"></div>
-                                            <i class="fi fi-rr-marker d-flex"></i> In Person
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-md-12 form-group mb-3" id="session-link-field">
-                                    <label class="form-label">Session Link</label>
-                                    <input type="url" class="form-control" placeholder="https://meet.example.com/your-event-link"/>
-                                </div>
-                            </div>
-                            <!-- Session split: venue + dates -->
-                            <div class="session-split" id="session-split">
-                                <!-- Venue col (in-person only) -->
-                                <div id="venue-col" class="venue-col">
-                                    <div class="date-section-header text-accent">
-                                        <i class="fi fi-rr-marker d-flex"></i>
-                                        Venue Address
-                                    </div>
-                                    <div class="venue-inner">
-                                        <div class="row">
-                                            <div class="form-group col-12 mb-3">
-                                                <label class="form-label">Venue Name</label>
-                                                <input type="text" class="form-control" placeholder="e.g. Grand Hyatt Convention Centre"/>
-                                            </div>
-                                            <div class="form-group col-12 mb-3">
-                                                <label class="form-label">Street Address</label>
-                                                <input type="text" class="form-control" placeholder="Street address"/>
-                                            </div>
-                                            <div class="form-group col-6 mb-3">
-                                                <label class="form-label">City</label>
-                                                <input type="text" class="form-control" placeholder="e.g. London"/>
-                                            </div>
-                                            <div class="form-group col-6 mb-3">
-                                                <label class="form-label">Postcode</label>
-                                                <input type="text" class="form-control" placeholder="e.g. SW1A 1AA"/>
-                                            </div>
-                                            <div class="form-group col-6 mb-3">
-                                                <label class="form-label">Country</label>
-                                                <select class="form-control">
-                                                    <option value="">Select country</option>
-                                                    <option>India</option>
-                                                    <option>United States</option>
-                                                    <option>United Kingdom</option>
-                                                    <option>Canada</option>
-                                                    <option>Australia</option>
-                                                    <option>Germany</option>
-                                                    <option>Singapore</option>
-                                                    <option>UAE</option>
-                                                </select>
-                                            </div>
+                            <!-- Session Details -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Session Details</div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label">Session Format <span class="req">*</span></label>
+                                        <div class="radio-group">
+                                            <label class="radio-card">
+                                                <input type="radio" name="session_format" value="online" checked onchange="toggleVenueFields(this.value)"/>
+                                                <div class="radio-dot"></div>
+                                                <i class="fi fi-rr-globe d-flex"></i> Online
+                                            </label>
+                                            <label class="radio-card">
+                                                <input type="radio" name="session_format" value="in_person" onchange="toggleVenueFields(this.value)"/>
+                                                <div class="radio-dot"></div>
+                                                <i class="fi fi-rr-marker d-flex"></i> In Person
+                                            </label>
                                         </div>
                                     </div>
+                                    <div class="col-md-12 form-group mb-3" id="session-link-field">
+                                        <label class="form-label">Session Link</label>
+                                        <input type="url" name="venue_session_link" class="form-control" placeholder="https://meet.example.com/your-event-link"/>
                                     </div>
-                                    <!-- Dates col -->
-                                    <div id="dates-col" class="dates-col">
-                                    <div class="date-section-header text-primary">
-                                        <i class="fi fi-rr-calendar d-flex"></i>
-                                        Date &amp; Time
-                                    </div>
-                                    <!-- Online layout -->
-                                    <div id="dates-online" class="dates-panel">
-                                        <div class="dates-online-inner">
-                                            <div class="dates-left">
-                                                <div class="row g-2">
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date" class="form-control" type="date" oninput="updateBreakdownDuration()"/>
+                                </div>
+                                <!-- Session split: venue + dates -->
+                                <div class="session-split" id="session-split">
+                                    <!-- Venue col (in-person only) -->
+                                    <div id="venue-col" class="venue-col">
+                                        <div class="date-section-header text-accent">
+                                            <i class="fi fi-rr-marker d-flex"></i>
+                                            Venue Address
+                                        </div>
+                                        <div class="venue-inner">
+                                            <div class="row">
+                                                <div class="form-group col-12 mb-3">
+                                                    <label class="form-label">Venue Name</label>
+                                                    <input type="text" name="venue_name" class="form-control" placeholder="e.g. Grand Hyatt Convention Centre"/>
+                                                </div>
+                                                <div class="form-group col-12 mb-3">
+                                                    <label class="form-label">Street Address</label>
+                                                    <input type="text" name="venue_address" class="form-control" placeholder="Street address"/>
+                                                </div>
+                                                <div class="form-group col-6 mb-3">
+                                                    <label class="form-label">City</label>
+                                                    <input type="text" name="venue_city" class="form-control" placeholder="e.g. London"/>
+                                                </div>
+                                                <div class="form-group col-6 mb-3">
+                                                    <label class="form-label">Postcode</label>
+                                                    <input type="text" name="venue_post_code" class="form-control" placeholder="e.g. SW1A 1AA"/>
+                                                </div>
+                                                <div class="form-group col-6 mb-3">
+                                                    <label class="form-label">Country</label>
+                                                    <select class="form-control" name="venue_country">
+                                                        <option value="" disabled>Select country</option>
+                                                        @foreach($countries as $country)
+                                                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                        <!-- Dates col -->
+                                        <div id="dates-col" class="dates-col">
+                                        <div class="date-section-header text-primary">
+                                            <i class="fi fi-rr-calendar d-flex"></i>
+                                            Date &amp; Time
+                                        </div>
+                                        <!-- Online layout -->
+                                        <div id="dates-online" class="dates-panel">
+                                            <div class="dates-online-inner">
+                                                <div class="dates-left">
+                                                    <div class="row g-2">
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Start Date <span class="req">*</span></label>
+                                                            <input type="date" id="evt-start-date" name="start_date_online" class="form-control start_date"  oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        </div>
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Start Time <span class="req">*</span></label>
+                                                            <input id="evt-start-time" class="form-control" type="time"  name="start_time_online"  oninput="updateBreakdownDuration()"/>
+                                                        </div>
+                                                        <div class="form-group col-6">
+                                                            <label class="form-label">End Date <span class="req">*</span></label>
+                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online"  oninput="updateBreakdownDuration()"/>
+                                                        </div>
+                                                        <div class="form-group col-6">
+                                                            <label class="form-label">End Time <span class="req">*</span></label>
+                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" oninput="updateBreakdownDuration()"/>
+                                                        </div>
                                                     </div>
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time" class="form-control" type="time" oninput="updateBreakdownDuration()"/>
-                                                    </div>
-                                                    <div class="form-group col-6">
-                                                        <label class="form-label">End Date <span class="req">*</span></label>
-                                                        <input id="evt-end-date" class="form-control" type="date" oninput="updateBreakdownDuration()"/>
-                                                    </div>
-                                                    <div class="form-group col-6">
-                                                        <label class="form-label">End Time <span class="req">*</span></label>
-                                                        <input id="evt-end-time" class="form-control" type="time" oninput="updateBreakdownDuration()"/>
+                                                </div>
+                                                <div class="dates-divider"></div>
+                                                <div class="dates-right">
+                                                    <div class="row g-2">
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Registration Deadline</label>
+                                                            <input type="date" name="registration_deadline_online" class="form-control reg_deadline"/>
+                                                        </div>
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Deadline Time</label>
+                                                            <input type="time" name="registration_deadline_time_online" class="form-control"/>
+                                                        </div>
+                                                        <div class="form-group col-12">
+                                                            <label>Timezone</label>
+                                                            <select name="time_zone_online" class="form-control">
+                                                                <option value="UTC">UTC (GMT+0)</option>
+                                                                <option value="America/New_York">EST (GMT-5)</option>
+                                                                <option value="America/Los_Angeles">PST (GMT-8)</option>
+                                                                <option value="Asia/Kolkata">IST (GMT+5:30)</option>
+                                                                <option value="Europe/Paris">CET (GMT+1)</option>
+                                                            </select>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="dates-divider"></div>
-                                            <div class="dates-right">
+                                        </div>
+                                        <!-- In-person layout -->
+                                        <div id="dates-inperson" class="dates-panel" style="display:none;">
+                                            <div class="dates-inperson-inner active">
                                                 <div class="row g-2">
                                                     <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">Start Date <span class="req">*</span></label>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">Start Time <span class="req">*</span></label>
+                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">End Date <span class="req">*</span></label> 
+                                                        <input id="evt-end-date-ip" type="date" name="end_date_ip" class="form-control end_date" oninput="updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">End Time <span class="req">*</span></label>
+                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Registration Deadline</label>
-                                                        <input type="date" class="form-control"/>
+                                                         <input type="date" name="registration_deadline_ip" class="form-control reg_deadline"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
-                                                        <input type="time" class="form-control"/>
+                                                        <input type="time" name="registration_deadline_time_ip" class="form-control"/>
                                                     </div>
                                                     <div class="form-group col-12">
-                                                        <label>Timezone</label>
-                                                        <select class="form-control">
-                                                            <option>UTC (GMT+0)</option>
-                                                            <option>EST (GMT-5)</option>
-                                                            <option>PST (GMT-8)</option>
-                                                            <option>IST (GMT+5:30)</option>
-                                                            <option>CET (GMT+1)</option>
+                                                        <label class="form-label">Timezone</label>
+                                                        <select name="time_zone_ip" class="form-control">
+                                                            <option value="UTC">UTC (GMT+0)</option>
+                                                            <option value="America/New_York">EST (GMT-5)</option>
+                                                            <option value="America/Los_Angeles">PST (GMT-8)</option>
+                                                            <option value="Asia/Kolkata">IST (GMT+5:30)</option>
+                                                            <option value="Europe/Paris">CET (GMT+1)</option>
                                                         </select>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- In-person layout -->
-                                    <div id="dates-inperson" class="dates-panel" style="display:none;">
-                                        <div class="dates-inperson-inner active">
-                                            <div class="row g-2">
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Start Date <span class="req">*</span></label>
-                                                    <input id="evt-start-date-ip" type="date" class="form-control" oninput="updateBreakdownDuration()"/>
-                                                </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Start Time <span class="req">*</span></label>
-                                                    <input id="evt-start-time-ip" type="time" class="form-control" oninput="updateBreakdownDuration()"/>
-                                                </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">End Date <span class="req">*</span></label>
-                                                    <input id="evt-end-date-ip" type="date" class="form-control" oninput="updateBreakdownDuration()"/>
-                                                </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">End Time <span class="req">*</span></label>
-                                                    <input id="evt-end-time-ip" type="time" class="form-control" oninput="updateBreakdownDuration()"/>
-                                                </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Registration Deadline</label>
-                                                    <input type="date" class="form-control"/>
-                                                </div>
-                                                <div class="form-group col-6 mb-3">
-                                                    <label class="form-label">Deadline Time</label>
-                                                    <input type="time" class="form-control"/>
-                                                </div>
-                                                <div class="form-group col-12">
-                                                    <label class="form-label">Timezone</label>
-                                                    <select class="form-control">
-                                                        <option>UTC (GMT+0)</option>
-                                                        <option>EST (GMT-5)</option>
-                                                        <option>PST (GMT-8)</option>
-                                                        <option>IST (GMT+5:30)</option>
-                                                        <option>CET (GMT+1)</option>
-                                                    </select>
-                                                </div>
-                                            </div>
+                                </div>
+                            </div>
+                            <!-- Audience & Access -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Audience &amp; Access</div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-4 mb-3">
+                                        <label class="form-label">Level</label>
+                                        <select class="form-control" name="level">
+                                            <option selected disabled>Select one</option>
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                            <option value="all_levels">All Levels</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-3">
+                                        <label class="form-label">Audience</label>
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple"> 
+                                            <option value="1">Student</option>
+                                            <option value="2">PhD Applicant</option>
+                                            <option value="3">PhD Candidate</option>
+                                            <option value="4">Post Doctoral Researcher</option>
+                                            <option value="5">Academic Faculty</option>
+                                            <option value="6">Research Professional</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-3">
+                                        <label class="form-label">Audience Country</label>
+                                        <select class="form-control" name="audience_country">
+                                            <option selected disabled>All Countries</option> 
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-4 mb-2">
+                                        <label class="form-label">Language</label>
+                                        <div class="tag-input-wrap" id="p1-lang">
+                                            {{-- <div class="tag">English <span class="tag-x" onclick="this.closest('.tag').remove()">×</span></div> --}}
+                                            <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')"/>
+                                            <div id="language-hidden"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-2">
+                                        <label class="form-label">Participant Capacity</label>
+                                        <input type="number" name="capacity" class="form-control" placeholder="e.g. 200"/>
+                                        <div class="capacity-hint">Leave blank for unlimited</div>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-2">
+                                        <label class="form-label">Registration Limit</label>
+                                        <input type="number" name="max_reservation" class="form-control" placeholder="e.g. 150"/>
+                                        <div class="capacity-hint">Max registrations allowed per member</div>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-4">
+                                        <label class="form-label">Admission Type <span class="req">*</span></label>
+                                        <div class="radio-group">
+                                            <label class="radio-card">
+                                                <input type="radio" name="admission_type" value="free" checked/>
+                                                <div class="radio-dot"></div>
+                                                Free
+                                            </label>
+                                            <label class="radio-card">
+                                                <input type="radio" name="admission_type" value="paid"/>
+                                                <div class="radio-dot"></div>
+                                                Paid
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4" id="p1-price" style="display:none;">
+                                        <label class="form-label">Ticket Price <span class="req">*</span></label>
+                                        <input type="number" name="admission_amount" class="form-control" placeholder="0.00" min="0" step="0.01"/>
+                                    </div>
+                                    <div class="form-group col-md-4" id="p1-currency" style="display:none;">
+                                        <label class="form-label">Currency <span class="req">*</span></label>
+                                        <select name="admission_currency" class="form-control">
+                                            <option selected disabled>Select currency</option>
+                                            <option value="$">$</option>
+                                            <option value="£">£</option>
+                                            <option value="€">€</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Host & Certificates -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Host &amp; Certificates</div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-6 mb-3">
+                                        <label class="form-label">Host Type <span class="req">*</span></label>
+                                        <div class="radio-group">
+                                            <label class="radio-card">
+                                                <input class="host_type_select" type="radio" name="host_type" value="member" checked/>
+                                                <div class="radio-dot"></div>
+                                                Member
+                                            </label>
+                                            <label class="radio-card">
+                                                <input class="host_type_select" type="radio" name="host_type" value="company"/>
+                                                <div class="radio-dot"></div>
+                                                Company
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-3">
+                                        <label class="form-label">Manage Host</label>
+                                        <div class="search-wrap">
+                                            <input type="text" id="typeahead" class="form-control" placeholder="Search host by name…" autocomplete="off"/>
+                                            <span class="search-icon"><i class="fi fi-rr-search d-flex"></i></span>
+                                            <input type="hidden" name="host_member_id" id="host_member_id" value="{{ old('host_member_id') }}">
+                                            <input type="hidden" name="host_company_id" id="host_company_id" value="{{ old('host_company_id') }}">
                                         </div>
                                     </div>
                                 </div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Certificate of Completion</label>
+                                        <div class="check-group">
+                                            <label class="check-item"><input type="radio" name="certificate_completion" value="1"/><span class="check-box"></span> Yes</label>
+                                            <label class="check-item"><input type="radio" name="certificate_completion" value="0"/><span class="check-box"></span> No</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Certificate of Participation</label>
+                                        <div class="check-group">
+                                            <label class="check-item"><input type="radio" name="certificate_participation" value="1"/><span class="check-box"></span> Yes</label>
+                                            <label class="check-item"><input type="radio" type="radio" name="certificate_participation" value="0"/><span class="check-box"></span> No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Visibility & Tags -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Visibility &amp; Tags</div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Workshop Category</label>
+                                        <select class="form-control" name="event_category">
+                                            <option selected disabled>Select category</option>
+                                            <option value="Event">Event</option>
+                                            <option value="Conference">Conference</option>
+                                            <option value="Workshop">Workshop</option>
+                                            <option value="Course">Course</option>
+                                            <option value="ResearchCon Student">ResearchCon Student</option>
+                                            <option value="ResearchCon Academic">ResearchCon Academic</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Featured Workshop</label>
+                                        <div class="check-group">
+                                            <label class="check-item"><input  type="checkbox" name="featured_status"/><span class="check-box"></span> Yes — promote on homepage</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
+                                        <div class="tag-input-wrap" id="p1-tags">
+                                        <input  class="tag-input" class="form-control" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')"/>
+                                            <!-- Hidden container -->
+                                        <div id="tags-hidden"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="action-bar"> 
+                                <a href="{{ url('admin/manage-workshop-new')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button> 
                             </div>
                         </div>
-                        <!-- Audience & Access -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Audience &amp; Access</div>
-                            <div class="row g-3">
-                                <div class="form-group col-md-4 mb-3">
-                                    <label class="form-label">Level</label>
-                                    <select class="form-control">
-                                        <option value="">Select level</option>
-                                        <option>Beginner</option>
-                                        <option>Intermediate</option>
-                                        <option>Advanced</option>
-                                        <option>All Levels</option>
-                                    </select>
-                                </div>
-                                <div class="form-group col-md-4 mb-3">
-                                    <label class="form-label">Audience</label>
-                                    <select class="form-control">
-                                        <option value="">Select audience</option>
-                                        <option>Members Only</option>
-                                        <option>Public</option>
-                                        <option>Invitees</option>
-                                    </select>
-                                </div>
-                                <div class="form-group col-md-4 mb-3">
-                                    <label class="form-label">Audience Country</label>
-                                    <select class="form-control">
-                                        <option value="">All Countries</option>
-                                        <option>United States</option>
-                                        <option>United Kingdom</option>
-                                        <option>India</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="row g-3">
-                                <div class="form-group col-md-4 mb-2">
-                                    <label class="form-label">Language</label>
-                                    <div class="tag-input-wrap" id="p1-lang">
-                                        <div class="tag">English <span class="tag-x" onclick="this.closest('.tag').remove()">×</span></div>
-                                        <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTag(event,'p1-lang')"/>
-                                    </div>
-                                </div>
-                                <div class="form-group col-md-4 mb-2">
-                                    <label class="form-label">Participant Capacity</label>
-                                    <input type="number" class="form-control" placeholder="e.g. 200"/>
-                                    <div class="capacity-hint">Leave blank for unlimited</div>
-                                </div>
-                                <div class="form-group col-md-4 mb-2">
-                                    <label class="form-label">Registration Limit</label>
-                                    <input type="number" class="form-control" placeholder="e.g. 150"/>
-                                    <div class="capacity-hint">Max registrations allowed per member</div>
-                                </div>
-                            </div>
-                            <div class="row g-3">
-                                <div class="form-group col-md-4">
-                                    <label class="form-label">Admission Type <span class="req">*</span></label>
-                                    <div class="radio-group">
-                                        <label class="radio-card">
-                                            <input type="radio" name="adm" value="free" checked/>
-                                            <div class="radio-dot"></div>
-                                            Free
-                                        </label>
-                                        <label class="radio-card">
-                                            <input type="radio" name="adm" value="paid"/>
-                                            <div class="radio-dot"></div>
-                                            Paid
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="form-group col-md-4" id="p1-price" style="display:none;">
-                                    <label class="form-label">Ticket Price <span class="req">*</span></label>
-                                    <input type="number" class="form-control" placeholder="0.00" min="0" step="0.01"/>
-                                </div>
-                                <div class="form-group col-md-4" id="p1-currency" style="display:none;">
-                                    <label class="form-label">Currency <span class="req">*</span></label>
-                                    <select name="admission_currency" class="form-control" id="">
-                                        <option selected="" disabled="">Select currency</option>
-                                        <option value="$">$</option>
-                                        <option value="£">£</option>
-                                        <option value="€">€</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Host & Certificates -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Host &amp; Certificates</div>
-                            <div class="row g-3">
-                                <div class="form-group col-md-6 mb-3">
-                                    <label class="form-label">Host Type <span class="req">*</span></label>
-                                    <div class="radio-group">
-                                        <label class="radio-card">
-                                            <input type="radio" name="htype" value="member" checked/>
-                                            <div class="radio-dot"></div>
-                                            Member
-                                        </label>
-                                        <label class="radio-card">
-                                            <input type="radio" name="htype" value="company"/>
-                                            <div class="radio-dot"></div>
-                                            Company
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="form-group col-md-6 mb-3">
-                                    <label class="form-label">Manage Host</label>
-                                    <div class="search-wrap">
-                                        <input type="text" class="form-control" placeholder="Search host by name…"/>
-                                        <span class="search-icon"><i class="fi fi-rr-search d-flex"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row g-3">
-                                <div class="form-group col-md-6">
-                                    <label class="form-label">Certificate of Completion</label>
-                                    <div class="check-group">
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> Yes</label>
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> No</label>
-                                    </div>
-                                </div>
-                                <div class="form-group col-md-6">
-                                    <label class="form-label">Certificate of Participation</label>
-                                    <div class="check-group">
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> Yes</label>
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> No</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Visibility & Tags -->
-                        <div class="rc-card pb mb-3">
-                            <div class="sec-label">Visibility &amp; Tags</div>
-                            <div class="row g-3">
-                                <div class="form-group col-md-6">
-                                    <label class="form-label">Workshop Category</label>
-                                    <select class="form-control">
-                                        <option value="">Select category</option>
-                                        <option>Event</option>
-                                        <option>Conference</option>
-                                        <option>Workshop</option>
-                                        <option>Course</option>
-                                        <option>ResearchCon Student</option>
-                                        <option>ResearchCon Academic</option>
-                                    </select>
-                                </div>
-                                <div class="form-group col-md-6">
-                                    <label class="form-label">Featured Workshop</label>
-                                    <div class="check-group">
-                                        <label class="check-item"><input type="checkbox"/><span class="check-box"></span> Yes — promote on homepage</label>
-                                    </div>
-                                </div>
-                                <div class="form-group col-md-12">
-                                    <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
-                                    <div class="tag-input-wrap" id="p1-tags">
-                                    <input class="tag-input" class="form-control" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTag(event,'p1-tags')"/>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="action-bar">
-                            <button class="btn-rc btn-rc-cancel">Cancel</button>
-                            <button class="btn-rc btn-outline">Save as Draft</button>
-                            <button class="btn-rc btn-rc-primary" onclick="goToPage(2)">
-                                Continue to Speakers &amp; Content
-                                <i class="fi fi-rr-arrow-right d-flex"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- ══════════════════════════════════════
-                PAGE 2 — Speakers & Content
-                ══════════════════════════════════════ -->
-                <div id="page2" class="page">
-                    <div class="page-container">
-                        <div class="form-topbar">
-                            <div class="form-topbar-left">
-                                <div class="form-topbar-icon">
-                                <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
-                                </div>
-                                <div>
-                                <div class="form-topbar-title">Create Workshop</div>
-                                <div class="form-topbar-sub">Step 3 of 4 — Speakers &amp; Content</div>
-                                </div>
-                            </div>
-                            <div class="step-trail">
-                                <div class="step-node done">
-                                <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Session Details</div>
-                                    <div class="step-node-status">Completed</div>
-                                </div>
-                                </div>
-                                <div class="step-node active">
-                                <div class="step-bubble">3</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Speakers &amp; Content</div>
-                                    <div class="step-node-status">In progress</div>
-                                </div>
-                                </div>
-                                <div class="step-node">
-                                <div class="step-bubble">4</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Review &amp; Publish</div>
-                                    <div class="step-node-status">Not started</div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- What You'll Learn -->
-                        <div class="accordion">
-                            <div class="acc-header open" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-graduation-cap d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">What you'll learn</div>
-                                    <div class="acc-sub">Add key takeaways — attendees can see these before registering</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body open">
-                                <div id="learn-list"></div>
-                                <button class="add-btn" onclick="addLearnItem()"><i class="fi fi-rr-plus d-flex"></i>Add Learning Outcome</button>
-                            </div>
-                        </div>
-                        <!-- Skills You'll Gain -->
-                        <div class="accordion">
-                            <div class="acc-header open" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-star d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Skills you'll gain</div>
-                                    <div class="acc-sub">Tag the skills attendees will develop at this event</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body open">
-                                <label class="form-label d-block mb-2">Skills <span class="hint">Press Enter to add each skill</span></label>
-                                <div class="tag-input-wrap" id="skills-wrap">
-                                <input class="tag-input" placeholder="e.g. Leadership, Data Analysis, Public Speaking…" onkeydown="addTag(event,'skills-wrap')"/>
-                                </div>
-                                <div class="capacity-hint mt-2">You can add multiple skills. Press Enter after each one.</div>
-                            </div>
-                        </div>
-                        <!-- Requirements -->
-                        <div class="accordion">
-                            <div class="acc-header" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-document d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Requirements</div>
-                                    <div class="acc-sub">What should attendees know or bring before joining?</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body">
-                                <div id="req-list"></div>
-                                <button class="add-btn" onclick="addReqItem()"><i class="fi fi-rr-plus d-flex"></i>Add Requirement</button>
-                            </div>
-                        </div>
-                        <!-- Session Breakdown -->
-                        <div class="accordion">
-                            <div class="acc-header" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-clock d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Session Breakdown</div>
-                                    <div class="acc-sub">Give attendees a clear agenda with topics and time slots</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body">
-                                <!-- Duration bar -->
-                                <div class="breakdown-bar">
-                                <div class="breakdown-bar-label">
-                                    <i class="fi fi-rr-clock d-flex" style="font-size:13px;"></i>
-                                    Workshop Window
-                                </div>
-                                <div class="breakdown-bar-body">
-                                    <div class="breakdown-bar-part">
-                                        <span class="breakdown-bar-part-label">Start</span>
-                                        <span id="bd-start-val" class="breakdown-bar-part-val">—</span>
-                                    </div>
-                                    <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow"></i>
-                                    <div class="breakdown-bar-part">
-                                        <span class="breakdown-bar-part-label">End</span>
-                                        <span id="bd-end-val" class="breakdown-bar-part-val">—</span>
-                                    </div>
-                                    <span id="bd-duration-pill" class="breakdown-duration-pill"></span>
-                                </div>
-                                <div class="breakdown-bar-hint">Set from Session Details</div>
-                                </div>
-                                <div id="breakdown-list"></div>
-                                <button class="add-btn" onclick="addBreakdownItem()"><i class="fi fi-rr-plus d-flex"></i>Add Session Segment</button>
-                            </div>
-                        </div>
-                        <!-- Session Speakers -->
-                        <div class="accordion">
-                            <div class="acc-header" onclick="toggleAcc(this)">
-                                <div class="acc-left">
-                                <div class="acc-icon"><i class="fi fi-rr-users d-flex" style="font-size:20px;"></i></div>
-                                <div>
-                                    <div class="acc-title">Session Speakers</div>
-                                    <div class="acc-sub">Introduce the speakers to boost credibility and attendance</div>
-                                </div>
-                                </div>
-                                <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
-                            </div>
-                            <div class="acc-body">
-                                <div id="speakers-list"></div>
-                                <button class="add-btn" onclick="addSpeaker()"><i class="fi fi-rr-plus d-flex"></i>Add Speaker</button>
-                            </div>
-                        </div>
-                        <div class="action-bar">
-                            <button class="btn-rc btn-rc-cancel" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                            <button class="btn-rc btn-outline">Save as Draft</button>
-                            <button class="btn-rc btn-rc-primary" onclick="goToPage(3)">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <!-- ══════════════════════════════════════
-                PAGE 3 — Review & Publish
-                ══════════════════════════════════════ -->
-                <div id="page3" class="page">
-                    <div class="page-container">
-                        <div class="form-topbar">
-                            <div class="form-topbar-left">
-                                <div class="form-topbar-icon">
-                                <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
-                                </div>
-                                <div>
-                                <div class="form-topbar-title">Create Workshop</div>
-                                <div class="form-topbar-sub">Step 4 of 4 — Review &amp; Publish</div>
-                                </div>
-                            </div>
-                            <div class="step-trail">
-                                <div class="step-node done">
-                                <div class="step-bubble"><i class="fi fi-rr-check d-flex"></i></div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Speakers &amp; Content</div>
-                                    <div class="step-node-status">Completed</div>
-                                </div>
-                                </div>
-                                <div class="step-node active">
-                                <div class="step-bubble">4</div>
-                                <div class="step-node-label">
-                                    <div class="step-node-name">Review &amp; Publish</div>
-                                    <div class="step-node-status">In progress</div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Almost ready notice -->
-                        <div class="almost-ready-notice" id="almost-ready-notice">
-                            <div class="almost-ready-stripe">
-                                <i class="fi fi-rr-info d-flex" style="font-size:22px;color:#c0392b;"></i>
-                            </div>
-                            <div class="almost-ready-body">
-                                <div>
-                                <div class="almost-ready-title">Almost ready to publish!</div>
-                                <div class="almost-ready-desc">Session Breakdown is optional but helps attendees know what to expect. You can publish now or go back to complete it.</div>
-                                </div>
-                                <button class="btn-pill-accent" onclick="goToPage(2)">
-                                <i class="fi fi-rr-arrow-left d-flex"></i>
-                                Complete Session Breakdown
-                                </button>
-                            </div>
-                            <div class="almost-ready-dismiss">
-                                <button class="btn-dismiss" onclick="document.getElementById('almost-ready-notice').style.display='none'">
-                                <i class="fi fi-rr-cross d-flex"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="row g-4 align-items-start">
-                            <!-- LEFT COLUMN -->
-                            <div class="col-lg-8">
-                                <!-- Basic Information -->
-                                <div class="rc-card pb mb-3">
-                                    <div class="card-header-rc">
-                                        <div class="card-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <span class="card-title-rc">Basic Information</span>
-                                        <div class="card-header-right">
-                                            <button class="btn-edit" onclick="goToPage(1)">
-                                                <i class="fi fi-rr-pencil"></i> Edit
-                                            </button>
-                                        </div>
-                                    </div>
-                                    {{-- <div class="review-section-header">
-                                        <div class="review-section-title"><i class="fi fi-rr-info d-flex"></i>Basic Information</div>
-                                        <button class="btn-pill-primary" onclick="goToPage(1)"><i class="fi fi-rr-pencil d-flex"></i>Edit</button>
-                                    </div> --}}
-                                    <div class="review-banner-placeholder">
-                                        <i class="fi fi-rr-picture d-flex"></i>
-                                        <span class="text-muted-sm">Workshop Banner</span>
-                                    </div>
-                                    <div class="fw-bold fs-5 mb-2">The Future of AI in Enterprise: Strategies for 2025</div>
-                                    <div class="text-muted-sm lh-base mb-3">An immersive full-day conference bringing together industry leaders, AI researchers, and enterprise decision-makers to explore the transformative potential of AI in modern business.</div>
-                                    <div class="review-divider"></div>
-                                    <div class="row g-3 mb-3">
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Category</div>
-                                            <div class="review-meta-val">Conference</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Level</div>
-                                            <div class="review-meta-val">Intermediate</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Admission</div>
-                                            <div class="gen-badge green">Free</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Featured</div>
-                                            <div class="gen-badge green">Free</div>
-                                        </div>
-                                    </div>
-                                    <div class="review-divider"></div>
-                                    <div class="review-meta-key mb-2">Tags</div>
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <span class="gen-badge">Artificial Intelligence</span>
-                                        <span class="gen-badge">Enterprise</span>
-                                        <span class="gen-badge">Strategy</span>
-                                        <span class="gen-badge">Leadership</span>
-                                        <span class="gen-badge">Digital Transformation</span>
-                                    </div>
-                                </div>
-                                <!-- Session Details -->
-                                <div class="rc-card pb mb-3">
-                                    <div class="card-header-rc">
-                                        <div class="card-icon">
-                                            <i class="fi fi-rr-calendar"></i>
-                                        </div>
-                                        <span class="card-title-rc">Session Details</span>
-                                        <div class="card-header-right">
-                                            <button class="btn-edit" onclick="goToPage(1)">
-                                                <i class="fi fi-rr-pencil"></i> Edit
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="row g-3 mb-3">
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Format</div>
-                                            <span class="fmt-badge fmt-online"><i class="fi fi-rr-live-alt"></i> Online</span>
-                                        </div>
-                                        <div class="col-md-9">
-                                            <div class="review-meta-key">Session Link</div>
-                                            <div class="review-meta-val-link">https://meet.example.com/ai-enterprise-2025</div>
-                                        </div>
-                                    </div>
-                                    <div class="review-divider"></div>
-                                    <div class="row g-3 mb-3">
-                                        <div class="col-6 col-md-3">
-                                            <div class="review-meta-key">Start Date</div>
-                                            <div class="review-meta-val-lg">15 Aug 2025</div>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <div class="review-meta-key">Start Time</div>
-                                            <div class="review-meta-val-lg">09:00 AM</div>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <div class="review-meta-key">End Date</div>
-                                            <div class="review-meta-val-lg">15 Aug 2025</div>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <div class="review-meta-key">End Time</div>
-                                            <div class="review-meta-val-lg">05:00 PM</div>
-                                        </div>
-                                    </div>
-                                    <div class="review-divider"></div>
-                                    <div class="row g-3 mb-3">
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Reg. Deadline</div>
-                                            <div class="review-meta-val-lg">10 Aug 2025 · 11:59 PM</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Timezone</div>
-                                            <div class="review-meta-val-lg">IST (GMT+5:30)</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Language</div>
-                                            <div class="d-flex gap-2 mt-1"><span class="gen-badge">English</span><span class="gen-badge">Hindi</span></div>
-                                        </div>
-                                    </div>
-                                    <div class="review-divider"></div>
-                                    <div class="row g-3">
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Audience</div>
-                                            <div class="review-meta-val">Members Only</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Country</div>
-                                            <div class="review-meta-val">All Countries</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Capacity</div>
-                                            <div class="review-meta-val">500 participants · 400 limit</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Host & Certificates -->
-                                <div class="rc-card pb mb-3">
-                                    <div class="card-header-rc">
-                                        <div class="card-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <span class="card-title-rc">Host &amp; Certificates</span>
-                                        <div class="card-header-right">
-                                            <button class="btn-edit" onclick="goToPage(1)">
-                                                <i class="fi fi-rr-pencil"></i> Edit
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="row g-3">
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Host Type</div>
-                                            <div class="review-meta-val">Member</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Managed By</div>
-                                            <div class="review-meta-val">Dr. Ananya Krishnan</div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Cert. Completion</div>
-                                            <span class="gen-badge green">Yes</span>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="review-meta-key">Cert. Participation</div>
-                                            <span class="gen-badge green">Yes</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- What You'll Learn + Skills + Requirements -->
-                                <div class="rc-card pb mb-3">
-                                    <div class="card-header-rc">
-                                        <div class="card-icon">
-                                            <i class="fi fi-rr-graduation-cap"></i>
-                                        </div>
-                                        <span class="card-title-rc">What You'll Learn</span>
-                                        <div class="card-header-right">
-                                            <button class="btn-edit" onclick="goToPage(2)">
-                                                <i class="fi fi-rr-pencil"></i> Edit
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex flex-column gap-3 mb-3">
-                                        <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Understand how enterprise AI strategies differ from academic or startup contexts</div>
-                                        <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Evaluate leading AI tools and frameworks for large-scale deployment</div>
-                                        <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Build a roadmap for responsible AI integration within your organisation</div>
-                                        <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>Identify common failure points and mitigation strategies in AI rollouts</div>
-                                    </div>
-                                    <div class="review-divider"></div>
-                                    <div class="review-meta-key mb-2">Skills You'll Gain</div>
-                                    <div class="d-flex flex-wrap gap-2 mb-3">
-                                        <span class="gen-badge">AI Strategy</span>
-                                        <span class="gen-badge">Change Management</span>
-                                        <span class="gen-badge">Data Governance</span>
-                                        <span class="gen-badge">ML Ops</span>
-                                        <span class="gen-badge">Stakeholder Communication</span>
-                                    </div>
-                                    <div class="review-divider"></div>
-                                    <div class="review-meta-key mb-2">Requirements</div>
-                                    <div class="d-flex flex-column gap-2">
-                                        <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>Basic familiarity with technology concepts or business operations</div>
-                                        <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>Laptop or desktop device for interactive sessions</div>
-                                    </div>
-                                </div>
-                                <!-- Session Breakdown -->
-                                <div class="rc-card pb mb-3">
-                                    <div class="card-header-rc">
-                                        <div class="card-icon">
-                                            <i class="fi fi-rr-clock"></i>
-                                        </div>
-                                        <span class="card-title-rc">Session Breakdown</span>
-                                        <div class="card-header-right">
-                                            <button class="btn-edit" onclick="goToPage(2)">
-                                                <i class="fi fi-rr-pencil"></i> Edit
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="review-agenda-item">
-                                        <div class="gen-bdg-bold">09:00–09:30</div>
-                                        <div>
-                                            <div class="review-agenda-title">Opening Keynote</div>
-                                            <div class="review-agenda-desc">Welcome address and vision for the day by the event host.</div>
-                                        </div>
-                                    </div>
-                                    <div class="review-agenda-item">
-                                        <div class="gen-bdg-bold">09:30–11:00</div>
-                                        <div>
-                                            <div class="review-agenda-title">Panel: AI Adoption Journeys</div>
-                                            <div class="review-agenda-desc">Three enterprise leaders share their first-hand deployment experiences.</div>
-                                        </div>
-                                    </div>
-                                    <div class="review-agenda-item">
-                                        <div class="gen-bdg-bold">11:15–13:00</div>
-                                        <div>
-                                            <div class="review-agenda-title">Workshop: Building Your AI Roadmap</div>
-                                            <div class="review-agenda-desc">Hands-on group exercise with facilitated breakout rooms.</div>
-                                        </div>
-                                    </div>
-                                    <div class="review-agenda-item">
-                                        <div class="gen-bdg-bold">14:00–17:00</div>
-                                        <div>
-                                            <div class="review-agenda-title">Deep-Dive Tracks + Q&amp;A + Closing</div>
-                                            <div class="review-agenda-desc">Parallel sessions on Data Governance, MLOps, and Responsible AI.</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Speakers -->
-                                <div class="rc-card pb mb-3">
-                                    <div class="card-header-rc">
-                                        <div class="card-icon">
-                                            <i class="fi fi-rr-users"></i>
-                                        </div>
-                                        <span class="card-title-rc">Session Speakers</span>
-                                        <div class="card-header-right">
-                                            <button class="btn-edit" onclick="goToPage(2)">
-                                                <i class="fi fi-rr-pencil"></i> Edit
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="review-speaker-row">
-                                        <div class="speaker-avatar-initials">
-                                            <img src="{{ asset('assets/img/flags/4x3/ar.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Argentina">
-                                        </div>
-                                        <div>
-                                            <div class="review-speaker-name">Dr. Ananya Krishnan</div>
-                                            <div class="review-speaker-role">Chief AI Officer · TechVision Global</div>
-                                            <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span><span class="gen-badge">Twitter</span></div>
-                                        </div>
-                                    </div>
-                                    <div class="review-speaker-row">
-                                        <div class="speaker-avatar-initials">
-                                            <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Australia">
-                                        </div>
-                                        <div>
-                                            <div class="review-speaker-name">Marcus Reynolds</div>
-                                            <div class="review-speaker-role">VP Engineering · Nexora Inc.</div>
-                                            <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span></div>
-                                        </div>
-                                    </div>
-                                    <div class="review-speaker-row">
-                                        <div class="speaker-avatar-initials">
-                                            <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Azerbaijan">
-                                        </div>
-                                        <div>
-                                            <div class="review-speaker-name">Shreya Patel</div>
-                                            <div class="review-speaker-role">Research Lead · DeepMind</div>
-                                            <div class="d-flex gap-2 mt-2"><span class="gen-badge">LinkedIn</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="review-action-bar">
-                                    <button class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                                    <div class="d-flex gap-3">
-                                        <button class="btn-rc btn-outline">Save as Draft</button>
-                                        <button class="btn-rc btn-rc-primary" onclick="document.getElementById('pub-modal').classList.add('active')">
-                                        <i class="fi fi-rr-check-circle d-flex"></i>Publish Workshop
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- /col-lg-8 -->
-                            <!-- SIDEBAR -->
-                            <div class="col-lg-4">
-                                <div class="sticky-top" style="top:24px;">
-                                <!-- Publish panel -->
-                                <div class="publish-panel">
-                                    <div class="publish-panel-title">Ready to go live?</div>
-                                    <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
-                                    <button class="btn btn-white w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.add('active')">
-                                    <i class="fi fi-rr-check-circle d-flex"></i>Publish Workshop
-                                    </button>
-                                    <button class="btn-ghost-white w-100">Save as Draft</button>
-                                </div>
-                                <!-- Completion -->
-                                <div class="sidebar-panel">
-                                    <div class="sidebar-panel-title">Completion Status</div>
-                                    <div class="d-flex flex-column align-items-center mb-3 gap-2">
-                                        <div class="completion-ring">
-                                            <svg width="80" height="80" viewBox="0 0 80 80">
-                                            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--border)" stroke-width="6"/>
-                                            <circle id="prog-ring" cx="40" cy="40" r="35" fill="none" stroke="var(--success)" stroke-width="6" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="219.9"/>
-                                            </svg>
-                                            <div class="completion-ring-inner">
-                                            <span class="completion-pct">90%</span>
-                                            <span class="completion-label">complete</span>
-                                            </div>
-                                        </div>
-                                        <span class="completion-count">9 of 10 sections filled</span>
-                                    </div>
-                                    <div class="d-flex flex-column gap-2">
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Title &amp; Summary
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Description
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Date &amp; Time
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Session Format
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Host Information
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Audience &amp; Access
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Learning Outcomes
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Speakers Added
-                                        </div>
-                                        <div class="completion-item">
-                                            <div class="completion-icon completion-icon-ok"><i class="fi fi-rr-check d-flex"></i></div>
-                                            Banner Uploaded
-                                        </div>
-                                        <div class="completion-item text-warning">
-                                            <div class="completion-icon completion-icon-warn"><i class="fi fi-rr-info d-flex"></i></div>
-                                            Session Breakdown
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Snapshot -->
-                                <div class="sidebar-panel">
-                                    <div class="sidebar-panel-title">Workshop Snapshot</div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">15 Aug 2025</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Duration</span><span class="snapshot-val">8 hours</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Format</span><span class="snapshot-val snapshot-val-primary">Online</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Admission</span><span class="snapshot-val snapshot-val-success">Free</span></div>
-                                    <div class="review-divider"></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">500</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">400</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">3</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Certificates</span><span class="snapshot-val snapshot-val-success">Both</span></div>
-                                    <div class="review-divider"></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">10 Aug 2025</span></div>
-                                    <div class="snapshot-row"><span class="snapshot-label">Timezone</span><span class="snapshot-val">IST</span></div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    </div> 
+                </form>
                 <!-- Publish Modal -->
                 <div id="pub-modal" class="pub-modal-overlay">
                     <div class="pub-modal">
@@ -2677,207 +2226,131 @@ textarea {
 <!-- typeahead -->
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
-
+ 
 <script>
+    $(document).ready(function () {
+        $('.select2-multiple').select2({
+            theme: 'bootstrap-5',
+            placeholder: "Select Audiance",
+            allowClear: true
+        });
+    });
     /* ─── Navigation ─── */
     function goToPage(n) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page' + n).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (n === 3) animateRing();
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + n).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (n === 3) animateRing();
     }
 
     /* ─── Progress ring ─── */
     function animateRing() {
-    const ring = document.getElementById('prog-ring');
-    if (!ring) return;
-    const c = 2 * Math.PI * 35;
-    ring.style.strokeDasharray  = c;
-    ring.style.strokeDashoffset = c;
-    requestAnimationFrame(() => {
-        ring.style.transition      = 'stroke-dashoffset 1.2s ease';
-        ring.style.strokeDashoffset = c * 0.10;
-    });
+        const ring = document.getElementById('prog-ring');
+        if (!ring) return;
+        const c = 2 * Math.PI * 35;
+        ring.style.strokeDasharray  = c;
+        ring.style.strokeDashoffset = c;
+        requestAnimationFrame(() => {
+            ring.style.transition      = 'stroke-dashoffset 1.2s ease';
+            ring.style.strokeDashoffset = c * 0.10;
+        });
     }
 
     /* ─── Close modal on backdrop click ─── */
     document.addEventListener('click', e => {
-    const modal = document.getElementById('pub-modal');
-    if (modal && e.target === modal) modal.classList.remove('active');
+        const modal = document.getElementById('pub-modal');
+        if (modal && e.target === modal) modal.classList.remove('active');
     });
 
     /* ─── Breakdown duration banner ─── */
     function updateBreakdownDuration() {
-    const ip = document.getElementById('dates-inperson').style.display !== 'none';
-    const sd = ip ? document.getElementById('evt-start-date-ip').value : document.getElementById('evt-start-date').value;
-    const st = ip ? document.getElementById('evt-start-time-ip').value : document.getElementById('evt-start-time').value;
-    const ed = ip ? document.getElementById('evt-end-date-ip').value   : document.getElementById('evt-end-date').value;
-    const et = ip ? document.getElementById('evt-end-time-ip').value   : document.getElementById('evt-end-time').value;
+        const ip = document.getElementById('dates-inperson').style.display !== 'none';
 
-    const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
-    const fmtTime = t => {
-        if (!t) return null;
-        const [h, m] = t.split(':').map(Number);
-        return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`;
-    };
+        const sd = ip ? document.getElementById('evt-start-date-ip').value : document.getElementById('evt-start-date').value;
+        const st = ip ? document.getElementById('evt-start-time-ip').value : document.getElementById('evt-start-time').value;
+        const ed = ip ? document.getElementById('evt-end-date-ip').value   : document.getElementById('evt-end-date').value;
+        const et = ip ? document.getElementById('evt-end-time-ip').value   : document.getElementById('evt-end-time').value;
 
-    document.getElementById('bd-start-val').textContent = [fmtDate(sd), fmtTime(st)].filter(Boolean).join(', ') || '—';
-    document.getElementById('bd-end-val').textContent   = [fmtDate(ed), fmtTime(et)].filter(Boolean).join(', ') || '—';
+        const startInputIp = document.getElementById('evt-start-date-ip');
+        const endInputIp   = document.getElementById('evt-end-date-ip');
+        const startInput = document.getElementById('evt-start-date');
+        const endInput   = document.getElementById('evt-end-date');
 
-    const pill = document.getElementById('bd-duration-pill');
-    if (sd && st && ed && et) {
-        const diff = new Date(`${ed}T${et}`) - new Date(`${sd}T${st}`);
-        if (diff > 0) {
-        const mins = Math.round(diff / 60000);
-        pill.textContent  = `${Math.floor(mins/60) ? Math.floor(mins/60) + 'h ' : ''}${mins%60 ? mins%60 + 'm' : ''} total`.trim();
-        pill.style.display = 'inline-block';
-        return;
+        // 👉 Clear previous validation
+        endInput.setCustomValidity('');
+
+        const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
+        const fmtTime = t => {
+            if (!t) return null;
+            const [h, m] = t.split(':').map(Number);
+            return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`;
+        };
+
+        document.getElementById('bd-start-val').textContent = [fmtDate(sd), fmtTime(st)].filter(Boolean).join(', ') || '—';
+        document.getElementById('bd-end-val').textContent   = [fmtDate(ed), fmtTime(et)].filter(Boolean).join(', ') || '—';
+
+        const pill = document.getElementById('bd-duration-pill');
+
+        if (sd && st && ed && et) {
+            const start = new Date(`${sd}T${st}`);
+            const end   = new Date(`${ed}T${et}`);
+
+            // 🚨 VALIDATION
+            if (end <= start) {
+                endInputIp.setCustomValidity('End date/time must be greater than start date/time');
+                endInput.setCustomValidity('End date/time must be greater than start date/time');
+                endInputIp.reportValidity();
+                endInput.reportValidity();
+                pill.style.display = 'none';
+                return;
+            }
+
+            const diff = end - start;
+
+            const mins = Math.round(diff / 60000);
+            pill.textContent  = `${Math.floor(mins/60) ? Math.floor(mins/60) + 'h ' : ''}${mins%60 ? mins%60 + 'm' : ''} total`.trim();
+            pill.style.display = 'inline-block';
+            return;
         }
-    }
-    pill.style.display = 'none';
+
+        pill.style.display = 'none';
     }
 
-    /* ─── Banner preview ─── */
-    function previewBanner(input) {
-    if (!input.files?.[0]) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        document.getElementById('banner-placeholder').style.display = 'none';
-        const img = document.getElementById('banner-preview');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        const zone = document.getElementById('banner-zone');
-        zone.style.padding = '0';
-        zone.style.border  = 'none';
-    };
-    reader.readAsDataURL(input.files[0]);
+    function setMinEndDate() {
+        const startDateIp = document.getElementById('evt-start-date-ip').value;
+        const startDate = document.getElementById('evt-start-date').value;
+        document.getElementById('evt-end-date-ip').min = startDateIp;
+        document.getElementById('evt-end-date').min = startDate;
     }
-
     /* ─── Summary word count ─── */
     function updateSummaryCount(el) {
-    const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
-    document.getElementById('summary-count').textContent = words + ' / 150 words';
+        const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
+         document.getElementById('summary-count').textContent = words + ' / 150 words';
     }
 
-    /* ─── Accordion ─── */
-    function toggleAcc(header) {
-    header.classList.toggle('open');
-    header.nextElementSibling.classList.toggle('open');
-    }
-
-    /* ─── Tag input ─── */
-    function addTag(e, wrapId) {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    const wrap  = document.getElementById(wrapId);
-    const input = wrap.querySelector('.tag-input');
-    const val   = input.value.trim();
-    if (!val) return;
-    const tag = document.createElement('div');
-    tag.className = 'tag';
-    tag.innerHTML = val + ' <span class="tag-x" onclick="this.closest(\'.tag\').remove()">×</span>';
-    wrap.insertBefore(tag, input);
-    input.value = '';
-    }
-
-    /* ─── Learn items ─── */
-    let learnCount = 0;
-    function addLearnItem() {
-    const div = document.createElement('div');
-    div.className = 'learn-item';
-    div.innerHTML = `
-        <i class="fi fi-rr-grip-dots-vertical learn-drag d-flex"></i>
-        <input type="text" placeholder="e.g. Understand the fundamentals of machine learning…"/>
-        <i class="fi fi-rr-cross learn-del d-flex" onclick="this.closest('.learn-item').remove()"></i>`;
-    document.getElementById('learn-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
-
-    /* ─── Requirement items ─── */
-    function addReqItem() {
-    const div = document.createElement('div');
-    div.className = 'learn-item';
-    div.innerHTML = `
-        <i class="fi fi-rr-grip-dots-vertical learn-drag d-flex"></i>
-        <input type="text" placeholder="e.g. Basic knowledge of Python programming…"/>
-        <i class="fi fi-rr-cross learn-del d-flex" onclick="this.closest('.learn-item').remove()"></i>`;
-    document.getElementById('req-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
-
-    /* ─── Session breakdown ─── */
-    let bdCount = 0;
-    function addBreakdownItem() {
-    bdCount++;
-    const div = document.createElement('div');
-    div.className = 'entry-card';
-    div.innerHTML = `
-        <div class="entry-card-header">
-        <span class="entry-card-title">Segment ${bdCount}</span>
-        <div class="entry-remove" onclick="this.closest('.entry-card').remove()"><i class="fi fi-rr-cross d-flex"></i></div>
-        </div>
-        <div class="row g-2 mb-3">
-        <div class="form-group col-md-8"><label class="form-label">Topic / Title</label><input type="text" class="form-control" placeholder="e.g. Opening Keynote"/></div>
-        <div class="form-group col-md-4"><label class="form-label">Duration</label><div class="time-pair"><input type="number" class="form-control" placeholder="HH" min="0" max="23"/><input type="number" class="form-control" placeholder="MM" min="0" max="59"/></div></div>
-        </div>
-        <div class="form-group col-md-12 field-group"><label class="form-label">Description <span class="hint">Optional</span></label><textarea class="form-control" placeholder="Brief description of what happens in this segment…" rows="2"></textarea></div>`;
-    document.getElementById('breakdown-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
-
-    /* ─── Speakers ─── */
-    let spkCount = 0;
-    function addSpeaker() {
-    spkCount++;
-    const div = document.createElement('div');
-    div.className = 'entry-card';
-    div.innerHTML = `
-        <div class="entry-card-header">
-        <span class="entry-card-title">Speaker ${spkCount}</span>
-        <div class="entry-remove" onclick="this.closest('.entry-card').remove()"><i class="fi fi-rr-cross d-flex"></i></div>
-        </div>
-        <div class="speaker-form">
-        <div class="speaker-avatar" title="Upload photo"><i class="fi fi-rr-user" style="font-size:20px;"></i></div>
-        <div class="speaker-fields">
-            <div class="row g-3">
-                <div class="form-group col-md-6"><label class="form-label">Full Name <span class="req">*</span></label><input type="text" class="form-control" placeholder="Jane Smith"/></div>
-                <div class="form-group col-md-6"><label class="form-label">Designation / Title</label><input type="text" class="form-control" placeholder="e.g. Senior UX Designer"/></div>
-                <div class="form-group col-md-6"><label class="form-label">Organisation</label><input type="text" class="form-control" placeholder="Company or institution"/></div>
-                <div class="form-group col-md-6"><label class="form-label">Email</label><input type="text" class="form-control" placeholder="speaker@example.com"/></div>
-            </div>
-        </div>
-        </div>
-        <div class="row g-3 mt-2">
-            <div class="form-group col-md-12"><label class="form-label">Bio <span class="hint">Optional · max 200 words</span></label><textarea class="form-control" placeholder="Short professional bio…" rows="2"></textarea></div>
-            <div class="form-group col-md-12">
-            <label class="form-label">Social Links <span class="hint">Optional</span></label>
-            <div class="social-row"><span class="social-prefix">LinkedIn</span><input type="url" class="form-control" placeholder="https://linkedin.com/in/…"/></div>
-            </div>
-        </div>`;
-    document.getElementById('speakers-list').appendChild(div);
-    div.querySelector('input').focus();
-    }
+   
+     
 
     /* ─── Venue toggle ─── */
     function toggleVenueFields(val) {
-    const ip = val === 'inperson';
-    document.getElementById('session-link-field').style.display = ip ? 'none' : '';
-    document.getElementById('venue-col').classList.toggle('active', ip);
-    document.getElementById('dates-col').style.gridColumn = ip ? 'auto' : '1 / -1';
-    document.getElementById('dates-online').style.display   = ip ? 'none' : '';
-    document.getElementById('dates-inperson').style.display = ip ? '' : 'none';
+        const ip = val === 'in_person';
+        document.getElementById('session-link-field').style.display = ip ? 'none' : '';
+        document.getElementById('venue-col').classList.toggle('active', ip);
+        document.getElementById('dates-col').style.gridColumn = ip ? 'auto' : '1 / -1';
+        document.getElementById('dates-online').style.display   = ip ? 'none' : '';
+        document.getElementById('dates-inperson').style.display = ip ? '' : 'none';
+        toggleInputs('dates-online', !ip);
+        toggleInputs('dates-inperson', ip);
+    }
+
+    function toggleInputs(containerId, enable) {
+        document.querySelectorAll(`#${containerId} input, #${containerId} select`).forEach(el => {
+            el.disabled = !enable;
+        });
     }
 
     /* ─── Admission radio ─── */
-    document.querySelectorAll('input[name="adm"]').forEach(r => {
-        r.addEventListener('change', () => {
-            const pf = document.getElementById('p1-price');
-            const pc = document.getElementById('p1-currency');
-
-            if (pf) pf.style.display = r.value === 'paid' ? '' : 'none';
-            if (pc) pc.style.display = r.value === 'paid' ? '' : 'none';
-        });
-    });
+    
 
     function initQuillEditors() {
 
@@ -2926,5 +2399,291 @@ textarea {
     }
 
     initQuillEditors();
+
+
+    /* ─── Admission radio ─── */
+    document.querySelectorAll('input[name="admission_type"]').forEach(r => {
+        r.addEventListener('change', () => {
+            const pf = document.getElementById('p1-price');
+            const pc = document.getElementById('p1-currency');
+
+            if (pf) pf.style.display = r.value === 'paid' ? '' : 'none';
+            if (pc) pc.style.display = r.value === 'paid' ? '' : 'none';
+        });
+    });
+
+    // Languages
+    function addTagLanguage(e, wrapId) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            let input = e.target;
+            let value = input.value.trim();
+
+            if (value === '') return;
+
+            // Create tag
+            let tag = document.createElement('span');
+            tag.className = 'tag';
+
+            // Tag content + remove button
+            tag.innerHTML = value +
+                ' <span class="tag-x" onclick="removeTagLanguage(this)">×</span>';
+
+            document.getElementById(wrapId).insertBefore(tag, input);
+
+            // Hidden input
+            let hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'languages[]';
+            hidden.value = value;
+
+            // link hidden input with tag
+            tag.setAttribute('data-value', value);
+            tag.hiddenInput = hidden;
+
+            document.getElementById('language-hidden').appendChild(hidden);
+
+            input.value = '';
+        }
+    }
+
+    function removeTagLanguage(el) {
+        let tag = el.closest('.tag');
+
+        // remove hidden input also
+        if (tag.hiddenInput) {
+            tag.hiddenInput.remove();
+        }
+
+        tag.remove();
+    }
+
+    // Tags 
+    function addTags(e, wrapId) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            let input = e.target;
+            let value = input.value.trim();
+
+            if (value === '') return;
+
+            // Create tag
+            let tag = document.createElement('span');
+            tag.className = 'tag';
+
+            // Tag content + remove button
+            tag.innerHTML = value +
+                ' <span class="tag-x" onclick="removeTags(this)">×</span>';
+
+            document.getElementById(wrapId).insertBefore(tag, input);
+
+            // Hidden input
+            let hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'tags[]';
+            hidden.value = value;
+
+            // link hidden input with tag
+            tag.setAttribute('data-value', value);
+            tag.hiddenInput = hidden;
+
+            document.getElementById('tags-hidden').appendChild(hidden);
+
+            input.value = '';
+        }
+    }
+
+    function removeTags(el) {
+        let tag = el.closest('.tag');
+
+        // remove hidden input also
+        if (tag.hiddenInput) {
+            tag.hiddenInput.remove();
+        }
+
+        tag.remove();
+    }
+
+    /* ─── Banner preview ─── */
+    // CLICK TO OPEN FILE
+    document.getElementById('banner-zone').addEventListener('click', function(e) {
+        if (e.target.closest('#banner-remove')) return;
+        document.getElementById('banner-input').click();
+    });
+
+    // FILE CHANGE → PREVIEW
+    document.getElementById('banner-input').addEventListener('change', function () {
+        previewBanner(this);
+    });
+
+    function previewBanner(input) {
+        const file = input.files?.[0];
+        if (!file) return;
+
+        const imgCheck = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        imgCheck.onload = function () {
+            const width = imgCheck.width;
+            const height = imgCheck.height;
+
+            //  dimension check
+            if (width !== 1200 || height !== 630) {
+                // alert(`Image must be 1200×630. Got ${width}×${height}`);
+                    pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`,'error');
+                input.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('banner-placeholder').style.display = 'none';
+
+                const img = document.getElementById('banner-preview');
+                img.src = e.target.result;
+                img.style.display = 'block';
+
+                document.getElementById('banner-remove').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        };
+
+        imgCheck.src = objectUrl;
+    }
+
+    // REMOVE BUTTON
+    document.getElementById('banner-remove').addEventListener('click', function(e) {
+        e.stopPropagation();
+
+        const input = document.getElementById('banner-input');
+        const img = document.getElementById('banner-preview');
+
+        input.value = "";
+        img.src = "";
+        img.style.display = "none";
+
+        document.getElementById('banner-placeholder').style.display = 'block';
+        this.style.display = 'none';
+    });
+
+
+    $(function(){
+         // Member Bloodhound
+        var memberBH = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                'first_name', 'last_name', 'email', 'membership_number'
+            ),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-member/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
+
+        // Company Bloodhound
+        var companyBH = new Bloodhound({
+            datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                'name','email'
+            ),
+            queryTokenizer: Bloodhound.tokenizers.whitespace,
+            remote: {
+                url: "{{ url('/admin/search-company/%QUERY') }}",
+                wildcard: '%QUERY'
+            }
+        });
+
+        function initTypeahead(sourceType) {
+
+            $('#typeahead').typeahead('destroy'); // VERY IMPORTANT
+
+            let source = sourceType === 'company' ? companyBH : memberBH;
+
+            $('#typeahead').typeahead(
+                {
+                    hint: true,
+                    highlight: true,
+                    minLength: 1
+                },
+                {
+                    name: sourceType,
+                    source: source,
+                    display: function (item) {
+                        if (sourceType === 'company') {
+                            return item.name + ' (' + item.email + ')';
+                        } else {
+                            return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+                        }
+                    },
+                    limit: 10,
+                    templates: {
+                        suggestion: function (row) {
+
+                            if (sourceType === 'company') {
+                                return `
+                                    <div class="text-left">
+                                        ${row.name}
+                                        <strong>(${row.email})</strong>
+                                    </div>
+                                `;
+                            }
+
+                            return `
+                                <div class="text-left">
+                                    ${row.first_name} ${row.last_name ?? ''}
+                                    <strong>(${row.email})</strong>
+                                </div>
+                            `;
+                        }
+                    }
+                }
+            ).on('typeahead:selected', function (event, suggestion) {
+
+                if (sourceType === 'company') {
+                    $('#host_company_id').val(suggestion.id);
+                    $('#host_member_id').val('');
+                } else {
+                    $('#host_member_id').val(suggestion.id);
+                    $('#host_company_id').val('');
+                }
+
+                $('#typeahead').val(suggestion.email);
+            });
+        }
+
+        $('.host_type_select').on('change', function () {
+            let type = $(this).val();
+
+            // clear fields
+            $('#typeahead').val('');
+            $('#host_member_id').val('');
+            $('#host_company_id').val('');
+
+            initTypeahead(type);
+        });
+
+        $(document).ready(function () {
+            initTypeahead('member');
+        });
+
+        let contentId = null;
+        $('.content_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            let action = document.activeElement.value; // clicked button 
+            console.log(action);
+            $('#btn_action_type').val(action); 
+            $('#current_step').val();
+            ajax_form(self, function(form, res){ 
+                contentId = res.content_id; 
+                console.log(contentId); 
+                $('#content_id').val(contentId);  
+                //$(".configure_btn").addClass('disable_btn');
+                const baseUrl = window.location.origin;
+                window.location.href = `${baseUrl}/cafe/admin/workshop/edit/${contentId}`;
+            });
+        });
+    });
 </script>
 @endpush

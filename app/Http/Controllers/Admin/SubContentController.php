@@ -222,6 +222,50 @@ class SubContentController extends Controller
                 'percentage'=> $percentage, 
                 'completion'=> $completion, 
             ];
+        }elseif($name=="workshop_content_review_publish_section"){
+
+            $editEvent = Event::with([
+                'languages',
+                'audiences',
+                'audienceCountry',
+                'tags',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])->findOrFail($req->event_id); 
+ 
+
+            $completion = [ 
+                'title_summary'      => !empty($editEvent->title) && !empty($editEvent->summary),
+                'description'        => !empty($editEvent->description),
+                'date_time'          => !empty($editEvent->start_date) && !empty($editEvent->end_date),
+                'session_format'     => !empty($editEvent->session_format),
+                'host_info'          => !empty($editEvent->host_member_id) || !empty($editEvent->host_company_id),
+                'audience_access'    => !empty($editEvent->audience) || !empty($editEvent->audience_country),
+                'learning_outcomes'  => $editEvent->learnings()->count() > 0,
+                'speakers'           => $editEvent->speakers()->count() > 0,
+                'banner'             => !empty($editEvent->banner),
+                'session_breakdown'  => $editEvent->sessions()->count() > 0,  
+                'event_tags'               => $editEvent->tags()->count() > 0, 
+            ]; 
+
+            // count completed
+            $total = count($completion);
+            $completed = collect($completion)->filter()->count();
+            $percentage = round(($completed / $total) * 100);  
+        
+
+            $data = [
+                'editEvent' => $editEvent,  
+                'total'    => $total,
+                'completed' => $completed,
+                'percentage'=> $percentage, 
+                'completion'=> $completion, 
+            ];
         }
 
 		else $name='default';

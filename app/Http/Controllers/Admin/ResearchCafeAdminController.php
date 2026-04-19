@@ -674,15 +674,20 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function researchCreateWorkshopAdminNew(){
-        return view('research_cafe.cafe_admin.workshop.create_workshop_new');
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.cafe_admin.workshop.create_workshop_new', $data);
     }
 
     public function editWorkshop($id){
 
-        $editWorkshop = Event::with([
+        $editEvent = Event::with([
             'languages',
             'audiences',
             'audienceCountry',
+            'tags',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -692,32 +697,65 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])->findOrFail($id);
 
-        $languageList = $editWorkshop->languages->pluck('language')->implode(',') ?? '';
-        $selectedAudiences = $editWorkshop->audiences->pluck('audience')->toArray();
-        //$selectedCountries = $editWorkshop->audienceCountries->pluck('country_id')->toArray();
+        $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
+        $tags = $editEvent->tags->pluck('tag')->implode(',') ?? '';
+        $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
+        
 
-        $learningList = $editWorkshop->learnings
+        $learningList = $editEvent->learnings
             ->pluck('learning', 'id')
             ->toArray();
 
-        $skillList = $editWorkshop->skills->pluck('skill')->implode(',') ?? '';
+        $requirementList = $editEvent->requirements
+            ->pluck('requirement', 'id')
+            ->toArray();
+
+        $sessionsBreakdownList = $editEvent->sessions
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'session' => $item->session, 
+                    'start_time' => $item->start_time,
+                    'end_time'   => $item->end_time,
+                    'description' => $item->description,
+                ];
+            });
+
+        $sessionsSpeakerList = $editEvent->speakers
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'name' => $item->name, 
+                    'email' => $item->email,
+                    'designation' => $item->designation,
+                    'university' => $item->university,
+                    'bio' => $item->bio,
+                    'social_link' => $item->social_link,
+                    'photo' => $item->photo ? tmp_aws_media($item->photo) : null,
+                ];
+            });
+
+        $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? '';
 
         $countries = Country::where('status',1)
             ->orderBy('name','ASC')
-            ->get();
+            ->get();  
+       
 
         $data = [
-            'editWorkshop' => $editWorkshop,
+            'editEvent' => $editEvent,
             'languageList' => $languageList,
             'countries' => $countries,
-            'selectedAudiences' => $selectedAudiences,
-            //'selectedCountries' => $selectedCountries,
+            'selectedAudiences' => $selectedAudiences, 
             'learningList' => $learningList,
-            'skillList'    => $skillList,
-
+            'requirementList' => $requirementList,
+            'sessionsBreakdownList' => $sessionsBreakdownList,
+            'sessionsSpeakerList' => $sessionsSpeakerList,
+            'skillList'=> $skillList,
+            'tags'    => $tags, 
         ];
 
-        return view('research_cafe.cafe_admin.workshop.edit_workshop', $data);
+        return view('research_cafe.cafe_admin.workshop.edit_workshop_new', $data);
     }
 
 
