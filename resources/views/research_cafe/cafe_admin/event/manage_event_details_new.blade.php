@@ -1460,32 +1460,44 @@
                         <!-- Organizer -->
                         @if(!empty($eventDetails->host_company_id) || !empty($eventDetails->host_member_id))
                             <div class="rc-card pb mb-3">
-                                @if(!empty($eventDetails->host_company_id))
+                                @php
+                                    $member = $eventDetails->hostMember;
+                                    $company = $eventDetails->hostCompany;
+
+                                    $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
+                                    $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
+                                @endphp
+                                @if(!empty($eventDetails->host_company_id) && $company)
                                     <div class="sec-label sec-label--tight">Organizer</div>
                                         <div class="d-flex align-items-center gap-3">
-                                            <div class="org-avatar">{{ isset($eventDetails->hostCompany->name) ? strtoupper(substr($eventDetails->hostCompany->name, 0, 1)) : '' }}</div>
+                                            <div class="org-avatar"> 
+                                                @if($eventDetails->host_company_id && $company && $company->logo)
+                                                    <img src="{{ tmp_aws_media($company->logo) }}" alt="Company" class="img-fluid">
+                                                @else
+                                                  <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Company"></i>
+                                                @endif
+                                            </div>
                                             <div>
-                                            <div class="org-name">{{ $eventDetails->hostCompany->name ?? '' }}</div>
+                                            <div class="org-name">{{ $company->name ?? '' }}</div>
                                             {{-- <div class="org-role">Primary Organizer</div> --}}
-                                            <div class="org-email">{{ $eventDetails->hostCompany->email ?? '' }}</div>
+                                            <div class="org-email">{{ $company->email ?? '' }}</div>
                                             </div>
                                         </div>
                                     </div>
                                 @endif
                                 <!-- Host -->
-                                @if(!empty($eventDetails->host_member_id))
+                                @if(!empty($eventDetails->host_member_id) && $member)
                                     <div class="rc-card pb mb-3">
                                         <div class="sec-label sec-label--tight">Host</div>
                                         <div class="d-flex align-items-center gap-3">
                                             <div class="org-avatar">
-                                                {{ isset($eventDetails->hostMember->first_name) ? strtoupper(substr($eventDetails->hostMember->first_name, 0, 1)) : '' }}
-                                                {{ isset($eventDetails->hostMember->last_name) ? strtoupper(substr($eventDetails->hostMember->last_name, 0, 1)) : '' }}
+                                                {{ $firstInitial }}{{ $lastInitial }}
                                             </div>
                                             <div>
                                             <div class="org-name">
-                                                <a href="{{ url('admin/member-profile')}}/{{$eventDetails->hostMember->id}}">{{ $eventDetails->hostMember->first_name ?? '' }} {{ $eventDetails->hostMember->last_name ?? '' }}</a>
+                                                <a href="{{ url('admin/member-profile')}}/{{$member->id}}">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>
                                             </div>
-                                            <div class="org-role">{{ $eventDetails->hostMember->membership_number ?? '' }}</div>
+                                            <div class="org-role">{{ $member->membership_number ?? '' }}</div>
                                             </div>
                                         </div>
                                     </div>

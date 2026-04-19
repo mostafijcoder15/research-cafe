@@ -1068,16 +1068,28 @@
                             <div class="rc-card pb mb-3">
                                 @if($eventDetails->host_member_id || $eventDetails->host_company_id)
                                     <div class="sec-label">Hosted By</div>
+                                    @php
+                                        $member = $eventDetails->hostMember;
+                                        $company = $eventDetails->hostCompany;
+
+                                        $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
+                                        $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
+                                    @endphp
                                     <div class="host-row">
-                                        <div class="host-ava">AK</div>
+                                        <div class="host-ava">
+                                            @if($eventDetails->host_member_id && $member)
+                                                {{ $firstInitial }}{{ $lastInitial }} 
+                                            @elseif($eventDetails->host_company_id && $company && $company->logo)
+                                                <img src="{{ tmp_aws_media($company->logo) }}" alt="Host Avatar" class="img-fluid">
+                                            @endif
+                                        </div>
                                         <div>
                                             <div class="host-name">
-                                                @if($eventDetails->host_member_id)
-                                                    {{ optional($eventDetails->hostMember)->first_name }}
-                                                    {{ optional($eventDetails->hostMember)->last_name }}
-
-                                                @elseif($eventDetails->host_company_id)
-                                                    {{ optional($eventDetails->hostCompany)->name }} 
+                                                @if($eventDetails->host_member_id && $member)
+                                                    {{ $member->first_name }}
+                                                    {{ $member->last_name }} 
+                                                @elseif($eventDetails->host_company_id && $company)
+                                                    {{ $company->name }} 
                                                 @endif
                                             </div> 
                                             {{-- <div class="host-name">Dr. Ananya Krishnan</div> --}}
