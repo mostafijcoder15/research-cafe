@@ -2260,7 +2260,7 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar"> 
-                                <a href="{{ url('admin/manage-event-new')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline">Save as Draft</button> --}}
                                 <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
                                     Continue to Speakers &amp; Content

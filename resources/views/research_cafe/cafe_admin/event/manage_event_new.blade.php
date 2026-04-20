@@ -297,7 +297,7 @@
                         All Events 
                     </div>
                     <div class="col-md-2">
-                        <a href="{{ route('admin.create-event-new') }}" type="button" class="btn gen_btn">Create New Event</a>
+                        <a href="{{ route('admin.create-event') }}" type="button" class="btn gen_btn">Create New Event</a>
                     </div> 
                 </div>
                 <!-- Filter Bar -->

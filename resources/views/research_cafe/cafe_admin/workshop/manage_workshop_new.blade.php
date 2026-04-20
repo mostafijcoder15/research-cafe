@@ -247,31 +247,42 @@
                                 <div class="sec-eyebrow">All Platform Workshops</div>
                                 <h1>Manage <em>Workshops</em></h1>
                                 <p class="hero-sub">Oversee workshop sessions, track participant registrations, and manage capacity across all running series.</p>
-                                <div class="hero-badges">
-                                <span class="gen-badge green"><span class="pulse-dot"></span>1 Running Now</span>
-                                <span class="gen-badge dark-blue ms-1">6 Total Running</span>
-                                <span class="gen-badge orange ms-1">2 Near Capacity</span>
+                                <div class="hero-badges"> 
+                                    @if($liveEventCount > 0)
+                                        <span class="gen-badge green">
+                                            <span class="pulse-dot"></span>
+                                            {{ $liveEventCount }} Running Now
+                                        </span>
+                                    @endif
+                                    <span class="gen-badge dark-blue ms-1">6 Total Running</span>
+                                    <span class="gen-badge orange ms-1">2 Near Capacity</span>
+                                    {{-- @if($todayRegisteredMemberCount > 0)
+                                        <span class="gen-badge dark-blue ms-1">{{ $todayRegisteredMemberCount }} Registrations Today</span>
+                                    @endif
+                                    @if($draftEventCount > 0)
+                                        <span class="gen-badge orange ms-1">{{ $draftEventCount }} Awaiting Approval</span>
+                                    @endif --}}
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">1</div>
+                                        <div class="stat-value">{{$allEventCount}}</div>
                                         <div class="stat-label">Workshops</div>
-                                        <div class="stat-delta">↑ Running</div>
+                                        <div class="stat-delta">Running</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">22</div>
+                                        <div class="stat-value">{{ $registeredMemberCount }}</div>
                                         <div class="stat-label">Registered</div>
-                                        <div class="stat-delta">↑ 73% fill</div>
+                                        <div class="stat-delta">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">1</div>
+                                        <div class="stat-value">{{$activeEventCount}}</div>
                                         <div class="stat-label">Active</div>
                                         <div class="stat-delta">Running</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">0</div>
+                                        <div class="stat-value stat-value-warn">{{$draftEventCount}}</div>
                                         <div class="stat-label">Near Full</div>
                                         <div class="stat-delta">All good</div>
                                     </div>
@@ -281,25 +292,30 @@
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <!-- Workshops Table -->
+                <!-- Workshops Table --> 
                 <div class="sec-label">
-                    All Workshops
+                    <div class="col-md-10"> 
+                        All Workshops 
+                    </div>
+                    <div class="col-md-2">
+                        <a href="{{ route('admin.create-workshop') }}" type="button" class="btn gen_btn">Create New Workshops</a>
+                    </div> 
                 </div>
                 <!-- Filter Bar -->
                 <div class="filter-bar mb-4">
                     <span class="filter-label">Filter:</span>
-                    <button class="filter-chip active">All <span class="filter-count-badge">3</span></button>
-                    <button class="filter-chip active-green">Active <span class="filter-count-badge">2</span></button>
-                    <button class="filter-chip">Draft</button>
-                    <button class="filter-chip">Paid</button>
-                    <button class="filter-chip">Free</button>
+                    <button class="filter-chip active filter_section" data-status="all">All @if($allEventCount > 0)<span class="filter-count-badge">{{$allEventCount}}</span> @endif</button> 
+                    <button class="filter-chip active-green filter_section" data-status="publish">Active @if($activeEventCount > 0)<span class="filter-count-badge">{{$activeEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="draft">Draft @if($draftEventCount > 0)<span class="filter-count-badge">{{$draftEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="paid">Paid @if($paidEventCount > 0)<span class="filter-count-badge filter_section">{{$paidEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="free">Free @if($freeEventCount > 0)<span class="filter-count-badge">{{$freeEventCount}}</span> @endif</button>
                     <div class="filter-divider"></div>
-                    <button class="filter-chip"><i class="fi fi-rr-users d-flex fi-2"></i>In Person</button>
-                    <button class="filter-chip"><i class="fi fi-rr-computer d-flex fi-2"></i>Online</button>
+                    <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person @if($inPersonEventCount > 0)<span class="filter-count-badge">{{$inPersonEventCount}}</span> @endif</button>
+                    <button class="filter-chip filter_section" data-status="online"><i class="fi fi-rr-computer d-flex fi-2"></i>Online @if($onlineEventCount > 0)<span class="filter-count-badge">{{$onlineEventCount}}</span> @endif</button>
                     <div class="filter-divider"></div>
                     <div class="search-box ms-auto">
                         <i class="fi fi-rr-search d-flex"></i>
-                        <input type="text" placeholder="Search workshops…"/>
+                        <input type="text" class="search_section" placeholder="Search events…"/>
                     </div>
                 </div>
                 <div class="data-card">
@@ -307,102 +323,19 @@
                         <div class="card-header-title">
                             <i class="fi fi-rr-clock d-flex"></i>
                             Workshops List
-                            <span class="gen-badge">6 Running</span>
+                            <span class="gen-badge">{{ $allEventCount }} Running</span>
                         </div>
                         <div class="card-header-right">
-                            <div class="type-tabs">
-                                <button class="type-tab active">All</button>
-                                <button class="type-tab">Active</button>
-                                <button class="type-tab">Draft</button>
+                            <div class="type-tabs"> 
+                                <button class="type-tab active filter_section" data-status="all">All</button>
+                                <button class="type-tab filter_section" data-status="publish">Active</button>
+                                <button class="type-tab filter_section" data-status="draft">Draft</button>
                             </div>
                             <a class="act-link ms-3" href="#">Export CSV →</a>
                         </div>
-                    </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Workshop Title</th>
-                                        <th>Date / Time</th>
-                                        <th>Host</th>
-                                        <th>Admission</th>
-                                        <th>Registered</th>
-                                        <th class="text-center">Status</th>
-                                        <th class="text-center">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><span class="sl-num">01</span></td>
-                                        <td>
-                                            <span class="theme-bold">Qualitative Research Methods</span>
-                                            <div class="icon-text">
-                                                <span class="item">
-                                                    <i class="fi fi-rr-computer"></i>
-                                                    Online
-                                                </span>
-                                                <span class="item">
-                                                    <i class="fi fi-rr-pending"></i>
-                                                    3 hours
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            10 Mar 2026
-                                            <span class="light-text d-block">3:00 PM</span>
-                                        </td>
-                                        <td>
-                                            Dr. Priya Mehta
-                                            <br>
-                                            <span class="gen-badge mt-1">Member</span>
-                                        </td>
-                                        <td>
-                                            <span class="gen-badge green mb-1">Paid</span>
-                                            <br>
-                                            <span class="admission-price">£ 35.00</span>
-                                        </td>
-                                        <td>
-                                            <div class="reg-bar">
-                                                <div class="reg-label">22 / 30</div>
-                                                <div class="bar-track"><div class="bar-fill" style="width:73%"></div></div>
-                                                <span class="reg-pct-muted">73% full</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="gen-badge green">Active</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="View">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Edit">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </a>
-                                                <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="8">
-                                            <div class="empty-state">No more Workshops available — <a href="#">Create one</a></div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <!-- Pagination -->
-                            <div class="pagination-bar">
-                                <span class="pagination-info">Showing <strong>1–3</strong> of <strong>3</strong> workshops</span>
-                                <div class="pagination-controls">
-                                    <button class="page-btn" disabled><i class="fi fi-rr-angle-left d-flex fi-2"></i></button>
-                                    <button class="page-btn active">1</button>
-                                    <button class="page-btn" disabled><i class="fi fi-rr-angle-right d-flex fi-2"></i></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    </div> 
+
+                    <div id="manage_workshop_list"></div>   
                 </div>
             </div>
         </div>
@@ -412,6 +345,46 @@
  
 @push('js')
  <script>
+    $(function(){
+        fetch_sub_content(
+            '#manage_workshop_list',
+            "{!! route('admin.sub-content', ['name'=>'manage_workshop_list']) !!}"
+        );
+
+        $(".filter_section").on("click", function(){
+
+            var filter_status = $(this).attr("data-status");
+
+            var obj ={
+                'filter_status':filter_status, 
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_workshop_list']) }}?"+form_data;  
+
+            fetch_sub_content(
+                '#manage_workshop_list',url 
+            );
+        })
+
+        $(".search_section").on("keyup", function(){
+            var search_value = $(this).val();
+            var obj ={
+                'search_value':search_value, 
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_workshop_list']) }}?"+form_data;  
+
+            fetch_sub_content(
+                '#manage_workshop_list',url
+            );
+        });
+
+        
+    });
     // Filter chip toggle
     document.querySelectorAll('.filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {

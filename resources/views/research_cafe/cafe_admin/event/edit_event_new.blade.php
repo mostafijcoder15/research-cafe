@@ -2267,7 +2267,7 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <a href="{{ url('admin/manage-event-new')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button> --}}
                                 <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
                                     Continue to Speakers &amp; Content
@@ -3474,7 +3474,7 @@ textarea {
             $('#btn_action_type').val(action);  
             ajax_form(self, function(form, res){  
                 if(res.action_type && res.action_type.trim().toLowerCase() === 'publish'){  
-                    window.location.href = baseUrl + '/admin/manage-event-new';
+                    window.location.href = baseUrl + '/admin/manage-event';
                 } 
             });
         });

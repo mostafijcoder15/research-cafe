@@ -961,7 +961,7 @@
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb bg-white rounded p-2 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('/admin/manage-event-new') }}">Manage Event</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('/admin/manage-event') }}">Manage Event</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Details</li>
                     </ul>
                 </nav>
@@ -1029,7 +1029,18 @@
                                     </div>
                                     <div class="stat-item">
                                         <span class="stat-value">
-                                           {{ ($start && $end) ? $start->diff($end)->format('%h hrs %i min') : '' }}
+                                            @if($start && $end)
+                                                @php
+                                                    $diff = $start->diff($end);
+                                                    $hours = $diff->h;
+                                                    $minutes = $diff->i;
+                                                @endphp
+
+                                                {{ 
+                                                    ($hours ? $hours . ' hrs ' : '') . 
+                                                    ($minutes ? $minutes . ' min' : '') 
+                                                }}
+                                            @endif
                                         </span>
                                         <span class="stat-label">Duration</span>
                                     </div>
@@ -1315,11 +1326,13 @@
                                          </span>
                                     </div>
                                 @endif
+                                 
                                 @php
-                                    $start = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
-                                    $end = \Carbon\Carbon::parse($eventDetails->end_date.' '.$eventDetails->end_time);
-                                    $now = \Carbon\Carbon::now(); 
-                                    $isEnded = $now->greaterThan($end);
+                                    $tz = 'UTC';
+                                    $now = \Carbon\Carbon::now($tz); 
+                                    $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date . ' ' . $eventDetails->start_time, $tz);
+                                    $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date . ' ' . $eventDetails->end_time, $tz);  
+                                    $isEnded = $now->greaterThan($endDateTime); 
                                 @endphp
                                 <div class="info-row">
                                     <i class="fi fi-rr-hourglass info-icon"></i>
@@ -1327,14 +1340,21 @@
                                     @if($isEnded)
                                        <span class="info-val"> Event ended </span>
                                     @else
-                                        @php
-                                            $totalMinutes = $start->diffInMinutes($end);
-                                            $hours = intdiv($totalMinutes, 60);
-                                            $minutes = $totalMinutes % 60; 
-                                        @endphp
-                                        <span class="info-val">
-                                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
-                                        </span>
+                                        @php 
+                                            $duration = $startDateTime->diff($endDateTime);
+                                            $hours = $duration->h;
+                                            $minutes = $duration->i;
+                                        @endphp 
+                                        @if($hours > 0 || $minutes > 0)
+                                            <span class="info-val"> 
+                                                @if($hours > 0)
+                                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
+                                                @endif 
+                                                @if($minutes > 0)  
+                                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                @endif
+                                            </span>
+                                        @endif
                                     @endif
                                      
                                 </div>

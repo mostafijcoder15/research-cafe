@@ -9,6 +9,7 @@ use App\Models\Company;
 class Event extends Model
 {
     const TYPE_EVENT = 'event';
+    const TYPE_WORKSHOP = 'workshop';
 
     const ACTION_PUBLISH = 'publish';
     const ACTION_DRAFT   = 'draft';

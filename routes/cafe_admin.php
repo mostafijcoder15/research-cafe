@@ -59,18 +59,14 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchMyServiceAdmin'])
                 ->name('admin-cafe-my-service');
 
-        Route::get('manage-event',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventAdmin'])
-                ->name('admin.manage-event');
-        Route::get('manage-event-new',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventAdminNew'])
-                ->name('admin.manage-event-new');
-        Route::get('manage-workshop',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageWorkshopAdmin'])
-                ->name('admin.manage-workshop');
-        Route::get('manage-workshop-new',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageWorkshopAdminNew'])
-                ->name('admin.manage-workshop-new');
+        // Route::get('manage-event',
+        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventAdmin'])
+        //         ->name('admin.manage-event');
+       
+        // Route::get('manage-workshop',
+        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageWorkshopAdmin'])
+        //         ->name('admin.manage-workshop');
+        
         Route::get('manage-course',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageCourseAdmin'])
                 ->name('admin.manage-course');
@@ -109,16 +105,20 @@ Route::middleware(['admin.auth'])->group(function () {
                 ->name('admin.create-event');
 
         Route::get('event/create-new',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateEventAdminNew'])
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'createEvent'])
                 ->name('admin.create-event-new');
 
+        // Route::get('event/edit/{id}',
+        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEventAdmin'])
+        //         ->name('admin.edit-event');
+
         Route::get('event/edit/{id}',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEventAdmin'])
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEvent'])
                 ->name('admin.edit-event');
 
-        Route::get('event/edit-new/{id}',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEventAdminNew'])
-                ->name('admin.edit-event-new');
+         Route::get('manage-event',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'manageEvent'])
+                ->name('admin.manage-event');
 
         Route::get('/search-member/{search_terms}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'searchMember']);
@@ -129,18 +129,25 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::get('/search-member-number/{search_terms}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'searchByMemberNo']);
 
-        //Workshop
+       
+        // Workshop
         Route::get('workshop/create',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateWorkshopAdmin'])
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'createWorkshop'])
                 ->name('admin.create-workshop');
-
-        Route::get('workshop/create-new',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateWorkshopAdminNew'])
-                ->name('admin.create-workshop-new');
 
         Route::get('workshop/edit/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editWorkshop'])
                 ->name('admin.edit-workshop');
+
+        Route::get('manage-workshop',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'manageWorkshop'])
+                ->name('admin.manage-workshop');
+
+        Route::get('manage-workshop/details/{id}',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'manageWorkshopDetails'])
+                ->name('admin-cafe-manage-workshop-details');
+
+
         //Course
         Route::get('course/create',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateCourseAdmin'])
@@ -155,17 +162,15 @@ Route::middleware(['admin.auth'])->group(function () {
                 ->name('admin.edit-course');
 
         // Content Details
+        // Route::get('manage-event/details/{id}',
+        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventDetailsAdmin'])
+        //         ->name('admin-cafe-manage-event-details');
+
         Route::get('manage-event/details/{id}',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventDetailsAdmin'])
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'manageEventDetails'])
                 ->name('admin-cafe-manage-event-details');
 
-        Route::get('manage-event/details-new/{id}',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventDetailsAdminNew'])
-                ->name('admin-cafe-manage-event-details-new');
-
-        Route::get('manage-workshop/details/{id}',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageWorkshopDetails'])
-                ->name('admin-cafe-manage-workshop-details');
+        
 
         Route::get('manage-course/details/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageCourseDetails'])
