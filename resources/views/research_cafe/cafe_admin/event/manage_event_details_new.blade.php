@@ -14,7 +14,7 @@
 	font-weight: 800;
 	letter-spacing: 2px;
 	text-transform: uppercase;
-	color: var(--accent);
+	color: var(--primary);
 }
 .hero .hero-content .hero-ey-div {
 	height: 1px;
@@ -52,7 +52,7 @@
 	color: var(--border);
 }
 .hero .hero-content .hero-id__status {
-	color: var(--success);
+	color: var(--primary);
 	font-weight: 700;
 }
 .hero .hero-content h1{
@@ -482,11 +482,11 @@
 	height: 36px;
 	border-radius: 8px;
 	flex-shrink: 0;
-	background: var(--success-soft);
+	background: var(--primary-soft);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: var(--success);
+	color: var(--primary);
 	font-size: 17px;
 	line-height: 1;
 }
@@ -950,6 +950,10 @@
     .typeahead-template .empty-message {
         padding: 0.5rem 1rem;
         text-align: center;
+    }
+
+    .btn-rc-primary{
+        background: var(--primary) !important;
     }
 
 </style>

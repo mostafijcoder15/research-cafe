@@ -68,7 +68,7 @@ class ResearchCafeAdminController extends Controller
 
 
         $workshopQuery = (clone $baseQuery)
-            ->where('create_type', 'workshop')
+            ->where('create_type', Event::TYPE_WORKSHOP)
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -131,6 +131,90 @@ class ResearchCafeAdminController extends Controller
     //     ];
     //     return view('research_cafe.cafe_admin.event.create_event', $data);
     // }
+
+    public function manageEvent(){ 
+
+        $adminUser = Auth::guard('admin')->user(); 
+
+        $startOfWeek = Carbon::now()->startOfWeek(); // Monday
+        $endOfWeek   = Carbon::now()->endOfWeek();   // Sunday
+        $nowUtc      = Carbon::now('UTC');
+
+        // ---------------------------
+        // Main Event Counts
+        // ---------------------------
+        $counts = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('create_type', Event::TYPE_EVENT)
+            ->selectRaw("
+                COUNT(*) as allEventCount,
+                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as activeEventCount,
+                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as draftEventCount,
+                SUM(CASE WHEN admission_type = 'paid' THEN 1 ELSE 0 END) as paidEventCount,
+                SUM(CASE WHEN admission_type = 'free' THEN 1 ELSE 0 END) as freeEventCount,
+                SUM(CASE WHEN session_format = 'in_person' THEN 1 ELSE 0 END) as inPersonEventCount,
+                SUM(CASE WHEN session_format = 'online' THEN 1 ELSE 0 END) as onlineEventCount,
+                SUM(CASE WHEN created_at BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
+            ", [$startOfWeek, $endOfWeek])
+            ->first();
+
+        // ---------------------------
+        // Registered Members
+        // ---------------------------
+        $registeredMemberCount = EventMembership::where('created_by', $adminUser->id)->count();
+
+        $todayRegisteredMemberCount = EventMembership::where('created_by', $adminUser->id)
+            ->whereBetween('created_at', [
+                Carbon::today()->startOfDay(),
+                Carbon::today()->endOfDay()
+            ])
+            ->count();
+
+        // ---------------------------
+        // Live Events + Members
+        // --------------------------- 
+        $events = Event::where('status', 1)
+            ->where('created_by', $adminUser->id)
+            ->where('create_type', 'event')
+            ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
+
+        // Filter live events
+        $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
+            $tz = $event->time_zone ?? 'UTC';
+            
+            $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)->utc();
+            $end   = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)->utc();
+
+            return $nowUtc->between($start, $end);
+        })->pluck('id');
+
+        $liveEventCount = $liveEventIds->count();
+        $liveEventMemberCount = EventMembership::whereIn('event_id', $liveEventIds)->count();
+
+        // ---------------------------
+        // Prepare Data for View
+        // ---------------------------
+        $data = [
+            'allEventCount'            => $counts->allEventCount,
+            'thisWeekEventCount'       => $counts->thisWeekEventCount,
+            'activeEventCount'         => $counts->activeEventCount,
+            'draftEventCount'          => $counts->draftEventCount,
+            'paidEventCount'           => $counts->paidEventCount,
+            'freeEventCount'           => $counts->freeEventCount,
+            'inPersonEventCount'       => $counts->inPersonEventCount,
+            'onlineEventCount'         => $counts->onlineEventCount,
+            'registeredMemberCount'    => $registeredMemberCount,
+            'todayRegisteredMemberCount'=> $todayRegisteredMemberCount,
+            'liveEventCount'           => $liveEventCount,
+            'liveEventMemberCount'     => $liveEventMemberCount,
+            'adminUser'                => $adminUser,
+        ];
+
+        return view('research_cafe.cafe_admin.event.manage_event_new', $data);
+    }
+
+
     public function createEvent(){
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
@@ -138,50 +222,7 @@ class ResearchCafeAdminController extends Controller
             'countries'=> $countries,
         ];
         return view('research_cafe.cafe_admin.event.create_event_new', $data);
-    }
-
-    // public function editEventAdmin($id){
-
-    //     $editEvent = Event::with([
-    //         'languages',
-    //         'audiences',
-    //         'audienceCountry',
-    //         'hostMember',
-    //         'hostCompany',
-    //         'learnings',
-    //         'skills',
-    //         'requirements',
-    //         'sessions',
-    //         'speakers',
-    //     ])->findOrFail($id);
-
-    //     $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
-    //     $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
-    //     $selectedCountries = $editEvent->audienceCountries->pluck('country_id')->toArray();
-
-    //     $learningList = $editEvent->learnings
-    //         ->pluck('learning', 'id')
-    //         ->toArray();
-
-    //     $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? '';
-
-    //     $countries = Country::where('status',1)
-    //         ->orderBy('name','ASC')
-    //         ->get();
-
-    //     $data = [
-    //         'editEvent' => $editEvent,
-    //         'languageList' => $languageList,
-    //         'countries' => $countries,
-    //         'selectedAudiences' => $selectedAudiences,
-    //         'selectedCountries' => $selectedCountries,
-    //         'learningList' => $learningList,
-    //         'skillList'    => $skillList,
-
-    //     ];
-
-    //     return view('research_cafe.cafe_admin.event.edit_event', $data);
-    // }
+    } 
 
 
     public function editEvent($id){
@@ -259,6 +300,30 @@ class ResearchCafeAdminController extends Controller
         ];
 
         return view('research_cafe.cafe_admin.event.edit_event_new', $data);
+    }
+
+    public function manageEventDetails($id){
+        $adminUser = Auth::guard('admin')->user();
+
+        $eventDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountry',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id); 
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'eventDetails' => $eventDetails, 
+        ];
+
+        return view('research_cafe.cafe_admin.event.manage_event_details_new', $data);
     }
 
     // Typeahead Search Member
@@ -425,7 +490,7 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])
         ->where('status', 1)
-        ->where('create_type', '=', 'workshop')
+        ->where('create_type', Event::TYPE_WORKSHOP)
         ->orderBy('created_at', 'desc')
         ->paginate(50);
 
@@ -506,160 +571,7 @@ class ResearchCafeAdminController extends Controller
         ];
 
         return view('research_cafe.cafe_admin.event.manage_event', $data);
-    }
-
-    public function manageEvent(){ 
-
-        $adminUser = Auth::guard('admin')->user(); 
-
-        $startOfWeek = Carbon::now()->startOfWeek(); // Monday
-        $endOfWeek   = Carbon::now()->endOfWeek();   // Sunday
-        $nowUtc      = Carbon::now('UTC');
-
-        // ---------------------------
-        // Main Event Counts
-        // ---------------------------
-        $counts = Event::query()
-            ->where('created_by', $adminUser->id)
-            ->where('status', 1)
-            ->where('create_type', 'event')
-            ->selectRaw("
-                COUNT(*) as allEventCount,
-                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as activeEventCount,
-                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as draftEventCount,
-                SUM(CASE WHEN admission_type = 'paid' THEN 1 ELSE 0 END) as paidEventCount,
-                SUM(CASE WHEN admission_type = 'free' THEN 1 ELSE 0 END) as freeEventCount,
-                SUM(CASE WHEN session_format = 'in_person' THEN 1 ELSE 0 END) as inPersonEventCount,
-                SUM(CASE WHEN session_format = 'online' THEN 1 ELSE 0 END) as onlineEventCount,
-                SUM(CASE WHEN created_at BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
-            ", [$startOfWeek, $endOfWeek])
-            ->first();
-
-        // ---------------------------
-        // Registered Members
-        // ---------------------------
-        $registeredMemberCount = EventMembership::where('created_by', $adminUser->id)->count();
-
-        $todayRegisteredMemberCount = EventMembership::where('created_by', $adminUser->id)
-            ->whereBetween('created_at', [
-                Carbon::today()->startOfDay(),
-                Carbon::today()->endOfDay()
-            ])
-            ->count();
-
-        // ---------------------------
-        // Live Events + Members
-        // --------------------------- 
-        $events = Event::where('status', 1)
-            ->where('created_by', $adminUser->id)
-            ->where('create_type', 'event')
-            ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
-
-        // Filter live events
-        $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
-            $tz = $event->time_zone ?? 'UTC';
-            
-            $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)->utc();
-            $end   = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)->utc();
-
-            return $nowUtc->between($start, $end);
-        })->pluck('id');
-
-        $liveEventCount = $liveEventIds->count();
-        $liveEventMemberCount = EventMembership::whereIn('event_id', $liveEventIds)->count();
-
-        // ---------------------------
-        // Prepare Data for View
-        // ---------------------------
-        $data = [
-            'allEventCount'            => $counts->allEventCount,
-            'thisWeekEventCount'       => $counts->thisWeekEventCount,
-            'activeEventCount'         => $counts->activeEventCount,
-            'draftEventCount'          => $counts->draftEventCount,
-            'paidEventCount'           => $counts->paidEventCount,
-            'freeEventCount'           => $counts->freeEventCount,
-            'inPersonEventCount'       => $counts->inPersonEventCount,
-            'onlineEventCount'         => $counts->onlineEventCount,
-            'registeredMemberCount'    => $registeredMemberCount,
-            'todayRegisteredMemberCount'=> $todayRegisteredMemberCount,
-            'liveEventCount'           => $liveEventCount,
-            'liveEventMemberCount'     => $liveEventMemberCount,
-            'adminUser'                => $adminUser,
-        ];
-
-        return view('research_cafe.cafe_admin.event.manage_event_new', $data);
-    }
-
-    // public function researchManageEventDetailsAdmin($id){
-
-    //     $adminUser = Auth::guard('admin')->user();
-
-    //     $eventDetails = Event::with([
-    //         'languages',
-    //         'audiences',
-    //         'audienceCountry',
-    //         'hostMember',
-    //         'hostCompany',
-    //         'learnings',
-    //         'skills',
-    //         'requirements',
-    //         'sessions',
-    //         'speakers',
-    //     ])->findOrFail($id);
-
-    //     $eventMemberList = EventMembership::with('member')
-    //         ->where('event_id', $id)
-    //         ->get();
-
-    //     $data =[
-    //         'adminUser'=> $adminUser,
-    //         'eventDetails' => $eventDetails,
-    //         'eventMemberList' => $eventMemberList,
-    //     ];
-
-    //     return view('research_cafe.cafe_admin.event.manage_event_details', $data);
-    // }
-
-    public function manageEventDetails($id){
-        $adminUser = Auth::guard('admin')->user();
-
-        $eventDetails = Event::with([
-            'languages',
-            'audiences',
-            'audienceCountry',
-            'hostMember',
-            'hostCompany',
-            'learnings',
-            'skills',
-            'requirements',
-            'sessions',
-            'speakers',
-        ])->findOrFail($id); 
-
-        $data =[
-            'adminUser'=> $adminUser,
-            'eventDetails' => $eventDetails, 
-        ];
-
-        return view('research_cafe.cafe_admin.event.manage_event_details_new', $data);
-    }
-
-    // public function researchManageWorkshopAdmin(){
-    //     $adminUser = Auth::guard('admin')->user();
-    //     $workshops = Event::where('status', 1)
-    //         ->where('create_type',  '=', 'workshop') // Workshop
-    //         ->orderBy('created_at','DESC')
-    //         ->paginate(20);
-
-    //     $page_sl = new PageSL($workshops);
-
-    //     $data = [
-    //         'workshops'  => $workshops,
-    //         'page_sl' => $page_sl,
-    //         'adminUser' => $adminUser,
-    //     ];
-    //     return view('research_cafe.cafe_admin.workshop.manage_workshop', $data);
-    // } 
+    } 
   
 
     public function createWorkshop(){
@@ -761,7 +673,7 @@ class ResearchCafeAdminController extends Controller
         $counts = Event::query()
             ->where('created_by', $adminUser->id)
             ->where('status', 1)
-            ->where('create_type', 'workshop')
+            ->where('create_type', Event::TYPE_WORKSHOP)
             ->selectRaw("
                 COUNT(*) as allEventCount,
                 SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as activeEventCount,
@@ -791,7 +703,7 @@ class ResearchCafeAdminController extends Controller
         // --------------------------- 
         $events = Event::where('status', 1)
             ->where('created_by', $adminUser->id)
-            ->where('create_type', 'workshop')
+            ->where('create_type', Event::TYPE_WORKSHOP)
             ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
 
         // Filter live events
@@ -854,40 +766,98 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.workshop.manage_workshop_details_new', $data);
     }
 
-    public function researchManageCourseAdmin(){
+     
+    // Course
 
-        $adminUser = Auth::guard('admin')->user();
+    public function manageCourse(){
 
-        $courses = Event::where('status', 1)
-            ->where('create_type',  '=', 'course') // Course
-            ->orderBy('created_at','DESC')
-            ->paginate(20);
+        $adminUser = Auth::guard('admin')->user(); 
 
-        $page_sl = new PageSL($courses);
+        $startOfWeek = Carbon::now()->startOfWeek(); // Monday
+        $endOfWeek   = Carbon::now()->endOfWeek();   // Sunday
+        $nowUtc      = Carbon::now('UTC');
 
+        // ---------------------------
+        // Main Event Counts
+        // ---------------------------
+        $counts = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('create_type', Event::TYPE_COURSE)
+            ->selectRaw("
+                COUNT(*) as allEventCount,
+                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as activeEventCount,
+                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as draftEventCount,
+                SUM(CASE WHEN admission_type = 'paid' THEN 1 ELSE 0 END) as paidEventCount,
+                SUM(CASE WHEN admission_type = 'free' THEN 1 ELSE 0 END) as freeEventCount,
+                SUM(CASE WHEN session_format = 'in_person' THEN 1 ELSE 0 END) as inPersonEventCount,
+                SUM(CASE WHEN session_format = 'online' THEN 1 ELSE 0 END) as onlineEventCount,
+                SUM(CASE WHEN created_at BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
+            ", [$startOfWeek, $endOfWeek])
+            ->first();
+
+        // ---------------------------
+        // Registered Members
+        // ---------------------------
+        $registeredMemberCount = EventMembership::where('created_by', $adminUser->id)->count();
+
+        $todayRegisteredMemberCount = EventMembership::where('created_by', $adminUser->id)
+            ->whereBetween('created_at', [
+                Carbon::today()->startOfDay(),
+                Carbon::today()->endOfDay()
+            ])
+            ->count();
+
+        // ---------------------------
+        // Live Events + Members
+        // --------------------------- 
+        $events = Event::where('status', 1)
+            ->where('created_by', $adminUser->id)
+            ->where('create_type', Event::TYPE_COURSE)
+            ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
+
+        // Filter live events
+        $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
+            $tz = $event->time_zone ?? 'UTC';
+            
+            $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)->utc();
+            $end   = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)->utc();
+
+            return $nowUtc->between($start, $end);
+        })->pluck('id');
+
+        $liveEventCount = $liveEventIds->count();
+        $liveEventMemberCount = EventMembership::whereIn('event_id', $liveEventIds)->count();
+
+        // ---------------------------
+        // Prepare Data for View
+        // ---------------------------
         $data = [
-            'courses'  => $courses,
-            'page_sl' => $page_sl,
-            'adminUser' => $adminUser,
+            'allEventCount'            => $counts->allEventCount,
+            'thisWeekEventCount'       => $counts->thisWeekEventCount,
+            'activeEventCount'         => $counts->activeEventCount,
+            'draftEventCount'          => $counts->draftEventCount,
+            'paidEventCount'           => $counts->paidEventCount,
+            'freeEventCount'           => $counts->freeEventCount,
+            'inPersonEventCount'       => $counts->inPersonEventCount,
+            'onlineEventCount'         => $counts->onlineEventCount,
+            'registeredMemberCount'    => $registeredMemberCount,
+            'todayRegisteredMemberCount'=> $todayRegisteredMemberCount,
+            'liveEventCount'           => $liveEventCount,
+            'liveEventMemberCount'     => $liveEventMemberCount,
+            'adminUser'                => $adminUser,
         ];
+        return view('research_cafe.cafe_admin.course.manage_course_new', $data);
+    }  
 
-        return view('research_cafe.cafe_admin.course.manage_course', $data);
-    }
+    public function createCourse(){
 
-    public function researchManageCourseAdminNew(){
-        return view('research_cafe.cafe_admin.course.manage_course_new');
-    }
-
-    public function researchCreateCourseAdmin(){
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [
             'countries'=> $countries,
         ];
-        return view('research_cafe.cafe_admin.course.create_course', $data);
-    }
 
-    public function researchCreateCourseAdminNew(){
-        return view('research_cafe.cafe_admin.course.create_course_new');
+        return view('research_cafe.cafe_admin.course.create_course_new',$data);
     }
 
     public function editCourse($id){
@@ -896,6 +866,7 @@ class ResearchCafeAdminController extends Controller
             'languages',
             'audiences',
             'audienceCountry',
+            'tags',
             'hostMember',
             'hostCompany',
             'learnings',
@@ -906,34 +877,67 @@ class ResearchCafeAdminController extends Controller
         ])->findOrFail($id);
 
         $languageList = $editCourse->languages->pluck('language')->implode(',') ?? '';
+        $tags = $editCourse->tags->pluck('tag')->implode(',') ?? '';
         $selectedAudiences = $editCourse->audiences->pluck('audience')->toArray();
-        //$selectedCountries = $editCourse->audienceCountries->pluck('country_id')->toArray();
+        
 
         $learningList = $editCourse->learnings
             ->pluck('learning', 'id')
             ->toArray();
 
+        $requirementList = $editCourse->requirements
+            ->pluck('requirement', 'id')
+            ->toArray();
+
+        $sessionsBreakdownList = $editCourse->sessions
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'session' => $item->session, 
+                    'start_time' => $item->start_time,
+                    'end_time'   => $item->end_time,
+                    'description' => $item->description,
+                ];
+            });
+
+        $sessionsSpeakerList = $editCourse->speakers
+            ->map(function($item){
+                return [
+                    'id' => $item->id,
+                    'name' => $item->name, 
+                    'email' => $item->email,
+                    'designation' => $item->designation,
+                    'university' => $item->university,
+                    'bio' => $item->bio,
+                    'social_link' => $item->social_link,
+                    'photo' => $item->photo ? tmp_aws_media($item->photo) : null,
+                ];
+            });
+
         $skillList = $editCourse->skills->pluck('skill')->implode(',') ?? '';
 
         $countries = Country::where('status',1)
             ->orderBy('name','ASC')
-            ->get();
+            ->get();  
+       
 
         $data = [
             'editCourse' => $editCourse,
             'languageList' => $languageList,
             'countries' => $countries,
-            'selectedAudiences' => $selectedAudiences,
-            //'selectedCountries' => $selectedCountries,
+            'selectedAudiences' => $selectedAudiences, 
             'learningList' => $learningList,
-            'skillList'    => $skillList,
-
+            'requirementList' => $requirementList,
+            'sessionsBreakdownList' => $sessionsBreakdownList,
+            'sessionsSpeakerList' => $sessionsSpeakerList,
+            'skillList'=> $skillList,
+            'tags'    => $tags, 
         ];
 
-        return view('research_cafe.cafe_admin.course.edit_course', $data);
+        return view('research_cafe.cafe_admin.course.edit_course_new', $data);
     }
 
-    public function researchManageCourseDetails($id){
+    public function manageCourseDetails($id){
 
         $adminUser = Auth::guard('admin')->user();
 
@@ -948,19 +952,14 @@ class ResearchCafeAdminController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id);
-
-        $eventMemberList = EventMembership::with('member')
-            ->where('event_id', $id)
-            ->get();
+        ])->findOrFail($id); 
 
         $data =[
             'adminUser'=> $adminUser,
-            'courseDetails' => $courseDetails,
-            'eventMemberList' => $eventMemberList,
+            'courseDetails' => $courseDetails, 
         ];
 
-        return view('research_cafe.cafe_admin.course.manage_course_details', $data);
+        return view('research_cafe.cafe_admin.course.manage_course_details_new', $data);
     }
 
     public function researchManageServiceAdmin(){

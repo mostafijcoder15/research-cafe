@@ -367,6 +367,151 @@ class SubContentController extends Controller
                 })
                 ->paginate(20);
 
+        }elseif($name=="manage_course_list"){ 
+
+            $adminUser = Auth::guard('admin')->user(); 
+
+            $timezone = local_tz($adminUser); // user timezone
+            $now = Carbon::now($timezone); 
+
+            $events = Event::with([
+                'languages', 
+                'tags',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])
+            ->where('status', 1)
+            ->where('create_type', Event::TYPE_COURSE)
+
+            ->when($req->filled('search_value'), function ($q) use ($req) {
+                $q->where('title', 'like', '%' . $req->search_value . '%');
+            })
+            
+            ->when($req->filter_status === 'publish', function ($q) {
+                $q->where('action_type', Event::ACTION_PUBLISH);
+            })
+            
+            ->when($req->filter_status === 'draft', function ($q) {
+                $q->where('action_type', Event::ACTION_DRAFT);
+            })
+            
+            ->when($req->filter_status === 'paid', function ($q) {
+                $q->where('admission_type', Event::ADMISSION_PAID);
+            })
+            
+            ->when($req->filter_status === 'free', function ($q) {
+                $q->where('admission_type', Event::ADMISSION_FREE);
+            })
+            
+            ->when($req->filter_status === 'in_person', function ($q) {
+                $q->where('session_format', Event::FORMAT_IN_PERSON);
+            })
+            
+            ->when($req->filter_status === 'online', function ($q) {
+                $q->where('session_format', Event::FORMAT_ONLINE);
+            })
+
+            ->orderByDesc('created_at')
+            ->paginate(50);
+
+            $events->getCollection()->transform(function ($event) {
+
+                $tz = $event->time_zone ?? 'UTC';
+
+                $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)
+                            ->setTimezone('UTC');
+
+                $end = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)
+                            ->setTimezone('UTC');
+
+                $now = Carbon::now('UTC');
+
+                $event->is_live = $now->between($start, $end);
+
+                return $event;
+            }); 
+
+
+            $page_sl = new PageSL($events);
+
+            $data = [
+                'events'  => $events,
+                'page_sl' => $page_sl,
+                'adminUser' => $adminUser,
+            ];
+
+        }elseif($name=="course_member_list"){ 
+
+            $data['courseMemberList'] = EventMembership::with('member')
+                ->where('event_id', $req->event_id)
+                // Filter by dropdown value
+                ->when($req->has('value') && $req->value, function ($query) use ($req) {
+                    $query->whereHas('member', function ($q) use ($req) {
+                        $q->where('current_level', $req->value);
+                    });
+                })
+                // Filter by search input
+                ->when($req->has('search') && $req->search, function ($query) use ($req) {
+                    $query->whereHas('member', function ($q) use ($req) {
+                        $q->where(function ($q2) use ($req) {
+                            $q2->where('first_name', 'like', '%' . $req->search . '%')
+                            ->orWhere('last_name', 'like', '%' . $req->search . '%')
+                            ->orWhere('email', 'like', '%' . $req->search . '%')
+                            ->orWhere('membership_number', 'like', '%' . $req->search . '%');
+                        });
+                    });
+                })
+                ->paginate(20);
+
+        }elseif($name=="course_content_review_publish_section"){
+
+            $editCourse = Event::with([
+                'languages',
+                'audiences',
+                'audienceCountry',
+                'tags',
+                'hostMember',
+                'hostCompany',
+                'learnings',
+                'skills',
+                'requirements',
+                'sessions',
+                'speakers',
+            ])->findOrFail($req->event_id); 
+ 
+
+            $completion = [ 
+                'title_summary'      => !empty($editCourse->title) && !empty($editCourse->summary),
+                'description'        => !empty($editCourse->description),
+                'date_time'          => !empty($editCourse->start_date) && !empty($editCourse->end_date),
+                'session_format'     => !empty($editCourse->session_format),
+                'host_info'          => !empty($editCourse->host_member_id) || !empty($editCourse->host_company_id),
+                'audience_access'    => !empty($editCourse->audience) || !empty($editCourse->audience_country),
+                'learning_outcomes'  => $editCourse->learnings()->count() > 0,
+                'speakers'           => $editCourse->speakers()->count() > 0,
+                'banner'             => !empty($editCourse->banner),
+                'session_breakdown'  => $editCourse->sessions()->count() > 0,  
+                'event_tags'         => $editCourse->tags()->count() > 0, 
+            ]; 
+
+            // count completed
+            $total = count($completion);
+            $completed = collect($completion)->filter()->count();
+            $percentage = round(($completed / $total) * 100);  
+        
+
+            $data = [
+                'editCourse'=> $editCourse,  
+                'total'     => $total,
+                'completed' => $completed,
+                'percentage'=> $percentage, 
+                'completion'=> $completion, 
+            ];
         }
 
 		else $name='default';

@@ -5,7 +5,7 @@
             <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
             </div>
             <div>
-            <div class="form-topbar-title">Preview Event</div>
+            <div class="form-topbar-title">Preview Workshop</div>
             <div class="form-topbar-sub"> Review &amp; Publish</div>
             </div>
         </div> 
@@ -423,9 +423,9 @@
             <!-- Publish panel -->
             <div class="publish-panel">
                 <div class="publish-panel-title">Ready to go live?</div>
-                <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
+                <div class="publish-panel-desc">Your workshop will be visible to your selected audience immediately after publishing.</div>
                 <button class="btn btn-white w-100 justify-content-center" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
-                <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
+                <i class="fi fi-rr-check-circle d-flex"></i>Publish Workshop
                 </button>
                 <button class="btn-ghost-white w-100" name="action" value="draft">Save as Draft</button>
             </div>
@@ -494,7 +494,7 @@
             </div>
             <!-- Snapshot -->
             <div class="sidebar-panel">
-                <div class="sidebar-panel-title">Event Snapshot</div>
+                <div class="sidebar-panel-title">Workshop Snapshot</div>
                 <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">{{ $editEvent->start_date ?  date('d M Y', strtotime($editEvent->start_date)) : ''}}</span></div>
                 <div class="snapshot-row"><span class="snapshot-label">Duration</span>
                     @php
@@ -504,7 +504,7 @@
                         $isEnded = $now->greaterThan($end);
                     @endphp
                     @if($isEnded)
-                        <span class="snapshot-val">Event ended</span> 
+                        <span class="snapshot-val">Workshop ended</span> 
                     @else
                         @php
                             $totalMinutes = $start->diffInMinutes($end);

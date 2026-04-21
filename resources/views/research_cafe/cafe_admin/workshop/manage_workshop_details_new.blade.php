@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Manage Event Details @endpush
+@push('title') Manage Workshop Details @endpush
 @push('css')
 <style>
 /* ── HERO ── */
@@ -458,7 +458,7 @@
 .info-list .capacity-bar-fill {
 	height: 100%;
 	width: 27%;
-	background: linear-gradient(90deg, var(--primary), var(--primary-light));
+	background: linear-gradient(90deg, var(--success), var(--success-light));
 	border-radius: 10px;
 }
 .info-list .capacity-remaining {
@@ -952,6 +952,10 @@
         text-align: center;
     }
 
+    .btn-rc-primary{
+        background: var(--success) !important;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1062,7 +1066,7 @@
                                 <div class="countdown-badge">
                                     <div class="cd-header">
                                         <div class="cd-dot"></div>
-                                        <div class="cd-label">Event Starts In</div>
+                                        <div class="cd-label">Workshop Starts In</div>
                                     </div>
                                     @php
                                         $tz = 'UTC'; 
@@ -1115,7 +1119,7 @@
                     <div class="col-lg-8">
                         <!-- About -->
                         <div class="rc-card pb mb-3">
-                            <div class="sec-label">Event Details</div>
+                            <div class="sec-label">Workshop Details</div>
                                 @if(!empty($workshopDetails->banner))
                                     <div class="review-banner-placeholder"> 
                                         <img src="{{ $workshopDetails->banner ? tmp_aws_media($workshopDetails->banner) : asset('/web/images/1200360.png') }}"
@@ -1269,7 +1273,7 @@
                     <div class="col-lg-4">
                         <!-- Event Info -->
                         <div class="rc-card pb mb-3">
-                            <div class="sec-label sec-label--tight">Event Info</div>
+                            <div class="sec-label sec-label--tight">Workshop Info</div>
                             <div class="info-list">
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
@@ -1338,7 +1342,7 @@
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
                                     @if($isEnded)
-                                       <span class="info-val"> Event ended </span>
+                                       <span class="info-val"> Workshop ended </span>
                                     @else
                                         @php 
                                             $duration = $startDateTime->diff($endDateTime);
@@ -1554,7 +1558,7 @@
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
                             <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
-                            <div class="stat-lbl">Days to Event</div>
+                            <div class="stat-lbl">Days to Workshop</div>
                             <div class="stat-sub">
                                 {{ $workshopDetails->start_date ?  \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M Y') : ''}},
                                 {{ $workshopDetails->start_time 
@@ -1664,7 +1668,7 @@
 
         // ❗ Event Ended (CHECK FIRST)
         if (eventEnd && now >= eventEnd) {
-            document.getElementById("countdown-units").innerHTML = "<strong>✅ Event Ended</strong>";
+            document.getElementById("countdown-units").innerHTML = "<strong>✅ Workshop Ended</strong>";
             return;
         }
 

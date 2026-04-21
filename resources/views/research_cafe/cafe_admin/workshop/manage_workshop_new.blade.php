@@ -323,7 +323,7 @@
                         <div class="card-header-title">
                             <i class="fi fi-rr-clock d-flex"></i>
                             Workshops List
-                            <span class="gen-badge">{{ $allEventCount }} Running</span>
+                            <span class="gen-badge">{{ $allEventCount }} workshops</span>
                         </div>
                         <div class="card-header-right">
                             <div class="type-tabs"> 
