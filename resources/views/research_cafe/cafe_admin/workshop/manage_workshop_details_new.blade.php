@@ -980,17 +980,37 @@
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 <div class="hero-eyebrow">
-                                    <span class="hero-ey-lbl">Upcoming Workshop</span>
-                                    <div class="hero-ey-div"></div>
-                                    <span class="gen-badge green">
-                                        <div class="hero-pill-dot"></div>
-                                        Registration Open
-                                    </span>
+                                    <span class="hero-ey-lbl">Upcoming Workshop</span> 
+                                    @php
+                                        $now = \Carbon\Carbon::now();
+
+                                        $isPublished = $workshopDetails->action_type == 'publish'; 
+                                        
+                                        $deadline = null;
+
+                                        if (!empty($workshopDetails->registration_deadline) && !empty($workshopDetails->registration_deadline_time)) {
+                                            $deadline = \Carbon\Carbon::parse(
+                                                $workshopDetails->registration_deadline . ' ' . $workshopDetails->registration_deadline_time
+                                            );
+                                        }
+
+                                        $deadlinePassed = $deadline ? $now->greaterThan($deadline) : false;
+                                    @endphp
+
+                                    @if($isPublished && !$deadlinePassed)
+                                        <div class="hero-ey-div"></div>
+                                        <span class="gen-badge green">
+                                            <div class="hero-pill-dot"></div>
+                                            Registration Open
+                                        </span>
+                                    @endif
                                 </div>
                                 <h1>{{ $workshopDetails->title }}</h1>
                                 <p class="hero-sub">{{ $workshopDetails->summary }}</p>
-                                <div class="hero-id">
-                                    <span class="hero-id__evtnum"># {{ $workshopDetails->generate_code }}</span>
+                                <div class="hero-id"> 
+                                    @if($workshopDetails->generate_code)
+                                      <span class="hero-id__evtnum"># {{ $workshopDetails->generate_code }}</span>
+                                    @endif
                                     <span class="hero-id__sep">·</span>
                                     <span>Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>

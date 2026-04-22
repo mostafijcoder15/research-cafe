@@ -23,22 +23,30 @@
                                 <a href="{{ url('admin/manage-course/details/'.$event->id) }}" class="bold_text hov_clr d-block me-2">{{ $event->title }}</a>
                                 </span>
                                 <div class="icon-text">
-                                    @if($event->venue_city != '' && $event->venue_country != '')
+                                    @php
+                                        $city = $event->venue_city;
+                                        $country = optional($event->venueCountry)->name;
+                                    @endphp
+
+                                    @if($city || $country)
                                         <span class="item">
-                                            <i class="fi fi-rr-marker"></i> 
-                                            {{ $event->venue_city }}, {{ optional($event->venueCountry)->name ?? '' }}
+                                            <i class="fi fi-rr-marker"></i>
+                                            {{ $city }}{{ $city && $country ? ', ' : '' }}{{ $country }}
                                         </span>
                                     @endif
-                                    @if($event->session_format == 'online')
+                                    @php
+                                        $formats = [
+                                            'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
+                                            'in_person' => ['icon' => 'fi fi-rr-users', 'label' => 'In Person'],
+                                        ];
+
+                                        $format = $formats[$event->session_format] ?? null;
+                                    @endphp
+
+                                    @if($format)
                                         <span class="item">
-                                            <i class="fi fi-rr-computer"></i>
-                                            Online
-                                        </span>
-                                    @endif
-                                    @if($event->session_format == 'in_person')
-                                        <span class="item">
-                                            <i class="fi fi-rr-users"></i>
-                                            In Person
+                                            <i class="{{ $format['icon'] }}"></i>
+                                            {{ $format['label'] }}
                                         </span>
                                     @endif 
                                     @php
@@ -90,56 +98,86 @@
                                 @endif
                             </td>
                             <td>
-                                @if(!empty($event->host_member_id))
-                                    {{ $event->hostMember->first_name ?? '' }} {{ $event->hostMember->last_name ?? '' }}
-                                @elseif(!empty($event->host_company_id))
-                                    {{ $event->hostCompany->name ?? '' }}
-                                @endif
-                                <br>
-                                <span class="gen-badge mt-1">{{ $event->host_type == 'member' ? 'Member' : 'Organisation'}}</span>
-                            </td>
-                            <td> 
-                                <span class="gen-badge {{ $event->admission_type == 'free' ? 'orange' : 'green' }} mb-1">
-                                    {{ $event->admission_type == "free" ? "Free" : "Paid"}}
-                                </span>
-                                <br>
-                                <span class="admission-price">{{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}</span>
+                                @php
+                                    $hostName = null;
+                                    $hostType = null;
+
+                                    if ($event->host_type === 'member' && !empty($event->host_member_id)) {
+                                        $hostName = trim(($event->hostMember->first_name ?? '') . ' ' . ($event->hostMember->last_name ?? ''));
+                                        $hostType = 'Member';
+                                    } elseif ($event->host_type === 'company' && !empty($event->host_company_id)) {
+                                        $hostName = $event->hostCompany->name ?? '';
+                                        $hostType = 'Organisation';
+                                    }
+                                @endphp
+
+                                @if($hostName)
+                                    {{ $hostName }}<br>
+                                    <span class="gen-badge mt-1">{{ $hostType }}</span>
+                                @endif 
                             </td>
                             <td> 
                                 @php
-                                    $capacity = $event->capacity ?? 0;
-                                    $totalRegMembers = $event->event_reg_members()->count();
+                                    $isFree = $event->admission_type === 'free';
+                                @endphp
 
-                                    // Prevent division by zero
-                                    $percentage = $capacity > 0 
-                                        ? min(100, ($totalRegMembers / $capacity) * 100) 
+                                <span class="gen-badge {{ $isFree ? 'orange' : 'green' }} mb-1">
+                                    {{ $isFree ? 'Free' : 'Paid' }}
+                                </span>
+
+                                @if(!$isFree && !empty($event->admission_amount))
+                                    <br>
+                                    <span class="admission-price">
+                                        {{ $event->admission_currency }} {{ number_format($event->admission_amount, 2) }}
+                                    </span>
+                                @endif
+                            </td>
+                            <td> 
+                                @php
+                                    $capacity = (int) ($event->capacity ?? 0);
+
+                                    $totalRegMembers = $event->event_reg_members_count ?? 0;
+
+                                    $percentage = $capacity > 0
+                                        ? min(100, ($totalRegMembers / $capacity) * 100)
                                         : 0;
 
-                                    // Round for UI
                                     $percentage = round($percentage);
 
-                                    // Bar color logic
-                                    if ($percentage < 60) {
-                                        $barClass = 'bar-fill-low';      // red / low
-                                    } elseif ($percentage > 60) {
-                                        $barClass = 'bar-fill-high';   // green
-                                    }  
+                                    // default class only if meaningful
+                                    $barClass = null;
+
+                                    if ($capacity > 0 && $percentage > 0) {
+                                        if ($percentage < 40) {
+                                            $barClass = 'bar-fill-low';
+                                        } elseif ($percentage < 80) {
+                                            $barClass = 'bar-fill-mid';
+                                        } else {
+                                            $barClass = 'bar-fill-high';
+                                        }
+                                    }
                                 @endphp
 
                                 <div class="reg-bar">
                                     <div class="reg-label">
-                                        {{ $totalRegMembers }} / {{ $capacity }}
+                                        {{ $capacity > 0 ? $totalRegMembers . ' / ' . $capacity : '' }}
                                     </div>
 
-                                    <div class="bar-track">
-                                        <div class="bar-fill {{ $barClass }}" 
-                                            style="width: {{ $percentage }}%">
+                                    @if($capacity > 0 && $percentage > 0)
+                                        <div class="bar-track">
+                                            <div class="bar-fill {{ $barClass }}"
+                                                style="width: {{ $percentage }}%">
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <span class="reg-pct-muted">
-                                        {{ $percentage }}% full
-                                    </span>
+                                        <span class="reg-pct-muted">
+                                            {{ $percentage }}% full
+                                        </span>
+                                    @else
+                                        <span class="reg-pct-muted">
+                                            {{ $capacity > 0 ? 'No registrations yet' : '' }}
+                                        </span>
+                                    @endif
                                 </div>
                             </td>
                             <td class="text-center">

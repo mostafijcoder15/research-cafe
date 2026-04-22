@@ -71,12 +71,12 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::get('manage-service',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageServiceAdmin'])
                 ->name('admin-cafe-manage-service');
+        // Route::get('moderator',
+        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchModeratorAdmin'])
+        //         ->name('admin-cafe-moderator');
         Route::get('moderator',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchModeratorAdmin'])
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'moderatorPlatform'])
                 ->name('admin-cafe-moderator');
-        Route::get('moderator-new',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchModeratorAdminNew'])
-                ->name('admin-cafe-moderator-new');
         Route::get('reserve-a-seat',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchReserveSeatAdmin'])
                 ->name('admin-cafe-reserve-a-seat');

@@ -180,9 +180,19 @@
 	border-radius: 10px;
 	background: linear-gradient(90deg, #5b5bd6, #7c7ce8);
 	animation: barFill .8s ease-out both;
+    transition: width 0.6s ease;
 }
+  
+.bar-fill-low {
+    background: linear-gradient(90deg, #e74c3c, #ff6b6b);
+}
+
+.bar-fill-mid {
+    background: linear-gradient(90deg, #f39c12, #f1c40f);
+}
+
 .bar-fill-high {
-	background: linear-gradient(90deg, #c0392b, #e04e3f);
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
 }
 @keyframes barFill {
 	from {

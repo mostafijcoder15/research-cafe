@@ -376,39 +376,60 @@ class ResearchCafeAdminController extends Controller
     }
 
 
-    public function researchModeratorAdmin()
+    // public function researchModeratorAdmin()
+    // {
+    //     $adminUser = Auth::guard('admin')->user();
+
+    //     $events = Event::with([
+    //             'languages',
+    //             'audiences',
+    //             'audienceCountry',
+    //             'hostMember',
+    //             'hostCompany',
+    //             'learnings',
+    //             'skills',
+    //             'requirements',
+    //             'sessions',
+    //             'speakers',
+    //         ])
+    //         ->where('status', 1)
+    //         ->whereDate('start_date', '>=', today())
+    //         ->orderBy('start_date', 'asc')
+    //         ->get()
+    //         ->groupBy('create_type');
+
+    //     return view('research_cafe.cafe_admin.moderator', [
+    //         'upcomingEvents'   => $events->get('event', collect()),
+    //         'upcomingWorkshop' => $events->get('workshop', collect()),
+    //         'upcomingCourse'   => $events->get('course', collect()),
+    //         'adminUser' => $adminUser,
+    //     ]);
+    // }
+
+    public function moderatorPlatform()
     {
         $adminUser = Auth::guard('admin')->user();
 
-        $events = Event::with([
-                'languages',
-                'audiences',
-                'audienceCountry',
-                'hostMember',
-                'hostCompany',
-                'learnings',
-                'skills',
-                'requirements',
-                'sessions',
-                'speakers',
+        $baseQuery = Event::withCount('event_reg_members')
+            ->with([ 
+                'hostMember:id,first_name,last_name',
+                'hostCompany:id,name',
             ])
             ->where('status', 1)
-            ->whereDate('start_date', '>=', today())
-            ->orderBy('start_date', 'asc')
-            ->get()
-            ->groupBy('create_type');
+            ->whereDate('start_date', '>', today());
+            // ->where(function ($q) {
+            //     $q->whereDate('start_date', '>=', today())
+            //     ->orWhereDate('end_date', '>=', today());
+            // });
+             
 
-        return view('research_cafe.cafe_admin.moderator', [
-            'upcomingEvents'   => $events->get('event', collect()),
-            'upcomingWorkshop' => $events->get('workshop', collect()),
-            'upcomingCourse'   => $events->get('course', collect()),
-            'adminUser' => $adminUser,
+        return view('research_cafe.cafe_admin.moderator_new', [
+            'upcomingEvents'   => (clone $baseQuery)->where('create_type', Event::TYPE_EVENT)->get(),
+            'upcomingWorkshop' => (clone $baseQuery)->where('create_type', Event::TYPE_WORKSHOP)->get(),
+            'upcomingCourse'   => (clone $baseQuery)->where('create_type', Event::TYPE_COURSE)->get(),
+            'adminUser'        => $adminUser,
         ]);
-    }
-
-    public function researchModeratorAdminNew()
-    {
-        return view('research_cafe.cafe_admin.moderator_new');
+        
     }
 
     public function researchEventDetailsAdmin(){

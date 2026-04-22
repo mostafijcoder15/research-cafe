@@ -85,16 +85,10 @@ class SubContentController extends Controller
             $timezone = local_tz($adminUser); // user timezone
             $now = Carbon::now($timezone); 
 
-            $events = Event::with([
-                'languages', 
-                'tags',
-                'hostMember',
-                'hostCompany',
-                'learnings',
-                'skills',
-                'requirements',
-                'sessions',
-                'speakers',
+            $events =Event::withCount('event_reg_members')
+            ->with([ 
+                'hostMember:id,first_name,last_name',
+                'hostCompany:id,name',
             ])
             ->where('status', 1)
             ->where('create_type', Event::TYPE_EVENT)
@@ -273,16 +267,10 @@ class SubContentController extends Controller
             $timezone = local_tz($adminUser); // user timezone
             $now = Carbon::now($timezone); 
 
-            $events = Event::with([
-                'languages', 
-                'tags',
-                'hostMember',
-                'hostCompany',
-                'learnings',
-                'skills',
-                'requirements',
-                'sessions',
-                'speakers',
+            $events = Event::withCount('event_reg_members')
+            ->with([ 
+                'hostMember:id,first_name,last_name',
+                'hostCompany:id,name',
             ])
             ->where('status', 1)
             ->where('create_type', Event::TYPE_WORKSHOP)
@@ -374,16 +362,10 @@ class SubContentController extends Controller
             $timezone = local_tz($adminUser); // user timezone
             $now = Carbon::now($timezone); 
 
-            $events = Event::with([
-                'languages', 
-                'tags',
-                'hostMember',
-                'hostCompany',
-                'learnings',
-                'skills',
-                'requirements',
-                'sessions',
-                'speakers',
+            $events = Event::withCount('event_reg_members')
+            ->with([ 
+                'hostMember:id,first_name,last_name',
+                'hostCompany:id,name',
             ])
             ->where('status', 1)
             ->where('create_type', Event::TYPE_COURSE)
