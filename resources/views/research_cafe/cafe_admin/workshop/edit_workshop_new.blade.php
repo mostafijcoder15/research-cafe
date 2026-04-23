@@ -1805,7 +1805,8 @@ textarea {
                 <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}"  class="update_content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="id" value="{{ $editEvent->id }}" />
-                    <input type="hidden" id="btn_action_type" name="action_type">
+                    <input type="hidden" id="btn_action_type" name="action_type" value="{{ $editEvent->action_type }}" /> 
+                    <input type="hidden" id="current_step" name="current_step" value="1"> 
 
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
@@ -2000,7 +2001,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Deadline Time</label>
-                                                            <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('H:i') : '' }}" class="form-control"/>
+                                                            <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('h:i') : '' }}" class="form-control"/>
                                                         </div>
                                                         <div class="form-group col-12">
                                                             <label>Timezone</label>
@@ -2043,7 +2044,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
-                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('h:i') : '' }}" class="form-control"/>
+                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('h:i') : '' }}" class="form-control"/>
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>
@@ -2262,7 +2263,7 @@ textarea {
                             <div class="action-bar"> 
                                 <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline">Save as Draft</button> --}}
-                                <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
+                                <button type="submit" class="btn-rc btn-rc-primary btn-continue" data-step="2">
                                     Continue to Speakers &amp; Content
                                     <i class="fi fi-rr-arrow-right d-flex"></i>
                                 </button>
@@ -2420,8 +2421,9 @@ textarea {
                             </div>
                             <div class="action-bar">
                                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
-                                <button type="button" class="btn-rc btn-rc-primary workshop_continue_to_review" >Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
+                                {{-- <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button> --}}
+                                 
+                                <button class="btn-rc btn-rc-primary workshop_continue_to_review" data-step="3">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
                             </div>
                         </div>
                     </div>
@@ -3447,15 +3449,37 @@ textarea {
             "{!! route('admin.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id=" + event_id,
         ); 
 
+        // $(".workshop_continue_to_review").on('click', function(e){
+        //     e.preventDefault();
+        //     var event_id = "{{ $editEvent->id }}";
+        //     fetch_sub_content(
+        //         '#workshop_review_publish',
+        //         "{!! route('admin.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id=" + event_id,
+        //     );
+
+        //     goToPage(3);
+        // })
+
+        var baseUrl = "{{ url('/') }}";
+
         $(".workshop_continue_to_review").on('click', function(e){
             e.preventDefault();
             var event_id = "{{ $editEvent->id }}";
-            fetch_sub_content(
-                '#workshop_review_publish',
-                "{!! route('admin.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id=" + event_id,
-            );
+            
+            let step = $(document.activeElement).data('step');
+            $("#current_step").val(step);
 
-            goToPage(3);
+            ajax_form($('.update_content_form'), function(form, res){
+
+                // Load review content
+                fetch_sub_content(
+                    '#workshop_review_publish',
+                    "{!! route('admin.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id=" + event_id,
+                );
+                
+                goToPage(3);
+            });
+             
         })
 
         var baseUrl = "{{ url('/') }}";
@@ -3463,14 +3487,56 @@ textarea {
         $('.update_content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
-            let action = document.activeElement.value;
-            $('#btn_action_type').val(action);  
+
+            let clickedBtn = $(document.activeElement);
+
+            let action = clickedBtn.data('action');
+
+            // fallback
+            if (!action) {
+                action = "{{ $editEvent->action_type }}" || 'draft';
+            }
+
+            // Continue হলে action change হবে না
+            if (clickedBtn.hasClass('btn-continue')) {
+                action = "{{ $editEvent->action_type }}";
+            }
+
+            $('#btn_action_type').val(action);
+
+            let step = clickedBtn.data('step');
+            $("#current_step").val(step);
+
             ajax_form(self, function(form, res){  
-                if(res.action_type && res.action_type.trim().toLowerCase() === 'publish'){  
-                    window.location.href = baseUrl + '/admin/manage-workshop-new';
-                } 
+
+                //  FIRST: Continue (no redirect ever)
+                if(clickedBtn.hasClass('btn-continue')){
+                    goToPage(step || 2);
+                    return;
+                }
+
+                //  ONLY publish button triggers redirect
+                if(action === 'publish'){
+                    window.location.href = baseUrl + '/admin/manage-workshop';
+                    return;
+                }
+
+                //  Draft বা others
+                goToPage(3);
             });
         });
+
+        // $('.update_content_form').on('submit', function(event){
+        //     event.preventDefault();
+        //     var self = $(this);
+        //     let action = document.activeElement.value;
+        //     $('#btn_action_type').val(action);  
+        //     ajax_form(self, function(form, res){  
+        //         if(res.action_type && res.action_type.trim().toLowerCase() === 'publish'){  
+        //             window.location.href = baseUrl + '/admin/manage-workshop-new';
+        //         } 
+        //     });
+        // });
 
     });
 </script>

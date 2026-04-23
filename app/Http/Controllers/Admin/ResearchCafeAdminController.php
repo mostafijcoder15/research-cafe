@@ -123,14 +123,7 @@ class ResearchCafeAdminController extends Controller
         $data['registeredMember'] = ResearchCafe::find($id);
         return view('research_cafe.cafe_admin.member_profile', $data);
     }
-    // public function researchCreateEventAdmin(){
-
-    //     $countries = Country::where('status',1)->orderBy('name','ASC')->get();
-    //     $data = [
-    //         'countries'=> $countries,
-    //     ];
-    //     return view('research_cafe.cafe_admin.event.create_event', $data);
-    // }
+   
 
     public function manageEvent(){ 
 
@@ -416,7 +409,9 @@ class ResearchCafeAdminController extends Controller
                 'hostCompany:id,name',
             ])
             ->where('status', 1)
-            ->whereDate('start_date', '>', today());
+            ->where('action_type', 'publish')
+            ->orderBy('start_date', 'asc');
+            //->whereDate('start_date', '>', today());
             // ->where(function ($q) {
             //     $q->whereDate('start_date', '>=', today())
             //     ->orWhereDate('end_date', '>=', today());
@@ -575,24 +570,24 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.my_service');
     }
 
-    public function researchManageEventAdmin(){
+    // public function researchManageEventAdmin(){
 
-        $adminUser = Auth::guard('admin')->user();
-        $events = Event::where('status', 1)
-            ->where('create_type',  '=', 'event') // Event
-            ->orderBy('created_at','DESC')
-            ->paginate(20);
+    //     $adminUser = Auth::guard('admin')->user();
+    //     $events = Event::where('status', 1)
+    //         ->where('create_type',  '=', 'event') // Event
+    //         ->orderBy('created_at','DESC')
+    //         ->paginate(20);
 
-        $page_sl = new PageSL($events);
+    //     $page_sl = new PageSL($events);
 
-        $data = [
-            'events'  => $events,
-            'page_sl' => $page_sl,
-            'adminUser' => $adminUser,
-        ];
+    //     $data = [
+    //         'events'  => $events,
+    //         'page_sl' => $page_sl,
+    //         'adminUser' => $adminUser,
+    //     ];
 
-        return view('research_cafe.cafe_admin.event.manage_event', $data);
-    } 
+    //     return view('research_cafe.cafe_admin.event.manage_event', $data);
+    // } 
   
 
     public function createWorkshop(){

@@ -57,23 +57,12 @@ Route::middleware(['admin.auth'])->group(function () {
                 ->name('admin-cafe-my-course');
         Route::get('my-service',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchMyServiceAdmin'])
-                ->name('admin-cafe-my-service');
-
-        // Route::get('manage-event',
-        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageEventAdmin'])
-        //         ->name('admin.manage-event');
-       
-        // Route::get('manage-workshop',
-        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageWorkshopAdmin'])
-        //         ->name('admin.manage-workshop');
-        
-      
+                ->name('admin-cafe-my-service'); 
+                
         Route::get('manage-service',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageServiceAdmin'])
                 ->name('admin-cafe-manage-service');
-        // Route::get('moderator',
-        //         [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchModeratorAdmin'])
-        //         ->name('admin-cafe-moderator');
+     
         Route::get('moderator',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'moderatorPlatform'])
                 ->name('admin-cafe-moderator');
@@ -96,14 +85,11 @@ Route::middleware(['admin.auth'])->group(function () {
                 ->name('admin.cafe-member-profile');
 
                 
-        //Event
-        Route::get('event/create',
-                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCreateEventAdmin'])
-                ->name('admin.create-event');
+        //Event 
 
-        Route::get('event/create-new',
+        Route::get('event/create',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'createEvent'])
-                ->name('admin.create-event-new'); 
+                ->name('admin.create-event'); 
 
         Route::get('event/edit/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'editEvent'])

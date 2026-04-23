@@ -445,7 +445,7 @@ class AjaxController extends Controller
                 // }); 
 
                 return response([
-                    'msg'=>'Saved successfully.',
+                    'msg'=>'Saved as draft successfully.',
                     'content_id' => $eventId
                 ]); 
              
@@ -924,14 +924,17 @@ class AjaxController extends Controller
                 ->values();
 
             $existingTags = EventTag::where('event_id', $eventId)
-                ->pluck('tag');
+                ->pluck('tag')
+                ->map(fn($tag) => trim($tag));
 
-            // Delete removed ones
-            EventTag::where('event_id', $eventId)
-                ->whereNotIn('tag', $newTags)
-                ->delete();
+            // Delete removed
+            EventTag::where('event_id', $eventId)->get()->each(function ($item) use ($newTags) {
+                if (!$newTags->contains(trim($item->tag))) {
+                    $item->delete();
+                }
+            });
 
-            // Insert new ones
+            // Insert new
             foreach ($newTags as $tag) {
                 if (!$existingTags->contains($tag)) {
                     EventTag::create([
@@ -939,7 +942,8 @@ class AjaxController extends Controller
                         'tag' => $tag,
                     ]);
                 }
-            } 
+            }
+            
 
             // Event Learning
             $newLearning = collect($req->learning)
@@ -1163,6 +1167,31 @@ class AjaxController extends Controller
                             ->delete();
             });
 
+            if ($req->current_step == 2) {
+                return response(['msg' => 'Please proceed to the next step.']);
+            }
+
+            if ($req->current_step == 3) {
+                return response(['msg' => 'Please preview and publish it.']);
+            }
+
+            if (in_array($req->action_type, ['draft', 'publish'])) {
+                $message = $req->action_type === 'draft'
+                    ? 'Saved as draft successfully.'
+                    : 'Published successfully.';
+
+                return response([
+                    'msg' => $message,
+                    'action_type' => $req->action_type
+                ]);
+            }
+
+            //  return response([
+            //     'msg'=>'Updated successfully.',
+            //     'action_type' => $req->action_type
+            // ]
+            // );
+
             // $validator=\Validator::make($req->all(), [
 
             //     // Basic info
@@ -1368,11 +1397,7 @@ class AjaxController extends Controller
             //     }
             // }
 
-            return response([
-                'msg'=>'Updated successfully.',
-                'action_type' => $req->action_type
-            ]
-            );
+           
 
 
         }elseif($name=="delete_content"){

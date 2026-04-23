@@ -189,7 +189,7 @@
                     @if(isset($editEvent->registration_deadline) && $editEvent->registration_deadline != '') 
                         <div class="col-md-3">
                             <div class="review-meta-key">Reg. Deadline</div>
-                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i A') }}</div>
+                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('h:i A') }}</div>
                         </div>
                     @endif
                     @if(isset($editEvent->time_zone) && $editEvent->time_zone != '')
@@ -409,8 +409,8 @@
             <div class="review-action-bar">
                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                 <div class="d-flex gap-3">
-                    <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
-                    <button class="btn-rc btn-rc-primary" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
+                    <button class="btn-rc btn-outline" type="submit" data-action="draft" {{ $editEvent->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
+                    <button class="btn-rc btn-rc-primary" type="submit" data-action="publish"  onclick="document.getElementById('pub-modal').classList.add('active')">
                     <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
                     </button>
                 </div>
@@ -424,10 +424,10 @@
             <div class="publish-panel">
                 <div class="publish-panel-title">Ready to go live?</div>
                 <div class="publish-panel-desc">Your workshop will be visible to your selected audience immediately after publishing.</div>
-                <button class="btn btn-white w-100 justify-content-center" name="action" value="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
+                <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="publish"  onclick="document.getElementById('pub-modal').classList.add('active')">
                 <i class="fi fi-rr-check-circle d-flex"></i>Publish Workshop
                 </button>
-                <button class="btn-ghost-white w-100" name="action" value="draft">Save as Draft</button>
+                <button class="btn-ghost-white w-100" type="submit" data-action="draft" {{ $editEvent->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
             </div>
             <!-- Completion -->
             <div class="sidebar-panel">

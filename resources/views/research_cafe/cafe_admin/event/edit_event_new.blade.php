@@ -1791,7 +1791,7 @@ textarea {
                                             <div class="hab-card-icon hab-icon-green"><i class="fi fi-rr-users d-flex"></i></div>
                                             <div class="hab-card-text">
                                             <div class="hab-card-label">Audience</div>
-                                            <div class="hab-card-val">All attendees</div>
+                                            <div class="hab-card-val">All attendees </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1804,7 +1804,8 @@ textarea {
                 <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}"  class="update_content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="id" value="{{ $editEvent->id }}" />
-                    <input type="hidden" id="btn_action_type" name="action_type"> 
+                    <input type="hidden" id="btn_action_type" name="action_type" value="{{ $editEvent->action_type }}" /> 
+                    <input type="hidden" id="current_step" name="current_step" value="1"> 
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
                     ══════════════════════════════════════ -->
@@ -2007,7 +2008,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Deadline Time</label>
-                                                            <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('H:i') : '' }}" class="form-control"/>
+                                                            <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('h:i') : '' }}" class="form-control"/>
                                                         </div>
                                                         <div class="form-group col-12">
                                                             <label>Timezone</label>
@@ -2050,7 +2051,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
-                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->format('h:i') : '' }}" class="form-control"/>
+                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('h:i') : '' }}" class="form-control"/>
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>
@@ -2269,7 +2270,7 @@ textarea {
                             <div class="action-bar">
                                 <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button> --}}
-                                <button type="button" class="btn-rc btn-rc-primary" onclick="goToPage(2)">
+                                <button type="submit" class="btn-rc btn-rc-primary btn-continue" data-step="2">
                                     Continue to Speakers &amp; Content
                                     <i class="fi fi-rr-arrow-right d-flex"></i>
                                 </button>
@@ -2427,8 +2428,8 @@ textarea {
                             </div>
                             <div class="action-bar">
                                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button>
-                                <button type="button" class="btn-rc btn-rc-primary continue_to_review">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
+                                {{-- <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button> --}}
+                                <button class="btn-rc btn-rc-primary continue_to_review" data-step="3">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
                             </div>
                         </div>
                     </div>
@@ -2490,46 +2491,13 @@ textarea {
             ring.style.transition      = 'stroke-dashoffset 1.2s ease';
             ring.style.strokeDashoffset = c * 0.10;
         });
-    }
-
-     
-
+    } 
     /* ─── Close modal on backdrop click ─── */
     document.addEventListener('click', e => {
         const modal = document.getElementById('pub-modal');
         if (modal && e.target === modal) modal.classList.remove('active');
-    });
-
-    /* ─── Breakdown duration banner ─── */
-    // function updateBreakdownDuration() {
-    //     const ip = document.getElementById('dates-inperson').style.display !== 'none';
-    //     const sd = ip ? document.getElementById('evt-start-date-ip').value : document.getElementById('evt-start-date').value;
-    //     const st = ip ? document.getElementById('evt-start-time-ip').value : document.getElementById('evt-start-time').value;
-    //     const ed = ip ? document.getElementById('evt-end-date-ip').value   : document.getElementById('evt-end-date').value;
-    //     const et = ip ? document.getElementById('evt-end-time-ip').value   : document.getElementById('evt-end-time').value;
-
-    //     const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
-    //     const fmtTime = t => {
-    //         if (!t) return null;
-    //         const [h, m] = t.split(':').map(Number);
-    //         return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`;
-    //     };
-
-    //     document.getElementById('bd-start-val').textContent = [fmtDate(sd), fmtTime(st)].filter(Boolean).join(', ') || '—';
-    //     document.getElementById('bd-end-val').textContent   = [fmtDate(ed), fmtTime(et)].filter(Boolean).join(', ') || '—';
-
-    //     const pill = document.getElementById('bd-duration-pill');
-    //     if (sd && st && ed && et) {
-    //         const diff = new Date(`${ed}T${et}`) - new Date(`${sd}T${st}`);
-    //         if (diff > 0) {
-    //         const mins = Math.round(diff / 60000);
-    //         pill.textContent  = `${Math.floor(mins/60) ? Math.floor(mins/60) + 'h ' : ''}${mins%60 ? mins%60 + 'm' : ''} total`.trim();
-    //         pill.style.display = 'inline-block';
-    //         return;
-    //         }
-    //     }
-    //     pill.style.display = 'none';
-    // }
+    }); 
+     
 
     function updateBreakdownDuration() {
         const ip = document.getElementById('dates-inperson').style.display !== 'none';
@@ -2591,22 +2559,7 @@ textarea {
         document.getElementById('evt-end-date').min = startDate;
     }
 
-    /* ─── Banner preview ─── */
-    // function previewBanner(input) {
-    //     if (!input.files?.[0]) return;
-    //     const reader = new FileReader();
-    //     reader.onload = e => {
-    //         document.getElementById('banner-placeholder').style.display = 'none';
-    //         const img = document.getElementById('banner-preview');
-    //         img.src = e.target.result;
-    //         img.style.display = 'block';
-    //         const zone = document.getElementById('banner-zone');
-    //         zone.style.padding = '0';
-    //         zone.style.border  = 'none';
-    //     };
-    //     reader.readAsDataURL(input.files[0]);
-    // }
-
+    /* ─── Banner preview ─── */ 
     // CLICK ZONE → OPEN FILE
     document.getElementById('banner-zone').addEventListener('click', function(e) {
         if (e.target.closest('#banner-remove')) return;
@@ -2691,8 +2644,8 @@ textarea {
 
     /* ─── Summary word count ─── */
     function updateSummaryCount(el) {
-    const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
-    document.getElementById('summary-count').textContent = words + ' / 150 words';
+        const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
+        document.getElementById('summary-count').textContent = words + ' / 150 words';
     }
 
     /* ─── Accordion ─── */
@@ -3452,17 +3405,26 @@ textarea {
         fetch_sub_content(
             '#review_publish',
             "{!! route('admin.sub-content', ['name'=>'content_review_publish_section']) !!}" + "?event_id=" + event_id,
-        ); 
+        );  
 
         $(".continue_to_review").on('click', function(e){
             e.preventDefault();
             var event_id = "{{ $editEvent->id }}";
-            fetch_sub_content(
-                '#review_publish',
-                "{!! route('admin.sub-content', ['name'=>'content_review_publish_section']) !!}" + "?event_id=" + event_id,
-            );
+            
+            let step = $(document.activeElement).data('step');
+            $("#current_step").val(step);
 
-            goToPage(3);
+            ajax_form($('.update_content_form'), function(form, res){
+
+                // Load review content
+                fetch_sub_content(
+                    '#review_publish',
+                    "{!! route('admin.sub-content', ['name'=>'content_review_publish_section']) !!}" + "?event_id=" + event_id,
+                ); 
+                
+                goToPage(3);
+            });
+             
         })
 
         var baseUrl = "{{ url('/') }}";
@@ -3470,14 +3432,75 @@ textarea {
         $('.update_content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
-            let action = document.activeElement.value;
-            $('#btn_action_type').val(action);  
+
+            let clickedBtn = $(document.activeElement);
+
+            let action = clickedBtn.data('action');
+
+            // fallback
+            if (!action) {
+                action = "{{ $editEvent->action_type }}" || 'draft';
+            }
+
+            // Continue হলে action change হবে না
+            if (clickedBtn.hasClass('btn-continue')) {
+                action = "{{ $editEvent->action_type }}";
+            }
+
+            $('#btn_action_type').val(action);
+
+            let step = clickedBtn.data('step');
+            $("#current_step").val(step);
+
             ajax_form(self, function(form, res){  
-                if(res.action_type && res.action_type.trim().toLowerCase() === 'publish'){  
+
+                //  FIRST: Continue (no redirect ever)
+                if(clickedBtn.hasClass('btn-continue')){
+                    goToPage(step || 2);
+                    return;
+                }
+
+                //  ONLY publish button triggers redirect
+                if(action === 'publish'){
                     window.location.href = baseUrl + '/admin/manage-event';
-                } 
+                    return;
+                }
+
+                //  Draft বা others
+                goToPage(3);
             });
         });
+
+        // $('.update_content_form').on('submit', function(event){
+        //     event.preventDefault();
+        //     var self = $(this);
+
+        //     //var action_type = "{{ $editEvent->action_type }}";
+            
+        //     let action = $(document.activeElement).data('action') || draft;
+        //     $('#btn_action_type').val(action);  
+
+        //     let step = $(document.activeElement).data('step');
+        //     $("#current_step").val(step);
+            
+        //     ajax_form(self, function(form, res){  
+        //         //  PUBLISH
+        //         if(action === 'publish'){
+        //             window.location.href = baseUrl + '/admin/manage-event';
+        //             return;
+        //         }
+
+        //         //  CONTINUE (always draft)
+        //         if($(document.activeElement).hasClass('btn-continue')){
+        //             goToPage(2);
+        //             return;
+        //         }
+
+        //         // DEFAULT (draft save)
+        //         goToPage(3);
+                 
+        //     });
+        // });
 
     });
 </script>
