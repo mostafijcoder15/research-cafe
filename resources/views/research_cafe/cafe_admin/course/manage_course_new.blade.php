@@ -275,15 +275,15 @@
                                     <div class="stat-card">
                                         <div class="stat-value">{{$allEventCount}}</div>
                                         <div class="stat-label">Total Courses</div>
-                                        <div class="stat-delta"> {{ $thisWeekEventCount }} this month</div>
+                                        <div class="stat-delta"> {{ $thisWeekEventCount ?? 0 }} this month</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">{{$activeEventCount}}</div>
+                                        <div class="stat-value">{{$activeEventCount ?? 0}}</div>
                                         <div class="stat-label">Active</div>
                                         <div class="stat-delta">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">{{$draftEventCount}}</div>
+                                        <div class="stat-value">{{$draftEventCount ?? 0}}</div>
                                         <div class="stat-label">Draft</div>
                                         <div class="stat-delta">Needs publish</div>
                                     </div>

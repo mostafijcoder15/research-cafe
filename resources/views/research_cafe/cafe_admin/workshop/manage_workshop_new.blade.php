@@ -264,8 +264,8 @@
                                             {{ $liveEventCount }} Running Now
                                         </span>
                                     @endif
-                                    <span class="gen-badge dark-blue ms-1">6 Total Running</span>
-                                    <span class="gen-badge orange ms-1">2 Near Capacity</span>
+                                    {{-- <span class="gen-badge dark-blue ms-1">6 Total Running</span>
+                                    <span class="gen-badge orange ms-1">2 Near Capacity</span> --}}
                                     {{-- @if($todayRegisteredMemberCount > 0)
                                         <span class="gen-badge dark-blue ms-1">{{ $todayRegisteredMemberCount }} Registrations Today</span>
                                     @endif
@@ -287,12 +287,12 @@
                                         <div class="stat-delta">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">{{$activeEventCount}}</div>
+                                        <div class="stat-value">{{$activeEventCount ?? 0}}</div>
                                         <div class="stat-label">Active</div>
                                         <div class="stat-delta">Running</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">{{$draftEventCount}}</div>
+                                        <div class="stat-value stat-value-warn">{{$draftEventCount ?? 0}}</div>
                                         <div class="stat-label">Near Full</div>
                                         <div class="stat-delta">All good</div>
                                     </div>

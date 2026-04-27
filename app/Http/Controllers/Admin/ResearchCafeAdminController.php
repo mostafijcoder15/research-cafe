@@ -503,6 +503,22 @@ class ResearchCafeAdminController extends Controller
             ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
             ->first();
 
+        $lastWorkshop = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', Event::TYPE_WORKSHOP) 
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->first();
+
+        $lastCourse = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', Event::TYPE_COURSE) 
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->first();
+
         $totalRegistrations = EventMembership::where('created_by', $adminUser->id)->count();
         $todayRegistrations = EventMembership::where('created_by', $adminUser->id)
             ->whereDate('created_at', Carbon::today())
@@ -543,6 +559,8 @@ class ResearchCafeAdminController extends Controller
             'activeCourseCount'    => $courseCounts->activeCourseCount, 
             'thisMonthCourseCount' => $courseCounts->thisMonthCourseCount, 
             'lastEvent'            => $lastEvent, 
+            'lastWorkshop'         => $lastWorkshop, 
+            'lastCourse'           => $lastCourse, 
             'adminUser'            => $adminUser,
         ]);
         
