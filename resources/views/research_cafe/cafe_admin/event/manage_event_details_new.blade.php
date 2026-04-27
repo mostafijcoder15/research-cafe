@@ -1068,9 +1068,16 @@
                                         </span>
                                         <span class="stat-label">Duration</span>
                                     </div>
-                                    @if($eventDetails->admission_amount)
+                                    @php
+                                        $isPaid = $eventDetails->admission_type == 'paid';
+                                        $amount = $eventDetails->admission_amount;
+                                        $formattedAmount = fmod($amount, 1) == 0 
+                                            ? number_format($amount, 0) 
+                                            : number_format($amount, 2);
+                                    @endphp
+                                    @if($isPaid && !empty($amount))
                                         <div class="stat-item">
-                                            <span class="stat-value">{{ $eventDetails->admission_currency ?? ''}} {{ $eventDetails->admission_amount ?? ''}}</span>
+                                            <span class="stat-value">{{ $eventDetails->admission_currency ?? ''}} {{ $formattedAmount}}</span>
                                             <span class="stat-label">Fee</span>
                                         </div>
                                     @endif
@@ -1340,13 +1347,13 @@
                                         {{-- <div class="info-hint">TBA — confirmed on registration</div> --}}
                                     </div>
                                 @endif
-                                @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                @if($isPaid && !empty($amount))
                                     <div class="info-row">
                                         <i class="fi fi-rr-money-bill-wave info-icon"></i>
                                         <span class="info-key">Fee</span>
                                         <span class="info-val info-val--accent">
                                             {{ $eventDetails->admission_currency ?? ''}} 
-                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                            {{ $formattedAmount }}
                                          </span>
                                     </div>
                                 @endif

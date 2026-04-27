@@ -660,6 +660,13 @@
                             @php 
                                 $isOnline = $eventDetails->session_format == 'online';
                                 $isInPerson = $eventDetails->session_format == 'in_person'; 
+
+                                $isFree = $eventDetails->admission_type === 'free'; 
+
+                                $amount = $eventDetails->admission_amount;
+                                $formattedAmount = fmod($amount, 1) == 0 
+                                    ? number_format($amount, 0) 
+                                    : number_format($amount, 2);
                             @endphp 
                             <div class="hero-stat">
                                 <div class="hero-stat-icon">
@@ -670,7 +677,7 @@
                                     <div class="hero-stat-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                                 </div>
                             </div>
-                            @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                            @if(!$isFree && !empty($amount))
                                 <div class="hero-stat">
                                     <div class="hero-stat-icon fee">
                                         <i class="fi fi-rr-sterling-sign"></i>
@@ -678,8 +685,8 @@
                                     <div>
                                         <div class="stat-label">Admission Fee</div>
                                         <div class="hero-stat-val red">
-                                            {{ $eventDetails->admission_currency ?? ''}} 
-                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                            {{ $eventDetails->admission_currency}} 
+                                            {{ $formattedAmount }}
                                         </div>
                                     </div>
                                 </div>
@@ -929,10 +936,10 @@
                             <!-- Registration Card -->
                             <div class="reg-card">
                                 <div class="reg-card-hero">
-                                    @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                   @if(!$isFree && !empty($amount))
                                         <div class="reg-fee-pill">
-                                            Admission Fee:  {{ $eventDetails->admission_currency ?? ''}} 
-                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                            Admission Fee:  {{ $eventDetails->admission_currency}} 
+                                            {{ $formattedAmount }}
                                         </div>
                                     @endif
                                     <div class="reg-heading">Reserve Your Spot</div>
@@ -944,26 +951,24 @@
                                         Registration closes {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
                                     </div>
                                 @endif
-                                <div class="reg-body">
+                                <div class="reg-body">  
                                     @php
-                                        $totalReg = $eventDetails->event_reg_members()->count(); 
-                                        $maxCapacity = $eventDetails->capacity ?? 1; // avoid divide by 0
-
-                                        $filledPercent = ($totalReg / $maxCapacity) * 100;
-                                        $remaining = $maxCapacity - $totalReg;
+                                        $capacity = (int) ($eventDetails->capacity ?? 0); 
+                                        $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);  
+                                        $filledPercent = ($totalRegMembers / $capacity) * 100;  
                                     @endphp
                                     <div class="cap-row">
                                         <span class="cap-label">Seats filled</span>
-                                        <span class="cap-count">{{ $totalReg }} / {{ $maxCapacity }}</span>
+                                        <span class="cap-count">{{ $totalRegMembers }} / {{ $capacity }}</span>
                                     </div>
                                     <div class="cap-track">
                                         <div class="cap-fill" style="width: {{ min(100, $filledPercent) }}%;" ></div>
                                     </div>
-                                    @if($eventDetails->admission_currency && $eventDetails->admission_amount)
+                                    @if(!$isFree && !empty($amount))
                                         <button class="reg-btn">
                                             <i class="fi fi-rr-check-circle"></i>
-                                            Register Now — {{ $eventDetails->admission_currency ?? ''}} 
-                                            {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                            Register Now — {{ $eventDetails->admission_currency}} 
+                                            {{ $formattedAmount }}
                                         </button>
                                         <div class="reg-note">You can cancel your registration any time before the event.</div>
                                     @endif
@@ -998,7 +1003,7 @@
                                         <div class="info-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                                     </div>
                                 </div>
-                                @if($isOnline && $eventDetails->venue_session_link)
+                                {{-- @if($isOnline && $eventDetails->venue_session_link)
                                     <div class="info-row">
                                         <div class="info-icon"><i class="fi fi-rr-link"></i></div>
                                         <div>
@@ -1006,7 +1011,7 @@
                                             <div class="info-val link" onclick="alert('Opening…')">{{ $eventDetails->venue_session_link }}</div>
                                         </div>
                                     </div>
-                                @endif
+                                @endif --}}
                                 @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
                                     <div class="info-row">
                                         <div class="info-icon"><i class="fi fi-rr-envelope"></i></div>

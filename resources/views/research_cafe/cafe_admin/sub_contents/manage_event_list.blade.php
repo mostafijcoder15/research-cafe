@@ -120,16 +120,20 @@
                             <td> 
                                 @php
                                     $isFree = $event->admission_type === 'free';
+                                    $amount = $event->admission_amount;
+                                    $formattedAmount = fmod($amount, 1) == 0 
+                                        ? number_format($amount, 0) 
+                                        : number_format($amount, 2);
                                 @endphp
 
                                 <span class="gen-badge {{ $isFree ? 'orange' : 'green' }} mb-1">
                                     {{ $isFree ? 'Free' : 'Paid' }}
                                 </span>
 
-                                @if(!$isFree && !empty($event->admission_amount))
+                                @if(!$isFree && !empty($amount))
                                     <br>
                                     <span class="admission-price">
-                                        {{ $event->admission_currency }} {{ number_format($event->admission_amount, 2) }}
+                                        {{ $event->admission_currency }} {{ $formattedAmount }}
                                     </span>
                                 @endif
                             </td>

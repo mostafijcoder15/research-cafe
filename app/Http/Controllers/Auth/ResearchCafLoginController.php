@@ -163,8 +163,10 @@ class ResearchCafLoginController extends Controller
             $cafeUser->last_logged_at = now();
             $cafeUser->save();
 
-             return redirect()->route('cafe-dashboard');
-            //return redirect()->intended(route('cafe-dashboard'));
+            // dd($cafeUser);
+
+           // return redirect()->route('cafe-dashboard');
+            return redirect()->intended(route('cafe-dashboard'));
         } 
         /*
         |--------------------------------------------------------------------------

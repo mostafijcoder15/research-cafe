@@ -91,51 +91,67 @@ class ResearchCafeController extends Controller
 
         $baseQuery = Event::with([
             'languages',
-            'audiences',
-            'audienceCountry',
+            'audiences', 
             'hostMember',
-            'hostCompany',
-            'learnings',
-            'skills',
-            'requirements',
-            'sessions',
+            'hostCompany', 
             'speakers',
         ])
+        ->where('action_type', 'publish')
         ->where('status', 1);    
 
         $latestEvent = (clone $baseQuery)
-            ->where('create_type', 'event')
+            ->where('create_type', Event::TYPE_EVENT) 
             ->where('featured_status', 1)
-            ->orderBy('created_at', 'desc')
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
             ->first();
 
         $upcomingEvents = (clone $baseQuery)
-            ->where('create_type', 'event')
-            ->whereDate('start_date', '>=', Carbon::today())
+            ->where('create_type', Event::TYPE_EVENT) 
+            ->whereDate('start_date', '>', Carbon::today())
             ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
-            ->orderBy('start_date', 'asc')
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->limit(3) 
             ->get();  
 
-        $courseQuery = (clone $baseQuery)
-            ->where('create_type', 'course') 
-            ->orderBy('created_at', 'desc') 
-            ->get();
+        $latestCourse = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_COURSE)  
+            ->where('featured_status', 1)
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")  
+            ->first();
 
+        $upcomingCourse = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_COURSE) 
+            ->whereDate('start_date', '>', Carbon::today())
+            ->when($latestCourse, fn($q) => $q->where('id', '!=', $latestCourse->id))
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->limit(3) 
+            ->get(); 
 
-        $workshopQuery = (clone $baseQuery)
-            ->where('create_type', 'workshop')
-            ->orderBy('created_at', 'desc')  
-            ->get();
+        $latestWorkshop = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_WORKSHOP)  
+            ->where('featured_status', 1)
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")  
+            ->first();
+
+        $upcomingWorkshop = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_WORKSHOP) 
+            ->whereDate('start_date', '>', Carbon::today())
+            ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id))
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")
+            ->limit(3) 
+            ->get(); 
 
 
         $data = [
             'cafeUser' => $cafeUser,
             'myMembershipPosition' => $myMembershipPosition,
             'member_science' => $member_science,
-            'latestEvent' => $latestEvent,
+            'latestEvent'    => $latestEvent,
             'upcomingEvents' => $upcomingEvents,
-            'courseContent' => $courseQuery,
-            'workshopContent' => $workshopQuery,
+            'latestCourse'   => $latestCourse,
+            'upcomingCourse' => $upcomingCourse,
+            'latestWorkshop' => $latestWorkshop,
+            'upcomingWorkshop'=> $upcomingWorkshop,
         ];
         return view('research_cafe.dashboard_new', $data);
     }

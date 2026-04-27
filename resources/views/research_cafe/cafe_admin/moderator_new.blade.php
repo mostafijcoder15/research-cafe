@@ -334,29 +334,31 @@
                                 <h1>Manage Your <em>Platform</em></h1>
                                 <p class="hero-sub">Oversee all events, workshops, and courses. Review registrations, approve submissions, and monitor engagement across the platform.</p>
                                 <div class="hero-badges">
-                                <span class="gen-badge green"><span class="pulse-dot"></span>3 Live Events</span>
-                                <span class="gen-badge dark-blue ms-1">142 Registrations Today</span>
+                                    {{-- <span class="gen-badge green"><span class="pulse-dot"></span>3 Live Events</span> --}}
+                                    @if($todayRegistrations > 0)
+                                        <span class="gen-badge dark-blue ms-1">{{ $todayRegistrations}} Registrations Today</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">24</div>
+                                        <div class="stat-value">{{ $totalEvents }}</div>
                                         <div class="stat-label">Total Events</div>
-                                        <div class="stat-delta">↑ 4 this week</div>
+                                        <div class="stat-delta"> {{ $thisWeekEventCount ?? 0 }} this week</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">1.2k</div>
+                                        <div class="stat-value">{{$totalRegistrations}}</div>
                                         <div class="stat-label">Registered</div>
-                                        <div class="stat-delta">↑ 8.4%</div>
+                                        <div class="stat-delta">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">87%</div>
-                                        <div class="stat-label">Attendance</div>
-                                        <div class="stat-delta stat-delta-warn">↓ 2.1%</div>
+                                        <div class="stat-value">{{ $totalPublish ?? 0 }}</div>
+                                        <div class="stat-label">Active</div>
+                                        <div class="stat-delta stat-delta-warn">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">2</div>
+                                        <div class="stat-value stat-value-warn">{{ $totalDraft ?? 0 }}</div>
                                         <div class="stat-label">In Draft</div>
                                         <div class="stat-delta stat-delta-warn">Awaiting publish</div>
                                     </div>
@@ -367,7 +369,7 @@
                     <div class="hero-rule"></div>
                 </div>
                 <!-- Quick Actions -->
-                <div class="row mb-4 g-3">
+                {{-- <div class="row mb-4 g-3">
                     <div class="col">
                         <a class="qa-btn" href="#">
                             <div class="qa-icon"><i class="fi fi-rr-calendar d-flex"></i></div>
@@ -404,17 +406,18 @@
                             </div>
                         </a>
                     </div>
-                </div>
+                </div> --}}
                 <!-- Summary Cards -->
                 <div class="row mb-4 g-3">
                     <div class="col-lg-3 col-md-6">
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-indigo"><i class="fi fi-rr-calendar d-flex"></i></div>
                             <div>
-                                <div class="summary-count">12</div>
+                                <div class="summary-count">{{ $activeEventCount}}</div>
                                 <div class="summary-title">Active Events</div>
                                 <div class="summary-meta summary-meta-up">
-                                <i class="fi fi-rr-angle-up d-flex summary-meta-icon"></i>4 this month
+                                {{-- <i class="fi fi-rr-angle-up d-flex summary-meta-icon"></i> --}}
+                                {{ $thisMonthEventCount ?? 0}} this month
                                 </div>
                             </div>
                         </div>
@@ -423,10 +426,11 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-crimson"><i class="fi fi-rr-book-open-cover d-flex"></i></div>
                             <div>
-                                <div class="summary-count">6</div>
+                                <div class="summary-count">{{ $activeWorkshopCount}}</div>
                                 <div class="summary-title">Workshops Running</div>
                                 <div class="summary-meta summary-meta-warn">
-                                <i class="fi fi-rr-exclamation d-flex summary-meta-icon"></i>2 near capacity
+                                {{-- <i class="fi fi-rr-exclamation d-flex summary-meta-icon"></i> --}}
+                                    {{ $thisMonthWorkshopCount ?? 0 }} this month
                                 </div>
                             </div>
                         </div>
@@ -435,10 +439,11 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-green"><i class="fi fi-rr-graduation-cap d-flex"></i></div>
                             <div>
-                                <div class="summary-count">8</div>
+                                <div class="summary-count">{{ $activeWorkshopCount }}</div>
                                 <div class="summary-title">Active Courses</div>
                                 <div class="summary-meta summary-meta-up">
-                                <i class="fi fi-rr-angle-up d-flex summary-meta-icon"></i>94% completion rate
+                                {{-- <i class="fi fi-rr-angle-up d-flex summary-meta-icon"></i> --}}
+                                {{ $thisMonthCourseCount ?? 0 }} this month
                                 </div>
                             </div>
                         </div>
@@ -447,73 +452,120 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-amber"><i class="fi fi-rr-calendar-clock d-flex"></i></div>
                             <div>
-                                <div class="summary-count">7</div>
+                                <div class="summary-count">{{ $thisWeekUpcomingEventCount ?? 0}}</div>
                                 <div class="summary-title">Events This Week</div>
                                 <div class="summary-meta summary-meta-up">
-                                <i class="fi fi-rr-angle-up d-flex summary-meta-icon"></i>3 upcoming today
+                                {{-- <i class="fi fi-rr-angle-up d-flex summary-meta-icon"></i> --}}
+                                {{ $todayUpcomingEventCount ?? 0  }} upcoming today
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Capacity Overview -->
-                <div class="sec-label">
-                    Capacity Overview
-                </div>
-                <div class="row mb-4 g-3">
-                    <div class="col-lg-3 col-md-6">
-                        <div class="cap-card">
-                            <div class="cap-title">4th Event Sample</div>
-                            <div class="cap-sub">In Person · 10 Mar 2026</div>
-                            <div class="cap-numbers">
-                                <span class="cap-count">38 <span class="cap-count-unit">/ 50</span></span>
-                                <span class="cap-pct-indigo">76%</span>
+                @if($lastEvent)
+                    <div class="sec-label">
+                        Capacity Overview
+                    </div>
+                    <div class="row mb-4 g-3"> 
+                        <div class="col-lg-3 col-md-6">
+                            <div class="cap-card">
+                                <div class="cap-title">
+                                    <a href="{{ url('admin/manage-event/details/'.$lastEvent->id) }}" class="bold_text hov_clr d-block me-2">
+                                        {{ $lastEvent->title }}
+                                    </a>
+                                </div>
+                                @php
+                                    $formats = [
+                                        'online' => ['label' => 'Online'],
+                                        'in_person' => ['label' => 'In Person'],
+                                    ];
+
+                                    $format = $formats[$lastEvent->session_format] ?? null; 
+                                    
+                                    $startDate = \Carbon\Carbon::parse($lastEvent->start_date . ' ' . $lastEvent->start_time, 'UTC');
+                                @endphp 
+                                                            
+                                <div class="cap-sub">
+                                    {{ $format['label'] }} 
+                                    · {{ $startDate->format('d M Y') }}
+                                </div>
+
+                                @php
+                                    $capacityOverview = (int) ($lastEvent->capacity ?? 0);
+
+                                    $totalRegMembers = $lastEvent->event_reg_members_count ?? 0;
+
+                                    $percentage = $capacityOverview > 0
+                                        ? min(100, ($totalRegMembers / $capacityOverview) * 100)
+                                        : 0;
+
+                                    $percentage = round($percentage); 
+                                    
+                                    $barClass = null;
+
+                                    if ($capacityOverview > 0 && $percentage > 0) {
+                                        if ($percentage < 40) {
+                                            $barClass = 'bar-fill-low';
+                                        } elseif ($percentage < 80) {
+                                            $barClass = 'bar-fill-mid';
+                                        } else {
+                                            $barClass = 'bar-fill-high';
+                                        }
+                                    }
+                                @endphp
+                                <div class="cap-numbers"> 
+                                    @if($capacityOverview > 0 )
+                                        <span class="cap-count"> {{ $totalRegMembers }} <span class="cap-count-unit">/ {{ $capacityOverview }}</span></span>
+                                        <span class="cap-pct-indigo">{{ $percentage }}%</span>
+                                    @endif
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill {{ $barClass }}" style="width:{{ $percentage }}%"></div>
+                                </div>
                             </div>
-                            <div class="bar-track">
-                                <div class="bar-fill" style="width:76%"></div>
+                        </div> 
+                        {{-- <div class="col-lg-3 col-md-6">
+                            <div class="cap-card">
+                                <div class="cap-title">Research Methods Symposium</div>
+                                <div class="cap-sub">Online · 22 Mar 2026</div>
+                                <div class="cap-numbers">
+                                    <span class="cap-count">89 <span class="cap-count-unit">/ 100</span></span>
+                                    <span class="cap-pct-crimson">89%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill bar-fill-high" style="width:89%"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <div class="cap-card">
-                            <div class="cap-title">Research Methods Symposium</div>
-                            <div class="cap-sub">Online · 22 Mar 2026</div>
-                            <div class="cap-numbers">
-                                <span class="cap-count">89 <span class="cap-count-unit">/ 100</span></span>
-                                <span class="cap-pct-crimson">89%</span>
-                            </div>
-                            <div class="bar-track">
-                                <div class="bar-fill bar-fill-high" style="width:89%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <div class="cap-card">
-                            <div class="cap-title">Qualitative Methods Workshop</div>
-                            <div class="cap-sub">Online · 15 Mar 2026</div>
-                            <div class="cap-numbers">
-                                <span class="cap-count">22 <span class="cap-count-unit">/ 30</span></span>
-                                <span class="cap-pct-indigo">73%</span>
-                            </div>
-                            <div class="bar-track">
-                                <div class="bar-fill" style="width:73%"></div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="cap-card">
+                                <div class="cap-title">Qualitative Methods Workshop</div>
+                                <div class="cap-sub">Online · 15 Mar 2026</div>
+                                <div class="cap-numbers">
+                                    <span class="cap-count">22 <span class="cap-count-unit">/ 30</span></span>
+                                    <span class="cap-pct-indigo">73%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width:73%"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <div class="cap-card">
-                            <div class="cap-title">Annual Academic Conference</div>
-                            <div class="cap-sub">In Person · 05 Apr 2026</div>
-                            <div class="cap-numbers">
-                                <span class="cap-count">14 <span class="cap-count-unit">/ 200</span></span>
-                                <span class="cap-pct-green">7%</span>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="cap-card">
+                                <div class="cap-title">Annual Academic Conference</div>
+                                <div class="cap-sub">In Person · 05 Apr 2026</div>
+                                <div class="cap-numbers">
+                                    <span class="cap-count">14 <span class="cap-count-unit">/ 200</span></span>
+                                    <span class="cap-pct-green">7%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width:7%"></div>
+                                </div>
                             </div>
-                            <div class="bar-track">
-                                <div class="bar-fill" style="width:7%"></div>
-                            </div>
-                        </div>
+                        </div> --}}
                     </div>
-                </div>
+                @endif
                 <div class="sec-label">
                     Manage Events
                 </div>
@@ -658,16 +710,20 @@
                                                 <td>
                                                     @php
                                                         $isFree = $event->admission_type === 'free';
+                                                        $amount = $event->admission_amount;
+                                                        $formattedAmount = fmod($amount, 1) == 0 
+                                                            ? number_format($amount, 0) 
+                                                            : number_format($amount, 2);
                                                     @endphp
 
                                                     <span class="gen-badge {{ $isFree ? 'orange' : 'green' }} mb-1">
                                                         {{ $isFree ? 'Free' : 'Paid' }}
                                                     </span>
 
-                                                    @if(!$isFree && !empty($event->admission_amount))
+                                                    @if(!$isFree && !empty($amount))
                                                         <br>
                                                         <span class="admission-price">
-                                                            {{ $event->admission_currency }} {{ number_format($event->admission_amount, 2) }}
+                                                            {{ $event->admission_currency }} {{ $formattedAmount }}
                                                         </span>
                                                     @endif
                                                 </td>
@@ -741,7 +797,7 @@
                                         @endforeach
                                     @else
                                         <tr>
-                                            <td colspan="7" class="text-center text-danger">No upcoming event available</td>
+                                            <td colspan="7" class="text-center text-danger">No event available</td>
                                         </tr>
                                     @endif
                                 </tbody>
@@ -894,16 +950,20 @@
                                                 <td>
                                                     @php
                                                         $isFree = $event->admission_type === 'free';
+                                                        $amount = $event->admission_amount;
+                                                        $formattedAmount = fmod($amount, 1) == 0 
+                                                            ? number_format($amount, 0) 
+                                                            : number_format($amount, 2);
                                                     @endphp
 
                                                     <span class="gen-badge {{ $isFree ? 'orange' : 'green' }} mb-1">
                                                         {{ $isFree ? 'Free' : 'Paid' }}
                                                     </span>
 
-                                                    @if(!$isFree && !empty($event->admission_amount))
+                                                    @if(!$isFree && !empty($amount))
                                                         <br>
                                                         <span class="admission-price">
-                                                            {{ $event->admission_currency }} {{ number_format($event->admission_amount, 2) }}
+                                                            {{ $event->admission_currency }} {{ $formattedAmount }}
                                                         </span>
                                                     @endif
                                                 </td>
@@ -977,7 +1037,7 @@
                                         @endforeach
                                     @else
                                         <tr>
-                                            <td colspan="7" class="text-center text-danger">No upcoming workshop available</td>
+                                            <td colspan="7" class="text-center text-danger">No workshop available</td>
                                         </tr>
                                     @endif
                                 </tbody>
@@ -1129,16 +1189,20 @@
                                                 <td>
                                                     @php
                                                         $isFree = $event->admission_type === 'free';
+                                                        $amount = $event->admission_amount;
+                                                        $formattedAmount = fmod($amount, 1) == 0 
+                                                            ? number_format($amount, 0) 
+                                                            : number_format($amount, 2);
                                                     @endphp
 
                                                     <span class="gen-badge {{ $isFree ? 'orange' : 'green' }} mb-1">
                                                         {{ $isFree ? 'Free' : 'Paid' }}
                                                     </span>
 
-                                                    @if(!$isFree && !empty($event->admission_amount))
+                                                    @if(!$isFree && !empty($amount))
                                                         <br>
                                                         <span class="admission-price">
-                                                            {{ $event->admission_currency }} {{ number_format($event->admission_amount, 2) }}
+                                                            {{ $event->admission_currency }} {{ $formattedAmount }}
                                                         </span>
                                                     @endif
                                                 </td>
@@ -1212,7 +1276,7 @@
                                         @endforeach
                                     @else
                                         <tr>
-                                            <td colspan="7" class="text-center text-danger">No upcoming course available</td>
+                                            <td colspan="7" class="text-center text-danger">No course available</td>
                                         </tr>
                                     @endif
                                 </tbody>

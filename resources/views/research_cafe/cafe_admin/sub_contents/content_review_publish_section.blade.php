@@ -581,23 +581,34 @@
                 <div class="sidebar-panel-title">Event Snapshot</div>
                 <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">{{ $editEvent->start_date ?  date('d M Y', strtotime($editEvent->start_date)) : ''}}</span></div>
                 <div class="snapshot-row"><span class="snapshot-label">Duration</span>
-                    @php
-                        $start = \Carbon\Carbon::parse($editEvent->start_date.' '.$editEvent->start_time);
-                        $end = \Carbon\Carbon::parse($editEvent->end_date.' '.$editEvent->end_time);
-                        $now = \Carbon\Carbon::now(); 
+                    @php 
+                        $tz = 'UTC';
+                        $now = \Carbon\Carbon::now($tz); 
+                        $start = \Carbon\Carbon::parse($editEvent->start_date . ' ' . $editEvent->start_time, $tz);
+                        $end = \Carbon\Carbon::parse($editEvent->end_date . ' ' . $editEvent->end_time, $tz);  
                         $isEnded = $now->greaterThan($end);
                     @endphp
+
+                    
                     @if($isEnded)
                         <span class="snapshot-val">Event ended</span> 
                     @else
-                        @php
-                            $totalMinutes = $start->diffInMinutes($end);
-                            $hours = intdiv($totalMinutes, 60);
-                            $minutes = $totalMinutes % 60; 
+                        @php 
+                            $duration = $start->diff($end);
+                            $hours    = $duration->h;
+                            $minutes  = $duration->i;
                         @endphp
-                        <span class="snapshot-va">
-                            {{ $hours }} hrs @if($minutes > 0) {{ $minutes }} mins @endif
-                        </span>
+
+                        @if($hours > 0 || $minutes > 0)
+                            <span class="snapshot-va"> 
+                                @if($hours > 0)
+                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
+                                @endif 
+                                @if($minutes > 0)  
+                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                @endif
+                            </span>
+                        @endif 
                     @endif 
                 </div>
                 <div class="snapshot-row"><span class="snapshot-label">Format</span>

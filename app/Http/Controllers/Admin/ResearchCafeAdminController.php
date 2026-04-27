@@ -401,28 +401,149 @@ class ResearchCafeAdminController extends Controller
 
     public function moderatorPlatform()
     {
-        $adminUser = Auth::guard('admin')->user();
+        $adminUser = Auth::guard('admin')->user(); 
+
+        $now = Carbon::now('UTC');
+        $today       = $now->toDateString();
+
+        $startOfWeek = $now->copy()->startOfWeek(); // Monday
+        $endOfWeek   = $now->copy()->endOfWeek();   // Sunday 
+        
+        $startOfMonth = $now->copy()->startOfMonth();
+        $endOfMonth   = $now->copy()->endOfMonth();
+       
+
+        $counts = Event::query() 
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1) 
+            ->selectRaw("
+                COUNT(*) as totalEvents, 
+                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as totalDraft, 
+                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as totalPublish, 
+                SUM(CASE WHEN created_at BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
+            ", [$startOfWeek, $endOfWeek])
+            ->first(); 
+
+        $eventCounts = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', Event::TYPE_EVENT)
+            ->selectRaw("
+                COUNT(*) as activeEventCount,
+
+                SUM(CASE 
+                    WHEN start_date BETWEEN ? AND ? 
+                    THEN 1 ELSE 0 
+                END) as thisMonthEventCount, 
+
+                SUM(CASE 
+                    WHEN start_date BETWEEN ? AND ? 
+                        AND start_date >= ? 
+                    THEN 1 ELSE 0 
+                END) as thisWeekUpcomingEventCount,
+
+                SUM(CASE 
+                    WHEN DATE(start_date) = ? 
+                    THEN 1 ELSE 0 
+                END) as todayUpcomingEventCount
+            ", [
+                $startOfMonth,
+                $endOfMonth,
+
+                $startOfWeek,
+                $endOfWeek,    
+                $now,         
+
+                $today
+            ])
+            ->first();
+
+        $workshopCounts = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', Event::TYPE_WORKSHOP)
+            ->selectRaw("
+                COUNT(*) as activeWorkshopCount, 
+
+                SUM(CASE 
+                    WHEN start_date BETWEEN ? AND ? 
+                    THEN 1 ELSE 0 
+                END) as thisMonthWorkshopCount  
+            ", [
+                $startOfMonth,
+                $endOfMonth 
+            ])
+            ->first();
+
+        $courseCounts = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', Event::TYPE_COURSE)
+            ->selectRaw("
+                COUNT(*) as activeCourseCount, 
+
+                SUM(CASE 
+                    WHEN start_date BETWEEN ? AND ? 
+                    THEN 1 ELSE 0 
+                END) as thisMonthCourseCount  
+            ", [
+                $startOfMonth,
+                $endOfMonth 
+            ])
+            ->first();
+
+        $lastEvent = Event::query()
+            ->where('created_by', $adminUser->id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', Event::TYPE_EVENT) 
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->first();
+
+        $totalRegistrations = EventMembership::where('created_by', $adminUser->id)->count();
+        $todayRegistrations = EventMembership::where('created_by', $adminUser->id)
+            ->whereDate('created_at', Carbon::today())
+            ->count();
 
         $baseQuery = Event::withCount('event_reg_members')
             ->with([ 
                 'hostMember:id,first_name,last_name',
                 'hostCompany:id,name',
             ])
+            ->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
-            ->orderBy('start_date', 'asc');
+            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC"); 
+            //->orderBy('start_date', 'asc');
             //->whereDate('start_date', '>', today());
             // ->where(function ($q) {
             //     $q->whereDate('start_date', '>=', today())
             //     ->orWhereDate('end_date', '>=', today());
-            // });
-             
+            // }); 
 
         return view('research_cafe.cafe_admin.moderator_new', [
-            'upcomingEvents'   => (clone $baseQuery)->where('create_type', Event::TYPE_EVENT)->get(),
-            'upcomingWorkshop' => (clone $baseQuery)->where('create_type', Event::TYPE_WORKSHOP)->get(),
-            'upcomingCourse'   => (clone $baseQuery)->where('create_type', Event::TYPE_COURSE)->get(),
-            'adminUser'        => $adminUser,
+            'upcomingEvents'   => (clone $baseQuery)->where('create_type', Event::TYPE_EVENT)->limit(5)->get(),
+            'upcomingWorkshop' => (clone $baseQuery)->where('create_type', Event::TYPE_WORKSHOP)->limit(5)->get(),
+            'upcomingCourse'   => (clone $baseQuery)->where('create_type', Event::TYPE_COURSE)->limit(5)->get(),
+            'totalEvents'      => $counts->totalEvents,   //  publish + draft
+            'totalPublish'     => $counts->totalPublish,
+            'totalDraft'       => $counts->totalDraft,
+            'thisWeekEventCount'=> $counts->thisWeekEventCount,
+            'totalRegistrations'=> $totalRegistrations,
+            'todayRegistrations'=> $todayRegistrations,
+            'activeEventCount' => $eventCounts->activeEventCount,
+            'thisMonthEventCount' => $eventCounts->thisMonthEventCount,
+            'thisWeekUpcomingEventCount' => $eventCounts->thisWeekUpcomingEventCount,
+            'todayUpcomingEventCount' => $eventCounts->todayUpcomingEventCount, 
+            'activeWorkshopCount' => $workshopCounts->activeWorkshopCount, 
+            'thisMonthWorkshopCount' => $workshopCounts->thisMonthWorkshopCount, 
+            'activeCourseCount'    => $courseCounts->activeCourseCount, 
+            'thisMonthCourseCount' => $courseCounts->thisMonthCourseCount, 
+            'lastEvent'            => $lastEvent, 
+            'adminUser'            => $adminUser,
         ]);
         
     }
