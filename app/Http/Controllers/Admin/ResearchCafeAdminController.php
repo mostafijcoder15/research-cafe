@@ -366,38 +366,8 @@ class ResearchCafeAdminController extends Controller
             })
             ->select('id', 'first_name', 'last_name', 'membership_number')
             ->get();
-    }
-
-
-    // public function researchModeratorAdmin()
-    // {
-    //     $adminUser = Auth::guard('admin')->user();
-
-    //     $events = Event::with([
-    //             'languages',
-    //             'audiences',
-    //             'audienceCountry',
-    //             'hostMember',
-    //             'hostCompany',
-    //             'learnings',
-    //             'skills',
-    //             'requirements',
-    //             'sessions',
-    //             'speakers',
-    //         ])
-    //         ->where('status', 1)
-    //         ->whereDate('start_date', '>=', today())
-    //         ->orderBy('start_date', 'asc')
-    //         ->get()
-    //         ->groupBy('create_type');
-
-    //     return view('research_cafe.cafe_admin.moderator', [
-    //         'upcomingEvents'   => $events->get('event', collect()),
-    //         'upcomingWorkshop' => $events->get('workshop', collect()),
-    //         'upcomingCourse'   => $events->get('course', collect()),
-    //         'adminUser' => $adminUser,
-    //     ]);
-    // }
+    } 
+     
 
     public function moderatorPlatform()
     {
@@ -495,29 +465,14 @@ class ResearchCafeAdminController extends Controller
             ])
             ->first();
 
-        $lastEvent = Event::query()
+        $latestEvents = Event::query()
             ->where('created_by', $adminUser->id)
             ->where('status', 1)
-            ->where('action_type', 'publish')
-            ->where('create_type', Event::TYPE_EVENT) 
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
-            ->first();
-
-        $lastWorkshop = Event::query()
-            ->where('created_by', $adminUser->id)
-            ->where('status', 1)
-            ->where('action_type', 'publish')
-            ->where('create_type', Event::TYPE_WORKSHOP) 
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
-            ->first();
-
-        $lastCourse = Event::query()
-            ->where('created_by', $adminUser->id)
-            ->where('status', 1)
-            ->where('action_type', 'publish')
-            ->where('create_type', Event::TYPE_COURSE) 
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
-            ->first();
+            ->where('action_type', 'publish') 
+            ->orderByRaw("STR_TO_DATE(CONCAT(registration_deadline, ' ', registration_deadline_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->limit(4)
+            ->get();
+ 
 
         $totalRegistrations = EventMembership::where('created_by', $adminUser->id)->count();
         $todayRegistrations = EventMembership::where('created_by', $adminUser->id)
@@ -558,9 +513,7 @@ class ResearchCafeAdminController extends Controller
             'thisMonthWorkshopCount' => $workshopCounts->thisMonthWorkshopCount, 
             'activeCourseCount'    => $courseCounts->activeCourseCount, 
             'thisMonthCourseCount' => $courseCounts->thisMonthCourseCount, 
-            'lastEvent'            => $lastEvent, 
-            'lastWorkshop'         => $lastWorkshop, 
-            'lastCourse'           => $lastCourse, 
+            'latestEvents'         => $latestEvents,  
             'adminUser'            => $adminUser,
         ]);
         

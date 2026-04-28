@@ -118,22 +118,13 @@
                 </tbody>
             </table>
 
-            <!-- Pagination -->
+            <!-- Pagination --> 
             <div class="pagination-bar">
                 <span class="pagination-info">Showing <strong>{{ $registeredMemberList->firstItem() ?? 0 }}–{{ $registeredMemberList->lastItem() ?? 0 }}</strong> of <strong>{{ $registeredMemberList->total() }}</strong> members</span>
                 <div class="pagination-controls">
-                    <button class="page-btn" disabled><i class="fi fi-rr-angle-left d-flex fi-2"></i></button>
-                    <button class="page-btn active">1</button>
-                    <button class="page-btn" disabled><i class="fi fi-rr-angle-right d-flex fi-2"></i></button>
+                    {{ $registeredMemberList->appends(request()->all())->links('pagination::bootstrap-4') }}
                 </div>
-            </div>
-            {{-- <div class="table-pagination d-flex align-items-center justify-content-between">
-                <span class="page-info">
-                    Showing {{ $registeredMemberList->firstItem() ?? 0 }}–{{ $registeredMemberList->lastItem() ?? 0 }} of {{ $registeredMemberList->total() }} members
-                </span>
-
-                {{ $registeredMemberList->appends(request()->all())->links() }}
-            </div> --}}
+            </div> 
         </div>
     </div>
 </div>

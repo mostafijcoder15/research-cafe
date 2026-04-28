@@ -463,17 +463,17 @@
                     </div>
                 </div>
                 <!-- Capacity Overview -->
-                @if($lastEvent || $lastWorkshop || $lastCourse)
+                @if($latestEvents && $latestEvents->isNotEmpty())
                     <div class="sec-label">
                         Capacity Overview
                     </div>
                     <div class="row mb-4 g-3"> 
-                        @if($lastEvent)
+                        @foreach($latestEvents as $event)
                             <div class="col-lg-3 col-md-6">
                                 <div class="cap-card">
                                     <div class="cap-title">
-                                        <a href="{{ url('admin/manage-event/details/'.$lastEvent->id) }}" class="bold_text hov_clr d-block me-2">
-                                            {{ $lastEvent->title }}
+                                        <a href="{{ url('admin/manage-event/details/'.$event->id) }}" class="bold_text hov_clr d-block me-2">
+                                            {{ $event->title }}
                                         </a>
                                     </div>
                                     @php
@@ -482,9 +482,9 @@
                                             'in_person' => ['label' => 'In Person'],
                                         ];
 
-                                        $format = $formats[$lastEvent->session_format] ?? null; 
+                                        $format = $formats[$event->session_format] ?? null; 
                                         
-                                        $startDate = \Carbon\Carbon::parse($lastEvent->start_date . ' ' . $lastEvent->start_time, 'UTC');
+                                        $startDate = \Carbon\Carbon::parse($event->start_date . ' ' . $event->start_time, 'UTC');
                                     @endphp 
                                                                 
                                     <div class="cap-sub">
@@ -493,9 +493,9 @@
                                     </div>
 
                                     @php
-                                        $capacityOverview = (int) ($lastEvent->capacity ?? 0);
+                                        $capacityOverview = (int) ($event->capacity ?? 0);
 
-                                        $totalRegMembers = $lastEvent->event_reg_members_count ?? 0;
+                                        $totalRegMembers = $event->event_reg_members_count ?? 0;
 
                                         $percentage = $capacityOverview > 0
                                             ? min(100, ($totalRegMembers / $capacityOverview) * 100)
@@ -515,130 +515,26 @@
                                             }
                                         }
                                     @endphp
-                                    <div class="cap-numbers"> 
-                                        @if($capacityOverview > 0 )
+                                    @if(!is_null($capacityOverview) && $capacityOverview > 0)
+                                        <div class="cap-numbers">  
                                             <span class="cap-count"> {{ $totalRegMembers }} <span class="cap-count-unit">/ {{ $capacityOverview }}</span></span>
-                                            <span class="cap-pct-indigo">{{ $percentage }}%</span>
-                                        @endif
-                                    </div>
-                                    <div class="bar-track">
-                                        <div class="bar-fill {{ $barClass }}" style="width:{{ $percentage }}%"></div>
-                                    </div>
+                                            <span class="cap-pct-indigo">{{ $percentage }}%</span> 
+                                        </div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill {{ $barClass }}" style="width:{{ $percentage }}%"></div>
+                                        </div>
+                                    @else
+                                        <div class="cap-numbers">  
+                                            <span class="cap-count"> 
+                                                0
+                                                <span class="cap-count-unit fs-5">/ &infin;</span>
+                                            </span>
+                                        </div>
+                                    @endif
                                 </div>
                             </div> 
-                        @endif
-                        @if($lastCourse)
-                            <div class="col-lg-3 col-md-6">
-                                <div class="cap-card">
-                                    <div class="cap-title">
-                                        <a href="{{ url('admin/manage-course/details/'.$lastCourse->id) }}" class="bold_text hov_clr d-block me-2">
-                                            {{ $lastCourse->title }}
-                                        </a>
-                                    </div>
-                                    @php
-                                        $formats = [
-                                            'online' => ['label' => 'Online'],
-                                            'in_person' => ['label' => 'In Person'],
-                                        ];
-
-                                        $format = $formats[$lastCourse->session_format] ?? null; 
-                                        
-                                        $startDate = \Carbon\Carbon::parse($lastCourse->start_date . ' ' . $lastCourse->start_time, 'UTC');
-                                    @endphp 
-                                    <div class="cap-sub">{{ $format['label'] }} 
-                                        · {{ $startDate->format('d M Y') }}</div>
-
-                                    @php
-                                        $capacityOverview = (int) ($lastCourse->capacity ?? 0);
-
-                                        $totalRegMembers = $lastCourse->event_reg_members_count ?? 0;
-
-                                        $percentage = $capacityOverview > 0
-                                            ? min(100, ($totalRegMembers / $capacityOverview) * 100)
-                                            : 0;
-
-                                        $percentage = round($percentage); 
-                                        
-                                        $barClass = null;
-
-                                        if ($capacityOverview > 0 && $percentage > 0) {
-                                            if ($percentage < 40) {
-                                                $barClass = 'bar-fill-low';
-                                            } elseif ($percentage < 80) {
-                                                $barClass = 'bar-fill-mid';
-                                            } else {
-                                                $barClass = 'bar-fill-high';
-                                            }
-                                        }
-                                    @endphp
-                                    <div class="cap-numbers">
-                                        @if($capacityOverview > 0 )
-                                            <span class="cap-count">{{ $totalRegMembers }} <span class="cap-count-unit">/ {{ $capacityOverview }}</span></span>
-                                            <span class="cap-pct-crimson">{{ $percentage }}%</span>
-                                        @endif
-                                    </div>
-                                    <div class="bar-track">
-                                        <div class="bar-fill {{ $barClass }}" style="width:{{ $percentage }}%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                        @if($lastWorkshop)
-                            <div class="col-lg-3 col-md-6">
-                                <div class="cap-card">
-                                    <div class="cap-title">
-                                        <a href="{{ url('admin/manage-workshop/details/'.$lastWorkshop->id) }}" class="bold_text hov_clr d-block me-2">
-                                            {{ $lastWorkshop->title }}
-                                        </a>
-                                    </div>
-                                    @php
-                                        $formats = [
-                                            'online' => ['label' => 'Online'],
-                                            'in_person' => ['label' => 'In Person'],
-                                        ];
-
-                                        $format = $formats[$lastWorkshop->session_format] ?? null; 
-                                        
-                                        $startDate = \Carbon\Carbon::parse($lastWorkshop->start_date . ' ' . $lastWorkshop->start_time, 'UTC');
-                                    @endphp 
-                                    <div class="cap-sub">{{ $format['label'] }} 
-                                        · {{ $startDate->format('d M Y') }}</div>
-
-                                    @php
-                                        $capacityOverview = (int) ($lastWorkshop->capacity ?? 0);
-
-                                        $totalRegMembers = $lastWorkshop->event_reg_members_count ?? 0;
-
-                                        $percentage = $capacityOverview > 0
-                                            ? min(100, ($totalRegMembers / $capacityOverview) * 100)
-                                            : 0;
-
-                                        $percentage = round($percentage); 
-                                        
-                                        $barClass = null;
-
-                                        if ($capacityOverview > 0 && $percentage > 0) {
-                                            if ($percentage < 40) {
-                                                $barClass = 'bar-fill-low';
-                                            } elseif ($percentage < 80) {
-                                                $barClass = 'bar-fill-mid';
-                                            } else {
-                                                $barClass = 'bar-fill-high';
-                                            }
-                                        }
-                                    @endphp
-                                    <div class="cap-numbers">
-                                        @if($capacityOverview > 0 )
-                                            <span class="cap-count">{{ $totalRegMembers }} <span class="cap-count-unit">/ {{$capacityOverview}}</span></span>
-                                            <span class="cap-pct-indigo">{{$percentage}}%</span>
-                                        @endif
-                                    </div>
-                                    <div class="bar-track">
-                                        <div class="bar-fill {{ $barClass }}" style="width:{{$percentage}}%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
+                        @endforeach
+                        {{-- 
                         <div class="col-lg-3 col-md-6">
                             <div class="cap-card">
                                 <div class="cap-title">Annual Academic Conference</div>
@@ -651,7 +547,7 @@
                                     <div class="bar-fill" style="width:7%"></div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                 @endif
                 <div class="sec-label">
