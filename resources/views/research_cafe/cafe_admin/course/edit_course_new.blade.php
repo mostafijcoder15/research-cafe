@@ -1921,7 +1921,7 @@ textarea {
                                 <div class="row">
                                     <div class="col-md-12 form-group mt-3">
                                         <label class="form-label">Course By<span class="req">*</span></label>
-                                        <input type="text" name="event_by" value="{{ $editCourse->event_by}}" class="form-control" placeholder="Enter event by name.."/>
+                                        <input type="text" name="event_by" value="{{ $editCourse->event_by}}" class="form-control" placeholder="Enter course by name.."/>
                                     </div>
                                 </div>
                             </div>
@@ -2005,7 +2005,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time <span class="req">*</span></label>
-                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editCourse->start_time ? \Carbon\Carbon::parse($editCourse->start_time)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editCourse->start_time ? \Carbon\Carbon::parse($editCourse->start_time)->format('h:i') : '' }}" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
@@ -2013,7 +2013,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Time <span class="req">*</span></label>
-                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" value="{{ $editCourse->end_time ? \Carbon\Carbon::parse($editCourse->end_time)->format('H:i') : '' }}"  oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" value="{{ $editCourse->end_time ? \Carbon\Carbon::parse($editCourse->end_time)->format('h:i') : '' }}"  oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                     </div>
                                                 </div>

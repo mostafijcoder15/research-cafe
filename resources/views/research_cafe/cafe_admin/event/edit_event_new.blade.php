@@ -2004,7 +2004,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time<span class="req">*</span></label>
-                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('h:i') : '' }}" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
@@ -2012,7 +2012,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Time <span class="req">*</span></label>
-                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" value="{{ $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('H:i') : '' }}"  oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" value="{{ $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('h:i') : '' }}"  oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                     </div>
                                                 </div>

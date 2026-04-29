@@ -1887,7 +1887,7 @@ textarea {
                                 <div class="row">
                                     <div class="col-md-12 form-group mt-3">
                                         <label class="form-label">Course By<span class="req">*</span></label>
-                                        <input type="text" name="event_by" class="form-control" placeholder="Enter event by name.."/>
+                                        <input type="text" name="event_by" class="form-control" placeholder="Enter course by name.."/>
                                     </div>
                                 </div>
                             </div>
