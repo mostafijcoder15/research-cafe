@@ -550,42 +550,44 @@
                         </div> --}}
                     </div>
                 @endif
-                <div class="sec-label">
-                    Manage Events
-                </div>
-                <div class="data-card mb-4">
-                    <div class="card-header card-header-events">
-                        @php
-                            $eventCount = $upcomingEvents->count();
-                        @endphp
-                        <div class="card-header-title">
-                            <i class="fi fi-rr-clock d-flex"></i>
-                            All Events
-                            @if($eventCount > 0)
-                                <span class="gen-badge">{{ $eventCount }} Total</span>
+
+                @php
+                    $eventCount = $upcomingEvents->count();
+                @endphp
+                @if($eventCount > 0)
+                    <div class="sec-label">
+                        Manage Events
+                    </div>
+                    <div class="data-card mb-4">
+                        <div class="card-header card-header-events">
+                            
+                            <div class="card-header-title">
+                                <i class="fi fi-rr-clock d-flex"></i>
+                                All Events
+                                @if($eventCount > 0)
+                                    <span class="gen-badge">{{ $eventCount }} Total</span>
+                                @endif
+                            </div>
+                            @if($eventCount > 5)
+                                <a class="act-link" href="{{ url('admin/manage-event') }}">View all →</a>
                             @endif
                         </div>
-                        @if($eventCount > 5)
-                            <a class="act-link" href="{{ url('admin/manage-event') }}">View all →</a>
-                        @endif
-                    </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Event Title</th>
-                                        <th>Date / Time</th>
-                                        <th>Host</th>
-                                        <th>Admission</th>
-                                        <th>Registered</th>
-                                        <th class="text-center">Status</th>
-                                        {{-- <th class="text-center">Actions</th> --}}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @if($eventCount > 0)
+                        <div class="table-card">
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Event Title</th>
+                                            <th>Date / Time</th>
+                                            <th>Host</th>
+                                            <th>Admission</th>
+                                            <th>Registered</th>
+                                            <th class="text-center">Status</th>
+                                            {{-- <th class="text-center">Actions</th> --}}
+                                        </tr>
+                                    </thead>
+                                    <tbody> 
                                         @forelse($upcomingEvents as $key=>$event)
                                             <tr>
                                                 <td><span class="sl-num">{{ $key+1 }}</span></td>
@@ -778,54 +780,49 @@
                                                     </div>
                                                 </td> --}}
                                             </tr> 
-                                        @endforeach
-                                    @else
-                                        <tr>
-                                            <td colspan="7" class="text-center text-danger">No event available</td>
-                                        </tr>
-                                    @endif
-                                </tbody>
-                            </table>
+                                        @endforeach 
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="sec-label">
-                    Manage Workshops
-                </div>
-                <div class="data-card mb-4">
-                    <div class="card-header card-header-workshops">
-                        @php
-                            $workshopCount = $upcomingWorkshop->count();
-                        @endphp
-                        <div class="card-header-title">
-                            <i class="fi fi-rr-clock d-flex"></i>
-                            All Workshops
-                             
-                            @if($workshopCount > 0)
-                                <span class="gen-badge">{{ $workshopCount }} Total</span>
+                @endif
+                @php
+                    $workshopCount = $upcomingWorkshop->count();
+                @endphp
+                @if($workshopCount > 0)
+                    <div class="sec-label">
+                        Manage Workshops
+                    </div>
+                    <div class="data-card mb-4">
+                        <div class="card-header card-header-workshops"> 
+                            <div class="card-header-title">
+                                <i class="fi fi-rr-clock d-flex"></i>
+                                All Workshops 
+                                @if($workshopCount > 0)
+                                    <span class="gen-badge">{{ $workshopCount }} Total</span>
+                                @endif
+                            </div>
+                            @if($workshopCount > 5)
+                                <a class="act-link" href="{{ url('admin/manage-workshop') }}">View all →</a>
                             @endif
                         </div>
-                        @if($workshopCount > 5)
-                            <a class="act-link" href="{{ url('admin/manage-workshop') }}">View all →</a>
-                        @endif
-                    </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Workshop Title</th>
-                                        <th>Date / Time</th>
-                                        <th>Host</th>
-                                        <th>Admission</th>
-                                        <th>Registered</th>
-                                        <th class="text-center">Status</th>
-                                        {{-- <th class="text-center">Actions</th> --}}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                     @if($workshopCount > 0)
+                        <div class="table-card">
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Workshop Title</th>
+                                            <th>Date / Time</th>
+                                            <th>Host</th>
+                                            <th>Admission</th>
+                                            <th>Registered</th>
+                                            <th class="text-center">Status</th>
+                                            {{-- <th class="text-center">Actions</th> --}}
+                                        </tr>
+                                    </thead>
+                                    <tbody> 
                                         @forelse($upcomingWorkshop as $key=>$event)
                                             <tr>
                                                 <td><span class="sl-num">{{ $key+1 }}</span></td>
@@ -1018,53 +1015,50 @@
                                                     </div>
                                                 </td> --}}
                                             </tr> 
-                                        @endforeach
-                                    @else
-                                        <tr>
-                                            <td colspan="7" class="text-center text-danger">No workshop available</td>
-                                        </tr>
-                                    @endif
-                                </tbody>
-                            </table>
+                                        @endforeach 
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="sec-label">
-                    Manage Courses
-                </div>
-                <div class="data-card mb-4">
-                    <div class="card-header card-header-courses">
-                        @php
-                            $courseCount = $upcomingCourse->count();
-                        @endphp
-                        <div class="card-header-title">
-                            <i class="fi fi-rr-clock d-flex"></i>
-                            All Courses
-                            @if($courseCount > 0)
-                                <span class="gen-badge">{{ $courseCount }} Total</span>
+                @endif
+
+                @php
+                    $courseCount = $upcomingCourse->count();
+                @endphp
+                @if($courseCount > 0)
+                    <div class="sec-label">
+                        Manage Courses
+                    </div>
+                    <div class="data-card mb-4">
+                        <div class="card-header card-header-courses"> 
+                            <div class="card-header-title">
+                                <i class="fi fi-rr-clock d-flex"></i>
+                                All Courses
+                                @if($courseCount > 0)
+                                    <span class="gen-badge">{{ $courseCount }} Total</span>
+                                @endif
+                            </div>
+                            @if($courseCount > 5)
+                                <a class="act-link" href="{{ url('admin/manage-course') }}">View all →</a>
                             @endif
                         </div>
-                        @if($courseCount > 5)
-                            <a class="act-link" href="{{ url('admin/manage-course') }}">View all →</a>
-                        @endif
-                    </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Course Title</th>
-                                        <th>Date / Time</th>
-                                        <th>Host</th>
-                                        <th>Admission</th>
-                                        <th>Registered</th>
-                                        <th class="text-center">Status</th>
-                                        {{-- <th class="text-center">Actions</th> --}}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @if($courseCount > 0)
+                        <div class="table-card">
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Course Title</th>
+                                            <th>Date / Time</th>
+                                            <th>Host</th>
+                                            <th>Admission</th>
+                                            <th>Registered</th>
+                                            <th class="text-center">Status</th>
+                                            {{-- <th class="text-center">Actions</th> --}}
+                                        </tr>
+                                    </thead>
+                                    <tbody> 
                                         @forelse($upcomingCourse as $key=>$event)
                                             <tr>
                                                 <td><span class="sl-num">{{ $key+1 }}</span></td>
@@ -1257,17 +1251,13 @@
                                                     </div>
                                                 </td> --}}
                                             </tr> 
-                                        @endforeach
-                                    @else
-                                        <tr>
-                                            <td colspan="7" class="text-center text-danger">No course available</td>
-                                        </tr>
-                                    @endif
-                                </tbody>
-                            </table>
+                                        @endforeach 
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </div>

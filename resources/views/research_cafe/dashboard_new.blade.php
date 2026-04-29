@@ -1184,7 +1184,7 @@
                                     <div class="flex-box">
                                         <div class="flex-icon"><i class="fi fi-rr-graduation-cap"></i></div>
                                         <div class="flex-info">
-                                            <div class="flex-label">Member Type</div>
+                                            <div class="flex-label">Your Member Type</div>
                                             @php
                                                 $levelMap = [
                                                     1 => 'Student',
@@ -1201,7 +1201,7 @@
                                     <div class="flex-box">
                                         <div class="flex-icon"><i class="fi fi-rr-credit-card"></i></div>
                                         <div class="flex-info">
-                                            <div class="flex-label">Membership Number</div>
+                                            <div class="flex-label">Your Membership Number</div>
                                             <div class="bold-line-sm">{{$cafeUser->membership_number}}</div>
                                         </div>
                                     </div>
@@ -1536,9 +1536,9 @@
                                                 <div class="flex-info">
                                                     <span class="flex-label">Certificate: </span>
                                                     @if($isCompletion == 1)
-                                                        <span class="bold-line-sm">Of Completion</span>
+                                                        <span class="bold-line-sm"> Completion</span>
                                                     @elseif($isParticipation == 1)
-                                                        <span class="bold-line-sm">Of Participation</span>
+                                                        <span class="bold-line-sm"> Participation</span>
                                                     @endif
                                                 </div>
                                             </div>
@@ -1620,26 +1620,19 @@
                         <!-- Footer bar -->
                         <div class="feat-footer">
                             <div class="row align-items-center g-2">
-                                <div class="col-auto">
-                                    @if(!empty($latestEvent->host_company_id) || !empty($latestEvent->host_member_id))
-                                        <div class="flex-box big">
-                                            <div class="flex-icon">
-                                                <i class="fi fi-rr-home"></i>
-                                            </div>
-                                            <div class="flex-info">
-                                                <div class="flex-label">Event By</div>
-                                                <div class="bold-line-sm">
-                                                    @if($latestEvent->host_member_id)
-                                                        {{ optional($latestEvent->hostMember)->first_name }}
-                                                        {{ optional($latestEvent->hostMember)->last_name }}
-
-                                                    @elseif($latestEvent->host_company_id)
-                                                        {{ optional($latestEvent->hostCompany)->name }} 
-                                                    @endif
-                                                </div>
+                                <div class="col-auto"> 
+                                    <div class="flex-box big">
+                                        {{-- <div class="flex-icon"> --}}
+                                            {{-- <i class="fi fi-rr-home"></i> --}}
+                                            <img src="{{ asset('/web/images/ra-square-logo-blue.png') }}" height="32" alt="">
+                                        {{-- </div> --}}
+                                        <div class="flex-info">
+                                            <div class="flex-label">Event By</div>
+                                            <div class="bold-line-sm">
+                                                Research Café
                                             </div>
                                         </div>
-                                    @endif
+                                    </div> 
                                 </div>
                                 
                                 @php
@@ -1647,6 +1640,12 @@
                                     $maxCapacity = (int) ($latestEvent->capacity ?? 0);
                                     $remaining = max($maxCapacity - $totalReg, 0); // never negative
                                     $isFull = $remaining === 0;
+
+                                    // percentage booked
+                                    $percentBooked = $maxCapacity > 0 ? ($totalReg / $maxCapacity) * 100 : 0;
+
+                                    // show warning when 80%+ booked (20% left)
+                                    $showLimited = $percentBooked >= 80;
                                 @endphp
                                
                                 <div class="col d-flex justify-content-end align-items-center gap-3">
@@ -1655,7 +1654,10 @@
                                         @if($isFull)
                                             Full · Max {{ $maxCapacity }}
                                         @else
-                                            Only {{ $remaining }} seats left · Max {{ $maxCapacity }}
+                                        @if($showLimited)
+                                            Only {{ $remaining }} seats left ·
+                                        @endif
+                                         Max {{ $maxCapacity }}
                                         @endif 
                                     </span>
                                     <span class="gen-badge">Live Q&amp;A</span>
