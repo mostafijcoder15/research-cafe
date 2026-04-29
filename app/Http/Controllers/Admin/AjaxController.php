@@ -1172,11 +1172,11 @@ class AjaxController extends Controller
             });
 
             if ($req->current_step == 2) {
-                return response(['msg' => 'Please proceed to the next step.']);
+                return response(['msg' => 'Now proceed to the next step.']);
             }
 
             if ($req->current_step == 3) {
-                return response(['msg' => 'Please preview and publish it.']);
+                return response(['msg' => 'Please review and publish it.']);
             }
 
             if (in_array($req->action_type, ['draft', 'publish'])) {
