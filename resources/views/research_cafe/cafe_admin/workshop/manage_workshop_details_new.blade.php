@@ -984,20 +984,34 @@
                                     @php
                                         $now = \Carbon\Carbon::now();
 
-                                        $isPublished = $workshopDetails->action_type == 'publish'; 
-                                        
-                                        $deadline = null;
+                                        $isPublished = $workshopDetails->action_type == 'publish';  
+
+                                        $reg_deadline = null; 
 
                                         if (!empty($workshopDetails->registration_deadline) && !empty($workshopDetails->registration_deadline_time)) {
-                                            $deadline = \Carbon\Carbon::parse(
+                                            $reg_deadline = \Carbon\Carbon::parse(
                                                 $workshopDetails->registration_deadline . ' ' . $workshopDetails->registration_deadline_time
                                             );
                                         }
 
-                                        $deadlinePassed = $deadline ? $now->greaterThan($deadline) : false;
+                                        $isRegEnded = $reg_deadline ? $now->greaterThan($reg_deadline) : false;
+
+                                        $eventEndDateTime = null;
+
+                                        if (!empty($workshopDetails->end_date) && !empty($workshopDetails->end_time)) {
+                                            $eventEndDateTime = \Carbon\Carbon::parse(
+                                                $workshopDetails->end_date . ' ' . $workshopDetails->end_time
+                                            );
+                                        } 
+                                         
+                                        $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
+
+                                        
+                                        $isOnline = $workshopDetails->session_format == 'online';
+                                        $isInPerson = $workshopDetails->session_format == 'in_person';
                                     @endphp
 
-                                    @if($isPublished && !$deadlinePassed)
+                                    @if($isPublished && !$isRegEnded)
                                         <div class="hero-ey-div"></div>
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
@@ -1015,9 +1029,9 @@
                                     <span>Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
                                     <span class="hero-id__status">
-                                        @if($workshopDetails->action_type =='publish')
-                                            Active
-                                        @else 
+                                        @if($isPublished && !$isEventEnded)
+                                            Published
+                                        @elseif(!$isPublished && !$isEventEnded) 
                                             Draft
                                         @endif
                                     </span>
@@ -1087,13 +1101,19 @@
                                         <span class="stat-label">Location</span>
                                     </div>
                                     @endif
+                                    @if($isOnline || $isInPerson)
+                                        <div class="stat-item">
+                                            <span class="stat-value">{{ $isOnline ? 'Online' : 'In Person'}}</span>
+                                            <span class="stat-label">Format</span>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-lg-5 col-xl-5 d-flex justify-content-lg-end">
                                 <div class="countdown-badge">
                                     <div class="cd-header">
                                         <div class="cd-dot"></div>
-                                        <div class="cd-label">Workshop Starts In</div>
+                                        <div class="cd-label"> <span id="event_duration_time"> Workshop Starts In </span></div>
                                     </div>
                                     @php
                                         $tz = 'UTC'; 
@@ -1321,10 +1341,7 @@
                                                 : null }}
                                     </span>
                                 </div>
-                                @php 
-                                    $isOnline = $workshopDetails->session_format == 'online';
-                                    $isInPerson = $workshopDetails->session_format == 'in_person'; 
-                                @endphp 
+                                 
                                 <div class="info-row"> 
                                     @if($isOnline)
                                         <i class="fi fi-rr-video-camera-alt info-icon"></i> 
@@ -1463,13 +1480,15 @@
                                     @endphp
                                     
                                     <div class="info-row-inner">
-                                        <span class="gen-badge {{ $classType }}">
-                                            @if($workshopDetails->action_type =='publish')
+                                        @if($isPublished && !$isEventEnded)
+                                            <span class="gen-badge {{ $classType }}">
                                                 Published
-                                            @else 
+                                            </span>
+                                        @elseif(!$isPublished && !$isEventEnded)
+                                            <span class="gen-badge {{ $classType }}">
                                                 Draft
-                                            @endif
-                                        </span>
+                                            </span>
+                                        @endif
                                     </div> 
                                 </div>
                             </div>
@@ -1577,9 +1596,9 @@
                     </div>
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
-                            <div class="stat-num stat-num--success">5</div>
-                            <div class="stat-lbl">Payment Confirmed</div>
-                            <div class="stat-sub">3 pending payment</div>
+                            <div class="stat-num stat-num--success">0</div>
+                            <div class="stat-lbl">Attendance</div>
+                            <div class="stat-sub">Total</div>
                         </div>
                     </div>
                     <div class="col-6 col-lg-3">
@@ -1702,7 +1721,8 @@
 
         // ❗ Event Ended (CHECK FIRST)
         if (eventEnd && now >= eventEnd) {
-            document.getElementById("countdown-units").innerHTML = "<strong>✅ Workshop Ended</strong>";
+            document.getElementById("countdown-units").innerHTML = "📅";
+            document.getElementById("event_duration_time").innerHTML = "Workshop Ended"; 
             return;
         }
 
