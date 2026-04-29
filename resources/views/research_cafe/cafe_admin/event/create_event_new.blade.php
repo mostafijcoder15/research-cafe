@@ -1681,6 +1681,17 @@ textarea {
         background: darkred;
     }
 
+    .select2-container .select2-selection--single {
+        height: 38px;
+        padding: 6px 12px;
+    }
+    .select2-selection__rendered {
+        line-height: 24px !important;
+    }
+    .select2-selection__arrow {
+        height: 36px !important;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1865,6 +1876,13 @@ textarea {
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="row">
+                                    <div class="col-md-12 form-group mt-3">
+                                        <label class="form-label">Event By<span class="req">*</span></label>
+                                        <input type="text" name="event_by" class="form-control" placeholder="Enter event by name.."/>
+                                    </div>
+                                </div>
                             </div>
                             <!-- Session Details -->
                             <div class="rc-card pb mb-3">
@@ -1970,12 +1988,20 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-12">
                                                             <label>Timezone</label>
-                                                            <select name="time_zone_online" class="form-control">
-                                                                <option value="UTC">UTC (GMT+0)</option>
-                                                                <option value="America/New_York">EST (GMT-5)</option>
-                                                                <option value="America/Los_Angeles">PST (GMT-8)</option>
-                                                                <option value="Asia/Kolkata">IST (GMT+5:30)</option>
-                                                                <option value="Europe/Paris">CET (GMT+1)</option>
+                                                            @php
+                                                                $timezones = DateTimeZone::listIdentifiers();
+                                                            @endphp
+                                                            <select name="time_zone_online" class="form-control select22">
+                                                                <option value="">Select Timezone</option>
+                                                                @foreach($timezones as $tz)
+                                                                    @php
+                                                                        $parts = explode('/', $tz);
+                                                                        $country = $parts[0]; 
+                                                                    @endphp
+                                                                    <option value="{{ $tz }}">
+                                                                        {{ $tz }} ({{ $country }})
+                                                                    </option>
+                                                                @endforeach
                                                             </select>
                                                         </div>
                                                     </div>
@@ -2012,12 +2038,17 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>
-                                                        <select name="time_zone_ip" class="form-control">
-                                                            <option value="UTC">UTC (GMT+0)</option>
-                                                            <option value="America/New_York">EST (GMT-5)</option>
-                                                            <option value="America/Los_Angeles">PST (GMT-8)</option>
-                                                            <option value="Asia/Kolkata">IST (GMT+5:30)</option>
-                                                            <option value="Europe/Paris">CET (GMT+1)</option>
+                                                        <select name="time_zone_ip" class="form-control select22">
+                                                            <option value="">Select Timezone</option>
+                                                            @foreach($timezones as $tz)
+                                                                @php
+                                                                    $parts = explode('/', $tz);
+                                                                    $country = $parts[0]; 
+                                                                @endphp
+                                                                <option value="{{ $tz }}">
+                                                                    {{ $tz }} ({{ $country }})
+                                                                </option>
+                                                            @endforeach
                                                         </select>
                                                     </div>
                                                 </div>
@@ -2229,6 +2260,14 @@ textarea {
             placeholder: "Select Audiance",
             allowClear: true
         });
+
+       
+        $('.select22').select2({
+            placeholder: "Select Timezone",
+            allowClear: true,
+            width: '100%'
+        });
+    
     });
     /* ─── Navigation ─── */
     function goToPage(n) {

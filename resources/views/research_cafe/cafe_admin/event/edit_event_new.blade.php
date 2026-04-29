@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Event Create @endpush
+@push('title') Event Edit @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
@@ -1708,6 +1708,17 @@ textarea {
         cursor: pointer;
     }
 
+    .select2-container .select2-selection--single {
+        height: 38px;
+        padding: 6px 12px;
+    }
+    .select2-selection__rendered {
+        line-height: 24px !important;
+    }
+    .select2-selection__arrow {
+        height: 36px !important;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1906,6 +1917,12 @@ textarea {
                                         </div>
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group mt-3">
+                                        <label class="form-label">Event By<span class="req">*</span></label>
+                                        <input type="text" name="event_by" value="{{ $editEvent->event_by}}" class="form-control" placeholder="Enter event by name.."/>
+                                    </div>
+                                </div>
                             </div>
                             <!-- Session Details -->
                             <div class="rc-card pb mb-3">
@@ -2010,15 +2027,22 @@ textarea {
                                                             <label class="form-label">Deadline Time</label>
                                                             <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('h:i') : '' }}" class="form-control"/>
                                                         </div>
+                                                        @php
+                                                            $timezones = DateTimeZone::listIdentifiers();
+                                                        @endphp
                                                         <div class="form-group col-12">
                                                             <label>Timezone</label>
-                                                            <select name="time_zone_online" class="form-control">
-                                                                <option selected disabled>Select timezone</option>
-                                                                <option value="UTC" {{$editEvent->time_zone =='UTC' ? 'selected' : ''}}>UTC (GMT+0)</option>
-                                                                <option value="America/New_York" {{$editEvent->time_zone =='America/New_York' ? 'selected' : ''}}>EST (GMT-5)</option>
-                                                                <option value="America/Los_Angeles" {{$editEvent->time_zone =='America/Los_Angeles' ? 'selected' : ''}}>PST (GMT-8)</option>
-                                                                <option value="Asia/Kolkata" {{$editEvent->time_zone =='Asia/Kolkata' ? 'selected' : ''}}>IST (GMT+5:30)</option>
-                                                                <option value="Europe/Paris" {{$editEvent->time_zone =='Europe/Paris' ? 'selected' : ''}}>CET (GMT+1)</option>
+                                                            <select name="time_zone_online" class="form-control select22">
+                                                                <option value="">Select Timezone</option>
+                                                                @foreach($timezones as $tz)
+                                                                    @php
+                                                                        $parts = explode('/', $tz);
+                                                                        $country = $parts[0]; 
+                                                                    @endphp
+                                                                    <option value="{{ $tz }}" {{ ($editEvent->time_zone ?? '') == $tz ? 'selected' : '' }}>
+                                                                        {{ $tz }} ({{ $country }})
+                                                                    </option>
+                                                                @endforeach 
                                                             </select>
                                                         </div>
                                                     </div>
@@ -2055,13 +2079,17 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>
-                                                        <select name="time_zone_ip" class="form-control">
-                                                            <option selected disabled>Select timezone</option>
-                                                            <option value="UTC" {{$editEvent->time_zone =='UTC' ? 'selected' : ''}}>UTC (GMT+0)</option>
-                                                            <option value="America/New_York" {{$editEvent->time_zone =='America/New_York' ? 'selected' : ''}}>EST (GMT-5)</option>
-                                                            <option value="America/Los_Angeles" {{$editEvent->time_zone =='America/Los_Angeles' ? 'selected' : ''}}>PST (GMT-8)</option>
-                                                            <option value="Asia/Kolkata" {{$editEvent->time_zone =='Asia/Kolkata' ? 'selected' : ''}}>IST (GMT+5:30)</option>
-                                                            <option value="Europe/Paris" {{$editEvent->time_zone =='Europe/Paris' ? 'selected' : ''}}>CET (GMT+1)</option>
+                                                        <select name="time_zone_ip" class="form-control select22">
+                                                            <option value="">Select Timezone</option>
+                                                            @foreach($timezones as $tz)
+                                                                @php
+                                                                    $parts = explode('/', $tz);
+                                                                    $country = $parts[0]; 
+                                                                @endphp
+                                                                <option value="{{ $tz }}" {{ ($editEvent->time_zone ?? '') == $tz ? 'selected' : '' }}>
+                                                                    {{ $tz }} ({{ $country }})
+                                                                </option>
+                                                            @endforeach 
                                                         </select>
                                                     </div>
                                                 </div>
@@ -2470,6 +2498,12 @@ textarea {
             theme: 'bootstrap-5',
             placeholder: "Select Audiance",
             allowClear: true
+        });
+
+        $('.select22').select2({
+            placeholder: "Select Timezone",
+            allowClear: true,
+            width: '100%'
         });
     });
     /* ─── Navigation ─── */

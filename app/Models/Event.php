@@ -24,6 +24,7 @@ class Event extends Model
     protected $fillable = [
         'create_type',
         'action_type',
+        'event_by',
         'generate_code',
         'content_serial',
         'title',

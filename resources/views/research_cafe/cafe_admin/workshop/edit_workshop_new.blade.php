@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Workshop Create @endpush
+@push('title') Workshop Edit @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
@@ -1708,6 +1708,17 @@ textarea {
         cursor: pointer;
     }
 
+    .select2-container .select2-selection--single {
+        height: 38px;
+        padding: 6px 12px;
+    }
+    .select2-selection__rendered {
+        line-height: 24px !important;
+    }
+    .select2-selection__arrow {
+        height: 36px !important;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1897,6 +1908,12 @@ textarea {
                                         <div class="editor" style="height:250px;">
                                              {!! $editEvent->description !!}
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group mt-3">
+                                        <label class="form-label">Workshop By<span class="req">*</span></label>
+                                        <input type="text" name="event_by" value="{{ $editEvent->event_by}}" class="form-control" placeholder="Enter event by name.."/>
                                     </div>
                                 </div>
                             </div>
@@ -2464,6 +2481,12 @@ textarea {
             theme: 'bootstrap-5',
             placeholder: "Select Audiance",
             allowClear: true
+        });
+
+        $('.select22').select2({
+            placeholder: "Select Timezone",
+            allowClear: true,
+            width: '100%'
         });
     });
     /* ─── Navigation ─── */

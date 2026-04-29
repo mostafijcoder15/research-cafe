@@ -124,6 +124,7 @@ class AjaxController extends Controller
                     $rules = [  
                         'title'       => 'required|string|max:255',
                         'summary'     => 'required|string',
+                        'event_by'    => 'required|string|max:255',
                         'banner'      => 'nullable|image|dimensions:width=1200,height=360',
                         'description' => 'required|string', 
                         'session_format' => 'required|in:online,in_person', 
@@ -283,6 +284,7 @@ class AjaxController extends Controller
                     'generate_code'=> $generateCode['code'], 
                     'content_serial'=> $generateCode['serial'], 
                     'action_type'  => $req->action_type, 
+                    'event_by'     => $req->event_by ?? 'Research Café', 
                     'title'        => $req->title,
                     'summary'      => $req->summary,
                     'description'  => $req->description, 
@@ -645,6 +647,7 @@ class AjaxController extends Controller
             $rules = [  
                 'title'       => 'required|string|max:255',
                 'summary'     => 'required|string',
+                'event_by'    => 'required|string|max:255',
                 'banner'      => 'nullable|image|dimensions:width=1200,height=630',
                 'description' => 'required|string', 
                 'session_format' => 'required|in:online,in_person', 
@@ -794,6 +797,7 @@ class AjaxController extends Controller
 
             $editEvent->update([ 
                 'action_type'  => $req->action_type, 
+                'event_by'     => $req->event_by ?? 'Research Café',
                 'published_at' => $published_at ?? null, 
                 'title'        => $req->title,
                 'summary'      => $req->summary,
