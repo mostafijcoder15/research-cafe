@@ -1643,9 +1643,8 @@
                                 </div>
                                 
                                 @php
-                                    $totalReg = $latestEvent->event_reg_members()->count(); 
-                                    $maxCapacity = $latestEvent->capacity ?? 0;
-
+                                    $totalReg = $latestEvent->event_reg_members_count ?? 0; 
+                                    $maxCapacity = (int) ($latestEvent->capacity ?? 0);
                                     $remaining = max($maxCapacity - $totalReg, 0); // never negative
                                     $isFull = $remaining === 0;
                                 @endphp
@@ -1739,10 +1738,10 @@
                                         </div>
                                     </div>
                                     <div class="card-body">
-                                        <div class="gen-badge event mb-2">Event</div>
-                                        <div class="title">
-                                            <a href="{{ url('/event/details/'. $event->id) }}" style="color: #272727;">{{ $event->title }}</a>
-                                        </div>
+                                        <div class="gen-badge event mb-2">Event</div> 
+                                            <a href="{{ url('/event/details/'. $event->id) }}" >
+                                                <div class="title">{{ $event->title }}</div>
+                                            </a> 
                                         <div class="icon-text mb-2">
                                             <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
                                                  

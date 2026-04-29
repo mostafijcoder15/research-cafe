@@ -206,15 +206,15 @@
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">9</div>
+                                        <div class="stat-value">{{ $totalUpcoming ?? 0}}</div>
                                         <div class="stat-label">Total</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">3</div>
+                                        <div class="stat-value">{{ $todayUpcoming ?? 0}}</div>
                                         <div class="stat-label">Today</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">6</div>
+                                        <div class="stat-value">{{ $thisWeekUpcoming ?? 0}}</div>
                                         <div class="stat-label">This Week</div>
                                     </div>
                                 </div>
@@ -235,51 +235,131 @@
                     </div>
                     <div class="row g-3 mb-4">
                         <!-- Card 1 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card h-100">
-                                <div class="card-thumb">
-                                    <div class="thumb-bg">
-                                        <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="thumb-overlay"></div>
-                                    <div class="thumb-badges">
-                                        <div class="date-badge">
-                                            18 Mar 2026
-                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
+                        @if($events->count() > 0)
+                            @forelse($events as $event)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card h-100">
+                                        <div class="card-thumb">
+                                            <div class="thumb-bg">
+                                                <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="thumb-overlay"></div>
+                                            @php
+                                                $tz = 'UTC';
+                                                $now = \Carbon\Carbon::now($tz);  
+                                                $startDateTime = \Carbon\Carbon::parse($event->start_date . ' ' . $event->start_time, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date . ' ' . $event->end_time, $tz);  
+                                                  
+                                                $diffInDays = $startDateTime->diffInDays($endDateTime); 
+                                                // round weeks
+                                                $weeks = max(1, round($diffInDays / 7)); 
+                                                $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
+
+                                                $isFree = $event->admission_type === 'free';
+                                                $amount = $event->admission_amount;
+                                                $formattedAmount = fmod($amount, 1) == 0 
+                                                    ? number_format($amount, 0) 
+                                                    : number_format($amount, 2);
+
+                                                $regDeadline  = \Carbon\Carbon::parse($event->registration_deadline, $tz);
+                                            @endphp
+                                            <div class="thumb-badges">
+                                                <div class="date-badge">
+                                                    {{ $startDateTime->format('d M Y') }}
+                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
+                                                </div>
+                                                
+                                                @if(!$isFree && !empty($amount))
+                                                    <span class="gen-badge price">
+                                                        {{ $event->admission_currency }}
+                                                        {{ $formattedAmount }}
+                                                    </span>
+                                                @else
+                                                    <span class="gen-badge price">Free</span>
+                                                @endif
+                                            </div>
+                                            @php
+                                                $isOnline = $event->session_format == 'online';
+                                                $isInPerson = $event->session_format == 'in_person';
+                                            @endphp
+                                            <div class="thumb-format">
+                                                @if($isOnline)
+                                                    <i class="fi fi-rr-computer"></i>
+                                                @elseif($isInPerson)
+                                                    <i class="fi fi-rr-marker"></i>
+                                                @endif
+                                                {{ $isOnline ? 'Online' : 'In Person' }}
+                                                @if($isInPerson)
+                                                    · {{ $event->venue_city }}, {{ optional($event->venueCountry)->name }}
+                                                @endif
+                                            </div>
                                         </div>
-                                        <span class="gen-badge price">£ 50</span>
-                                    </div>
-                                    <div class="thumb-format">
-                                        <i class="fi fi-rr-computer"></i> Online
+                                        <div class="card-body">
+                                            <div class="gen-badge course mb-2">Course</div>
+                                            <a href="{{ url('/event/details/'. $event->id) }}" >
+                                                <div class="title">{{ $event->title }}</div>
+                                            </a> 
+                                            <div class="icon-text mb-2">
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>{{$duration}}</strong> 
+                                                    @if(!empty($regDeadline))
+                                                        Enrolment Closes {{ $regDeadline->format('d M Y') }}
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            <div class="card-footer">
+                                                @php
+                                                    $hostName = null;
+                                                    $hostType = null;
+
+                                                    if ($event->host_type === 'member' && !empty($event->host_member_id)) {
+                                                        $hostName = trim(($event->hostMember->first_name ?? '') . ' ' . ($event->hostMember->last_name ?? ''));
+                                                        $hostType = 'Member';
+                                                    } elseif ($event->host_type === 'company' && !empty($event->host_company_id)) {
+                                                        $hostName = $event->hostCompany->name ?? '';
+                                                        $hostType = 'Organisation';
+                                                    }
+                                                @endphp
+                                                <div class="icon-text"> 
+                                                    @if($hostName)
+                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>By &nbsp;<strong>{{ $hostName }}</strong></div>
+                                                    @endif
+                                                </div>
+                                                @php
+                                                    $hasSpeakers = $event->speakers && $event->speakers->isNotEmpty();
+                                                @endphp
+                                                @if($hasSpeakers)
+                                                    <div class="speakers">
+                                                        @foreach($event->speakers as $spk)
+                                                            @if($spk->photo)
+                                                                <div class="speaker">
+                                                                    <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="{{ $spk->name}}">
+                                                                </div>
+                                                            @else
+                                                                <div class="speaker">
+                                                                    <i class="fi fi-rr-user" data-tooltip="{{ $spk->name}}"></i>
+                                                                </div>
+                                                            @endif
+                                                        @endforeach 
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="card-body">
-                                    <div class="gen-badge course mb-2">Course</div>
-                                    <div class="title">Advanced Doctoral Research Methodology</div>
-                                    <div class="icon-text mb-2">
-                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>8 weeks</strong> Enrolment Closes 22 Mar 2026</div>
-                                    </div>
-                                    <div class="card-footer">
-                                        <div class="icon-text">
-                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Dr. James Kirk</strong></div>
-                                        </div>
-                                        <div class="speakers">
-                                            <div class="speaker">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                            </div>
-                                            <div class="speaker">
-                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
-                                            </div>
-                                            <div class="speaker">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                            </div>
-                                        </div>
+                            @endforeach
+                        @else
+                            <div class="col-12">
+                                <div class="d-flex justify-content-center align-items-center" style="min-height: 250px;">
+                                    <div class="text-center">
+                                        <div style="font-size: 60px;">📅</div>
+                                        <h4 class="text-danger fw-bold mt-3">No Upcoming Courses</h4>
+                                        <p class="text-muted">Stay tuned! New courses will be added soon.</p>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        @endif
                         <!-- Card 2 -->
-                        <div class="col-lg-4 col-md-6">
+                        {{-- <div class="col-lg-4 col-md-6">
                             <div class="card h-100">
                                 <div class="card-thumb">
                                     <div class="thumb-bg">
@@ -629,7 +709,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>

@@ -561,7 +561,7 @@
                         <div class="card-header-title">
                             <i class="fi fi-rr-clock d-flex"></i>
                             All Events
-                           @if($eventCount > 0)
+                            @if($eventCount > 0)
                                 <span class="gen-badge">{{ $eventCount }} Total</span>
                             @endif
                         </div>

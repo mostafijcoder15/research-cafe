@@ -390,7 +390,7 @@ class ResearchCafeAdminController extends Controller
                 COUNT(*) as totalEvents, 
                 SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as totalDraft, 
                 SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as totalPublish, 
-                SUM(CASE WHEN created_at BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
+                SUM(CASE WHEN start_date BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
             ", [$startOfWeek, $endOfWeek])
             ->first(); 
 

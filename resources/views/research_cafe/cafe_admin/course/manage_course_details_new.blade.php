@@ -1387,12 +1387,18 @@
                                     @endif
                                      
                                 </div>
-                                @php
-                                    $totalReg = $courseDetails->event_reg_members()->count(); 
-                                    $maxCapacity = $courseDetails->capacity ?? 1; // avoid divide by 0
+                                @php 
 
-                                    $filledPercent = ($totalReg / $maxCapacity) * 100;
-                                    $remaining = $maxCapacity - $totalReg;
+                                    $totalReg = $courseDetails->event_reg_members_count ?? 0;
+                                    $maxCapacity = (int) ($courseDetails->capacity ?? 0); 
+
+                                    $percentage = $maxCapacity > 0
+                                        ? min(100, ($totalReg / $maxCapacity) * 100)
+                                        : 0; 
+                                        
+                                    $filledPercent = round($percentage);
+
+                                    $remaining = max($maxCapacity - $totalReg, 0);
                                 @endphp
 
                                 <div class="info-row info-row--block">
@@ -1407,7 +1413,7 @@
                                     <div class="capacity-bar-wrap">
                                         <div class="capacity-bar-track">
                                             <div class="capacity-bar-fill" 
-                                                style="width: {{ min(100, $filledPercent) }}%;">
+                                                style="width: {{  $filledPercent }}%;">
                                             </div>
                                         </div>
 
