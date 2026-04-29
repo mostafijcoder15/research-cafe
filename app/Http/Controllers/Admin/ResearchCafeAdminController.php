@@ -137,7 +137,7 @@ class ResearchCafeAdminController extends Controller
         // Main Event Counts
         // ---------------------------
         $counts = Event::query()
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('create_type', Event::TYPE_EVENT)
             ->selectRaw("
@@ -155,10 +155,9 @@ class ResearchCafeAdminController extends Controller
         // ---------------------------
         // Registered Members
         // ---------------------------
-        $registeredMemberCount = EventMembership::where('created_by', $adminUser->id)->count();
+        $registeredMemberCount = EventMembership::count();
 
-        $todayRegisteredMemberCount = EventMembership::where('created_by', $adminUser->id)
-            ->whereBetween('created_at', [
+        $todayRegisteredMemberCount = EventMembership::whereBetween('created_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay()
             ])
@@ -168,7 +167,7 @@ class ResearchCafeAdminController extends Controller
         // Live Events + Members
         // --------------------------- 
         $events = Event::where('status', 1)
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('create_type', 'event')
             ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
 
@@ -384,7 +383,7 @@ class ResearchCafeAdminController extends Controller
        
 
         $counts = Event::query() 
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1) 
             ->selectRaw("
                 COUNT(*) as totalEvents, 
@@ -395,7 +394,7 @@ class ResearchCafeAdminController extends Controller
             ->first(); 
 
         $eventCounts = Event::query()
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_EVENT)
@@ -430,7 +429,7 @@ class ResearchCafeAdminController extends Controller
             ->first();
 
         $workshopCounts = Event::query()
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_WORKSHOP)
@@ -448,7 +447,7 @@ class ResearchCafeAdminController extends Controller
             ->first();
 
         $courseCounts = Event::query()
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_COURSE)
@@ -466,7 +465,7 @@ class ResearchCafeAdminController extends Controller
             ->first();
 
         $latestEvents = Event::query()
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish') 
             ->orderByRaw("STR_TO_DATE(CONCAT(registration_deadline, ' ', registration_deadline_time), '%Y-%m-%d %H:%i:%s') DESC") 
@@ -474,9 +473,8 @@ class ResearchCafeAdminController extends Controller
             ->get();
  
 
-        $totalRegistrations = EventMembership::where('created_by', $adminUser->id)->count();
-        $todayRegistrations = EventMembership::where('created_by', $adminUser->id)
-            ->whereDate('created_at', Carbon::today())
+        $totalRegistrations = EventMembership::count();
+        $todayRegistrations = EventMembership::whereDate('created_at', Carbon::today())
             ->count();
 
         $baseQuery = Event::withCount('event_reg_members')
@@ -484,7 +482,7 @@ class ResearchCafeAdminController extends Controller
                 'hostMember:id,first_name,last_name',
                 'hostCompany:id,name',
             ])
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC"); 
@@ -779,7 +777,7 @@ class ResearchCafeAdminController extends Controller
         // Main Event Counts
         // ---------------------------
         $counts = Event::query()
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->selectRaw("
@@ -797,10 +795,9 @@ class ResearchCafeAdminController extends Controller
         // ---------------------------
         // Registered Members
         // ---------------------------
-        $registeredMemberCount = EventMembership::where('created_by', $adminUser->id)->count();
+        $registeredMemberCount = EventMembership::count();
 
-        $todayRegisteredMemberCount = EventMembership::where('created_by', $adminUser->id)
-            ->whereBetween('created_at', [
+        $todayRegisteredMemberCount = EventMembership::whereBetween('created_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay()
             ])
@@ -810,7 +807,7 @@ class ResearchCafeAdminController extends Controller
         // Live Events + Members
         // --------------------------- 
         $events = Event::where('status', 1)
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
 
@@ -889,7 +886,7 @@ class ResearchCafeAdminController extends Controller
         // Main Event Counts
         // ---------------------------
         $counts = Event::query()
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('create_type', Event::TYPE_COURSE)
             ->selectRaw("
@@ -907,10 +904,9 @@ class ResearchCafeAdminController extends Controller
         // ---------------------------
         // Registered Members
         // ---------------------------
-        $registeredMemberCount = EventMembership::where('created_by', $adminUser->id)->count();
+        $registeredMemberCount = EventMembership::count();
 
-        $todayRegisteredMemberCount = EventMembership::where('created_by', $adminUser->id)
-            ->whereBetween('created_at', [
+        $todayRegisteredMemberCount = EventMembership::whereBetween('created_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay()
             ])
@@ -920,7 +916,7 @@ class ResearchCafeAdminController extends Controller
         // Live Events + Members
         // --------------------------- 
         $events = Event::where('status', 1)
-            ->where('created_by', $adminUser->id)
+            //->where('created_by', $adminUser->id)
             ->where('create_type', Event::TYPE_COURSE)
             ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
 
