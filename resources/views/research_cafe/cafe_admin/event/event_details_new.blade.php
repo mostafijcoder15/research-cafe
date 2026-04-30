@@ -336,9 +336,9 @@
                                 <div class="item">
                                     <i class="fi fi-rr-clock"></i>
                                     Time: <span class="bold">
-                                        {{ utc_to_ltz($eventDetails->start_time, 'g:i A', local_tz($adminUser)) }}
+                                        {{ utc_to_ltz($eventDetails->start_date, 'g:i A', local_tz($adminUser)) }}
                                         -
-                                        {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }}
+                                        {{ utc_to_ltz($eventDetails->end_date, 'g:i A', local_tz($adminUser)) }}
                                     </span>
                                 </div>
                                 @php 
@@ -397,7 +397,7 @@
                                     <div class="item">
 
                                         @php
-                                            $deadlineDateTime = $eventDetails->registration_deadline . ' ' . ($eventDetails->registration_deadline_time ?? '23:59:59');
+                                            $deadlineDateTime = $eventDetails->registration_deadline;
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                             $now = \Carbon\Carbon::now();
@@ -425,8 +425,8 @@
                                     <i class="fi fi-rr-duration-alt"></i>
                                     Session Duration:
                                     @php
-                                        $start = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
-                                        $end = \Carbon\Carbon::parse($eventDetails->end_date.' '.$eventDetails->end_time);
+                                        $start = \Carbon\Carbon::parse($eventDetails->start_date);
+                                        $end = \Carbon\Carbon::parse($eventDetails->end_date);
                                         $now = \Carbon\Carbon::now();
                                     @endphp
 
