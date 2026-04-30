@@ -102,42 +102,48 @@ class ResearchCafeController extends Controller
         $latestEvent = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT) 
             ->where('featured_status', 1)
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->orderBy('start_date', 'desc')
+            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
             ->first();
 
         $upcomingEvents = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT) 
             ->whereDate('start_date', '>', Carbon::today())
             ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->orderBy('start_date', 'desc')
             ->limit(3) 
             ->get();  
 
         $latestCourse = (clone $baseQuery)
             ->where('create_type', Event::TYPE_COURSE)  
             ->where('featured_status', 1)
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")  
+            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->orderBy('start_date', 'desc') 
             ->first();
 
         $upcomingCourse = (clone $baseQuery)
             ->where('create_type', Event::TYPE_COURSE) 
             ->whereDate('start_date', '>', Carbon::today())
             ->when($latestCourse, fn($q) => $q->where('id', '!=', $latestCourse->id))
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->orderBy('start_date', 'desc')
             ->limit(3) 
             ->get(); 
 
         $latestWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP)  
             ->where('featured_status', 1)
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")  
+            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")  
+            ->orderBy('start_date', 'desc')
             ->first();
 
         $upcomingWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP) 
             ->whereDate('start_date', '>', Carbon::today())
             ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id))
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")
+            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")
+            ->orderBy('start_date', 'desc')
             ->limit(3) 
             ->get(); 
 
@@ -176,10 +182,12 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_EVENT)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
+            ->where('start_date', '>=', $now);
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
 
         $events = (clone $baseQuery)
-                ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
+                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
+                ->orderBy('start_date', 'asc')
                 ->paginate(10);
 
         $totalUpcoming = (clone $baseQuery)->count(); 
@@ -220,10 +228,12 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_COURSE)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
+            ->where('start_date', '>=', $now)
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
 
         $events = (clone $baseQuery)
-                ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
+                ->orderBy('start_date', 'asc')
+                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
                 ->paginate(10);
 
         $totalUpcoming = (clone $baseQuery)->count(); 
@@ -263,10 +273,12 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
+            ->where('start_date', '>=', $now)
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
 
         $events = (clone $baseQuery)
-                ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
+                ->orderBy('start_date', 'asc')
+                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
                 ->paginate(10);
 
         $totalUpcoming = (clone $baseQuery)->count(); 

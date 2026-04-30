@@ -985,9 +985,9 @@
 
                                         $reg_deadline = null; 
 
-                                        if (!empty($courseDetails->registration_deadline) && !empty($courseDetails->registration_deadline_time)) {
+                                        if (!empty($courseDetails->registration_deadline)) {
                                             $reg_deadline = \Carbon\Carbon::parse(
-                                                $courseDetails->registration_deadline . ' ' . $courseDetails->registration_deadline_time
+                                                $courseDetails->registration_deadline
                                             );
                                         }
 
@@ -995,9 +995,9 @@
 
                                         $eventEndDateTime = null;
 
-                                        if (!empty($courseDetails->end_date) && !empty($courseDetails->end_time)) {
+                                        if (!empty($courseDetails->end_date)) {
                                             $eventEndDateTime = \Carbon\Carbon::parse(
-                                                $courseDetails->end_date . ' ' . $courseDetails->end_time
+                                                $courseDetails->end_date
                                             );
                                         } 
                                          
@@ -1044,12 +1044,12 @@
                                         @php
                                             $tz = 'UTC';
 
-                                            $start = $courseDetails->start_time 
-                                                ? \Carbon\Carbon::parse($courseDetails->start_time, 'UTC')->setTimezone($tz) 
+                                            $start = $courseDetails->start_date 
+                                                ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')->setTimezone($tz) 
                                                 : null;
 
-                                            $end = $courseDetails->end_time 
-                                                ? \Carbon\Carbon::parse($courseDetails->end_time, 'UTC')->setTimezone($tz) 
+                                            $end = $courseDetails->end_date 
+                                                ? \Carbon\Carbon::parse($courseDetails->end_date, 'UTC')->setTimezone($tz) 
                                                 : null;
                                             if ($start && $end && $end->lessThan($start)) {
                                                 $end->addDay(); // handle overnight event
@@ -1114,14 +1114,14 @@
                                     </div>
                                     @php
                                         $tz = 'UTC'; 
-                                        $startDateTime = $courseDetails->start_date && $courseDetails->start_time
-                                            ? \Carbon\Carbon::parse($courseDetails->start_date . ' ' . $courseDetails->start_time, 'UTC')
+                                        $startDateTime = $courseDetails->start_date
+                                            ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')
                                                 ->setTimezone($tz)
                                                 ->format('Y-m-d H:i:s')
                                             : null;
                                         
-                                        $endDateTime = $courseDetails->end_date && $courseDetails->end_time
-                                            ? \Carbon\Carbon::parse($courseDetails->end_date . ' ' . $courseDetails->end_time, 'UTC')
+                                        $endDateTime = $courseDetails->end_date
+                                            ? \Carbon\Carbon::parse($courseDetails->end_date, 'UTC')
                                                 ->setTimezone($tz)
                                                 ->format('Y-m-d H:i:s')
                                             : null;
@@ -1143,8 +1143,8 @@
                                         <div class="cd-footer">
                                             <strong>{{ $courseDetails->start_date  ? \Carbon\Carbon::parse($courseDetails->start_date)->format('d M Y') : '' }}</strong>
                                             <div class="cd-footer-dot"></div>
-                                            <span>{{ $courseDetails->start_time 
-                                                ? \Carbon\Carbon::parse($courseDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                            <span>{{ $courseDetails->start_date 
+                                                ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                                 : null }}</span>
                                             <div class="cd-footer-dot"></div>
                                             <span> {{ $courseDetails->venue_city }}</span>
@@ -1328,13 +1328,13 @@
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Time</span>
                                     <span class="info-val">
-                                        {{ $courseDetails->start_time 
-                                                ? \Carbon\Carbon::parse($courseDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                        {{ $courseDetails->start_date 
+                                                ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                                 : null }}
                                             - 
                                         {{-- {{ utc_to_ltz($courseDetails->end_time, 'g:i A', local_tz($adminUser)) }} --}}
-                                        {{ $courseDetails->start_time 
-                                                ? \Carbon\Carbon::parse($courseDetails->end_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                        {{ $courseDetails->end_date 
+                                                ? \Carbon\Carbon::parse($courseDetails->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                                 : null }}
                                     </span>
                                 </div>
@@ -1375,8 +1375,8 @@
                                 @php
                                     $tz = 'UTC';
                                     $now = \Carbon\Carbon::now($tz); 
-                                    $startDateTime = \Carbon\Carbon::parse($courseDetails->start_date . ' ' . $courseDetails->start_time, $tz);
-                                    $endDateTime = \Carbon\Carbon::parse($courseDetails->end_date . ' ' . $courseDetails->end_time, $tz);  
+                                    $startDateTime = \Carbon\Carbon::parse($courseDetails->start_date, $tz);
+                                    $endDateTime = \Carbon\Carbon::parse($courseDetails->end_date, $tz);  
                                     $isEnded = $now->greaterThan($endDateTime); 
                                 @endphp
                                 <div class="info-row">
@@ -1451,7 +1451,7 @@
                                     
                                         @php 
                                             $daysRemaining = null;
-                                            $deadlineDateTime = $courseDetails->registration_deadline . ' ' . ($courseDetails->registration_deadline_time ?? '23:59:59');
+                                            $deadlineDateTime = $courseDetails->registration_deadline;
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                             $now = \Carbon\Carbon::now();
@@ -1610,8 +1610,8 @@
                             <div class="stat-lbl">Days to Course</div>
                             <div class="stat-sub">
                                 {{ $courseDetails->start_date ?  \Carbon\Carbon::parse($courseDetails->start_date)->format('d M Y') : ''}},
-                                {{ $courseDetails->start_time 
-                                    ? \Carbon\Carbon::parse($courseDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                {{ $courseDetails->start_date 
+                                    ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                     : null }}
                             </div>
                         </div>

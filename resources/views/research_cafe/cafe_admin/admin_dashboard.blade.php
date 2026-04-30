@@ -880,7 +880,7 @@
                                         <span class="light_text">Time </span>
                                         <span class="bold_text d-block">
                                             <span class="light_text">
-                                                {{ utc_to_ltz($latestEvent->start_time, 'g:i A', local_tz($adminUser)) }} - {{ utc_to_ltz($latestEvent->end_time, 'g:i A', local_tz($adminUser)) }}
+                                                {{ utc_to_ltz($latestEvent->start_date, 'g:i A', local_tz($adminUser)) }} - {{ utc_to_ltz($latestEvent->end_date, 'g:i A', local_tz($adminUser)) }}
                                             </span>
                                         </span>
                                     </div>
@@ -1171,7 +1171,7 @@
                                                     <div>
                                                         <i class="fi fi-rr-calendar-clock"></i>
                                                         {{ $course->start_date ?  date('d M Y', strtotime($course->start_date)) : ''}},
-                                                        {{ utc_to_ltz($course->start_time, 'g:i A', local_tz($adminUser)) }}
+                                                        {{ utc_to_ltz($course->start_date, 'g:i A', local_tz($adminUser)) }}
                                                     </div>
                                                     @if($course->venue_city || $course->venue_country)
                                                     <div>
@@ -1181,8 +1181,8 @@
                                                     @endif
                                                 </div>
                                                     @php
-                                                        $start = \Carbon\Carbon::parse($course->start_date.' '.$course->start_time);
-                                                        $end = \Carbon\Carbon::parse($course->end_date.' '.$course->end_time);
+                                                        $start = \Carbon\Carbon::parse($course->start_date);
+                                                        $end = \Carbon\Carbon::parse($course->end_date);
                                                         $now = \Carbon\Carbon::now();
 
                                                         $isOnline = $course->session_format == 'online';
@@ -1221,7 +1221,7 @@
 
                                                     @if(!empty($course->registration_deadline))
                                                         @php
-                                                            $deadlineDateTime = $course->registration_deadline . ' ' . ($course->registration_deadline_time ?? '23:59:59');
+                                                            $deadlineDateTime = $course->registration_deadline;
 
                                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                                             $now = \Carbon\Carbon::now();
@@ -1317,7 +1317,7 @@
                                                 <div>
                                                     <i class="fi fi-rr-calendar-clock"></i>
                                                     {{ $workshop->start_date ?  date('d M Y', strtotime($workshop->start_date)) : ''}},
-                                                    {{ utc_to_ltz($workshop->start_time, 'g:i A', local_tz($adminUser)) }}
+                                                    {{ utc_to_ltz($workshop->start_date, 'g:i A', local_tz($adminUser)) }}
                                                 </div>
                                                 @if($workshop->venue_city || $workshop->venue_country)
                                                     <div>
@@ -1339,8 +1339,8 @@
                                                         Advanced
                                                     @endif
                                                     @php
-                                                        $start = \Carbon\Carbon::parse($workshop->start_date.' '.$workshop->start_time);
-                                                        $end = \Carbon\Carbon::parse($workshop->end_date.' '.$workshop->end_time);
+                                                        $start = \Carbon\Carbon::parse($workshop->start_date);
+                                                        $end = \Carbon\Carbon::parse($workshop->end_date);
                                                         $now = \Carbon\Carbon::now();
 
                                                         $isOnline = $workshop->session_format == 'online';
@@ -1382,7 +1382,7 @@
 
                                                     @if(!empty($workshop->registration_deadline))
                                                         @php
-                                                            $deadlineDateTime = $workshop->registration_deadline . ' ' . ($workshop->registration_deadline_time ?? '23:59:59');
+                                                            $deadlineDateTime = $workshop->registration_deadline;
 
                                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                                             $now = \Carbon\Carbon::now();

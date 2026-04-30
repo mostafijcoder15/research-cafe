@@ -169,14 +169,14 @@ class ResearchCafeAdminController extends Controller
         $events = Event::where('status', 1)
             //->where('created_by', $adminUser->id)
             ->where('create_type', 'event')
-            ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
+            ->get(['id','start_date','end_date','time_zone']);
 
         // Filter live events
         $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
             $tz = $event->time_zone ?? 'UTC';
             
-            $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)->utc();
-            $end   = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)->utc();
+            $start = Carbon::parse($event->start_date, $tz)->utc();
+            $end   = Carbon::parse($event->end_date, $tz)->utc();
 
             return $nowUtc->between($start, $end);
         })->pluck('id');
@@ -468,7 +468,8 @@ class ResearchCafeAdminController extends Controller
             //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish') 
-            ->orderByRaw("STR_TO_DATE(CONCAT(registration_deadline, ' ', registration_deadline_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            //->orderByRaw("STR_TO_DATE(registration_deadline), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->orderBy('registration_deadline', 'DESC')
             ->limit(4)
             ->get();
  
@@ -485,7 +486,7 @@ class ResearchCafeAdminController extends Controller
             //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
-            ->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC"); 
+            ->orderBy('start_date', 'ASC');
             //->orderBy('start_date', 'asc');
             //->whereDate('start_date', '>', today());
             // ->where(function ($q) {
@@ -924,8 +925,8 @@ class ResearchCafeAdminController extends Controller
         $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
             $tz = $event->time_zone ?? 'UTC';
             
-            $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)->utc();
-            $end   = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)->utc();
+            $start = Carbon::parse($event->start_date, $tz)->utc();
+            $end   = Carbon::parse($event->end_date, $tz)->utc();
 
             return $nowUtc->between($start, $end);
         })->pluck('id');

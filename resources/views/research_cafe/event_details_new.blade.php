@@ -620,8 +620,8 @@
                                     @php
                                         $tz = $eventDetails->time_zone ?? 'UTC';
                                         $now = \Carbon\Carbon::now($tz); 
-                                        $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date . ' ' . $eventDetails->start_time, $tz);
-                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date . ' ' . $eventDetails->end_time, $tz);  
+                                        $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
+                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, $tz);  
                                         $isEnded = $now->greaterThan($endDateTime); 
 
                                         $timeZone = [
@@ -982,7 +982,7 @@
                                 <div>
                                     <div class="info-key">Date</div>
                                     @php
-                                      $eventDate = \Carbon\Carbon::parse($eventDetails->start_date.' '.$eventDetails->start_time);
+                                      $eventDate = \Carbon\Carbon::parse($eventDetails->start_date);
                                     @endphp
                                     <div class="info-val">{{ $eventDate->format('l')}}, {{ $eventDate->format('d M Y')}}</div>
                                 </div>

@@ -1349,8 +1349,8 @@
                                                     @php
                                                         $tz = 'UTC';
                                                         $now = \Carbon\Carbon::now($tz); 
-                                                        $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date . ' ' . $latestEvent->start_time, $tz);
-                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date . ' ' . $latestEvent->end_time, $tz);  
+                                                        $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
+                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);  
                                                         $isEnded = $now->greaterThan($endDateTime); 
                                                     @endphp  
                                                     
@@ -1439,7 +1439,7 @@
                                         @endif
                                         @if(!empty($latestEvent->registration_deadline))
                                             @php   
-                                                $deadlineStr = $latestEvent->registration_deadline . ' ' . ($latestEvent->registration_deadline_time ?? '00:00');
+                                                $deadlineStr = $latestEvent->registration_deadline;
                                                 $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC'); 
                                             @endphp
                                             <tr>
@@ -1700,8 +1700,8 @@
                                             @php
                                                 $tz = 'UTC';
                                                 $now = \Carbon\Carbon::now($tz);  
-                                                $startDateTime = \Carbon\Carbon::parse($event->start_date . ' ' . $event->start_time, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date . ' ' . $event->end_time, $tz);  
+                                                $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isFree = $event->admission_type === 'free';
@@ -1768,7 +1768,7 @@
                                             </div>
                                             @if(!empty($event->registration_deadline))
                                                 @php   
-                                                    $deadlineStr = $event->registration_deadline . ' ' . ($event->registration_deadline_time ?? '00:00');
+                                                    $deadlineStr = $event->registration_deadline;
                                                     $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC'); 
                                                 @endphp
                                                 <div class="item">
@@ -1962,8 +1962,8 @@
                                              @php
                                                 $tz = 'UTC';
                                                 $now = \Carbon\Carbon::now($tz); 
-                                                $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date . ' ' . $latestWorkshop->start_time, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date . ' ' . $latestWorkshop->end_time, $tz);   
+                                                $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);   
 
                                                 $formats = [
                                                     'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
@@ -2020,7 +2020,7 @@
                                 <div class="divider-row">
                                     <div class="row align-items-center g-2">
                                         @php
-                                            $deadlineDateTime = $latestWorkshop->registration_deadline . ' ' . ($latestWorkshop->registration_deadline_time ?? '23:59:59');
+                                            $deadlineDateTime = $latestWorkshop->registration_deadline;
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
                                         @endphp
@@ -2076,8 +2076,8 @@
                                             @php
                                                 $tz = 'UTC';
                                                 $now = \Carbon\Carbon::now($tz);  
-                                                $startDateTime = \Carbon\Carbon::parse($workshop->start_date . ' ' . $workshop->start_time, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($workshop->end_date . ' ' . $workshop->end_time, $tz);  
+                                                $startDateTime = \Carbon\Carbon::parse($workshop->start_date, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($workshop->end_date, $tz);  
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isOnline = $workshop->session_format == 'online';
@@ -2346,8 +2346,8 @@
                                                 @php
                                                     $tz = 'UTC';
                                                     $now = \Carbon\Carbon::now($tz); 
-                                                    $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date . ' ' . $latestCourse->start_time, $tz);
-                                                    $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date . ' ' . $latestCourse->end_time, $tz); 
+                                                    $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date, $tz);
+                                                    $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz); 
                                                     
                                                     $diffInDays = $startDateTime->diffInDays($endDateTime);
 
@@ -2406,7 +2406,7 @@
                                 <div class="divider-row">
                                     <div class="row align-items-center g-2">
                                         @php
-                                            $deadlineDateTime = $latestCourse->registration_deadline . ' ' . ($latestCourse->registration_deadline_time ?? '23:59:59');
+                                            $deadlineDateTime = $latestCourse->registration_deadline;
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
                                         @endphp
@@ -2462,8 +2462,8 @@
                                             @php
                                                 $tz = 'UTC';
                                                 $now = \Carbon\Carbon::now($tz);  
-                                                $startDateTime = \Carbon\Carbon::parse($course->start_date . ' ' . $course->start_time, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($course->end_date . ' ' . $course->end_time, $tz);  
+                                                $startDateTime = \Carbon\Carbon::parse($course->start_date, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($course->end_date, $tz);  
                                                 //$isEnded = $now->greaterThan($endDateTime);
 
                                                 $diffInDays = $startDateTime->diffInDays($endDateTime);

@@ -247,8 +247,8 @@
                                             @php
                                                 $tz = 'UTC';
                                                 $now = \Carbon\Carbon::now($tz);  
-                                                $startDateTime = \Carbon\Carbon::parse($event->start_date . ' ' . $event->start_time, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date . ' ' . $event->end_time, $tz);  
+                                                $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isFree = $event->admission_type === 'free';

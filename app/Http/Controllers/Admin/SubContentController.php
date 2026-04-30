@@ -128,10 +128,10 @@ class SubContentController extends Controller
 
                 $tz = $event->time_zone ?? 'UTC';
 
-                $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)
+                $start = Carbon::parse($event->start_date, $tz)
                             ->setTimezone('UTC');
 
-                $end = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)
+                $end = Carbon::parse($event->end_date, $tz)
                             ->setTimezone('UTC');
 
                 $now = Carbon::now('UTC');
@@ -310,10 +310,10 @@ class SubContentController extends Controller
 
                 $tz = $event->time_zone ?? 'UTC';
 
-                $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)
+                $start = Carbon::parse($event->start_date, $tz)
                             ->setTimezone('UTC');
 
-                $end = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)
+                $end = Carbon::parse($event->end_date, $tz)
                             ->setTimezone('UTC');
 
                 $now = Carbon::now('UTC');
@@ -405,10 +405,10 @@ class SubContentController extends Controller
 
                 $tz = $event->time_zone ?? 'UTC';
 
-                $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)
+                $start = Carbon::parse($event->start_date, $tz)
                             ->setTimezone('UTC');
 
-                $end = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)
+                $end = Carbon::parse($event->end_date, $tz)
                             ->setTimezone('UTC');
 
                 $now = Carbon::now('UTC');

@@ -173,7 +173,7 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Time</div>
-                        <div class="review-meta-val-lg">{{ $editCourse->start_time ? \Carbon\Carbon::parse($editCourse->start_time)->timezone($editCourse->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->timezone($editCourse->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Date</div>
@@ -181,7 +181,7 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Time</div>
-                        <div class="review-meta-val-lg">{{ $editCourse->end_time ? \Carbon\Carbon::parse($editCourse->end_time)->timezone($editCourse->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $editCourse->end_date ? \Carbon\Carbon::parse($editCourse->end_date)->timezone($editCourse->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
                     </div>
                 </div>
                 <div class="review-divider"></div>
@@ -189,7 +189,7 @@
                     @if(isset($editCourse->registration_deadline) && $editCourse->registration_deadline != '') 
                         <div class="col-md-3">
                             <div class="review-meta-key">Reg. Deadline</div>
-                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editCourse->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editCourse->registration_deadline_time)->setTimezone('UTC')->format('h:i A') }}</div>
+                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editCourse->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editCourse->registration_deadline)->setTimezone('UTC')->format('h:i A') }}</div>
                         </div>
                     @endif
                     @if(isset($editCourse->time_zone) && $editCourse->time_zone != '')
@@ -500,8 +500,8 @@
                     @php 
                         $tz = 'UTC';
                         $now = \Carbon\Carbon::now($tz); 
-                        $start = \Carbon\Carbon::parse($editCourse->start_date . ' ' . $editCourse->start_time, $tz);
-                        $end = \Carbon\Carbon::parse($editCourse->end_date . ' ' . $editCourse->end_time, $tz);  
+                        $start = \Carbon\Carbon::parse($editCourse->start_date, $tz);
+                        $end = \Carbon\Carbon::parse($editCourse->end_date, $tz);  
                         $isEnded = $now->greaterThan($end);
                     @endphp  
 

@@ -981,27 +981,41 @@
                             <div class="col-lg-7">
                                 <div class="hero-eyebrow">
                                     <span class="hero-ey-lbl">Upcoming Workshop</span> 
-                                    @php
-                                        $now = \Carbon\Carbon::now();
+                                    @php 
+                                       
+                                        $tz = 'UTC';
+                                        $now = \Carbon\Carbon::now($tz); 
+
+                                        $startDateTime =  \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')
+                                                ->setTimezone($tz)
+                                                ->format('Y-m-d H:i:s');
+                                            
+                                        
+                                        $endDateTime = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')
+                                                ->setTimezone($tz)
+                                                ->format('Y-m-d H:i:s'); 
+
+                                        $startDate = \Carbon\Carbon::parse($workshopDetails->start_date, $tz);
+
+                                        $endDate = \Carbon\Carbon::parse($workshopDetails->end_date, $tz); 
+
+                                        $isEnded = $now->greaterThan($startDate); 
+                                
 
                                         $isPublished = $workshopDetails->action_type == 'publish';  
 
                                         $reg_deadline = null; 
 
-                                        if (!empty($workshopDetails->registration_deadline) && !empty($workshopDetails->registration_deadline_time)) {
-                                            $reg_deadline = \Carbon\Carbon::parse(
-                                                $workshopDetails->registration_deadline . ' ' . $workshopDetails->registration_deadline_time
-                                            );
+                                        if (!empty($workshopDetails->registration_deadline)) {
+                                            $reg_deadline = \Carbon\Carbon::parse($workshopDetails->registration_deadline);
                                         }
 
                                         $isRegEnded = $reg_deadline ? $now->greaterThan($reg_deadline) : false;
 
                                         $eventEndDateTime = null;
 
-                                        if (!empty($workshopDetails->end_date) && !empty($workshopDetails->end_time)) {
-                                            $eventEndDateTime = \Carbon\Carbon::parse(
-                                                $workshopDetails->end_date . ' ' . $workshopDetails->end_time
-                                            );
+                                        if (!empty($workshopDetails->end_date)) {
+                                            $eventEndDateTime = \Carbon\Carbon::parse($workshopDetails->end_date);
                                         } 
                                          
                                         $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
@@ -1039,7 +1053,7 @@
                                 <div class="stats-glass">
                                     <div class="stat-item">
                                         <span class="stat-value">
-                                            {{ $workshopDetails->start_date  ? \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M') : '' }}
+                                            {{ \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M') }}
                                         </span>
                                         <span class="stat-label">Date</span>
                                     </div>
@@ -1047,13 +1061,10 @@
                                         @php
                                             $tz = 'UTC';
 
-                                            $start = $workshopDetails->start_time 
-                                                ? \Carbon\Carbon::parse($workshopDetails->start_time, 'UTC')->setTimezone($tz) 
-                                                : null;
+                                            $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz); 
 
-                                            $end = $workshopDetails->end_time 
-                                                ? \Carbon\Carbon::parse($workshopDetails->end_time, 'UTC')->setTimezone($tz) 
-                                                : null;
+                                            $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz); 
+                                               
                                             if ($start && $end && $end->lessThan($start)) {
                                                 $end->addDay(); // handle overnight event
                                             }
@@ -1115,24 +1126,7 @@
                                         <div class="cd-dot"></div>
                                         <div class="cd-label"> <span id="event_duration_time"> Workshop Starts In </span></div>
                                     </div>
-                                    @php
-                                        $tz = 'UTC'; 
-                                        $startDateTime = $workshopDetails->start_date && $workshopDetails->start_time
-                                            ? \Carbon\Carbon::parse($workshopDetails->start_date . ' ' . $workshopDetails->start_time, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s')
-                                            : null;
-                                        
-                                        $endDateTime = $workshopDetails->end_date && $workshopDetails->end_time
-                                            ? \Carbon\Carbon::parse($workshopDetails->end_date . ' ' . $workshopDetails->end_time, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s')
-                                            : null;
-
-                                        $startDate = \Carbon\Carbon::parse($workshopDetails->start_date)->toDateTimeString(); // e.g., '2026-04-08 16:00:00'
-                                        $endDate   = \Carbon\Carbon::parse($workshopDetails->end_date)->toDateTimeString(); 
- 
-                                    @endphp
+                                     
                                     <div class="cd-units" id="countdown-units">
                                         <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div>
                                         <div class="cd-sep">:</div>
@@ -1146,8 +1140,8 @@
                                         <div class="cd-footer">
                                             <strong>{{ $workshopDetails->start_date  ? \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M Y') : '' }}</strong>
                                             <div class="cd-footer-dot"></div>
-                                            <span>{{ $workshopDetails->start_time 
-                                                ? \Carbon\Carbon::parse($workshopDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
+                                            <span>{{ $workshopDetails->start_date 
+                                                ? \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                                 : null }}</span>
                                             <div class="cd-footer-dot"></div>
                                             <span> {{ $workshopDetails->venue_city }}</span>
@@ -1331,14 +1325,9 @@
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Time</span>
                                     <span class="info-val">
-                                        {{ $workshopDetails->start_time 
-                                                ? \Carbon\Carbon::parse($workshopDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
-                                                : null }}
-                                            - 
-                                        {{-- {{ utc_to_ltz($workshopDetails->end_time, 'g:i A', local_tz($adminUser)) }} --}}
-                                        {{ $workshopDetails->start_time 
-                                                ? \Carbon\Carbon::parse($workshopDetails->end_time, 'UTC')->setTimezone($tz)->format('g:i A')
-                                                : null }}
+                                        {{ \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A') }}
+                                            -  
+                                        {{  \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz)->format('g:i A')  }}
                                     </span>
                                 </div>
                                  
@@ -1375,13 +1364,7 @@
                                     </div>
                                 @endif
                                 
-                                @php
-                                    $tz = 'UTC';
-                                    $now = \Carbon\Carbon::now($tz); 
-                                    $startDateTime = \Carbon\Carbon::parse($workshopDetails->start_date . ' ' . $workshopDetails->start_time, $tz);
-                                    $endDateTime = \Carbon\Carbon::parse($workshopDetails->end_date . ' ' . $workshopDetails->end_time, $tz);  
-                                    $isEnded = $now->greaterThan($endDateTime); 
-                                @endphp
+                                
                                 <div class="info-row">
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
@@ -1389,7 +1372,7 @@
                                        <span class="info-val"> Workshop ended </span>
                                     @else
                                         @php 
-                                            $duration = $startDateTime->diff($endDateTime);
+                                            $duration = $startDate->diff($endDate);
                                             $hours = $duration->h;
                                             $minutes = $duration->i;
                                         @endphp
@@ -1455,7 +1438,7 @@
                                     
                                         @php 
                                             $daysRemaining = null;
-                                            $deadlineDateTime = $workshopDetails->registration_deadline . ' ' . ($workshopDetails->registration_deadline_time ?? '23:59:59');
+                                            $deadlineDateTime = $workshopDetails->registration_deadline;
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
                                             $now = \Carbon\Carbon::now();
@@ -1612,11 +1595,9 @@
                         <div class="stat-card">
                             <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
                             <div class="stat-lbl">Days to Workshop</div>
-                            <div class="stat-sub">
-                                {{ $workshopDetails->start_date ?  \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M Y') : ''}},
-                                {{ $workshopDetails->start_time 
-                                    ? \Carbon\Carbon::parse($workshopDetails->start_time, 'UTC')->setTimezone($tz)->format('g:i A')
-                                    : null }}
+                            <div class="stat-sub"> 
+                                {{ $startDate->format('d M Y')}},
+                                {{ $startDate->format('g:i A')}}
                             </div>
                         </div>
                     </div>
