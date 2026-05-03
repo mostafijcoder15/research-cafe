@@ -2715,7 +2715,7 @@ textarea {
             $('#current_step').val();
             ajax_form(self, function(form, res){ 
                 contentId = res.content_id; 
-                console.log(contentId); 
+                //console.log(contentId); 
                 $('#content_id').val(contentId);  
                 //$(".configure_btn").addClass('disable_btn');
                 const baseUrl = window.location.origin;

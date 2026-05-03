@@ -1093,9 +1093,7 @@ class AjaxController extends Controller
             $sminutes     = $req->input('from_minute', []);
             $ehours       = $req->input('to_hour', []);
             $eminutes     = $req->input('to_minute', []);
-            $descriptions = $req->input('session_description', []);
-
-           
+            $descriptions = $req->input('session_description', []); 
 
             DB::transaction(function() use ($eventId, $ids, $titles, $shours, $sminutes, $ehours, $eminutes, $descriptions) {
 
@@ -1138,8 +1136,7 @@ class AjaxController extends Controller
                 EventSession::where('event_id', $eventId)
                             ->whereNotIn('id', $keepIds)
                             ->delete();
-            });
-
+            }); 
 
             $speakerIds    = $req->input('speakers_id', []); 
             $names         = $req->input('speakers_name', []); 

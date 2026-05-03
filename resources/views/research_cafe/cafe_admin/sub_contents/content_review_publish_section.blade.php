@@ -213,7 +213,7 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Time</div>
-                        <div class="review-meta-val-lg">{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->setTimezone('UTC')->format('H:i A') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Date</div>
@@ -221,7 +221,7 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Time</div>
-                        <div class="review-meta-val-lg">{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->timezone($editEvent->time_zone ?? 'UTC')->format('h:i') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->setTimezone('UTC')->format('H:i A') : '' }}</div>
                     </div>
                 </div>
                 <div class="review-divider"></div>
@@ -229,7 +229,7 @@
                     @if(isset($editEvent->registration_deadline)) 
                         <div class="col-md-3">
                             <div class="review-meta-key">Reg. Deadline</div>
-                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline)->setTimezone('UTC')->format('h:i A') }}</div>
+                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editEvent->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editEvent->registration_deadline)->setTimezone('UTC')->format('H:i A') }}</div>
                         </div>
                     @endif
                     @if(isset($editEvent->time_zone) && $editEvent->time_zone != '')

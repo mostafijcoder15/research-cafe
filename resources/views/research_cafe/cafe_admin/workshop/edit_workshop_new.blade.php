@@ -1997,7 +1997,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time <span class="req">*</span></label>
-                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editEvent->session_format === 'online' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('h:i') : '' }}" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editEvent->session_format === 'online' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
@@ -2005,7 +2005,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Time <span class="req">*</span></label>
-                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" value="{{ $editEvent->session_format === 'online' && $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('h:i') : '' }}"  oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" value="{{ $editEvent->session_format === 'online' && $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('H:i') : '' }}"  oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -2018,7 +2018,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Deadline Time</label>
-                                                            <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->session_format === 'online' && $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->setTimezone('UTC')->format('h:i') : '' }}" class="form-control"/>
+                                                            <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->session_format === 'online' && $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->setTimezone('UTC')->format('H:i') : '' }}" class="form-control"/>
                                                         </div>
                                                         @php
                                                             $timezones = DateTimeZone::listIdentifiers();
@@ -2052,7 +2052,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('h:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Date <span class="req">*</span></label>
@@ -2060,7 +2060,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Time <span class="req">*</span></label>
-                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('h:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Registration Deadline</label>
@@ -2068,7 +2068,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
-                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('h:i') : '' }}" class="form-control"/>
+                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('H:i') : '' }}" class="form-control"/>
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>

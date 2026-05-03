@@ -2890,7 +2890,7 @@ textarea {
                 $('#content_id').val(contentId);  
                 //$(".configure_btn").addClass('disable_btn');
                 const baseUrl = window.location.origin;
-                window.location.href = `${baseUrl}/cafe/admin/event/edit-new/${contentId}`;
+                window.location.href = `${baseUrl}/cafe/admin/event/edit/${contentId}`;
             });
         });
 
