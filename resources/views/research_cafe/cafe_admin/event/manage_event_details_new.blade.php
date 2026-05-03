@@ -1382,7 +1382,7 @@
                                        <span class="info-val"> Event ended </span>
                                     @else
                                         @php 
-                                            $duration = $startDateTime->diff($endDateTime);
+                                            $duration = $startDate->diff($endDate);
                                             $hours = $duration->h;
                                             $minutes = $duration->i;
                                         @endphp 

@@ -228,7 +228,7 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_COURSE)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->where('start_date', '>=', $now)
+            ->where('start_date', '>=', $now);
             //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
 
         $events = (clone $baseQuery)
@@ -273,7 +273,7 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->where('start_date', '>=', $now)
+            ->where('start_date', '>=', $now);
             //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
 
         $events = (clone $baseQuery)
