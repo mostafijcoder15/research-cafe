@@ -290,6 +290,10 @@ body{
 	height: 1px;
 	background: var(--border);
 }
+.sec-label .row{
+	width: 100%;
+    align-items: center;
+}
 
 /* ── Table ── */
 .table-card {

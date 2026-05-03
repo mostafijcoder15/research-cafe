@@ -130,7 +130,7 @@
     <div class="tagline">
         <div class="container">
             <div class="row">
-                <div class="col-6">
+                <div class="col-5">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item mb-0">
                             Hello,  
@@ -138,7 +138,7 @@
                         </li>
                     </ul>
                 </div><!--end col-->
-                <div class="col-6 text-end">
+                <div class="col-7 text-end">
                     <ul class="list-inline mb-0">
                         {{-- <li class="list-inline-item mb-0">
                             <a href="{{ url('cafe/profile') }}">
@@ -147,6 +147,12 @@
                             </a>
                         </li> --}}
                          
+                        <li class="list-inline-item mb-0">
+                            <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community']) ? 'current' : '' }}">
+                                <i class="fi fi-rr-member-list"></i>
+                                Manage Community
+                            </a>
+                        </li>
                         <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/registered-member-list') }}" class="{{ request()->is(['admin/registered-member-list']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>

@@ -163,6 +163,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchMyCommunityDetailsAdmin'])
                 ->name('admin-cafe-my-community-details');
 
+        Route::get('manage-community',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageCommunityAdmin'])
+                ->name('admin-cafe-manage-community');
+
         Route::get('sub-content/{name}', [
                 App\Http\Controllers\Admin\SubContentController::class, 'get'
         ])->name('admin.sub-content');
