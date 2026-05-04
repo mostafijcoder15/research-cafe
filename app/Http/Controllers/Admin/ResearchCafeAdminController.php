@@ -1087,6 +1087,10 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.my_community_details');
     }
 
+    public function researchManageCommunityAdmin(){
+        return view('research_cafe.cafe_admin.manage_community');
+    }
+
     // public function cafeAdminLogout(Request $request)
     // {
     //     $adminUser = Auth::guard('admin')->user();

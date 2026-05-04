@@ -290,6 +290,10 @@ body{
 	height: 1px;
 	background: var(--border);
 }
+.sec-label .row{
+	width: 100%;
+    align-items: center;
+}
 
 /* ── Table ── */
 .table-card {
@@ -568,6 +572,11 @@ body{
 	font-weight: 400;
 	white-space: nowrap;
     background: #e5e4f2;
+}
+.gen-badge .fi {
+    top: .1rem;
+    position: relative;
+    margin-right: .35rem;
 }
 .gen-badge.green {
 	background: rgba(42, 158, 138, 0.10);
