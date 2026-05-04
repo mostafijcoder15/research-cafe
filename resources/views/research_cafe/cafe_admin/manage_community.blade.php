@@ -162,6 +162,19 @@
 .search-box input::placeholder {
 	color: var(--text-muted);
 }
+
+.gen-badge.country {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.gen-badge.campus {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.table-card .avatar.on-campus {
+    background: #eaeaf9;
+    color: inherit;
+}
 </style>
 @endpush
 @section('content')
@@ -184,8 +197,14 @@
                                 <p class="hero-sub">Oversee country and campus communities across Research Café — approve new communities, track members and events, and keep your network thriving.</p>
                                 
                                 <div class="hero-badges">
-                                    <span class="gen-badge">Country</span>
-                                    <span class="gen-badge ms-1">Campus</span>
+                                    <span class="gen-badge country">
+                                        <i class="fi fi-rr-globe fi-sm"></i>
+                                        Country
+                                    </span>
+                                    <span class="gen-badge ms-1 campus">
+                                        <i class="fi fi-rr-bank fi-sm"></i>
+                                        Campus
+                                    </span>
                                 </div>
                             </div>
                             <div class="col-auto">
@@ -216,7 +235,7 @@
                 <div class="row mb-4 g-3">
                     <div class="col-lg-3 col-md-6">
                         <div class="summary-card">
-                            <div class="summary-icon summary-icon-indigo"><i class="fi fi-rr-calendar d-flex"></i></div>
+                            <div class="summary-icon summary-icon-indigo"><i class="fi fi-rr-network-user d-flex"></i></div>
                             <div>
                                 <div class="summary-count">7</div>
                                 <div class="summary-title">Total Communities</div>
@@ -225,7 +244,7 @@
                     </div>
                     <div class="col-lg-3 col-md-6">
                         <div class="summary-card">
-                            <div class="summary-icon summary-icon-crimson"><i class="fi fi-rr-book-open-cover d-flex"></i></div>
+                            <div class="summary-icon summary-icon-green"><i class="fi fi-rr-check-circle d-flex"></i></div>
                             <div>
                                 <div class="summary-count">5</div>
                                 <div class="summary-title">Active</div>
@@ -234,7 +253,7 @@
                     </div>
                     <div class="col-lg-3 col-md-6">
                         <div class="summary-card">
-                            <div class="summary-icon summary-icon-green"><i class="fi fi-rr-graduation-cap d-flex"></i></div>
+                            <div class="summary-icon summary-icon-amber"><i class="fi fi-rr-clock d-flex"></i></div>
                             <div>
                                 <div class="summary-count">1</div>
                                 <div class="summary-title">Pending Review</div>
@@ -243,7 +262,7 @@
                     </div>
                     <div class="col-lg-3 col-md-6">
                         <div class="summary-card">
-                            <div class="summary-icon summary-icon-amber"><i class="fi fi-rr-calendar-clock d-flex"></i></div>
+                            <div class="summary-icon summary-icon-indigo"><i class="fi fi-rr-users d-flex"></i></div>
                             <div>
                                 <div class="summary-count">679</div>
                                 <div class="summary-title">Total Members</div>
@@ -265,18 +284,284 @@
                 <!-- Filter Bar -->
                 <div class="filter-bar mb-4">
                     <span class="filter-label">Filter:</span>
-                    <button class="filter-chip active filter_section" data-status="all">All</button>
-                    <button class="filter-chip active-green filter_section" data-status="publish">Active</button>
-                    <button class="filter-chip filter_section" data-status="draft">Draft</button>
-                    <button class="filter-chip filter_section" data-status="paid">Paid</button>
-                    <button class="filter-chip filter_section" data-status="free">Free</button>
-                    <div class="filter-divider"></div>
-                    <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person</button>
-                    <button class="filter-chip filter_section" data-status="online"><i class="fi fi-rr-computer d-flex fi-2"></i>Online</button>
-                    <div class="filter-divider"></div>
+                    <button class="filter-chip active filter_section" data-status="all">
+                        <i class="fi fi-rr-grid d-flex fi-2"></i>
+                        All Types
+                    </button>
+                    <button class="filter-chip active-green filter_section" data-status="publish">
+                        <i class="fi fi-rr-globe d-flex fi-2"></i>
+                        Country
+                    </button>
+                    <button class="filter-chip filter_section" data-status="draft">
+                        <i class="fi fi-rr-bank d-flex fi-2"></i>
+                        Campus
+                    </button>
+                    <button class="filter-chip filter_section" data-status="paid">
+                        <i class="fi fi-rr-settings-sliders d-flex fi-2"></i>
+                        All Status
+                    </button>
+                    <button class="filter-chip filter_section" data-status="free">
+                        <i class="fi fi-rr-check-circle d-flex fi-2"></i>
+                        Active
+                    </button>
+                    <button class="filter-chip filter_section" data-status="in_person">
+                        <i class="fi fi-rr-clock d-flex fi-2"></i>
+                        Pending
+                    </button>
+                    <button class="filter-chip filter_section" data-status="online">
+                        <i class="fi fi-rr-document d-flex fi-2"></i>
+                        Draft
+                    </button>
                     <div class="search-box ms-auto">
                         <i class="fi fi-rr-search d-flex"></i>
                         <input type="text" class="search_section" placeholder="Search communities…"/>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Community</th>
+                                    <th>Ambassador</th>
+                                    <th class="text-center">Type</th>
+                                    <th class="text-center">Members</th>
+                                    <th class="text-center">Events</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead> 
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="sl-num">1</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-3">
+                                                <div class="avatar">
+                                                    <img src="{{ asset('/assets/img/flags/4x3/gb.svg') }}" class="img-fluid tooltips" alt="Flag" data-tooltip="United Kingdom" onerror="this.style.display='none';">
+                                                </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="theme-bold">UK Community</span>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        United Kingdom, Europe
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        -
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge country">
+                                            <i class="fi fi-rr-globe fi-sm"></i>
+                                            Country
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">150</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">12</span>
+                                        <span class="text-success d-block">2 this week</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge green">Active</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-inline-flex gap-1">
+                                            <a href="javascript:void()" class="act-btn" title="View">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
+                                            <a href="javascript:void()" class="act-btn" title="Edit">
+                                                <i class="fi fi-rr-pause"></i>
+                                            </a>
+                                            <button class="act-btn danger" title="Remove Community">
+                                                <i class="fi fi-rr-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="sl-num">2</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-3">
+                                                <div class="avatar">
+                                                    <img src="{{ asset('/assets/img/flags/4x3/de.svg') }}" class="img-fluid tooltips" alt="Flag" data-tooltip="Germany" onerror="this.style.display='none';">
+                                                </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="theme-bold">Germany Community</span>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        Germany, Europe
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        -
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge country">
+                                            <i class="fi fi-rr-globe fi-sm"></i>
+                                            Country
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">312</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">18</span>
+                                        <span class="text-info d-block">1 next week</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge green">Active</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-inline-flex gap-1">
+                                            <a href="javascript:void()" class="act-btn" title="View">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
+                                            <a href="javascript:void()" class="act-btn" title="Edit">
+                                                <i class="fi fi-rr-pause"></i>
+                                            </a>
+                                            <button class="act-btn danger" title="Remove Community">
+                                                <i class="fi fi-rr-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="sl-num">3</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-3">
+                                            <div class="avatar on-campus">
+                                                <i class="fi fi-rr-bank"></i>
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="theme-bold">Aston University</span>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        Birmingham, UK
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="bold-text">Tom</span>
+                                        <span class="light-text d-block">MSc Data Science, Yr 2</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge campus">
+                                            <i class="fi fi-rr-bank fi-sm"></i>
+                                            Campus
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">34</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">6</span>
+                                        <span class="text-success d-block">2 this week</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge green">Active</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-inline-flex gap-1">
+                                            <a href="javascript:void()" class="act-btn" title="View">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
+                                            <a href="javascript:void()" class="act-btn" title="Edit">
+                                                <i class="fi fi-rr-pause"></i>
+                                            </a>
+                                            <button class="act-btn danger" title="Remove Community">
+                                                <i class="fi fi-rr-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="sl-num">4</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-3">
+                                            <div class="avatar on-campus">
+                                                <i class="fi fi-rr-bank"></i>
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="theme-bold">Univ. of Manchester</span>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        Manchester, UK
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="bold-text">Alex</span>
+                                        <span class="light-text d-block">BSc Psychology, Yr 3</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge campus">
+                                            <i class="fi fi-rr-bank fi-sm"></i>
+                                            Campus
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">0</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="bold_text">0</span>
+                                        <span class="text-secondary d-block">none scheduled</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="gen-badge orange">Draft</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-inline-flex gap-1">
+                                            <a href="javascript:void()" class="act-btn" title="View">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
+                                            <a href="javascript:void()" class="act-btn" title="Edit">
+                                                <i class="fi fi-rr-pause"></i>
+                                            </a>
+                                            <button class="act-btn danger" title="Remove Community">
+                                                <i class="fi fi-rr-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {{-- <tr>
+                                    <td colspan="7" class="text-center text-danger">No Community available</td>
+                                </tr> --}}
+                            </tbody> 
+                        </table>
+                        <!-- Pagination -->
+                            
+                        <div class="pagination-bar">
+                            <span class="pagination-info">Showing <strong>3</strong> of <strong>12</strong> communities</span>
+                            <div class="pagination-controls">
+                                <button class="page-btn" disabled><i class="fi fi-rr-angle-left d-flex fi-2"></i></button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn" disabled><i class="fi fi-rr-angle-right d-flex fi-2"></i></button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
