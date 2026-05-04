@@ -1660,10 +1660,12 @@
                                          Max {{ $maxCapacity }}
                                         @endif 
                                     </span>
-                                    <span class="gen-badge">Live Q&amp;A</span>
-                                    <button class="btn-rc btn-rc-primary" {{ $isFull ? 'disabled' : '' }}>
-                                        {{ $isFull ? 'Sold Out' : 'Reserve a Seat' }}
-                                    </button>
+                                    <span class="gen-badge">Live Q&amp;A</span> 
+                                    <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
+                                        <button class="btn-rc btn-rc-primary {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                            {{ $isFull ? 'Sold Out' : 'Reserve a Seat' }}
+                                        </button>
+                                    </a>
                                 </div>
                             </div>
                         </div>

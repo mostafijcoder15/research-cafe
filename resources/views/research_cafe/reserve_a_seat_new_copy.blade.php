@@ -1,0 +1,1241 @@
+@extends('research_cafe.layouts.master')
+@push('title') Reserve Your Seat @endpush
+@push('css')
+<style>
+    .page_title .sub_line{
+        color: #737578;
+        font-weight: 300;
+        font-size: .9rem;
+        display: block;
+        margin-top: -.15rem;
+    }
+
+    .reserve_a_seat .form-steps {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    .reserve_a_seat .form-steps .step {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        position: relative;
+        font-weight: 500;
+        color: #737578;
+    }
+    .reserve_a_seat .form-steps .step:not(:last-child) {
+        flex: 1;
+    }
+    .reserve_a_seat .form-steps .circle {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        background: #fff;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        border: 1px solid #afaad652;
+    }
+    .reserve_a_seat .form-steps .step.active {
+        color: #50519e;
+        font-weight: 500;
+    }
+    .reserve_a_seat .form-steps .step.active .circle {
+        background: #50519e;
+        color: #fff;
+    }
+    .reserve_a_seat .form-steps .step:not(:last-child)::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: #e2e4e7;
+        margin-left: .75rem;
+        margin-right: .75rem;
+    }
+
+    .reserve_a_seat .box{
+        background: #fff;
+        border-radius: 0.375rem;
+    }
+    .reserve_a_seat .box_head{
+        padding: 1rem;
+        display: flex;
+        width: 100%;
+        gap: .75rem;
+        border-bottom: 1px solid #afaad652;
+    }
+    .reserve_a_seat .box_head .left{
+        width: 2.05rem;
+    }
+    .reserve_a_seat .box_head .right {
+        width: calc(100% - 2.05rem);
+    }
+    .reserve_a_seat .box_head .right .main_line {
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+    }
+    .reserve_a_seat .box_head .left .fi {
+        background: #afaad626;
+        width: 2.05rem;
+        height: 2.05rem;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        color: #50519e;
+        border-radius: .375rem;
+        position: relative;
+        top: .15rem;
+    }
+    .reserve_a_seat .box_body{
+        padding: 1rem;
+    }
+    .reserve_a_seat .box_body .email_line{
+        font-size: .825rem;
+    }
+    .reserve_a_seat .box_body .form-control {
+        font-size: .825rem;
+        line-height: 22px;
+    }
+    .reserve_a_seat .box_body .form-control[readonly] {
+        background: #afaad626;
+    }
+
+    .reserve_a_seat .box_body .qty_wrapper {
+        display: flex;
+        width: fit-content;
+        border: 1px solid #e5e4f2;
+        border-radius: .25rem;
+    }
+    .reserve_a_seat .box_body .qty_btn {
+        width: 1.75rem;
+        border: none;
+        border-radius: .25rem;
+        background: #e9e9e9;
+        font-size: 1.25rem;
+        cursor: pointer;
+        line-height: 1.25rem;
+    }
+    .reserve_a_seat .box_body .qty_btn:hover {
+        background: #dcdcdc;
+    }
+    .reserve_a_seat .box_body #qty {
+        width: 40px;
+        text-align: center;
+        border: none;
+        background: transparent;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .reserve_a_seat .box_body .per_seat {
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+    .reserve_a_seat .box_body .seat-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: .5rem;
+    }
+    .reserve_a_seat .box_body .filled-text {
+        color: #737578;
+    }
+    .reserve_a_seat .box_body .left-text {
+        color: #995151;
+        font-weight: 500;
+    }
+    .reserve_a_seat .box_body .progress-bar {
+        width: 100%;
+        height: .5rem;
+        background: #e5e7eb;
+        border-radius: 50px;
+        overflow: hidden;
+    }
+    .reserve_a_seat .box_body .progress {
+        height: 100%;
+        background: orange;
+        border-radius: 50px;
+        transition: width 0.4s ease;
+    }
+
+    .reserve_a_seat .box_body .payment_select_box{
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    .reserve_a_seat .box_body .payment_select_box .pay_option{
+        padding: 1rem;
+        border: 1px solid #e5e4f2;
+        border-radius: .375rem;
+        width: stretch;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .reserve_a_seat .box_body .payment_select_box .pay_option.active {
+        background: #e5e4f2;
+        border-color: #50519e;
+        color: #50519e;
+    }
+    .reserve_a_seat .box_body .payment_select_box .pay_option .fi {
+        color: #cccbdd;
+        font-size: 1rem;
+        float: right;
+    }
+    .reserve_a_seat .box_body .payment_select_box .pay_option.active .fi {
+        color: #50519e;
+    }
+
+    .reserve_a_seat .box_body .agree-check {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+    }
+    .reserve_a_seat .box_body .agree-check input {
+        display: none;
+    }
+    .reserve_a_seat .box_body .checkmark {
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 2px solid #e5e4f2;
+        border-radius: .375rem;
+        position: relative;
+        transition: 0.3s ease;
+        margin-right: .75rem;
+    }
+    .reserve_a_seat .box_body .agree-check input:checked + .checkmark {
+        background: #50519e;
+        border-color: #50519e;
+    }
+    .reserve_a_seat .box_body .checkmark::after {
+        content: "";
+        position: absolute;
+        left: 0.375rem;
+        top: 0.125rem;
+        width: 0.313rem;
+        height: 0.625rem;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) scale(0);
+        transition: 0.2s ease;
+    }
+    .reserve_a_seat .box_body .agree-check input:checked + .checkmark::after {
+        transform: rotate(45deg) scale(1);
+    }
+
+    .reserve_a_seat .confirm_btn {
+        font-size: .95rem;
+        padding: 1rem;
+        width: 100%;
+    }
+    
+    .reserve_a_seat .right_box{
+        background: #fff;
+        /* height: 100%;
+        min-height: 31rem; */
+        border-radius: .375rem;
+    }
+    .reserve_a_seat .right_box .event_box {
+        padding: 1rem;
+        border-top-left-radius: 0.75rem;
+        border-top-right-radius: .75rem;
+        background-image: linear-gradient(to right, #413c6d 80%, #6e436e);
+    }
+    .reserve_a_seat .right_box .event_box .featured_bdg {
+        font-weight: 600;
+        background: transparent;
+        border: 1px solid #aaadb1cf;
+        padding: .25rem .75rem;
+        text-transform: uppercase;
+        color: #e3e0e0;
+        border-radius: 1.25rem;
+    }
+    .reserve_a_seat .right_box .event_box .featured_bdg .dot {
+        background: #2eca8b;
+        width: .5rem;
+        height: .5rem;
+        display: inline-flex;
+        border-radius: 50%;
+        top: 0.3rem;
+        position: relative;
+        margin-right: .25rem;
+    }
+    .reserve_a_seat .right_box .event_box .title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        line-height: 1.25;
+        display: block;
+        color: #e3e0e0;
+        margin-top: 1rem;
+    }
+    .reserve_a_seat .right_box .event_box .item {
+        padding-bottom: .25rem;
+        color: #b1b1b1;
+    }
+    .reserve_a_seat .right_box .event_box .item .fi {
+        position: relative;
+        top: 0.1rem;
+        margin-right: .5rem;
+        color: #b1b1b1b0;
+        font-size: .75rem;
+    }
+    .reserve_a_seat .right_box .event_box .item .bold {
+        font-weight: 500;
+        font-size: .85rem;
+    }
+
+    .reserve_a_seat .right_box .order_other{
+        padding: 1rem;
+    }
+    .reserve_a_seat .right_box .order_other .light_text.light_title {
+        font-weight: 300;
+        text-transform: uppercase;
+        font-size: .8rem;
+        color: #2f3132;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item{
+        display: flex;
+        width: 100%;
+            padding-bottom: .5rem;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item .left{
+        width: 50%;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item .right{
+        width: 50%;
+        font-size: .9rem;
+        font-weight: 600;
+        text-align: right;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item:last-child{
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        padding: .75rem 0;
+        border-top: 1px solid #afaad652;
+        border-bottom: 1px solid #afaad652;
+    }
+    .reserve_a_seat .right_box .order_other .order_box .item:last-child .right{
+        font-weight: 700;
+    }
+    .reserve_a_seat .right_box .order_other .tick_list{
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .reserve_a_seat .right_box .order_other .tick_list li{
+        margin-bottom: .25rem;
+    }
+    .reserve_a_seat .right_box .order_other .tick_list li .fi{
+        font-size: 0.725rem;
+        top: .1rem;
+        position: relative;
+        color: #1ac37f;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item{
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+        padding-bottom: 1.25rem;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item:last-child{
+        padding-bottom: .5rem;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .left {
+        background: #ddd2db;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 2rem;
+        font-size: .8rem;
+        font-weight: 400;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right {
+        width: calc(100% - 2.05rem);
+        align-self: center;
+        line-height: 1.25;
+        font-size: .9rem;
+        letter-spacing: .25px;
+        font-weight: 600;
+        color: #585757;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right .bold_text {
+        color: #303544;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right .light_text {
+        text-transform: none !important;
+        font-size: .85rem;
+        font-weight: 300 !important;
+    }
+    .reserve_a_seat .right_box .order_other .speaker_box .flex_item .right .uni_name {
+        font-weight: 300;
+        font-size: .85rem;
+        color: #50519e;
+    }
+
+    .reserve_a_seat .assurance_box{
+        display: flex;
+        gap: 1rem;
+    }
+    .reserve_a_seat .assurance_box .item{
+        padding: 1rem;
+        /* border: 1px solid #e5e4f2; */
+        border-radius: .375rem;
+        width: stretch;
+        font-size: .75rem;
+        font-weight: 500;
+        color: #50519e;
+        text-align: center;
+        background: #ebeaf3;
+    }
+    .reserve_a_seat .assurance_box .item .fi{
+        display: block;
+    }
+
+    /* Wallet balance banner inside payment section */
+    .wallet-pay-banner {
+        background: linear-gradient(135deg, #f8f6ff 0%, #eeeafc 100%);
+        border: 1.5px solid rgba(91, 91, 214, .22);
+        border-radius: var(--radius-sm);
+        padding: 16px 18px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+    .wpb-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .wpb-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        border: 1.5px solid rgba(91, 91, 214, .2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        color: var(--primary);
+        flex-shrink: 0;
+        box-shadow: 0 2px 10px rgba(91, 91, 214, .10);
+    }
+    .wpb-label {
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #6b689a;
+        margin-bottom: 3px;
+    }
+    .wpb-amount {
+        font-family: var(--mono);
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--navy);
+        letter-spacing: -0.5px;
+        line-height: 1;
+    }
+    .wpb-amount sup {
+        font-size: 13px;
+        color: var(--text-muted);
+        vertical-align: super;
+        font-weight: 400;
+        letter-spacing: 0;
+    }
+    .wpb-id {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--primary);
+        margin-top: 3px;
+    }
+    .wpb-status {
+        text-align: right;
+        flex-shrink: 0;
+    }
+    .wpb-verified {
+        font-size: 9.5px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: var(--success-soft);
+        color: var(--success);
+        border: 1px solid rgba(46, 158, 97, .2);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 4px;
+    }
+    .wpb-verified-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.35;
+        }
+    }
+    .wpb-topup {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--primary);
+        cursor: pointer;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        justify-content: flex-end;
+    }
+    .wpb-topup:hover {
+        color: var(--primary-light);
+    }
+    /* Wallet deduction breakdown */
+    .wallet-deduct-box {
+        background: var(--surface-alt);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        margin-bottom: 14px;
+    }
+    .wdb-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 14px;
+        font-size: 12.5px;
+        border-bottom: 1px solid var(--border);
+    }
+    .wdb-row:last-child {
+        border-bottom: none;
+        background: rgba(91, 91, 214, .04);
+        font-weight: 700;
+    }
+    .wdb-lbl {
+        color: #5a5780;
+        font-weight: 500;
+    }
+    .wdb-val {
+        color: var(--navy);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .wdb-val.green {
+        color: var(--success);
+    }
+    .wdb-val.total {
+        color: var(--navy);
+        font-weight: 800;
+        font-size: 14px;
+    }
+    .wdb-val.after {
+        color: var(--primary);
+    }
+    /* Wallet sufficient / insufficient states */
+    .wallet-state-ok {
+        background: var(--success-soft);
+        border: 1.5px solid rgba(46, 158, 97, .22);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--success);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .wallet-state-warn {
+        background: var(--warning-soft);
+        border: 1.5px solid rgba(201, 122, 16, .25);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--warning);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .wallet-state-err {
+        background: var(--accent-soft);
+        border: 1.5px solid rgba(192, 57, 43, .2);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    /* Wallet PIN entry */
+    .wallet-pin-section {
+        margin-top: 4px;
+    }
+    .wallet-pin-label {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .8px;
+        text-transform: uppercase;
+        color: #5a5780;
+        margin-bottom: 7px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .pin-inputs {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    .pin-input {
+        width: 44px;
+        height: 44px;
+        text-align: center;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border);
+        background: var(--surface-alt);
+        font-family: var(--mono);
+        font-size: 18px;
+        color: var(--navy);
+        outline: none;
+        transition: border-color .18s, box-shadow .18s;
+        -webkit-text-security: disc;
+    }
+    .pin-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(91, 91, 214, .12);
+    }
+    .pin-input.filled {
+        border-color: var(--primary);
+        background: #f0edfb;
+    }
+    .pin-sep {
+        font-size: 18px;
+        color: var(--border);
+        font-weight: 300;
+        margin: 0 2px;
+    }
+    .pin-hint {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .pin-hint a {
+        color: var(--primary);
+        font-weight: 600;
+        cursor: pointer;
+    }
+    /* Pay option — Wallet tab */
+    .reserve_a_seat .box_body .payment_select_box .pay_option.wallet-opt {
+        position: relative;
+    }
+    .wallet-opt-badge {
+        position: absolute;
+        top: -8px;
+        right: 8px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 8.5px;
+        font-weight: 800;
+        letter-spacing: .6px;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 20px;
+    }
+
+
+
+</style>
+@endpush
+@section('content')
+<div class="row">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12">
+                <h6 class="page_title">
+                    <i class="fi fi-rr-reservation-table"></i>
+                    Reserve Your Seat
+                    <span class="sub_line">Complete the form below to secure your place at the masterclass.</span>
+                </h6>
+
+                <div class="reserve_a_seat">
+                    <div class="row">
+                        <div class="col-md-8">
+
+                            <div class="form-steps mb-4">
+                                <div class="step active">
+                                    <div class="circle">1</div>
+                                    <span>Your Details</span>
+                                </div>
+                                <div class="step">
+                                    <div class="circle">2</div>
+                                    <span>Payment</span>
+                                </div>
+                                <div class="step">
+                                    <div class="circle">3</div>
+                                    <span>Confirmation</span>
+                                </div>
+                            </div>
+
+                            <div class="box">
+                                <div class="box_head">
+                                    <div class="left">
+                                        <i class="fi fi-rr-user"></i>
+                                    </div>
+                                    <div class="right">
+                                        <div class="main_line">Personal Information</div>
+                                        <span class="light_text">We'll use this to send your confirmation and joining link</span>
+                                    </div>
+                                </div>
+                                <div class="box_body">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group mb-3">
+                                            <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
+                                            <input type="text" name="first_name" class="form-control" placeholder="First Name" value="Cafe" readonly required="">
+                                        </div>
+                                        <div class="col-md-6 form-group mb-3">
+                                            <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                            <input type="text" name="last_name" class="form-control" placeholder="Last Name" value="User" readonly required="">
+                                        </div>
+                                        <div class="col-md-12 form-group mb-3">
+                                            <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                            <input type="text" name="email" class="form-control" placeholder="you@example.com" value="cafe@gmail.com" readonly required="">
+                                            <span class="light_text email_line">Your Zoom joining link will be sent here.</span>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <input type="text" name="phone" class="form-control" placeholder="Phone Number" required="">
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label for="country" class="form-label">Country <span class="text-danger">*</span></label>
+                                            <select name="country" class="form-control" id="">
+                                                <option selected="" disabled="">Select one</option>
+                                                <option value="">Opt one</option>
+                                                <option value="">Opt two</option>
+                                                <option value="">Opt three</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box mt-4">
+                                <div class="box_head">
+                                    <div class="left">
+                                        <i class="fi fi-rr-graduation-cap"></i>
+                                    </div>
+                                    <div class="right">
+                                        <div class="main_line">Academic Background</div>
+                                        <span class="light_text">Helps us tailor the session to your needs</span>
+                                    </div>
+                                </div>
+                                <div class="box_body">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group mb-3">
+                                            <label for="level" class="form-label">Current Academic Level <span class="text-danger">*</span></label>
+                                            <select name="level" class="form-control" id="">
+                                                <option selected="" disabled="">Select one</option>
+                                                <option value="">Opt one</option>
+                                                <option value="">Opt two</option>
+                                                <option value="">Opt three</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 form-group mb-3">
+                                            <label for="study_field" class="form-label">Field of Study <span class="text-danger">*</span></label>
+                                            <input type="text" name="study_field" class="form-control" placeholder="Field of Study" required="">
+                                        </div>
+                                        <div class="col-md-12 form-group">
+                                            <label for="challenge" class="form-label">What's your biggest challenge?</label>
+                                            <textarea name="challenge" class="form-control" id="" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box mt-4">
+                                <div class="box_head">
+                                    <div class="left">
+                                        <i class="fi fi-rr-users"></i>
+                                    </div>
+                                    <div class="right">
+                                        <div class="main_line">Number of Seats</div>
+                                        <span class="light_text">You can book up to 3 seats per registration</span>
+                                    </div>
+                                </div>
+                                <div class="box_body">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group mb-3">
+                                            <label class="form-label">Select Quantity</label>
+                                            <div class="qty_wrapper">
+                                                <button class="qty_btn" onclick="decreaseQty()">−</button>
+                                                <input type="text" id="qty" value="1" readonly>
+                                                <button class="qty_btn" onclick="increaseQty()">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 form-group mb-3 text-end">
+                                            <label class="form-label mb-0">Price per seat</label>
+                                            <span class="per_seat">£50</span>
+                                        </div>
+                                        <div class="col-md-12 form-group">
+                                            <div class="seat-wrapper">
+                                                <div class="seat-info">
+                                                    <span class="filled-text">
+                                                        <span id="filled">28</span> / 
+                                                        <span id="total">40</span> seats filled
+                                                    </span>
+                                                    <span class="left-text">
+                                                        Only <span id="left">12</span> left
+                                                    </span>
+                                                </div>
+                                                <div class="progress-bar">
+                                                    <div class="progress" id="progress"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box mt-4">
+                                <div class="box_head">
+                                    <div class="left">
+                                        <i class="fi fi-rr-credit-card"></i>
+                                    </div>
+                                    <div class="right">
+                                        <div class="main_line">Payment Details</div>
+                                        <span class="light_text">Your payment is encrypted and secure</span>
+                                    </div>
+                                </div>
+                                <div class="box_body">
+                                    <div class="payment_select_box">
+                                        <div class="pay_option" data-target="#card_form">
+                                            Card
+                                            <i class="fi fi-rr-dot-circle"></i>
+                                        </div>
+                                        <div class="pay_option" data-target="#paypal_form">
+                                            Paypal
+                                            <i class="fi fi-rr-dot-circle"></i>
+                                        </div>
+                                        <div class="pay_option" data-target="#bank_form">
+                                            Bank Transfer
+                                            <i class="fi fi-rr-dot-circle"></i>
+                                        </div>
+                                        <div class="pay_option wallet-opt" data-target="#wallet_form">
+                                            <span class="wallet-opt-badge">Instant</span>
+                                            RC Wallet
+                                            <i class="fi fi-rr-dot-circle"></i>
+                                        </div>
+                                    </div>
+                                    <div id="card_form" class="payment_details" style="display:none">
+                                        <div class="row">
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label for="cardholder_name" class="form-label">Cardholder Name <span class="text-danger">*</span></label>
+                                                <input type="text" name="cardholder_name" class="form-control" placeholder="Cardholder Name" required="">
+                                            </div>
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label for="card_number" class="form-label">Card Number <span class="text-danger">*</span></label>
+                                                <input type="number" name="card_number" class="form-control" placeholder="0000 0000 0000 0000" required="">
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label for="expiry_date" class="form-label">Expiry Date <span class="text-danger">*</span></label>
+                                                <input type="number" name="expiry_date" class="form-control" placeholder="MM / YY" required="">
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label for="cvv" class="form-label">CVV <span class="text-danger">*</span></label>
+                                                <input type="number" name="cvv" class="form-control" placeholder="***" required="">
+                                            </div>
+                                            <div class="col-md-12 form-group">
+                                                <label for="postcode" class="form-label">Billing Postcode</label>
+                                                <input type="text" name="postcode" class="form-control" placeholder="e.g. SW1A 1AA" required="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="paypal_form" class="payment_details" style="display:none">
+                                        Paypal payment
+                                    </div>
+                                    <div id="bank_form" class="payment_details" style="display:none">
+                                        Bank Transfer
+                                    </div>
+                                    <div id="wallet_form" class="payment_details" style="display:none">
+                                        <div class="wallet-pay-banner">
+                                            <div class="wpb-left">
+                                                <div class="wpb-icon"><i class="fi fi-rr-wallet"></i></div>
+                                                <div>
+                                                    <div class="wpb-label">RC Wallet Balance</div>
+                                                    <div class="wpb-amount"><sup>£</sup><span id="walletBalDisplay">1,248</span><span style="font-size:14px;color:var(--text-muted)">.40</span></div>
+                                                    <div class="wpb-id">RCW-7A2F-9841</div>
+                                                </div>
+                                            </div>
+                                            <div class="wpb-status">
+                                                <div class="wpb-verified">
+                                                    <span class="wpb-verified-dot"></span>
+                                                    Verified
+                                                </div>
+                                                <a class="wpb-topup" onclick="openTopup()">
+                                                    <i class="fi fi-rr-add" style="font-size:11px;"></i>
+                                                    Top up
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="wallet-deduct-box">
+                                            <div class="wdb-row">
+                                                <span class="wdb-lbl">Seat × <span id="wdb-qty">1</span></span>
+                                                <span class="wdb-val">£<span id="wdb-subtotal">50.00</span></span>
+                                            </div>
+                                            <div class="wdb-row">
+                                                <span class="wdb-lbl">Booking fee</span>
+                                                <span class="wdb-val green">Free</span>
+                                            </div>
+                                            <div class="wdb-row">
+                                                <span class="wdb-lbl" style="font-weight:700;color:var(--navy);">Total Charge</span>
+                                                <span class="wdb-val total">£<span id="wdb-total">50.00</span></span>
+                                            </div>
+                                            <div class="wdb-row" style="border-bottom:none;">
+                                                <span class="wdb-lbl">Balance after payment</span>
+                                                <span class="wdb-val after">£<span id="wdb-after">1,198.40</span></span>
+                                            </div>
+                                        </div>
+                                        <div class="wallet-state-ok" id="walletStateOk">
+                                            <i class="fi fi-rr-shield-check" style="font-size:14px;flex-shrink:0;"></i>
+                                            Your wallet has sufficient funds for this booking.
+                                        </div>
+                                        <div class="wallet-state-err" id="walletStateErr" style="display:none;">
+                                            <i class="fi fi-rr-exclamation" style="font-size:14px;flex-shrink:0;"></i>
+                                            Insufficient funds. Please top up or choose another payment method.
+                                        </div>
+                                        <div class="wallet-pin-section" id="walletPinSection">
+                                            <div class="wallet-pin-label">
+                                                <i class="fi fi-rr-lock" style="font-size:11px;"></i>
+                                                Enter Wallet PIN
+                                            </div>
+                                            <div class="pin-inputs">
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin1" oninput="pinMove(this,'pin2')" onkeydown="pinBack(event,this,null)"/>
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin2" oninput="pinMove(this,'pin3')" onkeydown="pinBack(event,this,'pin1')"/>
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin3" oninput="pinMove(this,'pin4')" onkeydown="pinBack(event,this,'pin2')"/>
+                                                <span class="pin-sep">—</span>
+                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin4" oninput="pinMove(this,null)" onkeydown="pinBack(event,this,'pin3')"/>
+                                            </div>
+                                            <div class="pin-hint">
+                                                <i class="fi fi-rr-info" style="font-size:10px;"></i>
+                                                4-digit PIN set during wallet activation.&nbsp;<a onclick="showToastMsg('A PIN reset link has been sent to your email.','warn')">Forgot PIN?</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box mt-4">
+                                <div class="box_body">
+                                    <label class="agree-check">
+                                        <input type="checkbox">
+                                        <span class="checkmark"></span>
+                                        I agree to the&nbsp;<a href="javascript:void()" class="hov_clr">Terms & Conditions</a>
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn gen_btn confirm_btn mt-4">Confirm & Pay £ 50</button>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="right_box">
+                                <div class="event_box">
+                                    <span class="simpl_bdg featured_bdg">
+                                        <span class="dot">&nbsp;</span>
+                                        Featured Event
+                                    </span>
+                                    <div class="title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Facere, tempore.</div>
+                                    <div class="item">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        <span class="bold">Saturday, 13 Dec 2025</span>
+                                    </div>
+                                    <div class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        <span class="bold">4:45 PM - 6:15 PM (90 minutes)</span>
+                                    </div>
+                                    <div class="item">
+                                        <i class="fi fi-rr-live-alt"></i>
+                                        <span class="bold">Online - (Live via Zoom)</span>
+                                    </div>
+                                    <div class="item pb-0">
+                                        <i class="fi fi-rr-network"></i>
+                                        <span class="bold">Hosted by ABC Consultation</span>
+                                    </div>
+                                </div>
+                                <div class="order_other">
+                                    <div class="light_text mb-3 light_title">Order Summary</div>
+                                    <div class="order_box">
+                                        <div class="item">
+                                            <div class="left">Seat x 1</div>
+                                            <div class="right">£50</div>
+                                        </div>
+                                        <div class="item">
+                                            <div class="left">Booking Fee</div>
+                                            <div class="right text-success">Free</div>
+                                        </div>
+                                        <div class="item">
+                                            <div class="left">Total Due</div>
+                                            <div class="right">£50</div>
+                                        </div>
+                                    </div>
+                                    {{-- <div class="light_text mb-3 light_title mt-4">What's Included</div>
+                                    <ul class="tick_list">
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Live 90-minute expert session
+                                        </li>
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Handout & resources
+                                        </li>
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Live Q&A with all three speakers
+                                        </li>
+                                        <li>
+                                            <i class="fi fi-rr-check me-2"></i>
+                                            Certificate of completion
+                                        </li>
+                                    </ul>
+                                    <div class="light_text mb-3 light_title mt-4">Speakers</div>
+                                    <div class="speaker_box">
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                DR
+                                            </div>
+                                            <div class="right">
+                                                <div class="bold_text">Dr. Arif Rahman</div>
+                                                <div class="light_text">Senior Admissions Consultant</div>
+                                                <div class="uni_name">Oxform Futures Institute</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                SP
+                                            </div>
+                                            <div class="right">
+                                                <div class="bold_text">Sunita Patel</div>
+                                                <div class="light_text">PhD Advisor & Career Coach</div>
+                                                <div class="uni_name">ABC Consultation</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex_item">
+                                            <div class="left">
+                                                MK
+                                            </div>
+                                            <div class="right">
+                                                <div class="bold_text">Mohammed Khan</div>
+                                                <div class="light_text">Research Grants Specialist</div>
+                                                <div class="uni_name">UK Research Council</div>
+                                            </div>
+                                        </div>
+                                    </div> --}}
+                                </div>
+                            </div>
+
+                            <div class="assurance_box mt-4">
+                                <div class="item">
+                                    <i class="fi fi-rr-shield"></i>
+                                    Secure Payment
+                                </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-rotate-right"></i>
+                                    Full Refund before Dec 10
+                                </div>
+                                <div class="item">
+                                    <i class="fi fi-rr-shield-trust"></i>
+                                    Instant Confirmation
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="rc-toast-wrap" id="rcToastWrap"></div>
+@endsection
+
+@push('js')
+
+<script>
+
+    const filledSeats = 28;
+    const totalSeats = 40;
+    const PRICE_PER_SEAT = 50;
+    const WALLET_BALANCE = 1248.40;
+
+    let walletBalance = WALLET_BALANCE;
+
+    const leftSeats = totalSeats - filledSeats;
+    const percentage = (filledSeats / totalSeats) * 100;
+
+    document.getElementById("filled").innerText = filledSeats;
+    document.getElementById("total").innerText = totalSeats;
+    document.getElementById("left").innerText = leftSeats;
+    document.getElementById("progress").style.width = percentage + "%";
+
+    // active payment method tracking
+    let activePayTarget = null;
+
+    document.querySelectorAll(".pay_option").forEach(btn => {
+        btn.addEventListener("click", function () {
+            document.querySelectorAll(".pay_option").forEach(i => i.classList.remove("active"));
+            this.classList.add("active");
+
+            const target = this.getAttribute("data-target");
+            activePayTarget = target;
+
+            document.querySelectorAll(".payment_details").forEach(f => f.style.display = "none");
+            document.querySelector(target).style.display = "block";
+
+            if (target === '#wallet_form') refreshWalletUI();
+        });
+    });
+
+    let qtyInput = document.getElementById("qty");
+
+    function increaseQty() {
+        const newVal = parseInt(qtyInput.value) + 1;
+        qtyInput.value = newVal;
+        if (activePayTarget === '#wallet_form') refreshWalletUI();
+        updateConfirmBtn();
+    }
+
+    function decreaseQty() {
+        if (qtyInput.value > 1) {
+            qtyInput.value = parseInt(qtyInput.value) - 1;
+            if (activePayTarget === '#wallet_form') refreshWalletUI();
+            updateConfirmBtn();
+        }
+    }
+
+    function updateConfirmBtn() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * PRICE_PER_SEAT;
+        document.getElementById('confirmPayBtn').textContent = 'Confirm & Pay £ ' + total;
+    }
+
+    // ── Wallet UI refresh ──
+    function refreshWalletUI() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * PRICE_PER_SEAT;
+        const after = walletBalance - total;
+
+        document.getElementById('wdb-qty').textContent = qty;
+        document.getElementById('wdb-subtotal').textContent = total.toFixed(2);
+        document.getElementById('wdb-total').textContent = total.toFixed(2);
+        document.getElementById('walletBalDisplay').textContent = fmtGBP(walletBalance);
+        document.getElementById('wdb-after').textContent = fmtGBP(Math.max(after, 0));
+
+        const ok = walletBalance >= total;
+        document.getElementById('walletStateOk').style.display  = ok ? 'flex' : 'none';
+        document.getElementById('walletStateErr').style.display = ok ? 'none' : 'flex';
+        document.getElementById('walletPinSection').style.display = ok ? 'block' : 'none';
+    }
+
+    function fmtGBP(n) {
+        return n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // ── PIN move ──
+    function pinMove(el, nextId) {
+        el.classList.toggle('filled', el.value.length === 1);
+        if (el.value.length === 1 && nextId) {
+            document.getElementById(nextId).focus();
+        }
+    }
+    function pinBack(e, el, prevId) {
+        if (e.key === 'Backspace' && el.value === '' && prevId) {
+            document.getElementById(prevId).focus();
+        }
+    }
+
+    // ── Confirm handler ──
+    function handleConfirm(e) {
+        if (activePayTarget !== '#wallet_form') return; // let normal submit handle others
+        e.preventDefault();
+
+        const pins = ['pin1','pin2','pin3','pin4'].map(id => document.getElementById(id).value);
+        if (pins.some(p => p === '')) {
+            showToastMsg('Please enter your 4-digit wallet PIN.', 'danger');
+            return;
+        }
+
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * PRICE_PER_SEAT;
+
+        if (walletBalance < total) {
+            showToastMsg('Insufficient wallet balance. Please top up first.', 'danger');
+            return;
+        }
+
+        // Demo: simulate successful payment
+        walletBalance -= total;
+        showToastMsg('Payment of £' + total.toFixed(2) + ' confirmed via RC Wallet! Check your email for the joining link.', 'success');
+        refreshWalletUI();
+        ['pin1','pin2','pin3','pin4'].forEach(id => {
+            document.getElementById(id).value = '';
+            document.getElementById(id).classList.remove('filled');
+        });
+    }
+
+    // ── Top-up modal ──
+    let topupAmt = 0;
+    function openTopup() { document.getElementById('topupOverlay').classList.add('open'); }
+    function closeTopup() { document.getElementById('topupOverlay').classList.remove('open'); }
+    function setTopupAmt(a, btn) {
+        topupAmt = a;
+        document.getElementById('topupAmt').value = a.toFixed(2);
+        document.querySelectorAll('.ta-btn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+    }
+    function doTopup() {
+        const raw = parseFloat(document.getElementById('topupAmt').value) || topupAmt;
+        if (raw < 5) { showToastMsg('Minimum top-up is £5.', 'warn'); return; }
+        walletBalance += raw;
+        closeTopup();
+        showToastMsg('£' + raw.toFixed(2) + ' added to your RC Wallet.', 'success');
+        if (activePayTarget === '#wallet_form') refreshWalletUI();
+        document.getElementById('topupAmt').value = '';
+        document.querySelectorAll('.ta-btn').forEach(b => b.classList.remove('on'));
+    }
+
+    // ── Toast ──
+    function showToastMsg(msg, type) {
+        const wrap = document.getElementById('rcToastWrap');
+        const t = document.createElement('div');
+        t.className = 'rc-toast' + (type ? ' ' + type : '');
+        t.textContent = msg;
+        wrap.appendChild(t);
+        setTimeout(() => {
+            t.style.opacity = '0';
+            t.style.transition = 'opacity .3s';
+            setTimeout(() => t.remove(), 320);
+        }, 4000);
+    }
+
+</script>
+@endpush

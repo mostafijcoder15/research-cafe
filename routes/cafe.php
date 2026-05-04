@@ -81,7 +81,7 @@ Route::middleware(['cafe.auth'])->group(function () {
         Route::get('reserve-a-seat',
                 [App\Http\Controllers\ResearchCafeController::class,'researchReserveSeat'])
                 ->name('cafe-reserve-a-seat');
-        Route::get('reserve-a-seat-new',
+        Route::get('reserve-a-seat-new/{id}',
             [App\Http\Controllers\ResearchCafeController::class,'researchReserveSeatNew'])
             ->name('cafe-reserve-a-seat-new');
         // Route::get('create-workshop',
@@ -133,6 +133,11 @@ Route::middleware(['cafe.auth'])->group(function () {
         Route::post('modal/{name}',[
                 App\Http\Controllers\ModalController::class,'post'
         ])->name('modal-post');
+
+
+        Route::post('stripe', [
+                App\Http\Controllers\StripePaymentController::class, 'stripePost'
+        ])->name('stripe.post');
 });
 
 ?>

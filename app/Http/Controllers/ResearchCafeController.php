@@ -318,11 +318,11 @@ class ResearchCafeController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id); 
+        ])->findOrFail($id);  
 
         $data =[
             'cafeUser'=> $cafeUser,
-            'eventDetails' => $eventDetails,
+            'eventDetails' => $eventDetails, 
         ];
         return view('research_cafe.event_details_new',$data);
     }
@@ -375,8 +375,23 @@ class ResearchCafeController extends Controller
         return view('research_cafe.reserve_a_seat'); 
     }
 
-    public function researchReserveSeatNew(){ 
-        return view('research_cafe.reserve_a_seat_new'); 
+    public function researchReserveSeatNew($id){ 
+
+        $cafeUser = Auth::guard('researchcafe')->user(); 
+
+        $featuredEvent = Event::with([ 
+            'hostMember',
+            'hostCompany',  
+        ])->findOrFail($id); 
+
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+
+        $data =[
+            'cafeUser'=> $cafeUser,
+            'featuredEvent' => $featuredEvent,
+            'countries' => $countries,
+        ];
+        return view('research_cafe.reserve_a_seat_new', $data); 
     }
   
     public function researchCreateWorkshop(){ 

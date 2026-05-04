@@ -2,6 +2,7 @@
 @push('title') Reserve Your Seat @endpush
 @push('css')
 <style>
+      
     .page_title .sub_line{
         color: #737578;
         font-weight: 300;
@@ -169,7 +170,8 @@
         padding: 1rem;
         border: 1px solid #e5e4f2;
         border-radius: .375rem;
-        width: stretch;
+        /* width: stretch; */
+        width: 10rem;
         font-weight: 600;
         cursor: pointer;
     }
@@ -668,7 +670,18 @@
     }
 
 
+    #card-element.form-control.stripe-focus {
+        border-color: #afaad6 !important;
+    }
 
+    #card-element{
+        height: 50px;
+        padding-top: 16px;
+    }
+    /* Button Button--pay{
+        background: #fff;
+        border-color: #dcdaf1;
+    } */
 </style>
 @endpush
 @section('content')
@@ -700,260 +713,313 @@
                                     <span>Confirmation</span>
                                 </div>
                             </div>
+                            <form action="{{ route('stripe.post') }}" method="post"  id="checkout-form">
+                                @csrf
+                                <input type='hidden' name='stripeToken' id='stripe-token-id'> 
+                                <input type='hidden' name='user_id' value="{{ $cafeUser->id}}">
+                                <div class="box">
+                                    <div class="box_head">
+                                        <div class="left">
+                                            <i class="fi fi-rr-user"></i>
+                                        </div>
+                                        <div class="right">
+                                            <div class="main_line">Personal Information</div>
+                                            <span class="light_text">We'll use this to send your confirmation and joining link</span>
+                                        </div>
+                                    </div>
+                                    <div class="box_body"> 
+                                        <div class="card border-0 shadow-sm rounded-3 p-4"> 
+                                            <!-- User Info -->
+                                            <div class="mb-4">
+                                                <div class="d-flex justify-content-between align-items-center">
 
-                            <div class="box">
-                                <div class="box_head">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <div class="main_line">Personal Information</div>
-                                        <span class="light_text">We'll use this to send your confirmation and joining link</span>
-                                    </div>
-                                </div>
-                                <div class="box_body">
-                                    <div class="row">
-                                        <div class="col-md-6 form-group mb-3">
-                                            <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
-                                            <input type="text" name="first_name" class="form-control" placeholder="First Name" value="Cafe" readonly required="">
-                                        </div>
-                                        <div class="col-md-6 form-group mb-3">
-                                            <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
-                                            <input type="text" name="last_name" class="form-control" placeholder="Last Name" value="User" readonly required="">
-                                        </div>
-                                        <div class="col-md-12 form-group mb-3">
-                                            <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-                                            <input type="text" name="email" class="form-control" placeholder="you@example.com" value="cafe@gmail.com" readonly required="">
-                                            <span class="light_text email_line">Your Zoom joining link will be sent here.</span>
-                                        </div>
-                                        <div class="col-md-6 form-group">
-                                            <label for="phone" class="form-label">Phone Number</label>
-                                            <input type="text" name="phone" class="form-control" placeholder="Phone Number" required="">
-                                        </div>
-                                        <div class="col-md-6 form-group">
-                                            <label for="country" class="form-label">Country <span class="text-danger">*</span></label>
-                                            <select name="country" class="form-control" id="">
-                                                <option selected="" disabled="">Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="box mt-4">
-                                <div class="box_head">
-                                    <div class="left">
-                                        <i class="fi fi-rr-graduation-cap"></i>
-                                    </div>
-                                    <div class="right">
-                                        <div class="main_line">Academic Background</div>
-                                        <span class="light_text">Helps us tailor the session to your needs</span>
-                                    </div>
-                                </div>
-                                <div class="box_body">
-                                    <div class="row">
-                                        <div class="col-md-6 form-group mb-3">
-                                            <label for="level" class="form-label">Current Academic Level <span class="text-danger">*</span></label>
-                                            <select name="level" class="form-control" id="">
-                                                <option selected="" disabled="">Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-6 form-group mb-3">
-                                            <label for="study_field" class="form-label">Field of Study <span class="text-danger">*</span></label>
-                                            <input type="text" name="study_field" class="form-control" placeholder="Field of Study" required="">
-                                        </div>
-                                        <div class="col-md-12 form-group">
-                                            <label for="challenge" class="form-label">What's your biggest challenge?</label>
-                                            <textarea name="challenge" class="form-control" id="" rows="3"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="box mt-4">
-                                <div class="box_head">
-                                    <div class="left">
-                                        <i class="fi fi-rr-users"></i>
-                                    </div>
-                                    <div class="right">
-                                        <div class="main_line">Number of Seats</div>
-                                        <span class="light_text">You can book up to 3 seats per registration</span>
-                                    </div>
-                                </div>
-                                <div class="box_body">
-                                    <div class="row">
-                                        <div class="col-md-6 form-group mb-3">
-                                            <label class="form-label">Select Quantity</label>
-                                            <div class="qty_wrapper">
-                                                <button class="qty_btn" onclick="decreaseQty()">−</button>
-                                                <input type="text" id="qty" value="1" readonly>
-                                                <button class="qty_btn" onclick="increaseQty()">+</button>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6 form-group mb-3 text-end">
-                                            <label class="form-label mb-0">Price per seat</label>
-                                            <span class="per_seat">£50</span>
-                                        </div>
-                                        <div class="col-md-12 form-group">
-                                            <div class="seat-wrapper">
-                                                <div class="seat-info">
-                                                    <span class="filled-text">
-                                                        <span id="filled">28</span> / 
-                                                        <span id="total">40</span> seats filled
-                                                    </span>
-                                                    <span class="left-text">
-                                                        Only <span id="left">12</span> left
-                                                    </span>
+                                                    <!-- LEFT: Avatar + Name -->
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        
+                                                        <!-- Avatar -->
+                                                        <div class="rounded-circle text-white d-flex align-items-center justify-content-center"
+                                                            style="width:50px;height:50px;font-weight:600; background-color: #50519e">
+                                                            {{ strtoupper(substr($cafeUser->first_name,0,1)) }} 
+                                                            {{ strtoupper(substr($cafeUser->last_name,0,1)) }}
+                                                        </div>
+
+                                                        <!-- Name + Email -->
+                                                        <div>
+                                                            <div class="fw-semibold fs-5">
+                                                                {{ $cafeUser->first_name }} {{ $cafeUser->last_name }}
+                                                            </div>
+                                                            <div class="text-muted small">
+                                                                {{ $cafeUser->email }}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- RIGHT: Country + Academic -->
+                                                    <div class="text-end">
+                                                        <div class="fw-medium d-flex align-items-center justify-content-end gap-1">
+                                                            <i class="fi fi-rr-globe"></i>
+                                                            {{ $cafeUser->presentLocation->name ?? 'N/A' }}
+                                                        </div>
+
+                                                        @php
+                                                            $academicLevel = [
+                                                                '00' => 'Below Undergraduate',
+                                                                '01' => 'Undergraduate',
+                                                                '02' => 'PostGraduate',
+                                                                '03' => 'PhD Student',
+                                                                '04' => 'PhD Candidate',
+                                                                '05' => 'Post PhD or Higher',
+                                                                '06' => 'Degree',
+                                                                '07' => 'Bachelor',
+                                                                '08' => 'Masters',
+                                                                '09' => 'MPhil',
+                                                                '10' => 'Post Doctoral',
+                                                            ];
+                                                        @endphp
+
+                                                        <div class="text-muted small d-flex align-items-center justify-content-end gap-1 mt-1">
+                                                            <i class="fi fi-rr-graduation-cap"></i>
+                                                            {{ $academicLevel[$cafeUser->height_academic_level] }}
+                                                        </div>
+                                                    </div> 
                                                 </div>
-                                                <div class="progress-bar">
-                                                    <div class="progress" id="progress"></div>
-                                                </div>
+                                            </div> 
+
+                                            <hr class="my-4"> 
+                                            <!-- Form Fields -->
+                                            <div class="row g-3">
+                                                <div class="col-md-12 form-group">
+                                                    <label for="phone" class="form-label">Phone Number</label>
+                                                    <input type="text" name="phone" class="form-control" placeholder="Phone Number" required="">
+                                                </div> 
+                                            </div> 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="box mt-4">
+                                    <div class="box_head">
+                                        <div class="left">
+                                            <i class="fi fi-rr-graduation-cap"></i>
+                                        </div>
+                                        <div class="right">
+                                            <div class="main_line">Academic Background</div>
+                                            <span class="light_text">Helps us tailor the session to your needs</span>
+                                        </div>
+                                    </div>
+                                    <div class="box_body">
+                                        <div class="row"> 
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label for="study_field" class="form-label">Field of Study <span class="text-danger">*</span></label>
+                                                <input type="text" name="study_field" class="form-control" placeholder="Field of Study" required="">
                                             </div>
+                                            {{-- <div class="col-md-12 form-group">
+                                                <label for="challenge" class="form-label">What's your biggest challenge?</label>
+                                                <textarea name="challenge" class="form-control" id="" rows="3"></textarea>
+                                            </div> --}}
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="box mt-4">
-                                <div class="box_head">
-                                    <div class="left">
-                                        <i class="fi fi-rr-credit-card"></i>
-                                    </div>
-                                    <div class="right">
-                                        <div class="main_line">Payment Details</div>
-                                        <span class="light_text">Your payment is encrypted and secure</span>
-                                    </div>
-                                </div>
-                                <div class="box_body">
-                                    <div class="payment_select_box">
-                                        <div class="pay_option" data-target="#card_form">
-                                            Card
-                                            <i class="fi fi-rr-dot-circle"></i>
+                                <div class="box mt-4">
+                                    <div class="box_head">
+                                        <div class="left">
+                                            <i class="fi fi-rr-users"></i>
                                         </div>
-                                        <div class="pay_option" data-target="#paypal_form">
-                                            Paypal
-                                            <i class="fi fi-rr-dot-circle"></i>
-                                        </div>
-                                        <div class="pay_option" data-target="#bank_form">
-                                            Bank Transfer
-                                            <i class="fi fi-rr-dot-circle"></i>
-                                        </div>
-                                        <div class="pay_option wallet-opt" data-target="#wallet_form">
-                                            <span class="wallet-opt-badge">Instant</span>
-                                            RC Wallet
-                                            <i class="fi fi-rr-dot-circle"></i>
+                                        <div class="right">
+                                            <div class="main_line">Number of Seats</div>
+                                            <span class="light_text">You can book up to 3 seats per registration</span>
                                         </div>
                                     </div>
-                                    <div id="card_form" class="payment_details" style="display:none">
+                                    @php
+                                        $totalReg = $featuredEvent->event_reg_members_count ?? 0;
+                                        $maxCapacity = (int) ($featuredEvent->capacity ?? 0);
+
+                                        $amount = $featuredEvent->admission_amount ?? 0;
+                                        $currency = $featuredEvent->admission_currency ?? '£';
+                                        $max_reservation = (int) ($featuredEvent->max_reservation ?? 0);
+
+                                        $remaining = max($maxCapacity - $totalReg, 0);
+                                        $isFull = $remaining === 0;
+
+                                        $percentBooked = $maxCapacity > 0
+                                            ? min(100, ($totalReg / $maxCapacity) * 100)
+                                            : 0;  
+                                        $filledPercent = round($percentBooked);
+                                        $percentLeft = 100 - $percentBooked;
+
+                                        $showLimited = $percentBooked >= 80; // 20% left
+                                    @endphp
+                                    <div class="box_body">
                                         <div class="row">
-                                            <div class="col-md-12 form-group mb-3">
-                                                <label for="cardholder_name" class="form-label">Cardholder Name <span class="text-danger">*</span></label>
-                                                <input type="text" name="cardholder_name" class="form-control" placeholder="Cardholder Name" required="">
-                                            </div>
-                                            <div class="col-md-12 form-group mb-3">
-                                                <label for="card_number" class="form-label">Card Number <span class="text-danger">*</span></label>
-                                                <input type="number" name="card_number" class="form-control" placeholder="0000 0000 0000 0000" required="">
-                                            </div>
                                             <div class="col-md-6 form-group mb-3">
-                                                <label for="expiry_date" class="form-label">Expiry Date <span class="text-danger">*</span></label>
-                                                <input type="number" name="expiry_date" class="form-control" placeholder="MM / YY" required="">
-                                            </div>
-                                            <div class="col-md-6 form-group mb-3">
-                                                <label for="cvv" class="form-label">CVV <span class="text-danger">*</span></label>
-                                                <input type="number" name="cvv" class="form-control" placeholder="***" required="">
-                                            </div>
-                                            <div class="col-md-12 form-group">
-                                                <label for="postcode" class="form-label">Billing Postcode</label>
-                                                <input type="text" name="postcode" class="form-control" placeholder="e.g. SW1A 1AA" required="">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="paypal_form" class="payment_details" style="display:none">
-                                        Paypal payment
-                                    </div>
-                                    <div id="bank_form" class="payment_details" style="display:none">
-                                        Bank Transfer
-                                    </div>
-                                    <div id="wallet_form" class="payment_details" style="display:none">
-                                        <div class="wallet-pay-banner">
-                                            <div class="wpb-left">
-                                                <div class="wpb-icon"><i class="fi fi-rr-wallet"></i></div>
-                                                <div>
-                                                    <div class="wpb-label">RC Wallet Balance</div>
-                                                    <div class="wpb-amount"><sup>£</sup><span id="walletBalDisplay">1,248</span><span style="font-size:14px;color:var(--text-muted)">.40</span></div>
-                                                    <div class="wpb-id">RCW-7A2F-9841</div>
+                                                <label class="form-label">Select Quantity</label>
+                                                <div class="qty_wrapper">
+                                                    <button class="qty_btn" onclick="decreaseQty()">−</button>
+                                                    <input type="text" name="qty" id="qty" value="1" readonly>
+                                                    <button class="qty_btn" onclick="increaseQty()">+</button>
                                                 </div>
                                             </div>
-                                            <div class="wpb-status">
-                                                <div class="wpb-verified">
-                                                    <span class="wpb-verified-dot"></span>
-                                                    Verified
+                                            <div class="col-md-6 form-group mb-3 text-end">
+                                                <label class="form-label mb-0">Price per seat</label>
+                                                <span class="per_seat">{{ $currency }} {{ number_format($amount) }}</span>
+                                                <input type='hidden' class="payment_amount" name='payment_amount' value="{{ $currency}} {{ $amount}}">
+                                            </div>
+                                            <div class="col-md-12 form-group"  style="display: {{ $percentBooked >= 20 ? 'block' : 'none' }};">
+                                                <div class="seat-wrapper">
+                                                    <div class="seat-info">
+                                                        <span class="filled-text">
+                                                            <span id="filled">{{ $totalReg }}</span> / 
+                                                            <span id="total">{{ $maxCapacity }}</span> seats filled
+                                                        </span>
+                                                        <span class="left-text">
+                                                            Only <span id="left">{{ $remaining }}</span> left
+                                                        </span>
+                                                    </div>
+                                                    <div class="progress-bar">
+                                                        <div class="progress" id="progress" style="width: {{  $filledPercent }}%;"></div>
+                                                    </div> 
                                                 </div>
-                                                <a class="wpb-topup" onclick="openTopup()">
-                                                    <i class="fi fi-rr-add" style="font-size:11px;"></i>
-                                                    Top up
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="wallet-deduct-box">
-                                            <div class="wdb-row">
-                                                <span class="wdb-lbl">Seat × <span id="wdb-qty">1</span></span>
-                                                <span class="wdb-val">£<span id="wdb-subtotal">50.00</span></span>
-                                            </div>
-                                            <div class="wdb-row">
-                                                <span class="wdb-lbl">Booking fee</span>
-                                                <span class="wdb-val green">Free</span>
-                                            </div>
-                                            <div class="wdb-row">
-                                                <span class="wdb-lbl" style="font-weight:700;color:var(--navy);">Total Charge</span>
-                                                <span class="wdb-val total">£<span id="wdb-total">50.00</span></span>
-                                            </div>
-                                            <div class="wdb-row" style="border-bottom:none;">
-                                                <span class="wdb-lbl">Balance after payment</span>
-                                                <span class="wdb-val after">£<span id="wdb-after">1,198.40</span></span>
-                                            </div>
-                                        </div>
-                                        <div class="wallet-state-ok" id="walletStateOk">
-                                            <i class="fi fi-rr-shield-check" style="font-size:14px;flex-shrink:0;"></i>
-                                            Your wallet has sufficient funds for this booking.
-                                        </div>
-                                        <div class="wallet-state-err" id="walletStateErr" style="display:none;">
-                                            <i class="fi fi-rr-exclamation" style="font-size:14px;flex-shrink:0;"></i>
-                                            Insufficient funds. Please top up or choose another payment method.
-                                        </div>
-                                        <div class="wallet-pin-section" id="walletPinSection">
-                                            <div class="wallet-pin-label">
-                                                <i class="fi fi-rr-lock" style="font-size:11px;"></i>
-                                                Enter Wallet PIN
-                                            </div>
-                                            <div class="pin-inputs">
-                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin1" oninput="pinMove(this,'pin2')" onkeydown="pinBack(event,this,null)"/>
-                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin2" oninput="pinMove(this,'pin3')" onkeydown="pinBack(event,this,'pin1')"/>
-                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin3" oninput="pinMove(this,'pin4')" onkeydown="pinBack(event,this,'pin2')"/>
-                                                <span class="pin-sep">—</span>
-                                                <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin4" oninput="pinMove(this,null)" onkeydown="pinBack(event,this,'pin3')"/>
-                                            </div>
-                                            <div class="pin-hint">
-                                                <i class="fi fi-rr-info" style="font-size:10px;"></i>
-                                                4-digit PIN set during wallet activation.&nbsp;<a onclick="showToastMsg('A PIN reset link has been sent to your email.','warn')">Forgot PIN?</a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="box mt-4">
-                                <div class="box_body">
-                                    <label class="agree-check">
-                                        <input type="checkbox">
-                                        <span class="checkmark"></span>
-                                        I agree to the&nbsp;<a href="javascript:void()" class="hov_clr">Terms & Conditions</a>
-                                    </label>
+                                <div class="box mt-4">
+                                    <div class="box_head">
+                                        <div class="left">
+                                            <i class="fi fi-rr-credit-card"></i>
+                                        </div>
+                                        <div class="right">
+                                            <div class="main_line">Payment Details</div>
+                                            <span class="light_text">Your payment is encrypted and secure</span>
+                                        </div>
+                                    </div>
+                                    <div class="box_body">
+                                        <div class="payment_select_box">
+                                            <div class="pay_option" data-target="#card_form">
+                                                Card
+                                                <i class="fi fi-rr-dot-circle"></i>
+                                            </div>
+                                            {{-- <div class="pay_option" data-target="#paypal_form">
+                                                Paypal
+                                                <i class="fi fi-rr-dot-circle"></i>
+                                            </div> --}}
+                                            {{-- <div class="pay_option" data-target="#bank_form">
+                                                Bank Transfer
+                                                <i class="fi fi-rr-dot-circle"></i>
+                                            </div> --}}
+                                            {{-- <div class="pay_option wallet-opt" data-target="#wallet_form">
+                                                <span class="wallet-opt-badge">Instant</span>
+                                                RC Wallet
+                                                <i class="fi fi-rr-dot-circle"></i>
+                                            </div> --}}
+                                        </div>
+                                        <div id="card_form" class="payment_details" style="display:none">
+                                            <div class="row">
+                                                <div class="col-md-12 form-group mb-3">
+                                                    <label for="cardholder_name" class="form-label">Cardholder Name <span class="text-danger">*</span></label>
+                                                    <input type="text" name="cardholder_name" class="form-control" placeholder="Cardholder Name" required="">
+                                                </div>
+                                                <div class="col-md-12 form-group mb-3">
+                                                    <label for="card_number" class="form-label">Card Number <span class="text-danger">*</span></label>
+                                                    <div id="card-element" class="form-control"></div>
+                                                </div>
+                                                {{-- <div class="col-md-6 form-group mb-3">
+                                                    <label for="expiry_date" class="form-label">Expiry Date <span class="text-danger">*</span></label>
+                                                    <input type="number" name="expiry_date" class="form-control" placeholder="MM / YY" required="">
+                                                </div> --}}
+                                                {{-- <div class="col-md-6 form-group mb-3">
+                                                    <label for="cvv" class="form-label">CVV <span class="text-danger">*</span></label>
+                                                    <input type="number" name="cvv" class="form-control" placeholder="***" required="">
+                                                </div> --}}
+                                                {{-- <div class="col-md-12 form-group">
+                                                    <label for="postcode" class="form-label">Billing Postcode</label>
+                                                    <input type="text" name="postcode" class="form-control" placeholder="e.g. SW1A 1AA" required="">
+                                                </div> --}}
+                                            </div>
+                                        </div>
+                                        {{-- <div id="paypal_form" class="payment_details" style="display:none">
+                                            Paypal payment
+                                        </div>
+                                        <div id="bank_form" class="payment_details" style="display:none">
+                                            Bank Transfer
+                                        </div>
+                                        <div id="wallet_form" class="payment_details" style="display:none">
+                                            <div class="wallet-pay-banner">
+                                                <div class="wpb-left">
+                                                    <div class="wpb-icon"><i class="fi fi-rr-wallet"></i></div>
+                                                    <div>
+                                                        <div class="wpb-label">RC Wallet Balance</div>
+                                                        <div class="wpb-amount"><sup>£</sup><span id="walletBalDisplay">1,248</span><span style="font-size:14px;color:var(--text-muted)">.40</span></div>
+                                                        <div class="wpb-id">RCW-7A2F-9841</div>
+                                                    </div>
+                                                </div>
+                                                <div class="wpb-status">
+                                                    <div class="wpb-verified">
+                                                        <span class="wpb-verified-dot"></span>
+                                                        Verified
+                                                    </div>
+                                                    <a class="wpb-topup" onclick="openTopup()">
+                                                        <i class="fi fi-rr-add" style="font-size:11px;"></i>
+                                                        Top up
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="wallet-deduct-box">
+                                                <div class="wdb-row">
+                                                    <span class="wdb-lbl">Seat × <span id="wdb-qty">1</span></span>
+                                                    <span class="wdb-val">£<span id="wdb-subtotal">50.00</span></span>
+                                                </div>
+                                                <div class="wdb-row">
+                                                    <span class="wdb-lbl">Booking fee</span>
+                                                    <span class="wdb-val green">Free</span>
+                                                </div>
+                                                <div class="wdb-row">
+                                                    <span class="wdb-lbl" style="font-weight:700;color:var(--navy);">Total Charge</span>
+                                                    <span class="wdb-val total">£<span id="wdb-total">50.00</span></span>
+                                                </div>
+                                                <div class="wdb-row" style="border-bottom:none;">
+                                                    <span class="wdb-lbl">Balance after payment</span>
+                                                    <span class="wdb-val after">£<span id="wdb-after">1,198.40</span></span>
+                                                </div>
+                                            </div>
+                                            <div class="wallet-state-ok" id="walletStateOk">
+                                                <i class="fi fi-rr-shield-check" style="font-size:14px;flex-shrink:0;"></i>
+                                                Your wallet has sufficient funds for this booking.
+                                            </div>
+                                            <div class="wallet-state-err" id="walletStateErr" style="display:none;">
+                                                <i class="fi fi-rr-exclamation" style="font-size:14px;flex-shrink:0;"></i>
+                                                Insufficient funds. Please top up or choose another payment method.
+                                            </div>
+                                            <div class="wallet-pin-section" id="walletPinSection">
+                                                <div class="wallet-pin-label">
+                                                    <i class="fi fi-rr-lock" style="font-size:11px;"></i>
+                                                    Enter Wallet PIN
+                                                </div>
+                                                <div class="pin-inputs">
+                                                    <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin1" oninput="pinMove(this,'pin2')" onkeydown="pinBack(event,this,null)"/>
+                                                    <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin2" oninput="pinMove(this,'pin3')" onkeydown="pinBack(event,this,'pin1')"/>
+                                                    <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin3" oninput="pinMove(this,'pin4')" onkeydown="pinBack(event,this,'pin2')"/>
+                                                    <span class="pin-sep">—</span>
+                                                    <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin4" oninput="pinMove(this,null)" onkeydown="pinBack(event,this,'pin3')"/>
+                                                </div>
+                                                <div class="pin-hint">
+                                                    <i class="fi fi-rr-info" style="font-size:10px;"></i>
+                                                    4-digit PIN set during wallet activation.&nbsp;<a onclick="showToastMsg('A PIN reset link has been sent to your email.','warn')">Forgot PIN?</a>
+                                                </div>
+                                            </div>
+                                        </div> --}}
+                                    </div>
                                 </div>
-                            </div>
-                            <button type="submit" class="btn gen_btn confirm_btn mt-4">Confirm & Pay £ 50</button>
+                                <div class="box mt-4">
+                                    <div class="box_body">
+                                        <label class="agree-check">
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                            I agree to the&nbsp;<a href="javascript:void()" class="hov_clr">Terms & Conditions</a>
+                                        </label>
+                                    </div>
+                                </div>
+                                <button id='pay-btn' type="button" onclick="createToken()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currency}} {{ $amount}} </span></button>
+                            </form>
                         </div>
 
                         <div class="col-md-4">
@@ -963,30 +1029,81 @@
                                         <span class="dot">&nbsp;</span>
                                         Featured Event
                                     </span>
-                                    <div class="title">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Facere, tempore.</div>
+                                    <div class="title">{{ $featuredEvent->title }}</div>
                                     <div class="item">
                                         <i class="fi fi-rr-calendar"></i>
-                                        <span class="bold">Saturday, 13 Dec 2025</span>
+                                        @php
+                                            $tz = 'UTC';
+                                            $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
+                                            $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
+                                            //$now = \Carbon\Carbon::now($tz); 
+                                            //$isEnded = $now->greaterThan($eventEndDate);
+
+                                            $duration = $eventStartDate->diff($eventEndDate);
+
+                                            $parts = [];
+
+                                            if ($duration->d > 0) {
+                                                $parts[] = $duration->d . ' day' . ($duration->d > 1 ? 's' : '');
+                                            }
+
+                                            if ($duration->h > 0) {
+                                                $parts[] = $duration->h . ' hour' . ($duration->h > 1 ? 's' : '');
+                                            }
+
+                                            if ($duration->i > 0) {
+                                                $parts[] = $duration->i . ' minute' . ($duration->i > 1 ? 's' : '');
+                                            }
+
+                                            $isOnline = $featuredEvent->session_format == 'online';
+                                            $isInPerson = $featuredEvent->session_format == 'in_person';
+                                            
+                                        @endphp
+                                        <span class="bold">
+                                            {{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}
+                                        </span>
                                     </div>
                                     <div class="item">
                                         <i class="fi fi-rr-clock"></i>
-                                        <span class="bold">4:45 PM - 6:15 PM (90 minutes)</span>
+                                        <span class="bold">
+                                            {{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }} 
+                                            ( {{ implode(' ', $parts) }} )
+                                        </span>
                                     </div>
-                                    <div class="item">
-                                        <i class="fi fi-rr-live-alt"></i>
-                                        <span class="bold">Online - (Live via Zoom)</span>
-                                    </div>
-                                    <div class="item pb-0">
-                                        <i class="fi fi-rr-network"></i>
-                                        <span class="bold">Hosted by ABC Consultation</span>
-                                    </div>
+                                    @if($isOnline || $isInPerson)
+                                        <div class="item">
+                                            <i class="fi fi-rr-live-alt"></i>
+                                            <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }} - (Live via Zoom)</span>
+                                        </div>
+                                    @endif
+                                    @php
+                                        $hostName = null;
+                                        $hostType = null;
+                                        $hostUni = null;
+
+                                        if ($featuredEvent->host_type === 'member' && !empty($featuredEvent->host_member_id)) {
+                                            $hostName = trim(($featuredEvent->hostMember->first_name ?? '') . ' ' . ($featuredEvent->hostMember->last_name ?? ''));
+                                            $hostType = 'Member';
+                                            $hostUni = $featuredEvent->hostMember->university;
+                                        } elseif ($featuredEvent->host_type === 'company' && !empty($featuredEvent->host_company_id)) {
+                                            $hostName = $featuredEvent->hostCompany->name ?? '';
+                                            $hostType = 'Organisation';
+                                            $hostUni = '';
+                                        }
+                                    @endphp
+                                    @if($hostName != null)
+                                        <div class="item pb-0">
+                                            <i class="fi fi-rr-network"></i>
+                                            <span class="bold">Hosted by {{ $hostName }}</span>
+                                        </div>
+                                    @endif
                                 </div>
                                 <div class="order_other">
                                     <div class="light_text mb-3 light_title">Order Summary</div>
                                     <div class="order_box">
                                         <div class="item">
-                                            <div class="left">Seat x 1</div>
-                                            <div class="right">£50</div>
+                                            <div class="left">Seat x <span class="seat_no">1</span></div>
+                                            <div class="right total_order_seat">{{$currency}} {{ number_format($amount)}}</div>
                                         </div>
                                         <div class="item">
                                             <div class="left">Booking Fee</div>
@@ -994,7 +1111,7 @@
                                         </div>
                                         <div class="item">
                                             <div class="left">Total Due</div>
-                                            <div class="right">£50</div>
+                                            <div class="right total_due">{{$currency}} {{ number_format($amount)}}</div>
                                         </div>
                                     </div>
                                     {{-- <div class="light_text mb-3 light_title mt-4">What's Included</div>
@@ -1078,26 +1195,68 @@
 <div class="rc-toast-wrap" id="rcToastWrap"></div>
 @endsection
 
+<script src="https://js.stripe.com/v3/"></script>
 @push('js')
 
 <script>
 
-    const filledSeats = 28;
-    const totalSeats = 40;
-    const PRICE_PER_SEAT = 50;
-    const WALLET_BALANCE = 1248.40;
+    const PRICE_PER_SEAT = {{ $amount}};
 
-    let walletBalance = WALLET_BALANCE;
+    const CURRENCY = "{{ $currency}}";
 
-    const leftSeats = totalSeats - filledSeats;
-    const percentage = (filledSeats / totalSeats) * 100;
+    let qtyInput = document.getElementById("qty");
 
-    document.getElementById("filled").innerText = filledSeats;
-    document.getElementById("total").innerText = totalSeats;
-    document.getElementById("left").innerText = leftSeats;
-    document.getElementById("progress").style.width = percentage + "%";
+    const MAX_QTY = {{ $max_reservation }};  
 
-    // active payment method tracking
+    function increaseQty() {
+        let current = parseInt(qtyInput.value) || 1;
+
+        if (current < MAX_QTY) {
+            current++;
+            qtyInput.value = current;
+
+           // if (activePayTarget === '#wallet_form') refreshWalletUI();
+            updateConfirmBtn();
+        }
+    }
+
+    function decreaseQty() {
+        let current = parseInt(qtyInput.value) || 1;
+
+        if (current > 1) {
+            current--;
+            qtyInput.value = current;
+
+            //if (activePayTarget === '#wallet_form') refreshWalletUI();
+            updateConfirmBtn();
+        }
+    }
+
+    function updateConfirmBtn() {
+        let qty = parseInt(qtyInput.value) || 1;
+        
+        let total =  qty * PRICE_PER_SEAT; 
+
+        let currency = CURRENCY;
+
+        document.querySelector('.per_seat').textContent =
+        `${currency}${total}`;
+
+        document.querySelector('.payment_amount').value = `${currency}${total}`;
+
+        document.querySelector('.total_order_seat').textContent =
+        `${currency}${total}`;
+
+        document.querySelector('.total_due').textContent =
+        `${currency}${total}`;
+
+        document.querySelector('.confirm_pay').textContent =
+        `${currency}${total}`;
+
+        document.querySelector('.seat_no').textContent =
+        `${qty}`; 
+    }
+
     let activePayTarget = null;
 
     document.querySelectorAll(".pay_option").forEach(btn => {
@@ -1111,28 +1270,107 @@
             document.querySelectorAll(".payment_details").forEach(f => f.style.display = "none");
             document.querySelector(target).style.display = "block";
 
-            if (target === '#wallet_form') refreshWalletUI();
+            //if (target === '#wallet_form') refreshWalletUI();
         });
     });
 
-    let qtyInput = document.getElementById("qty");
+     var stripe = Stripe('{{ env('STRIPE_KEY') }}')
+    var elements = stripe.elements();
+    var cardElement = elements.create('card');
+    cardElement.mount('#card-element');
 
-    function increaseQty() {
+
+    cardElement.on("focus", function () {
+        document.getElementById("card-element").classList.add("stripe-focus");
+    });
+    cardElement.on("blur", function () {
+        document.getElementById("card-element").classList.remove("stripe-focus");
+    });
+    // const card = elements.create("card", { style });
+    // card.mount("#card-element");
+
+    /*------------------------------------------
+    --------------------------------------------
+    Create Token Code
+    --------------------------------------------
+    --------------------------------------------*/
+    function createToken() {
+        // Validate Cardholder Name
+        let cardHolderName = document.querySelector("input[name='cardholder_name']").value.trim();
+        if (cardHolderName === "") {
+            pop_up_error_msg("Please enter the cardholder name.");
+            return;
+        }
+        document.getElementById("pay-btn").disabled = true;
+        stripe.createToken(cardElement).then(function(result) {
+
+            if(typeof result.error != 'undefined') {
+                document.getElementById("pay-btn").disabled = false;
+                pop_up_error_msg(result.error.message);
+            }
+
+            /* creating token success */
+            if(typeof result.token != 'undefined') {
+                document.getElementById("stripe-token-id").value = result.token.id;
+                document.getElementById('checkout-form').submit();
+            }
+        });
+    }
+</script>
+
+<script>
+
+    const filledSeats = 28;
+    const totalSeats = 40;
+    //const PRICE_PER_SEAT = 50;
+    const WALLET_BALANCE = 1248.40;
+
+    let walletBalance = WALLET_BALANCE;
+
+    const leftSeats = totalSeats - filledSeats;
+    const percentage = (filledSeats / totalSeats) * 100;
+
+    document.getElementById("filled").innerText = filledSeats;
+    document.getElementById("total").innerText = totalSeats;
+    document.getElementById("left").innerText = leftSeats;
+    document.getElementById("progress").style.width = percentage + "%";
+
+    // active payment method tracking
+    // let activePayTarget = null;
+
+    // document.querySelectorAll(".pay_option").forEach(btn => {
+    //     btn.addEventListener("click", function () {
+    //         document.querySelectorAll(".pay_option").forEach(i => i.classList.remove("active"));
+    //         this.classList.add("active");
+
+    //         const target = this.getAttribute("data-target");
+    //         activePayTarget = target;
+
+    //         document.querySelectorAll(".payment_details").forEach(f => f.style.display = "none");
+    //         document.querySelector(target).style.display = "block";
+
+    //         if (target === '#wallet_form') refreshWalletUI();
+    //     });
+    // });
+
+    // let qtyInput = document.getElementById("qty");
+
+    function increaseQty2() {
         const newVal = parseInt(qtyInput.value) + 1;
         qtyInput.value = newVal;
         if (activePayTarget === '#wallet_form') refreshWalletUI();
-        updateConfirmBtn();
+        updateConfirmBtn2();
     }
 
-    function decreaseQty() {
+    function decreaseQty2() {
         if (qtyInput.value > 1) {
             qtyInput.value = parseInt(qtyInput.value) - 1;
             if (activePayTarget === '#wallet_form') refreshWalletUI();
-            updateConfirmBtn();
+            updateConfirmBtn2();
         }
     }
 
-    function updateConfirmBtn() {
+    function updateConfirmBtn2() {
         const qty = parseInt(qtyInput.value) || 1;
         const total = qty * PRICE_PER_SEAT;
         document.getElementById('confirmPayBtn').textContent = 'Confirm & Pay £ ' + total;
@@ -1237,5 +1475,74 @@
         }, 4000);
     }
 
+    
+
+</script>
+
+<script>
+// let qty = 1;
+
+// function getData() {
+//     const box = document.getElementById("eventBox");
+
+//     return {
+//         capacity: parseInt(box.dataset.capacity),
+//         registered: parseInt(box.dataset.registered),
+//         price: parseInt(box.dataset.price)
+//     };
+// }
+
+// function updateUI() {
+//     const data = getData();
+
+//     let filled = data.registered;
+//     let total = data.capacity;
+//     let left = total - filled;
+
+//     // UI update
+//     document.getElementById("qty").value = qty;
+
+//     document.getElementById("filled").innerText = filled;
+//     document.getElementById("total").innerText = total;
+//     document.getElementById("left").innerText = left;
+
+//     // progress
+//     let percent = (filled / total) * 100;
+//     document.getElementById("progress").style.width = percent + "%";
+
+//     // total price
+//     document.getElementById("totalPrice").innerText = "£" + (qty * data.price);
+
+//     // 20% rule
+//     let percentLeft = (left / total) * 100;
+
+//     document.getElementById("autoFillBox").style.display =
+//         percentLeft <= 20 ? "block" : "none";
+
+//     // prevent overbooking
+//     if (qty > left) {
+//         qty = left;
+//         document.getElementById("qty").value = qty;
+//     }
+// }
+
+// function increaseQty() {
+//     const data = getData();
+//     let left = data.capacity - data.registered;
+
+//     if (qty < left) {
+//         qty++;
+//         //updateUI();
+//     }
+// }
+
+// function decreaseQty() {
+//     if (qty > 1) {
+//         qty--;
+//        // updateUI();
+//     }
+// }
+
+//updateUI();
 </script>
 @endpush
