@@ -5,6 +5,29 @@
   /* .offcanvas.offcanvas-end .sidebar-modal-body {
       overflow-y: auto;
   } */
+  .offcanvas-body .gray-box {
+        align-items: center;
+        justify-content: space-between;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        position: relative;
+    }
+  .offcanvas-body .text-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+  }
+  .offcanvas-body .text-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.35;
+  }
 </style>
 
 <!-- Offcanvas Start -->

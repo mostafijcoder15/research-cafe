@@ -427,7 +427,7 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <a href="javascript:void()" class="act-btn" title="View">
+                                            <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
                                                 <i class="fi fi-rr-eye"></i>
                                             </a>
                                             <a href="javascript:void()" class="act-btn" title="Edit">
@@ -481,7 +481,7 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <a href="javascript:void()" class="act-btn" title="View">
+                                            <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
                                                 <i class="fi fi-rr-eye"></i>
                                             </a>
                                             <a href="javascript:void()" class="act-btn" title="Edit">
@@ -535,7 +535,7 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            <a href="javascript:void()" class="act-btn" title="View">
+                                            <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
                                                 <i class="fi fi-rr-eye"></i>
                                             </a>
                                             <a href="javascript:void()" class="act-btn" title="Edit">

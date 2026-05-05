@@ -685,6 +685,31 @@ body{
     background: #372580;
     color: #fff;
 }
+.btn-rc-trans-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+}
+.btn-rc-trans-sm:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: rgba(91, 91, 214, 0.3);
+}
+.btn-rc-trans-sm i {
+    font-size: 11px;
+    top: 2px;
+    position: relative;
+}
 .btn-box{
 	margin-top: 1.25rem;
     gap: .5rem;
