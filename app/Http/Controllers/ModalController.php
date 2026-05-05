@@ -55,6 +55,8 @@ class ModalController extends Controller{
 
         }elseif($name=="cafe_booking_entry_pass"){
 
+        }elseif($name=="manage_community_view"){
+
         }else $name='default';
 
 
