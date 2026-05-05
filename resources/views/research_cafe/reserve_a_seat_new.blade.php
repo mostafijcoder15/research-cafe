@@ -717,6 +717,7 @@
                                 @csrf
                                 <input type='hidden' name='stripeToken' id='stripe-token-id'> 
                                 <input type='hidden' name='user_id' value="{{ $cafeUser->id}}">
+                                <input type='hidden' name='event_id' value="{{ $featuredEvent->id}}">
                                 <div class="box">
                                     <div class="box_head">
                                         <div class="left">
@@ -853,15 +854,16 @@
                                             <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label">Select Quantity</label>
                                                 <div class="qty_wrapper">
-                                                    <button class="qty_btn" onclick="decreaseQty()">−</button>
+                                                    <button type="button" class="qty_btn" onclick="decreaseQty()">−</button>
                                                     <input type="text" name="qty" id="qty" value="1" readonly>
-                                                    <button class="qty_btn" onclick="increaseQty()">+</button>
+                                                    <button type="button" class="qty_btn" onclick="increaseQty()">+</button>
                                                 </div>
                                             </div>
                                             <div class="col-md-6 form-group mb-3 text-end">
                                                 <label class="form-label mb-0">Price per seat</label>
                                                 <span class="per_seat">{{ $currency }} {{ number_format($amount) }}</span>
-                                                <input type='hidden' class="payment_amount" name='payment_amount' value="{{ $currency}} {{ $amount}}">
+                                                <input type='hidden' class="payment_amount" name='payment_amount' value="{{ $amount}}">
+                                                <input type='hidden' class="payment_currency" name='currency' value="{{ $currency}}">
                                             </div>
                                             <div class="col-md-12 form-group"  style="display: {{ $percentBooked >= 20 ? 'block' : 'none' }};">
                                                 <div class="seat-wrapper">
@@ -1242,7 +1244,9 @@
         document.querySelector('.per_seat').textContent =
         `${currency}${total}`;
 
-        document.querySelector('.payment_amount').value = `${currency}${total}`;
+        document.querySelector('.payment_amount').value = `${total}`;
+
+        document.querySelector('.payment_currency').value = `${currency}`;
 
         document.querySelector('.total_order_seat').textContent =
         `${currency}${total}`;
