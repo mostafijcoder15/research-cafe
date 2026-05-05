@@ -171,6 +171,14 @@ Route::middleware(['admin.auth'])->group(function () {
                 App\Http\Controllers\Admin\SubContentController::class, 'get'
         ])->name('admin.sub-content');
 
+
+        Route::get('modal/{name}',[
+                App\Http\Controllers\Admin\ModalController::class,'get'
+        ])->name('admin.modal-get');
+        Route::post('modal/{name}',[
+                App\Http\Controllers\Admin\ModalController::class,'post'
+        ])->name('admin.modal-post');
+
 });
 
 ?>
