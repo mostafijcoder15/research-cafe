@@ -294,6 +294,12 @@ body{
 	width: 100%;
     align-items: center;
 }
+.sec-label-sub{
+	color: #4e4b6e;
+    margin-top: -0.75rem;
+    display: block;
+    margin-left: 0.75rem;
+}
 
 /* ── Table ── */
 .table-card {

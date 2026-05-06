@@ -82,6 +82,20 @@
     flex-wrap: wrap;
     gap: 7px;
 }
+.manage-community-view .delete-btn{
+    background: #fff;
+    color: #e43f52;
+    border-color: #e43f5294;
+}
+.manage-community-view .delete-btn:hover {
+    background: #e43f52;
+    color: #fff;
+}
+.manage-community-view .delete-btn .fi {
+    font-size: 11px;
+    top: 1px;
+    position: relative;
+}
 </style>
 @section('main')
 <div class="row">
@@ -185,6 +199,10 @@
                 <i class="fi fi-rr-pencil"></i> Edit
             </button>
         </div>
+        <button type="button" class="btn gen_btn delete-btn mt-4">
+            <i class="fi fi-rr-trash fi-sm"></i>
+            Delete Community
+        </button>
     </div>
 </div>
 @endsection
