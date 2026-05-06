@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\ResearchCafe;
 use App\Models\Event;
+use App\Models\SeatReservation;
 use App\Country;
 use Auth;
 use DB;
@@ -102,47 +103,49 @@ class ResearchCafeController extends Controller
         $latestEvent = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT) 
             ->where('featured_status', 1)
-            ->orderBy('start_date', 'desc')
-            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->orderBy('start_date', 'desc') 
             ->first();
+
+        $hasEventBooked = SeatReservation::where('user_id', $cafeUser->id)
+            ->where('event_id', $latestEvent->id)
+            ->exists();
 
         $upcomingEvents = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT) 
             ->whereDate('start_date', '>', Carbon::today())
-            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
-            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id)) 
             ->orderBy('start_date', 'desc')
             ->limit(3) 
             ->get();  
 
         $latestCourse = (clone $baseQuery)
             ->where('create_type', Event::TYPE_COURSE)  
-            ->where('featured_status', 1)
-            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->where('featured_status', 1) 
             ->orderBy('start_date', 'desc') 
             ->first();
 
         $upcomingCourse = (clone $baseQuery)
             ->where('create_type', Event::TYPE_COURSE) 
             ->whereDate('start_date', '>', Carbon::today())
-            ->when($latestCourse, fn($q) => $q->where('id', '!=', $latestCourse->id))
-            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->when($latestCourse, fn($q) => $q->where('id', '!=', $latestCourse->id)) 
             ->orderBy('start_date', 'desc')
             ->limit(3) 
             ->get(); 
 
         $latestWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP)  
-            ->where('featured_status', 1)
-            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")  
+            ->where('featured_status', 1) 
             ->orderBy('start_date', 'desc')
             ->first();
+
+        $hastWorkshopBooked = SeatReservation::where('user_id', $cafeUser->id)
+            ->where('event_id', $latestWorkshop->id)
+            ->exists();
 
         $upcomingWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP) 
             ->whereDate('start_date', '>', Carbon::today())
-            ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id))
-            //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') DESC")
+            ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id)) 
             ->orderBy('start_date', 'desc')
             ->limit(3) 
             ->get(); 
@@ -158,9 +161,12 @@ class ResearchCafeController extends Controller
             'upcomingCourse' => $upcomingCourse,
             'latestWorkshop' => $latestWorkshop,
             'upcomingWorkshop'=> $upcomingWorkshop,
+            'hasEventBooked' => $hasEventBooked,
+            'hastWorkshopBooked' => $hastWorkshopBooked,
         ];
         return view('research_cafe.dashboard_new', $data);
     }
+
 
     public function researchEventDetails(){ 
         return view('research_cafe.event_details');
@@ -383,6 +389,7 @@ class ResearchCafeController extends Controller
             'hostMember',
             'hostCompany',  
         ])->findOrFail($id); 
+        
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
 
@@ -391,7 +398,81 @@ class ResearchCafeController extends Controller
             'featuredEvent' => $featuredEvent,
             'countries' => $countries,
         ];
+
         return view('research_cafe.reserve_a_seat_new', $data); 
+    }
+
+    public function researchMyBooking(){ 
+
+        $userId = Auth::guard('researchcafe')->user()->id;  
+
+        $stats = DB::table('seat_reservations as sr')
+            ->join('events as e', 'e.id', '=', 'sr.event_id')
+            ->where('sr.user_id', $userId)
+            ->where('sr.status', 'active')
+            ->selectRaw("
+                COUNT(*) as total_bookings,
+                SUM(sr.quantity) as total_seats,
+                SUM(CASE WHEN sr.payment_status = 'paid' THEN sr.paid_amount ELSE 0 END) as total_paid,
+
+                SUM(e.start_date >= NOW()) as upcoming_bookings,
+                SUM(e.end_date < NOW()) as past_bookings,
+
+                SUM(e.create_type = 'event') as event_bookings,
+                SUM(e.create_type = 'workshop') as workshop_bookings,
+                SUM(e.create_type = 'course') as course_bookings
+            ")
+            ->first(); 
+
+        $totalPaid = (float) $stats->total_paid;
+
+        $formattedPaid = $totalPaid > 0
+            ? ($currency . ' ' . number_format($totalPaid, 2))
+            : '0';  
+
+        $nextBooking = DB::table('seat_reservations as sr')
+            ->join('events as e', 'e.id', '=', 'sr.event_id')
+            ->where('sr.user_id', $userId)
+            ->where('sr.status', 'active')
+            ->where('e.start_date', '>', now())
+            ->orderBy('e.start_date', 'asc')
+            ->select(
+                'e.start_date', 
+                'e.end_date', 
+                'e.title',
+                'e.create_type',
+                'e.session_format',
+                'e.host_type',
+                'e.host_member_id',
+                'e.host_company_id'
+            )
+            ->first();
+         
+
+        // $bookingDates = DB::table('seat_reservations as sr')
+        //     ->join('events as e', 'e.id', '=', 'sr.event_id')
+        //     ->where('sr.user_id', $userId)
+        //     ->where('sr.status', 'active')
+        //     ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
+        //     ->groupBy('date')
+        //     ->pluck('total', 'date') // key => value
+        //     ->toArray();
+
+        $data = [
+            'totalBookings'   => $stats->total_bookings,
+            'totalSeats'      => $stats->total_seats,
+            'totalPaid'       => $formattedPaid,
+
+            'upcomingBooking' => $stats->upcoming_bookings,
+            'pastBooking'     => $stats->past_bookings,
+
+            'totalEventBooking'    => $stats->event_bookings ?? 0,
+            'totalWorkshopBooking' => $stats->workshop_bookings ?? 0,
+            'totalCourseBooking'   => $stats->course_bookings ?? 0,
+            //'bookingDates'         => $bookingDates,
+            'nextBooking'           => $nextBooking
+        ];
+        return view('research_cafe.my_booking', $data); 
     }
   
     public function researchCreateWorkshop(){ 
@@ -414,9 +495,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_details'); 
     }
 
-    public function researchMyBooking(){ 
-        return view('research_cafe.my_booking'); 
-    }
+    
 
     public function header_resource_modal(){
         return view('research_cafe.header_resource_modal');

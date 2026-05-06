@@ -1634,39 +1634,46 @@
                                         </div>
                                     </div> 
                                 </div>
+                                @if(!$hasEventBooked)
+                                    @php
+                                        $totalReg = $latestEvent->event_reg_members_count ?? 0; 
+                                        $maxCapacity = (int) ($latestEvent->capacity ?? 0);
+                                        $remaining = max($maxCapacity - $totalReg, 0); // never negative
+                                        $isFull = $remaining === 0;
+
+                                        // percentage booked
+                                        $percentBooked = $maxCapacity > 0 ? ($totalReg / $maxCapacity) * 100 : 0;
+
+                                        // show warning when 80%+ booked (20% left)
+                                        $showLimited = $percentBooked >= 80;
+                                    @endphp
                                 
-                                @php
-                                    $totalReg = $latestEvent->event_reg_members_count ?? 0; 
-                                    $maxCapacity = (int) ($latestEvent->capacity ?? 0);
-                                    $remaining = max($maxCapacity - $totalReg, 0); // never negative
-                                    $isFull = $remaining === 0;
-
-                                    // percentage booked
-                                    $percentBooked = $maxCapacity > 0 ? ($totalReg / $maxCapacity) * 100 : 0;
-
-                                    // show warning when 80%+ booked (20% left)
-                                    $showLimited = $percentBooked >= 80;
-                                @endphp
-                               
-                                <div class="col d-flex justify-content-end align-items-center gap-3">
-                                    <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
-                                        <i class="fi fi-rr-user"></i>
-                                        @if($isFull)
-                                            Full · Max {{ $maxCapacity }}
-                                        @else
-                                        @if($showLimited)
-                                            Only {{ $remaining }} seats left ·
-                                        @endif
-                                         Max {{ $maxCapacity }}
-                                        @endif 
-                                    </span>
-                                    <span class="gen-badge">Live Q&amp;A</span> 
-                                    <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
-                                        <button class="btn-rc btn-rc-primary {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
-                                            {{ $isFull ? 'Sold Out' : 'Reserve a Seat' }}
-                                        </button>
-                                    </a>
-                                </div>
+                                    <div class="col d-flex justify-content-end align-items-center gap-3">
+                                        <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
+                                            <i class="fi fi-rr-user"></i>
+                                            @if($isFull)
+                                                Full · Max {{ $maxCapacity }}
+                                            @else
+                                            @if($showLimited)
+                                                Only {{ $remaining }} seats left ·
+                                            @endif
+                                            Max {{ $maxCapacity }}
+                                            @endif 
+                                        </span>
+                                        <span class="gen-badge">Live Q&amp;A</span> 
+                                        <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
+                                            <button class="btn-rc btn-rc-primary {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                                {{ $isFull ? 'Sold Out' : 'Reserve a Seat' }}
+                                            </button>
+                                        </a>
+                                    </div>
+                                @else
+                                    <div class="col d-flex justify-content-end align-items-center gap-3">
+                                        <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
+                                            <span class="gen-badge gray"> You have already booked </span>
+                                        </a>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <div class="featured-bottomline"></div>
@@ -2013,8 +2020,22 @@
                                                 @endif
                                                 <span class="gen-badge ms-2">Max {{ $capacity }}</span>
                                             </div>
-                                            @if(!$isFree && !empty($amount))
-                                                <button class="btn-rc btn-rc-primary">Reserve a Seat — Reserve a Seat — {{ $latestWorkshop->admission_currency }} {{ $formattedAmount }}</button>
+                                            @if(!$hastWorkshopBooked)
+                                            <a href="{{ url('reserve-a-seat-new') . '/' . $latestWorkshop->id }}">
+                                                <button class="btn-rc btn-rc-primary">Reserve a Seat 
+                                                    @if(!$isFree && !empty($amount)) 
+                                                        —
+                                                        {{ $latestWorkshop->admission_currency }} 
+                                                        {{ $formattedAmount }} 
+                                                    @endif 
+                                                </button>
+                                            </a> 
+                                            @else
+                                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
+                                                        <span class="gen-badge gray"> You have already booked </span>
+                                                    </a>
+                                                </div>
                                             @endif
                                         </div>
                                     </div>
