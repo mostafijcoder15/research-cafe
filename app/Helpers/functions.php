@@ -403,6 +403,18 @@ function ordinal($number) {
     return $number.'th';
 }
 
+if (!function_exists('getCurrencyCode')) {
+    function getCurrencyCode($symbol)
+    {
+        return match ($symbol) {
+            '$' => 'usd',
+            '€' => 'eur',
+            '£' => 'gbp',
+            default => 'usd'
+        };
+    }
+}
+
 
 // if (!function_exists('auth_user')) {
 //     function auth_user()
