@@ -106,9 +106,11 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc') 
             ->first();
 
-        $hasEventBooked = SeatReservation::where('user_id', $cafeUser->id)
-            ->where('event_id', $latestEvent->id)
-            ->exists();
+        $hasEventBooked = $latestEvent?->id 
+                ? SeatReservation::where('user_id', $cafeUser->id)
+                    ->where('event_id', $latestEvent->id)
+                    ->exists()
+                : false;
 
         $upcomingEvents = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT) 
@@ -138,9 +140,11 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc')
             ->first();
 
-        $hastWorkshopBooked = SeatReservation::where('user_id', $cafeUser->id)
-            ->where('event_id', $latestWorkshop->id)
-            ->exists();
+        $hastWorkshopBooked =  $latestWorkshop?->id 
+            ? SeatReservation::where('user_id', $cafeUser->id)
+                ->where('event_id', $latestWorkshop->id)
+                ->exists()
+            : false;
 
         $upcomingWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP) 

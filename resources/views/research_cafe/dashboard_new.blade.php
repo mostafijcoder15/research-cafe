@@ -1215,7 +1215,8 @@
                                             <div class="flex-info"> 
                                                 <div class="flex-label">Your Current Location</div>
                                                 <div class="bold-line-sm"> 
-                                                    {{ $location }}{{ ($location && $country) ? ', ' : '' }}{{ $country }}
+                                                    {{ $location }}
+                                                    {{-- {{ ($location && $country) ? ', ' : '' }}{{ $country }} --}}
                                                 </div>
                                             </div>
                                         </div>

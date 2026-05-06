@@ -1198,7 +1198,7 @@
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-rotate-right"></i>
-                                    Full Refund before Dec 10
+                                    Full Refund
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-shield-trust"></i>
