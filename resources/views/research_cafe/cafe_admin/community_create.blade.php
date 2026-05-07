@@ -148,29 +148,6 @@
 }
 
 /* ── FIELDS ── */
-.field {
-	margin-bottom: 18px;
-}
-
-.field:last-child {
-	margin-bottom: 0;
-}
-
-.field-label {
-	font-size: 13px;
-	font-weight: 700;
-	color: var(--navy);
-	margin-bottom: 6px;
-	display: flex;
-	align-items: center;
-	gap: 5px;
-}
-
-.req {
-	color: var(--accent);
-	font-size: 13px;
-}
-
 .field-hint {
 	font-size: 11px;
 	color: var(--text-muted);
@@ -225,12 +202,11 @@ select.inp {
 
 /* ── AUDIENCE TOGGLES ── */
 .aud-card {
-	border: 1.5px solid var(--border);
+	border: 1px solid var(--border);
 	border-radius: var(--radius-sm);
 	padding: 11px 12px;
 	cursor: pointer;
 	transition: all .16s;
-	background: var(--surface-alt);
 	display: flex;
 	align-items: center;
 	gap: 9px;
@@ -239,13 +215,12 @@ select.inp {
 }
 
 .aud-card:hover {
-	border-color: var(--border-mid);
-	background: var(--surface);
+	border-color: var(--border);
+	background: var(--surface-alt);
 }
 
 .aud-card.sel-i {
-	border-color: var(--primary);
-	background: var(--primary-soft);
+	background: var(--surface-alt);
 }
 
 .aud-card.sel-o {
@@ -256,16 +231,19 @@ select.inp {
 .aud-ic {
 	width: 32px;
 	height: 32px;
-	border-radius: var(--radius-xs);
+	border-radius: var(--radius-sm);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
+	background: var(--primary-soft);
 }
 
 .aud-ic .fi {
 	font-size: 15px;
+	color: var(--text-muted);
 }
+
 
 .aud-nm {
 	font-size: 12px;
@@ -295,6 +273,7 @@ select.inp {
 	flex-shrink: 0;
 	opacity: 0;
 	transition: opacity .15s;
+	background: var(--primary)
 }
 
 .aud-card.sel-i .aud-check,
@@ -641,6 +620,12 @@ select.inp {
 	font-size: 7px;
 }
 
+.selected-aud{
+	display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
 .cl-dot .fi {
 	font-size: 8px;
 }
@@ -970,7 +955,7 @@ select.inp {
                                 <!-- 1. Basic Info -->
                                 <div class="fsec">
                                     <div class="fsec-head">
-                                        <div class="fsec-num" id="sec1num">1</div>
+                                        <div class="fsec-num">1</div>
                                         <i class="fi fi-rr-info fsec-head-icon"></i>
                                         <div>
                                             <div class="fsec-title">Basic Information</div>
@@ -988,105 +973,148 @@ select.inp {
                                                 <input type="text" class="form-control" id="fShort" maxlength="120" placeholder="One sentence shown on the community card (max 120 chars)"/>
                                                 <span class="field-hint"><span id="charCount">120</span> characters remaining</span>
                                             </div>
-                                        </div>
-                                        <div class="field">
-                                            <div class="field-label">Community Bio <span class="req">*</span></div>
-                                            <textarea class="inp" id="fBio" placeholder="A fuller description shown on the community profile page…" oninput="updateChecklist()"></textarea>
-                                        </div>
-                                        <!-- Country fields -->
-                                        <div id="countryFields" class="fields-hidden">
-                                            <div class="row g-3">
-                                                <div class="col-md-6">
-                                                    <div class="field">
-                                                    <div class="field-label">Country <span class="req">*</span></div>
-                                                    <select class="inp" id="fCountry" onchange="updatePreview();updateChecklist()">
-                                                        <option value="">Select country…</option>
-                                                        <option>United Kingdom</option>
-                                                        <option>United States</option>
-                                                        <option>Germany</option>
-                                                        <option>France</option>
-                                                        <option>Austria</option>
-                                                        <option>Sweden</option>
-                                                        <option>Azerbaijan</option>
-                                                        <option>Netherlands</option>
-                                                        <option>Spain</option>
-                                                        <option>Poland</option>
-                                                        <option>Canada</option>
-                                                        <option>Australia</option>
-                                                    </select>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="field">
-                                                    <div class="field-label">Region / City</div>
-                                                    <input class="inp" id="fRegion" placeholder="e.g. London, Birmingham…" oninput="updatePreview()"/>
-                                                    <div class="field-hint">Optional — used in location display</div>
-                                                    </div>
-                                                </div>
+                                            <div class="col-md-12 form-group mb-3">
+                                                <label class="form-label">Community Bio <span class="req">*</span></label>
+                                                <textarea class="form-control" placeholder="A fuller description shown on the community profile page…"></textarea>
                                             </div>
-                                        </div>
-                                        <!-- Campus fields -->
-                                        <div id="campusFields" class="fields-hidden">
-                                            <div class="row g-3">
-                                                <div class="col-md-6">
-                                                    <div class="field">
-                                                    <div class="field-label">University / Institution <span class="req">*</span></div>
-                                                    <select class="inp" id="fUniversity" onchange="updatePreview();updateChecklist()">
-                                                        <option value="">Select university…</option>
-                                                        <option>Aston University</option>
-                                                        <option>University of Birmingham</option>
-                                                        <option>University of Oxford</option>
-                                                        <option>University of Cambridge</option>
-                                                        <option>King's College London</option>
-                                                        <option>University of Manchester</option>
-                                                        <option>University of Edinburgh</option>
-                                                        <option>UCL</option>
-                                                        <option>Imperial College London</option>
-                                                        <option>University of Bristol</option>
-                                                    </select>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="field">
-                                                    <div class="field-label">City <span class="req">*</span></div>
-                                                    <input class="inp" id="fCity" placeholder="e.g. Birmingham" oninput="updatePreview();updateChecklist()"/>
-                                                    </div>
-                                                </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="form-label">Country <span class="req">*</span></label>
+                                                <select class="form-control">
+													<option value="">Select country…</option>
+													<option>United Kingdom</option>
+													<option>United States</option>
+													<option>Germany</option>
+													<option>France</option>
+													<option>Austria</option>
+													<option>Sweden</option>
+													<option>Azerbaijan</option>
+													<option>Netherlands</option>
+													<option>Spain</option>
+													<option>Poland</option>
+													<option>Canada</option>
+													<option>Australia</option>
+												</select>
                                             </div>
-                                        </div>
-                                        <div class="field">
-                                            <div class="field-label">Timezone <span class="req">*</span></div>
-                                            <select class="inp" id="fTimezone" onchange="updateChecklist()">
-                                                <option value="">Select timezone…</option>
-                                                <option>Europe/London (GMT+0)</option>
-                                                <option>Europe/Berlin (GMT+1)</option>
-                                                <option>Europe/Istanbul (GMT+3)</option>
-                                                <option>Asia/Baku (GMT+4)</option>
-                                                <option>America/New_York (GMT-5)</option>
-                                                <option>America/Los_Angeles (GMT-8)</option>
-                                                <option>Asia/Tokyo (GMT+9)</option>
-                                                <option>Australia/Sydney (GMT+11)</option>
-                                            </select>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="form-label">Region / City <span class="req">*</span></label>
+                                                <input type="text" class="form-control" placeholder="e.g. London, Birmingham…"/>
+                                            </div>
+                                            <div class="col-md-12 form-group">
+                                                <label class="form-label">Timezone <span class="req">*</span></label>
+                                                <select class="form-control">
+													<option value="">Select timezone…</option>
+													<option>Europe/London (GMT+0)</option>
+													<option>Europe/Berlin (GMT+1)</option>
+													<option>Europe/Istanbul (GMT+3)</option>
+													<option>Asia/Baku (GMT+4)</option>
+													<option>America/New_York (GMT-5)</option>
+													<option>America/Los_Angeles (GMT-8)</option>
+													<option>Asia/Tokyo (GMT+9)</option>
+													<option>Australia/Sydney (GMT+11)</option>
+												</select>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- 2. Target Audience -->
                                 <div class="fsec">
                                     <div class="fsec-head">
-                                    <div class="fsec-num" id="sec2num">2</div>
-                                    <i class="fi fi-rr-users fsec-head-icon"></i>
-                                    <div>
-                                        <div class="fsec-title">Target Audience</div>
-                                        <div class="fsec-sub">Who is this community open to?</div>
-                                    </div>
+										<div class="fsec-num">2</div>
+										<i class="fi fi-rr-users fsec-head-icon"></i>
+										<div>
+											<div class="fsec-title">Target Audience</div>
+											<div class="fsec-sub">Who is this community open to?</div>
+										</div>
                                     </div>
                                     <div class="fsec-body">
-                                    <div class="field">
-                                        <div class="field-label">Audience <span class="req">*</span></div>
-                                        <div class="row g-2" id="audienceGrid"></div>
-                                        <div class="aud-tags" id="audTags"></div>
-                                        <div class="field-hint mt-2">Select all that apply — at least one required</div>
-                                    </div>
+										<label class="form-label">Audience <span class="req">*</span></label>
+										<div class="row g-2" id="audienceGrid">
+											<div class="col-sm-6 col-lg-4">
+												<div class="aud-card">
+													<div class="aud-ic">
+														<i class="fi fi-rr-graduation-cap"></i>
+													</div>
+													<div>
+														<div class="aud-nm">Bachelor's Students</div>
+														<div class="aud-sub">Undergraduate (BSc / BA)</div>
+													</div>
+													<div class="aud-check">
+														<i class="fi fi-rr-check"></i>
+													</div>
+												</div>
+											</div>
+											<div class="col-sm-6 col-lg-4">
+												<div class="aud-card">
+													<div class="aud-ic">
+														<i class="fi fi-rr-book-open-cover"></i>
+													</div>
+													<div>
+														<div class="aud-nm">Master's Students</div>
+														<div class="aud-sub">Postgraduate (MSc / MA / MBA)</div>
+													</div>
+													<div class="aud-check">
+														<i class="fi fi-rr-check"></i>
+													</div>
+												</div>
+											</div>
+											<div class="col-sm-6 col-lg-4">
+												<div class="aud-card">
+													<div class="aud-ic">
+														<i class="fi fi-rr-microscope"></i>
+													</div>
+													<div>
+														<div class="aud-nm">MPhil Students</div>
+														<div class="aud-sub">Master of Philosophy</div>
+													</div>
+													<div class="aud-check">
+														<i class="fi fi-rr-check"></i>
+													</div>
+												</div>
+											</div>
+											<div class="col-sm-6 col-lg-4">
+												<div class="aud-card sel-i">
+													<div class="aud-ic">
+														<i class="fi fi-rr-flask"></i>
+													</div>
+													<div>
+														<div class="aud-nm">PhD Students</div>
+														<div class="aud-sub">Doctoral researchers</div>
+													</div>
+													<div class="aud-check">
+														<i class="fi fi-rr-check"></i>
+													</div>
+												</div>
+											</div>
+											<div class="col-sm-6 col-lg-4">
+												<div class="aud-card">
+													<div class="aud-ic">
+														<i class="fi fi-rr-chalkboard-user"></i>
+													</div>
+													<div>
+														<div class="aud-nm">Academics</div>
+														<div class="aud-sub">Faculty &amp; researchers</div>
+													</div>
+													<div class="aud-check">
+														<i class="fi fi-rr-check"></i>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="selected-aud mt-3">
+											<span class="gen-badge">
+												<i class="fi fi-rr-graduation-cap"></i>
+												Bachelor's Students
+											</span>
+											<span class="gen-badge">
+												<i class="fi fi-rr-flask"></i>
+												PhD Students
+											</span>
+											<span class="gen-badge">
+												<i class="fi fi-rr-chalkboard-user"></i>
+												Academics
+											</span>
+										</div>
+										<div class="field-hint mt-2">Select all that apply — at least one required</div>
                                     </div>
                                 </div>
                                 <!-- 3. People -->
@@ -1148,46 +1176,45 @@ select.inp {
                                 <!-- 4. Visibility -->
                                 <div class="fsec">
                                     <div class="fsec-head">
-                                    <div class="fsec-num" id="sec4num">4</div>
-                                    <i class="fi fi-rr-eye fsec-head-icon"></i>
-                                    <div>
-                                        <div class="fsec-title">Visibility &amp; Access</div>
-                                        <div class="fsec-sub">Control how this community appears and who can join</div>
-                                    </div>
+										<div class="fsec-num">4</div>
+										<i class="fi fi-rr-eye fsec-head-icon"></i>
+										<div>
+											<div class="fsec-title">Visibility &amp; Access</div>
+											<div class="fsec-sub">Control how this community appears and who can join</div>
+										</div>
                                     </div>
                                     <div class="fsec-body">
-                                    <div class="row g-3 mb-3">
-                                        <div class="col-md-6">
-                                            <div class="field mb-0">
-                                                <div class="field-label">Join Policy <span class="req">*</span></div>
-                                                <select class="inp" id="fJoin">
-                                                <option value="request">Request to Join (Approval required)</option>
-                                                <option value="open">Open (Anyone can join)</option>
-                                                <option value="invite">Invite Only</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="field mb-0">
-                                                <div class="field-label">Visibility</div>
-                                                <select class="inp" id="fVisibility">
-                                                <option value="public">Public (visible to all)</option>
-                                                <option value="unlisted">Unlisted (link only)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="field">
-                                        <div class="field-label">Welcome Message</div>
-                                        <textarea class="inp inp-welcome" id="fWelcome" placeholder="Optional — shown to new members when they join."></textarea>
-                                    </div>
+										<div class="row g-3 mb-3">
+											<div class="col-md-6 form-group mb-3">
+												<label class="form-label">Join Policy <span class="req">*</span></label>
+												<select class="form-control">
+													<option value="request">Request to Join (Approval required)</option>
+													<option value="open">Open (Anyone can join)</option>
+													<option value="invite">Invite Only</option>
+												</select>
+											</div>
+											<div class="col-md-6 form-group mb-3">
+												<label class="form-label">Visibility</label>
+												<select class="form-control">
+													<option value="public">Public (visible to all)</option>
+													<option value="unlisted">Unlisted (link only)</option>
+												</select>
+											</div>
+											<div class="col-md-12 form-group">
+												<label class="form-label">Welcome Message</label>
+												<textarea class="inp inp-welcome" id="fWelcome" placeholder="Optional — shown to new members when they join."></textarea>
+											</div>
+										</div>
                                     </div>
                                 </div>
                                 <!-- Submit -->
                                 <div class="d-flex justify-content-end gap-2 mt-1">
-                                    <button class="btn btn-g"><i class="fi fi-rr-disk"></i> Save as Draft</button>
-                                    <button class="btn publish-btn-locked" id="publishBtn" onclick="handlePublish()">
-                                    <i class="fi fi-sr-lock"></i> Complete all fields to publish
+									<button class="btn-rc btn-outline">
+										<i class="fi fi-rr-disk"></i>
+										Save as Draft
+									</button>
+                                    <button class="btn gen_btn disabled">
+                                    	<i class="fi fi-rr-lock"></i> Complete all fields to publish
                                     </button>
                                 </div>
                             </div>
@@ -1277,5 +1304,6 @@ select.inp {
         const remaining = maxLength - this.value.length;
         charCount.textContent = remaining;
     });
+
 </script>
 @endpush

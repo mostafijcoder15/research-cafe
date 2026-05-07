@@ -716,6 +716,22 @@ body{
     top: 2px;
     position: relative;
 }
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+.btn-outline:hover {
+    background: var(--primary-soft);
+}
+.btn-outline i {
+    font-size: 12px;
+    top: 2px;
+    position: relative;
+	margin-right: 4px;
+}
 .btn-box{
 	margin-top: 1.25rem;
     gap: .5rem;
