@@ -613,29 +613,36 @@
                     <span class="type-chip course"><i class="fi fi-rr-book-alt"></i>Course</span>
                 </div>
                 <!-- NEXT-UP ALERT -->
+                @php
+                    $eventStartDate = null;
+                @endphp
                 @if($nextBooking)
                     @php
                         $tz = 'UTC';
                         $now = \Carbon\Carbon::now($tz);  
                         $startDateTime = \Carbon\Carbon::parse($nextBooking->start_date, $tz);
+                        $eventStartDate =  $startDateTime;
                         $endDateTime = \Carbon\Carbon::parse($nextBooking->end_date, $tz);  
                         $isEnded = $now->greaterThan($endDateTime);
 
                         $isOnline = $nextBooking->session_format == 'online';
-                        $isInPerson = $nextBooking->session_format == 'in_person';
+                        $isInPerson = $nextBooking->session_format == 'in_person'; 
 
-                        // $isFree = $nextBooking->admission_type === 'free';
-                        // $amount = $nextBooking->admission_amount;
-                        // $formattedAmount = fmod($amount, 1) == 0 
-                        //     ? number_format($amount, 0) 
-                        //     : number_format($amount, 2);
+                        $showMeetingLink = false; 
+                        // show link before 2 hours
+                        //$showMeetingLink = $now;
 
-                        // $regDeadline  = \Carbon\Carbon::parse($nextBooking->registration_deadline, 'UTC');
+                        $showMeetingLink = $now->between(
+                            $startDateTime->copy()->subHours(2),
+                            $endDateTime
+                        );
+                       
                     @endphp
+                    
                     <div class="next-alert">
                         <div class="next-top">
                             <span><span class="live-dot"></span> Your next booking starts soon — access details are now live</span>
-                            <div class="countdown">Starts in: <span class="cd-unit" id="cdH">01</span>h <span class="cd-unit" id="cdM">47</span>m <span class="cd-unit" id="cdS">22</span>s</div>
+                            <div class="countdown">Starts in: <span class="cd-unit" id="cdD">00</span>d <span class="cd-unit" id="cdH">00</span>h <span class="cd-unit" id="cdM">00</span>m <span class="cd-unit" id="cdS">00</span>s</div>
                         </div>
                         <div class="next-body">
                             <div class="fmt-icon fmt-icon--online"> 
@@ -682,18 +689,39 @@
                                     @endif
                                     <div class="item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>RC-2026-0301-A</strong></div>
                                 </div>
-                                <div class="link-reveal">
-                                    <i class="fi fi-rr-video-camera"></i>
-                                    <div>
-                                    <div class="lr-label">Meeting Link — Now Active</div>
-                                    <a class="lr-url" href="#">https://meet.google.com/rc-qual-2026</a>
+                                @if($isOnline)
+                                    @if($showMeetingLink && $nextBooking->venue_session_link)
+                                        <div class="link-reveal">
+                                            <i class="fi fi-rr-video-camera"></i>
+                                            <div>
+                                            <div class="lr-label">Meeting Link — Now Active</div>
+                                            <a class="lr-url" href="{{ $nextBooking->venue_session_link }}"  target="_blank">{{ $nextBooking->venue_session_link }}</a>
+                                            </div>
+                                            <button type="button" class="btn-rc-light-sm" onclick="copyMeetingLink(this)" data-link="{{ $nextBooking->venue_session_link }}">Copy Link</button>
+                                        </div>
+                                    @else
+                                        <div class="link-reveal locked"> 
+                                            <div class="label"><i class="fi fi-rr-link-alt"></i> Meeting link will appear here 2 hours before the event</div>
+                                        </div>
+                                    @endif
+                                @else
+                                   <div class="link-reveal">
+                                        <i class="fi fi-rr-marker"></i> 
+                                        <div class="lr-label">
+                                            {{ $nextBooking->venue_name ?? '' }}
+                                            @if($nextBooking->venue_address) 
+                                                ,{{ $nextBooking->venue_address ?? '' }}
+                                            @endif
+                                            @if($nextBooking->venue_city) 
+                                                ,{{ $nextBooking->venue_city ?? '' }}
+                                             @endif 
+                                        </div> 
                                     </div>
-                                    <button class="btn-rc-light-sm">Copy Link</button>
-                                </div>
+                                @endif
                             </div>
                             <div class="next-actions">
                                 {{-- <button class="btn-rc btn-rc-primary"><i class="fi fi-rr-video-camera"></i>Join Now</button> --}}
-                                <button class="btn-rc-light">Confirmation</button>
+                                <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ $create_type[$nextBooking->create_type] ?? '' }} - RESERVE A SEAT">Confirmation</button> 
                             </div>
                         </div>
                     </div>
@@ -769,7 +797,7 @@
                                             <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£85.00 Paid</div>
                                             <div class="light-text mt-0">Admission fee</div>
                                         </div>
-                                        <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button>
+                                        {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
                                         <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
                                     </div>
                                 </div>
@@ -1197,18 +1225,88 @@
         }
     }, 5000);
 // Countdown
-function tick() {
-  let h = parseInt(document.getElementById('cdH').textContent);
-  let m = parseInt(document.getElementById('cdM').textContent);
-  let s = parseInt(document.getElementById('cdS').textContent);
-  s--; if (s < 0) { s = 59; m--; }
-  if (m < 0) { m = 59; h--; }
-  if (h < 0) { h = 0; m = 0; s = 0; }
-  document.getElementById('cdH').textContent = String(h).padStart(2,'0');
-  document.getElementById('cdM').textContent = String(m).padStart(2,'0');
-  document.getElementById('cdS').textContent = String(s).padStart(2,'0');
+
+ //Copy Link
+function copyMeetingLink(button) {
+
+    let link = button.getAttribute('data-link');
+
+    // Fallback copy method
+    let tempInput = document.createElement('input');
+    tempInput.value = link;
+
+    document.body.appendChild(tempInput);
+
+    tempInput.select();
+    tempInput.setSelectionRange(0, 99999);
+
+    document.execCommand('copy');
+
+    document.body.removeChild(tempInput);
+
+    // Button text change
+    let oldText = button.innerText;
+
+    button.innerText = 'Copied!';
+
+    pop_up_msg('Copied!');
+
+    setTimeout(() => {
+        button.innerText = oldText;
+    }, 2000);
 }
-setInterval(tick, 1000);
+
+const eventStartStr = "{{ \Carbon\Carbon::parse($eventStartDate, 'UTC')->toIso8601String() }}";
+
+const startTime = eventStartStr ? new Date(eventStartStr).getTime() : null; 
+
+function updateCountdown() {
+
+    if (!startTime) return;
+
+    const now = new Date().getTime();
+    
+    let distance = startTime - now;
+    
+
+    // When countdown finished
+    if (distance <= 0) {
+
+        document.getElementById("cdD").innerText = '00';
+        document.getElementById("cdH").innerText = '00';
+        document.getElementById("cdM").innerText = '00';
+        document.getElementById("cdS").innerText = '00';
+
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((distance / (1000 * 60)) % 60);
+    const secs = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("cdD").innerText = String(days).padStart(2, '0');
+    document.getElementById("cdH").innerText = String(hours).padStart(2, '0');
+    document.getElementById("cdM").innerText = String(mins).padStart(2, '0');
+    document.getElementById("cdS").innerText = String(secs).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+ 
+// function tick() {
+//   let h = parseInt(document.getElementById('cdH').textContent);
+//   let m = parseInt(document.getElementById('cdM').textContent);
+//   let s = parseInt(document.getElementById('cdS').textContent);
+//   s--; if (s < 0) { s = 59; m--; }
+//   if (m < 0) { m = 59; h--; }
+//   if (h < 0) { h = 0; m = 0; s = 0; }
+//   document.getElementById('cdH').textContent = String(h).padStart(2,'0');
+//   document.getElementById('cdM').textContent = String(m).padStart(2,'0');
+//   document.getElementById('cdS').textContent = String(s).padStart(2,'0');
+// }
+// setInterval(tick, 1000);
 
 // Tabs
 document.querySelectorAll('.tab').forEach(tab => {
