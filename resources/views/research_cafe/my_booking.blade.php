@@ -563,6 +563,11 @@
         <div class="row">
             <div class="col-md-12">
 				<!-- ── Hero Banner ── -->
+                @if(session('success'))
+                    <div class="alert alert-success" id="success-alert" >
+                        {{ session('success') }}
+                    </div>
+                @endif
                 <div class="hero mb-4">
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
@@ -579,19 +584,19 @@
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">4</div>
+                                        <div class="stat-value">{{ $upcomingBooking ?? 0}}</div>
                                         <div class="stat-label">Upcoming</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">7</div>
+                                        <div class="stat-value">0</div>
                                         <div class="stat-label">Attended</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">11</div>
+                                        <div class="stat-value">{{ $totalBookings ?? 0}}</div>
                                         <div class="stat-label">Total<br>Bookings</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">£330</div>
+                                        <div class="stat-value stat-value-warn">{{ $formattedPaid ?? 0}}</div>
                                         <div class="stat-label">Total Paid</div>
                                     </div>
                                 </div>
@@ -608,39 +613,91 @@
                     <span class="type-chip course"><i class="fi fi-rr-book-alt"></i>Course</span>
                 </div>
                 <!-- NEXT-UP ALERT -->
-                <div class="next-alert">
-                    <div class="next-top">
-                        <span><span class="live-dot"></span> Your next booking starts soon — access details are now live</span>
-                        <div class="countdown">Starts in: <span class="cd-unit" id="cdH">01</span>h <span class="cd-unit" id="cdM">47</span>m <span class="cd-unit" id="cdS">22</span>s</div>
-                    </div>
-                    <div class="next-body">
-                        <div class="fmt-icon fmt-icon--online">
-                            <i class="fi fi-rr-computer"></i>
-                            <small>Online</small>
+                @if($nextBooking)
+                    @php
+                        $tz = 'UTC';
+                        $now = \Carbon\Carbon::now($tz);  
+                        $startDateTime = \Carbon\Carbon::parse($nextBooking->start_date, $tz);
+                        $endDateTime = \Carbon\Carbon::parse($nextBooking->end_date, $tz);  
+                        $isEnded = $now->greaterThan($endDateTime);
+
+                        $isOnline = $nextBooking->session_format == 'online';
+                        $isInPerson = $nextBooking->session_format == 'in_person';
+
+                        // $isFree = $nextBooking->admission_type === 'free';
+                        // $amount = $nextBooking->admission_amount;
+                        // $formattedAmount = fmod($amount, 1) == 0 
+                        //     ? number_format($amount, 0) 
+                        //     : number_format($amount, 2);
+
+                        // $regDeadline  = \Carbon\Carbon::parse($nextBooking->registration_deadline, 'UTC');
+                    @endphp
+                    <div class="next-alert">
+                        <div class="next-top">
+                            <span><span class="live-dot"></span> Your next booking starts soon — access details are now live</span>
+                            <div class="countdown">Starts in: <span class="cd-unit" id="cdH">01</span>h <span class="cd-unit" id="cdM">47</span>m <span class="cd-unit" id="cdS">22</span>s</div>
                         </div>
-                        <div class="next-info">
-                            <div class="bold-line">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis <span class="gen-badge course ms-2">COURSE</span></div>
-                            <div class="icon-text mb-2">
-                                <div class="item"><i class="fi fi-rr-calendar"></i><strong>Sunday, 1 March 2026</strong></div>
-                                <div class="item"><i class="fi fi-rr-clock"></i><strong>14:00 – 17:00 GMT</strong></div>
-                                <div class="item"><i class="fi fi-rr-user"></i>Prof. Amara Nwosu</div>
-                                <div class="item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>RC-2026-0301-A</strong></div>
+                        <div class="next-body">
+                            <div class="fmt-icon fmt-icon--online"> 
+                                @if($isOnline)
+                                    <i class="fi fi-rr-computer"></i>
+                                @elseif($isInPerson)
+                                    <i class="fi fi-rr-marker"></i>
+                                @endif
+                                <small>{{ $isOnline ? 'Online' : 'In Person' }}</small>
                             </div>
-                            <div class="link-reveal">
-                                <i class="fi fi-rr-video-camera"></i>
-                                <div>
-                                <div class="lr-label">Meeting Link — Now Active</div>
-                                <a class="lr-url" href="#">https://meet.google.com/rc-qual-2026</a>
+                            <div class="next-info">
+                                <div class="bold-line">{{ $nextBooking->title }} 
+                                    <span class="gen-badge course ms-2">
+                                        @php
+                                            $create_type = [
+                                              'event' => 'EVENT',
+                                              'workshop' => 'WORKSHOP',
+                                              'course' => 'COURSE',
+                                            ];
+                                        @endphp
+                                         {{ $create_type[$nextBooking->create_type] ?? '' }}
+                                    </span>
                                 </div>
-                                <button class="btn-rc-light-sm">Copy Link</button>
+                                <div class="icon-text mb-2">
+                                    
+                                    <div class="item"><i class="fi fi-rr-calendar"></i>
+                                        <strong>{{ $startDateTime->format('l') }}, {{ $startDateTime->format('d M Y') }}</strong>
+                                    </div>
+                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>{{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</strong></div>
+                                    @php
+                                        $hostName = null;
+                                        $hostType = null;
+
+                                        if ($nextBooking->host_type === 'member' && !empty($nextBooking->host_member_id)) {
+                                            $hostName = trim(($nextBooking->hostMember->first_name ?? '') . ' ' . ($nextBooking->hostMember->last_name ?? ''));
+                                            $hostType = 'Member';
+                                        } elseif ($nextBooking->host_type === 'company' && !empty($nextBooking->host_company_id)) {
+                                            $hostName = $nextBooking->hostCompany->name ?? '';
+                                            $hostType = 'Organisation';
+                                        }
+                                    @endphp
+                                    @if($hostName)
+                                    <div class="item"><i class="fi fi-rr-user"></i>{{ $hostName }}</div>
+                                    @endif
+                                    <div class="item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>RC-2026-0301-A</strong></div>
+                                </div>
+                                <div class="link-reveal">
+                                    <i class="fi fi-rr-video-camera"></i>
+                                    <div>
+                                    <div class="lr-label">Meeting Link — Now Active</div>
+                                    <a class="lr-url" href="#">https://meet.google.com/rc-qual-2026</a>
+                                    </div>
+                                    <button class="btn-rc-light-sm">Copy Link</button>
+                                </div>
+                            </div>
+                            <div class="next-actions">
+                                {{-- <button class="btn-rc btn-rc-primary"><i class="fi fi-rr-video-camera"></i>Join Now</button> --}}
+                                <button class="btn-rc-light">Confirmation</button>
                             </div>
                         </div>
-                        <div class="next-actions">
-                            <button class="btn-rc btn-rc-primary"><i class="fi fi-rr-video-camera"></i>Join Now</button>
-                            <button class="btn-rc-light">Confirmation</button>
-                        </div>
                     </div>
-                </div>
+                @endif
                 <!-- MAIN LAYOUT -->
                 <div class="row g-4 align-items-start">
                     <!-- Main column -->
@@ -648,9 +705,9 @@
                         <!-- Controls -->
                         <div class="controls-row">
                             <div class="tabs">
-                                <button class="tab active">All Bookings <span class="cnt">11</span></button>
-                                <button class="tab">Upcoming <span class="cnt">4</span></button>
-                                <button class="tab">Past <span class="cnt">7</span></button>
+                                <button class="tab active">All Bookings <span class="cnt">{{ $totalBookings ?? 0}}</span></button>
+                                <button class="tab">Upcoming <span class="cnt">{{ $upcomingBooking ?? 0}}</span></button>
+                                <button class="tab">Past <span class="cnt">{{ $pastBooking ?? 0}}</span></button>
                             </div>
                             <div class="filter-row toolbar">
                                 <select class="filter-select">
@@ -931,19 +988,19 @@
                                 <div class="row g-1">
                                     <div class="col-4">
                                         <div class="ts-item ts-item-course">
-                                            <div class="ts-n">4</div>
+                                            <div class="ts-n">{{ $totalCourseBooking }}</div>
                                             <div class="ts-l">Courses</div>
                                         </div>
                                     </div>
                                     <div class="col-4">
                                         <div class="ts-item ts-item-workshop">
-                                            <div class="ts-n">3</div>
+                                            <div class="ts-n">{{ $totalWorkshopBooking }}</div>
                                             <div class="ts-l">Workshops</div>
                                         </div>
                                     </div>
                                     <div class="col-4">
                                         <div class="ts-item ts-item-event">
-                                            <div class="ts-n">4</div>
+                                            <div class="ts-n"> {{ $totalEventBooking }}</div>
                                             <div class="ts-l">Events</div>
                                         </div>
                                     </div>
@@ -954,7 +1011,7 @@
                         <div class="rc-card mb-4">
                             <div class="sec-label">
                                 Booking Calendar
-                                <a href="#" class="act-link">Full view →</a>
+                                {{-- <a href="#" class="act-link">Full view →</a> --}}
                             </div>
                             <div class="mini-cal">
                                 <div class="cal-nav">
@@ -962,6 +1019,7 @@
                                     <h4>March 2026</h4>
                                     <button><i class="fi fi-rr-angle-small-right"></i></button>
                                 </div>
+                                 
                                 <div class="cal-grid">
                                     <div class="cal-dn">M</div>
                                     <div class="cal-dn">T</div>
@@ -1011,7 +1069,7 @@
                             </div>
                         </div>
                         <!-- Booking References -->
-                        <div class="rc-card mb-4">
+                        {{-- <div class="rc-card mb-4">
                             <div class="sec-label">
                                 Booking References
                                 <a href="#" class="act-link">All →</a>
@@ -1078,9 +1136,9 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         <!-- Payment Summary -->
-                        <div class="rc-card">
+                        {{-- <div class="rc-card">
                             <div class="sec-label">
                                 Payment Summary
                                 <a href="#" class="act-link">Receipts →</a>
@@ -1112,7 +1170,7 @@
                                 </div>
                                 <div class="pay-total"><span>Total Paid</span><span>£385.00</span></div>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                     <!-- /sidebar -->
                 </div>
@@ -1127,6 +1185,17 @@
 @push('js')
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
+    setTimeout(function() {
+        let alertBox = document.getElementById('success-alert');
+        if (alertBox) {
+            alertBox.style.transition = "opacity 0.5s ease";
+            alertBox.style.opacity = 0;
+
+            setTimeout(() => {
+                alertBox.remove();
+            }, 500);
+        }
+    }, 5000);
 // Countdown
 function tick() {
   let h = parseInt(document.getElementById('cdH').textContent);

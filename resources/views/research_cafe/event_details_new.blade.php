@@ -623,14 +623,6 @@
                                         $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
                                         $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, $tz);  
                                         $isEnded = $now->greaterThan($endDateTime); 
-
-                                        $timeZone = [
-                                            'UTC' =>'UTC',
-                                            'America/New_York' =>'EST',
-                                            'America/Los_Angeles' =>'PST',
-                                            'Asia/Kolkata' =>'IST',
-                                            'Europe/Paris' =>'CET', 
-                                        ];
                                     @endphp  
                                     
                                     <div class="hero-stat-val">
@@ -638,7 +630,7 @@
                                         -
                                         {{ $endDateTime->format('g:i A') }} 
 
-                                        {{ $timeZone[$eventDetails->time_zone] }}
+                                        {{ $eventDetails->time_zone }}
                                     </div>
                                 </div>
                             </div>
@@ -955,7 +947,9 @@
                                     @php
                                         $capacity = (int) ($eventDetails->capacity ?? 0); 
                                         $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);  
-                                        $filledPercent = ($totalRegMembers / $capacity) * 100;  
+                                        $filledPercent = $capacity > 0 ? ($totalRegMembers / $capacity) * 100 : 0;
+                                        $remaining = max($capacity - $totalRegMembers, 0);  
+                                        $isFull = $remaining === 0;
                                     @endphp
                                     <div class="cap-row">
                                         <span class="cap-label">Seats filled</span>
@@ -965,11 +959,13 @@
                                         <div class="cap-fill" style="width: {{ min(100, $filledPercent) }}%;" ></div>
                                     </div>
                                     @if(!$isFree && !empty($amount))
-                                        <button class="reg-btn">
-                                            <i class="fi fi-rr-check-circle"></i>
-                                            Register Now — {{ $eventDetails->admission_currency}} 
-                                            {{ $formattedAmount }}
-                                        </button>
+                                        <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
+                                            <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                                <i class="fi fi-rr-check-circle"></i>
+                                                Register Now — {{ $eventDetails->admission_currency}} 
+                                                {{ $formattedAmount }}
+                                            </button>
+                                        </a>
                                         <div class="reg-note">You can cancel your registration any time before the event.</div>
                                     @endif
                                 </div>
@@ -993,7 +989,7 @@
                                     <div class="info-key">Time</div>
                                     <div class="info-val">{{ $startDateTime->format('g:i A') }} 
                                         -
-                                        {{ $endDateTime->format('g:i A') }}  {{ $timeZone[$eventDetails->time_zone] }}</div>
+                                        {{ $endDateTime->format('g:i A') }}  {{ $eventDetails->time_zone }}</div>
                                 </div>
                                 </div>
                                 <div class="info-row">
