@@ -731,63 +731,76 @@
                                     </div>
                                     <div class="box_body"> 
                                         <div class="card border-0 shadow-sm rounded-3 p-4"> 
+                                            <style>
+                                                .reserve_a_seat .box_body .user-box {
+                                                    display: flex;
+                                                    align-items: center;
+                                                    gap: 11px;
+                                                    transition: background 0.15s;
+                                                    padding-bottom: 1rem;
+                                                    margin-bottom: 1rem;
+                                                    border-bottom: 1px solid var(--border);
+                                                }
+                                                .reserve_a_seat .box_body .user-box .avatar-box {
+                                                    width: 44px;
+                                                    height: 44px;
+                                                    border-radius: 6px;
+                                                    background: var(--primary-soft);
+                                                    border: 1.5px solid rgba(91, 91, 214, 0.2);
+                                                    display: flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    font-size: 15px;
+                                                    font-weight: 800;
+                                                    color: var(--primary);
+                                                    flex-shrink: 0;
+                                                    letter-spacing: -0.5px;
+                                                    margin-top: -1rem;
+                                                }
+                                                .reserve_a_seat .box_body .user-box .flex-info {
+                                                    flex: 1;
+                                                    min-width: 0;
+                                                }
+                                            </style>
                                             <!-- User Info -->
-                                            <div class="mb-4">
-                                                <div class="d-flex justify-content-between align-items-center">
-
-                                                    <!-- LEFT: Avatar + Name -->
-                                                    <div class="d-flex align-items-center gap-3">
-                                                        
-                                                        <!-- Avatar -->
-                                                        <div class="rounded-circle text-white d-flex align-items-center justify-content-center"
-                                                            style="width:50px;height:50px;font-weight:600; background-color: #50519e">
-                                                            {{ strtoupper(substr($cafeUser->first_name,0,1)) }} 
-                                                            {{ strtoupper(substr($cafeUser->last_name,0,1)) }}
-                                                        </div>
-
-                                                        <!-- Name + Email -->
-                                                        <div>
-                                                            <div class="fw-semibold fs-5">
-                                                                {{ $cafeUser->first_name }} {{ $cafeUser->last_name }}
-                                                            </div>
-                                                            <div class="text-muted small">
-                                                                {{ $cafeUser->email }}
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="user-box">
+                                                        <div class="avatar-box">{{ strtoupper(substr($cafeUser->first_name,0,1)) }} {{ strtoupper(substr($cafeUser->last_name,0,1)) }}</div>
+                                                        <div class="flex-info">
+                                                            <div class="bold-line mb-0">{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</div>
+                                                            <div class="light-text mt-0">{{ $cafeUser->email }}</div>
+                                                            <div class="icon-text">
+                                                                <div class="item">
+                                                                    <i class="fi fi-rr-marker"></i>
+                                                                    Present Location : 
+                                                                    <strong>{{ $cafeUser->presentLocation->name ?? 'N/A' }}</strong>
+                                                                </div>
+                                                                @php
+                                                                    $academicLevel = [
+                                                                        '00' => 'Below Undergraduate',
+                                                                        '01' => 'Undergraduate',
+                                                                        '02' => 'PostGraduate',
+                                                                        '03' => 'PhD Student',
+                                                                        '04' => 'PhD Candidate',
+                                                                        '05' => 'Post PhD or Higher',
+                                                                        '06' => 'Degree',
+                                                                        '07' => 'Bachelor',
+                                                                        '08' => 'Masters',
+                                                                        '09' => 'MPhil',
+                                                                        '10' => 'Post Doctoral',
+                                                                    ];
+                                                                @endphp
+                                                                <div class="item">
+                                                                    <i class="fi fi-rr-graduation-cap"></i>
+                                                                    Academic Level : 
+                                                                    <strong>{{ $academicLevel[$cafeUser->height_academic_level] ?? ''}}</strong>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-
-                                                    <!-- RIGHT: Country + Academic -->
-                                                    <div class="text-end">
-                                                        <div class="fw-medium d-flex align-items-center justify-content-end gap-1">
-                                                            <i class="fi fi-rr-globe"></i>
-                                                            {{ $cafeUser->presentLocation->name ?? 'N/A' }}
-                                                        </div>
-
-                                                        @php
-                                                            $academicLevel = [
-                                                                '00' => 'Below Undergraduate',
-                                                                '01' => 'Undergraduate',
-                                                                '02' => 'PostGraduate',
-                                                                '03' => 'PhD Student',
-                                                                '04' => 'PhD Candidate',
-                                                                '05' => 'Post PhD or Higher',
-                                                                '06' => 'Degree',
-                                                                '07' => 'Bachelor',
-                                                                '08' => 'Masters',
-                                                                '09' => 'MPhil',
-                                                                '10' => 'Post Doctoral',
-                                                            ];
-                                                        @endphp
-
-                                                        <div class="text-muted small d-flex align-items-center justify-content-end gap-1 mt-1">
-                                                            <i class="fi fi-rr-graduation-cap"></i>
-                                                            {{ $academicLevel[$cafeUser->height_academic_level] }}
-                                                        </div>
-                                                    </div> 
                                                 </div>
-                                            </div> 
-
-                                            <hr class="my-4"> 
+                                            </div>
                                             <!-- Form Fields -->
                                             <div class="row g-3">
                                                 <div class="col-md-12 form-group">
