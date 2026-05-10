@@ -10,6 +10,12 @@
         display: block;
         margin-top: -.15rem;
     }
+    .main_title{
+        color: #50519e;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-bottom: 1rem;
+    }
 
     .reserve_a_seat .form-steps {
         display: flex;
@@ -227,7 +233,7 @@
         transform: rotate(45deg) scale(1);
     }
 
-    .reserve_a_seat .confirm_btn {
+    .reserve_a_seat .confirm_btn, .reserve_a_seat .back_btn {
         font-size: .95rem;
         padding: 1rem;
         width: 100%;
@@ -253,6 +259,7 @@
         text-transform: uppercase;
         color: #e3e0e0;
         border-radius: 1.25rem;
+        margin-bottom: .75rem;
     }
     .reserve_a_seat .right_box .event_box .featured_bdg .dot {
         background: #2eca8b;
@@ -682,6 +689,29 @@
         background: #fff;
         border-color: #dcdaf1;
     } */
+
+    .user-info-item{
+        display: flex;
+        gap: .5rem;
+    }
+    .user-info-item .left {
+        width: 2rem;
+    }
+    .user-info-item .left .fi {
+        background: var(--primary-soft);
+        font-size: 14px;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: .375rem;
+        text-align: center;
+        line-height: 30px;
+        color: var(--primary);
+        display: block;
+        margin-top: 0.45rem;
+    }
+    .user-info-item .right {
+        width: calc(100% - 2rem);
+    }
 </style>
 @endpush
 @section('content')
@@ -689,11 +719,21 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
-                <h6 class="page_title">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('/event/details/'. $featuredEvent->id) }}">Details</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Reserve Seat</li>
+                    </ul>
+                </nav>
+
+                <h6 class="page_title mb-2">
                     <i class="fi fi-rr-reservation-table"></i>
                     Reserve Your Seat
-                    <span class="sub_line">Complete the form below to secure your place at the masterclass.</span>
+                    {{-- <span class="sub_line">Complete the form below to secure your place at the masterclass.</span> --}}
                 </h6>
+
+                <div class="main_title">{{ $featuredEvent->title }}</div>
 
                 <div class="reserve_a_seat">
                     <div class="row">
@@ -729,84 +769,78 @@
                                             <span class="light_text">We'll use this to send your confirmation and joining link</span>
                                         </div>
                                     </div>
-                                    <div class="box_body"> 
-                                        <div class="card border-0 shadow-sm rounded-3 p-4"> 
-                                            <style>
-                                                .reserve_a_seat .box_body .user-box {
-                                                    display: flex;
-                                                    align-items: center;
-                                                    gap: 11px;
-                                                    transition: background 0.15s;
-                                                    padding-bottom: 1rem;
-                                                    margin-bottom: 1rem;
-                                                    border-bottom: 1px solid var(--border);
-                                                }
-                                                .reserve_a_seat .box_body .user-box .avatar-box {
-                                                    width: 44px;
-                                                    height: 44px;
-                                                    border-radius: 6px;
-                                                    background: var(--primary-soft);
-                                                    border: 1.5px solid rgba(91, 91, 214, 0.2);
-                                                    display: flex;
-                                                    align-items: center;
-                                                    justify-content: center;
-                                                    font-size: 15px;
-                                                    font-weight: 800;
-                                                    color: var(--primary);
-                                                    flex-shrink: 0;
-                                                    letter-spacing: -0.5px;
-                                                    margin-top: -1rem;
-                                                }
-                                                .reserve_a_seat .box_body .user-box .flex-info {
-                                                    flex: 1;
-                                                    min-width: 0;
-                                                }
-                                            </style>
-                                            <!-- User Info -->
-                                            <div class="row">
-                                                <div class="col-md-12">
-                                                    <div class="user-box">
-                                                        <div class="avatar-box">{{ strtoupper(substr($cafeUser->first_name,0,1)) }} {{ strtoupper(substr($cafeUser->last_name,0,1)) }}</div>
-                                                        <div class="flex-info">
-                                                            <div class="bold-line mb-0">{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</div>
-                                                            <div class="light-text mt-0">{{ $cafeUser->email }}</div>
-                                                            <div class="icon-text">
-                                                                <div class="item">
-                                                                    <i class="fi fi-rr-marker"></i>
-                                                                    Present Location : 
-                                                                    <strong>{{ $cafeUser->presentLocation->name ?? 'N/A' }}</strong>
-                                                                </div>
-                                                                @php
-                                                                    $academicLevel = [
-                                                                        '00' => 'Below Undergraduate',
-                                                                        '01' => 'Undergraduate',
-                                                                        '02' => 'PostGraduate',
-                                                                        '03' => 'PhD Student',
-                                                                        '04' => 'PhD Candidate',
-                                                                        '05' => 'Post PhD or Higher',
-                                                                        '06' => 'Degree',
-                                                                        '07' => 'Bachelor',
-                                                                        '08' => 'Masters',
-                                                                        '09' => 'MPhil',
-                                                                        '10' => 'Post Doctoral',
-                                                                    ];
-                                                                @endphp
-                                                                <div class="item">
-                                                                    <i class="fi fi-rr-graduation-cap"></i>
-                                                                    Academic Level : 
-                                                                    <strong>{{ $academicLevel[$cafeUser->height_academic_level] ?? ''}}</strong>
-                                                                </div>
+                                    <div class="box_body">
+                                        <!-- User Info -->
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="user-info-item">
+                                                            <div class="left">
+                                                                <i class="fi fi-rr-user"></i>
+                                                            </div>
+                                                            <div class="right">
+                                                                <div class="light-text">Full Name</div>
+                                                                <div class="bold-line-sm">{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="user-info-item">
+                                                            <div class="left">
+                                                                <i class="fi fi-rr-envelope"></i>
+                                                            </div>
+                                                            <div class="right">
+                                                                <div class="light-text">Email</div>
+                                                                <div class="bold-line-sm">{{ $cafeUser->email }}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 mb-4">
+                                                        <div class="user-info-item">
+                                                            <div class="left">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                            </div>
+                                                            <div class="right">
+                                                                <div class="light-text">Present Location</div>
+                                                                <div class="bold-line-sm">{{ $cafeUser->presentLocation->name ?? 'N/A' }}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @php
+                                                        $academicLevel = [
+                                                            '00' => 'Below Undergraduate',
+                                                            '01' => 'Undergraduate',
+                                                            '02' => 'PostGraduate',
+                                                            '03' => 'PhD Student',
+                                                            '04' => 'PhD Candidate',
+                                                            '05' => 'Post PhD or Higher',
+                                                            '06' => 'Degree',
+                                                            '07' => 'Bachelor',
+                                                            '08' => 'Masters',
+                                                            '09' => 'MPhil',
+                                                            '10' => 'Post Doctoral',
+                                                        ];
+                                                    @endphp
+                                                    <div class="col-md-6 mb-4">
+                                                        <div class="user-info-item">
+                                                            <div class="left">
+                                                                <i class="fi fi-rr-badge"></i>
+                                                            </div>
+                                                            <div class="right">
+                                                                <div class="light-text">Academic Level</div>
+                                                                <div class="bold-line-sm">{{ $academicLevel[$cafeUser->height_academic_level] ?? ''}}</div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- Form Fields -->
-                                            <div class="row g-3">
-                                                <div class="col-md-12 form-group">
-                                                    <label for="phone" class="form-label">Phone Number<span class="text-danger">*</span></label>
-                                                    <input type="text" name="phone" class="form-control" placeholder="Phone Number" required="">
-                                                </div> 
+                                        </div>
+                                        <!-- Form Fields -->
+                                        <div class="row g-3">
+                                            <div class="col-md-12 form-group">
+                                                <label for="phone" class="form-label">Phone Number<span class="text-danger">*</span></label>
+                                                <input type="text" name="phone" class="form-control" placeholder="Phone Number" required="">
                                             </div> 
                                         </div>
                                     </div>
@@ -1031,11 +1065,18 @@
                                         </label>
                                     </div>
                                 </div>
-                                @if($featuredEvent->admission_type === 'paid')
-                                    <button id='pay-btn' type="button" onclick="createToken()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currency}} {{ $amount}} </span></button>
-                                @else
-                                    <button id="fee_booking_btn" type="button" onclick="createFreeBooking()" class="btn gen_btn confirm_btn mt-4">Confirm</button>
-                                @endif
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <a href="{{ url('/event/details/'. $featuredEvent->id) }}" type="button" class="btn gen_btn_cl back_btn mt-4">Cancel</a>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @if($featuredEvent->admission_type === 'paid')
+                                            <button id='pay-btn' type="button" onclick="createToken()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currency}} {{ $amount}} </span></button>
+                                        @else
+                                            <button id="fee_booking_btn" type="button" onclick="createFreeBooking()" class="btn gen_btn confirm_btn mt-4">Confirm</button>
+                                        @endif
+                                    </div>
+                                </div>
                             </form>
                         </div>
 
@@ -1053,7 +1094,7 @@
                                         @endphp
                                         {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }} 
                                     </span>
-                                    <div class="title">{{ $featuredEvent->title }}</div>
+                                    {{-- <div class="title">{{ $featuredEvent->title }}</div> --}}
                                     <div class="item">
                                         <i class="fi fi-rr-calendar"></i>
                                         @php
@@ -1230,8 +1271,8 @@
 <div class="rc-toast-wrap" id="rcToastWrap"></div>
 @endsection
 
-<script src="https://js.stripe.com/v3/"></script>
 @push('js')
+<script src="https://js.stripe.com/v3/"></script>
 
 <script>
 
