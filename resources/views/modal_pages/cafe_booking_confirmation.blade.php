@@ -66,7 +66,7 @@
             <div class="conf-status-bar">
                 <div class="conf-status-dot"></div>
                 <div>
-                    <div class="conf-status-text" id="confStatus">✓ Confirmed &amp; Paid</div>
+                    <div class="conf-status-text" id="confStatus">✓ Reserved &amp; Paid</div>
                     <div class="conf-status-sub" id="confStatusSub">Your place is secured. A confirmation was sent to your registered email.</div>
                 </div>
             </div>
@@ -77,49 +77,83 @@
                 </div>
                 <button class="btn-rc-light-sm">Copy</button>
             </div>
+            @php
+                $tz = 'UTC';
+                $now = \Carbon\Carbon::now($tz);  
+                $startDateTime = \Carbon\Carbon::parse($bookingConfirmation->start_date, $tz); 
+                $endDateTime = \Carbon\Carbon::parse($bookingConfirmation->end_date, $tz);  
+                $isEnded = $now->greaterThan($endDateTime);
+
+                $isOnline = $bookingConfirmation->session_format == 'online';
+                $isInPerson = $bookingConfirmation->session_format == 'in_person';  
+                
+            @endphp
             <div class="row g-2 mb-3">
                 <div class="col-12">
                     <div class="gray-box">
                         <div class="text-label">Session</div>
-                        <div class="text-value" id="confSession">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
+                        <div class="text-value" id="confSession">{{ $bookingConfirmation->title }}</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="gray-box">
                         <div class="text-label">Date</div>
-                        <div class="text-value" id="confDate">Sunday, 8 March 2026</div>
+                        <div class="text-value" id="confDate">{{ $startDateTime->format('l') }}, {{ $startDateTime->format('d M Y') }}</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="gray-box">
                         <div class="text-label">Time</div>
-                        <div class="text-value" id="confTime">10:00 – 13:30 GMT</div>
+                        <div class="text-value" id="confTime">{{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="gray-box">
                         <div class="text-label">Format</div>
-                        <div class="text-value" id="confFormat">In-Person</div>
+                        <div class="text-value" id="confFormat">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                     </div>
                 </div>
+                {{-- @php
+                    $amount = \DB::table('seat_reservations')
+                        ->select('paid_amount','currency')
+                        ->where('event_id', $bookingConfirmation->id)
+                        ->first();
+                    $formattedAmount = fmod($amount->paid_amount, 1) == 0 
+                        ? number_format($amount->paid_amount, 0) 
+                        : number_format($amount->paid_amount, 2);
+                @endphp --}}
                 <div class="col-6">
                     <div class="gray-box">
                         <div class="text-label">Amount Paid</div>
-                        <div class="text-value" id="confAmount">£65.00</div>
+                        <div class="text-value" id="confAmount">Free</div>
                     </div>
                 </div>
-                <div class="col-12">
-                    <div class="gray-box">
-                        <div class="text-label">Instructor / Host</div>
-                        <div class="text-value" id="confHost">Dr. Leon Marchetti · Centre for Academic Communication</div>
+                @php
+                    $hostName = null;
+                    $hostType = null;
+
+                    if ($bookingConfirmation->host_type === 'member' && !empty($bookingConfirmation->host_member_id)) {
+                        $hostName = trim(($bookingConfirmation->hostMember->first_name ?? '') . ' ' . ($bookingConfirmation->hostMember->last_name ?? ''));
+                        $hostType = 'Member';
+                    } elseif ($bookingConfirmation->host_type === 'company' && !empty($bookingConfirmation->host_company_id)) {
+                        $hostName = $bookingConfirmation->hostCompany->name ?? '';
+                        $hostType = 'Organisation';
+                    }
+                @endphp
+                @if($hostName)
+                    <div class="col-12">
+                        <div class="gray-box">
+                            <div class="text-label">Host</div>
+                            <div class="text-value" id="confHost">{{ $hostName }} . {{ $hostType }}</div>
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </div>
 </div>
 <div class="modal-footer-rc">
-    <div class="modal-footer-actions">
+    {{-- <div class="modal-footer-actions">
         <button class="btn-rc-light">
             <i class="fi fi-rr-envelope"></i>
             Resend Email
@@ -128,7 +162,7 @@
             <i class="fi fi-rr-download"></i>
             Download PDF
         </button>
-    </div>
-    <button class="btn-modal-rc" onclick="closeModal()">Done</button>
+    </div> --}}
+    <button type="button" class="btn-modal-rc" data-bs-dismiss="modal">Done</button>
 </div>
 @endsection

@@ -3,27 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Proposal;
-use App\User;
-use App\StudentProposal;
+use App\Http\Controllers\Controller; 
+use App\Models\Event;
 use App\Country;
-use App\Models\ReferUser;
-use App\Models\Admin;
-use App\Models\Requirement;
-use App\Models\University;
-use App\Models\Publication;
-use App\Models\FeedbackReason;
-use App\Models\Supervisor;
-use App\Models\MyProject;
-use App\Models\MyProjectBatchEmailSection;
-use App\Models\MyProjectDocumentRequirement;
-use App\Models\Department;
-use App\Models\FundingStatus;
-use App\Models\EmailVerificationOtp;
-use App\Workexperience;
-use App\Institution;
-use App\Score;
+use App\Models\ReferUser; 
 use Hash;
 use DB;
 use Session;
@@ -52,6 +35,10 @@ class ModalController extends Controller{
         }elseif($name=="event_create"){
             
         }elseif($name=="cafe_booking_confirmation"){
+            $data['bookingConfirmation'] =  Event::with([ 
+                'hostMember',
+                'hostCompany',  
+            ])->findOrFail($req->id);
 
         }elseif($name=="cafe_booking_entry_pass"){
 

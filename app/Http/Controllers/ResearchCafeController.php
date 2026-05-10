@@ -441,6 +441,7 @@ class ResearchCafeController extends Controller
             ->where('e.start_date', '>', now())
             ->orderBy('e.start_date', 'asc')
             ->select(
+                'sr.event_id',
                 'e.start_date', 
                 'e.end_date', 
                 'e.title',
@@ -448,7 +449,12 @@ class ResearchCafeController extends Controller
                 'e.session_format',
                 'e.host_type',
                 'e.host_member_id',
-                'e.host_company_id'
+                'e.host_company_id',
+                'e.venue_session_link',
+                'e.venue_name',
+                'e.venue_address',
+                'e.venue_city',
+                'e.venue_country', 
             )
             ->first();
          
