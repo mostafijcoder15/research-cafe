@@ -277,7 +277,7 @@
                             All Communities 
                         </div>
                         <div class="col-md-4 text-end pe-0">
-                            <a href="javascript:void()" type="button" class="btn gen_btn">Create New Communitiy</a>
+                            <a href="{{ url('admin/community-create') }}" type="button" class="btn gen_btn">Create New Communitiy</a>
                         </div> 
                     </div>
                 </div>

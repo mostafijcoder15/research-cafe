@@ -584,14 +584,19 @@ select.inp {
 	border-radius: 20px;
 }
 
+.preview-aud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
 /* Checklist */
 .checklist {
 	list-style: none;
 	padding: 0;
 	margin: 0;
 }
-
-.cl-item {
+.checklist .cl-item {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -601,12 +606,10 @@ select.inp {
 	padding: 5px 0;
 	border-bottom: 1px solid var(--border);
 }
-
-.cl-item:last-child {
+.checklist .cl-item:last-child {
 	border-bottom: none;
 }
-
-.cl-dot {
+.checklist .cl-item .cl-dot {
 	width: 18px;
 	height: 18px;
 	border-radius: 50%;
@@ -614,6 +617,28 @@ select.inp {
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
+	background: var(--surface-alt);
+}
+.checklist .cl-item.cl-done .cl-dot {
+	background: var(--success-soft);
+	color: var(--success);
+}
+.checklist .cl-item.cl-done .cl-text {
+	color: var(--navy);
+	font-weight: 600;
+}
+.checklist .cl-item .cl-dot .fi {
+	font-size: 8px;
+}
+.cl-summary {
+	margin-top: 12px;
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	font-size: 12px;
+	font-weight: 700;
+	text-align: center;
+	background: var(--surface-alt); 
+	color: var(--text-muted);
 }
 
 .aud-check .fi {
@@ -626,37 +651,15 @@ select.inp {
     gap: 7px;
 }
 
-.cl-dot .fi {
-	font-size: 8px;
-}
+
 
 .inp-welcome {
 	min-height: 72px;
 }
 
-.cl-done {
-	background: var(--success-soft);
-	color: var(--success);
-}
 
-.cl-todo {
-	background: var(--surface-alt);
-	color: var(--text-faint);
-}
 
-.cl-text.done {
-	color: var(--navy);
-	font-weight: 600;
-}
 
-.cl-summary {
-	margin-top: 12px;
-	padding: 10px 12px;
-	border-radius: var(--radius-sm);
-	font-size: 12px;
-	font-weight: 700;
-	text-align: center;
-}
 
 /* Tips */
 .tip-row {
@@ -856,6 +859,219 @@ select.inp {
 .success-page-hidden {
 	display: none;
 }
+
+
+/* ── Search area ── */
+.search-area {
+	margin-bottom: 6px;
+}
+
+.search-wrap {
+	position: relative;
+}
+
+.search-wrap svg {
+	position: absolute;
+	left: 13px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 16px;
+	height: 16px;
+	stroke: #aaa;
+	pointer-events: none;
+}
+
+.search-wrap input {
+	width: 100%;
+	padding: 11px 14px 11px 40px;
+	border: 1.5px solid #6c63ff;
+	border-radius: 10px;
+	font-size: 14px;
+	font-family: 'DM Sans', sans-serif;
+	color: #1a1a2e;
+	outline: none;
+	transition: box-shadow 0.2s;
+}
+
+.search-wrap input::placeholder {
+	color: #b8b5d4;
+}
+
+.search-wrap input:focus {
+	box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+/* ── Dropdown ── */
+.dropdown {
+	border: 1px solid #e4e0ff;
+	border-radius: 12px;
+	background: #fff;
+	overflow: hidden;
+	box-shadow: 0 8px 28px rgba(108, 99, 255, 0.10);
+	margin-top: 5px;
+	display: none;
+}
+
+.dropdown.open {
+	display: block;
+}
+
+.d-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid #f2f0ff;
+	cursor: pointer;
+	transition: background 0.12s;
+}
+
+.d-row:last-child {
+	border-bottom: none;
+}
+
+.d-row:hover {
+	background: #f7f5ff;
+}
+
+.d-row.hidden {
+	display: none;
+}
+
+.avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.d-name {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1a1a2e;
+}
+
+.d-meta {
+	font-size: 12px;
+	color: #9996bb;
+	margin-top: 1px;
+}
+
+/* No results */
+.no-results {
+	padding: 16px;
+	font-size: 13px;
+	color: #bbb;
+	text-align: center;
+	display: none;
+}
+
+/* ── Selected section ── */
+.section-label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	color: #c0bcd8;
+	margin-bottom: 10px;
+	margin-top: 1.5rem;
+}
+
+.empty-msg {
+	font-size: 13px;
+	color: #ccc;
+}
+
+/* ── Selected card ── */
+.sel-card {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 14px;
+	background: #f7f5ff;
+	border: 1px solid #e2deff;
+	border-radius: 12px;
+	margin-bottom: 8px;
+	animation: popIn 0.18s ease;
+}
+
+@keyframes popIn {
+	from {
+		opacity: 0;
+		transform: translateY(4px) scale(0.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.sel-avatar {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.sel-body {
+	flex: 1;
+}
+
+.sel-name {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1a1a2e;
+}
+
+.sel-role {
+	font-size: 12px;
+	color: #7774a0;
+	margin-top: 2px;
+}
+
+.sel-institution {
+	display: inline-block;
+	margin-top: 5px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #6c63ff;
+	background: #edeaff;
+	border-radius: 6px;
+	padding: 2px 8px;
+}
+
+.sel-remove {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	border: none;
+	background: none;
+	cursor: pointer;
+	font-size: 20px;
+	color: #c5c2de;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: color 0.15s, background 0.15s;
+}
+
+.sel-remove:hover {
+	color: #e04b4b;
+	background: #fdeaea;
+}
+
 </style>
 @endpush
 @section('content')
@@ -1120,57 +1336,94 @@ select.inp {
                                 <!-- 3. People -->
                                 <div class="fsec">
                                     <div class="fsec-head">
-                                    <div class="fsec-num" id="sec3num">3</div>
-                                    <i class="fi fi-rr-user-add fsec-head-icon"></i>
-                                    <div>
-                                        <div class="fsec-title">Community People</div>
-                                        <div class="fsec-sub" id="peopleSub">Assign an advisor and secretary</div>
-                                    </div>
+										<div class="fsec-num" id="sec3num">3</div>
+										<i class="fi fi-rr-user-add fsec-head-icon"></i>
+										<div>
+											<div class="fsec-title">Community People</div>
+											<div class="fsec-sub" id="peopleSub">Assign an advisor and secretary</div>
+										</div>
                                     </div>
                                     <div class="fsec-body">
-                                    <div class="field">
-                                        <div class="field-label">Community Advisor <span class="req">*</span></div>
-                                        <div class="field-hint mb-2" id="advisorHint">A senior academic who will guide the community's direction and strategy</div>
-                                        <div class="msearch-wrap" id="advisorWrap">
-                                            <div class="msearch-box" id="advisorBox">
-                                                <i class="fi fi-rr-search"></i>
-                                                <input class="msearch-inp" id="advisorSearch" placeholder="Search by name or institution…" autocomplete="off"
-                                                oninput="filterDropdown('advisor')" onfocus="openDropdown('advisor')" onblur="scheduleClose('advisor')"/>
-                                            </div>
-                                            <div class="msearch-dropdown" id="advisorDrop"></div>
-                                            <div id="advisorSelected"></div>
-                                        </div>
-                                    </div>
-                                    <hr class="hr-divider">
-                                    <div class="field">
-                                        <div class="field-label">Community Secretary <span class="req">*</span></div>
-                                        <div class="field-hint mb-2">Manages communications, records meetings and coordinates community operations</div>
-                                        <div class="msearch-wrap" id="secretaryWrap">
-                                            <div class="msearch-box" id="secretaryBox">
-                                                <i class="fi fi-rr-search"></i>
-                                                <input class="msearch-inp" id="secretarySearch" placeholder="Search by name or institution…" autocomplete="off"
-                                                oninput="filterDropdown('secretary')" onfocus="openDropdown('secretary')" onblur="scheduleClose('secretary')"/>
-                                            </div>
-                                            <div class="msearch-dropdown" id="secretaryDrop"></div>
-                                            <div id="secretarySelected"></div>
-                                        </div>
-                                    </div>
-                                    <div id="ambassadorSection" class="fields-hidden">
-                                        <hr class="hr-divider">
-                                        <div class="field">
-                                            <div class="field-label">Student Ambassador <span class="req">*</span></div>
-                                            <div class="field-hint mb-2">An active student who represents the community and recruits members on campus</div>
-                                            <div class="msearch-wrap" id="ambassadorWrap">
-                                                <div class="msearch-box orange" id="ambassadorBox">
-                                                <i class="fi fi-rr-search"></i>
-                                                <input class="msearch-inp" id="ambassadorSearch" placeholder="Search students by name or degree…" autocomplete="off"
-                                                    oninput="filterDropdown('ambassador')" onfocus="openDropdown('ambassador')" onblur="scheduleClose('ambassador')"/>
-                                                </div>
-                                                <div class="msearch-dropdown" id="ambassadorDrop"></div>
-                                                <div id="ambassadorSelected"></div>
-                                            </div>
-                                        </div>
-                                    </div>
+										<div class="field">
+											<label class="form-label">Community Advisor <span class="req">*</span></label>
+											<div class="field-hint mb-2" id="advisorHint">A senior academic who will guide the community's direction and strategy</div>
+											<!-- Search area (hides after selection) -->
+											<div class="search-area" id="searchArea">
+												<div class="search-wrap">
+													<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+														<circle cx="11" cy="11" r="8"/>
+														<line x1="21" y1="21" x2="16.65" y2="16.65"/>
+													</svg>
+													<input type="text" id="searchInput" placeholder="Search by name or institution..." autocomplete="off" />
+												</div>
+												<!-- Dropdown -->
+												<div class="dropdown" id="dropdown">
+													<div class="no-results" id="noResults">No results found</div>
+													<div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
+														<div class="avatar" style="background:#dddeff;color:#3b3fa0">RM</div>
+														<div>
+															<div class="d-name">Dr. Rachel Moore</div>
+															<div class="d-meta">Senior Research Fellow · University of Birmingham</div>
+														</div>
+													</div>
+													<div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
+														<div class="avatar" style="background:#ccf2e2;color:#1a6b4a">JM</div>
+														<div>
+															<div class="d-name">Prof. James Miller</div>
+															<div class="d-meta">Academic Advisor · University of Oxford</div>
+														</div>
+													</div>
+													<div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
+														<div class="avatar" style="background:#fdddd0;color:#a33d1e">JS</div>
+														<div>
+															<div class="d-name">Dr. James Sullivan</div>
+															<div class="d-meta">Associate Professor · University of Edinburgh</div>
+														</div>
+													</div>
+													<div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
+														<div class="avatar" style="background:#cfe4ff;color:#1455a0">EC</div>
+														<div>
+															<div class="d-name">Dr. Emily Chen</div>
+															<div class="d-meta">Postdoctoral Researcher · Imperial College London</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<!-- Selected section -->
+											<div id="selectedArea">
+												<span class="empty-msg" id="emptyMsg">No one selected yet</span>
+											</div>
+										</div>
+										<hr class="hr-divider">
+										<div class="field">
+											<div class="field-label">Community Secretary <span class="req">*</span></div>
+											<div class="field-hint mb-2">Manages communications, records meetings and coordinates community operations</div>
+											<div class="msearch-wrap" id="secretaryWrap">
+												<div class="msearch-box" id="secretaryBox">
+													<i class="fi fi-rr-search"></i>
+													<input class="msearch-inp" id="secretarySearch" placeholder="Search by name or institution…" autocomplete="off"
+													oninput="filterDropdown('secretary')" onfocus="openDropdown('secretary')" onblur="scheduleClose('secretary')"/>
+												</div>
+												<div class="msearch-dropdown" id="secretaryDrop"></div>
+												<div id="secretarySelected"></div>
+											</div>
+										</div>
+										<div id="ambassadorSection" class="fields-hidden">
+											<hr class="hr-divider">
+											<div class="field">
+												<div class="field-label">Student Ambassador <span class="req">*</span></div>
+												<div class="field-hint mb-2">An active student who represents the community and recruits members on campus</div>
+												<div class="msearch-wrap" id="ambassadorWrap">
+													<div class="msearch-box orange" id="ambassadorBox">
+													<i class="fi fi-rr-search"></i>
+													<input class="msearch-inp" id="ambassadorSearch" placeholder="Search students by name or degree…" autocomplete="off"
+														oninput="filterDropdown('ambassador')" onfocus="openDropdown('ambassador')" onblur="scheduleClose('ambassador')"/>
+													</div>
+													<div class="msearch-dropdown" id="ambassadorDrop"></div>
+													<div id="ambassadorSelected"></div>
+												</div>
+											</div>
+										</div>
                                     </div>
                                 </div>
                                 <!-- 4. Visibility -->
@@ -1221,35 +1474,111 @@ select.inp {
                             <!-- SIDEBAR -->
                             <div class="col-lg-4">
                                 <!-- Checklist -->
-                                <div class="sb-card">
-                                    <div class="sc-head"><i class="fi fi-rr-clipboard-list-check"></i> Completion Status</div>
-                                    <div class="sc-body">
-                                    <ul class="checklist" id="checklist"></ul>
-                                    <div class="cl-summary" id="clSummary"></div>
-                                    </div>
-                                </div>
-                                <!-- Preview -->
-                                <div class="sb-card">
-                                    <div class="sc-head"><i class="fi fi-rr-eye"></i> Live Preview</div>
-                                    <div class="sc-body">
-                                    <div class="preview-comm">
-                                        <div class="preview-stripe" id="prevStripe"></div>
-                                        <div class="preview-inner">
-                                            <div class="preview-flag" id="prevFlag"></div>
-                                            <div class="preview-nm" id="prevName"></div>
-                                            <div class="preview-loc" id="prevLoc"></div>
-                                            <div class="preview-desc" id="prevDesc"></div>
-                                            <div class="preview-tags" id="prevTags"></div>
-                                        </div>
-                                    </div>
-                                    <div class="preview-caption">Preview updates as you fill in fields</div>
-                                    </div>
-                                </div>
+								<div class="rc-card mb-4">
+									<div class="card-header-rc">
+										<div class="card-icon">
+											<i class="fi fi-rr-clipboard-list-check"></i>
+										</div>
+										<span class="card-title-rc">Completion Status</span>
+									</div>
+									<ul class="checklist mt-3" id="checklist">
+										<li class="cl-item cl-done">
+											<div class="cl-dot"><i class="fi fi-rr-check"></i></div>
+											<span class="cl-text">Community type selected</span>
+										</li>
+										<li class="cl-item">
+											<div class="cl-dot">·</div>
+											<span class="cl-text">Community name</span>
+										</li>
+										<li class="cl-item">
+											<div class="cl-dot">·</div>
+											<span class="cl-text">Short description</span>
+										</li>
+										<li class="cl-item">
+											<div class="cl-dot">·</div>
+											<span class="cl-text">Community bio</span>
+										</li>
+										<li class="cl-item cl-done">
+											<div class="cl-dot"><i class="fi fi-rr-check"></i></div>
+											<span class="cl-text">Country selected</span>
+										</li>
+										<li class="cl-item cl-done">
+											<div class="cl-dot"><i class="fi fi-rr-check"></i></div>
+											<span class="cl-text">Timezone selected</span>
+										</li>
+										<li class="cl-item cl-done">
+											<div class="cl-dot"><i class="fi fi-rr-check"></i></div>
+											<span class="cl-text">Target audience selected</span>
+										</li>
+										<li class="cl-item">
+											<div class="cl-dot">·</div>
+											<span class="cl-text">Advisor assigned</span>
+										</li>
+										<li class="cl-item">
+											<div class="cl-dot">·</div>
+											<span class="cl-text">Secretary assigned</span>
+										</li>
+									</ul>
+									<div class="cl-summary" id="clSummary">
+										1/9 complete
+									</div>
+								</div>
+								<!-- Preview -->
+								<div class="rc-card mb-4">
+									<div class="card-header-rc">
+										<div class="card-icon">
+											<i class="fi fi-rr-eye"></i>
+										</div>
+										<span class="card-title-rc">Live Preview</span>
+									</div>
+									<div class="preview-comm mt-3">
+										<div class="preview-stripe" id="prevStripe" style="background: linear-gradient(90deg, rgb(30, 34, 85), rgb(59, 63, 158));"></div>
+										<div class="preview-inner">
+											<div class="preview-flag" id="prevFlag"><i class="fi fi-rr-globe" style="color:var(--primary);font-size:22px;"></i></div>
+											<div class="preview-nm" id="prevName">Community Name</div>
+											<div class="preview-loc" id="prevLoc"><i class="fi fi-rr-marker"></i> —</div>
+											<div class="preview-desc" id="prevDesc"></div>
+											<div class="preview-aud" id="preview-aud">
+												<span class="gen-badge">
+													<i class="fi fi-rr-graduation-cap"></i>
+													Bachelor's Students
+												</span>
+												<span class="gen-badge">
+													<i class="fi fi-rr-flask"></i>
+													PhD Students
+												</span>
+												<span class="gen-badge">
+													<i class="fi fi-rr-chalkboard-user"></i>
+													Academics
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="preview-caption">Preview updates as you fill in fields</div>
+								</div>
                                 <!-- Tips -->
-                                <div class="sb-card">
-                                    <div class="sc-head"><i class="fi fi-rr-bulb"></i> Tips</div>
-                                    <div class="sc-body" id="tipsBody"></div>
-                                </div>
+								<div class="rc-card mb-4">
+									<div class="card-header-rc">
+										<div class="card-icon">
+											<i class="fi fi-rr-bulb"></i>
+										</div>
+										<span class="card-title-rc">Tips</span>
+									</div>
+									<div class="mt-3" id="tipsBody">
+										<div class="tip-row">
+											<i class="fi fi-rr-circle-dashed"></i>
+											<span class="tip-text">Country communities suit broad audiences — consider selecting multiple levels.</span>
+										</div>
+										<div class="tip-row">
+											<i class="fi fi-rr-circle-dashed"></i>
+											<span class="tip-text">A clear, concise bio improves join rates — keep it welcoming and specific.</span>
+										</div>
+										<div class="tip-row">
+											<i class="fi fi-rr-circle-dashed"></i>
+											<span class="tip-text">Assign people who are active and reachable — they'll be the first point of contact for members.</span>
+										</div>
+									</div>
+								</div>
                             </div>
                         </div>
                     </div>
@@ -1305,5 +1634,72 @@ select.inp {
         charCount.textContent = remaining;
     });
 
+</script>
+<script>
+  	const searchInput  = document.getElementById('searchInput');
+	const dropdown     = document.getElementById('dropdown');
+	const searchArea   = document.getElementById('searchArea');
+	const selectedArea = document.getElementById('selectedArea');
+	const emptyMsg     = document.getElementById('emptyMsg');
+	const noResults    = document.getElementById('noResults');
+	const allRows      = document.querySelectorAll('.d-row');
+	const selected     = new Set();
+
+	searchInput.addEventListener('focus', () => dropdown.classList.add('open'));
+	searchInput.addEventListener('blur',  () => setTimeout(() => dropdown.classList.remove('open'), 150));
+
+	searchInput.addEventListener('input', () => {
+	const q = searchInput.value.toLowerCase().trim();
+	let visible = 0;
+	allRows.forEach(row => {
+		if (selected.has(row.dataset.id)) { row.classList.add('hidden'); return; }
+		const match = row.dataset.name.toLowerCase().includes(q) ||
+					row.dataset.institution.toLowerCase().includes(q) ||
+					row.dataset.role.toLowerCase().includes(q);
+		row.classList.toggle('hidden', !match);
+		if (match) visible++;
+	});
+	noResults.style.display = visible === 0 ? 'block' : 'none';
+	dropdown.classList.add('open');
+	});
+
+	allRows.forEach(row => {
+	row.addEventListener('mousedown', e => {
+		e.preventDefault();
+		const d = row.dataset;
+		if (selected.has(d.id)) return;
+		selected.add(d.id);
+		row.classList.add('hidden');
+
+		searchArea.style.display = 'none';
+		dropdown.classList.remove('open');
+		searchInput.value = '';
+		emptyMsg.style.display = 'none';
+
+		const card = document.createElement('div');
+		card.className = 'sel-card';
+		card.dataset.id = d.id;
+		card.innerHTML = `
+		<div class="sel-avatar" style="background:${d.bg};color:${d.color}">${d.initials}</div>
+		<div class="sel-body">
+			<div class="sel-name">${d.name}</div>
+			<div class="sel-role">${d.role}</div>
+			<span class="sel-institution">${d.institution}</span>
+		</div>
+		<button class="sel-remove" title="Remove">&times;</button>`;
+
+		card.querySelector('.sel-remove').addEventListener('click', () => {
+		selected.delete(d.id);
+		card.remove();
+		row.classList.remove('hidden');
+		if (selected.size === 0) {
+			emptyMsg.style.display = 'block';
+			searchArea.style.display = 'block';
+		}
+		});
+
+		selectedArea.appendChild(card);
+	});
+	});
 </script>
 @endpush
