@@ -1252,7 +1252,7 @@
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-rotate-right"></i>
-                                    Full Refund
+                                    Full Refund <br>If not attended
                                 </div>
                                 <div class="item">
                                     <i class="fi fi-rr-shield-trust"></i>
