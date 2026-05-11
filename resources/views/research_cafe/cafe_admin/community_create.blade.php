@@ -1083,14 +1083,415 @@
 						</div>
 	
 						<div id="campusForm" class="community-form d-none">
-							Campus Form Content
+							<div class="row g-4 align-items-start">
+								<!-- MAIN COLUMN -->
+								<div class="col-lg-8">
+									<!-- 1. Basic Info -->
+									<div class="fsec">
+										<div class="fsec-head">
+											<div class="fsec-num">1</div>
+											<i class="fi fi-rr-info fsec-head-icon"></i>
+											<div>
+												<div class="fsec-title">Basic Information</div>
+												<div class="fsec-sub">Core details shown publicly on the community card</div>
+											</div>
+										</div>
+										<div class="fsec-body">
+											<div class="row">
+												<div class="col-md-12 form-group mb-3">
+													<label class="form-label">Community Name <span class="req">*</span></label>
+													<input type="text" class="form-control" id="fName2" placeholder="e.g. United Kingdom Community"/>
+												</div>
+												<div class="col-md-12 form-group mb-3">
+													<label class="form-label">Short Description <span class="req">*</span></label>
+													<input type="text" class="form-control" id="fShort2" maxlength="120" placeholder="One sentence shown on the community card (max 120 chars)"/>
+													<span class="field-hint"><span id="charCount2">120</span> characters remaining</span>
+												</div>
+												<div class="col-md-12 form-group mb-3">
+													<label class="form-label">Community Bio <span class="req">*</span></label>
+													<textarea class="form-control" id="fBio2" placeholder="A fuller description shown on the community profile page…"></textarea>
+												</div>
+												<div class="col-md-6 form-group mb-3">
+													<label class="form-label">University / Institution <span class="req">*</span></label>
+													<select class="form-control" id="fUniversity2">
+														<option value="">Select university…</option>
+														<option>Aston University</option>
+														<option>University of Birmingham</option>
+														<option>University of Oxford</option>
+														<option>University of Cambridge</option>
+														<option>King's College London</option>
+														<option>University of Manchester</option>
+														<option>University of Edinburgh</option>
+														<option>UCL</option>
+														<option>Imperial College London</option>
+														<option>University of Bristol</option>
+													</select>
+												</div>
+												<div class="col-md-6 form-group mb-3">
+													<label class="form-label">City <span class="req">*</span></label>
+													<input type="text" class="form-control" id="fCity2" placeholder="e.g. Birmingham…"/>
+												</div>
+												<div class="col-md-12 form-group">
+													<label class="form-label">Timezone <span class="req">*</span></label>
+													<select class="form-control" id="fTimezone2">
+														<option value="">Select timezone…</option>
+														<option>Europe/London (GMT+0)</option>
+														<option>Europe/Berlin (GMT+1)</option>
+														<option>Europe/Istanbul (GMT+3)</option>
+														<option>Asia/Baku (GMT+4)</option>
+														<option>America/New_York (GMT-5)</option>
+														<option>America/Los_Angeles (GMT-8)</option>
+														<option>Asia/Tokyo (GMT+9)</option>
+														<option>Australia/Sydney (GMT+11)</option>
+													</select>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- 2. Target Audience -->
+									<div class="fsec">
+										<div class="fsec-head">
+											<div class="fsec-num">2</div>
+											<i class="fi fi-rr-users fsec-head-icon"></i>
+											<div>
+												<div class="fsec-title">Target Audience</div>
+												<div class="fsec-sub">Who is this community open to?</div>
+											</div>
+										</div>
+										<div class="fsec-body">
+											<label class="form-label">Audience <span class="req">*</span></label>
+											<div class="row g-2" id="audienceGrid2">
+												<div class="col-sm-6 col-lg-4">
+													<div class="aud-card">
+														<div class="aud-ic"><i class="fi fi-rr-graduation-cap"></i></div>
+														<div>
+															<div class="aud-nm">Bachelor's Students</div>
+															<div class="aud-sub">Undergraduate (BSc / BA)</div>
+														</div>
+														<div class="aud-check"><i class="fi fi-rr-check"></i></div>
+													</div>
+												</div>
+												<div class="col-sm-6 col-lg-4">
+													<div class="aud-card">
+														<div class="aud-ic"><i class="fi fi-rr-book-open-cover"></i></div>
+														<div>
+															<div class="aud-nm">Master's Students</div>
+															<div class="aud-sub">Postgraduate (MSc / MA / MBA)</div>
+														</div>
+														<div class="aud-check"><i class="fi fi-rr-check"></i></div>
+													</div>
+												</div>
+												<div class="col-sm-6 col-lg-4">
+													<div class="aud-card">
+														<div class="aud-ic"><i class="fi fi-rr-microscope"></i></div>
+														<div>
+															<div class="aud-nm">MPhil Students</div>
+															<div class="aud-sub">Master of Philosophy</div>
+														</div>
+														<div class="aud-check"><i class="fi fi-rr-check"></i></div>
+													</div>
+												</div>
+												<div class="col-sm-6 col-lg-4">
+													<div class="aud-card">
+														<div class="aud-ic"><i class="fi fi-rr-flask"></i></div>
+														<div>
+															<div class="aud-nm">PhD Students</div>
+															<div class="aud-sub">Doctoral researchers</div>
+														</div>
+														<div class="aud-check"><i class="fi fi-rr-check"></i></div>
+													</div>
+												</div>
+												<div class="col-sm-6 col-lg-4">
+													<div class="aud-card">
+														<div class="aud-ic"><i class="fi fi-rr-chalkboard-user"></i></div>
+														<div>
+															<div class="aud-nm">Academics</div>
+															<div class="aud-sub">Faculty &amp; researchers</div>
+														</div>
+														<div class="aud-check"><i class="fi fi-rr-check"></i></div>
+													</div>
+												</div>
+											</div>
+											<div class="selected-aud mt-3">
+												<span class="gen-badge"><i class="fi fi-rr-graduation-cap"></i> Bachelor's Students</span>
+												<span class="gen-badge"><i class="fi fi-rr-book-open-cover"></i> Master's Students</span>
+												<span class="gen-badge"><i class="fi fi-rr-microscope"></i> MPhil Students</span>
+												<span class="gen-badge"><i class="fi fi-rr-flask"></i> PhD Students</span>
+												<span class="gen-badge"><i class="fi fi-rr-chalkboard-user"></i> Academics</span>
+											</div>
+											<div class="field-hint mt-2">Select all that apply — at least one required</div>
+										</div>
+									</div>
+									<!-- 3. People -->
+									<div class="fsec">
+										<div class="fsec-head">
+											<div class="fsec-num">3</div>
+											<i class="fi fi-rr-user-add fsec-head-icon"></i>
+											<div>
+												<div class="fsec-title">Community People</div>
+												<div class="fsec-sub">Assign an advisor, secretary and student ambassador</div>
+											</div>
+										</div>
+										<div class="fsec-body">
+											<!-- Advisor -->
+											<div class="field">
+												<label class="form-label">Community Advisor <span class="req">*</span></label>
+												<div class="field-hint mb-2">A senior academic who will guide the community's direction and strategy</div>
+												<div class="search-area" id="searchArea2">
+													<div class="search-wrap">
+														<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+															<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+														</svg>
+														<input type="text" class="form-control" id="searchInput2" placeholder="Search by name or institution..." autocomplete="off"/>
+													</div>
+													<div class="dropdown" id="dropdown2">
+														<div class="no-results" id="noResults2">No results found</div>
+														<div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
+															<div class="avatar">RM</div>
+															<div><div class="d-name">Dr. Rachel Moore</div><div class="d-meta">Senior Research Fellow · University of Birmingham</div></div>
+														</div>
+														<div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
+															<div class="avatar">JM</div>
+															<div><div class="d-name">Prof. James Miller</div><div class="d-meta">Academic Advisor · University of Oxford</div></div>
+														</div>
+														<div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
+															<div class="avatar">JS</div>
+															<div><div class="d-name">Dr. James Sullivan</div><div class="d-meta">Associate Professor · University of Edinburgh</div></div>
+														</div>
+														<div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
+															<div class="avatar">EC</div>
+															<div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
+														</div>
+													</div>
+												</div>
+												<div id="selectedArea2">
+													<span class="empty-msg" id="emptyMsg2">No one selected yet</span>
+												</div>
+											</div>
+											<hr class="hr-divider">
+											<!-- Secretary -->
+											<div class="field">
+												<div class="form-label">Community Secretary <span class="req">*</span></div>
+												<div class="field-hint mb-2">Manages communications, records meetings and coordinates community operations</div>
+												<div class="search-area" id="secSearchArea2">
+													<div class="search-wrap">
+														<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+															<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+														</svg>
+														<input type="text" class="form-control" id="secSearchInput2" placeholder="Search by name or institution..." autocomplete="off"/>
+													</div>
+													<div class="dropdown" id="secDropdown2">
+														<div class="no-results" id="secNoResults2">No results found</div>
+														<div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
+															<div class="avatar">RM</div>
+															<div><div class="d-name">Dr. Rachel Moore</div><div class="d-meta">Senior Research Fellow · University of Birmingham</div></div>
+														</div>
+														<div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
+															<div class="avatar">JM</div>
+															<div><div class="d-name">Prof. James Miller</div><div class="d-meta">Academic Advisor · University of Oxford</div></div>
+														</div>
+														<div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
+															<div class="avatar">JS</div>
+															<div><div class="d-name">Dr. James Sullivan</div><div class="d-meta">Associate Professor · University of Edinburgh</div></div>
+														</div>
+														<div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
+															<div class="avatar">EC</div>
+															<div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
+														</div>
+													</div>
+												</div>
+												<div id="secSelectedArea2">
+													<span class="empty-msg" id="secEmptyMsg2">No one selected yet</span>
+												</div>
+											</div>
+											<hr class="hr-divider">
+											<!-- Student Ambassador -->
+											<div class="field">
+												<div class="form-label">Student Ambassador <span class="req">*</span></div>
+												<div class="field-hint mb-2">An active student who represents the community and recruits members on campus</div>
+												<div class="search-area" id="ambSearchArea2">
+													<div class="search-wrap">
+														<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+															<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+														</svg>
+														<input type="text" class="form-control" id="ambSearchInput2" placeholder="Search by name or institution..." autocomplete="off"/>
+													</div>
+													<div class="dropdown" id="ambDropdown2">
+														<div class="no-results" id="ambNoResults2">No results found</div>
+														<div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
+															<div class="avatar">RM</div>
+															<div><div class="d-name">Dr. Rachel Moore</div><div class="d-meta">Senior Research Fellow · University of Birmingham</div></div>
+														</div>
+														<div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
+															<div class="avatar">JM</div>
+															<div><div class="d-name">Prof. James Miller</div><div class="d-meta">Academic Advisor · University of Oxford</div></div>
+														</div>
+														<div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
+															<div class="avatar">JS</div>
+															<div><div class="d-name">Dr. James Sullivan</div><div class="d-meta">Associate Professor · University of Edinburgh</div></div>
+														</div>
+														<div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
+															<div class="avatar">EC</div>
+															<div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
+														</div>
+													</div>
+												</div>
+												<div id="ambSelectedArea2">
+													<span class="empty-msg" id="ambEmptyMsg2">No one selected yet</span>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- 4. Visibility -->
+									<div class="fsec">
+										<div class="fsec-head">
+											<div class="fsec-num">4</div>
+											<i class="fi fi-rr-eye fsec-head-icon"></i>
+											<div>
+												<div class="fsec-title">Visibility &amp; Access</div>
+												<div class="fsec-sub">Control how this community appears and who can join</div>
+											</div>
+										</div>
+										<div class="fsec-body">
+											<div class="row g-3 mb-3">
+												<div class="col-md-6 form-group mb-3">
+													<label class="form-label">Join Policy <span class="req">*</span></label>
+													<select class="form-control" id="fJoinPolicy2">
+														<option value="request">Request to Join (Approval required)</option>
+														<option value="open">Open (Anyone can join)</option>
+														<option value="invite">Invite Only</option>
+													</select>
+												</div>
+												<div class="col-md-6 form-group mb-3">
+													<label class="form-label">Visibility</label>
+													<select class="form-control" id="fVisibility2">
+														<option value="public">Public (visible to all)</option>
+														<option value="unlisted">Unlisted (link only)</option>
+													</select>
+												</div>
+												<div class="col-md-12 form-group">
+													<label class="form-label">Welcome Message</label>
+													<textarea class="form-control" id="fWelcome2" placeholder="Optional — shown to new members when they join."></textarea>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- Submit -->
+									<div class="d-flex justify-content-end gap-2 mt-1">
+										<button class="btn-rc btn-outline">
+											<i class="fi fi-rr-disk"></i> Save as Draft
+										</button>
+										<button class="btn gen_btn publish-btn-locked" id="publishBtn2" onclick="handlePublish()">
+											<i class="fi fi-rr-lock"></i> Complete all fields to publish
+										</button>
+									</div>
+								</div>
+								<!-- SIDEBAR -->
+								<div class="col-lg-4">
+									<!-- Checklist -->
+									<div class="rc-card mb-4">
+										<div class="card-header-rc">
+											<div class="card-icon"><i class="fi fi-rr-clipboard-list-check"></i></div>
+											<span class="card-title-rc">Completion Status</span>
+										</div>
+										<ul class="checklist mt-3" id="checklist2">
+											<li class="cl-item cl-done">
+												<div class="cl-dot"><i class="fi fi-rr-check"></i></div>
+												<span class="cl-text">Community type selected</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Community name</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Short description</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Community bio</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Institution name</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Timezone selected</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Target audience selected</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Advisor assigned</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Secretary assigned</span>
+											</li>
+											<li class="cl-item">
+												<div class="cl-dot">·</div>
+												<span class="cl-text">Student ambassador assigned</span>
+											</li>
+										</ul>
+										<div class="cl-summary" id="clSummary2">1/10 complete</div>
+									</div>
+									<!-- Preview -->
+									<div class="rc-card mb-4">
+										<div class="card-header-rc">
+											<div class="card-icon"><i class="fi fi-rr-eye"></i></div>
+											<span class="card-title-rc">Live Preview</span>
+										</div>
+										<div class="preview-comm mt-3">
+											<div class="preview-stripe" id="prevStripe2" style="background: linear-gradient(90deg, rgb(30, 34, 85), rgb(59, 63, 158));"></div>
+											<div class="preview-inner">
+												<div class="preview-flag" id="prevFlag2"><i class="fi fi-rr-globe" style="color:var(--primary);font-size:22px;"></i></div>
+												<div class="preview-nm" id="prevName2">Community Name</div>
+												<div class="preview-loc" id="prevLoc2"><i class="fi fi-rr-marker"></i> —</div>
+												<div class="preview-desc" id="prevDesc2"></div>
+												<div class="preview-aud" id="previewAud2">
+													<span class="gen-badge"><i class="fi fi-rr-graduation-cap"></i> Bachelor's Students</span>
+													<span class="gen-badge"><i class="fi fi-rr-book-open-cover"></i> Master's Students</span>
+													<span class="gen-badge"><i class="fi fi-rr-microscope"></i> MPhil Students</span>
+													<span class="gen-badge"><i class="fi fi-rr-flask"></i> PhD Students</span>
+													<span class="gen-badge"><i class="fi fi-rr-chalkboard-user"></i> Academics</span>
+												</div>
+											</div>
+										</div>
+										<div class="preview-caption">Preview updates as you fill in fields</div>
+									</div>
+									<!-- Tips -->
+									<div class="rc-card mb-4">
+										<div class="card-header-rc">
+											<div class="card-icon"><i class="fi fi-rr-bulb"></i></div>
+											<span class="card-title-rc">Tips</span>
+										</div>
+										<div class="mt-3">
+											<div class="tip-row">
+												<i class="fi fi-rr-circle-dashed"></i>
+												<span class="tip-text">Campus communities work best when focused on current students — select relevant degree levels.</span>
+											</div>
+											<div class="tip-row">
+												<i class="fi fi-rr-circle-dashed"></i>
+												<span class="tip-text">A clear, concise bio improves join rates — keep it welcoming and specific.</span>
+											</div>
+											<div class="tip-row">
+												<i class="fi fi-rr-circle-dashed"></i>
+												<span class="tip-text">Assign people who are active and reachable — they'll be the first point of contact for members.</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
 						</div>
 	
 						
 					</div>
 				</div>
 				<!-- SUCCESS PAGE -->
-				<div id="successPage" class="success-page-hidden">
+				{{-- <div id="successPage" class="success-page-hidden">
 					<div class="container-xl py-5">
 						<div class="row justify-content-center">
 							<div class="col-lg-6">
@@ -1106,7 +1507,7 @@
 							</div>
 						</div>
 					</div>
-				</div>
+				</div> --}}
             </div>
         </div>
     </div>
@@ -1417,6 +1818,326 @@
             });
 
             secSelectedArea.appendChild(card);
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+/* ─── CAMPUS FORM ─── */
+<script>
+    /* ─── CHAR COUNT (campusForm) ─── */
+    const input2     = document.getElementById('fShort2');
+    const charCount2 = document.getElementById('charCount2');
+    const maxLength2 = input2.getAttribute('maxlength');
+
+    input2.addEventListener('input', function () {
+        charCount2.textContent = maxLength2 - this.value.length;
+    });
+
+    /* ─── Target & Preview Audience (campusForm) ─── */
+    const audCards2      = document.querySelectorAll('#audienceGrid2 .aud-card');
+    const badges2        = document.querySelectorAll('#campusForm .selected-aud .gen-badge');
+    const previewBadges2 = document.querySelectorAll('#campusForm .preview-aud .gen-badge');
+
+    badges2.forEach(b => b.style.display = 'none');
+    previewBadges2.forEach(b => b.style.display = 'none');
+
+    audCards2.forEach(card => {
+        card.addEventListener('click', () => {
+            const cardName = card.querySelector('.aud-nm').textContent.trim();
+            const isActive = card.classList.toggle('sel-i');
+
+            const badge = [...badges2].find(b =>
+                b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
+            );
+            if (badge) badge.style.display = isActive ? 'inline-flex' : 'none';
+
+            const previewBadge = [...previewBadges2].find(b =>
+                b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
+            );
+            if (previewBadge) previewBadge.style.display = isActive ? 'inline-flex' : 'none';
+        });
+    });
+
+    /* ─── CHECKLIST (campusForm) ─── */
+    const clItems2   = document.querySelectorAll('#checklist2 .cl-item');
+    const clSummary2 = document.getElementById('clSummary2');
+
+    const fieldChecks2 = {
+        1:  () => document.getElementById('fName2')?.value.trim().length > 0,
+        2:  () => document.getElementById('fShort2')?.value.trim().length > 0,
+        3:  () => document.getElementById('fBio2')?.value.trim().length > 0,
+        4:  () => document.getElementById('fUniversity2')?.value !== '',
+        5:  () => document.getElementById('fTimezone2')?.value !== '',
+        6:  () => document.querySelectorAll('#audienceGrid2 .aud-card.sel-i').length > 0,
+        7:  () => document.querySelectorAll('#selectedArea2 .sel-card').length > 0,
+        8:  () => document.querySelectorAll('#secSelectedArea2 .sel-card').length > 0,
+        9: () => document.querySelectorAll('#ambSelectedArea2 .sel-card').length > 0,
+    };
+
+    function updateChecklist2() {
+        let done = 0;
+        clItems2.forEach((item, index) => {
+            const isDone = fieldChecks2[index] !== undefined
+                ? fieldChecks2[index]()
+                : item.classList.contains('cl-done');
+
+            item.classList.toggle('cl-done', isDone);
+            item.querySelector('.cl-dot').innerHTML = isDone
+                ? '<i class="fi fi-rr-check"></i>'
+                : '·';
+
+            if (isDone) done++;
+        });
+        clSummary2.textContent = `${done}/${clItems2.length} complete`;
+    }
+
+    document.getElementById('fName2')?.addEventListener('input', updateChecklist2);
+    document.getElementById('fShort2')?.addEventListener('input', updateChecklist2);
+    document.getElementById('fBio2')?.addEventListener('input', updateChecklist2);
+    document.getElementById('fUniversity2')?.addEventListener('change', updateChecklist2);
+    document.getElementById('fTimezone2')?.addEventListener('change', updateChecklist2);
+
+    const audienceGrid2 = document.getElementById('audienceGrid2');
+    if (audienceGrid2) {
+        new MutationObserver(updateChecklist2).observe(audienceGrid2, {
+            attributes: true, attributeFilter: ['class'], subtree: true
+        });
+    }
+
+    ['selectedArea2', 'secSelectedArea2', 'ambSelectedArea2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) new MutationObserver(updateChecklist2).observe(el, { childList: true });
+    });
+
+    updateChecklist2();
+
+    /* ─── PREVIEW: Name (campusForm) ─── */
+    document.getElementById('fName2')?.addEventListener('input', function () {
+        document.getElementById('prevName2').textContent = this.value || 'Community Name';
+    });
+
+    /* ─── PREVIEW: Short Description (campusForm) ─── */
+    document.getElementById('fShort2')?.addEventListener('input', function () {
+        document.getElementById('prevDesc2').textContent = this.value;
+    });
+
+    /* ─── PREVIEW: University → Location (campusForm) ─── */
+    document.getElementById('fUniversity2')?.addEventListener('change', function () {
+        const prevLoc2 = document.getElementById('prevLoc2');
+        prevLoc2.innerHTML = this.value
+            ? `<i class="fi fi-rr-marker"></i> ${this.value}`
+            : `<i class="fi fi-rr-marker"></i> —`;
+    });
+
+    /* ─── ADVISOR SEARCH (campusForm) ─── */
+    const searchInput2  = document.getElementById('searchInput2');
+    const dropdown2     = document.getElementById('dropdown2');
+    const searchArea2   = document.getElementById('searchArea2');
+    const selectedArea2 = document.getElementById('selectedArea2');
+    const emptyMsg2     = document.getElementById('emptyMsg2');
+    const noResults2    = document.getElementById('noResults2');
+    const allRows2      = document.querySelectorAll('#dropdown2 .d-row');
+    const selected2     = new Set();
+
+    searchInput2.addEventListener('focus', () => dropdown2.classList.add('open'));
+    searchInput2.addEventListener('blur',  () => setTimeout(() => dropdown2.classList.remove('open'), 150));
+
+    searchInput2.addEventListener('input', () => {
+        const q = searchInput2.value.toLowerCase().trim();
+        let visible = 0;
+        allRows2.forEach(row => {
+            if (selected2.has(row.dataset.id)) { row.classList.add('hidden'); return; }
+            const match = row.dataset.name.toLowerCase().includes(q) ||
+                          row.dataset.institution.toLowerCase().includes(q) ||
+                          row.dataset.role.toLowerCase().includes(q);
+            row.classList.toggle('hidden', !match);
+            if (match) visible++;
+        });
+        noResults2.style.display = visible === 0 ? 'block' : 'none';
+        dropdown2.classList.add('open');
+    });
+
+    allRows2.forEach(row => {
+        row.addEventListener('mousedown', e => {
+            e.preventDefault();
+            const d = row.dataset;
+            if (selected2.has(d.id)) return;
+            selected2.add(d.id);
+            row.classList.add('hidden');
+
+            searchArea2.style.display = 'none';
+            dropdown2.classList.remove('open');
+            searchInput2.value = '';
+            emptyMsg2.style.display = 'none';
+
+            const card = document.createElement('div');
+            card.className = 'sel-card';
+            card.dataset.id = d.id;
+            card.innerHTML = `
+                <div class="sel-avatar">${d.initials}</div>
+                <div class="sel-body">
+                    <div class="sel-name">${d.name}</div>
+                    <span class="sel-role">${d.role}</span>
+                    <span class="sel-institution"> · ${d.institution}</span>
+                </div>
+                <button class="sel-remove" title="Remove">&times;</button>`;
+
+            card.querySelector('.sel-remove').addEventListener('click', () => {
+                selected2.delete(d.id);
+                card.remove();
+                row.classList.remove('hidden');
+                if (selected2.size === 0) {
+                    emptyMsg2.style.display = 'block';
+                    searchArea2.style.display = 'block';
+                }
+            });
+
+            selectedArea2.appendChild(card);
+        });
+    });
+
+    /* ─── SECRETARY SEARCH (campusForm) ─── */
+    const secSearchInput2  = document.getElementById('secSearchInput2');
+    const secDropdown2     = document.getElementById('secDropdown2');
+    const secSearchArea2   = document.getElementById('secSearchArea2');
+    const secSelectedArea2 = document.getElementById('secSelectedArea2');
+    const secEmptyMsg2     = document.getElementById('secEmptyMsg2');
+    const secNoResults2    = document.getElementById('secNoResults2');
+    const secAllRows2      = document.querySelectorAll('#secDropdown2 .d-row');
+    const secSelected2     = new Set();
+
+    secSearchInput2.addEventListener('focus', () => secDropdown2.classList.add('open'));
+    secSearchInput2.addEventListener('blur',  () => setTimeout(() => secDropdown2.classList.remove('open'), 150));
+
+    secSearchInput2.addEventListener('input', () => {
+        const q = secSearchInput2.value.toLowerCase().trim();
+        let visible = 0;
+        secAllRows2.forEach(row => {
+            if (secSelected2.has(row.dataset.id)) { row.classList.add('hidden'); return; }
+            const match = row.dataset.name.toLowerCase().includes(q) ||
+                          row.dataset.institution.toLowerCase().includes(q) ||
+                          row.dataset.role.toLowerCase().includes(q);
+            row.classList.toggle('hidden', !match);
+            if (match) visible++;
+        });
+        secNoResults2.style.display = visible === 0 ? 'block' : 'none';
+        secDropdown2.classList.add('open');
+    });
+
+    secAllRows2.forEach(row => {
+        row.addEventListener('mousedown', e => {
+            e.preventDefault();
+            const d = row.dataset;
+            if (secSelected2.has(d.id)) return;
+            secSelected2.add(d.id);
+            row.classList.add('hidden');
+
+            secSearchArea2.style.display = 'none';
+            secDropdown2.classList.remove('open');
+            secSearchInput2.value = '';
+            secEmptyMsg2.style.display = 'none';
+
+            const card = document.createElement('div');
+            card.className = 'sel-card';
+            card.dataset.id = d.id;
+            card.innerHTML = `
+                <div class="sel-avatar">${d.initials}</div>
+                <div class="sel-body">
+                    <div class="sel-name">${d.name}</div>
+                    <span class="sel-role">${d.role}</span>
+                    <span class="sel-institution"> · ${d.institution}</span>
+                </div>
+                <button class="sel-remove" title="Remove">&times;</button>`;
+
+            card.querySelector('.sel-remove').addEventListener('click', () => {
+                secSelected2.delete(d.id);
+                card.remove();
+                row.classList.remove('hidden');
+                if (secSelected2.size === 0) {
+                    secEmptyMsg2.style.display = 'block';
+                    secSearchArea2.style.display = 'block';
+                }
+            });
+
+            secSelectedArea2.appendChild(card);
+        });
+    });
+
+    /* ─── AMBASSADOR SEARCH (campusForm) ─── */
+    const ambSearchInput2  = document.getElementById('ambSearchInput2');
+    const ambDropdown2     = document.getElementById('ambDropdown2');
+    const ambSearchArea2   = document.getElementById('ambSearchArea2');
+    const ambSelectedArea2 = document.getElementById('ambSelectedArea2');
+    const ambEmptyMsg2     = document.getElementById('ambEmptyMsg2');
+    const ambNoResults2    = document.getElementById('ambNoResults2');
+    const ambAllRows2      = document.querySelectorAll('#ambDropdown2 .d-row');
+    const ambSelected2     = new Set();
+
+    ambSearchInput2.addEventListener('focus', () => ambDropdown2.classList.add('open'));
+    ambSearchInput2.addEventListener('blur',  () => setTimeout(() => ambDropdown2.classList.remove('open'), 150));
+
+    ambSearchInput2.addEventListener('input', () => {
+        const q = ambSearchInput2.value.toLowerCase().trim();
+        let visible = 0;
+        ambAllRows2.forEach(row => {
+            if (ambSelected2.has(row.dataset.id)) { row.classList.add('hidden'); return; }
+            const match = row.dataset.name.toLowerCase().includes(q) ||
+                          row.dataset.institution.toLowerCase().includes(q) ||
+                          row.dataset.role.toLowerCase().includes(q);
+            row.classList.toggle('hidden', !match);
+            if (match) visible++;
+        });
+        ambNoResults2.style.display = visible === 0 ? 'block' : 'none';
+        ambDropdown2.classList.add('open');
+    });
+
+    ambAllRows2.forEach(row => {
+        row.addEventListener('mousedown', e => {
+            e.preventDefault();
+            const d = row.dataset;
+            if (ambSelected2.has(d.id)) return;
+            ambSelected2.add(d.id);
+            row.classList.add('hidden');
+
+            ambSearchArea2.style.display = 'none';
+            ambDropdown2.classList.remove('open');
+            ambSearchInput2.value = '';
+            ambEmptyMsg2.style.display = 'none';
+
+            const card = document.createElement('div');
+            card.className = 'sel-card';
+            card.dataset.id = d.id;
+            card.innerHTML = `
+                <div class="sel-avatar">${d.initials}</div>
+                <div class="sel-body">
+                    <div class="sel-name">${d.name}</div>
+                    <span class="sel-role">${d.role}</span>
+                    <span class="sel-institution"> · ${d.institution}</span>
+                </div>
+                <button class="sel-remove" title="Remove">&times;</button>`;
+
+            card.querySelector('.sel-remove').addEventListener('click', () => {
+                ambSelected2.delete(d.id);
+                card.remove();
+                row.classList.remove('hidden');
+                if (ambSelected2.size === 0) {
+                    ambEmptyMsg2.style.display = 'block';
+                    ambSearchArea2.style.display = 'block';
+                }
+            });
+
+            ambSelectedArea2.appendChild(card);
         });
     });
 </script>
