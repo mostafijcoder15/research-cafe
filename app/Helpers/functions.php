@@ -410,9 +410,47 @@ if (!function_exists('getCurrencyCode')) {
             '$' => 'usd',
             '€' => 'eur',
             '£' => 'gbp',
+            '৳' => 'BDT',
             default => 'usd'
         };
     }
+}
+
+function bookingRefNumber($eventType, $selectedLevel, $isFree)
+{
+    // Year => 26
+    $yearPrefix = now()->format('y');
+
+    // Current Month => 03
+    $monthPrefix = now()->format('m');
+
+    // Level => 05
+    $formattedLevel = str_pad($selectedLevel, 2, '0', STR_PAD_LEFT);
+
+    // Event Prefix
+    if ($eventType === 'event') {
+        $eventPrefix = 'E';
+    } elseif ($eventType === 'workshop') {
+        $eventPrefix = 'W';
+    } elseif ($eventType === 'course') {
+        $eventPrefix = 'C';
+    } 
+
+    // Free Suffix
+    $freePrefix = $isFree === 'free' ? 'A' : '';
+
+    // Total Booking Count
+    $totalBooking = DB::table('seat_reservations')
+        ->whereNotNull('ref_no')
+        ->count();
+
+    $newSequence = $totalBooking + 1;
+
+    // Sequence => 01
+    $formattedSequence = str_pad($newSequence, 2, '0', STR_PAD_LEFT);
+
+    // Final Format => 2603-W05-01A
+    return "{$yearPrefix}{$monthPrefix}-{$eventPrefix}{$formattedLevel}-{$formattedSequence}{$freePrefix}";
 }
 
 

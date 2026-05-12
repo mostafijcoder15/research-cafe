@@ -478,8 +478,74 @@
 .mini-cal .cal-grid .cal-d.has-bk {
 	color: var(--navy);
 	font-weight: 700;
+    /* background: var(--primary-soft); */
 }
-.mini-cal .cal-grid .cal-d.has-bk::after {
+
+/* default */
+.mini-cal .cal-grid .cal-d.has-bk::after{
+	content: '';
+	position: absolute;
+	bottom: 2px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+}
+
+/* =========================
+   PAST EVENT
+========================= */
+.mini-cal .cal-grid .cal-d.bk-past{
+	background: #f1f3f5;
+	color: #8b8b8b;
+}
+
+.mini-cal .cal-grid .cal-d.bk-past:hover{
+	background: #e9ecef;
+	color: #6c757d;
+}
+
+.mini-cal .cal-grid .cal-d.bk-past::after{
+	background: #9aa0a6;
+}
+
+
+/* =========================
+   FUTURE EVENT
+========================= */
+.mini-cal .cal-grid .cal-d.bk-future{
+	background: #eef6ff;
+	color: #2563eb;
+}
+
+.mini-cal .cal-grid .cal-d.bk-future:hover{
+	background: #dbeafe;
+	color: #1d4ed8;
+}
+
+.mini-cal .cal-grid .cal-d.bk-future::after{
+	background: #3b82f6;
+}
+
+
+/* =========================
+   TODAY EVENT
+========================= */
+.mini-cal .cal-grid .cal-d.bk-today{
+	background: #ecfdf3;
+	color: #16a34a;
+}
+
+.mini-cal .cal-grid .cal-d.bk-today:hover{
+	background: #dcfce7;
+	color: #15803d;
+}
+
+.mini-cal .cal-grid .cal-d.bk-today::after{
+	background: #22c55e;
+}
+/* .mini-cal .cal-grid .cal-d.has-bk::after {
 	content: '';
 	position: absolute;
 	bottom: 2px;
@@ -489,7 +555,7 @@
 	height: 4px;
 	border-radius: 50%;
 	background: var(--accent);
-}
+} */
 .mini-cal .cal-grid .cal-d.other {
 	color: var(--text-muted);
 	opacity: .5;
@@ -552,6 +618,24 @@
 	font-size: 13px;
 	font-weight: 700;
 	color: var(--accent);
+}
+
+.amount-gold-bold {
+    font-size: 12px;
+    color: var(--accent-c);
+    font-weight: 700;
+}
+
+.gen-bdg-semi {
+    font-size: 11px; 
+    color: var(--primary);
+    background: #2d2b5512;
+    border-radius: 5px;
+    padding: 4px 10px;
+    letter-spacing: 0.06em;
+    display: inline-block;
+    width: fit-content;
+    white-space: nowrap;
 }
 
 
@@ -626,8 +710,11 @@
                         $isEnded = $now->greaterThan($endDateTime);
 
                         $isOnline = $nextBooking->session_format == 'online';
-                        $isInPerson = $nextBooking->session_format == 'in_person'; 
-
+                        $isInPerson = $nextBooking->session_format == 'in_person';
+                        
+                        $isFree = $nextBooking->admission_type === 'free';
+                        $amount = $nextBooking->paid_amount ?? 0;
+                        
                         $showMeetingLink = false; 
                         // show link before 2 hours
                         //$showMeetingLink = $now;
@@ -654,8 +741,13 @@
                                 <small>{{ $isOnline ? 'Online' : 'In Person' }}</small>
                             </div>
                             <div class="next-info">
-                                <div class="bold-line">{{ $nextBooking->title }} 
-                                    <span class="gen-badge course ms-2">
+                                <a href="{{ url('/event/details/'.$nextBooking->id) }}">
+                                    <div class="bold-line">{{ $nextBooking->title }}  </div>
+                                </a> 
+                               
+                                <div class="icon-text mb-2">
+                                    <div class="item">
+                                        <span class="gen-badge course">
                                         @php
                                             $create_type = [
                                               'event' => 'EVENT',
@@ -665,8 +757,7 @@
                                         @endphp
                                          {{ $create_type[$nextBooking->create_type] ?? '' }}
                                     </span>
-                                </div>
-                                <div class="icon-text mb-2">
+                                    </div>
                                     
                                     <div class="item"><i class="fi fi-rr-calendar"></i>
                                         <strong>{{ $startDateTime->format('l') }}, {{ $startDateTime->format('d M Y') }}</strong>
@@ -687,7 +778,7 @@
                                     @if($hostName)
                                     <div class="item"><i class="fi fi-rr-user"></i>{{ $hostName }}</div>
                                     @endif
-                                    <div class="item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>RC-2026-0301-A</strong></div>
+                                    <div class="item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>{{$nextBooking->ref_no ?? 'N/A'}}</strong></div>
                                 </div>
                                 @if($isOnline)
                                     @if($showMeetingLink && $nextBooking->venue_session_link)
@@ -720,8 +811,12 @@
                                 @endif
                             </div>
                             <div class="next-actions">
-                                {{-- <button class="btn-rc btn-rc-primary"><i class="fi fi-rr-video-camera"></i>Join Now</button> --}}
-                                <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ $create_type[$nextBooking->create_type] ?? '' }} - RESERVE A SEAT">Confirmation</button> 
+                                @if($isInPerson)
+                                    <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                @endif
+                                @if(!$isFree && !empty($amount)) 
+                                    <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ $create_type[$nextBooking->create_type] ?? '' }} - RESERVE A SEAT">Confirmation</button> 
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -733,275 +828,30 @@
                         <!-- Controls -->
                         <div class="controls-row">
                             <div class="tabs">
-                                <button class="tab active">All Bookings <span class="cnt">{{ $totalBookings ?? 0}}</span></button>
-                                <button class="tab">Upcoming <span class="cnt">{{ $upcomingBooking ?? 0}}</span></button>
-                                <button class="tab">Past <span class="cnt">{{ $pastBooking ?? 0}}</span></button>
+                                <button class="tab active tab_section_filter" data-status="all">All Bookings <span class="cnt">{{ $allTabBookings ?? 0}}</span></button>
+                                <button class="tab tab_section_filter" data-status="upcoming">Upcoming <span class="cnt">{{ $upcomingTabBooking ?? 0}}</span></button>
+                                <button class="tab tab_section_filter" data-status="past">Past <span class="cnt">{{ $pastTabBooking ?? 0}}</span></button>
                             </div>
                             <div class="filter-row toolbar">
-                                <select class="filter-select">
-									<option>All Types</option>
-									<option>Course</option>
-									<option>Workshop</option>
-									<option>Event</option>
+                                <select class="filter-select filter-type">
+									<option value="all_types">All Types</option>
+									<option value="course">Course</option>
+									<option value="workshop">Workshop</option>
+									<option value="event">Event</option>
                                 </select>
-                                <select class="filter-select">
-									<option>All Formats</option>
-									<option>Online</option>
-									<option>In-Person</option>
+                                <select class="filter-select filter-format">
+									<option value="all_formats">All Formats</option>
+									<option value="online">Online</option>
+									<option value="in_person">In-Person</option>
                                 </select>
                                 <div class="search-wrap">
 									<i class="fi fi-rr-search"></i>
-									<input class="search-input" type="text" placeholder="Search bookings…">
+									<input class="search-input search_section" type="text" placeholder="Search bookings…">
                                 </div>
                             </div>
                         </div>
                         <!-- BOOKING CARDS -->
-                        <div class="booking-list">
-                            <!-- 1 | COURSE · Online · Link LIVE -->
-                            <div class="rc-card">
-                                <div class="row g-3 align-items-start">
-                                    <div class="col-auto big-date">
-                                        <div class="date-box date-box-course">
-                                            <div class="date">01</div>
-                                            <div class="month">Mar</div>
-                                            <div class="year">2026</div>
-                                        </div>
-                                        <div class="time"><i class="fi fi-rr-clock"></i>14:00–17:00</div>
-                                    </div>
-                                    <div class="col card-info">
-                                        <div class="bk-top-row">
-                                            <span class="gen-badge course">Course</span>
-                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
-                                            <span class="gen-bdg-bold">RC-2026-0301-A</span>
-                                        </div>
-                                        <div class="bold-line-sm">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Prof. Amara Nwosu</strong> &nbsp;·&nbsp; Dept. of Social Science Research</div>
-                                        </div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i>3 hours</div>
-                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
-                                            <div class="item"><i class="fi fi-rr-book-alt"></i>Expert level</div>
-                                        </div>
-                                        <div class="link-reveal">
-                                            <i class="fi fi-rr-video-camera"></i>
-                                            <div>
-                                            <div class="lr-label">Meeting Link — Now Active</div>
-                                            <a class="lr-url" href="#">https://meet.google.com/rc-qual-2026</a>
-                                            </div>
-                                            <button class="btn-rc-light-sm">Copy Link</button>
-                                        </div>
-                                    </div>
-                                    <div class="col-auto text-end">
-                                        <div class="text-end mb-3">
-                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£85.00 Paid</div>
-                                            <div class="light-text mt-0">Admission fee</div>
-                                        </div>
-                                        {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
-                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- 2 | WORKSHOP · In-Person · Venue Locked -->
-                            <div class="rc-card">
-                                <div class="row g-3 align-items-start">
-                                    <div class="col-auto big-date">
-                                        <div class="date-box date-box-workshop">
-                                            <div class="date">08</div>
-                                            <div class="month">Mar</div>
-                                            <div class="year">2026</div>
-                                        </div>
-                                        <div class="time"><i class="fi fi-rr-clock"></i>10:00–13:30</div>
-                                    </div>
-                                    <div class="col card-info">
-                                        <div class="bk-top-row">
-                                            <span class="gen-badge workshop">Workshop</span>
-                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
-                                            <span class="gen-bdg-bold">RC-2026-0308-B</span>
-                                        </div>
-                                        <div class="bold-line-sm">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Dr. Leon Marchetti</strong> &nbsp;·&nbsp; Centre for Academic Communication</div>
-                                        </div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i>3.5 hours</div>
-                                            <div class="item"><i class="fi fi-rr-marker"></i>In-Person</div>
-                                            <div class="item"><i class="fi fi-rr-tools"></i>Hands-on</div>
-                                        </div>
-                                        <div class="link-reveal locked">
-                                            <i class="fi fi-rr-lock"></i>
-                                            <div class="label"><i class="fi fi-rr-marker"></i> Venue address will appear here 2 hours before the workshop</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-auto text-end">
-                                        <div class="text-end mb-3">
-                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£65.00 Paid</div>
-                                            <div class="light-text mt-0">Admission fee</div>
-                                        </div>
-                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- 3 | EVENT · Online · Link Locked -->
-                            <div class="rc-card">
-                                <div class="row g-3 align-items-start">
-                                    <div class="col-auto big-date">
-                                        <div class="date-box date-box-event">
-                                            <div class="date">14</div>
-                                            <div class="month">Mar</div>
-                                            <div class="year">2026</div>
-                                        </div>
-                                        <div class="time"><i class="fi fi-rr-clock"></i>18:00–20:00</div>
-                                    </div>
-                                    <div class="col card-info">
-                                        <div class="bk-top-row">
-                                            <span class="gen-badge event">Event</span>
-                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
-                                            <span class="gen-bdg-bold">RC-2026-0314-C</span>
-                                        </div>
-                                        <div class="bold-line-sm">Keynote Lecture Series: The Future of AI in Research — Ethics, Applications &amp; Governance</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-user"></i>Presented by: <strong>Prof. Sarah O'Brien</strong> &nbsp;·&nbsp; Research Café Annual Keynote Series</div>
-                                        </div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i>2 hours</div>
-                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
-                                            <div class="item"><i class="fi fi-rr-star"></i>Keynote &amp; Q&amp;A</div>
-                                        </div>
-                                        <div class="link-reveal locked">
-                                            <i class="fi fi-rr-lock"></i>
-                                            <div class="label"><i class="fi fi-rr-link-alt"></i> Meeting link will appear here 2 hours before the event</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-auto text-end">
-                                        <div class="text-end mb-3">
-                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£25.00 Paid</div>
-                                            <div class="light-text mt-0">Event ticket</div>
-                                        </div>
-                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rc-card">
-                                <div class="row g-3 align-items-start">
-                                    <div class="col-auto big-date">
-                                        <div class="date-box date-box-course">
-                                            <div class="date">01</div>
-                                            <div class="month">Mar</div>
-                                            <div class="year">2026</div>
-                                        </div>
-                                        <div class="time"><i class="fi fi-rr-clock"></i>14:00–17:00</div>
-                                    </div>
-                                    <div class="col card-info">
-                                        <div class="bk-top-row">
-                                            <span class="gen-badge course">Course</span>
-                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
-                                            <span class="gen-bdg-bold">RC-2026-0301-A</span>
-                                        </div>
-                                        <div class="bold-line-sm">Advanced Qualitative Research: Grounded Theory &amp; Narrative Analysis</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Prof. Amara Nwosu</strong> &nbsp;·&nbsp; Dept. of Social Science Research</div>
-                                        </div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i>3 hours</div>
-                                            <div class="item"><i class="fi fi-rr-computer"></i>Online</div>
-                                            <div class="item"><i class="fi fi-rr-book-alt"></i>Expert level</div>
-                                        </div>
-                                        <div class="link-reveal locked">
-                                            <i class="fi fi-rr-lock"></i>
-                                            <div class="label"><i class="fi fi-rr-marker"></i> Venue address will appear here 2 hours before the workshop</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-auto text-end">
-                                        <div class="text-end mb-3">
-                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£85.00 Paid</div>
-                                            <div class="light-text mt-0">Admission fee</div>
-                                        </div>
-                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- 2 | WORKSHOP · In-Person · Venue Locked -->
-                            <div class="rc-card">
-                                <div class="row g-3 align-items-start">
-                                    <div class="col-auto big-date">
-                                        <div class="date-box date-box-workshop">
-                                            <div class="date">08</div>
-                                            <div class="month">Mar</div>
-                                            <div class="year">2026</div>
-                                        </div>
-                                        <div class="time"><i class="fi fi-rr-clock"></i>10:00–13:30</div>
-                                    </div>
-                                    <div class="col card-info">
-                                        <div class="bk-top-row">
-                                            <span class="gen-badge workshop">Workshop</span>
-                                            <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
-                                            <span class="gen-bdg-bold">RC-2026-0308-B</span>
-                                        </div>
-                                        <div class="bold-line-sm">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-user"></i>Led by: <strong>Dr. Leon Marchetti</strong> &nbsp;·&nbsp; Centre for Academic Communication</div>
-                                        </div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i>3.5 hours</div>
-                                            <div class="item"><i class="fi fi-rr-marker"></i>In-Person</div>
-                                            <div class="item"><i class="fi fi-rr-tools"></i>Hands-on</div>
-                                        </div>
-                                        <div class="link-reveal locked">
-                                            <i class="fi fi-rr-lock"></i>
-                                            <div class="label"><i class="fi fi-rr-marker"></i> Venue address will appear here 2 hours before the workshop</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-auto text-end">
-                                        <div class="text-end mb-3">
-                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£65.00 Paid</div>
-                                            <div class="light-text mt-0">Admission fee</div>
-                                        </div>
-                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- 4 | EVENT · In-Person · Past / Attended -->
-                            <div class="rc-card past">
-                                <div class="row g-3 align-items-start">
-                                    <div class="col-auto big-date">
-                                        <div class="date-box date-box-past">
-                                            <div class="date">20</div>
-                                            <div class="month">Feb</div>
-                                            <div class="year">2026</div>
-                                        </div>
-                                        <div class="time"><i class="fi fi-rr-clock"></i>10:00–16:00</div>
-                                    </div>
-                                    <div class="col card-info">
-                                        <div class="bk-top-row">
-                                            <span class="gen-badge event">Event</span>
-                                            <span class="gen-badge">✓ Attended</span>
-                                            <span class="gen-bdg-bold">RC-2026-0220-G</span>
-                                        </div>
-                                        <div class="bold-line-sm">Research Ethics in the Digital Age: Annual Colloquium</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-user"></i>Hosted by: <strong>Research Café</strong> &nbsp;·&nbsp; Imperial College London, Great Hall</div>
-                                        </div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-marker"></i>Imperial College London, Great Hall</div>
-                                            <div class="item"><i class="fi fi-rr-clock"></i>6 hours</div>
-                                            <div class="item"><i class="fi fi-rr-marker"></i>In-Person</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-auto text-end">
-                                        <div class="text-end mb-3">
-                                            <div class="amount-green-bold"><i class="fi fi-rr-check me-1"></i>£35.00 Paid</div>
-                                        </div>
-                                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass'])}}" data-eye_brow="Booking Entry Pass" data-title="Lorem Ipsum is simply dummy text of the printing and typesetting industry."><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                                        <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button>
-                                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation'])}}" data-eye_brow="Booking Confirmation" data-title="Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals">Confirmation</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="booking-list" id="booking-list"></div>
                         <!-- /booking-list -->
                     </div>
                     <!-- /main col -->
@@ -1042,6 +892,15 @@
                                 {{-- <a href="#" class="act-link">Full view →</a> --}}
                             </div>
                             <div class="mini-cal">
+                                <div class="cal-nav">
+                                    <button id="prevBtn"><i class="fi fi-rr-angle-small-left"></i></button>
+                                    <h4 id="calTitle"></h4>
+                                    <button id="nextBtn"><i class="fi fi-rr-angle-small-right"></i></button>
+                                </div>
+
+                                <div class="cal-grid" id="calGrid"></div>
+                            </div>
+                            {{-- <div class="mini-cal">
                                 <div class="cal-nav">
                                     <button><i class="fi fi-rr-angle-small-left"></i></button>
                                     <h4>March 2026</h4>
@@ -1094,7 +953,7 @@
                                     <div class="cal-d">30</div>
                                     <div class="cal-d">31</div>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                         <!-- Booking References -->
                         {{-- <div class="rc-card mb-4">
@@ -1213,6 +1072,151 @@
 @push('js')
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
+
+    // Booking Calender
+    window.bookingDates = @json($bookingDates);
+
+  
+    let current = new Date();
+    let bookingDates = window.bookingDates || {};
+
+    function renderCalendar(date) {
+        const grid = document.getElementById("calGrid");
+        const title = document.getElementById("calTitle");
+
+        grid.innerHTML = "";
+
+        let year = date.getFullYear();
+        let month = date.getMonth();
+
+        title.innerText = date.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+        let firstDay = new Date(year, month, 1).getDay();
+        let daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        // adjust Monday start
+        firstDay = (firstDay + 6) % 7;
+
+        // empty cells
+        for (let i = 0; i < firstDay; i++) {
+            grid.innerHTML += `<div class="cal-d other"></div>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+
+            let dayStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+            let bookingClass = "";
+
+            if (bookingDates[dayStr]) {
+
+                let eventDate = new Date(dayStr);
+                eventDate.setHours(0,0,0,0);
+
+                let todayDate = new Date();
+                todayDate.setHours(0,0,0,0);
+
+                if (eventDate.getTime() === todayDate.getTime()) {
+
+                    bookingClass = "bk-today";
+
+                } else if (eventDate < todayDate) {
+
+                    bookingClass = "bk-past";
+
+                } else {
+
+                    bookingClass = "bk-future";
+                }
+            }
+            let today = new Date();
+
+            let isToday = (
+                d === today.getDate() &&
+                month === today.getMonth() &&
+                year === today.getFullYear()
+            ) ? "today" : "";
+
+                grid.innerHTML += `
+                <div class="cal-d 
+                    ${bookingDates[dayStr] ? 'has-bk' : ''} 
+                    ${bookingClass} 
+                    ${isToday}">
+                    ${d}
+                </div>
+            `;
+        }
+
+        // for (let d = 1; d <= daysInMonth; d++) {
+
+        //     let dayStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+        //     let bookingClass = "";
+
+        //     if (bookingDates[dayStr]) {
+
+        //         let eventDate = new Date(dayStr);
+        //         let todayDate = new Date();
+
+        //         // remove time
+        //         todayDate.setHours(0,0,0,0);
+
+        //         if (eventDate < todayDate) {
+        //             bookingClass = "bk-past";
+        //         } else if (eventDate.getTime() === todayDate.getTime()) {
+        //             bookingClass = "bk-today";
+        //         } else {
+        //             bookingClass = "bk-future";
+        //         }
+        //     }
+
+        //     let today = new Date();
+
+        //     let isToday = (
+        //         d === today.getDate() &&
+        //         month === today.getMonth() &&
+        //         year === today.getFullYear()
+        //     ) ? "today" : "";
+
+        //     grid.innerHTML += `
+        //         <div class="cal-d has-bk ${bookingClass} ${isToday}">
+        //             ${d}
+        //         </div>
+        //     `;
+        // }
+
+        // for (let d = 1; d <= daysInMonth; d++) {
+        //     let dayStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+        //     let hasBooking = bookingDates[dayStr] ? "has-bk" : "";
+
+        //     let today = new Date();
+        //     let isToday = (d === today.getDate() &&
+        //                 month === today.getMonth() &&
+        //                 year === today.getFullYear()) ? "today" : "";
+
+        //     grid.innerHTML += `
+        //         <div class="cal-d ${hasBooking} ${isToday}">
+        //             ${d}
+        //         </div>
+        //     `;
+        // }
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+        current.setMonth(current.getMonth() - 1);
+        renderCalendar(current);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+        current.setMonth(current.getMonth() + 1);
+        renderCalendar(current);
+    });
+
+    renderCalendar(current);
+
+    // End Booking Calender
+ 
     setTimeout(function() {
         let alertBox = document.getElementById('success-alert');
         if (alertBox) {
@@ -1224,255 +1228,309 @@
             }, 500);
         }
     }, 5000);
-// Countdown
+    // Countdown
 
- //Copy Link
-function copyMeetingLink(button) {
+    //Copy Link
+    function copyMeetingLink(button) {
 
-    let link = button.getAttribute('data-link');
+        let link = button.getAttribute('data-link');
 
-    // Fallback copy method
-    let tempInput = document.createElement('input');
-    tempInput.value = link;
+        // Fallback copy method
+        let tempInput = document.createElement('input');
+        tempInput.value = link;
 
-    document.body.appendChild(tempInput);
+        document.body.appendChild(tempInput);
 
-    tempInput.select();
-    tempInput.setSelectionRange(0, 99999);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
 
-    document.execCommand('copy');
+        document.execCommand('copy');
 
-    document.body.removeChild(tempInput);
+        document.body.removeChild(tempInput);
 
-    // Button text change
-    let oldText = button.innerText;
+        // Button text change
+        let oldText = button.innerText;
 
-    button.innerText = 'Copied!';
+        button.innerText = 'Copied!';
 
-    pop_up_msg('Copied!');
+        pop_up_msg('Copied!');
 
-    setTimeout(() => {
-        button.innerText = oldText;
-    }, 2000);
-}
-
-const eventStartStr = "{{ \Carbon\Carbon::parse($eventStartDate, 'UTC')->toIso8601String() }}";
-
-const startTime = eventStartStr ? new Date(eventStartStr).getTime() : null; 
-
-function updateCountdown() {
-
-    if (!startTime) return;
-
-    const now = new Date().getTime();
-    
-    let distance = startTime - now;
-    
-
-    // When countdown finished
-    if (distance <= 0) {
-
-        document.getElementById("cdD").innerText = '00';
-        document.getElementById("cdH").innerText = '00';
-        document.getElementById("cdM").innerText = '00';
-        document.getElementById("cdS").innerText = '00';
-
-        return;
+        setTimeout(() => {
+            button.innerText = oldText;
+        }, 2000);
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((distance / (1000 * 60)) % 60);
-    const secs = Math.floor((distance / 1000) % 60);
+    const eventStartStr = "{{ \Carbon\Carbon::parse($eventStartDate, 'UTC')->toIso8601String() }}";
 
-    document.getElementById("cdD").innerText = String(days).padStart(2, '0');
-    document.getElementById("cdH").innerText = String(hours).padStart(2, '0');
-    document.getElementById("cdM").innerText = String(mins).padStart(2, '0');
-    document.getElementById("cdS").innerText = String(secs).padStart(2, '0');
-}
+    const startTime = eventStartStr ? new Date(eventStartStr).getTime() : null; 
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
+    function updateCountdown() {
 
- 
-// function tick() {
-//   let h = parseInt(document.getElementById('cdH').textContent);
-//   let m = parseInt(document.getElementById('cdM').textContent);
-//   let s = parseInt(document.getElementById('cdS').textContent);
-//   s--; if (s < 0) { s = 59; m--; }
-//   if (m < 0) { m = 59; h--; }
-//   if (h < 0) { h = 0; m = 0; s = 0; }
-//   document.getElementById('cdH').textContent = String(h).padStart(2,'0');
-//   document.getElementById('cdM').textContent = String(m).padStart(2,'0');
-//   document.getElementById('cdS').textContent = String(s).padStart(2,'0');
-// }
-// setInterval(tick, 1000);
+        if (!startTime) return;
 
-// Tabs
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-  });
-});
+        const cdD = document.getElementById("cdD");
+        const cdH = document.getElementById("cdH");
+        const cdM = document.getElementById("cdM");
+        const cdS = document.getElementById("cdS");
+
+        // if elements not found
+        if (!cdD || !cdH || !cdM || !cdS) {
+            return;
+        }
+
+        const now = new Date().getTime();
+        
+        let distance = startTime - now;
+        
+
+        // When countdown finished
+        if (distance <= 0) {
+
+            cdD.innerText = '00';
+            cdH.innerText = '00';
+            cdM.innerText = '00';
+            cdS.innerText = '00';
+            return; 
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((distance / (1000 * 60)) % 60);
+        const secs = Math.floor((distance / 1000) % 60);
+
+        document.getElementById("cdD").innerText = String(days).padStart(2, '0');
+        document.getElementById("cdH").innerText = String(hours).padStart(2, '0');
+        document.getElementById("cdM").innerText = String(mins).padStart(2, '0');
+        document.getElementById("cdS").innerText = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000); 
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+        });
+    });
+
+    $(function(){
+        fetch_sub_content(
+            '#booking-list',
+            "{!! route('cafe.sub-content', ['name'=>'booking_list']) !!}",
+        ); 
+
+        $(".tab_section_filter").on("click", function(){
+
+            var filter_status = $(this).attr("data-status");
+
+            var obj ={
+                'filter_status':filter_status, 
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('cafe.sub-content', ['name'=>'booking_list']) }}?"+form_data;  
+
+            fetch_sub_content(
+                '#booking-list',url 
+            );
+        });
+
+        $(".search_section").on("keyup", function(){
+            var search_value = $(this).val();
+            var obj ={
+                'search_value':search_value, 
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('cafe.sub-content', ['name'=>'booking_list']) }}?"+form_data;   
+
+            fetch_sub_content(
+                '#booking-list',url 
+            );
+        });
+
+
+        $(".filter-type, .filter-format").on("change", function () {
+
+            var type = $(".filter-type").val();
+            var format = $(".filter-format").val();
+
+            var obj = {
+                type: type,
+                format: format,
+            };
+
+            var form_data = $.param(obj);
+
+            var url = "{{ route('cafe.sub-content', ['name'=>'booking_list']) }}?" + form_data;
+
+            fetch_sub_content('#booking-list', url);
+        });
+    });
+
+
 
 // Confirmation modal data
-const bookings = [
-  { ref: 'RC-2026-0301-A', title: 'Advanced Qualitative Research: Grounded Theory & Narrative Analysis', date: 'Sunday, 1 March 2026', time: '14:00 – 17:00 GMT', format: 'Online', amount: '£85.00', host: 'Prof. Amara Nwosu · Dept. of Social Science Research', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
-  { ref: 'RC-2026-0308-B', title: 'Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals', date: 'Sunday, 8 March 2026', time: '10:00 – 13:30 GMT', format: 'In-Person', amount: '£65.00', host: 'Dr. Leon Marchetti · Centre for Academic Communication', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
-  { ref: 'RC-2026-0314-C', title: 'Keynote Lecture Series: The Future of AI in Research — Ethics, Applications & Governance', date: 'Saturday, 14 March 2026', time: '18:00 – 20:00 GMT', format: 'Online', amount: '£25.00', host: "Prof. Sarah O'Brien · Research Café Annual Keynote Series", status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
-  { ref: 'RC-2026-0322-D', title: "Systematic Review & Meta-Analysis: A Practitioner's Workshop", date: 'Sunday, 22 March 2026', time: '09:30 – 13:00 GMT', format: 'In-Person', amount: '£120.00', host: 'Dr. Rania Hassan · Evidence Synthesis Research Unit', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
-  { ref: 'RC-2026-0329-E', title: 'Data Visualisation Bootcamp: From Raw Data to Compelling Research Narratives', date: 'Sunday, 29 March 2026', time: '15:00 – 18:00 GMT', format: 'Online', amount: '£55.00', host: 'Prof. James Thornton · Biomedical Data Science Institute', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
-  { ref: 'RC-2026-0220-G', title: 'Research Ethics in the Digital Age: Annual Colloquium', date: 'Friday, 20 February 2026', time: '10:00 – 16:00 GMT', format: 'In-Person', amount: '£35.00', host: 'Research Café · Imperial College London, Great Hall', status: '✓ Attended', statusSub: 'This booking has been completed. Thank you for attending.' }
-];
+// const bookings = [
+//   { ref: 'RC-2026-0301-A', title: 'Advanced Qualitative Research: Grounded Theory & Narrative Analysis', date: 'Sunday, 1 March 2026', time: '14:00 – 17:00 GMT', format: 'Online', amount: '£85.00', host: 'Prof. Amara Nwosu · Dept. of Social Science Research', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+//   { ref: 'RC-2026-0308-B', title: 'Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals', date: 'Sunday, 8 March 2026', time: '10:00 – 13:30 GMT', format: 'In-Person', amount: '£65.00', host: 'Dr. Leon Marchetti · Centre for Academic Communication', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+//   { ref: 'RC-2026-0314-C', title: 'Keynote Lecture Series: The Future of AI in Research — Ethics, Applications & Governance', date: 'Saturday, 14 March 2026', time: '18:00 – 20:00 GMT', format: 'Online', amount: '£25.00', host: "Prof. Sarah O'Brien · Research Café Annual Keynote Series", status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+//   { ref: 'RC-2026-0322-D', title: "Systematic Review & Meta-Analysis: A Practitioner's Workshop", date: 'Sunday, 22 March 2026', time: '09:30 – 13:00 GMT', format: 'In-Person', amount: '£120.00', host: 'Dr. Rania Hassan · Evidence Synthesis Research Unit', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+//   { ref: 'RC-2026-0329-E', title: 'Data Visualisation Bootcamp: From Raw Data to Compelling Research Narratives', date: 'Sunday, 29 March 2026', time: '15:00 – 18:00 GMT', format: 'Online', amount: '£55.00', host: 'Prof. James Thornton · Biomedical Data Science Institute', status: '✓ Confirmed & Paid', statusSub: 'Your place is secured. A confirmation was sent to your registered email.' },
+//   { ref: 'RC-2026-0220-G', title: 'Research Ethics in the Digital Age: Annual Colloquium', date: 'Friday, 20 February 2026', time: '10:00 – 16:00 GMT', format: 'In-Person', amount: '£35.00', host: 'Research Café · Imperial College London, Great Hall', status: '✓ Attended', statusSub: 'This booking has been completed. Thank you for attending.' }
+// ];
 
-let currentRef = '';
+// let currentRef = '';
 
-function openModal(index) {
-  const b = bookings[index];
-  currentRef = b.ref;
-  document.getElementById('confModalTitle').textContent = b.title;
-  document.getElementById('confRef').textContent = b.ref;
-  document.getElementById('confSession').textContent = b.title;
-  document.getElementById('confDate').textContent = b.date;
-  document.getElementById('confTime').textContent = b.time;
-  document.getElementById('confFormat').textContent = b.format;
-  document.getElementById('confAmount').textContent = b.amount;
-  document.getElementById('confHost').textContent = b.host;
-  document.getElementById('confStatus').innerHTML = b.status;
-  document.getElementById('confStatusSub').textContent = b.statusSub;
+// function openModal(index) {
+//   const b = bookings[index];
+//   currentRef = b.ref;
+//   document.getElementById('confModalTitle').textContent = b.title;
+//   document.getElementById('confRef').textContent = b.ref;
+//   document.getElementById('confSession').textContent = b.title;
+//   document.getElementById('confDate').textContent = b.date;
+//   document.getElementById('confTime').textContent = b.time;
+//   document.getElementById('confFormat').textContent = b.format;
+//   document.getElementById('confAmount').textContent = b.amount;
+//   document.getElementById('confHost').textContent = b.host;
+//   document.getElementById('confStatus').innerHTML = b.status;
+//   document.getElementById('confStatusSub').textContent = b.statusSub;
 
-  const bar = document.querySelector('.conf-status-bar');
-  if (b.status.includes('Attended')) {
-    bar.style.background = 'var(--surface-alt)';
-    bar.style.borderColor = 'var(--border)';
-    bar.querySelectorAll('.conf-status-text, .conf-status-sub, .conf-status-dot').forEach(el => { el.style.color = 'var(--text-muted)'; });
-    bar.querySelector('.conf-status-dot').style.background = 'var(--text-muted)';
-    bar.querySelector('.conf-status-dot').style.animation = 'none';
-  } else {
-    bar.style.background = 'var(--success-soft)';
-    bar.style.borderColor = 'var(--green-bdr)';
-    bar.querySelectorAll('.conf-status-text, .conf-status-sub').forEach(el => { el.style.color = 'var(--success)'; });
-    bar.querySelector('.conf-status-dot').style.background = 'var(--success)';
-    bar.querySelector('.conf-status-dot').style.animation = 'pulse 2s infinite';
-  }
+//   const bar = document.querySelector('.conf-status-bar');
+//   if (b.status.includes('Attended')) {
+//     bar.style.background = 'var(--surface-alt)';
+//     bar.style.borderColor = 'var(--border)';
+//     bar.querySelectorAll('.conf-status-text, .conf-status-sub, .conf-status-dot').forEach(el => { el.style.color = 'var(--text-muted)'; });
+//     bar.querySelector('.conf-status-dot').style.background = 'var(--text-muted)';
+//     bar.querySelector('.conf-status-dot').style.animation = 'none';
+//   } else {
+//     bar.style.background = 'var(--success-soft)';
+//     bar.style.borderColor = 'var(--green-bdr)';
+//     bar.querySelectorAll('.conf-status-text, .conf-status-sub').forEach(el => { el.style.color = 'var(--success)'; });
+//     bar.querySelector('.conf-status-dot').style.background = 'var(--success)';
+//     bar.querySelector('.conf-status-dot').style.animation = 'pulse 2s infinite';
+//   }
 
-  const copyBtn = document.getElementById('confRefCopy');
-  copyBtn.textContent = 'Copy';
-  copyBtn.classList.remove('copied');
+//   const copyBtn = document.getElementById('confRefCopy');
+//   copyBtn.textContent = 'Copy';
+//   copyBtn.classList.remove('copied');
 
-  document.getElementById('confModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+//   document.getElementById('confModal').classList.add('open');
+//   document.body.style.overflow = 'hidden';
+// }
 
-function closeModal() {
-  document.getElementById('confModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
+// function closeModal() {
+//   document.getElementById('confModal').classList.remove('open');
+//   document.body.style.overflow = '';
+// }
 
-function copyRef() {
-  navigator.clipboard.writeText(currentRef).catch(() => {});
-  const btn = document.getElementById('confRefCopy');
-  btn.textContent = 'Copied!';
-  btn.classList.add('copied');
-  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
-}
+// function copyRef() {
+//   navigator.clipboard.writeText(currentRef).catch(() => {});
+//   const btn = document.getElementById('confRefCopy');
+//   btn.textContent = 'Copied!';
+//   btn.classList.add('copied');
+//   setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+// }
 
-function resendEmail() {
-  const btn = event.currentTarget;
-  const orig = btn.innerHTML;
-  btn.textContent = 'Sent ✓';
-  btn.style.color = 'var(--success)';
-  btn.style.borderColor = 'var(--green-bdr)';
-  btn.style.background = 'var(--success-soft)';
-  setTimeout(() => { btn.innerHTML = orig; btn.style = ''; }, 2500);
-}
+// function resendEmail() {
+//   const btn = event.currentTarget;
+//   const orig = btn.innerHTML;
+//   btn.textContent = 'Sent ✓';
+//   btn.style.color = 'var(--success)';
+//   btn.style.borderColor = 'var(--green-bdr)';
+//   btn.style.background = 'var(--success-soft)';
+//   setTimeout(() => { btn.innerHTML = orig; btn.style = ''; }, 2500);
+// }
 
-function downloadPDF() {
-  const btn = event.currentTarget;
-  const orig = btn.innerHTML;
-  btn.textContent = 'Preparing…';
-  setTimeout(() => { btn.innerHTML = orig; }, 1800);
-}
+// function downloadPDF() {
+//   const btn = event.currentTarget;
+//   const orig = btn.innerHTML;
+//   btn.textContent = 'Preparing…';
+//   setTimeout(() => { btn.innerHTML = orig; }, 1800);
+// }
 
-document.getElementById('confModal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
+// document.getElementById('confModal').addEventListener('click', function(e) {
+//   if (e.target === this) closeModal();
+// });
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePass(); } });
+// document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePass(); } });
 
 // Entry Pass
-const passes = [
-  null,
-  { ref: 'RC-2026-0308-B', type: 'Workshop', title: 'Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals', date: 'Sunday, 8 March 2026', time: '10:00 – 13:30 GMT', venue: 'Centre for Academic Communication, London', host: 'Dr. Leon Marchetti', status: 'active' },
-  null,
-  { ref: 'RC-2026-0322-D', type: 'Course', title: "Systematic Review & Meta-Analysis: A Practitioner's Workshop", date: 'Sunday, 22 March 2026', time: '09:30 – 13:00 GMT', venue: 'Evidence Synthesis Research Unit, London', host: 'Dr. Rania Hassan', status: 'active' },
-  null,
-  { ref: 'RC-2026-0220-G', type: 'Event', title: 'Research Ethics in the Digital Age: Annual Colloquium', date: 'Friday, 20 February 2026', time: '10:00 – 16:00 GMT', venue: 'Imperial College London, Great Hall', host: 'Research Café', status: 'attended' }
-];
+// const passes = [
+//   null,
+//   { ref: 'RC-2026-0308-B', type: 'Workshop', title: 'Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals', date: 'Sunday, 8 March 2026', time: '10:00 – 13:30 GMT', venue: 'Centre for Academic Communication, London', host: 'Dr. Leon Marchetti', status: 'active' },
+//   null,
+//   { ref: 'RC-2026-0322-D', type: 'Course', title: "Systematic Review & Meta-Analysis: A Practitioner's Workshop", date: 'Sunday, 22 March 2026', time: '09:30 – 13:00 GMT', venue: 'Evidence Synthesis Research Unit, London', host: 'Dr. Rania Hassan', status: 'active' },
+//   null,
+//   { ref: 'RC-2026-0220-G', type: 'Event', title: 'Research Ethics in the Digital Age: Annual Colloquium', date: 'Friday, 20 February 2026', time: '10:00 – 16:00 GMT', venue: 'Imperial College London, Great Hall', host: 'Research Café', status: 'attended' }
+// ];
 
-let currentQR = null;
+// let currentQR = null;
 
-function openPass(index) {
-  const p = passes[index];
-  if (!p) return;
+// function openPass(index) {
+//   const p = passes[index];
+//   if (!p) return;
 
-  document.getElementById('passEventName').textContent = p.title;
-  document.getElementById('passDate').textContent = p.date;
-  document.getElementById('passTime').textContent = p.time;
-  document.getElementById('passVenue').textContent = p.venue;
-  document.getElementById('passHost').textContent = p.host;
-  document.getElementById('passRef').textContent = p.ref;
-  document.getElementById('passTypeBadge').textContent = 'In-Person ' + p.type;
+//   document.getElementById('passEventName').textContent = p.title;
+//   document.getElementById('passDate').textContent = p.date;
+//   document.getElementById('passTime').textContent = p.time;
+//   document.getElementById('passVenue').textContent = p.venue;
+//   document.getElementById('passHost').textContent = p.host;
+//   document.getElementById('passRef').textContent = p.ref;
+//   document.getElementById('passTypeBadge').textContent = 'In-Person ' + p.type;
 
-  const dot = document.getElementById('passDot');
-  const pill = document.getElementById('passValidPill');
-  const pillLabel = document.getElementById('passValidLabel');
+//   const dot = document.getElementById('passDot');
+//   const pill = document.getElementById('passValidPill');
+//   const pillLabel = document.getElementById('passValidLabel');
 
-  if (p.status === 'attended') {
-    dot.style.background = '#94a3b8';
-    dot.style.animation = 'none';
-    pill.style.background = 'var(--surface-alt)';
-    pill.style.color = 'var(--text-muted)';
-    pill.style.borderColor = 'var(--border)';
-    pillLabel.textContent = 'Event Attended';
-  } else {
-    dot.style.background = '#4ade80';
-    dot.style.animation = 'pulse 1.8s infinite';
-    pill.style.background = 'var(--success-soft)';
-    pill.style.color = 'var(--success)';
-    pill.style.borderColor = 'var(--green-bdr)';
-    pillLabel.textContent = 'Valid for Entry';
-  }
+//   if (p.status === 'attended') {
+//     dot.style.background = '#94a3b8';
+//     dot.style.animation = 'none';
+//     pill.style.background = 'var(--surface-alt)';
+//     pill.style.color = 'var(--text-muted)';
+//     pill.style.borderColor = 'var(--border)';
+//     pillLabel.textContent = 'Event Attended';
+//   } else {
+//     dot.style.background = '#4ade80';
+//     dot.style.animation = 'pulse 1.8s infinite';
+//     pill.style.background = 'var(--success-soft)';
+//     pill.style.color = 'var(--success)';
+//     pill.style.borderColor = 'var(--green-bdr)';
+//     pillLabel.textContent = 'Valid for Entry';
+//   }
 
-  const qrBox = document.getElementById('passQrBox');
-  qrBox.innerHTML = '';
-  const qrData = `RC-PASS|REF:${p.ref}|ATTENDEE:DEMO-STUDENT|MEM:26010001|${p.date}`;
-  try {
-    currentQR = new QRCode(qrBox, { text: qrData, width: 104, height: 104, colorDark: '#1e1b3a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-  } catch(e) {
-    qrBox.innerHTML = '<div style="font-size:9px;color:var(--text-muted);text-align:center;padding:8px;">QR unavailable</div>';
-  }
+//   const qrBox = document.getElementById('passQrBox');
+//   qrBox.innerHTML = '';
+//   const qrData = `RC-PASS|REF:${p.ref}|ATTENDEE:DEMO-STUDENT|MEM:26010001|${p.date}`;
+//   try {
+//     currentQR = new QRCode(qrBox, { text: qrData, width: 104, height: 104, colorDark: '#1e1b3a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+//   } catch(e) {
+//     qrBox.innerHTML = '<div style="font-size:9px;color:var(--text-muted);text-align:center;padding:8px;">QR unavailable</div>';
+//   }
 
-  document.getElementById('passModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+//   document.getElementById('passModal').classList.add('open');
+//   document.body.style.overflow = 'hidden';
+// }
 
-function closePass() {
-  document.getElementById('passModal').classList.remove('open');
-  document.body.style.overflow = '';
-  setTimeout(() => { document.getElementById('passQrBox').innerHTML = ''; currentQR = null; }, 300);
-}
+// function closePass() {
+//   document.getElementById('passModal').classList.remove('open');
+//   document.body.style.overflow = '';
+//   setTimeout(() => { document.getElementById('passQrBox').innerHTML = ''; currentQR = null; }, 300);
+// }
 
-function downloadPass() {
-  const btn = event.currentTarget;
-  const orig = btn.innerHTML;
-  btn.textContent = 'Preparing…';
-  setTimeout(() => { btn.innerHTML = orig; }, 1800);
-}
+// function downloadPass() {
+//   const btn = event.currentTarget;
+//   const orig = btn.innerHTML;
+//   btn.textContent = 'Preparing…';
+//   setTimeout(() => { btn.innerHTML = orig; }, 1800);
+// }
 
-document.getElementById('passModal').addEventListener('click', function(e) {
-  if (e.target === this) closePass();
-});
+// document.getElementById('passModal').addEventListener('click', function(e) {
+//   if (e.target === this) closePass();
+// });
 </script>
 @endpush

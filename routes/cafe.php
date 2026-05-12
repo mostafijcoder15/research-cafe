@@ -134,6 +134,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 App\Http\Controllers\ModalController::class,'post'
         ])->name('modal-post');
 
+        Route::get('sub-content/{name}', [
+                App\Http\Controllers\SubContentController::class, 'get'
+        ])->name('cafe.sub-content');
+
 
         Route::post('stripe', [
                 App\Http\Controllers\StripePaymentController::class, 'stripePost'

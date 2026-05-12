@@ -8,6 +8,7 @@ class SeatReservation extends Model
      protected $fillable = [
         'event_id',
         'user_id', 
+        'ref_no', 
         'card_holder_name',
         'quantity',
         'currency',
