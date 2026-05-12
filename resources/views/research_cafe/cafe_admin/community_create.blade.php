@@ -21,6 +21,7 @@
 	position: relative;
 	overflow: hidden;
 	height: 100%;
+	text-align: center;
 }
 .type-card:hover {
 	border-color: #d2cde5;
@@ -156,7 +157,6 @@
 .fsec .fsec-head .fsec-sub {
 	font-size: 12.5px;
     color: var(--text-muted);
-    margin-top: 3px;
     font-weight: 500;
 }
 .fsec .fsec-body {
@@ -258,6 +258,7 @@
 }
 .preview-stripe {
 	height: 4px;
+	background: linear-gradient(90deg, rgb(30, 34, 85), rgb(59, 63, 158));
 }
 .preview-inner {
 	padding: 14px;
@@ -266,6 +267,7 @@
 .preview-flag {
 	font-size: 22px;
 	margin-bottom: 8px;
+	color: var(--primary);
 }
 .preview-nm {
 	font-size: 14px;
@@ -531,6 +533,46 @@
 .sel-remove:hover {
 	color: #e04b4b;
 	background: #fdeaea;
+}
+
+.success-wrap {
+    animation: pop .3s cubic-bezier(.2,.8,.4,1);
+    text-align: center;
+    padding: 60px 30px;
+}
+.success-ic {
+    font-size: 52px;
+    color: var(--success);
+    margin-bottom: 14px;
+}
+.success-t {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+.success-s {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+.success-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.success-page-hidden { display: none; }
+
+#campusForm .fsec .fsec-head .fsec-num{
+	background: var(--accent);
+}
+#campusForm .preview-stripe {
+	background: linear-gradient(90deg, rgb(184, 58, 16), rgb(233, 84, 28));
+}
+#campusForm .preview-flag {
+	color: var(--accent);
 }
 
 </style>
@@ -958,7 +1000,7 @@
 											Save as Draft
 										</button>
 										<button class="btn gen_btn publish-btn-locked" id="publishBtn" onclick="handlePublish()">
-											<i class="fi fi-rr-lock"></i> Complete all fields to publish
+											<i class="fi fi-rr-rocket me-1"></i> Publish Community
 										</button>
 									</div>
 								</div>
@@ -1023,9 +1065,11 @@
 											<span class="card-title-rc">Live Preview</span>
 										</div>
 										<div class="preview-comm mt-3">
-											<div class="preview-stripe" id="prevStripe" style="background: linear-gradient(90deg, rgb(30, 34, 85), rgb(59, 63, 158));"></div>
+											<div class="preview-stripe" id="prevStripe"></div>
 											<div class="preview-inner">
-												<div class="preview-flag" id="prevFlag"><i class="fi fi-rr-globe" style="color:var(--primary);font-size:22px;"></i></div>
+												<div class="preview-flag" id="prevFlag">
+													<i class="fi fi-rr-globe"></i>
+												</div>
 												<div class="preview-nm" id="prevName">Community Name</div>
 												<div class="preview-loc" id="prevLoc"><i class="fi fi-rr-marker"></i> —</div>
 												<div class="preview-desc" id="prevDesc"></div>
@@ -1381,8 +1425,8 @@
 										<button class="btn-rc btn-outline">
 											<i class="fi fi-rr-disk"></i> Save as Draft
 										</button>
-										<button class="btn gen_btn publish-btn-locked" id="publishBtn2" onclick="handlePublish()">
-											<i class="fi fi-rr-lock"></i> Complete all fields to publish
+										<button class="btn gen_btn publish-btn-locked" id="publishBtn2" onclick="handlePublish2()">
+											<i class="fi fi-rr-rocket me-1"></i> Publish Community
 										</button>
 									</div>
 								</div>
@@ -1445,9 +1489,11 @@
 											<span class="card-title-rc">Live Preview</span>
 										</div>
 										<div class="preview-comm mt-3">
-											<div class="preview-stripe" id="prevStripe2" style="background: linear-gradient(90deg, rgb(30, 34, 85), rgb(59, 63, 158));"></div>
+											<div class="preview-stripe" id="prevStripe2"></div>
 											<div class="preview-inner">
-												<div class="preview-flag" id="prevFlag2"><i class="fi fi-rr-globe" style="color:var(--primary);font-size:22px;"></i></div>
+												<div class="preview-flag" id="prevFlag2">
+													<i class="fi fi-rr-globe"></i>
+												</div>
 												<div class="preview-nm" id="prevName2">Community Name</div>
 												<div class="preview-loc" id="prevLoc2"><i class="fi fi-rr-marker"></i> —</div>
 												<div class="preview-desc" id="prevDesc2"></div>
@@ -1491,23 +1537,28 @@
 					</div>
 				</div>
 				<!-- SUCCESS PAGE -->
-				{{-- <div id="successPage" class="success-page-hidden">
+				<div id="successPage" class="success-page-hidden">
 					<div class="container-xl py-5">
 						<div class="row justify-content-center">
 							<div class="col-lg-6">
 								<div class="success-wrap">
-									<div class="success-ic"><i class="fi fi-sr-check-circle"></i></div>
+									<div class="success-ic"><i class="fi fi-rr-check-circle"></i></div>
 									<div class="success-t">Community Created!</div>
 									<div class="success-s" id="successMsg"></div>
 									<div class="success-btns">
-										<button class="btn btn-i" id="createAnotherBtn" onclick="resetForm()"><i class="fi fi-rr-plus"></i> Create Another</button>
-										<button class="btn btn-g" onclick="window.location='admin-communities.html'"><i class="fi fi-rr-arrow-left"></i> View All Communities</button>
+										<button class="btn gen_btn" id="createAnotherBtn" onclick="resetForm()">
+											<i class="fi fi-rr-plus me-1"></i> Create Another
+										</button>
+										<button class="btn-rc btn-outline">
+											<i class="fi fi-rr-arrow-left"></i>
+											View All Communities
+										</button>
 									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-				</div> --}}
+				</div>
             </div>
         </div>
     </div>
@@ -1540,6 +1591,9 @@
             // show selected form
             const target = this.getAttribute('data-target');
             document.getElementById(target).classList.remove('d-none');
+
+			// Show form area
+			document.querySelector('.formArea').classList.remove('d-none');
         });
     });
 
@@ -1676,18 +1730,77 @@
 		}
 	});
 
-	/* ─── PUBLISH ─── */
-	function handlePublish(){
-		if(!getChecks().every(c=>c.done)) return;
-		const name=document.getElementById("fName").value||"Community";
-		document.getElementById("successMsg").innerHTML=`<strong>${name}</strong> has been created and is now pending review.<br/>It will go live once approved by a senior admin.`;
-		document.getElementById("createAnotherBtn").className="btn "+(commType==="campus"?"btn-o":"btn-i");
-		document.getElementById("mainPage").style.display="none";
-		document.getElementById("successPage").style.display="block";
+	/* ─── PUBLISH BUTTON ─── */
+	function handlePublish() {
+		const name = document.getElementById('fName').value || 'Community';
+		document.getElementById('successMsg').innerHTML =
+			`<strong>${name}</strong> has been created and is now pending review.<br/>It will go live once approved by a senior admin.`;
+
+		document.getElementById('mainPage').style.display = 'none';
+		document.getElementById('successPage').style.display = 'block';
+	}
+	function handlePublish2() {
+		const name = document.getElementById('fName').value || 'Community';
+		document.getElementById('successMsg').innerHTML =
+			`<strong>${name}</strong> has been created and is now pending review.<br/>It will go live once approved by a senior admin.`;
+
+		document.getElementById('mainPage').style.display = 'none';
+		document.getElementById('successPage').style.display = 'block';
 	}
 
-</script>
-<script>
+	function resetSearchArea(config) {
+		config.set.clear();
+		config.allRows.forEach(row => row.classList.remove('hidden'));
+		config.selectedArea.innerHTML = '';
+		config.searchArea.style.display = 'block';
+		config.emptyMsg.style.display = 'block';
+		config.searchInput.value = '';
+		config.dropdown.classList.remove('open');
+	}
+
+	function resetForm() {
+		// Swap pages
+		document.getElementById('successPage').style.display = 'none';
+		document.getElementById('mainPage').style.display = 'block';
+
+		// Reset all form inputs
+		document.querySelectorAll('.community-form').forEach(form => {
+			form.querySelectorAll('input, textarea, select').forEach(el => el.value = '');
+		});
+
+		// Remove active class from all type cards
+		document.querySelectorAll('.type-card').forEach(card => card.classList.remove('active'));
+
+		// Hide form area, show empty state
+		document.querySelector('.formArea').classList.add('d-none');
+		document.querySelector('.empty-state').classList.remove('d-none');
+
+		// Reset audience cards and badges — countryForm
+		document.querySelectorAll('#audienceGrid .aud-card').forEach(c => c.classList.remove('sel-i', 'sel-o'));
+		document.querySelectorAll('#countryForm .selected-aud .gen-badge').forEach(b => b.style.display = 'none');
+		document.querySelectorAll('#countryForm .preview-aud .gen-badge').forEach(b => b.style.display = 'none');
+
+		// Reset audience cards and badges — campusForm
+		document.querySelectorAll('#audienceGrid2 .aud-card').forEach(c => c.classList.remove('sel-i', 'sel-o'));
+		document.querySelectorAll('#campusForm .selected-aud .gen-badge').forEach(b => b.style.display = 'none');
+		document.querySelectorAll('#campusForm .preview-aud .gen-badge').forEach(b => b.style.display = 'none');
+
+		// Reset countryForm people
+		resetSearchArea({ set: selected,    allRows: allRows,     selectedArea: selectedArea,    searchArea: searchArea,    emptyMsg: emptyMsg,    searchInput: searchInput,    dropdown: dropdown });
+		resetSearchArea({ set: secSelected, allRows: secAllRows,  selectedArea: secSelectedArea, searchArea: secSearchArea, emptyMsg: secEmptyMsg, searchInput: secSearchInput, dropdown: secDropdown });
+
+		// Reset campusForm people
+		resetSearchArea({ set: selected2,    allRows: allRows2,     selectedArea: selectedArea2,    searchArea: searchArea2,    emptyMsg: emptyMsg2,    searchInput: searchInput2,    dropdown: dropdown2 });
+		resetSearchArea({ set: secSelected2, allRows: secAllRows2,  selectedArea: secSelectedArea2, searchArea: secSearchArea2, emptyMsg: secEmptyMsg2, searchInput: secSearchInput2, dropdown: secDropdown2 });
+		resetSearchArea({ set: ambSelected2, allRows: ambAllRows2,  selectedArea: ambSelectedArea2, searchArea: ambSearchArea2, emptyMsg: ambEmptyMsg2, searchInput: ambSearchInput2, dropdown: ambDropdown2 });
+
+		// Re-render checklists
+		updateChecklist();
+		updateChecklist2();
+	}
+
+	/* ─── Advisor Search ─── */
+
   	const searchInput  = document.getElementById('searchInput');
 	const dropdown     = document.getElementById('dropdown');
 	const searchArea   = document.getElementById('searchArea');
@@ -1753,9 +1866,10 @@
 		selectedArea.appendChild(card);
 	});
 	});
-</script>
-<script>
-    const secSearchInput  = document.getElementById('secSearchInput');
+
+	/* ─── Secretary Search ─── */
+
+	const secSearchInput  = document.getElementById('secSearchInput');
     const secDropdown     = document.getElementById('secDropdown');
     const secSearchArea   = document.getElementById('secSearchArea');
     const secSelectedArea = document.getElementById('secSelectedArea');
@@ -1820,18 +1934,8 @@
             secSelectedArea.appendChild(card);
         });
     });
+
 </script>
-
-
-
-
-
-
-
-
-
-
-
 
 /* ─── CAMPUS FORM ─── */
 <script>
