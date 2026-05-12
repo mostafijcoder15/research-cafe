@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Country;
 use App\Models\ReferUser; 
+use App\Models\SeatReservation; 
 use Hash;
 use DB;
 use Session;
@@ -35,12 +36,22 @@ class ModalController extends Controller{
         }elseif($name=="event_create"){
             
         }elseif($name=="cafe_booking_confirmation"){
+
             $data['bookingConfirmation'] =  Event::with([ 
                 'hostMember',
                 'hostCompany',  
             ])->findOrFail($req->id);
 
+            $data['bookingRefNumber'] = SeatReservation::where('event_id', $req->id)->first();
+
         }elseif($name=="cafe_booking_entry_pass"){
+            $data['user'] = Auth::guard('researchcafe')->user();
+            $data['bookingEntryPass'] =  Event::with([ 
+                'hostMember',
+                'hostCompany',  
+            ])->findOrFail($req->id);
+
+            $data['bookingRefNumber'] = SeatReservation::where('event_id', $req->id)->first();
 
         }elseif($name=="manage_community_view"){
 

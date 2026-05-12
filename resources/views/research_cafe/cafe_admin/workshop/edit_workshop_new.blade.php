@@ -2178,6 +2178,7 @@ textarea {
                                             <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                             <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
                                             <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
+                                            <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select>
                                     </div>
                                 </div>

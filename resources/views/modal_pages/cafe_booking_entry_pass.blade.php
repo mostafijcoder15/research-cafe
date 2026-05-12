@@ -80,28 +80,70 @@
         <div class="col-md-12">
             <div class="row">
                 <div class="col-md-8">
+                    @php
+                        $tz = 'UTC';
+                        $now = \Carbon\Carbon::now($tz);  
+                        $startDateTime = \Carbon\Carbon::parse($bookingEntryPass->start_date, $tz); 
+                        $endDateTime = \Carbon\Carbon::parse($bookingEntryPass->end_date, $tz);  
+                        $isEnded = $now->greaterThan($endDateTime);
+
+                        $isOnline = $bookingEntryPass->session_format == 'online';
+                        $isInPerson = $bookingEntryPass->session_format == 'in_person';  
+
+                        $create_type = [
+                            'event' => 'Event',
+                            'workshop' => 'Workshop',
+                            'course' => 'Course',
+                        ];
+
+                        $hostName = null;
+                        $hostType = null;
+                        // $hostUni = null;
+                        // $presentLocation = null;
+
+                        if ($bookingEntryPass->host_type === 'member' && !empty($bookingEntryPass->host_member_id)) {
+                            $hostName = trim(($bookingEntryPass->hostMember->first_name ?? '') . ' ' . ($bookingEntryPass->hostMember->last_name ?? ''));
+                            $hostType = 'Member';
+                            // $hostUni = $bookingEntryPass->hostMember->university;
+                            // $presentLocation = $bookingEntryPass->hostMember->presentLocation->name ?? '';
+                        } elseif ($bookingEntryPass->host_type === 'company' && !empty($bookingEntryPass->host_company_id)) {
+                            $hostName = $bookingEntryPass->hostCompany->name ?? '';
+                            $hostType = 'Organisation';
+                            // $hostUni = '';
+                            // $presentLocation = '';
+                        }
+                        
+                    @endphp
                     <div class="pass-type-badge">
                         <span class="pass-type-badge-dot" id="passDot"></span>
-                        <span id="passTypeBadge">In-Person Event</span>
+                        <span id="passTypeBadge">{{ $isOnline ? 'Online' : 'In Person' }} {{$create_type[$bookingEntryPass->create_type] ?? ''}}</span>
                     </div>
-                    <div class="bold-line mb-3" id="passEventName">Academic Writing Clinic: Structuring Your Research Paper for High-Impact Journals</div>
+                    <div class="bold-line mb-3" id="passEventName">{{$bookingEntryPass->title }}</div>
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <div class="text-label">Date</div>
-                            <div class="text-value" id="passDate">Sunday, 8 March 2026</div>
+                            <div class="text-value" id="passDate">{{ $startDateTime->format('l') }}, {{ $startDateTime->format('d M Y') }}</div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <div class="text-label">Time</div>
-                            <div class="text-value" id="passTime">10:00 – 13:30 GMT</div>
+                            <div class="text-value" id="passTime">{{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="text-label">Venue</div>
-                            <div class="text-value" id="passVenue">Centre for Academic Communication, London</div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="text-label">Hosted By</div>
-                            <div class="text-value" id="passHost">Dr. Leon Marchetti</div>
-                        </div>
+                        @if($bookingEntryPass->venue_name &&  $bookingEntryPass->venue_city)
+                            <div class="col-md-6">
+                                <div class="text-label">Venue</div>
+                                <div class="text-value" id="passVenue">{{$bookingEntryPass->venue_name}}, {{ $bookingEntryPass->venue_city}}</div>
+                            </div>
+                        @endif
+                        @if($hostName)
+                            <div class="col-md-6">
+                                <div class="text-label">Hosted By</div>
+                                <div class="text-value" id="passHost">
+                                    {{ $hostName }}
+                                    {{-- @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif 
+                                    @if($presentLocation) &nbsp;·&nbsp; {{ $presentLocation}} @endif --}}
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -115,13 +157,13 @@
             <div class="row mt-3">
                 <div class="col-md-8">
                     <div class="text-label">Attendee</div>
-                    <div class="bold-line">Demo Student Account</div>
-                    <div class="text-label mb-2">Member No. 26 01 00 01</div>
+                    <div class="bold-line">{{$user->first_name ?? ''}} {{$user->last_name ?? ''}}</div>
+                    <div class="text-label mb-2">Member No. {{$user->membership_number ?? ''}}</div>
                     <span class="gen-badge green">✓ &nbsp;VALID FOR ENTRY</span>
                 </div>
                 <div class="col-md-4 text-end">
                     <div class="text-label">Booking Reference</div>
-                    <div class="text-value">RC-2026-0308-B</div>
+                    <div class="text-value">{{$bookingRefNumber->ref_no ?? 'N/A'}}</div>
                 </div>
             </div>
             <div class="pass-footer-bar">

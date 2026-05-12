@@ -1671,7 +1671,7 @@
                                 @else
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
                                         <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
-                                            <span class="gen-badge gray"> You have already booked </span>
+                                            <span class="gen-badge gray"> You have already reserved </span>
                                         </a>
                                     </div>
                                 @endif
@@ -2034,7 +2034,7 @@
                                             @else
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
                                                     <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
-                                                        <span class="gen-badge gray"> You have already booked </span>
+                                                        <span class="gen-badge gray"> You have already reserved </span>
                                                     </a>
                                                 </div>
                                             @endif
@@ -2324,7 +2324,7 @@
                                     </div>
                                     <div class="col-auto right">
                                         <div class="d-flex">
-                                            <span class="gen-badge red">Members Only</span>
+                                            <span class="gen-badge red">Registered Members Only</span>
                                         </div>
                                         <button class="btn-rc btn-rc-primary">Coming Soon</button>
                                     </div>
@@ -2394,9 +2394,9 @@
                                                     <div class="item"><i class="{{ $format['icon'] }}"></i>{{ $format['label'] }}</div>
                                                 @endif
                                             </div>
-                                            <div class="icon-text mt-0">
+                                            {{-- <div class="icon-text mt-0">
                                                 <div class="item"><i class="fi fi-rr-wifi"></i>Zoom + LMS</div>
-                                            </div>
+                                            </div> --}}
                                         </div>
                                         @php
                                             $capacity = (int) ($latestCourse->capacity ?? 0); 
@@ -2700,7 +2700,7 @@
                                     </div>
                                     <div class="col-auto right">
                                         <div class="d-flex">
-                                            <span class="gen-badge red">Members Only</span>
+                                            <span class="gen-badge red">Registered Members Only</span>
                                         </div>
                                         <button class="btn-rc btn-rc-primary">Coming Soon</button>
                                     </div>

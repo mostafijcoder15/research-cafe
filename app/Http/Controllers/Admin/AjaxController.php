@@ -294,6 +294,11 @@ class AjaxController extends Controller
 
                 $year = Carbon::now()->format('Y');
 
+                $yearPrefix = now()->format('y');
+
+                // Current Month => 03
+                $monthPrefix = now()->format('m');
+
      
                 $lastSerial = DB::table('events')
                     ->where('create_type', 'event')
@@ -305,7 +310,7 @@ class AjaxController extends Controller
                 $formattedSequence = str_pad($next, 3, '0', STR_PAD_LEFT);
 
                 $generateCode = [
-                    'code' => "EVT-{$year}-{$formattedSequence}",
+                    'code' => "EVT-{$yearPrefix}{$monthPrefix}-{$formattedSequence}",
                     'serial' => $next
                 ];
 

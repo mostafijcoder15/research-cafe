@@ -408,41 +408,63 @@ class ResearchCafeController extends Controller
 
     public function researchMyBooking(){ 
 
-        $userId = Auth::guard('researchcafe')->user()->id;  
+        $userId = Auth::guard('researchcafe')->user()->id;   
 
         $stats = DB::table('seat_reservations as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.user_id', $userId)
-            ->where('sr.status', 'active')
+            ->where('e.action_type', 'publish')
             ->selectRaw("
                 COUNT(*) as total_bookings,
                 SUM(sr.quantity) as total_seats,
-                SUM(CASE WHEN sr.payment_status = 'paid' THEN sr.paid_amount ELSE 0 END) as total_paid,
 
-                SUM(e.start_date >= NOW()) as upcoming_bookings,
-                SUM(e.end_date < NOW()) as past_bookings,
+                SUM(
+                    CASE 
+                        WHEN sr.payment_status = 'paid' 
+                        THEN sr.paid_amount 
+                        ELSE 0 
+                    END
+                ) as total_paid,
+
+                SUM(e.start_date > NOW()) as upcoming_bookings,
+
+                SUM(
+                    CASE 
+                        WHEN e.start_date < NOW() 
+                        AND e.end_date < NOW()
+                        THEN 1 
+                        ELSE 0 
+                    END
+                ) as past_bookings,
 
                 SUM(e.create_type = 'event') as event_bookings,
                 SUM(e.create_type = 'workshop') as workshop_bookings,
-                SUM(e.create_type = 'course') as course_bookings
+                SUM(e.create_type = 'course') as course_bookings,
+
+                MAX(sr.currency) as currency
             ")
-            ->first(); 
+            ->first();
 
         $totalPaid = (float) $stats->total_paid;
+        $currency  =  $stats->currency;
 
         $formattedPaid = $totalPaid > 0
-            ? ($currency . ' ' . number_format($totalPaid, 2))
-            : '0';  
+            ? ($currency . ' ' . rtrim(rtrim(number_format($totalPaid, 2), '0'), '.'))
+            : '0'; 
 
         $nextBooking = DB::table('seat_reservations as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.user_id', $userId)
-            ->where('sr.status', 'active')
+            ->where('e.action_type', 'publish')
             ->where('e.start_date', '>', now())
             ->orderBy('e.start_date', 'asc')
             ->select(
+                'sr.id',
                 'sr.event_id',
+                'sr.paid_amount',
+                'sr.ref_no', 
                 'e.start_date', 
+                'e.id', 
                 'e.end_date', 
                 'e.title',
                 'e.create_type',
@@ -455,32 +477,61 @@ class ResearchCafeController extends Controller
                 'e.venue_address',
                 'e.venue_city',
                 'e.venue_country', 
+                'e.admission_type',
             )
+            ->first();
+
+        $tabBooking = DB::table('seat_reservations as sr')
+            ->join('events as e', 'e.id', '=', 'sr.event_id')
+            ->where('sr.user_id', $userId)
+            ->where('e.action_type', 'publish')
+            ->when($nextBooking, function ($query) use ($nextBooking) {
+                $query->where('sr.id', '!=', $nextBooking->id);
+            })
+            ->selectRaw("
+                COUNT(*) as all_tab_bookings, 
+
+                SUM(e.start_date > NOW()) as upcoming_tab_bookings,
+
+                SUM(
+                    CASE 
+                        WHEN e.start_date < NOW() 
+                        AND e.end_date < NOW()
+                        THEN 1 
+                        ELSE 0 
+                    END
+                ) as past_tab_bookings  
+            ")
             ->first();
          
 
-        // $bookingDates = DB::table('seat_reservations as sr')
-        //     ->join('events as e', 'e.id', '=', 'sr.event_id')
-        //     ->where('sr.user_id', $userId)
-        //     ->where('sr.status', 'active')
-        //     ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
-        //     ->groupBy('date')
-        //     ->pluck('total', 'date') // key => value
-        //     ->toArray();
+        $bookingDates = DB::table('seat_reservations as sr')
+            ->join('events as e', 'e.id', '=', 'sr.event_id')
+            ->where('sr.user_id', $userId)
+            ->where('e.action_type', 'publish')
+            ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
+            ->groupBy('date')
+            ->pluck('total', 'date') // key => value
+            ->toArray();
+
+        //dd($bookingDates);
 
         $data = [
             'totalBookings'   => $stats->total_bookings,
             'totalSeats'      => $stats->total_seats,
-            'totalPaid'       => $formattedPaid,
+            'formattedPaid'       => $formattedPaid,
 
             'upcomingBooking' => $stats->upcoming_bookings,
             'pastBooking'     => $stats->past_bookings,
 
             'totalEventBooking'    => $stats->event_bookings ?? 0,
             'totalWorkshopBooking' => $stats->workshop_bookings ?? 0,
-            'totalCourseBooking'   => $stats->course_bookings ?? 0,
-            //'bookingDates'         => $bookingDates,
-            'nextBooking'           => $nextBooking
+            'totalCourseBooking'   => $stats->course_bookings ?? 0, 
+            'allTabBookings'       => $tabBooking->all_tab_bookings, 
+            'upcomingTabBooking'   => $tabBooking->upcoming_tab_bookings, 
+            'pastTabBooking'       => $tabBooking->past_tab_bookings,
+            'nextBooking'          => $nextBooking,
+            'bookingDates'         => $bookingDates,
         ];
         return view('research_cafe.my_booking', $data); 
     }

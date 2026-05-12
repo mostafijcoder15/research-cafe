@@ -73,7 +73,7 @@
             <div class="gray-box mb-3">
                 <div>
                     <div class="text-label">Booking Reference</div>
-                    <div class="text-value">RC-2026-0308-B</div>
+                    <div class="text-value">{{$bookingRefNumber->ref_no ?? 'N/A'}}</div>
                 </div>
                 <button class="btn-rc-light-sm">Copy</button>
             </div>
@@ -113,38 +113,52 @@
                         <div class="text-value" id="confFormat">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                     </div>
                 </div>
-                {{-- @php
+                @php
                     $amount = \DB::table('seat_reservations')
                         ->select('paid_amount','currency')
                         ->where('event_id', $bookingConfirmation->id)
                         ->first();
-                    $formattedAmount = fmod($amount->paid_amount, 1) == 0 
-                        ? number_format($amount->paid_amount, 0) 
-                        : number_format($amount->paid_amount, 2);
-                @endphp --}}
+
+                    $totalPaid = (float) $amount->paid_amount;
+                    $currency  =  $amount->currency;
+                        
+                    $formattedPaid = $totalPaid > 0
+                        ? ($currency . ' ' . rtrim(rtrim(number_format($totalPaid, 2), '0'), '.'))
+                        : '0';
+                @endphp
                 <div class="col-6">
                     <div class="gray-box">
                         <div class="text-label">Amount Paid</div>
-                        <div class="text-value" id="confAmount">Free</div>
+                        <div class="text-value" id="confAmount">@if($totalPaid > 0){{ $formattedPaid }} @else Free @endif </div>
                     </div>
                 </div>
                 @php
                     $hostName = null;
                     $hostType = null;
+                    // $hostUni = null;
+                    // $presentLocation = null;
 
                     if ($bookingConfirmation->host_type === 'member' && !empty($bookingConfirmation->host_member_id)) {
                         $hostName = trim(($bookingConfirmation->hostMember->first_name ?? '') . ' ' . ($bookingConfirmation->hostMember->last_name ?? ''));
                         $hostType = 'Member';
+                        // $hostUni = $bookingConfirmation->hostMember->university;
+                        // $presentLocation = $bookingConfirmation->hostMember->presentLocation->name ?? '';
                     } elseif ($bookingConfirmation->host_type === 'company' && !empty($bookingConfirmation->host_company_id)) {
                         $hostName = $bookingConfirmation->hostCompany->name ?? '';
                         $hostType = 'Organisation';
+                        // $hostUni = '';
+                        // $presentLocation = '';
                     }
                 @endphp
                 @if($hostName)
                     <div class="col-12">
                         <div class="gray-box">
                             <div class="text-label">Host</div>
-                            <div class="text-value" id="confHost">{{ $hostName }} . {{ $hostType }}</div>
+                            <div class="text-value" id="confHost">
+                                {{ $hostName }}
+                                {{-- @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif 
+                                @if($presentLocation) &nbsp;·&nbsp; {{ $presentLocation}} @endif --}}
+                            </div>
                         </div>
                     </div>
                 @endif
@@ -153,16 +167,16 @@
     </div>
 </div>
 <div class="modal-footer-rc">
-    {{-- <div class="modal-footer-actions">
-        <button class="btn-rc-light">
+    <div class="modal-footer-actions">
+        {{-- <button class="btn-rc-light">
             <i class="fi fi-rr-envelope"></i>
             Resend Email
         </button>
         <button class="btn-rc-light">
             <i class="fi fi-rr-download"></i>
             Download PDF
-        </button>
-    </div> --}}
+        </button> --}}
+    </div>
     <button type="button" class="btn-modal-rc" data-bs-dismiss="modal">Done</button>
 </div>
 @endsection

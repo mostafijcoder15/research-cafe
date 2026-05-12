@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\SeatReservation;
+use App\Models\Event;
 use Session;
 use Stripe;
 use Auth;
@@ -41,10 +42,12 @@ class StripePaymentController extends Controller
             $payment_method = 'card';
         } 
         
+        $event = Event::find($request->event_id);
 
         $paymentDetails = new SeatReservation();
         $paymentDetails->user_id = $user->id;
         $paymentDetails->event_id = $request->event_id;
+        $paymentDetails->ref_no = bookingRefNumber($event->create_type, $user->current_level, $event->admission_type);
         $paymentDetails->card_holder_name = $request->cardholder_name ?? null;
         $paymentDetails->quantity = $request->qty;
         $paymentDetails->currency = $currency;
