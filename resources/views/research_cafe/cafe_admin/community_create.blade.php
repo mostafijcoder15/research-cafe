@@ -592,7 +592,7 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <div class="sec-eyebrow">Community Create gg</div>
+                                <div class="sec-eyebrow">Community Create</div>
                                 <h1>Create a <em>Community</em></h1>
                                 <p class="hero-sub">Set up a new country or campus community for Research Café. Choose your community type, fill in the details, and assign your team — it only takes a few minutes.</p>
                                 
