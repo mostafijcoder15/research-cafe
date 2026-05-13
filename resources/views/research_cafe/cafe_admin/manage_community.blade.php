@@ -193,7 +193,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Manage Community</div>
-                                <h1>Manage All <em>Communities</em></h1>
+                                <h1>Manage All Communities</h1>
                                 <p class="hero-sub">Oversee country and campus communities across Research Café — approve new communities, track members and events, and keep your network thriving.</p>
                                 
                                 <div class="hero-badges">

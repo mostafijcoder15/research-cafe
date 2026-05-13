@@ -255,7 +255,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">All Platform Events</div>
-                                <h1>Manage <em>Events</em></h1>
+                                <h1>Manage Events</h1>
                                 <p class="hero-sub">Review registrations, update statuses, and oversee all active and draft events.</p>
                                 
                                 <div class="hero-badges">
@@ -303,12 +303,14 @@
                 </div>
                 <!-- Events Table -->
                 <div class="sec-label">
-                    <div class="col-md-10"> 
-                        All Events 
+                    <div class="row">
+                        <div class="col-md-9"> 
+                            All Events 
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <a href="{{ route('admin.create-event') }}" type="button" class="btn gen_btn">Create New Event</a>
+                        </div>
                     </div>
-                    <div class="col-md-2">
-                        <a href="{{ route('admin.create-event') }}" type="button" class="btn gen_btn">Create New Event</a>
-                    </div> 
                 </div>
                 <!-- Filter Bar -->
                 <div class="filter-bar mb-4">

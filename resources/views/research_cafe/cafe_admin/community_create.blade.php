@@ -264,11 +264,6 @@
 	padding: 14px;
 	background: var(--surface-alt);
 }
-.preview-flag {
-	font-size: 22px;
-	margin-bottom: 8px;
-	color: var(--primary);
-}
 .preview-nm {
 	font-size: 14px;
 	font-weight: 800;
@@ -285,8 +280,10 @@
 	font-weight: 500;
 }
 .preview-loc .fi {
-	font-size: 10px;
-	color: var(--accent);
+	color: #75747e;
+    top: 2px;
+    position: relative;
+    margin-right: 2px;
 }
 .preview-desc {
 	font-size: 12px;
@@ -593,7 +590,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Community Create</div>
-                                <h1>Create a <em>Community</em></h1>
+                                <h1>Create a Community</h1>
                                 <p class="hero-sub">Set up a new country or campus community for Research Café. Choose your community type, fill in the details, and assign your team — it only takes a few minutes.</p>
                                 
                                 <div class="hero-badges">
@@ -1067,9 +1064,10 @@
 										<div class="preview-comm mt-3">
 											<div class="preview-stripe" id="prevStripe"></div>
 											<div class="preview-inner">
-												<div class="preview-flag" id="prevFlag">
-													<i class="fi fi-rr-globe"></i>
-												</div>
+												<span class="gen-badge country mb-1">
+													<i class="fi fi-rr-globe fi-sm"></i>
+													Country Community
+												</span>
 												<div class="preview-nm" id="prevName">Community Name</div>
 												<div class="preview-loc" id="prevLoc"><i class="fi fi-rr-marker"></i> —</div>
 												<div class="preview-desc" id="prevDesc"></div>
@@ -1491,9 +1489,10 @@
 										<div class="preview-comm mt-3">
 											<div class="preview-stripe" id="prevStripe2"></div>
 											<div class="preview-inner">
-												<div class="preview-flag" id="prevFlag2">
-													<i class="fi fi-rr-globe"></i>
-												</div>
+												<span class="gen-badge campus mb-1">
+													<i class="fi fi-rr-bank fi-sm"></i>
+													Campus Community
+												</span>
 												<div class="preview-nm" id="prevName2">Community Name</div>
 												<div class="preview-loc" id="prevLoc2"><i class="fi fi-rr-marker"></i> —</div>
 												<div class="preview-desc" id="prevDesc2"></div>
@@ -1728,6 +1727,14 @@
 		} else {
 			prevLoc.innerHTML = `<i class="fi fi-rr-marker"></i> —`;
 		}
+	});
+	
+	document.getElementById('fName')?.addEventListener('input', function () {
+		const val = this.value.trim();
+		const prevLoc = document.getElementById('prevName');
+		prevLoc.innerHTML = val
+			? `${val}`
+			: `Community Name`;
 	});
 
 	/* ─── PUBLISH BUTTON ─── */

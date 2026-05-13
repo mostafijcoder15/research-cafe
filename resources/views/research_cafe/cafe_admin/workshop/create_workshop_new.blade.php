@@ -1711,7 +1711,7 @@ textarea {
                         <div class="row align-items-end g-4">
                             <div class="col-lg-8">
                                 <div class="sec-eyebrow">Research Café · Workshop Creator</div>
-                                <h1>Create &amp; Publish <em>The Next Workshop</em></h1>
+                                <h1>Create &amp; Publish The Next Workshop</h1>
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">

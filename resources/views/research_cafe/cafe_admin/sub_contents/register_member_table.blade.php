@@ -31,7 +31,7 @@
                                         <div class="d-flex flex-column gap-1">
                                             <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
                                             @if($row->membership_number)
-                                                <span class="member_ref">{{$row->membership_number}}</span>
+                                                <span class="light-text mt-0">{{$row->membership_number}}</span>
                                             @endif
                                         </div>
                                     </div>

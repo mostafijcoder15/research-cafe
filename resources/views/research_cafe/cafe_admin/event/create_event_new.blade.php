@@ -1710,7 +1710,7 @@ textarea {
                         <div class="row align-items-end g-4">
                             <div class="col-lg-7">
                                 <div class="sec-eyebrow">Research Café · Event Creator</div>
-                                <h1>Create &amp; Publish <em>The Next Event</em></h1>
+                                <h1>Create &amp; Publish The Next Event</h1>
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">

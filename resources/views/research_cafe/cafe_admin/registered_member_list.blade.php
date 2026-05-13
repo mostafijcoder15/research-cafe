@@ -79,25 +79,31 @@
                     <div class="hero-blob-purple"></div>
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
-                        <div class="sec-eyebrow">Member Directory</div>
-                        <h1>Registered <em>Members</em></h1>
-                        <p class="hero-sub">Browse and manage all researchers, academics, and students registered with Research Café across institutions worldwide.</p>
-                        <div class="stats-glass">
-                            <div class="stat-item">
-                                <span class="stat-value">{{ $totalMembers }}</span>
-                                <span class="stat-label">Total Members</span>
+                        <div class="row align-items-center hero-inner">
+                            <div class="col">
+                                <div class="sec-eyebrow">Member Directory</div>
+                                <h1>Registered Members</h1>
+                                <p class="hero-sub">Browse and manage all researchers, academics, and students registered with Research Café across institutions worldwide.</p>
                             </div>
-                            <div class="stat-item">
-                                <span class="stat-value">{{ $totalCountries }}</span>
-                                <span class="stat-label">Countries</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-value">{{ $totalUserTypes }}</span>
-                                <span class="stat-label">User Types</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-value">0</span>
-                                <span class="stat-label">Moderators</span>
+                            <div class="col-auto">
+                                <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $totalMembers }}</div>
+                                        <div class="stat-label">Total Members</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $totalCountries }}</div>
+                                        <div class="stat-label">Countries</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $totalUserTypes }}</div>
+                                        <div class="stat-label">User Types</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value stat-value-warn">0</div>
+                                        <div class="stat-label">Moderators</div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

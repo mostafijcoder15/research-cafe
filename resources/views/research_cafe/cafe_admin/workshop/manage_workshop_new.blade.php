@@ -255,7 +255,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">All Platform Workshops</div>
-                                <h1>Manage <em>Workshops</em></h1>
+                                <h1>Manage Workshops</h1>
                                 <p class="hero-sub">Oversee workshop sessions, track participant registrations, and manage capacity across all running series.</p>
                                 <div class="hero-badges"> 
                                     @if($liveEventCount > 0)
@@ -304,12 +304,14 @@
                 </div>
                 <!-- Workshops Table --> 
                 <div class="sec-label">
-                    <div class="col-md-10"> 
-                        All Workshops 
+                    <div class="row">
+                        <div class="col-md-9"> 
+                            All Workshops 
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <a href="{{ route('admin.create-workshop') }}" type="button" class="btn gen_btn">Create New Workshops</a>
+                        </div>
                     </div>
-                    <div class="col-md-2">
-                        <a href="{{ route('admin.create-workshop') }}" type="button" class="btn gen_btn">Create New Workshops</a>
-                    </div> 
                 </div>
                 <!-- Filter Bar -->
                 <div class="filter-bar mb-4">

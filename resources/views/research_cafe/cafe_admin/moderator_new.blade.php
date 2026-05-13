@@ -331,7 +331,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Moderator Control Centre</div>
-                                <h1>Manage Your <em>Platform</em></h1>
+                                <h1>Manage Your Platform</h1>
                                 <p class="hero-sub">Oversee all events, workshops, and courses. Review registrations, approve submissions, and monitor engagement across the platform.</p>
                                 <div class="hero-badges">
                                     {{-- <span class="gen-badge green"><span class="pulse-dot"></span>3 Live Events</span> --}}
