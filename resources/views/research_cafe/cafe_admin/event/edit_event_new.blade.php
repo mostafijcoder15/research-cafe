@@ -1999,7 +1999,7 @@ textarea {
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
-                                                            <input id="evt-start-date" name="start_date_online" value="{{ $editEvent->session_format === 'online' &&  $editEvent->start_date ? date('Y-m-d', strtotime($editEvent->start_date)) : ''}}" 
+                                                            <input id="evt-start-date" name="start_date_online" value="{{ $editEvent->session_format === 'online' &&  $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : ''}}" 
                                                             class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
@@ -2008,7 +2008,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
-                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online" value="{{ $editEvent->session_format === 'online' &&$editEvent->end_date ? date('Y-m-d', strtotime($editEvent->end_date)) : ''}}" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online" value="{{ $editEvent->session_format === 'online' &&$editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('Y-m-d') : ''}}" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Time <span class="req">*</span></label>
@@ -2021,7 +2021,7 @@ textarea {
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Registration Deadline</label>
-                                                            <input type="date" name="registration_deadline_online" value="{{ $editEvent->session_format === 'online' && $editEvent->registration_deadline ? date('Y-m-d', strtotime($editEvent->registration_deadline)) : ''}}" class="form-control reg_deadline"/>
+                                                            <input type="date" name="registration_deadline_online" value="{{ $editEvent->session_format === 'online' && $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->format('Y-m-d') : ''}}" class="form-control reg_deadline"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Deadline Time</label>

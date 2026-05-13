@@ -591,8 +591,17 @@
                     <div class="hero-blob-1"></div>
                     <div class="hero-blob-2"></div>
                     <div class="hero-rule"></div>
+                    @php
+                        $create_type = [
+                            'event' => 'Event',
+                            'workshop' => 'Workshop',
+                            'course' => 'Course',
+                        ];
+
+                        $contentType = $create_type[$eventDetails->create_type] ?? 'Event';
+                    @endphp
                     <div class="px-4 hero-content">
-                        <div class="sec-eyebrow">Event Details</div>
+                        <div class="sec-eyebrow">{{$contentType}} Details</div>
                         <h1>
                             {{ $eventDetails->title }}
                             {{-- : <em>Strategies for 2025</em> --}}
@@ -607,7 +616,7 @@
                                     <i class="fi fi-rr-calendar"></i>
                                 </div>
                                 <div>
-                                    <div class="stat-label">Event Date</div>
+                                    <div class="stat-label">{{$contentType}} Date</div>
                                     <div class="hero-stat-val">{{ \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') }}</div>
                                 </div>
                             </div>
@@ -630,7 +639,7 @@
                                         -
                                         {{ $endDateTime->format('g:i A') }} 
 
-                                        {{ $eventDetails->time_zone }}
+                                        {{-- {{ $eventDetails->time_zone }} --}}
                                     </div>
                                 </div>
                             </div>
@@ -683,6 +692,19 @@
                                     </div>
                                 </div>
                             @endif
+                            @if($isInPerson)
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-marker"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">{{ optional($eventDetails->venueCountry)->name ?? ''}} </div>
+                                        <div class="hero-stat-val">
+                                             {{ $eventDetails->venue_city}} 
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -728,7 +750,7 @@
                     <div class="col-12 col-lg-8 col-xl-9">
                         <!-- About -->
                         <div class="rc-card pb mb-3">
-                            <div class="sec-label">About This Event</div>
+                            <div class="sec-label">About This {{$contentType}}</div>
                             <div class="row g-2">
                                 <div class="{{ !empty($eventDetails->banner) ? 'col-md-6' : 'col-md-12' }}">
                                     <div class="description">
@@ -927,15 +949,19 @@
                         <div class="sidebar-col">
                             <!-- Registration Card -->
                             <div class="reg-card">
-                                <div class="reg-card-hero">
-                                   @if(!$isFree && !empty($amount))
-                                        <div class="reg-fee-pill">
-                                            Admission Fee:  {{ $eventDetails->admission_currency}} 
+                                <div class="reg-card-hero"> 
+                                    <div class="reg-fee-pill">
+                                        Admission Fee: 
+                                        @if(!$isFree && !empty($amount))
+                                            {{ $eventDetails->admission_currency}} 
                                             {{ $formattedAmount }}
-                                        </div>
-                                    @endif
-                                    <div class="reg-heading">Reserve Your Spot</div>
-                                    <div class="reg-sub">Members only · Open registration</div>
+                                        @else
+                                            Free
+                                        @endif
+                                    </div>
+                                   
+                                    <div class="reg-heading">Reserve Your Spot</div> 
+                                    {{-- <div class="reg-sub">Members only · Open registration</div> --}}
                                 </div>
                                 @if(!empty($eventDetails->registration_deadline))
                                     <div class="reg-deadline">
@@ -957,22 +983,21 @@
                                     </div>
                                     <div class="cap-track">
                                         <div class="cap-fill" style="width: {{ min(100, $filledPercent) }}%;" ></div>
-                                    </div>
-                                    @if(!$isFree && !empty($amount))
-                                        <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
-                                            <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
-                                                <i class="fi fi-rr-check-circle"></i>
-                                                Register Now — {{ $eventDetails->admission_currency}} 
-                                                {{ $formattedAmount }}
-                                            </button>
-                                        </a>
-                                        <div class="reg-note">You can cancel your registration any time before the event.</div>
-                                    @endif
+                                    </div> 
+                                    <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
+                                        <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                            <i class="fi fi-rr-check-circle"></i>
+                                            Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}} 
+                                            {{ $formattedAmount }} @else Free @endif
+                                        </button>
+                                    </a>
+                                    <div class="reg-note">You can cancel your registration any time before the event.</div>
+                                    
                                 </div>
                             </div>
                             <!-- Event Details -->
                             <div class="rc-card pb mb-3">
-                                <div class="sec-label">Event Details</div>
+                                <div class="sec-label">{{$contentType}} Details</div>
                                 <div class="info-row">
                                 <div class="info-icon"><i class="fi fi-rr-calendar"></i></div>
                                 <div>
@@ -1107,34 +1132,23 @@
                                     <div class="row g-2">
 
                                         {{-- Completion --}}
-                                        @if(!is_null($isCompletion))
+                                        @if(!is_null($isCompletion) && $isCompletion == 1)
                                             <div class="col-6">
                                                 <div class="cert-box">
                                                     <i class="fi fi-rr-diploma"></i>
-                                                    <span class="cert-box-lbl">Completion</span>
-
-                                                    @if($isCompletion == 1)
-                                                        <span class="cert-box-val text-success">✓ Issued</span>
-                                                    @elseif($isCompletion == 0)
-                                                        <span class="cert-box-val text-danger">✗ Not Issued</span>
-                                                    @endif 
+                                                    <span class="cert-box-lbl">Completion</span>  
+                                                    <span class="cert-box-val text-success">✓ Issued</span> 
                                                 </div>
                                             </div>
                                         @endif
 
                                         {{-- Participation --}}
-                                        @if(!is_null($isParticipation))
+                                        @if(!is_null($isParticipation) && $isParticipation == 1)
                                             <div class="col-6">
                                                 <div class="cert-box">
                                                     <i class="fi fi-rr-document"></i>
                                                     <span class="cert-box-lbl">Participation</span>
-
-                                                    @if($isParticipation == 1)
-                                                        <span class="cert-box-val text-success">✓ Issued</span>
-                                                    @elseif($isParticipation == 0)
-                                                        <span class="cert-box-val text-danger">✗ Not Issued</span>
-                                                    @endif
-
+                                                    <span class="cert-box-val text-success">✓ Issued</span> 
                                                 </div>
                                             </div>
                                         @endif 

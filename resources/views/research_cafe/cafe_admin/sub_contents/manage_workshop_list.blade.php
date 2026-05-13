@@ -81,6 +81,11 @@
                                             </span>
                                         @endif
                                     @endif  
+                                    @if($event->featured_status === 1)
+                                        <span class="item">
+                                            <i class="fi fi-rr-star text-warning"></i>
+                                        </span> 
+                                    @endif 
                                 </div>
                             </td>
                             <td>    
