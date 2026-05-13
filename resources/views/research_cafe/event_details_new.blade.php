@@ -1014,7 +1014,7 @@
                                     <div class="info-key">Time</div>
                                     <div class="info-val">{{ $startDateTime->format('g:i A') }} 
                                         -
-                                        {{ $endDateTime->format('g:i A') }}  {{ $eventDetails->time_zone }}</div>
+                                        {{ $endDateTime->format('g:i A') }}</div>
                                 </div>
                                 </div>
                                 <div class="info-row">
