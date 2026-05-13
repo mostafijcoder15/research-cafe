@@ -255,7 +255,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">All Platform Courses</div>
-                                <h1>Manage <em>Courses</em></h1>
+                                <h1>Manage Courses</h1>
                                 <p class="hero-sub">Track enrolments, monitor completion rates, and oversee all active and draft course curricula across the platform.</p>
                                 <div class="hero-badges">
                                     @if($activeEventCount > 0)

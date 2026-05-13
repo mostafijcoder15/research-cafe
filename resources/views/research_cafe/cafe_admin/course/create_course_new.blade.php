@@ -1697,6 +1697,15 @@ textarea {
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('admin/moderator') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/manage-course') }}">All Course</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Create Course</li>
+                    </ul>
+                </nav>
+            </div>
             <div class="col-md-12 step_1_title">
                 <!-- ── HERO ── -->
                 <div class="hero mb-4">
@@ -1709,7 +1718,7 @@ textarea {
                         <div class="row align-items-end g-4">
                             <div class="col-lg-8">
                                 <div class="sec-eyebrow">Research Café · Course Creator</div>
-                                <h1>Create &amp; Publish <em>The Next Course</em></h1>
+                                <h1>Create &amp; Publish The Next Course</h1>
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                 <div class="stats-glass">
                                     <div class="stat-item">

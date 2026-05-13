@@ -1556,6 +1556,14 @@ textarea {
     background: var(--success-light);
     box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
 }
+.hero .hero-content  .sec-eyebrow .gen-badge.workshop{
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid #a8ddd5;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
 
 /* ------------------------------------------------------------------------------
   *
@@ -1719,12 +1727,25 @@ textarea {
         height: 36px !important;
     }
 
+    .hero .hero-content .hero-sub{
+        max-width: 100%;
+    }
+
 </style>
 @endpush
 @section('content')
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('admin/moderator') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/manage-workshop') }}">All Workshop</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Edit Workshop</li>
+                    </ul>
+                </nav>
+            </div>
             <div class="col-md-12 step_1_title">
                 <!-- ── HERO ── -->
                 <div class="hero mb-4">
@@ -1735,11 +1756,15 @@ textarea {
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-end g-4">
-                            <div class="col-lg-8">
-                                <div class="sec-eyebrow">Research Café · Workshop Creator</div>
-                                <h1>Create &amp; Publish <em>The Next Workshop</em></h1>
-                                <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
-                                <div class="stats-glass">
+                            <div class="col-lg-12">
+                                <div class="sec-eyebrow">
+                                    <span class="gen-badge workshop">Workshop</span>
+                                     · 
+                                    <span class="gen-bdg-bold">{{ $editEvent->generate_code }}</span>
+                                </div>
+                                <h1>{{ $editEvent->title }}</h1>
+                                <p class="hero-sub">{{ $editEvent->summary }}</p>
+                                {{-- <div class="stats-glass">
                                     <div class="stat-item">
                                         <span class="stat-value">3</span>
                                         <span class="stat-label">Steps Total</span>
@@ -1752,9 +1777,9 @@ textarea {
                                         <span class="stat-value">Instant</span>
                                         <span class="stat-label">Publishing</span>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
-                            <div class="col-lg-4">
+                            {{-- <div class="col-lg-4">
                                 <div class="hero-panel">
                                     <div class="hero-abstract">
                                         <svg viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1807,7 +1832,7 @@ textarea {
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                     <div class="hero-rule"></div>
