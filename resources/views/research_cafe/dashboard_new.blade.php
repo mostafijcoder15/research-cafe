@@ -2373,12 +2373,17 @@
                                                     $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date, $tz);
                                                     $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz); 
                                                     
-                                                    $diffInDays = $startDateTime->diffInDays($endDateTime);
+                                                    // $diffInDays = $startDateTime->diffInDays($endDateTime);
+                                                     
+                                                    $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+
+                                                    $hours = floor($totalMinutes / 60);
+                                                    $minutes = $totalMinutes % 60;
 
                                                     // round weeks
-                                                    $weeks = max(1, round($diffInDays / 7));
+                                                    // $weeks = max(1, round($diffInDays / 7));
 
-                                                    $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
+                                                    // $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
 
                                                     $formats = [
                                                         'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
@@ -2389,7 +2394,16 @@
 
                                                 @endphp
                                                 <div class="item"><i class="fi fi-rr-calendar"></i>Starts {{ $startDateTime->format('d M Y')}}</div>
-                                                <div class="item"><i class="fi fi-rr-clock"></i>{{ $duration}} · Self-paced</div> 
+                                                <div class="item"><i class="fi fi-rr-clock"></i>
+                                                    @if($hours > 0 || $minutes > 0) 
+                                                        @if($hours > 0)
+                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}  
+                                                        @endif
+                                                        @if($minutes > 0)  
+                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                        @endif 
+                                                    @endif
+                                                </div> 
                                                 @if($format)
                                                     <div class="item"><i class="{{ $format['icon'] }}"></i>{{ $format['label'] }}</div>
                                                 @endif
@@ -2446,15 +2460,18 @@
                                                 $hostName = null;
                                                 $hostType = null;
                                                 $hostUni = null;
+                                                $hostCountry = null;
 
                                                 if ($latestCourse->host_type === 'member' && !empty($latestCourse->host_member_id)) {
                                                     $hostName = trim(($latestCourse->hostMember->first_name ?? '') . ' ' . ($latestCourse->hostMember->last_name ?? ''));
                                                     $hostType = 'Member';
                                                     $hostUni = $latestCourse->hostMember->university;
+                                                    $hostCountry = $latestCourse->hostMember->instituteCountry->name ?? '';
                                                 } elseif ($latestCourse->host_type === 'company' && !empty($latestCourse->host_company_id)) {
                                                     $hostName = $latestCourse->hostCompany->name ?? '';
                                                     $hostType = 'Organisation';
                                                     $hostUni = '';
+                                                    $hostCountry = '';
                                                 }
                                             @endphp
                                             @if($hostName != null)
@@ -2462,7 +2479,9 @@
                                                     <div class="item">
                                                         <i class="fi fi-rr-user"></i>
                                                         <strong>Instructor</strong> · 
-                                                        {{ $hostName }}  @if($hostUni)· {{ $hostUni }} @endif
+                                                        <b>{{ $hostName }}</b>  
+                                                        @if($hostCountry)· {{ $hostCountry }} @endif
+                                                        @if($hostUni)· {{ $hostUni }} @endif 
                                                     </div>
                                                 </div>
                                             @endif
@@ -2488,14 +2507,19 @@
                                                 $now = \Carbon\Carbon::now($tz);  
                                                 $startDateTime = \Carbon\Carbon::parse($course->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($course->end_date, $tz);  
+
+                                                $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+
+                                                $hours = floor($totalMinutes / 60);
+                                                $minutes = $totalMinutes % 60;
                                                 //$isEnded = $now->greaterThan($endDateTime);
 
-                                                $diffInDays = $startDateTime->diffInDays($endDateTime);
+                                                // $diffInDays = $startDateTime->diffInDays($endDateTime);
 
-                                                // round weeks
-                                                $weeks = max(1, round($diffInDays / 7));
+                                                // // round weeks
+                                                // $weeks = max(1, round($diffInDays / 7));
 
-                                                $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
+                                                // $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
 
                                                 $isOnline = $course->session_format == 'online';
                                                 $isInPerson = $course->session_format == 'in_person';
@@ -2541,7 +2565,17 @@
                                                 </div>
                                             </a>
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>{{$duration}}</strong> 
+                                                <div class="item"><i class="fi fi-rr-clock"></i>
+                                                    <strong>
+                                                        @if($hours > 0 || $minutes > 0) 
+                                                            @if($hours > 0)
+                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}  
+                                                            @endif
+                                                            @if($minutes > 0)  
+                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                            @endif 
+                                                        @endif
+                                                    </strong> 
                                                     @if(!empty($regDeadline))
                                                         Enrolment Closes {{ $regDeadline->format('d M Y') }}
                                                     @endif
