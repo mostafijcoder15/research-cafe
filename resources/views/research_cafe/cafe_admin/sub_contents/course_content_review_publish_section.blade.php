@@ -506,7 +506,7 @@
                     @endphp  
 
                     @if($isEnded)
-                        <span class="snapshot-val">Event ended</span> 
+                        <span class="snapshot-val">Expired</span> 
                     @else
                         @php 
                             $duration = $start->diff($end);

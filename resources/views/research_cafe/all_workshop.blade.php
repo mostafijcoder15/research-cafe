@@ -297,7 +297,7 @@
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
                                                     @if($isEnded) 
-                                                        Event ended 
+                                                        Expired
                                                     @else
                                                         @php 
                                                             $duration = $startDateTime->diff($endDateTime);

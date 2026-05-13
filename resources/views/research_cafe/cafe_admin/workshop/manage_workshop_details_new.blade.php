@@ -1369,7 +1369,7 @@
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
                                     @if($isEnded)
-                                       <span class="info-val"> Workshop ended </span>
+                                       <span class="info-val"> Expired </span>
                                     @else
                                         @php 
                                             $duration = $startDate->diff($endDate);
@@ -1703,7 +1703,7 @@
         // ❗ Event Ended (CHECK FIRST)
         if (eventEnd && now >= eventEnd) {
             document.getElementById("countdown-units").innerHTML = "📅";
-            document.getElementById("event_duration_time").innerHTML = "Workshop Ended"; 
+            document.getElementById("event_duration_time").innerHTML = "Expired"; 
             return;
         }
 
@@ -1753,7 +1753,7 @@
         var diffDays = Math.ceil((startDay - today) / (1000 * 60 * 60 * 24));
 
         if (now > eventEndAuto) {
-            countdownEl.innerText = "Ended";
+            countdownEl.innerText = "Expired";
         } 
         else if (now >= eventStart && now <= eventEndAuto) {
             countdownEl.innerText = "Live";
@@ -1768,7 +1768,7 @@
             countdownEl.innerText = "Today";
         } 
         else {
-            countdownEl.innerText = "Ended";
+            countdownEl.innerText = "Expired";
         }
     }
 

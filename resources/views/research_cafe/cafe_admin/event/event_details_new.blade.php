@@ -431,7 +431,7 @@
                                     @endphp
 
                                     @if($now->greaterThan($end))
-                                        Event ended
+                                        Expired
                                     @else
                                         @php
                                             $totalMinutes = $start->diffInMinutes($end);

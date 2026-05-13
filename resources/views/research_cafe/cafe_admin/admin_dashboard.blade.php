@@ -1193,7 +1193,7 @@
                                                     {{-- Duration or Ended --}}
                                                     @if($isEnded)
                                                         <span class="mx-1">&bull;</span>
-                                                        Event ended
+                                                        Expired
                                                     @else
                                                         @php
                                                             $totalMinutes = $start->diffInMinutes($end);
@@ -1351,7 +1351,7 @@
                                                     {{-- Duration or Ended --}}
                                                     @if($isEnded)
                                                         <span class="mx-1">&bull;</span>
-                                                        Workshop ended
+                                                        Expired
                                                     @else
                                                         @php
                                                             $totalMinutes = $start->diffInMinutes($end);
