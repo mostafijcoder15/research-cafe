@@ -556,6 +556,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_details'); 
     }
 
+    public function researchCommunityGroup(){ 
+        return view('research_cafe.community_group'); 
+    }
+
     
 
     public function header_resource_modal(){
