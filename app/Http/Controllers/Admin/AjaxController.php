@@ -256,7 +256,7 @@ class AjaxController extends Controller
                     $featured_status = 1;
                 } 
 
-                $createType = $request->create_type;
+                $createType = $req->create_type;
 
                 $year = Carbon::now()->format('Y');
 

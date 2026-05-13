@@ -638,7 +638,7 @@
                                                         @if($isEnded)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-pending"></i>
-                                                                Event ended
+                                                                Expired
                                                             </span> 
                                                         @else 
                                                             @php 
@@ -659,6 +659,11 @@
                                                                 </span>
                                                             @endif
                                                         @endif  
+                                                        @if($event->featured_status === 1)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-star text-warning"></i>
+                                                            </span> 
+                                                        @endif 
                                                     </div>
                                                 </td>
                                                 <td>
@@ -873,7 +878,7 @@
                                                         @if($isEnded)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-pending"></i>
-                                                                Event ended
+                                                                Expired
                                                             </span> 
                                                         @else 
                                                             @php 
@@ -894,6 +899,12 @@
                                                                 </span>
                                                             @endif
                                                         @endif  
+
+                                                        @if($event->featured_status === 1)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-star text-warning"></i>
+                                                            </span> 
+                                                        @endif 
                                                     </div>
                                                 </td>
                                                 <td>
@@ -1109,7 +1120,7 @@
                                                         @if($isEnded)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-pending"></i>
-                                                                Event ended
+                                                                Expired
                                                             </span> 
                                                         @else 
                                                             @php 
@@ -1130,6 +1141,12 @@
                                                                 </span>
                                                             @endif
                                                         @endif  
+
+                                                        @if($event->featured_status === 1)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-star text-warning"></i>
+                                                            </span> 
+                                                        @endif 
                                                     </div>
                                                 </td>
                                                 <td>
