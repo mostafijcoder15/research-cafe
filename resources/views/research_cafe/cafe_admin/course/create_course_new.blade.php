@@ -1716,11 +1716,11 @@ textarea {
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-end g-4">
-                            <div class="col-lg-8">
+                            <div class="col-lg-12">
                                 <div class="sec-eyebrow">Research Café · Course Creator</div>
                                 <h1>Create &amp; Publish The Next Course</h1>
                                 <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
-                                <div class="stats-glass">
+                                {{-- <div class="stats-glass">
                                     <div class="stat-item">
                                         <span class="stat-value">3</span>
                                         <span class="stat-label">Steps Total</span>
@@ -1733,9 +1733,9 @@ textarea {
                                         <span class="stat-value">Instant</span>
                                         <span class="stat-label">Publishing</span>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
-                            <div class="col-lg-4">
+                            {{-- <div class="col-lg-4">
                                 <div class="hero-panel">
                                     <div class="hero-abstract">
                                         <svg viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1788,7 +1788,7 @@ textarea {
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                     <div class="hero-rule"></div>
