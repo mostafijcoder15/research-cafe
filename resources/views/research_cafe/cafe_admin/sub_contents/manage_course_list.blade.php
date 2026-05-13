@@ -60,7 +60,7 @@
                                     @if($isEnded)
                                         <span class="item">
                                             <i class="fi fi-rr-pending"></i>
-                                            Event ended
+                                           Expired
                                         </span> 
                                     @else 
                                         @php 

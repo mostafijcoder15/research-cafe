@@ -1362,7 +1362,7 @@
                                                 </span>
                                                 @if($isEnded)
                                                 <span class="gen-badge red ms-2">
-                                                    Event ended
+                                                   Expired
                                                 </span>
                                                 @else
                                                     @php 
@@ -1758,7 +1758,7 @@
                                             <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
                                                  
                                                 @if($isEnded) 
-                                                    Event ended 
+                                                    Expired 
                                                 @else
                                                     @php 
                                                         $duration = $startDateTime->diff($endDateTime);
@@ -2148,7 +2148,7 @@
                                                 
                                                 <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
                                                 @if($isEnded) 
-                                                    Workshop ended 
+                                                    Expired
                                                 @else
                                                     @php 
                                                         $duration = $startDateTime->diff($endDateTime);

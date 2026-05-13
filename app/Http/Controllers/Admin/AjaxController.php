@@ -213,25 +213,7 @@ class AjaxController extends Controller
 
                 $user = Auth::guard('admin')->user();
 
-                if ($req->session_format == 'online') {
-
-                    // $start_date = $req->start_date_online
-                    //     ? Carbon::parse($req->start_date_online)->format('Y-m-d')
-                    //     : null;
-
-                    // $start_time = $req->start_time_online;
-
-                    // $end_date = $req->end_date_online
-                    //     ? Carbon::parse($req->end_date_online)->format('Y-m-d')
-                    //     : null;
-
-                    // $end_time = $req->end_time_online;
-
-                    // $registration_deadline = $req->registration_deadline_online 
-                    //             ? Carbon::parse($req->registration_deadline_online)->format('Y-m-d')
-                    //                 : null;
-
-                    // $registration_deadline_time = $req->registration_deadline_time_online;
+                if ($req->session_format == 'online') { 
 
                     $start_datetime = ($req->start_date_online && $req->start_time_online)
                         ? Carbon::parse($req->start_date_online . ' ' . $req->start_time_online)
@@ -250,25 +232,7 @@ class AjaxController extends Controller
 
                     $time_zone = $req->time_zone_online;
 
-                } else {
-
-                    // $start_date = $req->start_date_ip
-                    //     ? Carbon::parse($req->start_date_ip)->format('Y-m-d')
-                    //     : null;
-
-                    // $start_time = $req->start_time_ip;
-
-                    // $end_date = $req->end_date_ip
-                    //     ? Carbon::parse($req->end_date_ip)->format('Y-m-d')
-                    //     : null;
-
-                    // $end_time = $req->end_time_ip;
-
-                    // $registration_deadline = $req->registration_deadline_ip 
-                    //             ? Carbon::parse($req->registration_deadline_ip)->format('Y-m-d')
-                    //                 : null;
-                                    
-                    // $registration_deadline_time = $req->registration_deadline_time_ip;
+                } else { 
 
                     $start_datetime = ($req->start_date_ip && $req->start_time_ip)
                         ? Carbon::parse($req->start_date_ip . ' ' . $req->start_time_ip)
@@ -292,6 +256,8 @@ class AjaxController extends Controller
                     $featured_status = 1;
                 } 
 
+                $createType = $request->create_type;
+
                 $year = Carbon::now()->format('Y');
 
                 $yearPrefix = now()->format('y');
@@ -301,7 +267,7 @@ class AjaxController extends Controller
 
      
                 $lastSerial = DB::table('events')
-                    ->where('create_type', 'event')
+                    ->where('create_type', $createType)
                     ->whereYear('created_at', $year)
                     ->max('content_serial');
 
@@ -309,8 +275,10 @@ class AjaxController extends Controller
                 
                 $formattedSequence = str_pad($next, 3, '0', STR_PAD_LEFT);
 
+                $prefix = strtoupper(substr($createType, 0, 3));
+
                 $generateCode = [
-                    'code' => "EVT-{$yearPrefix}{$monthPrefix}-{$formattedSequence}",
+                    'code' => "{$prefix}-{$yearPrefix}{$monthPrefix}-{$formattedSequence}",
                     'serial' => $next
                 ];
 
