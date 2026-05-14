@@ -114,7 +114,7 @@
 /* ════════════════════════════════════════════
    COMMON
 ════════════════════════════════════════════ */
-/* About stat rows */
+/* stat rows */
 .stat-list .stat-row {
     display: flex;
     align-items: center;
@@ -142,6 +142,40 @@
     color: var(--navy);
     font-weight: 700;
     margin-left: auto;
+}
+/* flex item */
+.flex-item-list .flex-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: background 0.15s;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.flex-item-list .flex-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+.flex-item-list .flex-item .left {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    line-height: 32px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+.flex-item-list .flex-item .left .fi {
+    font-size: 14px;
+    color: var(--primary);
+}
+.flex-item-list .flex-item  .right {
+    flex: 1;
+    min-width: 0;
 }
 /* ════════════════════════════════════════════
    RIGHT SIDE
@@ -353,7 +387,7 @@
                         </div>
                         <span class="card-title-rc">Upcoming Events</span>
                     </div>
-                    <div class="event-list">
+                    <div class="event-list mt-2">
                         <div class="event-item">
                             <div class="date">
                                 <div class="month">May</div>
@@ -387,34 +421,43 @@
                     </div>
                 </div>
                 <!-- Leadership -->
-                <div class="sb-card">
-                    <div class="sb-head">
-                        <div class="sb-head-title"><i class="fi fi-rr-star"></i> Leadership</div>
+                <div class="rc-card mb-4">
+                    <div class="card-header-rc">
+                        <div class="card-icon">
+                            <i class="fi fi-rr-star"></i>
+                        </div>
+                        <span class="card-title-rc">Leadership</span>
                     </div>
-                    <div class="sb-body">
-                        <div class="person-row">
-                            <div class="person-av person-av--navy">RM</div>
-                            <div class="flex-grow-1 min-w-0">
-                            <div class="person-name">Dr. Rachel Moore</div>
-                            <div class="person-role-tag">Advisor · Birmingham</div>
+                    <div class="flex-item-list mt-2">
+                        <div class="flex-item">
+                            <div class="left">
+                                RM
                             </div>
-                            <span class="role-advisor">Advisor</span>
+                            <div class="right">
+                                <div class="bold-line-sm">Dr. Rachel Moore</div>
+                                <div class="light-text mt-0">Advisor · Birmingham</div>
+                            </div>
+                            <span class="gen-badge">Advisor</span>
                         </div>
-                        <div class="person-row">
-                            <div class="person-av person-av--green">JM</div>
-                            <div class="flex-grow-1 min-w-0">
-                            <div class="person-name">Prof. James Miller</div>
-                            <div class="person-role-tag">Advisor · Oxford</div>
+                        <div class="flex-item">
+                            <div class="left">
+                                JM
                             </div>
-                            <span class="role-advisor">Advisor</span>
+                            <div class="right">
+                                <div class="bold-line-sm">Prof. James Miller</div>
+                                <div class="light-text mt-0">Advisor · Oxford</div>
+                            </div>
+                            <span class="gen-badge">Advisor</span>
                         </div>
-                        <div class="person-row">
-                            <div class="person-av post-av--red">SR</div>
-                            <div class="flex-grow-1 min-w-0">
-                            <div class="person-name">Sara Reynolds</div>
-                            <div class="person-role-tag">Ambassador</div>
+                        <div class="flex-item">
+                            <div class="left">
+                                SR
                             </div>
-                            <span class="role-ambassador">Ambassador</span>
+                            <div class="right">
+                                <div class="bold-line-sm">Sara Reynolds</div>
+                                <div class="light-text mt-0">Ambassador</div>
+                            </div>
+                            <span class="gen-badge">Ambassador</span>
                         </div>
                     </div>
                 </div>
