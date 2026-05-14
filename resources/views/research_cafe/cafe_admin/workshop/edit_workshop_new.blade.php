@@ -4,7 +4,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
- 
+
 <style>
     /* ═══════════════════════════════════════
    HERO BANNER
@@ -1759,7 +1759,7 @@ textarea {
                             <div class="col-lg-12">
                                 <div class="sec-eyebrow">
                                     <span class="gen-badge workshop">Workshop</span>
-                                     · 
+                                     ·
                                     <span class="gen-bdg-bold">{{ $editEvent->generate_code }}</span>
                                 </div>
                                 <h1>{{ $editEvent->title }}</h1>
@@ -1841,8 +1841,8 @@ textarea {
                 <form method="POST" action="{{route('admin.ajax-post', ['name'=>'update_content'])}}"  class="update_content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                     <input type="hidden" name="id" value="{{ $editEvent->id }}" />
-                    <input type="hidden" id="btn_action_type" name="action_type" value="{{ $editEvent->action_type }}" /> 
-                    <input type="hidden" id="current_step" name="current_step" value="1"> 
+                    <input type="hidden" id="btn_action_type" name="action_type" value="{{ $editEvent->action_type }}" />
+                    <input type="hidden" id="current_step" name="current_step" value="1">
 
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
@@ -1904,7 +1904,7 @@ textarea {
                                             <!-- REMOVE FLAG -->
                                             <input type="hidden" name="remove_banner" id="remove-banner" value="0">
                                             <div class="upload-zone flex-grow-1" id="banner-zone">
-    
+
                                                 <input type="file" name="banner" id="banner-input"
                                                     accept="image/*" style="display:none;" />
 
@@ -2017,7 +2017,7 @@ textarea {
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
-                                                            <input id="evt-start-date" name="start_date_online" value="{{ $editEvent->session_format === 'online' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : ''}}" 
+                                                            <input id="evt-start-date" name="start_date_online" value="{{ $editEvent->session_format === 'online' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : ''}}"
                                                             class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
@@ -2055,12 +2055,12 @@ textarea {
                                                                 @foreach($timezones as $tz)
                                                                     @php
                                                                         $parts = explode('/', $tz);
-                                                                        $country = $parts[0]; 
+                                                                        $country = $parts[0];
                                                                     @endphp
                                                                     <option value="{{ $tz }}" {{ ( $editEvent->session_format === 'online' &&($editEvent->time_zone ?? '') == $tz) ? 'selected' : '' }}>
                                                                         {{ $tz }} ({{ $country }})
                                                                     </option>
-                                                                @endforeach 
+                                                                @endforeach
                                                             </select>
                                                         </div>
                                                     </div>
@@ -2077,7 +2077,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->start_time ? \Carbon\Carbon::parse($editEvent->start_time)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Date <span class="req">*</span></label>
@@ -2085,7 +2085,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Time <span class="req">*</span></label>
-                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->end_time ? \Carbon\Carbon::parse($editEvent->end_time)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Registration Deadline</label>
@@ -2093,7 +2093,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
-                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->registration_deadline_time ? \Carbon\Carbon::parse($editEvent->registration_deadline_time)->setTimezone('UTC')->format('H:i') : '' }}" class="form-control"/>
+                                                        <input type="time" name="registration_deadline_time_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->setTimezone('UTC')->format('H:i') : '' }}" class="form-control"/>
                                                     </div>
                                                     <div class="form-group col-12">
                                                         <label class="form-label">Timezone</label>
@@ -2102,13 +2102,13 @@ textarea {
                                                             @foreach($timezones as $tz)
                                                                 @php
                                                                     $parts = explode('/', $tz);
-                                                                    $country = $parts[0]; 
+                                                                    $country = $parts[0];
                                                                 @endphp
-                                                                <option value="{{ $tz }}" {{ 
+                                                                <option value="{{ $tz }}" {{
                                                                 ($editEvent->session_format === 'in_person' && ($editEvent->time_zone ?? '') == $tz) ? 'selected' : '' }}>
                                                                     {{ $tz }} ({{ $country }})
                                                                 </option>
-                                                            @endforeach 
+                                                            @endforeach
                                                         </select>
                                                     </div>
                                                 </div>
@@ -2145,7 +2145,7 @@ textarea {
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
                                         <select class="form-control" name="audience_country">
-                                            <option selected disabled>All Countries</option> 
+                                            <option selected disabled>All Countries</option>
                                             @foreach($countries as $country)
                                                 <option value="{{ $country->id }}" {{ $editEvent->audience_country == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
                                             @endforeach
@@ -2175,7 +2175,7 @@ textarea {
                                     @php
                                         $admissionType = old('admission_type', $editEvent->admission_type ?? 'free');
                                         $admissionCurrency = old('admission_currency', $editEvent->admission_currency ?? '');
-                                        $admissionAmount = old('admission_amount', $editEvent->admission_amount ?? ''); 
+                                        $admissionAmount = old('admission_amount', $editEvent->admission_amount ?? '');
                                     @endphp
                                     <div class="form-group col-md-4">
                                         <label class="form-label">Admission Type <span class="req">*</span></label>
@@ -2199,7 +2199,7 @@ textarea {
                                     <div class="form-group col-md-4" id="p1-currency" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}>
                                         <label class="form-label">Currency <span class="req">*</span></label>
                                         <select name="admission_currency" class="form-control">
-                                            <option selected disabled>Select currency</option> 
+                                            <option selected disabled>Select currency</option>
                                             <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                             <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
                                             <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
@@ -2248,7 +2248,7 @@ textarea {
 
                                             } elseif ($hostCompanyId && isset($editEvent->hostCompany)) {
 
-                                                $Name = $editEvent->hostCompany->name ?? ''; 
+                                                $Name = $editEvent->hostCompany->name ?? '';
                                                 $email     = $editEvent->hostCompany->email ?? '';
 
                                                 $hostName = trim($Name);
@@ -2315,7 +2315,7 @@ textarea {
                                     </div>
                                 </div>
                             </div>
-                            <div class="action-bar"> 
+                            <div class="action-bar">
                                 <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline">Save as Draft</button> --}}
                                 <button type="submit" class="btn-rc btn-rc-primary btn-continue" data-step="2">
@@ -2477,7 +2477,7 @@ textarea {
                             <div class="action-bar">
                                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(1)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                                 {{-- <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft</button> --}}
-                                 
+
                                 <button class="btn-rc btn-rc-primary workshop_continue_to_review" data-step="3">Continue to Review <i class="fi fi-rr-arrow-right d-flex"></i></button>
                             </div>
                         </div>
@@ -2486,7 +2486,7 @@ textarea {
                     PAGE 3 — Review & Publish
                     ══════════════════════════════════════ -->
                     <div id="page3" class="page">
-                        <div id="workshop_review_publish"></div>  
+                        <div id="workshop_review_publish"></div>
                     </div>
                 </form>
                 <!-- Publish Modal -->
@@ -2548,7 +2548,7 @@ textarea {
         });
     }
 
-     
+
 
     /* ─── Close modal on backdrop click ─── */
     document.addEventListener('click', e => {
@@ -2756,7 +2756,7 @@ textarea {
         header.classList.toggle('open');
         header.nextElementSibling.classList.toggle('open');
     }
- 
+
 
     function addTagLanguage(e, wrapId) {
         if (e.key === 'Enter') {
@@ -2838,7 +2838,7 @@ textarea {
             hiddenWrap.appendChild(hidden);
         });
 
-    }); 
+    });
 
     function addTags(e, wrapId) {
         if (e.key === 'Enter') {
@@ -3001,7 +3001,7 @@ textarea {
         });
 
     });
- 
+
 
     let learningData = @json($learningList);
 
@@ -3030,7 +3030,7 @@ textarea {
         }
 
     });
- 
+
     let requirementData = @json($requirementList);
 
     function addReqItem(value = '', id = '') {
@@ -3072,9 +3072,9 @@ textarea {
     });
 
     /* ─── Session breakdown ─── */
-    let breakdownData = @json($sessionsBreakdownList); 
+    let breakdownData = @json($sessionsBreakdownList);
 
-    let bdCount = 0; 
+    let bdCount = 0;
 
     function addBreakdownItem(
         session = '',
@@ -3134,7 +3134,7 @@ textarea {
             breakdownData.forEach(function(item) {
 
                 let from_hour = '', from_minute = '';
-                let to_hour = '', to_minute = '';  
+                let to_hour = '', to_minute = '';
 
                 //  start_time → From
                 if (item.start_time) {
@@ -3161,8 +3161,8 @@ textarea {
                     item.description ?? '',
                     item.id ?? ''
                 );
-            }); 
-            // auto-open accordion 
+            });
+            // auto-open accordion
 
             const accBody = bdList.closest('.acc-body');
             if (accBody) {
@@ -3173,7 +3173,7 @@ textarea {
 
         } else {
             addBreakdownItem(); // optional empty field
-        } 
+        }
 
     });
 
@@ -3181,13 +3181,13 @@ textarea {
 
     let speakerData = @json($sessionsSpeakerList);
 
-    let spkCount = 0;   
+    let spkCount = 0;
 
     function addSpeaker(name = '', designation = '', university = '', email = '', bio = '', social_link = '', id = '', photo = '') {
         spkCount++;
         const div = document.createElement('div');
         div.className = 'entry-card';
-        
+
         div.innerHTML = `
             <input type="hidden" name="speakers_id[]" value="${id}">
             <div class="entry-card-header">
@@ -3196,7 +3196,7 @@ textarea {
                     <i class="fi fi-rr-cross d-flex"></i>
                 </div>
             </div>
-            <div class="speaker-form"> 
+            <div class="speaker-form">
                 <div class="speaker-avatar"
                     onclick="this.nextElementSibling.querySelector('input').click()"
                     style="cursor:pointer; margin-bottom:10px;">
@@ -3205,7 +3205,7 @@ textarea {
                         class="speaker-preview"
                         style="width:50px;height:50px;border-radius:50%;object-fit:cover;display:${photo ? 'block' : 'none'};">
 
-                 
+
                     <div class="upload-placeholder"
                         style="display:${photo ? 'none' : 'flex'};
                             flex-direction:column;
@@ -3320,7 +3320,7 @@ textarea {
 
     document.addEventListener("DOMContentLoaded", function () {
 
-        let selected = document.querySelector('input[name="session_format"]:checked');  
+        let selected = document.querySelector('input[name="session_format"]:checked');
         if (selected) {
             toggleVenueFields(selected.value);
         }
@@ -3508,7 +3508,7 @@ textarea {
         fetch_sub_content(
             '#workshop_review_publish',
             "{!! route('admin.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id=" + event_id,
-        ); 
+        );
 
         // $(".workshop_continue_to_review").on('click', function(e){
         //     e.preventDefault();
@@ -3526,7 +3526,7 @@ textarea {
         $(".workshop_continue_to_review").on('click', function(e){
             e.preventDefault();
             var event_id = "{{ $editEvent->id }}";
-            
+
             let step = $(document.activeElement).data('step');
             $("#current_step").val(step);
 
@@ -3537,10 +3537,10 @@ textarea {
                     '#workshop_review_publish',
                     "{!! route('admin.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id=" + event_id,
                 );
-                
+
                 goToPage(3);
             });
-             
+
         })
 
         var baseUrl = "{{ url('/') }}";
@@ -3568,7 +3568,7 @@ textarea {
             let step = clickedBtn.data('step');
             $("#current_step").val(step);
 
-            ajax_form(self, function(form, res){  
+            ajax_form(self, function(form, res){
 
                 //  FIRST: Continue (no redirect ever)
                 if(clickedBtn.hasClass('btn-continue')){
@@ -3591,11 +3591,11 @@ textarea {
         //     event.preventDefault();
         //     var self = $(this);
         //     let action = document.activeElement.value;
-        //     $('#btn_action_type').val(action);  
-        //     ajax_form(self, function(form, res){  
-        //         if(res.action_type && res.action_type.trim().toLowerCase() === 'publish'){  
+        //     $('#btn_action_type').val(action);
+        //     ajax_form(self, function(form, res){
+        //         if(res.action_type && res.action_type.trim().toLowerCase() === 'publish'){
         //             window.location.href = baseUrl + '/admin/manage-workshop-new';
-        //         } 
+        //         }
         //     });
         // });
 

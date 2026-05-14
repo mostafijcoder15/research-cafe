@@ -19,17 +19,17 @@ class ResearchCafeController extends Controller
        $this->middleware('cafe.auth');
     }
 
-    public function researchCafeProfile(){  
+    public function researchCafeProfile(){
 
         $cafeUser = Auth::guard('researchcafe')->user();
-        $data['cafeUser'] = $cafeUser; 
-        
+        $data['cafeUser'] = $cafeUser;
+
         return view('research_cafe.cafe_profile',$data);
     }
 
-    public function researchDashboard(){ 
+    public function researchDashboard(){
 
-        $cafeUser = Auth::guard('researchcafe')->user(); 
+        $cafeUser = Auth::guard('researchcafe')->user();
 
         $baseQuery = Event::with([
             'languages',
@@ -43,7 +43,7 @@ class ResearchCafeController extends Controller
             'sessions',
             'speakers',
         ])
-        ->where('status', 1);    
+        ->where('status', 1);
 
         $latestEvent = (clone $baseQuery)
             ->where('create_type', 'event')
@@ -56,17 +56,17 @@ class ResearchCafeController extends Controller
             ->whereDate('start_date', '>=', Carbon::today())
             ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
             ->orderBy('start_date', 'asc')
-            ->get();  
+            ->get();
 
         $courseQuery = (clone $baseQuery)
-            ->where('create_type', 'course') 
-            ->orderBy('created_at', 'desc') 
+            ->where('create_type', 'course')
+            ->orderBy('created_at', 'desc')
             ->get();
 
 
         $workshopQuery = (clone $baseQuery)
             ->where('create_type', 'workshop')
-            ->orderBy('created_at', 'desc')  
+            ->orderBy('created_at', 'desc')
             ->get();
 
 
@@ -80,9 +80,9 @@ class ResearchCafeController extends Controller
         return view('research_cafe.dashboard', $data);
     }
 
-    public function researchDashboardNew(){ 
+    public function researchDashboardNew(){
 
-        $cafeUser = Auth::guard('researchcafe')->user(); 
+        $cafeUser = Auth::guard('researchcafe')->user();
 
         $myMembershipPosition = ResearchCafe::where('status', 1)
             ->where('created_at', '<=', $cafeUser->created_at)
@@ -92,67 +92,76 @@ class ResearchCafeController extends Controller
 
         $baseQuery = Event::with([
             'languages',
-            'audiences', 
+            'audiences',
             'hostMember',
-            'hostCompany', 
+            'hostCompany',
             'speakers',
         ])
         ->where('action_type', 'publish')
-        ->where('status', 1);    
+        ->where('status', 1);
 
         $latestEvent = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_EVENT) 
+            ->where('create_type', Event::TYPE_EVENT)
             ->where('featured_status', 1)
-            ->orderBy('start_date', 'desc') 
+            ->where('end_date', '>=', now()) // check full date & time
+            ->orderBy('start_date', 'desc')
             ->first();
 
-        $hasEventBooked = $latestEvent?->id 
+        $hasEventBooked = $latestEvent?->id
                 ? SeatReservation::where('user_id', $cafeUser->id)
                     ->where('event_id', $latestEvent->id)
                     ->exists()
                 : false;
 
         $upcomingEvents = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_EVENT) 
-            ->whereDate('start_date', '>', Carbon::today())
-            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id)) 
+            ->where('create_type', Event::TYPE_EVENT)
+            //->whereDate('start_date', '>', Carbon::today())
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now()) // check full date & time
+            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
             ->orderBy('start_date', 'desc')
-            ->limit(3) 
-            ->get();  
+            ->limit(3)
+            ->get();
 
         $latestCourse = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_COURSE)  
-            ->where('featured_status', 1) 
-            ->orderBy('start_date', 'desc') 
+            ->where('create_type', Event::TYPE_COURSE)
+            ->where('featured_status', 1)
+            ->where('end_date', '>=', now())
+            ->orderBy('start_date', 'desc')
             ->first();
 
         $upcomingCourse = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_COURSE) 
-            ->whereDate('start_date', '>', Carbon::today())
-            ->when($latestCourse, fn($q) => $q->where('id', '!=', $latestCourse->id)) 
+            ->where('create_type', Event::TYPE_COURSE)
+            //->whereDate('start_date', '>', Carbon::today())
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now())
+            ->when($latestCourse, fn($q) => $q->where('id', '!=', $latestCourse->id))
             ->orderBy('start_date', 'desc')
-            ->limit(3) 
-            ->get(); 
+            ->limit(3)
+            ->get();
 
         $latestWorkshop = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_WORKSHOP)  
-            ->where('featured_status', 1) 
+            ->where('create_type', Event::TYPE_WORKSHOP)
+            ->where('featured_status', 1)
+            ->where('end_date', '>=', now())
             ->orderBy('start_date', 'desc')
             ->first();
 
-        $hastWorkshopBooked =  $latestWorkshop?->id 
+        $hastWorkshopBooked =  $latestWorkshop?->id
             ? SeatReservation::where('user_id', $cafeUser->id)
                 ->where('event_id', $latestWorkshop->id)
                 ->exists()
             : false;
 
         $upcomingWorkshop = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_WORKSHOP) 
-            ->whereDate('start_date', '>', Carbon::today())
-            ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id)) 
+            ->where('create_type', Event::TYPE_WORKSHOP)
+            //->whereDate('start_date', '>', Carbon::today())
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now())
+            ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id))
             ->orderBy('start_date', 'desc')
-            ->limit(3) 
-            ->get(); 
+            ->limit(3)
+            ->get();
 
 
         $data = [
@@ -172,11 +181,11 @@ class ResearchCafeController extends Controller
     }
 
 
-    public function researchEventDetails(){ 
+    public function researchEventDetails(){
         return view('research_cafe.event_details');
     }
 
-    public function researchAllEvent(){  
+    public function researchAllEvent(){
 
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
@@ -184,30 +193,32 @@ class ResearchCafeController extends Controller
 
         $baseQuery = Event::with([
                 'languages',
-                'audiences', 
+                'audiences',
                 'hostMember',
-                'hostCompany', 
+                'hostCompany',
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_EVENT)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->where('start_date', '>=', $now);
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
+            //->where('start_date', '>=', $now)
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now());
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
 
         $events = (clone $baseQuery)
                 //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
                 ->orderBy('start_date', 'asc')
                 ->paginate(10);
 
-        $totalUpcoming = (clone $baseQuery)->count(); 
+        $totalUpcoming = (clone $baseQuery)->count();
 
         $todayUpcoming = (clone $baseQuery)
-            ->whereDate('start_date', Carbon::today())  
+            ->whereDate('start_date', Carbon::today())
             ->count();
 
         $thisWeekUpcoming = (clone $baseQuery)
-            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()]) 
+            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
             ->count();
 
         $page_sl = new PageSL($events);
@@ -223,37 +234,39 @@ class ResearchCafeController extends Controller
         return view('research_cafe.all_event', $data);
     }
 
-    public function researchAllCourse(){ 
+    public function researchAllCourse(){
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
 
         $baseQuery = Event::with([
                 'languages',
-                'audiences', 
+                'audiences',
                 'hostMember',
-                'hostCompany', 
+                'hostCompany',
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_COURSE)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->where('start_date', '>=', $now);
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
+            //->where('start_date', '>=', $now);
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now());
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
 
         $events = (clone $baseQuery)
                 ->orderBy('start_date', 'asc')
                 //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
                 ->paginate(10);
 
-        $totalUpcoming = (clone $baseQuery)->count(); 
+        $totalUpcoming = (clone $baseQuery)->count();
 
         $todayUpcoming = (clone $baseQuery)
-            ->whereDate('start_date', Carbon::today())  
+            ->whereDate('start_date', Carbon::today())
             ->count();
 
         $thisWeekUpcoming = (clone $baseQuery)
-            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()]) 
+            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
             ->count();
 
         $page_sl = new PageSL($events);
@@ -268,37 +281,39 @@ class ResearchCafeController extends Controller
         return view('research_cafe.all_course', $data);
     }
 
-    public function researchAllWorkshop(){ 
+    public function researchAllWorkshop(){
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
 
         $baseQuery = Event::with([
                 'languages',
-                'audiences', 
+                'audiences',
                 'hostMember',
-                'hostCompany', 
+                'hostCompany',
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->where('action_type', 'publish')
             ->where('status', 1)
-            ->where('start_date', '>=', $now);
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]); 
+            //->where('start_date', '>=', $now);
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now());
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
 
         $events = (clone $baseQuery)
                 ->orderBy('start_date', 'asc')
                 //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
                 ->paginate(10);
 
-        $totalUpcoming = (clone $baseQuery)->count(); 
+        $totalUpcoming = (clone $baseQuery)->count();
 
         $todayUpcoming = (clone $baseQuery)
-            ->whereDate('start_date', Carbon::today())  
+            ->whereDate('start_date', Carbon::today())
             ->count();
 
         $thisWeekUpcoming = (clone $baseQuery)
-            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()]) 
+            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
             ->count();
 
         $page_sl = new PageSL($events);
@@ -313,7 +328,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.all_workshop', $data);
     }
 
-    public function researchEventDetailsNew($id){ 
+    public function researchEventDetailsNew($id){
 
         $cafeUser = Auth::guard('researchcafe')->user();
 
@@ -328,72 +343,72 @@ class ResearchCafeController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id);  
+        ])->findOrFail($id);
 
         $data =[
             'cafeUser'=> $cafeUser,
-            'eventDetails' => $eventDetails, 
+            'eventDetails' => $eventDetails,
         ];
         return view('research_cafe.event_details_new',$data);
     }
 
-    public function researchQuestionCategory(){ 
+    public function researchQuestionCategory(){
         return view('research_cafe.question_category');
     }
 
-    public function researchQuestionList(){ 
+    public function researchQuestionList(){
         return view('research_cafe.question_list');
     }
 
-    public function researchQuestionAnswer(){ 
+    public function researchQuestionAnswer(){
         return view('research_cafe.question_answer');
     }
 
-    public function researchMyEvent(){ 
+    public function researchMyEvent(){
         return view('research_cafe.my_event');
     }
 
-    public function researchMyWorkshop(){ 
+    public function researchMyWorkshop(){
         return view('research_cafe.my_workshop');
     }
 
-    public function researchMyCourse(){ 
+    public function researchMyCourse(){
         return view('research_cafe.my_course');
     }
 
-    public function researchMyService(){ 
+    public function researchMyService(){
         return view('research_cafe.my_service');
     }
 
-    public function researchManageEvent(){ 
+    public function researchManageEvent(){
         return view('research_cafe.manage_event');
     }
 
-    public function researchManageWorkshop(){ 
+    public function researchManageWorkshop(){
         return view('research_cafe.manage_workshop');
     }
 
-    public function researchManageCourse(){ 
+    public function researchManageCourse(){
         return view('research_cafe.manage_course');
     }
 
-    public function researchManageService(){ 
+    public function researchManageService(){
         return view('research_cafe.manage_service');
-    }  
-
-    public function researchReserveSeat(){ 
-        return view('research_cafe.reserve_a_seat'); 
     }
 
-    public function researchReserveSeatNew($id){ 
+    public function researchReserveSeat(){
+        return view('research_cafe.reserve_a_seat');
+    }
 
-        $cafeUser = Auth::guard('researchcafe')->user(); 
+    public function researchReserveSeatNew($id){
 
-        $featuredEvent = Event::with([ 
+        $cafeUser = Auth::guard('researchcafe')->user();
+
+        $featuredEvent = Event::with([
             'hostMember',
-            'hostCompany',  
-        ])->findOrFail($id); 
-        
+            'hostCompany',
+        ])->findOrFail($id);
+
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
 
@@ -403,12 +418,12 @@ class ResearchCafeController extends Controller
             'countries' => $countries,
         ];
 
-        return view('research_cafe.reserve_a_seat_new', $data); 
+        return view('research_cafe.reserve_a_seat_new', $data);
     }
 
-    public function researchMyBooking(){ 
+    public function researchMyBooking(){
 
-        $userId = Auth::guard('researchcafe')->user()->id;   
+        $userId = Auth::guard('researchcafe')->user()->id;
 
         $stats = DB::table('seat_reservations as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
@@ -419,21 +434,21 @@ class ResearchCafeController extends Controller
                 SUM(sr.quantity) as total_seats,
 
                 SUM(
-                    CASE 
-                        WHEN sr.payment_status = 'paid' 
-                        THEN sr.paid_amount 
-                        ELSE 0 
+                    CASE
+                        WHEN sr.payment_status = 'paid'
+                        THEN sr.paid_amount
+                        ELSE 0
                     END
                 ) as total_paid,
 
                 SUM(e.start_date > NOW()) as upcoming_bookings,
 
                 SUM(
-                    CASE 
-                        WHEN e.start_date < NOW() 
+                    CASE
+                        WHEN e.start_date < NOW()
                         AND e.end_date < NOW()
-                        THEN 1 
-                        ELSE 0 
+                        THEN 1
+                        ELSE 0
                     END
                 ) as past_bookings,
 
@@ -450,7 +465,7 @@ class ResearchCafeController extends Controller
 
         $formattedPaid = $totalPaid > 0
             ? ($currency . ' ' . rtrim(rtrim(number_format($totalPaid, 2), '0'), '.'))
-            : '0'; 
+            : '0';
 
         $nextBooking = DB::table('seat_reservations as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
@@ -462,10 +477,10 @@ class ResearchCafeController extends Controller
                 'sr.id',
                 'sr.event_id',
                 'sr.paid_amount',
-                'sr.ref_no', 
-                'e.start_date', 
-                'e.id', 
-                'e.end_date', 
+                'sr.ref_no',
+                'e.start_date',
+                'e.id',
+                'e.end_date',
                 'e.title',
                 'e.create_type',
                 'e.session_format',
@@ -476,7 +491,7 @@ class ResearchCafeController extends Controller
                 'e.venue_name',
                 'e.venue_address',
                 'e.venue_city',
-                'e.venue_country', 
+                'e.venue_country',
                 'e.admission_type',
             )
             ->first();
@@ -489,21 +504,21 @@ class ResearchCafeController extends Controller
                 $query->where('sr.id', '!=', $nextBooking->id);
             })
             ->selectRaw("
-                COUNT(*) as all_tab_bookings, 
+                COUNT(*) as all_tab_bookings,
 
                 SUM(e.start_date > NOW()) as upcoming_tab_bookings,
 
                 SUM(
-                    CASE 
-                        WHEN e.start_date < NOW() 
+                    CASE
+                        WHEN e.start_date < NOW()
                         AND e.end_date < NOW()
-                        THEN 1 
-                        ELSE 0 
+                        THEN 1
+                        ELSE 0
                     END
-                ) as past_tab_bookings  
+                ) as past_tab_bookings
             ")
             ->first();
-         
+
 
         $bookingDates = DB::table('seat_reservations as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
@@ -526,41 +541,41 @@ class ResearchCafeController extends Controller
 
             'totalEventBooking'    => $stats->event_bookings ?? 0,
             'totalWorkshopBooking' => $stats->workshop_bookings ?? 0,
-            'totalCourseBooking'   => $stats->course_bookings ?? 0, 
-            'allTabBookings'       => $tabBooking->all_tab_bookings, 
-            'upcomingTabBooking'   => $tabBooking->upcoming_tab_bookings, 
+            'totalCourseBooking'   => $stats->course_bookings ?? 0,
+            'allTabBookings'       => $tabBooking->all_tab_bookings,
+            'upcomingTabBooking'   => $tabBooking->upcoming_tab_bookings,
             'pastTabBooking'       => $tabBooking->past_tab_bookings,
             'nextBooking'          => $nextBooking,
             'bookingDates'         => $bookingDates,
         ];
-        return view('research_cafe.my_booking', $data); 
-    }
-  
-    public function researchCreateWorkshop(){ 
-        return view('research_cafe.create_workshop'); 
+        return view('research_cafe.my_booking', $data);
     }
 
-    public function researchCreateCourse(){ 
-        return view('research_cafe.create_course'); 
+    public function researchCreateWorkshop(){
+        return view('research_cafe.create_workshop');
     }
 
-    public function researchManageEventDetails(){ 
-        return view('research_cafe.manage_event_details'); 
+    public function researchCreateCourse(){
+        return view('research_cafe.create_course');
     }
 
-    public function researchMyCommunity(){ 
-        return view('research_cafe.my_community'); 
+    public function researchManageEventDetails(){
+        return view('research_cafe.manage_event_details');
     }
 
-    public function researchMyCommunityDetails(){ 
-        return view('research_cafe.my_community_details'); 
+    public function researchMyCommunity(){
+        return view('research_cafe.my_community');
     }
 
-    public function researchCommunityGroup(){ 
-        return view('research_cafe.community_group'); 
+    public function researchMyCommunityDetails(){
+        return view('research_cafe.my_community_details');
     }
 
-    
+    public function researchCommunityGroup(){
+        return view('research_cafe.community_group');
+    }
+
+
 
     public function header_resource_modal(){
         return view('research_cafe.header_resource_modal');
@@ -580,13 +595,13 @@ class ResearchCafeController extends Controller
 
     public function cafeLogout(Request $request)
     {
-        // Logout from both guards   
-        Auth::guard('researchcafe')->logout(); 
-        
+        // Logout from both guards
+        Auth::guard('researchcafe')->logout();
+
         $request->session()->invalidate();
         $request->session()->regenerate();
-        $request->session()->regenerateToken(); 
-         
+        $request->session()->regenerateToken();
+
         return redirect('https://researchadmission.com/login');
     }
 

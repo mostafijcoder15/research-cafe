@@ -637,7 +637,7 @@
                     <div class="hero-blob-1"></div>
                     <div class="hero-blob-2"></div>
                     <div class="hero-rule"></div>
-                    
+
                     <div class="px-4 hero-content">
                         <div class="sec-eyebrow">{{$contentType}} Details</div>
                         <h1>
@@ -824,7 +824,7 @@
                                                 5 => 'Academic Faculty',
                                                 6 => 'Research Professional',
                                             ];
-                                        @endphp 
+                                        @endphp
                                         {{
                                             $eventDetails->audiences
                                                 ->pluck('audience')
@@ -837,6 +837,11 @@
                             @endif
                         </div>
                         <!-- What You'll Learn -->
+                        @if(
+                            ($eventDetails->learnings && $eventDetails->learnings->isNotEmpty()) ||
+                            ($eventDetails->skills && $eventDetails->skills->isNotEmpty()) ||
+                            ($eventDetails->requirements && $eventDetails->requirements->isNotEmpty())
+                        )
                             <div class="rc-card pb mb-3">
                                 @if($eventDetails->learnings && $eventDetails->learnings->isNotEmpty())
                                     <div class="sec-label">What You'll Learn</div>
@@ -871,6 +876,7 @@
                                     @endforeach
                                 @endif
                             </div>
+                        @endif
                         <!-- Agenda -->
                         @if($eventDetails->sessions && count($eventDetails->sessions) > 0)
                             <div class="rc-card pb mb-3">
