@@ -123,11 +123,11 @@ class ResearchCafeAdminController extends Controller
         $data['registeredMember'] = ResearchCafe::find($id);
         return view('research_cafe.cafe_admin.member_profile', $data);
     }
-   
 
-    public function manageEvent(){ 
 
-        $adminUser = Auth::guard('admin')->user(); 
+    public function manageEvent(){
+
+        $adminUser = Auth::guard('admin')->user();
 
         $startOfWeek = Carbon::now()->startOfWeek(); // Monday
         $endOfWeek   = Carbon::now()->endOfWeek();   // Sunday
@@ -165,7 +165,7 @@ class ResearchCafeAdminController extends Controller
 
         // ---------------------------
         // Live Events + Members
-        // --------------------------- 
+        // ---------------------------
         $events = Event::where('status', 1)
             //->where('created_by', $adminUser->id)
             ->where('create_type', 'event')
@@ -174,7 +174,7 @@ class ResearchCafeAdminController extends Controller
         // Filter live events
         $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
             $tz = $event->time_zone ?? 'UTC';
-            
+
             $start = Carbon::parse($event->start_date, $tz)->utc();
             $end   = Carbon::parse($event->end_date, $tz)->utc();
 
@@ -214,7 +214,7 @@ class ResearchCafeAdminController extends Controller
             'countries'=> $countries,
         ];
         return view('research_cafe.cafe_admin.event.create_event_new', $data);
-    } 
+    }
 
 
     public function editEvent($id){
@@ -250,7 +250,7 @@ class ResearchCafeAdminController extends Controller
             ->map(function($item){
                 return [
                     'id' => $item->id,
-                    'session' => $item->session, 
+                    'session' => $item->session,
                     'start_time' => $item->start_time,
                     'end_time'   => $item->end_time,
                     'description' => $item->description,
@@ -261,7 +261,7 @@ class ResearchCafeAdminController extends Controller
             ->map(function($item){
                 return [
                     'id' => $item->id,
-                    'name' => $item->name, 
+                    'name' => $item->name,
                     'email' => $item->email,
                     'designation' => $item->designation,
                     'university' => $item->university,
@@ -275,20 +275,20 @@ class ResearchCafeAdminController extends Controller
 
         $countries = Country::where('status',1)
             ->orderBy('name','ASC')
-            ->get();  
-       
+            ->get();
+
 
         $data = [
             'editEvent' => $editEvent,
             'languageList' => $languageList,
             'countries' => $countries,
-            'selectedAudiences' => $selectedAudiences, 
+            'selectedAudiences' => $selectedAudiences,
             'learningList' => $learningList,
             'requirementList' => $requirementList,
             'sessionsBreakdownList' => $sessionsBreakdownList,
             'sessionsSpeakerList' => $sessionsSpeakerList,
             'skillList'    => $skillList,
-            'tags'    => $tags, 
+            'tags'    => $tags,
         ];
 
         return view('research_cafe.cafe_admin.event.edit_event_new', $data);
@@ -308,11 +308,11 @@ class ResearchCafeAdminController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id); 
+        ])->findOrFail($id);
 
         $data =[
             'adminUser'=> $adminUser,
-            'eventDetails' => $eventDetails, 
+            'eventDetails' => $eventDetails,
         ];
 
         return view('research_cafe.cafe_admin.event.manage_event_details_new', $data);
@@ -365,33 +365,33 @@ class ResearchCafeAdminController extends Controller
             })
             ->select('id', 'first_name', 'last_name', 'membership_number')
             ->get();
-    } 
-     
+    }
+
 
     public function moderatorPlatform()
     {
-        $adminUser = Auth::guard('admin')->user(); 
+        $adminUser = Auth::guard('admin')->user();
 
         $now = Carbon::now('UTC');
         $today       = $now->toDateString();
 
         $startOfWeek = $now->copy()->startOfWeek(); // Monday
-        $endOfWeek   = $now->copy()->endOfWeek();   // Sunday 
-        
+        $endOfWeek   = $now->copy()->endOfWeek();   // Sunday
+
         $startOfMonth = $now->copy()->startOfMonth();
         $endOfMonth   = $now->copy()->endOfMonth();
-       
 
-        $counts = Event::query() 
+
+        $counts = Event::query()
             //->where('created_by', $adminUser->id)
-            ->where('status', 1) 
+            ->where('status', 1)
             ->selectRaw("
-                COUNT(*) as totalEvents, 
-                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as totalDraft, 
-                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as totalPublish, 
+                COUNT(*) as totalEvents,
+                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as totalDraft,
+                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as totalPublish,
                 SUM(CASE WHEN start_date BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
             ", [$startOfWeek, $endOfWeek])
-            ->first(); 
+            ->first();
 
         $eventCounts = Event::query()
             //->where('created_by', $adminUser->id)
@@ -401,28 +401,28 @@ class ResearchCafeAdminController extends Controller
             ->selectRaw("
                 COUNT(*) as activeEventCount,
 
-                SUM(CASE 
-                    WHEN start_date BETWEEN ? AND ? 
-                    THEN 1 ELSE 0 
-                END) as thisMonthEventCount, 
+                SUM(CASE
+                    WHEN start_date BETWEEN ? AND ?
+                    THEN 1 ELSE 0
+                END) as thisMonthEventCount,
 
-                SUM(CASE 
-                    WHEN start_date BETWEEN ? AND ? 
-                        AND start_date >= ? 
-                    THEN 1 ELSE 0 
+                SUM(CASE
+                    WHEN start_date BETWEEN ? AND ?
+                        AND start_date >= ?
+                    THEN 1 ELSE 0
                 END) as thisWeekUpcomingEventCount,
 
-                SUM(CASE 
-                    WHEN DATE(start_date) = ? 
-                    THEN 1 ELSE 0 
+                SUM(CASE
+                    WHEN DATE(start_date) = ?
+                    THEN 1 ELSE 0
                 END) as todayUpcomingEventCount
             ", [
                 $startOfMonth,
                 $endOfMonth,
 
                 $startOfWeek,
-                $endOfWeek,    
-                $now,         
+                $endOfWeek,
+                $now,
 
                 $today
             ])
@@ -434,15 +434,15 @@ class ResearchCafeAdminController extends Controller
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->selectRaw("
-                COUNT(*) as activeWorkshopCount, 
+                COUNT(*) as activeWorkshopCount,
 
-                SUM(CASE 
-                    WHEN start_date BETWEEN ? AND ? 
-                    THEN 1 ELSE 0 
-                END) as thisMonthWorkshopCount  
+                SUM(CASE
+                    WHEN start_date BETWEEN ? AND ?
+                    THEN 1 ELSE 0
+                END) as thisMonthWorkshopCount
             ", [
                 $startOfMonth,
-                $endOfMonth 
+                $endOfMonth
             ])
             ->first();
 
@@ -452,34 +452,34 @@ class ResearchCafeAdminController extends Controller
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_COURSE)
             ->selectRaw("
-                COUNT(*) as activeCourseCount, 
+                COUNT(*) as activeCourseCount,
 
-                SUM(CASE 
-                    WHEN start_date BETWEEN ? AND ? 
-                    THEN 1 ELSE 0 
-                END) as thisMonthCourseCount  
+                SUM(CASE
+                    WHEN start_date BETWEEN ? AND ?
+                    THEN 1 ELSE 0
+                END) as thisMonthCourseCount
             ", [
                 $startOfMonth,
-                $endOfMonth 
+                $endOfMonth
             ])
             ->first();
 
         $latestEvents = Event::query()
             //->where('created_by', $adminUser->id)
             ->where('status', 1)
-            ->where('action_type', 'publish') 
-            //->orderByRaw("STR_TO_DATE(registration_deadline), '%Y-%m-%d %H:%i:%s') DESC") 
+            ->where('action_type', 'publish')
+            //->orderByRaw("STR_TO_DATE(registration_deadline), '%Y-%m-%d %H:%i:%s') DESC")
             ->orderBy('registration_deadline', 'DESC')
             ->limit(4)
             ->get();
- 
+
 
         $totalRegistrations = EventMembership::count();
         $todayRegistrations = EventMembership::whereDate('created_at', Carbon::today())
             ->count();
 
         $baseQuery = Event::withCount('event_reg_members')
-            ->with([ 
+            ->with([
                 'hostMember:id,first_name,last_name',
                 'hostCompany:id,name',
             ])
@@ -492,7 +492,7 @@ class ResearchCafeAdminController extends Controller
             // ->where(function ($q) {
             //     $q->whereDate('start_date', '>=', today())
             //     ->orWhereDate('end_date', '>=', today());
-            // }); 
+            // });
 
         return view('research_cafe.cafe_admin.moderator_new', [
             'upcomingEvents'   => (clone $baseQuery)->where('create_type', Event::TYPE_EVENT)->limit(5)->get(),
@@ -507,15 +507,15 @@ class ResearchCafeAdminController extends Controller
             'activeEventCount' => $eventCounts->activeEventCount,
             'thisMonthEventCount' => $eventCounts->thisMonthEventCount,
             'thisWeekUpcomingEventCount' => $eventCounts->thisWeekUpcomingEventCount,
-            'todayUpcomingEventCount' => $eventCounts->todayUpcomingEventCount, 
-            'activeWorkshopCount' => $workshopCounts->activeWorkshopCount, 
-            'thisMonthWorkshopCount' => $workshopCounts->thisMonthWorkshopCount, 
-            'activeCourseCount'    => $courseCounts->activeCourseCount, 
-            'thisMonthCourseCount' => $courseCounts->thisMonthCourseCount, 
-            'latestEvents'         => $latestEvents,  
+            'todayUpcomingEventCount' => $eventCounts->todayUpcomingEventCount,
+            'activeWorkshopCount' => $workshopCounts->activeWorkshopCount,
+            'thisMonthWorkshopCount' => $workshopCounts->thisMonthWorkshopCount,
+            'activeCourseCount'    => $courseCounts->activeCourseCount,
+            'thisMonthCourseCount' => $courseCounts->thisMonthCourseCount,
+            'latestEvents'         => $latestEvents,
             'adminUser'            => $adminUser,
         ]);
-        
+
     }
 
     public function researchEventDetailsAdmin(){
@@ -678,8 +678,8 @@ class ResearchCafeAdminController extends Controller
     //     ];
 
     //     return view('research_cafe.cafe_admin.event.manage_event', $data);
-    // } 
-  
+    // }
+
 
     public function createWorkshop(){
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
@@ -708,7 +708,7 @@ class ResearchCafeAdminController extends Controller
         $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
         $tags = $editEvent->tags->pluck('tag')->implode(',') ?? '';
         $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
-        
+
 
         $learningList = $editEvent->learnings
             ->pluck('learning', 'id')
@@ -722,7 +722,7 @@ class ResearchCafeAdminController extends Controller
             ->map(function($item){
                 return [
                     'id' => $item->id,
-                    'session' => $item->session, 
+                    'session' => $item->session,
                     'start_time' => $item->start_time,
                     'end_time'   => $item->end_time,
                     'description' => $item->description,
@@ -733,7 +733,7 @@ class ResearchCafeAdminController extends Controller
             ->map(function($item){
                 return [
                     'id' => $item->id,
-                    'name' => $item->name, 
+                    'name' => $item->name,
                     'email' => $item->email,
                     'designation' => $item->designation,
                     'university' => $item->university,
@@ -747,20 +747,20 @@ class ResearchCafeAdminController extends Controller
 
         $countries = Country::where('status',1)
             ->orderBy('name','ASC')
-            ->get();  
-       
+            ->get();
+
 
         $data = [
             'editEvent' => $editEvent,
             'languageList' => $languageList,
             'countries' => $countries,
-            'selectedAudiences' => $selectedAudiences, 
+            'selectedAudiences' => $selectedAudiences,
             'learningList' => $learningList,
             'requirementList' => $requirementList,
             'sessionsBreakdownList' => $sessionsBreakdownList,
             'sessionsSpeakerList' => $sessionsSpeakerList,
             'skillList'=> $skillList,
-            'tags'    => $tags, 
+            'tags'    => $tags,
         ];
 
         return view('research_cafe.cafe_admin.workshop.edit_workshop_new', $data);
@@ -768,7 +768,7 @@ class ResearchCafeAdminController extends Controller
 
     public function manageWorkshop(){
 
-        $adminUser = Auth::guard('admin')->user(); 
+        $adminUser = Auth::guard('admin')->user();
 
         $startOfWeek = Carbon::now()->startOfWeek(); // Monday
         $endOfWeek   = Carbon::now()->endOfWeek();   // Sunday
@@ -806,18 +806,18 @@ class ResearchCafeAdminController extends Controller
 
         // ---------------------------
         // Live Events + Members
-        // --------------------------- 
+        // ---------------------------
         $events = Event::where('status', 1)
             //->where('created_by', $adminUser->id)
             ->where('create_type', Event::TYPE_WORKSHOP)
-            ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
+            ->get(['id','start_date','end_date','time_zone']);
 
         // Filter live events
         $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
             $tz = $event->time_zone ?? 'UTC';
-            
-            $start = Carbon::parse($event->start_date . ' ' . $event->start_time, $tz)->utc();
-            $end   = Carbon::parse($event->end_date . ' ' . $event->end_time, $tz)->utc();
+
+            $start = Carbon::parse($event->start_date, $tz)->utc();
+            $end   = Carbon::parse($event->end_date, $tz)->utc();
 
             return $nowUtc->between($start, $end);
         })->pluck('id');
@@ -845,7 +845,7 @@ class ResearchCafeAdminController extends Controller
         ];
 
         return view('research_cafe.cafe_admin.workshop.manage_workshop_new', $data);
-    } 
+    }
 
     public function manageWorkshopDetails($id){
 
@@ -862,22 +862,22 @@ class ResearchCafeAdminController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id); 
+        ])->findOrFail($id);
 
         $data =[
             'adminUser'=> $adminUser,
-            'workshopDetails' => $workshopDetails, 
+            'workshopDetails' => $workshopDetails,
         ];
 
         return view('research_cafe.cafe_admin.workshop.manage_workshop_details_new', $data);
     }
 
-     
+
     // Course
 
     public function manageCourse(){
 
-        $adminUser = Auth::guard('admin')->user(); 
+        $adminUser = Auth::guard('admin')->user();
 
         $startOfWeek = Carbon::now()->startOfWeek(); // Monday
         $endOfWeek   = Carbon::now()->endOfWeek();   // Sunday
@@ -915,16 +915,16 @@ class ResearchCafeAdminController extends Controller
 
         // ---------------------------
         // Live Events + Members
-        // --------------------------- 
+        // ---------------------------
         $events = Event::where('status', 1)
             //->where('created_by', $adminUser->id)
             ->where('create_type', Event::TYPE_COURSE)
-            ->get(['id','start_date','start_time','end_date','end_time','time_zone']);
+            ->get(['id','start_date','end_date','time_zone']);
 
         // Filter live events
         $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
             $tz = $event->time_zone ?? 'UTC';
-            
+
             $start = Carbon::parse($event->start_date, $tz)->utc();
             $end   = Carbon::parse($event->end_date, $tz)->utc();
 
@@ -953,7 +953,7 @@ class ResearchCafeAdminController extends Controller
             'adminUser'                => $adminUser,
         ];
         return view('research_cafe.cafe_admin.course.manage_course_new', $data);
-    }  
+    }
 
     public function createCourse(){
 
@@ -984,7 +984,7 @@ class ResearchCafeAdminController extends Controller
         $languageList = $editCourse->languages->pluck('language')->implode(',') ?? '';
         $tags = $editCourse->tags->pluck('tag')->implode(',') ?? '';
         $selectedAudiences = $editCourse->audiences->pluck('audience')->toArray();
-        
+
 
         $learningList = $editCourse->learnings
             ->pluck('learning', 'id')
@@ -998,7 +998,7 @@ class ResearchCafeAdminController extends Controller
             ->map(function($item){
                 return [
                     'id' => $item->id,
-                    'session' => $item->session, 
+                    'session' => $item->session,
                     'start_time' => $item->start_time,
                     'end_time'   => $item->end_time,
                     'description' => $item->description,
@@ -1009,7 +1009,7 @@ class ResearchCafeAdminController extends Controller
             ->map(function($item){
                 return [
                     'id' => $item->id,
-                    'name' => $item->name, 
+                    'name' => $item->name,
                     'email' => $item->email,
                     'designation' => $item->designation,
                     'university' => $item->university,
@@ -1023,20 +1023,20 @@ class ResearchCafeAdminController extends Controller
 
         $countries = Country::where('status',1)
             ->orderBy('name','ASC')
-            ->get();  
-       
+            ->get();
+
 
         $data = [
             'editCourse' => $editCourse,
             'languageList' => $languageList,
             'countries' => $countries,
-            'selectedAudiences' => $selectedAudiences, 
+            'selectedAudiences' => $selectedAudiences,
             'learningList' => $learningList,
             'requirementList' => $requirementList,
             'sessionsBreakdownList' => $sessionsBreakdownList,
             'sessionsSpeakerList' => $sessionsSpeakerList,
             'skillList'=> $skillList,
-            'tags'    => $tags, 
+            'tags'    => $tags,
         ];
 
         return view('research_cafe.cafe_admin.course.edit_course_new', $data);
@@ -1057,11 +1057,11 @@ class ResearchCafeAdminController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id); 
+        ])->findOrFail($id);
 
         $data =[
             'adminUser'=> $adminUser,
-            'courseDetails' => $courseDetails, 
+            'courseDetails' => $courseDetails,
         ];
 
         return view('research_cafe.cafe_admin.course.manage_course_details_new', $data);

@@ -12,9 +12,9 @@
                     <th class="text-center">Status</th>
                     <th class="text-center">Actions</th>
                 </tr>
-            </thead> 
+            </thead>
             <tbody>
-                @if(count($events) > 0) 
+                @if(count($events) > 0)
                     @foreach($events as $key => $event)
                         <tr>
                             <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>
@@ -51,48 +51,48 @@
                                     @endif
                                     @php
                                         $tz = 'UTC';
-                                        $now = \Carbon\Carbon::now($tz); 
+                                        $now = \Carbon\Carbon::now($tz);
                                         $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                        $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
-                                        $isEnded = $now->greaterThan($endDateTime); 
-                                    @endphp 
+                                        $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                        $isEnded = $now->greaterThan($endDateTime);
+                                    @endphp
 
                                     @if($isEnded)
                                         <span class="item">
                                             <i class="fi fi-rr-pending"></i>
                                             Expired
-                                        </span> 
-                                    @else 
-                                        @php 
+                                        </span>
+                                    @else
+                                        @php
                                             $duration = $startDateTime->diff($endDateTime);
                                             $hours = $duration->h;
                                             $minutes = $duration->i;
                                         @endphp
-                                         
+
                                         @if($hours > 0 || $minutes > 0)
                                             <span class="item">
                                                 <i class="fi fi-rr-pending"></i>
                                                 @if($hours > 0)
-                                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                                                @endif 
-                                                @if($minutes > 0)  
-                                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                @endif
+                                                @if($minutes > 0)
+                                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                 @endif
                                             </span>
                                         @endif
-                                    @endif 
+                                    @endif
                                     @if($event->featured_status === 1)
                                         <span class="item">
                                             <i class="fi fi-rr-star text-warning"></i>
-                                        </span> 
-                                    @endif 
+                                        </span>
+                                    @endif
                                 </div>
                             </td>
-                            <td>   
+                            <td>
                                 {{ $startDateTime->format('d M Y') }}
-                                
+
                                 <span class="light-text d-block">
-                                    {{ $startDateTime->format('g:i A') }} 
+                                    {{ $startDateTime->format('g:i A') }}
                                         -
                                     {{ $endDateTime->format('g:i A') }}
                                 </span>
@@ -121,12 +121,12 @@
                                     <span class="gen-badge mt-1">{{ $hostType }}</span>
                                 @endif
                             </td>
-                            <td> 
+                            <td>
                                 @php
                                     $isFree = $event->admission_type === 'free';
                                     $amount = $event->admission_amount;
-                                    $formattedAmount = fmod($amount, 1) == 0 
-                                        ? number_format($amount, 0) 
+                                    $formattedAmount = fmod($amount, 1) == 0
+                                        ? number_format($amount, 0)
                                         : number_format($amount, 2);
                                 @endphp
 
@@ -141,7 +141,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td> 
+                            <td>
                                 @php
                                     $capacity = (int) ($event->capacity ?? 0);
 
@@ -190,10 +190,15 @@
                                 </div>
                             </td>
                             <td class="text-center">
-                                @if($event->action_type =='publish')
-                                    <span class="gen-badge green">Active</span>
-                                @else 
-                                    <span class="gen-badge orange">Draft</span>
+                                @if($isEnded)
+                                    <span class="gen-badge red">Expired</span>
+                                @endif
+                                @if(!$isEnded)
+                                    @if($event->action_type =='publish')
+                                        <span class="gen-badge green">Active</span>
+                                    @else
+                                        <span class="gen-badge orange">Draft</span>
+                                    @endif
                                 @endif
                             </td>
                             <td class="text-center">
@@ -208,21 +213,21 @@
                                 </div>
                             </td>
                         </tr>
-                    @endforeach 
+                    @endforeach
                 @else
                     <tr>
                         <td colspan="8" class="text-center text-danger">No Member available</td>
                     </tr>
                 @endif
-            </tbody> 
+            </tbody>
         </table>
         <!-- Pagination -->
         <div class="pagination-bar">
             <span class="pagination-info">
                 @if($events->count())
-                    Showing 
-                    <strong>{{ $events->firstItem() }}–{{ $events->lastItem() }}</strong> 
-                    of 
+                    Showing
+                    <strong>{{ $events->firstItem() }}–{{ $events->lastItem() }}</strong>
+                    of
                     <strong>{{ $events->total() }}</strong> events
                 @else
                     Showing <strong>0</strong> events
@@ -257,18 +262,18 @@
                 confirmButtonClass: "btn-danger",
                 cancelButtonClass: "btn-info",
                 confirmButtonText: "Yes, delete!",
-                cancelButtonText: "No, cancel!", 
-            }, function(isConfirm){ 
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
                 if(isConfirm){
                     $.post("{{ route('admin.ajax-post', ['name'=>'delete_content']) }}",form_data
-                    ).done(function(res){ 
+                    ).done(function(res){
                         pop_up_msg(res.msg);
-                        window.location.reload(); 
+                        window.location.reload();
                     }).fail(function(err){
                         pop_up_msg(err_msg(err), 'error');
                     });
                 }
-            }); 
+            });
         });
     });
 </script>
