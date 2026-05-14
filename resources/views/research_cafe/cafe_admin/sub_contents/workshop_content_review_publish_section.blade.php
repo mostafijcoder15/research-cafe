@@ -10,7 +10,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="row g-4 align-items-start">
         <!-- LEFT COLUMN -->
         <div class="col-lg-8">
@@ -411,7 +411,7 @@
                 <div class="d-flex gap-3">
                     <button class="btn-rc btn-outline" type="submit" data-action="draft" {{ $editEvent->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
                     <button class="btn-rc btn-rc-primary" type="submit" data-action="publish"  onclick="document.getElementById('pub-modal').classList.add('active')">
-                    <i class="fi fi-rr-check-circle d-flex"></i>Publish Event
+                    <i class="fi fi-rr-check-circle d-flex"></i>Publish Workshop
                     </button>
                 </div>
             </div>
