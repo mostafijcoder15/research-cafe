@@ -891,7 +891,6 @@
 }
 .strip-area.workshop .content .top-row .right .btn-rc-primary:hover {
     background: var(--success-light);
-    box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
 }
 .strip-area.workshop .content .divider-row::before {
     background: rgba(5, 150, 105, 0.22);
@@ -968,7 +967,6 @@
 }
 .strip-area.course .content .top-row .right .btn-rc-primary:hover {
     background: var(--accent-light);
-    box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
 }
 .strip-area.course .content .divider-row::before {
     background: rgba(232,82,26,0.22);
@@ -1056,7 +1054,6 @@
 }
 .strip-area.internship .content .top-row .right .btn-rc-primary:hover {
     background: var(--primary-light);
-    box-shadow: 0 6px 20px rgba(124, 124, 231, 0.35);
 }
 /* ─── Freelance STRIP ─── */
 .strip-area.freelance {
@@ -1137,7 +1134,6 @@
 }
 .strip-area.freelance .content .top-row .right .btn-rc-primary:hover {
     background: var(--success-light);
-    box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
 }
 
 

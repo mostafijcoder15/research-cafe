@@ -200,14 +200,8 @@
         </div>
     @endforeach
 @else
-<div class="col-12">
-    <div class="d-flex justify-content-center align-items-center"> 
-        <div class="bg-white shadow-sm rounded-4 p-5 text-center border">  
-            <h4 class="text-danger fw-bold mt-3 mb-0">
-                You don't have any booking available
-            </h4>  
-        </div> 
-    </div>
+<div class="rc-card text-danger bold-line-sm">
+    You don't have any booking available
 </div>
 @endif
 <!-- 2 | WORKSHOP · In-Person · Venue Locked -->

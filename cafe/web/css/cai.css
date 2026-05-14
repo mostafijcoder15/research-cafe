@@ -647,7 +647,6 @@ body{
 }
 .btn-rc-primary:hover {
 	background: var(--accent-light);
-	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
 }
 .btn-rc-cancel {
     background: var(--surface-alt);

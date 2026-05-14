@@ -146,6 +146,35 @@
 	margin-bottom: 0;
 }
 
+.audience-flex-box {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: background 0.15s;
+}
+.audience-flex-box .flex-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    line-height: 32px;
+    text-align: center;
+}
+.audience-flex-box .flex-icon .fi {
+    font-size: 14px;
+    color: var(--primary);
+}
+.audience-flex-box .flex-info {
+    flex: 1;
+    min-width: 0;
+}
+.audience-flex-box .flex-info .flex-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
 /* Learn grid */
 .learn-item {
 	display: flex;
@@ -582,6 +611,23 @@
 <div class="row details_page">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
+            @php
+                $create_type = [
+                    'event' => 'Event',
+                    'workshop' => 'Workshop',
+                    'course' => 'Course',
+                ];
+
+                $contentType = $create_type[$eventDetails->create_type] ?? 'Event';
+            @endphp
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{$contentType}} Details</li>
+                    </ul>
+                </nav>
+            </div>
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
                 <div class="hero">
@@ -591,15 +637,7 @@
                     <div class="hero-blob-1"></div>
                     <div class="hero-blob-2"></div>
                     <div class="hero-rule"></div>
-                    @php
-                        $create_type = [
-                            'event' => 'Event',
-                            'workshop' => 'Workshop',
-                            'course' => 'Course',
-                        ];
-
-                        $contentType = $create_type[$eventDetails->create_type] ?? 'Event';
-                    @endphp
+                    
                     <div class="px-4 hero-content">
                         <div class="sec-eyebrow">{{$contentType}} Details</div>
                         <h1>
@@ -769,6 +807,34 @@
                                     </div>
                                 @endif
                             </div>
+                            @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
+                            <div class="audience-flex-box mt-3">
+                                <div class="flex-icon">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <div class="flex-info">
+                                    <div class="flex-label">Suitable For</div>
+                                    <div class="bold_text">
+                                        @php
+                                            $audienceList = [
+                                                1 => 'Student',
+                                                2 => 'PhD Applicant',
+                                                3 => 'PhD Candidate',
+                                                4 => 'Post Doctoral Researcher',
+                                                5 => 'Academic Faculty',
+                                                6 => 'Research Professional',
+                                            ];
+                                        @endphp 
+                                        {{
+                                            $eventDetails->audiences
+                                                ->pluck('audience')
+                                                ->map(fn ($id) => $audienceList[$id] ?? '')
+                                                ->implode(', ')
+                                        }}
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
                         </div>
                         <!-- What You'll Learn --> 
                             <div class="rc-card pb mb-3">
@@ -1035,14 +1101,14 @@
                                 @endif --}}
                                 @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
                                     <div class="info-row">
-                                        <div class="info-icon"><i class="fi fi-rr-envelope"></i></div>
+                                        <div class="info-icon"><i class="fi fi-rr-language"></i></div>
                                         <div>
                                             <div class="info-key">Language</div>
                                             <div class="info-val">{{ $eventDetails->languages->pluck('language')->implode(', ') }}</div>
                                         </div>
                                     </div>
                                 @endif
-                                @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
+                                {{-- @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
                                     <div class="info-row">
                                         <div class="info-icon"><i class="fi fi-rr-user"></i></div>
                                         <div>
@@ -1067,7 +1133,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                @endif
+                                @endif --}}
                                 @if($eventDetails->event_category || $eventDetails->level)
                                     @php
                                         $eventCategory = $eventDetails->event_category;
