@@ -359,7 +359,10 @@
 	border: none;
 	padding: 5px 14px 5px 10px;
 	border-radius: 20px;
-	box-shadow: 0 2px 10px rgba(68, 68, 170, 0.25);
+	/* box-shadow: 0 2px 10px rgba(68, 68, 170, 0.25); */
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #c8c8f0;
 }
 .featured-section .feat-header .feat-badge::before {
 	content: '';
@@ -1287,7 +1290,7 @@
                             <div class="row align-items-center g-2">
                                 <div class="col">
                                     <div class="bold-line">
-                                        <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title" style="color: #272727;">{{ $latestEvent->title }}</a>
+                                        <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title hov_clr" style="color: #272727;">{{ $latestEvent->title }}</a>
                                     </div>
                                 </div>
                                 <div class="col-auto d-flex">
@@ -1747,9 +1750,7 @@
                                     </div>
                                     <div class="card-body">
                                         <div class="gen-badge event mb-2">Event</div> 
-                                            <a href="{{ url('/event/details/'. $event->id) }}" >
-                                                <div class="title">{{ $event->title }}</div>
-                                            </a> 
+                                        <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a> 
                                         <div class="icon-text mb-2">
                                             <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
                                                  
@@ -1960,11 +1961,7 @@
                                     <div class="row align-items-start g-3">
                                         <div class="col left">
                                             <div class="eyebrow">Featured Workshop</div>
-                                            <a href="{{ url('/event/details/'.$latestWorkshop->id) }}" class="bold_text hov_clr d-block">
-                                                <div class="title"> 
-                                                    {{ $latestWorkshop->title }} 
-                                                </div>
-                                            </a>
+                                            <a href="{{ url('/event/details/'.$latestWorkshop->id) }}" class="title hov_clr d-block">{{ $latestWorkshop->title }}</a>
                                              @php
                                                 $tz = 'UTC';
                                                 $now = \Carbon\Carbon::now($tz); 
@@ -2135,11 +2132,7 @@
                                         </div>
                                         <div class="card-body">
                                             <div class="gen-badge workshop mb-2">Workshop</div>
-                                            <a href="{{ url('/event/details/'. $workshop->id) }}" class="bold_text hov_clr d-block">
-                                                <div class="title">
-                                                    {{ $workshop->title }} 
-                                                </div>
-                                            </a>
+                                            <a href="{{ url('/event/details/'. $workshop->id) }}" class="title hov_clr d-block">{{ $workshop->title }}</a>
                                             <div class="icon-text mb-2">
                                                 
                                                 <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
@@ -2555,11 +2548,7 @@
                                         </div>
                                         <div class="card-body">
                                             <div class="gen-badge course mb-2">Course</div>
-                                            <a href="{{ url('/event/details/'. $course->id) }})" class="bold_text hov_clr d-block">
-                                                <div class="title">
-                                                    {{ $course->title }} 
-                                                </div>
-                                            </a>
+                                            <a href="{{ url('/event/details/'. $course->id) }})" class="title hov_clr d-block">{{ $course->title }}</a>
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-clock"></i>
                                                     <strong>
