@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Event Details @endpush
+@push('title') {{ $eventDetails->title }} @endpush
 @push('css')
 <style>
 /* ── Hero ── */
@@ -654,7 +654,7 @@
                                     <i class="fi fi-rr-calendar"></i>
                                 </div>
                                 <div>
-                                    <div class="stat-label">{{$contentType}} Date</div>
+                                    <div class="stat-label"> Date</div>
                                     <div class="hero-stat-val">{{ \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') }}</div>
                                 </div>
                             </div>
@@ -666,16 +666,16 @@
                                     <div class="stat-label">Time</div>
                                     @php
                                         $tz = $eventDetails->time_zone ?? 'UTC';
-                                        $now = \Carbon\Carbon::now($tz); 
+                                        $now = \Carbon\Carbon::now($tz);
                                         $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
-                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, $tz);  
-                                        $isEnded = $now->greaterThan($endDateTime); 
-                                    @endphp  
-                                    
+                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, $tz);
+                                        $isEnded = $now->greaterThan($endDateTime);
+                                    @endphp
+
                                     <div class="hero-stat-val">
-                                        {{ $startDateTime->format('g:i A') }} 
+                                        {{ $startDateTime->format('g:i A') }}
                                         -
-                                        {{ $endDateTime->format('g:i A') }} 
+                                        {{ $endDateTime->format('g:i A') }}
 
                                         {{-- {{ $eventDetails->time_zone }} --}}
                                     </div>
@@ -696,17 +696,17 @@
                                 </div>
                             @endif
 
-                            @php 
+                            @php
                                 $isOnline = $eventDetails->session_format == 'online';
-                                $isInPerson = $eventDetails->session_format == 'in_person'; 
+                                $isInPerson = $eventDetails->session_format == 'in_person';
 
-                                $isFree = $eventDetails->admission_type === 'free'; 
+                                $isFree = $eventDetails->admission_type === 'free';
 
                                 $amount = $eventDetails->admission_amount;
-                                $formattedAmount = fmod($amount, 1) == 0 
-                                    ? number_format($amount, 0) 
+                                $formattedAmount = fmod($amount, 1) == 0
+                                    ? number_format($amount, 0)
                                     : number_format($amount, 2);
-                            @endphp 
+                            @endphp
                             <div class="hero-stat">
                                 <div class="hero-stat-icon">
                                     <i class="fi fi-rr-globe"></i>
@@ -724,7 +724,7 @@
                                     <div>
                                         <div class="stat-label">Admission Fee</div>
                                         <div class="hero-stat-val red">
-                                            {{ $eventDetails->admission_currency}} 
+                                            {{ $eventDetails->admission_currency}}
                                             {{ $formattedAmount }}
                                         </div>
                                     </div>
@@ -738,7 +738,7 @@
                                     <div>
                                         <div class="stat-label">{{ optional($eventDetails->venueCountry)->name ?? ''}} </div>
                                         <div class="hero-stat-val">
-                                             {{ $eventDetails->venue_city}} 
+                                             {{ $eventDetails->venue_city}}
                                         </div>
                                     </div>
                                 </div>
@@ -750,19 +750,19 @@
                 <div class="status-bar mb-4">
                     <div class="container-fluid d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center gap-3">
-                            @php 
+                            @php
                                 $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
                             @endphp
-                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span> 
+                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span>
                                 @if($eventDetails->action_type =='publish')
                                     Published
-                                @else 
+                                @else
                                     Draft
                                 @endif
                             </div>
                             @if($eventDetails->action_type == 'publish')
-                            <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}} 
-                                {{-- · 
+                            <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
+                                {{-- ·
                                 Edited 2 days ago --}}
                             </div>
                             @endif
@@ -792,7 +792,7 @@
                             <div class="row g-2">
                                 <div class="{{ !empty($eventDetails->banner) ? 'col-md-6' : 'col-md-12' }}">
                                     <div class="description">
-                                        {!! $eventDetails->description !!}  
+                                        {!! $eventDetails->description !!}
                                     </div>
                                 </div>
                                 @if(!empty($eventDetails->banner))
@@ -800,7 +800,7 @@
                                         <div class="review-banner-placeholder">
                                             <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
                                             class="img-fluid rounded"
-                                            alt=""> 
+                                            alt="">
                                             {{-- <i class="fi fi-rr-picture d-flex"></i>
                                             <span class="text-muted-sm">Event Banner</span> --}}
                                         </div>
@@ -836,7 +836,7 @@
                             </div>
                             @endif
                         </div>
-                        <!-- What You'll Learn --> 
+                        <!-- What You'll Learn -->
                             <div class="rc-card pb mb-3">
                                 @if($eventDetails->learnings && $eventDetails->learnings->isNotEmpty())
                                     <div class="sec-label">What You'll Learn</div>
@@ -848,16 +848,16 @@
                                                     {{ $row->learning }}
                                                 </div>
                                             </div>
-                                        @endforeach 
+                                        @endforeach
                                     </div>
-                                @endif 
+                                @endif
                                 @if($eventDetails->skills && $eventDetails->skills->isNotEmpty())
                                     <div class="divider"></div>
                                     <div class="sub-label">Skills You'll Gain</div>
                                     <div class="pill-row mb-3">
                                         @foreach($eventDetails->skills as $row)
                                             <span class="gen-badge">{{ $row->skill }}</span>
-                                        @endforeach 
+                                        @endforeach
                                     </div>
                                 @endif
                                 @if($eventDetails->requirements && $eventDetails->requirements->isNotEmpty())
@@ -868,9 +868,9 @@
                                             <div class="req-dot"></div>
                                             {{ $row->requirement }}
                                         </div>
-                                    @endforeach 
+                                    @endforeach
                                 @endif
-                            </div> 
+                            </div>
                         <!-- Agenda -->
                         @if($eventDetails->sessions && count($eventDetails->sessions) > 0)
                             <div class="rc-card pb mb-3">
@@ -972,7 +972,7 @@
                                                 <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
                                             @else
                                                 <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
-                                            @endif 
+                                            @endif
                                         </div>
                                         <div>
                                             <div class="spk-name">{{ $spk->name}}</div>
@@ -1015,18 +1015,18 @@
                         <div class="sidebar-col">
                             <!-- Registration Card -->
                             <div class="reg-card">
-                                <div class="reg-card-hero"> 
+                                <div class="reg-card-hero">
                                     <div class="reg-fee-pill">
-                                        Admission Fee: 
+                                        Admission Fee:
                                         @if(!$isFree && !empty($amount))
-                                            {{ $eventDetails->admission_currency}} 
+                                            {{ $eventDetails->admission_currency}}
                                             {{ $formattedAmount }}
                                         @else
                                             Free
                                         @endif
                                     </div>
-                                   
-                                    <div class="reg-heading">Reserve Your Spot</div> 
+
+                                    <div class="reg-heading">Reserve Your Spot</div>
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
                                 </div>
                                 @if(!empty($eventDetails->registration_deadline))
@@ -1035,12 +1035,12 @@
                                         Registration closes {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
                                     </div>
                                 @endif
-                                <div class="reg-body">  
+                                <div class="reg-body">
                                     @php
-                                        $capacity = (int) ($eventDetails->capacity ?? 0); 
-                                        $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);  
+                                        $capacity = (int) ($eventDetails->capacity ?? 0);
+                                        $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);
                                         $filledPercent = $capacity > 0 ? ($totalRegMembers / $capacity) * 100 : 0;
-                                        $remaining = max($capacity - $totalRegMembers, 0);  
+                                        $remaining = max($capacity - $totalRegMembers, 0);
                                         $isFull = $remaining === 0;
                                     @endphp
                                     <div class="cap-row">
@@ -1049,16 +1049,16 @@
                                     </div>
                                     <div class="cap-track">
                                         <div class="cap-fill" style="width: {{ min(100, $filledPercent) }}%;" ></div>
-                                    </div> 
+                                    </div>
                                     <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
                                         <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
                                             <i class="fi fi-rr-check-circle"></i>
-                                            Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}} 
+                                            Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}}
                                             {{ $formattedAmount }} @else Free @endif
                                         </button>
                                     </a>
                                     <div class="reg-note">You can cancel your registration any time before the event.</div>
-                                    
+
                                 </div>
                             </div>
                             <!-- Event Details -->
@@ -1078,7 +1078,7 @@
                                 <div class="info-icon"><i class="fi fi-rr-clock"></i></div>
                                 <div>
                                     <div class="info-key">Time</div>
-                                    <div class="info-val">{{ $startDateTime->format('g:i A') }} 
+                                    <div class="info-val">{{ $startDateTime->format('g:i A') }}
                                         -
                                         {{ $endDateTime->format('g:i A') }}</div>
                                 </div>
@@ -1123,7 +1123,7 @@
                                                     5 => 'Academic Faculty',
                                                     6 => 'Research Professional',
                                                 ];
-                                            @endphp 
+                                            @endphp
                                             {{
                                                 $eventDetails->audiences
                                                     ->pluck('audience')
@@ -1137,7 +1137,7 @@
                                 @if($eventDetails->event_category || $eventDetails->level)
                                     @php
                                         $eventCategory = $eventDetails->event_category;
-                                       
+
                                         $levelMaping =[
                                             'beginner'=> 'Beginner',
                                             'intermediate'=> 'Intermediate',
@@ -1170,7 +1170,7 @@
                                     <div class="host-row">
                                         <div class="host-ava">
                                             @if($eventDetails->host_member_id && $member)
-                                                {{ $firstInitial }}{{ $lastInitial }} 
+                                                {{ $firstInitial }}{{ $lastInitial }}
                                             @elseif($eventDetails->host_company_id && $company && $company->logo)
                                                 <img src="{{ tmp_aws_media($company->logo) }}" alt="Host Avatar" class="img-fluid">
                                             @endif
@@ -1179,11 +1179,11 @@
                                             <div class="host-name">
                                                 @if($eventDetails->host_member_id && $member)
                                                     {{ $member->first_name }}
-                                                    {{ $member->last_name }} 
+                                                    {{ $member->last_name }}
                                                 @elseif($eventDetails->host_company_id && $company)
-                                                    {{ $company->name }} 
+                                                    {{ $company->name }}
                                                 @endif
-                                            </div> 
+                                            </div>
                                             {{-- <div class="host-name">Dr. Ananya Krishnan</div> --}}
                                             {{-- <div class="host-role">Chief AI Officer · TechVision Global</div> --}}
                                         </div>
@@ -1202,8 +1202,8 @@
                                             <div class="col-6">
                                                 <div class="cert-box">
                                                     <i class="fi fi-rr-diploma"></i>
-                                                    <span class="cert-box-lbl">Completion</span>  
-                                                    <span class="cert-box-val text-success">✓ Issued</span> 
+                                                    <span class="cert-box-lbl">Completion</span>
+                                                    <span class="cert-box-val text-success">✓ Available</span>
                                                 </div>
                                             </div>
                                         @endif
@@ -1214,14 +1214,14 @@
                                                 <div class="cert-box">
                                                     <i class="fi fi-rr-document"></i>
                                                     <span class="cert-box-lbl">Participation</span>
-                                                    <span class="cert-box-val text-success">✓ Issued</span> 
+                                                    <span class="cert-box-val text-success">✓ Available</span>
                                                 </div>
                                             </div>
-                                        @endif 
+                                        @endif
                                     </div>
                                 @endif
                             </div>
-                           
+
                             <!-- Tags -->
                             @if($eventDetails->tags && $eventDetails->tags != '')
                                 <div class="rc-card pb">
@@ -1229,7 +1229,7 @@
                                     <div class="pill-row">
                                         @foreach($eventDetails->tags as $tg)
                                             <span class="gen-badge">{{ $tg->tag }}</span>
-                                        @endforeach 
+                                        @endforeach
                                     </div>
                                 </div>
                             @endif

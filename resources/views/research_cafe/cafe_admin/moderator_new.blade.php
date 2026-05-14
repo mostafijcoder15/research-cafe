@@ -240,7 +240,7 @@
 	animation: barFill .8s ease-out both;
     transition: width 0.6s ease;
 }
-  
+
 .bar-fill-low {
     background: linear-gradient(90deg, #e74c3c, #ff6b6b);
 }
@@ -290,9 +290,9 @@
     font-weight: 600;
     color: #c0392b;
 }
-.empty-state a { 
-    color: #5b5bd6; 
-    font-weight: 700; 
+.empty-state a {
+    color: #5b5bd6;
+    font-weight: 700;
     text-decoration: underline !important;
 }
 
@@ -317,7 +317,7 @@
 @endpush
 @section('content')
 <div class="row">
-    <div class="col-lg-12 mt-5 pt-2"> 
+    <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
@@ -467,7 +467,7 @@
                     <div class="sec-label">
                         Capacity Overview
                     </div>
-                    <div class="row mb-4 g-3"> 
+                    <div class="row mb-4 g-3">
                         @foreach($latestEvents as $event)
                             <div class="col-lg-3 col-md-6">
                                 <div class="cap-card">
@@ -482,13 +482,13 @@
                                             'in_person' => ['label' => 'In Person'],
                                         ];
 
-                                        $format = $formats[$event->session_format] ?? null; 
-                                        
+                                        $format = $formats[$event->session_format] ?? null;
+
                                         $startDate = \Carbon\Carbon::parse($event->start_date, 'UTC');
-                                    @endphp 
-                                                                
+                                    @endphp
+
                                     <div class="cap-sub">
-                                        {{ $format['label'] }} 
+                                        {{ $format['label'] }}
                                         · {{ $startDate->format('d M Y') }}
                                     </div>
 
@@ -501,8 +501,8 @@
                                             ? min(100, ($totalRegMembers / $capacityOverview) * 100)
                                             : 0;
 
-                                        $percentage = round($percentage); 
-                                        
+                                        $percentage = round($percentage);
+
                                         $barClass = null;
 
                                         if ($capacityOverview > 0 && $percentage > 0) {
@@ -516,25 +516,25 @@
                                         }
                                     @endphp
                                     @if(!is_null($capacityOverview) && $capacityOverview > 0)
-                                        <div class="cap-numbers">  
+                                        <div class="cap-numbers">
                                             <span class="cap-count"> {{ $totalRegMembers }} <span class="cap-count-unit">/ {{ $capacityOverview }}</span></span>
-                                            <span class="cap-pct-indigo">{{ $percentage }}%</span> 
+                                            <span class="cap-pct-indigo">{{ $percentage }}%</span>
                                         </div>
                                         <div class="bar-track">
                                             <div class="bar-fill {{ $barClass }}" style="width:{{ $percentage }}%"></div>
                                         </div>
                                     @else
-                                        <div class="cap-numbers">  
-                                            <span class="cap-count"> 
+                                        <div class="cap-numbers">
+                                            <span class="cap-count">
                                                 0
                                                 <span class="cap-count-unit fs-5">/ &infin;</span>
                                             </span>
                                         </div>
                                     @endif
                                 </div>
-                            </div> 
+                            </div>
                         @endforeach
-                        {{-- 
+                        {{--
                         <div class="col-lg-3 col-md-6">
                             <div class="cap-card">
                                 <div class="cap-title">Annual Academic Conference</div>
@@ -560,7 +560,7 @@
                     </div>
                     <div class="data-card mb-4">
                         <div class="card-header card-header-events">
-                            
+
                             <div class="card-header-title">
                                 <i class="fi fi-rr-clock d-flex"></i>
                                 All Events
@@ -587,7 +587,7 @@
                                             {{-- <th class="text-center">Actions</th> --}}
                                         </tr>
                                     </thead>
-                                    <tbody> 
+                                    <tbody>
                                         @forelse($upcomingEvents as $key=>$event)
                                             <tr>
                                                 <td><span class="sl-num">{{ $key+1 }}</span></td>
@@ -597,7 +597,7 @@
                                                             {{ $event->title }}
                                                         </span>
                                                     </a>
-                                                    
+
                                                     <div class="icon-text">
                                                         @php
                                                             $city = $event->venue_city;
@@ -629,47 +629,47 @@
 
                                                         @php
                                                             $tz = 'UTC';
-                                                            $now = \Carbon\Carbon::now($tz); 
+                                                            $now = \Carbon\Carbon::now($tz);
                                                             $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
-                                                            $isEnded = $now->greaterThan($endDateTime); 
-                                                        @endphp 
+                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                            $isEnded = $now->greaterThan($endDateTime);
+                                                        @endphp
 
                                                         @if($isEnded)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-pending"></i>
                                                                 Expired
-                                                            </span> 
-                                                        @else 
-                                                            @php 
+                                                            </span>
+                                                        @else
+                                                            @php
                                                                 $duration = $startDateTime->diff($endDateTime);
                                                                 $hours = $duration->h;
                                                                 $minutes = $duration->i;
                                                             @endphp
-                                                            
+
                                                             @if($hours > 0 || $minutes > 0)
                                                                 <span class="item">
                                                                     <i class="fi fi-rr-pending"></i>
                                                                     @if($hours > 0)
-                                                                        {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                                                                    @endif 
-                                                                    @if($minutes > 0)  
-                                                                        {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                                        {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                                    @endif
+                                                                    @if($minutes > 0)
+                                                                        {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                                     @endif
                                                                 </span>
                                                             @endif
-                                                        @endif  
+                                                        @endif
                                                         @if($event->featured_status === 1)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-star text-warning"></i>
-                                                            </span> 
-                                                        @endif 
+                                                            </span>
+                                                        @endif
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    {{ $startDateTime->format('d M Y') }} 
+                                                    {{ $startDateTime->format('d M Y') }}
                                                     <span class="light-text d-block">
-                                                        {{ $startDateTime->format('g:i A') }} 
+                                                        {{ $startDateTime->format('g:i A') }}
                                                             {{-- -
                                                         {{ $endDateTime->format('g:i A') }} --}}
                                                     </span>
@@ -696,14 +696,14 @@
                                                     @if($hostName)
                                                         {{ $hostName }}<br>
                                                         <span class="gen-badge mt-1">{{ $hostType }}</span>
-                                                    @endif 
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     @php
                                                         $isFree = $event->admission_type === 'free';
                                                         $amount = $event->admission_amount;
-                                                        $formattedAmount = fmod($amount, 1) == 0 
-                                                            ? number_format($amount, 0) 
+                                                        $formattedAmount = fmod($amount, 1) == 0
+                                                            ? number_format($amount, 0)
                                                             : number_format($amount, 2);
                                                     @endphp
 
@@ -718,7 +718,7 @@
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td> 
+                                                <td>
                                                     @php
                                                         $capacity = (int) ($event->capacity ?? 0);
 
@@ -767,10 +767,16 @@
                                                     </div>
                                                 </td>
                                                 <td class="text-center">
-                                                    @if($event->action_type =='publish')
-                                                        <span class="gen-badge green">Active</span>
-                                                    @else 
-                                                        <span class="gen-badge orange">Draft</span>
+
+                                                    @if($isEnded)
+                                                        <span class="gen-badge red">Expired</span>
+                                                    @endif
+                                                    @if(!$isEnded)
+                                                        @if($event->action_type =='publish')
+                                                            <span class="gen-badge green">Active</span>
+                                                        @else
+                                                            <span class="gen-badge orange">Draft</span>
+                                                        @endif
                                                     @endif
                                                 </td>
                                                 {{-- <td class="text-center">
@@ -784,8 +790,8 @@
                                                         <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                                     </div>
                                                 </td> --}}
-                                            </tr> 
-                                        @endforeach 
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -800,10 +806,10 @@
                         Manage Workshops
                     </div>
                     <div class="data-card mb-4">
-                        <div class="card-header card-header-workshops"> 
+                        <div class="card-header card-header-workshops">
                             <div class="card-header-title">
                                 <i class="fi fi-rr-clock d-flex"></i>
-                                All Workshops 
+                                All Workshops
                                 @if($workshopCount > 0)
                                     <span class="gen-badge">{{ $workshopCount }} Total</span>
                                 @endif
@@ -827,7 +833,7 @@
                                             {{-- <th class="text-center">Actions</th> --}}
                                         </tr>
                                     </thead>
-                                    <tbody> 
+                                    <tbody>
                                         @forelse($upcomingWorkshop as $key=>$event)
                                             <tr>
                                                 <td><span class="sl-num">{{ $key+1 }}</span></td>
@@ -837,7 +843,7 @@
                                                             {{ $event->title }}
                                                         </span>
                                                     </a>
-                                                    
+
                                                     <div class="icon-text">
                                                         @php
                                                             $city = $event->venue_city;
@@ -869,48 +875,48 @@
 
                                                         @php
                                                             $tz = 'UTC';
-                                                            $now = \Carbon\Carbon::now($tz); 
+                                                            $now = \Carbon\Carbon::now($tz);
                                                             $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
-                                                            $isEnded = $now->greaterThan($endDateTime); 
-                                                        @endphp 
+                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                            $isEnded = $now->greaterThan($endDateTime);
+                                                        @endphp
 
                                                         @if($isEnded)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-pending"></i>
                                                                 Expired
-                                                            </span> 
-                                                        @else 
-                                                            @php 
+                                                            </span>
+                                                        @else
+                                                            @php
                                                                 $duration = $startDateTime->diff($endDateTime);
                                                                 $hours = $duration->h;
                                                                 $minutes = $duration->i;
                                                             @endphp
-                                                            
+
                                                             @if($hours > 0 || $minutes > 0)
                                                                 <span class="item">
                                                                     <i class="fi fi-rr-pending"></i>
                                                                     @if($hours > 0)
-                                                                        {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                                                                    @endif 
-                                                                    @if($minutes > 0)  
-                                                                        {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                                        {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                                    @endif
+                                                                    @if($minutes > 0)
+                                                                        {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                                     @endif
                                                                 </span>
                                                             @endif
-                                                        @endif  
+                                                        @endif
 
                                                         @if($event->featured_status === 1)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-star text-warning"></i>
-                                                            </span> 
-                                                        @endif 
+                                                            </span>
+                                                        @endif
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    {{ $startDateTime->format('d M Y') }} 
+                                                    {{ $startDateTime->format('d M Y') }}
                                                     <span class="light-text d-block">
-                                                        {{ $startDateTime->format('g:i A') }} 
+                                                        {{ $startDateTime->format('g:i A') }}
                                                             {{-- -
                                                         {{ $endDateTime->format('g:i A') }} --}}
                                                     </span>
@@ -937,14 +943,14 @@
                                                     @if($hostName)
                                                         {{ $hostName }}<br>
                                                         <span class="gen-badge mt-1">{{ $hostType }}</span>
-                                                    @endif 
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     @php
                                                         $isFree = $event->admission_type === 'free';
                                                         $amount = $event->admission_amount;
-                                                        $formattedAmount = fmod($amount, 1) == 0 
-                                                            ? number_format($amount, 0) 
+                                                        $formattedAmount = fmod($amount, 1) == 0
+                                                            ? number_format($amount, 0)
                                                             : number_format($amount, 2);
                                                     @endphp
 
@@ -959,7 +965,7 @@
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td> 
+                                                <td>
                                                     @php
                                                         $capacity = (int) ($event->capacity ?? 0);
 
@@ -1008,10 +1014,15 @@
                                                     </div>
                                                 </td>
                                                 <td class="text-center">
-                                                    @if($event->action_type =='publish')
-                                                        <span class="gen-badge green">Active</span>
-                                                    @else 
-                                                        <span class="gen-badge orange">Draft</span>
+                                                    @if($isEnded)
+                                                        <span class="gen-badge red">Expired</span>
+                                                    @endif
+                                                    @if(!$isEnded)
+                                                        @if($event->action_type =='publish')
+                                                            <span class="gen-badge green">Active</span>
+                                                        @else
+                                                            <span class="gen-badge orange">Draft</span>
+                                                        @endif
                                                     @endif
                                                 </td>
                                                 {{-- <td class="text-center">
@@ -1025,8 +1036,8 @@
                                                         <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                                     </div>
                                                 </td> --}}
-                                            </tr> 
-                                        @endforeach 
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -1042,7 +1053,7 @@
                         Manage Courses
                     </div>
                     <div class="data-card mb-4">
-                        <div class="card-header card-header-courses"> 
+                        <div class="card-header card-header-courses">
                             <div class="card-header-title">
                                 <i class="fi fi-rr-clock d-flex"></i>
                                 All Courses
@@ -1069,7 +1080,7 @@
                                             {{-- <th class="text-center">Actions</th> --}}
                                         </tr>
                                     </thead>
-                                    <tbody> 
+                                    <tbody>
                                         @forelse($upcomingCourse as $key=>$event)
                                             <tr>
                                                 <td><span class="sl-num">{{ $key+1 }}</span></td>
@@ -1079,7 +1090,7 @@
                                                             {{ $event->title }}
                                                         </span>
                                                     </a>
-                                                    
+
                                                     <div class="icon-text">
                                                         @php
                                                             $city = $event->venue_city;
@@ -1111,48 +1122,48 @@
 
                                                         @php
                                                             $tz = 'UTC';
-                                                            $now = \Carbon\Carbon::now($tz); 
+                                                            $now = \Carbon\Carbon::now($tz);
                                                             $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
-                                                            $isEnded = $now->greaterThan($endDateTime); 
-                                                        @endphp 
+                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                            $isEnded = $now->greaterThan($endDateTime);
+                                                        @endphp
 
                                                         @if($isEnded)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-pending"></i>
                                                                 Expired
-                                                            </span> 
-                                                        @else 
-                                                            @php 
+                                                            </span>
+                                                        @else
+                                                            @php
                                                                 $duration = $startDateTime->diff($endDateTime);
                                                                 $hours = $duration->h;
                                                                 $minutes = $duration->i;
                                                             @endphp
-                                                            
+
                                                             @if($hours > 0 || $minutes > 0)
                                                                 <span class="item">
                                                                     <i class="fi fi-rr-pending"></i>
                                                                     @if($hours > 0)
-                                                                        {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                                                                    @endif 
-                                                                    @if($minutes > 0)  
-                                                                        {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                                        {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                                    @endif
+                                                                    @if($minutes > 0)
+                                                                        {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                                     @endif
                                                                 </span>
                                                             @endif
-                                                        @endif  
+                                                        @endif
 
                                                         @if($event->featured_status === 1)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-star text-warning"></i>
-                                                            </span> 
-                                                        @endif 
+                                                            </span>
+                                                        @endif
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    {{ $startDateTime->format('d M Y') }} 
+                                                    {{ $startDateTime->format('d M Y') }}
                                                     <span class="light-text d-block">
-                                                        {{ $startDateTime->format('g:i A') }} 
+                                                        {{ $startDateTime->format('g:i A') }}
                                                             {{-- -
                                                         {{ $endDateTime->format('g:i A') }} --}}
                                                     </span>
@@ -1179,14 +1190,14 @@
                                                     @if($hostName)
                                                         {{ $hostName }}<br>
                                                         <span class="gen-badge mt-1">{{ $hostType }}</span>
-                                                    @endif 
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     @php
                                                         $isFree = $event->admission_type === 'free';
                                                         $amount = $event->admission_amount;
-                                                        $formattedAmount = fmod($amount, 1) == 0 
-                                                            ? number_format($amount, 0) 
+                                                        $formattedAmount = fmod($amount, 1) == 0
+                                                            ? number_format($amount, 0)
                                                             : number_format($amount, 2);
                                                     @endphp
 
@@ -1201,7 +1212,7 @@
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td> 
+                                                <td>
                                                     @php
                                                         $capacity = (int) ($event->capacity ?? 0);
 
@@ -1250,10 +1261,15 @@
                                                     </div>
                                                 </td>
                                                 <td class="text-center">
-                                                    @if($event->action_type =='publish')
-                                                        <span class="gen-badge green">Active</span>
-                                                    @else 
-                                                        <span class="gen-badge orange">Draft</span>
+                                                    @if($isEnded)
+                                                        <span class="gen-badge red">Expired</span>
+                                                    @endif
+                                                    @if(!$isEnded)
+                                                        @if($event->action_type =='publish')
+                                                            <span class="gen-badge green">Active</span>
+                                                        @else
+                                                            <span class="gen-badge orange">Draft</span>
+                                                        @endif
                                                     @endif
                                                 </td>
                                                 {{-- <td class="text-center">
@@ -1267,8 +1283,8 @@
                                                         <button class="act-btn danger" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                                     </div>
                                                 </td> --}}
-                                            </tr> 
-                                        @endforeach 
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
