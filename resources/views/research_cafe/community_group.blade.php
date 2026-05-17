@@ -112,6 +112,381 @@
 	flex-shrink: 0;
 }
 /* ════════════════════════════════════════════
+   COMPOSE BOX
+════════════════════════════════════════════ */
+.compose-box {
+	background: var(--surface);
+	border-radius: var(--radius);
+	border: 1.5px solid var(--border);
+	margin-bottom: 20px;
+	overflow: hidden;
+	transition: border .15s, box-shadow .15s;
+}
+.compose-box.focused {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
+}
+.compose-box .compose-head {
+	padding: 14px 18px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.compose-box .compose-head .compose-av {
+	width: 36px;
+    height: 36px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+}
+.compose-box .compose-head .compose-input {
+	flex: 1;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text);
+	background: var(--surface-alt);
+	border: 1.5px solid var(--border);
+	border-radius: 20px;
+	padding: 9px 16px;
+	outline: none;
+	cursor: pointer;
+	transition: all .15s;
+}
+.compose-box .compose-head .compose-input:focus {
+	background: #fff;
+	border-color: var(--primary);
+	cursor: text;
+}
+.compose-box .compose-head .compose-input::placeholder {
+	color: var(--text-muted);
+}
+.compose-box textarea {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text);
+	background: var(--surface-alt);
+	border: 1.5px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 12px 14px;
+	width: 100%;
+	min-height: 90px;
+	resize: vertical;
+	outline: none;
+	transition: border .15s;
+	margin-bottom: 10px;
+}
+.compose-box textarea:focus {
+	border-color: var(--primary);
+	background: #fff;
+}
+.compose-box textarea::placeholder {
+	color: var(--text-muted);
+}
+.compose-box .compose-expanded {
+	padding: 0 18px 18px;
+	display: none;
+}
+.compose-box .compose-expanded.open {
+	display: block;
+}
+.compose-box .compose-expanded .compose-type-tabs {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 12px;
+}
+.compose-box .compose-expanded .compose-type-tabs .ctype-tab {
+	font-family: var(--font);
+	font-size: 12px;
+	font-weight: 700;
+	padding: 6px 14px;
+	border-radius: 20px;
+	border: 1.5px solid var(--border);
+	background: none;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all .14s;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.compose-box .compose-expanded .compose-type-tabs .ctype-tab .fi {
+	top: 1.5px;
+    position: relative;
+    margin-right: 6px;
+    font-size: 12px;
+}
+.compose-box .compose-expanded .compose-type-tabs .ctype-tab:hover {
+	color: #50519e;
+    border-color: #b2acc9;
+    background: #afaad659;
+}
+.compose-box .compose-expanded .compose-type-tabs .ctype-tab.act {
+	border-color: #b2acc9;
+    background: #afaad659;
+    color: #50519e;
+}
+.compose-box .compose-expanded .compose-type-tabs .ctype-tab.act.event {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+.compose-box .compose-expanded .compose-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.compose-box .compose-expanded .compose-toolbar .compose-tool {
+	background: none;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 7px 11px;
+	font-family: var(--font);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all .14s;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.compose-box .compose-expanded .compose-toolbar .compose-tool .fi {
+	top: 1.5px;
+    position: relative;
+    margin-right: 6px;
+    font-size: 12px;
+}
+.compose-box .compose-expanded .compose-toolbar .compose-tool:hover {
+	color: #50519e;
+    border-color: #b2acc9;
+    background: #afaad659;
+}
+/* ── Feed Filter ── */
+.feed-filter {
+	margin-bottom: 20px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.feed-filter .filter-label {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	white-space: nowrap;
+}
+.feed-filter .filter-chip {
+	font-size: 12px;
+	font-weight: 600;
+	padding: 5px 14px;
+	border-radius: 20px;
+	border: 1.5px solid var(--border);
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all .15s;
+	white-space: nowrap;
+    display: flex;
+    background: var(--surface);
+}
+.feed-filter .filter-chip:hover {
+	color: #50519e;
+    border-color: #b2acc9;
+    background: #afaad659;
+}
+.feed-filter .filter-chip.act {
+	border-color: #b2acc9;
+    background: #afaad659;
+    color: #50519e;
+}
+.feed-filter .filter-chip .fi{
+    top: 1.5px;
+    position: relative;
+    margin-right: 6px;
+    font-size: 12px;
+}
+.feed-filter .filter-count-badge {
+    background:#fff;
+    border-radius:10px;
+    padding:0 6px;
+    margin-left:4px;
+    color: #50519e;
+}
+/* ════════════════════════════════════════════
+   POST CARD
+════════════════════════════════════════════ */
+.post{
+    margin-bottom: 1.5rem;
+}
+.post .flex-item .left{
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+}
+.post .post-body {
+    padding: 12px 18px 14px 45px;
+}
+.post .post-text {
+	font-size: 14px;
+	line-height: 1.7;
+	margin-bottom: 12px;
+}
+/* ── Coment Thread ── */
+.post .comment-thread {
+	padding: 0 18px 14px 45px;
+}
+.post .comment-thread .comment-thread-head {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--text-muted);
+	margin-bottom: 10px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+.post .comment-thread .comment-thread-head .fi {
+	font-size: 13px;
+	color: var(--text-faint);
+}
+.post .comment-thread .comment-row {
+	display: flex;
+	gap: 9px;
+	margin-bottom: 9px;
+}
+.post .comment-thread .comment-row .comment-av {
+	width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: var(--primary-soft);
+}
+.post .comment-thread .comment-row .comment-bubble {
+	background: var(--surface-alt);
+	border-radius: 0 var(--radius-sm) var(--radius-sm) var(--radius-sm);
+	padding: 9px 13px;
+	flex: 1;
+}
+.post .comment-thread .comment-row .comment-bubble .comment-author {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--navy);
+	margin-bottom: 2px;
+}
+.post .comment-thread .comment-row .comment-bubble .comment-author .role-member {
+	font-size: 9px;
+	margin-left: 4px;
+}
+.post .comment-thread .comment-row .comment-bubble .comment-text {
+	font-size: 12.5px;
+	line-height: 1.55;
+}
+.post .comment-thread .comment-input-row {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+}
+.post .comment-thread .comment-input-row .comment-input-av {
+	width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: var(--primary-soft);
+}
+.post .comment-thread .comment-input-row .form-control {
+	border-radius: 20px;
+}
+.post .post-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 10px 18px;
+	border-top: 1px solid var(--border);
+	background: var(--surface-alt);
+    margin: 16px -16px -16px;
+}
+.post .post-actions .post-act-btn {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--text-muted);
+	background: none;
+	border: none;
+	border-radius: var(--radius-sm);
+	padding: 6px 12px;
+	cursor: pointer;
+	transition: all .14s;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.post .post-actions .post-act-btn .fi {
+	top: 1.5px;
+    position: relative;
+}
+.post .post-actions .post-act-btn:hover {
+	background: var(--primary-soft);
+	color: var(--primary);
+}
+/* ── Event Post ── */
+.post.event .event-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 1rem;
+}
+.post.event .event-body .event-date-box {
+    width: 52px;
+    text-align: center;
+    flex-shrink: 0;
+    background: var(--accent-soft);
+    border-radius: var(--radius-sm);
+    padding: 8px 6px;
+    border: 1px solid rgba(192,57,43,0.12);
+}
+.post.event .event-body .event-date-box .event-month {
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 2px;
+}
+.post.event .event-body .event-date-box .event-day {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+}
+.post.event .event-body .event-date-box .event-weekday {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+.post.event .event-body .event-info {
+    flex: 1;
+    min-width: 0;
+}
+/* ════════════════════════════════════════════
    COMMON
 ════════════════════════════════════════════ */
 /* stat rows */
@@ -144,11 +519,32 @@
     margin-left: auto;
 }
 /* flex item */
-.flex-item-list .flex-item {
+.flex-item {
     display: flex;
     align-items: center;
     gap: 11px;
     transition: background 0.15s;
+}
+.flex-item .left {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    line-height: 30px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+.flex-item .left .fi {
+    font-size: 14px;
+    color: var(--primary);
+}
+.flex-item  .right {
+    flex: 1;
+    min-width: 0;
+}
+.flex-item-list .flex-item {
     border-bottom: 1px solid var(--border);
     padding-bottom: 10px;
     margin-bottom: 10px;
@@ -157,25 +553,6 @@
     border-bottom: none;
     padding-bottom: 0;
     margin-bottom: 0;
-}
-.flex-item-list .flex-item .left {
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    background: var(--primary-soft);
-    line-height: 32px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 600;
-}
-.flex-item-list .flex-item .left .fi {
-    font-size: 14px;
-    color: var(--primary);
-}
-.flex-item-list .flex-item  .right {
-    flex: 1;
-    min-width: 0;
 }
 /* ════════════════════════════════════════════
    RIGHT SIDE
@@ -221,6 +598,8 @@
 	flex: 1;
 	min-width: 0;
 }
+
+
 </style>
 @endpush
 @section('content')
@@ -325,6 +704,160 @@
                             <div class="welcome-text-sub">Stay updated with posts from your advisors and ambassadors, and RSVP to upcoming events.</div>
                         </div>
                         <button class="welcome-close" onclick="document.getElementById('welcomeBanner').remove()">×</button>
+                    </div>
+                    <!-- Compose box -->
+                    <div class="compose-box" id="composeBox">
+                        <div class="compose-head">
+                            <div class="compose-av">SR</div>
+                            <input class="compose-input" id="composeToggle" placeholder="Share an update, resource or announcement…" onfocus="openCompose()" readonly/>
+                        </div>
+                        <div class="compose-expanded" id="composeExpanded">
+                            <div class="compose-type-tabs">
+                                <button class="ctype-tab act" onclick="setComposeType('post',this)"><i class="fi fi-rr-document"></i> Post</button>
+                                <button class="ctype-tab event" onclick="openEventModal()"><i class="fi fi-rr-calendar"></i> Create Event</button>
+                                <button class="ctype-tab" onclick="setComposeType('resource',this)"><i class="fi fi-rr-link"></i> Resource</button>
+                                <button class="ctype-tab" onclick="setComposeType('poll',this)"><i class="fi fi-rr-chart-pie"></i> Poll</button>
+                            </div>
+                            <textarea placeholder="What would you like to share with the UK Community?" id="composeText"></textarea>
+                            <div class="compose-toolbar">
+                                <button class="compose-tool"><i class="fi fi-rr-picture"></i> Photo</button>
+                                <button class="compose-tool"><i class="fi fi-rr-link"></i> Link</button>
+                                <button class="compose-tool"><i class="fi fi-rr-tags"></i> Tag</button>
+                                <button class="btn gen_btn compose-submit ms-auto" onclick="submitPost()"><i class="fi fi-rr-paper-plane me-1"></i> Post</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Feed filter -->
+                    <div class="feed-filter mb-4">
+                        <span class="filter-label">Filter:</span>
+                        <button class="filter-chip" onclick="filterFeed('all',this)">All <span class="filter-count-badge">3</span> </button>
+                        <button class="filter-chip" onclick="filterFeed('announcements',this)">Announcements <span class="filter-count-badge">1</span> </button>
+                        <button class="filter-chip" onclick="filterFeed('events',this)">Events </button>
+                        <button class="filter-chip" onclick="filterFeed('resources',this)">Resources <span class="filter-count-badge filter_section">2</span> </button>
+                        <button class="filter-chip" onclick="filterFeed('discussions',this)">Discussions <span class="filter-count-badge">1</span> </button>
+                    </div>
+                    <!-- POST: Pinned announcement -->
+                    <div class="rc-card post" data-type="announcements">
+                        <div class="flex-item">
+                            <div class="left">
+                                RM
+                            </div>
+                            <div class="right">
+                                <span class="bold-line-sm">Dr. Rachel Moore</span>
+                                <span class="gen-badge dark-blue ms-1">Advisor</span>
+                                <span class="gen-badge orange ms-1">
+                                    <i class="fi fi-rr-thumbtack"></i>
+                                    Pinned
+                                </span>
+                                <div class="icon-text mt-0">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        2 days ago
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <div class="bold-line">📣 Welcome to the Relaunched UK Community!</div>
+                            <div class="post-text">
+                                I'm delighted to welcome you all to the revamped United Kingdom Community on Research Café. We've been working hard to make this space more vibrant, interactive and useful for everyone — from undergraduates taking their first steps in research to senior fellows leading world-class projects.<br><br>
+                                Please update your profiles and introduce yourselves in the comments. We have exciting events and workshops coming up this term — keep an eye on the Events tab!
+                            </div>
+                        </div>
+                        <div class="comment-thread">
+                            <div class="comment-thread-head" onclick="toggleComments('c1')">
+                                <i class="fi fi-rr-comment"></i> 14 comments · View all
+                            </div>
+                            <div id="c1">
+                                <div class="comment-row">
+                                    <div class="comment-av">TN</div>
+                                    <div class="comment-bubble">
+                                    <div class="comment-author">Tom Nguyen <span class="role-member">Member</span></div>
+                                    <div class="comment-text">So excited about this! Looking forward to connecting with more UK researchers 🎉</div>
+                                    </div>
+                                </div>
+                                <div class="comment-row">
+                                    <div class="comment-av">KL</div>
+                                    <div class="comment-bubble">
+                                    <div class="comment-author">Kezia Lim <span class="role-member">Member</span></div>
+                                    <div class="comment-text">This is wonderful! Will there be interdisciplinary events too?</div>
+                                    </div>
+                                </div>
+                                <div class="comment-input-row">
+                                    <div class="comment-input-av">SR</div>
+                                    <input class="form-control" placeholder="Write a comment…"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="post-act-btn" onclick="toggleLike(this)"><i class="fi fi-rr-heart"></i> 42</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-comment"></i> 14</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
+                            <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button>
+                        </div>
+                    </div>
+                    <!-- EVENT PREVIEW POST -->
+                    <div class="rc-card post event" data-type="events">
+                        <div class="flex-item">
+                            <div class="left">
+                                SR
+                            </div>
+                            <div class="right">
+                                <span class="bold-line-sm">Sara Reynolds</span>
+                                <span class="gen-badge red ms-1">Ambassador</span>
+                                <div class="icon-text mt-0">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Posted 5 hours ago
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-date-box">
+                                <div class="event-month">May</div>
+                                <div class="event-day">17</div>
+                                <div class="event-weekday">Sat</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="bold-line">Research Methods Workshop: Qualitative vs Quantitative</div>
+                                <div class="icon-text mt-0 mb-3">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        14:00–16:00 BST
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-computer"></i>
+                                        Zoom (link on RSVP)
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-user"></i>
+                                        Dr. Rachel Moore
+                                    </span>
+                                </div>
+                                <div class="post-text">Join us for an interactive workshop exploring when and how to choose between qualitative and quantitative research methods. Ideal for postgraduate students designing their dissertations. Q&amp;A session included.</div>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="post-act-btn" onclick="toggleLike(this)"><i class="fi fi-rr-heart"></i> 42</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-comment"></i> 14</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
+                            <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button>
+                        </div>
+                        <div class="event-footer">
+                            <div class="event-attendees">
+                                <div class="attendee-av person-av--navy">JM</div>
+                                <div class="attendee-av person-av--green">AM</div>
+                                <div class="attendee-av person-av--amber">DW</div>
+                                <div class="attendee-av person-av--purple">KL</div>
+                            </div>
+                            <span class="event-rsvp-count">+23 going</span>
+                            <button class="btn-rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> RSVP</button>
+                        </div>
                     </div>
                 </div>
                 <!-- /tab-feed -->
@@ -437,7 +970,7 @@
                                 <div class="bold-line-sm">Dr. Rachel Moore</div>
                                 <div class="light-text mt-0">Advisor · Birmingham</div>
                             </div>
-                            <span class="gen-badge">Advisor</span>
+                            <span class="gen-badge dark-blue">Advisor</span>
                         </div>
                         <div class="flex-item">
                             <div class="left">
@@ -447,7 +980,7 @@
                                 <div class="bold-line-sm">Prof. James Miller</div>
                                 <div class="light-text mt-0">Advisor · Oxford</div>
                             </div>
-                            <span class="gen-badge">Advisor</span>
+                            <span class="gen-badge dark-blue">Advisor</span>
                         </div>
                         <div class="flex-item">
                             <div class="left">
@@ -457,7 +990,7 @@
                                 <div class="bold-line-sm">Sara Reynolds</div>
                                 <div class="light-text mt-0">Ambassador</div>
                             </div>
-                            <span class="gen-badge">Ambassador</span>
+                            <span class="gen-badge red">Ambassador</span>
                         </div>
                     </div>
                 </div>
@@ -570,7 +1103,7 @@
 
     /* ── FEED FILTER ── */
     function filterFeed(type, btn) {
-        document.querySelectorAll('.feed-filter .ff-btn').forEach(b => b.classList.remove('act'));
+        document.querySelectorAll('.feed-filter .filter-chip').forEach(b => b.classList.remove('act'));
         btn.classList.add('act');
         const cards = document.querySelectorAll('#tab-feed [data-type]');
         cards.forEach(c => {
