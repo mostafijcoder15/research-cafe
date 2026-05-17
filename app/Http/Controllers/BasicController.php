@@ -29,15 +29,15 @@ use App\Score;
 use App\Workexperience;
 use App\Models\Event;
 use App\Models\EventAudience;
-use App\Models\EventAudienceCountry; 
+use App\Models\EventAudienceCountry;
 use App\Models\EventLanguage;
 use App\Models\EventLearning;
 use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
-use App\Models\EventSpeaker; 
-use App\Models\EventMembership; 
-use App\Country; 
+use App\Models\EventSpeaker;
+use App\Models\EventMembership;
+use App\Country;
 use Carbon\Carbon;
 use Session;
 use Mail;
@@ -572,10 +572,16 @@ class BasicController extends Controller
                   $rules['university'] = 'required|string|max:50';
             }
 
+            if (in_array($req->current_level, [4,5,6])) {
+                  $rules['designation'] = 'required|string|max:50';
+            }
+
             $validator=\Validator::make($req->all(), $rules, [
                   'university.required'      => 'The Institute field is required.',
                   'university.string'        => 'The Institute name must be a valid string.',
                   'university.max'           => 'The Institute name may not be greater than 50 characters.',
+
+                  'designation.required'      => 'The designation field is required.',
 
                   'height_academic_level.required'  => 'The academic level field is required.',
                   'height_academic_level.string'    => 'The academic level must be a valid value.',
@@ -584,6 +590,16 @@ class BasicController extends Controller
             if($validator->fails()){
                   $errors=$validator->errors()->all();
                   return response(['msg'=>$errors[0]], 422);
+            }
+
+            if($req->current_level == 1){
+                $designation = 'Student';
+            }elseif($req->current_level == 2){
+                $designation = 'PhD Applicant';
+            }elseif($req->current_level == 3){
+                $designation = 'PhD Student';
+            }elseif(in_array($req->current_level, [4,5,6])){
+                $designation = $req->designation;
             }
 
             $cafeData = new ResearchCafe;
@@ -597,6 +613,7 @@ class BasicController extends Controller
             $cafeData->gender = $req->gender;
             $cafeData->present_location = $req->current_location;
             $cafeData->university  = $req->university;
+            $cafeData->designation  = $designation;
             $cafeData->institute_country  = $req->institute_country;
             $cafeData->height_academic_level = $req->height_academic_level;
             //$cafeData->is_academic = $req->is_academic;

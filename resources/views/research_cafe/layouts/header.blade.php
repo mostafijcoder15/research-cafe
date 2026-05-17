@@ -133,8 +133,8 @@
                 <div class="col-6">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item mb-0">
-                            Hello, 
-                            <span class="hi_user">{{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}</span> 
+                            Hello,
+                            <span class="hi_user">{{ Auth::guard('researchcafe')->user()->first_name }} {{ Auth::guard('researchcafe')->user()->last_name }}</span>
                         </li>
                     </ul>
                 </div><!--end col-->
@@ -146,7 +146,7 @@
                                 My Profile
                             </a>
                         </li> --}}
-                        
+
                         <li class="list-inline-item mb-0">
                             <a href="javascript:void()" class="my_profile_toggle">
                                 <i class="fi fi-rr-user"></i>
@@ -186,7 +186,7 @@
                                 </div>
                             </div>
                         </li> --}}
-                         
+
                         <li class="list-inline-item mb-0">
                             <a href="{{ route('cafe.logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 <i class="fi fi-rr-sign-out-alt"></i>
@@ -195,7 +195,7 @@
                             <form id="logout-form" action="{{ route('cafe.logout') }}" method="POST" class="d-none">
                                 @csrf
                             </form>
-                        </li> 
+                        </li>
                     </ul>
                 </div><!--end col-->
             </div><!--end row-->
@@ -205,7 +205,7 @@
 
     <div class="my_profile_toggle_part">
         <div class="container">
-            <!-- Cafe Portal--> 
+            <!-- Cafe Portal-->
             <div class="row">
                 <div class="col-md-4">
                     <div class="white_box my-3">
@@ -297,7 +297,7 @@
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_personal_box_close">
-                                            <i class="fi fi-rr-cross"></i>    
+                                            <i class="fi fi-rr-cross"></i>
                                         </button>
                                         <button class="btn gen_btn">Update</button>
                                     </div>
@@ -328,7 +328,7 @@
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_email_box_close">
-                                            <i class="fi fi-rr-cross"></i>    
+                                            <i class="fi fi-rr-cross"></i>
                                         </button>
                                         <button class="btn gen_btn update_btn_disabled" @if($pendingVerifiyOtp) disabled @endif>Update</button>
                                     </div>
@@ -392,6 +392,12 @@
                                             <td>{{ $cafeProfile->university }}</td>
                                         </tr>
                                     @endif
+                                    @if(!empty($cafeProfile->designation))
+                                        <tr>
+                                            <td>Designation</td>
+                                            <td>{{ $cafeProfile->designation }}</td>
+                                        </tr>
+                                    @endif
                                     @if(!empty($cafeProfile->institute_country))
                                     <tr>
                                         <td>Location</td>
@@ -438,9 +444,9 @@
                                             @elseif($cafeProfile->height_academic_level == '08')
                                                 Masters
                                             @elseif($cafeProfile->height_academic_level == '09')
-                                                MPhil 
+                                                MPhil
                                             @elseif($cafeProfile->height_academic_level == '10')
-                                                Post Doctoral 
+                                                Post Doctoral
                                             @endif
                                         </td>
                                     </tr>
@@ -463,11 +469,11 @@
                                     $purposes = json_decode($cafeProfile->joining_purpose, true);
                                     if (!is_array($purposes)) {
                                         $purposes = $purposes ? [$purposes] : [];
-                                    } 
+                                    }
                                 @endphp
                                 @if(!empty($purposes))
                                     <div class="light_text">Purpose of Joining</div>
-                                    <div>  
+                                    <div>
                                         <ul class="list-disc pl-5">
                                             @foreach($purposes as $purpose)
                                                 @if(isset($purposeTexts[$purpose]))
@@ -479,7 +485,7 @@
                                                     </li>
                                                 @endif
                                             @endforeach
-                                        </ul> 
+                                        </ul>
                                     </div>
                                 @endif
                             </div>
@@ -492,6 +498,12 @@
                                         <div class="col-md-12 form-group mb-3">
                                             <label class="form-label" for="institute_name">Name</label>
                                             <input type="text" class="form-control" name="institute_name" value="{{ $cafeProfile->university }}" autocomplete="off">
+                                        </div>
+                                    @endif
+                                    @if(!empty($cafeProfile->designation))
+                                        <div class="col-md-12 form-group mb-3">
+                                            <label class="form-label" for="designation">Designation</label>
+                                            <input type="text" class="form-control" name="designation" value="{{ $cafeProfile->designation }}" autocomplete="off">
                                         </div>
                                     @endif
                                     @if(!empty($cafeProfile->institute_country))
@@ -585,8 +597,8 @@
                                             </select>
                                         @endif
 
-                                    </div> 
-                                    <div class="col-md-12 form-group mb-3"> 
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3">
                                         <label class="form-label" for="joining_purpose">Purpose of Joining</label>
                                         <div class="radio_box">
                                             @if(in_array($cafeProfile->current_level, [1]))
@@ -630,7 +642,7 @@
                                                     <input type="checkbox" name="joining_purpose[]" value="7" {{ in_array(7, $purposes) ? 'checked' : '' }} id="advance_freelancing_work"/>
                                                     <span>To advance my research skills for freelancing work.</span>
                                                 </label>
-                                            
+
                                                 <label>
                                                     <input type="checkbox" name="joining_purpose[]" value="8" {{ in_array(8, $purposes) ? 'checked' : '' }} id="career_growth"/>
                                                     <span>To gain research skills for my career growth.</span>
@@ -639,7 +651,7 @@
                                             @if(in_array($cafeProfile->current_level, [1,2,3,4,5,6]))
                                                 <label>
                                                     <input type="checkbox" name="joining_purpose[]" value="9" {{ in_array(9, $purposes) ? 'checked' : '' }} id="others"/>
-                                                    <span>Others 
+                                                    <span>Others
                                                         {{-- -{{ $cafeProfile->others_joining_purpose_reaseons ?? 'Pls write the reason'}}  --}}
                                                     </span>
                                                 </label>
@@ -657,7 +669,7 @@
                                     </div>
                                     <div class="col-md-12 form-group text-end">
                                         <button type="button" class="btn gen_btn_cl edit_institute_box_close">
-                                            <i class="fi fi-rr-cross"></i>    
+                                            <i class="fi fi-rr-cross"></i>
                                         </button>
                                         <button class="btn gen_btn">Update</button>
                                     </div>
@@ -719,8 +731,8 @@
                         </div> --}}
                     </div>
                 </div>
-            </div> 
-            
+            </div>
+
             <div class="row">
                 <div class="col-md-12 text-end mb-3">
                     <button type="button" class="btn gen_btn_cl my_profile_toggle_close me-0">Close</button>
@@ -743,13 +755,13 @@
             </span>
             <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" height="24" class="logo-dark-mode" alt="">
         </a>
-        
+
             @if(!empty($cafeProfile->membership_number))
                 <div class="membership_no">
                     Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
                 </div>
             @endif
-    
+
 
         <!-- End Logo container-->
         <div class="menu-extras">
@@ -768,9 +780,9 @@
 
         <div id="navigation">
             <!-- Navigation Menu-->
-            <ul class="navigation-menu nav-light"> 
+            <ul class="navigation-menu nav-light">
                     {{-- @if (Request::is(['manage-workshop', 'manage-course', 'manage-service', 'create-event', 'create-workshop', 'create-course', 'manage-event-details']))
-                        <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li> 
+                        <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
                         <li class="{{ request()->is(['create-workshop']) ? 'active' : '' }}"><a href="{{ url('manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
                         <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                         <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
@@ -838,14 +850,14 @@
                         @endphp --}}
 
                        {{-- @if($cafeUser)
-                             
-                             @if(in_array($cafeUser->current_level, [3,4])) 
+
+                             @if(in_array($cafeUser->current_level, [3,4]))
                                 <li><a href="javascript:void(0)" class="sub-menu-item">Become P2P Consultant</a></li>
-                            @endif  
+                            @endif
 
                             {{-- @if(in_array($cafeUser->current_level, [5,6]))
                                 <li><a href="javascript:void(0)" class="sub-menu-item">Become a Consultant</a></li>
-                            @endif  
+                            @endif
                         @endif --}}
             </ul><!--end navigation menu-->
         </div><!--end navigation-->

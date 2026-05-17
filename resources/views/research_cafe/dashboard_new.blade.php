@@ -1165,7 +1165,7 @@
                                 <div class="flex-box big">
                                     <div class="avatar-box">
                                         {{ strtoupper(substr($cafeUser->first_name, 0, 1)) }}
-                                        {{ strtoupper(substr($cafeUser->last_name, 0, 1)) }} 
+                                        {{ strtoupper(substr($cafeUser->last_name, 0, 1)) }}
                                     </div>
                                     <div class="flex-info">
                                         <div class="bold-line mb-0">{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</div>
@@ -1211,9 +1211,9 @@
                                     @if($location || $country)
                                         <div class="flex-box">
                                             <div class="flex-icon"><i class="fi fi-rr-marker"></i></div>
-                                            <div class="flex-info"> 
+                                            <div class="flex-info">
                                                 <div class="flex-label">Your Current Location</div>
-                                                <div class="bold-line-sm"> 
+                                                <div class="bold-line-sm">
                                                     {{ $location }}
                                                     {{-- {{ ($location && $country) ? ', ' : '' }}{{ $country }} --}}
                                                 </div>
@@ -1348,23 +1348,23 @@
                                                 <span class="bold-line-sm">
                                                     @php
                                                         $tz = 'UTC';
-                                                        $now = \Carbon\Carbon::now($tz); 
+                                                        $now = \Carbon\Carbon::now($tz);
                                                         $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
-                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);  
-                                                        $isEnded = $now->greaterThan($endDateTime); 
-                                                    @endphp  
-                                                    
-                                                    {{ $startDateTime->format('g:i A') }} 
+                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);
+                                                        $isEnded = $now->greaterThan($endDateTime);
+                                                    @endphp
+
+                                                    {{ $startDateTime->format('g:i A') }}
                                                     -
                                                     {{ $endDateTime->format('g:i A') }}
-                                                    
+
                                                 </span>
                                                 @if($isEnded)
                                                 <span class="gen-badge red ms-2">
                                                    Expired
                                                 </span>
                                                 @else
-                                                    @php 
+                                                    @php
                                                         $duration = $startDateTime->diff($endDateTime);
                                                         $hours = $duration->h;
                                                         $minutes = $duration->i;
@@ -1373,15 +1373,15 @@
                                                     @if($hours > 0 || $minutes > 0)
                                                         <span class="gen-badge red ms-2">
                                                             @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                                                            @endif 
-                                                            @if($minutes > 0)  
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                            @endif
+                                                            @if($minutes > 0)
+                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                             @endif
                                                         </span>
                                                     @endif
                                                 @endif
-                                                {{-- <span class="gen-badge red ms-2">193 hrs</span> --}} 
+                                                {{-- <span class="gen-badge red ms-2">193 hrs</span> --}}
                                             </td>
                                         </tr>
                                         @php
@@ -1394,7 +1394,7 @@
                                                     <div class="flex-box">
                                                         <div class="flex-icon">
                                                             @if($isOnline)
-                                                                <i class="fi fi-rr-video-camera-alt"></i> 
+                                                                <i class="fi fi-rr-video-camera-alt"></i>
                                                             @else
                                                                 <i class="fi fi-rr-marker"></i>
                                                             @endif
@@ -1421,26 +1421,26 @@
                                                 </td>
                                                 <td>
                                                     @if($latestEvent->venue_name)
-                                                        <span class="bold-line-sm">{{ $latestEvent->venue_name }}</span> 
+                                                        <span class="bold-line-sm">{{ $latestEvent->venue_name }}</span>
                                                         @if($latestEvent->venue_city || $latestEvent->venue_address)
                                                             <br>
                                                         @endif
                                                     @endif
-                                                    @php 
+                                                    @php
                                                         $addressParts = array_filter([$latestEvent->venue_city, $latestEvent->venue_address]);
                                                         $addressString = implode(', ', $addressParts);
                                                     @endphp
 
                                                     @if($addressString)
                                                         <span class="light-text">{{ $addressString }}</span>
-                                                    @endif 
+                                                    @endif
                                                 </td>
                                             </tr>
                                         @endif
                                         @if(!empty($latestEvent->registration_deadline))
-                                            @php   
+                                            @php
                                                 $deadlineStr = $latestEvent->registration_deadline;
-                                                $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC'); 
+                                                $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
                                             @endphp
                                             <tr>
                                                 <td>
@@ -1456,8 +1456,8 @@
                                                 <td>
                                                     <span class="bold-line-sm">{{ $deadlineDate->format('d M Y, g:i A') }}</span>
                                                 </td>
-                                            </tr> 
-                                        @endif 
+                                            </tr>
+                                        @endif
                                     </table>
                                 </div>
                                 <!-- Col 2: Event details -->
@@ -1559,7 +1559,7 @@
                                             <div class="flex-icon">
                                                 @if(!empty($latestEvent->host_member_id))
                                                     <i class="fi fi-rr-user"></i>
-                                                @elseif(!empty($latestEvent->host_company_id)) 
+                                                @elseif(!empty($latestEvent->host_company_id))
                                                     <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
                                                 @endif
                                             </div>
@@ -1571,7 +1571,7 @@
                                                         {{ optional($latestEvent->hostMember)->last_name }}
 
                                                     @elseif($latestEvent->host_company_id)
-                                                        {{ optional($latestEvent->hostCompany)->name }} 
+                                                        {{ optional($latestEvent->hostCompany)->name }}
                                                     @endif
                                                 </div>
                                             </div>
@@ -1592,7 +1592,7 @@
                                                         <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
                                                     @else
                                                         <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
-                                                    @endif  
+                                                    @endif
                                                 </div>
                                                 {{-- <div class="avatar-box">DN</div> --}}
                                                 <div class="flex-info">
@@ -1612,15 +1612,15 @@
                                                     <div class="uni-name">Demo University</div>
                                                 </div>
                                             </div> --}}
-                                        @endforeach 
-                                    </div> 
+                                        @endforeach
+                                    </div>
                                 @endif
                             </div>
                         </div>
                         <!-- Footer bar -->
                         <div class="feat-footer">
                             <div class="row align-items-center g-2">
-                                <div class="col-auto"> 
+                                <div class="col-auto">
                                     <div class="flex-box big">
                                         {{-- <div class="flex-icon"> --}}
                                             {{-- <i class="fi fi-rr-home"></i> --}}
@@ -1632,11 +1632,11 @@
                                                 Research Café
                                             </div>
                                         </div>
-                                    </div> 
+                                    </div>
                                 </div>
                                 @if(!$hasEventBooked)
                                     @php
-                                        $totalReg = $latestEvent->event_reg_members_count ?? 0; 
+                                        $totalReg = $latestEvent->event_reg_members_count ?? 0;
                                         $maxCapacity = (int) ($latestEvent->capacity ?? 0);
                                         $remaining = max($maxCapacity - $totalReg, 0); // never negative
                                         $isFull = $remaining === 0;
@@ -1647,7 +1647,7 @@
                                         // show warning when 80%+ booked (20% left)
                                         $showLimited = $percentBooked >= 80;
                                     @endphp
-                                
+
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
                                         <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
                                             <i class="fi fi-rr-user"></i>
@@ -1658,9 +1658,9 @@
                                                 Only {{ $remaining }} seats left ·
                                             @endif
                                             Max {{ $maxCapacity }}
-                                            @endif 
+                                            @endif
                                         </span>
-                                        <span class="gen-badge">Live Q&amp;A</span> 
+                                        <span class="gen-badge">Live Q&amp;A</span>
                                         <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
                                             <button class="btn-rc btn-rc-primary {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
                                                 {{ $isFull ? 'Sold Out' : 'Reserve a Seat' }}
@@ -1689,13 +1689,13 @@
                         @if($upcomingEvents->count() > 3)
                             <div class="col-md-2">
                                 <a href="{{ url('/all-event') }}" class="view-all">
-                                    View All 
+                                    View All
                                     <i class="fi fi-rr-angle-small-right"></i>
                                 </a>
                             </div>
                         @endif
                     </div>
-                    <div class="row g-3"> 
+                    <div class="row g-3">
                         <!-- Card 1 -->
                         @forelse($upcomingEvents as $event)
                             <div class="col-lg-4 col-md-6">
@@ -1708,15 +1708,15 @@
                                         <div class="thumb-badges">
                                             @php
                                                 $tz = 'UTC';
-                                                $now = \Carbon\Carbon::now($tz);  
+                                                $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
-                                                $formattedAmount = fmod($amount, 1) == 0 
-                                                    ? number_format($amount, 0) 
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
                                                     : number_format($amount, 2);
                                             @endphp
                                             <div class="date-badge">
@@ -1749,42 +1749,42 @@
                                         </div>
                                     </div>
                                     <div class="card-body">
-                                        <div class="gen-badge event mb-2">Event</div> 
-                                        <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a> 
+                                        <div class="gen-badge event mb-2">Event</div>
+                                        <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a>
                                         <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
-                                                 
-                                                @if($isEnded) 
-                                                    Expired 
+                                            <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
+
+                                                @if($isEnded)
+                                                    Expired
                                                 @else
-                                                    @php 
+                                                    @php
                                                         $duration = $startDateTime->diff($endDateTime);
                                                         $hours = $duration->h;
                                                         $minutes = $duration->i;
                                                     @endphp
 
-                                                    @if($hours > 0 || $minutes > 0) 
+                                                    @if($hours > 0 || $minutes > 0)
                                                         @if($hours > 0)
-                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}  
+                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
                                                         @endif
-                                                        @if($minutes > 0)  
-                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
-                                                        @endif 
+                                                        @if($minutes > 0)
+                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}
+                                                        @endif
                                                     @endif
                                                 @endif
                                             </div>
                                             @if(!empty($event->registration_deadline))
-                                                @php   
+                                                @php
                                                     $deadlineStr = $event->registration_deadline;
-                                                    $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC'); 
+                                                    $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
                                                 @endphp
                                                 <div class="item">
-                                                    <i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 
+                                                    <i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes
                                                     {{ $deadlineDate->format('d M Y')}}
                                                 </div>
                                             @endif
                                         </div>
-                                        <div class="card-footer"> 
+                                        <div class="card-footer">
                                             <div class="icon-text">
                                                 @if(!empty($event->host_company_id) || !empty($event->host_member_id))
                                                     <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;
@@ -1795,11 +1795,11 @@
                                                                 {{ optional($event->hostMember)->last_name }}
 
                                                             @elseif($event->host_company_id)
-                                                                {{ optional($event->hostCompany)->name }} 
+                                                                {{ optional($event->hostCompany)->name }}
                                                             @endif
                                                         </strong>
-                                                    </div> 
-                                                @endif 
+                                                    </div>
+                                                @endif
                                             </div>
                                             @if($event->speakers && count($event->speakers) > 0)
                                                 <div class="speakers">
@@ -1818,15 +1818,15 @@
                                                         {{-- @php
                                                             $nameParts = explode(' ', trim($spk->name));
                                                             $first = strtoupper(substr($nameParts[0], 0, 1));
-                                                            $last = count($nameParts) > 1 
-                                                                ? strtoupper(substr(end($nameParts), 0, 1)) 
+                                                            $last = count($nameParts) > 1
+                                                                ? strtoupper(substr(end($nameParts), 0, 1))
                                                                 : '';
                                                             $initials = $first . $last;
                                                         @endphp --}}
                                                         {{-- <div class="speaker">
                                                             <span class="speaker-initial" data-tooltip="{{ $spk->name }}">
                                                                 {{ $initials }}
-                                                            </span> 
+                                                            </span>
                                                         </div> --}}
                                                     @endforeach
                                                     {{-- <div class="speaker">
@@ -1933,7 +1933,7 @@
                 </div>
                 @endif
                 <!-- Upcoming Workshop -->
-                
+
                 <div class="upcoming-section workshop mb-4">
                     @if($latestWorkshop || $upcomingWorkshop->count() > 0)
                         <div class="row">
@@ -1943,7 +1943,7 @@
                             @if($upcomingWorkshop->count() > 3)
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-event') }}" class="view-all">
-                                        View All 
+                                        View All
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
@@ -1956,7 +1956,7 @@
                             <div class="blob-purple"></div>
                             <div class="blob-crimson"></div>
                             <div class="dot-grid"></div>
-                            <div class="content"> 
+                            <div class="content">
                                 <div class="top-row">
                                     <div class="row align-items-start g-3">
                                         <div class="col left">
@@ -1964,9 +1964,9 @@
                                             <a href="{{ url('/event/details/'.$latestWorkshop->id) }}" class="title hov_clr d-block">{{ $latestWorkshop->title }}</a>
                                              @php
                                                 $tz = 'UTC';
-                                                $now = \Carbon\Carbon::now($tz); 
+                                                $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);   
+                                                $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
 
                                                 $formats = [
                                                     'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
@@ -1994,14 +1994,14 @@
                                         </div>
                                         <div class="col-auto right">
                                             @php
-                                                $capacity = (int) ($latestWorkshop->capacity ?? 0); 
-                                                $totalRegMembers = (int) ($latestWorkshop->event_reg_members_count ?? 0); 
-                                                $seatsLeft = max($capacity - $totalRegMembers, 0); 
-                                                $isFree = $latestWorkshop->admission_type === 'free'; 
+                                                $capacity = (int) ($latestWorkshop->capacity ?? 0);
+                                                $totalRegMembers = (int) ($latestWorkshop->event_reg_members_count ?? 0);
+                                                $seatsLeft = max($capacity - $totalRegMembers, 0);
+                                                $isFree = $latestWorkshop->admission_type === 'free';
 
                                                 $amount = $latestWorkshop->admission_amount;
-                                                $formattedAmount = fmod($amount, 1) == 0 
-                                                    ? number_format($amount, 0) 
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
                                                     : number_format($amount, 2);
                                             @endphp
                                             <div class="d-flex">
@@ -2016,14 +2016,14 @@
                                             </div>
                                             @if(!$hastWorkshopBooked)
                                             <a href="{{ url('reserve-a-seat-new') . '/' . $latestWorkshop->id }}">
-                                                <button class="btn-rc btn-rc-primary">Reserve a Seat 
-                                                    @if(!$isFree && !empty($amount)) 
+                                                <button class="btn-rc btn-rc-primary">Reserve a Seat
+                                                    @if(!$isFree && !empty($amount))
                                                         —
-                                                        {{ $latestWorkshop->admission_currency }} 
-                                                        {{ $formattedAmount }} 
-                                                    @endif 
+                                                        {{ $latestWorkshop->admission_currency }}
+                                                        {{ $formattedAmount }}
+                                                    @endif
                                                 </button>
-                                            </a> 
+                                            </a>
                                             @else
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
                                                     <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
@@ -2068,7 +2068,7 @@
                                                 <div class="icon-text speaker">
                                                     <div class="item">
                                                         <i class="fi fi-rr-user"></i>
-                                                        <strong>Instructor</strong> · 
+                                                        <strong>Instructor</strong> ·
                                                         {{ $hostName }}  @if($hostUni)· {{ $hostUni }} @endif
                                                     </div>
                                                 </div>
@@ -2081,7 +2081,7 @@
                     @endif
                      @if($upcomingWorkshop->count() > 0)
                         <div class="row g-3 mb-4">
-                            <!-- Card 1 --> 
+                            <!-- Card 1 -->
                             @forelse($upcomingWorkshop as $workshop)
                                 <div class="col-lg-4 col-md-6">
                                     <div class="card h-100">
@@ -2092,9 +2092,9 @@
                                             <div class="thumb-overlay"></div>
                                             @php
                                                 $tz = 'UTC';
-                                                $now = \Carbon\Carbon::now($tz);  
+                                                $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($workshop->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($workshop->end_date, $tz);  
+                                                $endDateTime = \Carbon\Carbon::parse($workshop->end_date, $tz);
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isOnline = $workshop->session_format == 'online';
@@ -2102,8 +2102,8 @@
 
                                                 $isFree = $workshop->admission_type === 'free';
                                                 $amount = $workshop->admission_amount;
-                                                $formattedAmount = fmod($amount, 1) == 0 
-                                                    ? number_format($amount, 0) 
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
                                                 $regDeadline  = \Carbon\Carbon::parse($workshop->registration_deadline, 'UTC');
@@ -2127,31 +2127,31 @@
                                                 @elseif($isInPerson)
                                                     <i class="fi fi-rr-marker"></i>
                                                 @endif
-                                                {{ $isOnline ? 'Online' : 'In Person' }} 
+                                                {{ $isOnline ? 'Online' : 'In Person' }}
                                             </div>
                                         </div>
                                         <div class="card-body">
                                             <div class="gen-badge workshop mb-2">Workshop</div>
                                             <a href="{{ url('/event/details/'. $workshop->id) }}" class="title hov_clr d-block">{{ $workshop->title }}</a>
                                             <div class="icon-text mb-2">
-                                                
-                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
-                                                @if($isEnded) 
+
+                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
+                                                @if($isEnded)
                                                     Expired
                                                 @else
-                                                    @php 
+                                                    @php
                                                         $duration = $startDateTime->diff($endDateTime);
                                                         $hours = $duration->h;
                                                         $minutes = $duration->i;
                                                     @endphp
 
-                                                    @if($hours > 0 || $minutes > 0) 
+                                                    @if($hours > 0 || $minutes > 0)
                                                         @if($hours > 0)
-                                                            {{ $hours }} {{ \Str::plural('hour', $hours) }}  
+                                                            {{ $hours }} {{ \Str::plural('hour', $hours) }}
                                                         @endif
-                                                        @if($minutes > 0)  
-                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
-                                                        @endif 
+                                                        @if($minutes > 0)
+                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}
+                                                        @endif
                                                     @endif
                                                 @endif
                                                 </div>
@@ -2193,14 +2193,14 @@
                                                                     <i class="fi fi-rr-user" data-tooltip="{{ $spk->name}}"></i>
                                                                 </div>
                                                             @endif
-                                                        @endforeach 
+                                                        @endforeach
                                                     </div>
                                                 @endif
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach 
+                            @endforeach
                             <!-- Card 2 -->
                             {{-- <div class="col-lg-4 col-md-6">
                                 <div class="card h-100">
@@ -2332,7 +2332,7 @@
                             @if($upcomingCourse->count() > 3)
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-event') }}" class="view-all">
-                                        View All 
+                                        View All
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
@@ -2351,19 +2351,19 @@
                                         <div class="col left">
                                             <div class="eyebrow">Featured Course</div>
                                             <a href="{{ url('/event/details/'.$latestCourse->id) }}" class="bold_text hov_clr d-block">
-                                                <div class="title"> 
-                                                    {{ $latestCourse->title }} 
+                                                <div class="title">
+                                                    {{ $latestCourse->title }}
                                                 </div>
                                             </a>
                                             <div class="icon-text">
                                                 @php
                                                     $tz = 'UTC';
-                                                    $now = \Carbon\Carbon::now($tz); 
+                                                    $now = \Carbon\Carbon::now($tz);
                                                     $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date, $tz);
-                                                    $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz); 
-                                                    
+                                                    $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz);
+
                                                     // $diffInDays = $startDateTime->diffInDays($endDateTime);
-                                                     
+
                                                     $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
 
                                                     $hours = floor($totalMinutes / 60);
@@ -2379,20 +2379,22 @@
                                                         'in_person' => ['icon' => 'fi fi-rr-user', 'label' => 'In Person'],
                                                     ];
 
-                                                    $format = $formats[$latestCourse->session_format] ?? null; 
+                                                    $format = $formats[$latestCourse->session_format] ?? null;
 
                                                 @endphp
                                                 <div class="item"><i class="fi fi-rr-calendar"></i>Starts {{ $startDateTime->format('d M Y')}}</div>
                                                 <div class="item"><i class="fi fi-rr-clock"></i>
-                                                    @if($hours > 0 || $minutes > 0) 
+                                                    {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                    @if($hours > 0 || $minutes > 0)
+                                                       &middot;
                                                         @if($hours > 0)
-                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}  
+                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
                                                         @endif
-                                                        @if($minutes > 0)  
-                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
-                                                        @endif 
+                                                        @if($minutes > 0)
+                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}
+                                                        @endif
                                                     @endif
-                                                </div> 
+                                                </div>
                                                 @if($format)
                                                     <div class="item"><i class="{{ $format['icon'] }}"></i>{{ $format['label'] }}</div>
                                                 @endif
@@ -2402,16 +2404,16 @@
                                             </div> --}}
                                         </div>
                                         @php
-                                            $capacity = (int) ($latestCourse->capacity ?? 0); 
-                                            $totalRegMembers = (int) ($latestCourse->event_reg_members_count ?? 0); 
-                                            $seatsLeft = max($capacity - $totalRegMembers, 0); 
-                                            $isFree = $latestCourse->admission_type === 'free'; 
+                                            $capacity = (int) ($latestCourse->capacity ?? 0);
+                                            $totalRegMembers = (int) ($latestCourse->event_reg_members_count ?? 0);
+                                            $seatsLeft = max($capacity - $totalRegMembers, 0);
+                                            $isFree = $latestCourse->admission_type === 'free';
 
                                             $amount = $latestCourse->admission_amount;
-                                            $formattedAmount = fmod($amount, 1) == 0 
-                                                ? number_format($amount, 0) 
+                                            $formattedAmount = fmod($amount, 1) == 0
+                                                ? number_format($amount, 0)
                                                 : number_format($amount, 2);
-                                        @endphp 
+                                        @endphp
 
                                         <div class="col-auto right">
                                             <div class="d-flex">
@@ -2467,10 +2469,10 @@
                                                 <div class="icon-text speaker">
                                                     <div class="item">
                                                         <i class="fi fi-rr-user"></i>
-                                                        <strong>Instructor</strong> · 
-                                                        <b>{{ $hostName }}</b>  
+                                                        <strong>Instructor</strong> ·
+                                                        <b>{{ $hostName }}</b>
                                                         @if($hostCountry)· {{ $hostCountry }} @endif
-                                                        @if($hostUni)· {{ $hostUni }} @endif 
+                                                        @if($hostUni)· {{ $hostUni }} @endif
                                                     </div>
                                                 </div>
                                             @endif
@@ -2493,9 +2495,9 @@
                                             <div class="thumb-overlay"></div>
                                             @php
                                                 $tz = 'UTC';
-                                                $now = \Carbon\Carbon::now($tz);  
+                                                $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($course->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($course->end_date, $tz);  
+                                                $endDateTime = \Carbon\Carbon::parse($course->end_date, $tz);
 
                                                 $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
 
@@ -2515,8 +2517,8 @@
 
                                                 $isFree = $course->admission_type === 'free';
                                                 $amount = $course->admission_amount;
-                                                $formattedAmount = fmod($amount, 1) == 0 
-                                                    ? number_format($amount, 0) 
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
                                                 $regDeadline  = \Carbon\Carbon::parse($course->registration_deadline, 'UTC');
@@ -2528,7 +2530,7 @@
                                                         {{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
                                                     </span>
                                                 </div>
-                                                 
+
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
                                                         {{ $course->admission_currency }} {{ $formattedAmount }}
@@ -2543,26 +2545,30 @@
                                                 @elseif($isInPerson)
                                                     <i class="fi fi-rr-marker"></i>
                                                 @endif
-                                                {{ $isOnline ? 'Online' : 'In Person' }} 
+                                                {{ $isOnline ? 'Online' : 'In Person' }}
                                             </div>
                                         </div>
                                         <div class="card-body">
                                             <div class="gen-badge course mb-2">Course</div>
                                             <a href="{{ url('/event/details/'. $course->id) }})" class="title hov_clr d-block">{{ $course->title }}</a>
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-clock"></i>
+                                                <div class="item"><i class="fi fi-rr-stats"></i>
                                                     <strong>
-                                                        @if($hours > 0 || $minutes > 0) 
+                                                        @if($hours > 0 || $minutes > 0)
                                                             @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}  
+                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
                                                             @endif
-                                                            @if($minutes > 0)  
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
-                                                            @endif 
+                                                            @if($minutes > 0)
+                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
+                                                            @endif
                                                         @endif
-                                                    </strong> 
+                                                    </strong>
                                                     @if(!empty($regDeadline))
-                                                        Enrolment Closes {{ $regDeadline->format('d M Y') }}
+                                                    <div class="col-auto">
+                                                        <div class="icon-text reg-close">
+                                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment Closes {{ $regDeadline->format('d M Y') }}</strong></div>
+                                                        </div>
+                                                    </div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -2579,7 +2585,7 @@
                                                         $hostType = 'Organisation';
                                                     }
                                                 @endphp
-                                                 
+
                                                 <div class="icon-text">
                                                     @if($hostName)
                                                         <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>By &nbsp;<strong>{{ $hostName }}</strong></div>
@@ -2601,9 +2607,9 @@
                                                                     <i class="fi fi-rr-user" data-tooltip="{{ $spk->name}}"></i>
                                                                 </div>
                                                             @endif
-                                                        @endforeach 
+                                                        @endforeach
                                                     </div>
-                                                @endif 
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
