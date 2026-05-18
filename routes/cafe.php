@@ -1,12 +1,12 @@
-<?php  
+<?php
 
-Route::get('/register-cafe', 
+Route::get('/register-cafe',
         [App\Http\Controllers\HomeController::class,'signupFormCafe']
 )->name('signup-form-cafe');
 
-Route::get('/register-cafe-demo', 
+Route::get('/register-cafe-demo',
         [App\Http\Controllers\HomeController::class,'signupFormCafeDemo']
-)->name('signup-form-cafe'); 
+)->name('register-cafe-demo');
 
 Route::get('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'ajax_get'])
         ->name('basic.ajax-get');
@@ -14,7 +14,7 @@ Route::get('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'aj
 Route::post('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'ajax_post'])
 ->name('basic.ajax-post');
 
-Route::middleware(['cafe.auth'])->group(function () {  
+Route::middleware(['cafe.auth'])->group(function () {
         Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe.logout');
 
         Route::get('/profile',
@@ -96,32 +96,32 @@ Route::middleware(['cafe.auth'])->group(function () {
         Route::get('my-community',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunity'])
                 ->name('cafe-my-community');
-                
+
         Route::get('my-community-details',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
-                ->name('cafe-my-community-details'); 
+                ->name('cafe-my-community-details');
 
         Route::get('community-group',
                 [App\Http\Controllers\ResearchCafeController::class,'researchCommunityGroup'])
-                ->name('cafe-community-group'); 
+                ->name('cafe-community-group');
 
         Route::get('my-booking',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyBooking'])
-                ->name('cafe-my-booking'); 
+                ->name('cafe-my-booking');
 
-        Route::get('header-resource-modal', 
+        Route::get('header-resource-modal',
                         [App\Http\Controllers\ResearchCafeController::class,'header_resource_modal'])
                         ->name('header-resource-modal');
-        Route::get('book-service-modal', 
+        Route::get('book-service-modal',
                 [App\Http\Controllers\ResearchCafeController::class,'book_service_modal'])
                 ->name('book-service-modal');
-        Route::get('consult-mentor-modal', 
+        Route::get('consult-mentor-modal',
                 [App\Http\Controllers\ResearchCafeController::class,'consult_mentor_modal'])
                 ->name('consult-mentor-modal');
-        Route::get('consult-peer-modal', 
+        Route::get('consult-peer-modal',
                 [App\Http\Controllers\ResearchCafeController::class,'consult_peer_modal'])
-                ->name('consult-peer-modal'); 
-        
+                ->name('consult-peer-modal');
+
         // Cafe Ajax
         Route::get('ajax/{name}',[
                 App\Http\Controllers\AjaxController::class,'get'
@@ -129,7 +129,7 @@ Route::middleware(['cafe.auth'])->group(function () {
 
         Route::post('ajax/{name}',[
                 App\Http\Controllers\AjaxController::class,'post'
-        ])->name('ajax-post'); 
+        ])->name('ajax-post');
 
         Route::get('modal/{name}',[
                 App\Http\Controllers\ModalController::class,'get'

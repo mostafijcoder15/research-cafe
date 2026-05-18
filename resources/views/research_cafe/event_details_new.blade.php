@@ -716,20 +716,25 @@
                                     <div class="hero-stat-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                                 </div>
                             </div>
-                            @if(!$isFree && !empty($amount))
+
                                 <div class="hero-stat">
-                                    <div class="hero-stat-icon fee">
-                                        <i class="fi fi-rr-sterling-sign"></i>
-                                    </div>
+                                    @if(!$isFree && !empty($amount))
+                                        <div class="hero-stat-icon fee text-danger">
+                                            {{ $eventDetails->admission_currency}}
+                                        </div>
+                                    @endif
                                     <div>
                                         <div class="stat-label">Admission Fee</div>
                                         <div class="hero-stat-val red">
-                                            {{ $eventDetails->admission_currency}}
-                                            {{ $formattedAmount }}
+                                            @if(!$isFree && !empty($amount))
+                                                {{ $formattedAmount }}
+                                            @else
+                                                Free
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
-                            @endif
+
                             @if($isInPerson)
                                 <div class="hero-stat">
                                     <div class="hero-stat-icon">

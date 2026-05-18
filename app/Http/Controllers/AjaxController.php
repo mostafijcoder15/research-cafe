@@ -29,15 +29,15 @@ use App\Score;
 use App\Workexperience;
 use App\Models\Event;
 use App\Models\EventAudience;
-use App\Models\EventAudienceCountry; 
+use App\Models\EventAudienceCountry;
 use App\Models\EventLanguage;
 use App\Models\EventLearning;
 use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
-use App\Models\EventSpeaker; 
-use App\Models\EventMembership; 
-use App\Country; 
+use App\Models\EventSpeaker;
+use App\Models\EventMembership;
+use App\Country;
 use Carbon\Carbon;
 use Session;
 use Mail;
@@ -227,7 +227,7 @@ class AjaxController extends Controller
 
             $validator=\Validator::make($req->all(), [
                 'first_name'=>'required',
-                'last_name'=>'required', 
+                'last_name'=>'required',
             ]);
 
             if($validator->fails()){
@@ -239,7 +239,7 @@ class AjaxController extends Controller
 
             $cafeData = ResearchCafe::find($user->id);
             $cafeData->first_name =$req->first_name;
-            $cafeData->last_name =$req->last_name; 
+            $cafeData->last_name =$req->last_name;
             $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
             $cafeData->nationality = $req->nationality;
             $cafeData->gender = $req->gender;
@@ -250,15 +250,15 @@ class AjaxController extends Controller
                 'msg'=>'Personal Information Saved successfully.',
                 // 'data'=>[
                 //     'first_name' => $req->first_name,
-                //     'last_name' => $req->last_name, 
+                //     'last_name' => $req->last_name,
                 // ]
             ]);
         }elseif($name=="institut_currently_updated"){
 
             $validator=\Validator::make($req->all(), [
                 //'institute_name'=>'required',
-                //'institute_country'=>'required', 
-                'current_level'=>'required', 
+                //'institute_country'=>'required',
+                'current_level'=>'required',
             ]);
 
             if($validator->fails()){
@@ -270,15 +270,16 @@ class AjaxController extends Controller
 
             $cafeData = ResearchCafe::find($user->id);
             $cafeData->university = $req->institute_name;
-            $cafeData->institute_country = $req->institute_country; 
+            $cafeData->designation = $req->designation;
+            $cafeData->institute_country = $req->institute_country;
             $cafeData->current_level = $req->current_level;
             $cafeData->height_academic_level = $req->height_academic_level;
             $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
-            $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons; 
+            $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons;
             $cafeData->update();
 
             return response([
-                'msg'=>'Personal Information Saved successfully.' 
+                'msg'=>'Personal Information Saved successfully.'
             ]);
         }elseif($name=="profile_new_email_otp_send"){
 
@@ -388,6 +389,6 @@ class AjaxController extends Controller
                     ], 403);
                 }
             }
-        } 
+        }
     }
 }

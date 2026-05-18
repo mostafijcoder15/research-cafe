@@ -22,7 +22,7 @@ use Carbon\Carbon;
 use Auth;
 
 class HomeController extends Controller
-{ 
+{
 
     public function becomeMemberSignup(){
         $data['market_countries'] = Country::where(
@@ -42,7 +42,7 @@ class HomeController extends Controller
         $res_cafe_id  = session('res_cafe_id');
         $data['res_cafe'] = ResearchCafe::find($res_cafe_id);
         return view('research_cafe.research_cafe_welcome_portal',$data);
-    } 
+    }
 
     public function signupFormCafe(){
         return view('auth.signup_form_cafe');
@@ -51,7 +51,7 @@ class HomeController extends Controller
     public function signupFormCafeDemo(){
         $data['countries'] = Country::where('status', 1)->orderBy('name','asc')->get();
         return view('auth.signup_form_cafe_demo', $data);
-    }  
+    }
 
 
 }

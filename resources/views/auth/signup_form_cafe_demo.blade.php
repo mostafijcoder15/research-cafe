@@ -816,7 +816,7 @@
             border-radius: 20px;
             font-weight: 500;
             float: right;
-        } 
+        }
 
       </style>
    </head>
@@ -1012,7 +1012,7 @@
                         <h5 class="mb-0">Creating your account</h5>
                     </div>
                 </div>
-                
+
                 <div class="user_info">
                     {{-- <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
@@ -1021,7 +1021,7 @@
                     </div> --}}
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
-                        <strong>I'm a <span id="user_type_3"></span> </strong> 
+                        <strong>I'm a <span id="user_type_3"></span> </strong>
                     </div>
                 </div>
                 <form id="existing_email_address_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_existing_account'])}}">
@@ -1075,8 +1075,8 @@
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
-                        <strong>I'm a <span id="user_type"></span> </strong> 
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
+                        <strong>I'm a <span id="user_type"></span> </strong>
                     </div>
                 </div>
 
@@ -1108,7 +1108,7 @@
                         <span class="light_text">Research Café</span>
                         <h5 class="mb-0">Creating your account</h5>
                     </div>
-                </div> 
+                </div>
 
                 <div class="user_info">
                     <div class="item">
@@ -1118,10 +1118,10 @@
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
-                        <strong>I'm a <span id="user_type_4"></span> </strong> 
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
+                        <strong>I'm a <span id="user_type_4"></span> </strong>
                     </div>
-                </div> 
+                </div>
 
                 <p class="title_line">Set a password to finish your account setup. You will need it to access your account in the future.</p>
                 <form id="password_set_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_password_set'])}}">
@@ -1129,7 +1129,7 @@
                     <input type="hidden" id="request_email_hidden_4" name="email" value="">
                     <input type="hidden" id="current_level_4" name="current_level" value="">
                     <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="off">
-                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off"> 
+                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off">
                     <div class="row mb-4 d-none" id="sugg_div">
                         <span>
                             <span class="text-success character-success">
@@ -1212,7 +1212,7 @@
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <strong>I'm a <span id="user_type_5"></span> </strong>
                     </div>
                 </div>
@@ -1287,7 +1287,7 @@
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-map-marker" data-tooltip="Present Location"></i>
-                        <span id="present_location_6"></span> 
+                        <span id="present_location_6"></span>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
@@ -1296,7 +1296,7 @@
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
-                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i> 
+                        <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <strong>I'm a <span id="user_type_6"></span> </strong>
                     </div>
                 </div>
@@ -1321,6 +1321,7 @@
 
 
                     <input type="text" class="form-control d-none" name="university" id="university" placeholder="Write the name of your institute" autocomplete="off">
+                    <input type="text" class="form-control d-none" name="designation" id="designation" placeholder="Your designation at the institute" autocomplete="off">
 
                     <select class="d-none" name="institute_country" id="institute_country">
                         <option disabled="" selected="" value="">Country where your institute is located</option>
@@ -1340,13 +1341,13 @@
                     </select>
 
                     <select class="height_academic_level d-none" name="height_academic_level" id="academic_level_2">
-                        <option selected disabled>Select your highest academic level</option> 
+                        <option selected disabled>Select your highest academic level</option>
                         <option value="06" id="below_degree_hide_for_faculty">Below Degree</option>
                         <option value="07">Bachelor</option>
                         <option value="08">Masters</option>
-                        <option value="09">MPhil</option>  
-                        <option value="10" class="show_only_faculty">Post Doctoral</option>  
-                        <option value="05" class="show_only_faculty">Post PhD or Higher</option>  
+                        <option value="09">MPhil</option>
+                        <option value="10" class="show_only_faculty">Post Doctoral</option>
+                        <option value="05" class="show_only_faculty">Post PhD or Higher</option>
                     </select>
 
                     <div class="col-md-12 mt-4 mb-3" id="joining_purpose_cafe">
@@ -1410,10 +1411,10 @@
                         </div>
                         <div style="display: flex; text-align:center; margin-bottom: .25rem;" id="others">
                             <div class="pretty p-default p-curve p-thick">
-                                <input type="checkbox" 
-                                    class="joining_purpose_cafe joining-purpose-others" 
-                                    name="joining_purpose[]" 
-                                    value="9" 
+                                <input type="checkbox"
+                                    class="joining_purpose_cafe joining-purpose-others"
+                                    name="joining_purpose[]"
+                                    value="9"
                                     style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
@@ -1422,7 +1423,7 @@
                     </div>
 
                     <input type="text" class="form-control d-none mt-2" name="others_joining_purpose_reaseons" id="others_reaseons" placeholder="Write the reason" autocomplete="off" maxlength="30">
-                      
+
                     <button class="login_button my-3">Complete</button>
                 </form>
                 <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
@@ -1506,7 +1507,7 @@
 
         });
 
-         
+
         // $('.select_dropdown_toggle').on('click', function(){
         //     $('.select_dropdown_list').toggleClass('active');
         // });
@@ -1667,7 +1668,7 @@
                         $('#request_email_step_3').html(res.data.req_email);
                         $("#request_email_hidden_3").val(res.data.req_email);
                         $('#current_level_3').val(res.data.current_level);
-                        
+
                         var levelMap = {
                             1: 'Student',
                             2: 'PhD Applicant',
@@ -1706,14 +1707,14 @@
                     $('#user_type_4').html(
                         levelMap[res.data.current_level] ?? 'Unknown Member Type'
                     );
-               
+
                 });
             });
 
 
             $('#password_set_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){ 
+                ajax_form(this, function(form, res){
                     nextStep(5);
                     $('#request_email_step_5').html(res.data.req_email);
                     $('#request_email_hidden_5').val(res.data.req_email);
@@ -1737,12 +1738,12 @@
             $('#existing_email_address_form').on('submit', function(event){
                 event.preventDefault();
                 ajax_form(this, function(form, res){
-                    if(res.data.already_exists == 'yes'){ 
+                    if(res.data.already_exists == 'yes'){
                         nextStep(3);
                         $('#request_email_step').html(res.data.req_email);
                         $('#request_email_hidden').val(res.data.req_email);
                         $('#request_email_step_v2').html(res.data.req_email);
-                        $('#current_level').val(res.data.current_level); 
+                        $('#current_level').val(res.data.current_level);
                         var levelMap = {
                             1: 'Student',
                             2: 'PhD Applicant',
@@ -1861,12 +1862,12 @@
                     );
 
                     if(res.data.current_level == 1){ // Student
-                        $("#university").removeClass('d-none').attr('placeholder', 'Name of your institute'); 
+                        $("#university").removeClass('d-none').attr('placeholder', 'Name of your institute');
                         $("#institute_country").removeClass('d-none');
                         //$("#joining_purpose_cafe").removeClass('d-none');
                         $("#advance_research_skill").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
-                        $("#academic_level_2").removeClass('d-none'); 
+                        $("#academic_level_2").removeClass('d-none');
                         $(".show_only_faculty").addClass('d-none');
                         var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
@@ -1874,32 +1875,33 @@
                     }else if(res.data.current_level == 2){  // PhD Applicant
                         $("#PhD_Journey").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
-                        $("#academic_level_2").removeClass('d-none'); 
+                        $("#academic_level_2").removeClass('d-none');
                         $("#below_degree_hide_for_faculty").addClass('d-none');
                         $(".show_only_faculty").addClass('d-none');
                         var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
                     }else if(res.data.current_level == 3){ // PhD student)
-                        $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with'); 
+                        $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
                         $("#PhD_Journey").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
-                        $("#academic_level_2").removeClass('d-none'); 
+                        $("#academic_level_2").removeClass('d-none');
                         $("#below_degree_hide_for_faculty").addClass('d-none');
                         $(".show_only_faculty").addClass('d-none');
                         var academicSelect = $('#academic_level_2');
                         var defaultOption = academicSelect.find('option:first');
-                        defaultOption.text('Your highest academic level'); 
+                        defaultOption.text('Your highest academic level');
                     }else if(res.data.current_level == 5){ // Academic Faculty
                         $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
                         $("#insights_and_guidance").removeClass('d-none');
                         $("#academic_career").removeClass('d-none');
                         $("#non_academic_career").removeClass('d-none');
-                        $("#academic_level_2").removeClass('d-none');  
-                        $("#below_degree_hide_for_faculty").addClass('d-none'); 
+                        $("#academic_level_2").removeClass('d-none');
+                        $("#below_degree_hide_for_faculty").addClass('d-none');
+                        $("#designation").removeClass('d-none');
                     }else if(res.data.current_level == 4){ // Postdoctoral
                         $("#university").removeClass('d-none').attr('placeholder', 'Institute you are currently associated with');
                         $("#institute_country").removeClass('d-none');
@@ -1907,7 +1909,8 @@
                         $("#freelancing_work").addClass('d-none');
                         $("#career_growth").removeClass('d-none');
                         $("#academic_level").removeClass('d-none');
-                        $(".hide_for_post_doc").addClass('d-none'); 
+                        $(".hide_for_post_doc").addClass('d-none');
+                        $("#designation").removeClass('d-none');
                         var academicSelect = $('#academic_level');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
@@ -1918,7 +1921,8 @@
                         $("#advance_freelancing_work").removeClass('d-none');
                         $("#freelancing_work").addClass('d-none');
                         $("#career_growth").removeClass('d-none');
-                        $("#academic_level").removeClass('d-none'); 
+                        $("#academic_level").removeClass('d-none');
+                        $("#designation").removeClass('d-none');
                         var academicSelect = $('#academic_level');
                         var defaultOption = academicSelect.find('option:first');
                         defaultOption.text('Your highest academic level');
@@ -1939,7 +1943,7 @@
 
             $('#onboard_cafe_form').on('submit', function(event){
                 event.preventDefault();
-                ajax_form(this, function(form, res){   
+                ajax_form(this, function(form, res){
                   window.location.href = "https://researchadmission.com/login";
                 //   window.location.href = "http://research_applicant.test/login";
                 });
@@ -2124,7 +2128,7 @@
             });
       </script>
 
-      <script> 
+      <script>
 
             function goToStep(stepNumber) {
                 // Hide all steps
@@ -2152,10 +2156,10 @@
                 if (next) {
                     next.classList.add('active');
                 }
-            } 
+            }
       </script>
 
-       
+
 
         {{-- For Custom Tooltip --}}
         <script>
