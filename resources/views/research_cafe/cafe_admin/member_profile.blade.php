@@ -1067,6 +1067,14 @@
                                     @endif
                                 </div>
 
+                                <div class="info-row"><span class="info-key">Designation</span>
+                                    @if(!empty($registeredMember->designation))
+                                       <span class="info-val">{{ $registeredMember->designation }}</span>
+                                    @else
+                                       <span class="info-val muted">Not specified</span>
+                                    @endif
+                                </div>
+
                                 <div class="info-row">
                                     <span class="info-key">Institute's Location</span>
                                     @if(!empty($registeredMember->institute_country))

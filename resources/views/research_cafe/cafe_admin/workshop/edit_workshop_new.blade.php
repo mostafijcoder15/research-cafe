@@ -2145,9 +2145,9 @@ textarea {
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
                                         <select class="form-control" name="audience_country">
-                                            <option selected disabled>All Countries</option>
+                                            <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
                                             @foreach($countries as $country)
-                                                <option value="{{ $country->id }}" {{ $editEvent->audience_country == $country->id ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -2442,9 +2442,9 @@ textarea {
                                     <div class="breakdown-bar-body">
                                         <div class="breakdown-bar-part">
                                             <span class="breakdown-bar-part-label">Start</span>
-                                            <span id="bd-start-val" class="breakdown-bar-part-val">—</span>
+                                            <span id="bd-start-val" class="breakdown-bar-part-val">{{ \Carbon\Carbon::parse($editEvent->start_date)->format('h:i A') }}</span>
                                         </div>
-                                        <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow"></i>
+                                        <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow">{{ \Carbon\Carbon::parse($editEvent->end_date)->format('h:i A') }}</i>
                                         <div class="breakdown-bar-part">
                                             <span class="breakdown-bar-part-label">End</span>
                                             <span id="bd-end-val" class="breakdown-bar-part-val">—</span>
@@ -2494,9 +2494,9 @@ textarea {
                     <div class="pub-modal">
                         <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--success);"></i></div>
                         <div class="pub-modal-title">Workshop Published!</div>
-                        <div class="pub-modal-desc">Your event <strong>"The Future of AI in Enterprise"</strong> is now live and visible to your selected audience.</div>
+                        <div class="pub-modal-desc">Your workshop <strong>"{{ $editEvent->title }}"</strong> is now live and visible to your selected audience.</div>
                         <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
-                        View Workshop →
+                        <a href="{{ url('admin/manage-workshop') }}">View Workshop →</a>
                         </button>
                     </div>
                 </div>

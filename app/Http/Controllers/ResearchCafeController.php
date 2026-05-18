@@ -120,7 +120,6 @@ class ResearchCafeController extends Controller
             ->where('end_date', '>=', now()) // check full date & time
             ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
             ->orderBy('start_date', 'asc')
-            ->limit(3)
             ->get();
 
         $latestCourse = (clone $baseQuery)
@@ -137,7 +136,6 @@ class ResearchCafeController extends Controller
             ->where('end_date', '>=', now())
             ->when($latestCourse, fn($q) => $q->where('id', '!=', $latestCourse->id))
             ->orderBy('start_date', 'asc')
-            ->limit(3)
             ->get();
 
         $latestWorkshop = (clone $baseQuery)
@@ -159,8 +157,7 @@ class ResearchCafeController extends Controller
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now())
             ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id))
-            ->orderBy('start_date', 'asc')
-            ->limit(3)
+            ->orderBy('start_date', 'asc') 
             ->get();
 
 

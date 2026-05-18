@@ -1302,7 +1302,7 @@ course-page
                                                 @endif
                                             </div>
                                             {{-- <div class="host-name">Dr. Ananya Krishnan</div> --}}
-                                            {{-- <div class="host-role">Chief AI Officer · TechVision Global</div> --}}
+                                            <div class="host-role">{{ $member->designation ?? '' }}</div>
                                         </div>
                                     </div>
                                 @endif
