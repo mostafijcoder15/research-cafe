@@ -1697,7 +1697,7 @@
                     </div>
                     <div class="row g-3">
                         <!-- Card 1 -->
-                        @forelse($upcomingEvents as $event)
+                        @forelse($upcomingEvents->take(3) as $event)
                             <div class="col-lg-4 col-md-6">
                                 <div class="card h-100">
                                     <div class="card-thumb">
@@ -1942,7 +1942,7 @@
                             </div>
                             @if($upcomingWorkshop->count() > 3)
                                 <div class="col-md-2">
-                                    <a href="{{ url('/all-event') }}" class="view-all">
+                                    <a href="{{ url('/all-workshop') }}" class="view-all">
                                         View All
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
@@ -1968,6 +1968,12 @@
                                                 $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
 
+                                                $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+
+                                                $hours = floor($totalMinutes / 60);
+                                                $minutes = $totalMinutes % 60;
+
+
                                                 $formats = [
                                                     'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
                                                     'in_person' => ['icon' => 'fi fi-rr-user', 'label' => 'In Person'],
@@ -1981,7 +1987,18 @@
                                             @endphp
                                             <div class="icon-text">
                                                 <div class="item"><i class="fi fi-rr-calendar"></i>{{ $startDateTime->format('d M Y') }}</div>
-                                                <div class="item"><i class="fi fi-rr-clock"></i>{{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</div>
+                                                <div class="item"><i class="fi fi-rr-clock"></i>
+                                                    {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                    @if($hours > 0 || $minutes > 0)
+                                                       &middot;
+                                                        @if($hours > 0)
+                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                        @endif
+                                                        @if($minutes > 0)
+                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}
+                                                        @endif
+                                                    @endif
+                                                </div>
                                                 @if($format)
                                                     <div class="item"><i class="{{ $format['icon'] }}"></i>{{ $format['label'] }}</div>
                                                 @endif
@@ -2082,7 +2099,7 @@
                      @if($upcomingWorkshop->count() > 0)
                         <div class="row g-3 mb-4">
                             <!-- Card 1 -->
-                            @forelse($upcomingWorkshop as $workshop)
+                            @forelse($upcomingWorkshop->take(3) as $workshop)
                                 <div class="col-lg-4 col-md-6">
                                     <div class="card h-100">
                                         <div class="card-thumb">
@@ -2331,7 +2348,7 @@
                             </div>
                             @if($upcomingCourse->count() > 3)
                                 <div class="col-md-2">
-                                    <a href="{{ url('/all-event') }}" class="view-all">
+                                    <a href="{{ url('/all-course') }}" class="view-all">
                                         View All
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
@@ -2485,7 +2502,7 @@
                     @if($upcomingCourse->count() > 0)
                         <div class="row g-3 mb-4">
                             <!-- Card 1 -->
-                            @forelse($upcomingCourse as $course)
+                            @forelse($upcomingCourse->take(3) as $course)
                                 <div class="col-lg-4 col-md-6">
                                     <div class="card h-100">
                                         <div class="card-thumb">

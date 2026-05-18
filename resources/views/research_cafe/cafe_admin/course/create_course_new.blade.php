@@ -2101,7 +2101,7 @@ textarea {
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
                                         <select class="form-control" name="audience_country">
-                                            <option selected disabled>All Countries</option>
+                                            <option value="1000" selected>All Countries</option>
                                             @foreach($countries as $country)
                                                 <option value="{{ $country->id }}">{{ $country->name }}</option>
                                             @endforeach
