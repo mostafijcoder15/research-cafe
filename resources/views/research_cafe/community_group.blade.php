@@ -444,6 +444,46 @@
 	background: var(--primary-soft);
 	color: var(--primary);
 }
+.post .post-actions .post-act-btn.liked {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+.post .post-actions .post-act-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+    margin: 0 2px;
+}
+.post .post-actions .post-act-ml {
+    margin-left: auto;
+}
+.post .post-body .resource-link-block {
+	background: var(--surface-alt);
+	border: 1.5px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 14px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+    margin-top: 1.25rem;
+    font-size: 13px;
+    color: var(--text-mid);
+}
+.post .post-body .resource-link-block .resource-link-icon {
+	width: 42px;
+	height: 42px;
+	border-radius: 8px;
+	background: var(--surface);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	flex-shrink: 0;
+}
+.post .post-body .resource-link-block .resource-link-meta {
+	font-size: 11px;
+	color: var(--text-muted);
+}
 /* ── Event Post ── */
 .post.event .event-body {
     display: flex;
@@ -485,6 +525,52 @@
 .post.event .event-body .event-info {
     flex: 1;
     min-width: 0;
+}
+.post.event .post-actions .event-attendees {
+	display: flex;
+	align-items: center;
+}
+.post.event .post-actions .attendee-av {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	border: 2px solid var(--surface);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 9px;
+	font-weight: 800;
+	color: #fff;
+    background: #50519e;
+}
+.post.event .post-actions .attendee-av+.attendee-av {
+	margin-left: -6px;
+}
+.post.event .post-actions .event-rsvp-count {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--text-muted);
+	margin-left: 8px;
+}
+.post.event .post-actions .rsvp {
+	background: #372580;
+    color: #fff;
+    border: 1px solid #372580;
+    border-radius: 0.375rem;
+    padding: .25rem .75rem;
+    font-size: .8rem;
+    gap: 6px;
+    display: flex;
+	margin-left: auto;
+}
+.post.event .post-actions .rsvp:hover {
+	background: #fff;
+    color: #372580;
+}
+.post.event .post-actions .rsvp.going {
+	background: var(--success-soft);
+	color: var(--success);
+	border: 1.5px solid rgba(46, 158, 97, 0.3);
 }
 /* ════════════════════════════════════════════
    COMMON
@@ -730,10 +816,10 @@
                     <!-- Feed filter -->
                     <div class="feed-filter mb-4">
                         <span class="filter-label">Filter:</span>
-                        <button class="filter-chip" onclick="filterFeed('all',this)">All <span class="filter-count-badge">3</span> </button>
-                        <button class="filter-chip" onclick="filterFeed('announcements',this)">Announcements <span class="filter-count-badge">1</span> </button>
-                        <button class="filter-chip" onclick="filterFeed('events',this)">Events </button>
-                        <button class="filter-chip" onclick="filterFeed('resources',this)">Resources <span class="filter-count-badge filter_section">2</span> </button>
+                        <button class="filter-chip" onclick="filterFeed('all',this)">All <span class="filter-count-badge">5</span> </button>
+                        <button class="filter-chip" onclick="filterFeed('announcements',this)">Announcements <span class="filter-count-badge">2</span> </button>
+                        <button class="filter-chip" onclick="filterFeed('events',this)">Events <span class="filter-count-badge">1</span></button>
+                        <button class="filter-chip" onclick="filterFeed('resources',this)">Resources <span class="filter-count-badge">1</span> </button>
                         <button class="filter-chip" onclick="filterFeed('discussions',this)">Discussions <span class="filter-count-badge">1</span> </button>
                     </div>
                     <!-- POST: Pinned announcement -->
@@ -841,14 +927,6 @@
                             </div>
                         </div>
                         <div class="post-actions">
-                            <button class="post-act-btn" onclick="toggleLike(this)"><i class="fi fi-rr-heart"></i> 42</button>
-                            <div class="post-act-sep"></div>
-                            <button class="post-act-btn"><i class="fi fi-rr-comment"></i> 14</button>
-                            <div class="post-act-sep"></div>
-                            <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
-                            <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button>
-                        </div>
-                        <div class="event-footer">
                             <div class="event-attendees">
                                 <div class="attendee-av person-av--navy">JM</div>
                                 <div class="attendee-av person-av--green">AM</div>
@@ -856,7 +934,117 @@
                                 <div class="attendee-av person-av--purple">KL</div>
                             </div>
                             <span class="event-rsvp-count">+23 going</span>
-                            <button class="btn-rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> RSVP</button>
+                            <button class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> RSVP</button>
+                        </div>
+                    </div>
+                    <!-- RESOURCE POST -->
+                    <div class="rc-card post" data-type="resources">
+                        <div class="flex-item">
+                            <div class="left">
+                                JM
+                            </div>
+                            <div class="right">
+                                <span class="bold-line-sm">Prof. James Miller</span>
+                                <span class="gen-badge dark-blue ms-1">Advisor</span>
+                                <div class="icon-text mt-0">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        1 week ago
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <div class="bold-line">📚 Free Access: Nature Methods Collection — Research Design Special Issue</div>
+                            <div class="post-text">
+                                Sharing this wonderful resource that Nature Methods has made freely available. Comprehensive collection of articles covering experimental design, statistical reporting, and reproducibility. Highly recommended reading for anyone working on their methodology chapter.<br><br>
+                                Also includes an excellent piece on open science practices that aligns with our community values.
+                            </div>
+                            <div class="resource-link-block">
+                                <div class="resource-link-icon">📄</div>
+                                <div>
+                                <div class="bold-line-sm">Nature Methods: Research Design Collection</div>
+                                <div class="resource-link-meta">nature.com · Free access until 31 May</div>
+                                </div>
+                                <button class="btn-rc-light-sm">Open →</button>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="post-act-btn" onclick="toggleLike(this)"><i class="fi fi-rr-heart"></i> 67</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-comment"></i> 8</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
+                            <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button>
+                        </div>
+                    </div>
+                    <!-- DISCUSSION POST -->
+                    <div class="rc-card post" data-type="discussions">
+                        <div class="flex-item">
+                            <div class="left">
+                                SR
+                            </div>
+                            <div class="right">
+                                <span class="bold-line-sm">Sara Reynolds</span>
+                                <span class="gen-badge red ms-1">Ambassador</span>
+                                <div class="icon-text mt-0">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        3 days ago
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <div class="bold-line">💬 Discussion: How do you manage work-life balance in your PhD?</div>
+                            <div class="post-text">
+                                I wanted to open a space for us to talk honestly about mental wellbeing and sustainability in research. PhD life can be incredibly rewarding but also intensely demanding. How do you switch off? What routines help you stay productive without burning out?<br><br>
+                                No right answers here — just a community conversation. Drop your thoughts below 👇
+                            </div>
+                            <div class="resource-link-block">
+                                <span class="text-info">22 people</span>have responded to this discussion
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="post-act-btn liked" onclick="toggleLike(this)"><i class="fi fi-rr-heart"></i> 31</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-comment"></i> 22</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
+                            <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button>
+                        </div>
+                    </div>
+                    <!-- ANNOUNCEMENT POST -->
+                    <div class="rc-card post" data-type="announcements">
+                        <div class="flex-item">
+                            <div class="left">
+                                AK
+                            </div>
+                            <div class="right">
+                                <span class="bold-line-sm">Dr. Aisha Khan</span>
+                                <span class="gen-badge dark-blue ms-1">Advisor</span>
+                                <div class="icon-text mt-0">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        4 days ago
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <div class="bold-line">🏆 Congratulations to our Community Members — ESRC Funding Round Results</div>
+                            <div class="post-text">
+                                Thrilled to share that three members of our UK Community have received ESRC funding in this round! A huge congratulations to each of you — your hard work and dedication is paying off. This community is brimming with talent.<br><br>
+                                For those who weren't successful this time, don't be discouraged — I'm happy to arrange 1-to-1 feedback sessions. Drop me a message.
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="post-act-btn" onclick="toggleLike(this)"><i class="fi fi-rr-heart"></i> 89</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-comment"></i> 17</button>
+                            <div class="post-act-sep"></div>
+                            <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
+                            <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button>
                         </div>
                     </div>
                 </div>
@@ -1066,12 +1254,12 @@
     function toggleRsvp(btn) {
         const isGoing = btn.classList.contains('going');
         if (isGoing) {
-            btn.className = 'btn-rsvp';
+            btn.className = 'rsvp';
             btn.innerHTML = '<i class="fi fi-rr-check"></i> RSVP';
             showToast('RSVP cancelled.');
         } else {
-            btn.className = 'btn-rsvp going';
-            btn.innerHTML = '<i class="fi fi-sr-check-circle"></i> Going';
+            btn.className = 'rsvp going';
+            btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Going';
             showToast("You're going! Event added to your calendar.");
         }
     }
