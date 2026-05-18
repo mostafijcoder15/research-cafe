@@ -2494,9 +2494,9 @@ textarea {
                     <div class="pub-modal">
                         <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--success);"></i></div>
                         <div class="pub-modal-title">Workshop Published!</div>
-                        <div class="pub-modal-desc">Your event <strong>"The Future of AI in Enterprise"</strong> is now live and visible to your selected audience.</div>
+                        <div class="pub-modal-desc">Your workshop <strong>"{{ $editEvent->title }}"</strong> is now live and visible to your selected audience.</div>
                         <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
-                        View Workshop →
+                        <a href="{{ url('admin/manage-workshop') }}">View Workshop →</a>
                         </button>
                     </div>
                 </div>
