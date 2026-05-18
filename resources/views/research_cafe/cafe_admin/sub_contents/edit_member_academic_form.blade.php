@@ -16,6 +16,10 @@
             <input type="text" name="university" id="university" class="form-control" value="{{ $editData->university ?? '' }}" placeholder="Institute / University">
         </div>
         <div class="col-md-6 form-group mb-3">
+            <label class="form-label">Designation</label>
+            <input type="text" name="designation" id="designation" class="form-control" value="{{ $editData->designation ?? '' }}" placeholder="Designation">
+        </div>
+        <div class="col-md-6 form-group mb-3">
             <label class="form-label">Current Status</label>
             <select name="current_level" id="f-gender" class="form-control">
                 <option value="1" {{ $editData->current_level == 1 ? 'selected' : '' }}>

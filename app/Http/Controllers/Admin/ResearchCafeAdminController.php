@@ -469,7 +469,7 @@ class ResearchCafeAdminController extends Controller
             ->where('status', 1)
             ->where('action_type', 'publish')
             //->orderByRaw("STR_TO_DATE(registration_deadline), '%Y-%m-%d %H:%i:%s') DESC")
-            ->orderBy('registration_deadline', 'DESC')
+            ->orderBy('registration_deadline', 'asc')
             ->limit(4)
             ->get();
 
@@ -486,7 +486,7 @@ class ResearchCafeAdminController extends Controller
             //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
-            ->orderBy('start_date', 'ASC');
+            ->orderBy('start_date', 'asc');
             //->orderBy('start_date', 'asc');
             //->whereDate('start_date', '>', today());
             // ->where(function ($q) {
