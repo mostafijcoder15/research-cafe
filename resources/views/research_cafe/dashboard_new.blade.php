@@ -346,6 +346,9 @@
 	padding: 16px 28px 12px;
 	border-bottom: 1px solid rgba(68, 68, 170, 0.14);
 }
+.featured-section .feat-header .icon-text .item {
+	color: black;
+}
 .featured-section .feat-header .feat-badge {
 	display: inline-flex;
 	align-items: center;
@@ -429,7 +432,7 @@
 	margin-bottom: 14px;
 }
 .featured-section .feat-body .event-details .flex-box{
-    margin-bottom: 6px;
+    margin-bottom: 12px;
 }
 .featured-section .feat-body .event-details .flex-box .flex-info{
     align-self: flex-start;
@@ -1300,7 +1303,7 @@
                                             {{ optional($latestEvent->venueCountry)->name }}
                                         </span>
                                     </span>
-                                    <span class="feat-badge">Featured Event</span>
+                                    <span class="feat-badge">Event</span>
                                 </div>
                             </div>
                         </div>
@@ -1491,15 +1494,15 @@
                                                 <i class="fi fi-rr-user"></i>
                                             </div>
                                             <div class="flex-info">
-                                                <span class="flex-label">Suitable for: </span>
-                                                <span class="bold-line-sm">
+                                                <div class="flex-label">Suitable for: </div>
+                                                <div class="bold-line-sm">
                                                     {{
                                                         $latestEvent->audiences
                                                             ->pluck('audience')
                                                             ->map(fn ($id) => $audienceList[$id] ?? '')
                                                             ->implode(', ')
                                                     }}
-                                                </span>
+                                                </div>
                                             </div>
                                         </div>
                                         @endif
@@ -1509,8 +1512,8 @@
                                                     <i class="fi fi-rr-stats"></i>
                                                 </div>
                                                 <div class="flex-info">
-                                                    <span class="flex-label">Level: </span>
-                                                    <span class="bold-line-sm">
+                                                    <div class="flex-label">Level: </div>
+                                                    <div class="bold-line-sm">
                                                         @if($latestEvent->level == 'beginner')
                                                             Beginner
                                                         @elseif($latestEvent->level == 'intermediate')
@@ -1520,7 +1523,7 @@
                                                         @elseif($latestEvent->level == 'all_levels')
                                                             All Levels
                                                         @endif
-                                                    </span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         @endif
@@ -1534,11 +1537,11 @@
                                                     <i class="fi fi-rr-diploma"></i>
                                                 </div>
                                                 <div class="flex-info">
-                                                    <span class="flex-label">Certificate: </span>
+                                                    <div class="flex-label">Certificate: </div>
                                                     @if($isCompletion == 1)
-                                                        <span class="bold-line-sm"> Completion</span>
+                                                        <div class="bold-line-sm"> Completion</div>
                                                     @elseif($isParticipation == 1)
-                                                        <span class="bold-line-sm"> Participation</span>
+                                                        <div class="bold-line-sm"> Participation</div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -2350,11 +2353,7 @@
                                     <div class="row align-items-start g-3">
                                         <div class="col left">
                                             <div class="eyebrow">Featured Course</div>
-                                            <a href="{{ url('/event/details/'.$latestCourse->id) }}" class="bold_text hov_clr d-block">
-                                                <div class="title">
-                                                    {{ $latestCourse->title }}
-                                                </div>
-                                            </a>
+                                            <a href="{{ url('/event/details/'.$latestCourse->id) }}" class="title hov_clr d-block">{{ $latestCourse->title }}</a>
                                             <div class="icon-text">
                                                 @php
                                                     $tz = 'UTC';

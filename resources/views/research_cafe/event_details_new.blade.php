@@ -73,6 +73,7 @@
 	border-bottom: 1px solid var(--border);
     border-bottom-left-radius: var(--radius);
     border-bottom-right-radius: var(--radius);
+    padding: 6px 0;
 }
 .status-bar .container-fluid {
 	height: 46px;
@@ -116,6 +117,21 @@
     top: 2px;
     position: relative;
 }
+.status-bar .event-by {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: background 0.15s;
+}
+.status-bar .event-by .flex-info {
+    flex: 1;
+    min-width: 0;
+}
+.status-bar .event-by .flex-info .flex-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
 
 /* ── Cards ── */
 .review-banner-placeholder {
@@ -148,7 +164,7 @@
 
 .audience-flex-box {
     display: flex;
-    align-items: center;
+    /* align-items: center; */
     gap: 11px;
     transition: background 0.15s;
 }
@@ -160,6 +176,7 @@
     background: var(--primary-soft);
     line-height: 32px;
     text-align: center;
+    margin-top: 3px;
 }
 .audience-flex-box .flex-icon .fi {
     font-size: 14px;
@@ -171,8 +188,11 @@
 }
 .audience-flex-box .flex-info .flex-label {
     font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
+    font-weight: 700;
+    /* color: var(--text-muted); */
+}
+.audience-flex-box .flex-info .icon-text .item .fi {
+    margin-right: 3px;
 }
 
 /* Learn grid */
@@ -605,10 +625,60 @@
 .gen-badge.orange .s-dot {
     background-color: #dc2626;
 }
+
+/* For Different pages */
+.event-page .hero .hero-content .sec-eyebrow {
+    color: var(--primary);
+}
+.event-page .hero .hero-content .sec-eyebrow::before {
+    background: var(--primary);
+}
+.event-page .reg-card .reg-card-hero {
+    background: linear-gradient(135deg, #232045 0%, #5b5bd6 40%, #5b5bd6 100%);
+}
+.workshop-page .hero .hero-content .sec-eyebrow {
+    color: var(--success);
+}
+.workshop-page .hero .hero-content .sec-eyebrow::before {
+    background: var(--success);
+}
+.workshop-page .reg-card .reg-card-hero {
+    background: linear-gradient(135deg, #232045 0%, #2e9e61 40%, #38a26a 100%);
+}
+.workshop-page .hero-stat-icon {
+    background: #e4f7ee;
+}
+.workshop-page .hero-stat-icon .fi {
+    color: #2e9e61;
+}
+.course-page .hero .hero-content .sec-eyebrow {
+    color: var(--accent-c);
+}
+.course-page .hero .hero-content .sec-eyebrow::before {
+    background: var(--accent-c);
+}
+.course-page .reg-card .reg-card-hero {
+    background: linear-gradient(135deg, #232045 0%, #c43e0e 40%, #c6481c 100%);
+}
+.course-page .hero-stat-icon {
+    background: #fdecea;
+}
+.course-page .hero-stat-icon .fi {
+    color: #c0392b;
+}
+
 </style>
 @endpush
 @section('content')
-<div class="row details_page">
+<div class="row details_page
+@if($eventDetails->create_type=="event")
+event-page
+@elseif($eventDetails->create_type=="workshop")
+workshop-page
+@elseif($eventDetails->create_type=="course")
+course-page
+@endif
+">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             @php
@@ -754,6 +824,23 @@
                 <!-- ── Status Bar ── -->
                 <div class="status-bar mb-4">
                     <div class="container-fluid d-flex align-items-center justify-content-between">
+                        <div class="event-by big">
+                            <img src="http://research-cafe.test/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
+                            <div class="flex-info">
+                                <div class="flex-label">
+                                    @if($eventDetails->create_type=="event")
+                                    Event By
+                                    @elseif($eventDetails->create_type=="workshop")
+                                    Workshop By
+                                    @elseif($eventDetails->create_type=="course")
+                                    Course By
+                                    @endif
+                                </div>
+                                <div class="bold-line-sm">
+                                    Research Café
+                                </div>
+                            </div>
+                        </div>
                         <div class="d-flex align-items-center gap-3">
                             @php
                                 $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
@@ -814,12 +901,31 @@
                             </div>
                             @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
                             <div class="audience-flex-box mt-3">
-                                <div class="flex-icon">
+                                {{-- <div class="flex-icon">
                                     <i class="fi fi-rr-user"></i>
-                                </div>
+                                </div> --}}
                                 <div class="flex-info">
-                                    <div class="flex-label">Suitable For</div>
-                                    <div class="bold_text">
+                                    <div class="flex-label">Suitable for</div>
+                                    @php
+                                        $audienceList = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant',
+                                            3 => 'PhD Candidate',
+                                            4 => 'Post Doctoral Researcher',
+                                            5 => 'Academic Faculty',
+                                            6 => 'Research Professional',
+                                        ];
+                                    @endphp
+
+                                    <div class="icon-text mt-0 mb-3">
+                                        @foreach ($eventDetails->audiences as $audience)
+                                            <span class="item">
+                                                <i class="fi fi-rr-user"></i>
+                                                {{ $audienceList[$audience->audience] ?? '' }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                    {{-- <div class="bold_text">
                                         @php
                                             $audienceList = [
                                                 1 => 'Student',
@@ -836,7 +942,7 @@
                                                 ->map(fn ($id) => $audienceList[$id] ?? '')
                                                 ->implode(', ')
                                         }}
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
                             @endif
