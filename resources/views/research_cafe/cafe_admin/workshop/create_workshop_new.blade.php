@@ -4,7 +4,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
- 
+
 <style>
     /* ═══════════════════════════════════════
    HERO BANNER
@@ -1797,7 +1797,7 @@ textarea {
                 </div>
                 <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}"  class="content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                    <input type="hidden" name="create_type" value="workshop"/> 
+                    <input type="hidden" name="create_type" value="workshop"/>
                     <input type="hidden" id="btn_action_type" name="action_type">
                     <input type="hidden" id="current_step" name="current_step" value="1">
                     <input type="hidden" name="content_id" id="content_id" value="">
@@ -1952,7 +1952,7 @@ textarea {
                                                 <div class="form-group col-6 mb-3">
                                                     <label class="form-label">Country</label>
                                                     <select class="form-control" name="venue_country">
-                                                        <option value="" disabled>Select country</option>
+                                                        <option value="" disabled selected>Select country</option>
                                                         @foreach($countries as $country)
                                                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                                                         @endforeach
@@ -2011,7 +2011,7 @@ textarea {
                                                                 @foreach($timezones as $tz)
                                                                     @php
                                                                         $parts = explode('/', $tz);
-                                                                        $country = $parts[0]; 
+                                                                        $country = $parts[0];
                                                                     @endphp
                                                                     <option value="{{ $tz }}">
                                                                         {{ $tz }} ({{ $country }})
@@ -2036,7 +2036,7 @@ textarea {
                                                         <input id="evt-start-time-ip" type="time" name="start_time_ip" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">End Date <span class="req">*</span></label> 
+                                                        <label class="form-label">End Date <span class="req">*</span></label>
                                                         <input id="evt-end-date-ip" type="date" name="end_date_ip" class="form-control end_date" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
@@ -2058,7 +2058,7 @@ textarea {
                                                             @foreach($timezones as $tz)
                                                                 @php
                                                                     $parts = explode('/', $tz);
-                                                                    $country = $parts[0]; 
+                                                                    $country = $parts[0];
                                                                 @endphp
                                                                 <option value="{{ $tz }}">
                                                                     {{ $tz }} ({{ $country }})
@@ -2088,7 +2088,7 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple"> 
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
                                             <option value="1">Student</option>
                                             <option value="2">PhD Applicant</option>
                                             <option value="3">PhD Candidate</option>
@@ -2100,7 +2100,7 @@ textarea {
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
                                         <select class="form-control" name="audience_country">
-                                            <option selected disabled>All Countries</option> 
+                                            <option selected disabled>All Countries</option>
                                             @foreach($countries as $country)
                                                 <option value="{{ $country->id }}">{{ $country->name }}</option>
                                             @endforeach
@@ -2237,12 +2237,12 @@ textarea {
                                     </div>
                                 </div>
                             </div>
-                            <div class="action-bar"> 
+                            <div class="action-bar">
                                 <a href="{{ url('admin/manage-workshop-new')}}" class="btn-rc btn-rc-cancel">Cancel</a>
-                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button> 
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button>
                             </div>
                         </div>
-                    </div> 
+                    </div>
                 </form>
                 <!-- Publish Modal -->
                 <div id="pub-modal" class="pub-modal-overlay">
@@ -2267,7 +2267,7 @@ textarea {
 <!-- typeahead -->
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
- 
+
 <script>
     $(document).ready(function () {
         $('.select2-multiple').select2({
@@ -2375,8 +2375,8 @@ textarea {
          document.getElementById('summary-count').textContent = words + ' / 150 words';
     }
 
-   
-     
+
+
 
     /* ─── Venue toggle ─── */
     function toggleVenueFields(val) {
@@ -2397,7 +2397,7 @@ textarea {
     }
 
     /* ─── Admission radio ─── */
-    
+
 
     function initQuillEditors() {
 
@@ -2506,7 +2506,7 @@ textarea {
         tag.remove();
     }
 
-    // Tags 
+    // Tags
     function addTags(e, wrapId) {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -2718,14 +2718,14 @@ textarea {
         $('.content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
-            let action = document.activeElement.value; // clicked button 
+            let action = document.activeElement.value; // clicked button
             console.log(action);
-            $('#btn_action_type').val(action); 
+            $('#btn_action_type').val(action);
             $('#current_step').val();
-            ajax_form(self, function(form, res){ 
-                contentId = res.content_id; 
-                console.log(contentId); 
-                $('#content_id').val(contentId);  
+            ajax_form(self, function(form, res){
+                contentId = res.content_id;
+                console.log(contentId);
+                $('#content_id').val(contentId);
                 //$(".configure_btn").addClass('disable_btn');
                 const baseUrl = window.location.origin;
                 window.location.href = `${baseUrl}/cafe/admin/workshop/edit/${contentId}`;

@@ -1796,10 +1796,10 @@ textarea {
                 </div>
                 <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_content'])}}"  class="content_form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                    <input type="hidden" name="create_type" value="event"/> 
+                    <input type="hidden" name="create_type" value="event"/>
                     <input type="hidden" id="btn_action_type" name="action_type">
                     <input type="hidden" id="current_step" name="current_step" value="1">
-                    <input type="hidden" name="content_id" id="content_id" value="">   
+                    <input type="hidden" name="content_id" id="content_id" value="">
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
                     ══════════════════════════════════════ -->
@@ -1852,9 +1852,9 @@ textarea {
                                     </div>
                                     <div class="col-md-6 d-flex flex-column">
                                         <div class="field-group flex-grow-1">
-                                            <label class="form-label">Event Banner</label> 
+                                            <label class="form-label">Event Banner</label>
                                             <div class="upload-zone flex-grow-1" id="banner-zone">
-    
+
                                                 <input type="file" name="banner" id="banner-input"
                                                     accept="image/*" style="display:none;" />
 
@@ -1946,7 +1946,7 @@ textarea {
                                                 <div class="form-group col-6 mb-3">
                                                     <label class="form-label">Country</label>
                                                     <select class="form-control" name="venue_country">
-                                                        <option value="" disabled>Select country</option>
+                                                        <option value="" disabled selected>Select country</option>
                                                         @foreach($countries as $country)
                                                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                                                         @endforeach
@@ -2005,7 +2005,7 @@ textarea {
                                                                 @foreach($timezones as $tz)
                                                                     @php
                                                                         $parts = explode('/', $tz);
-                                                                        $country = $parts[0]; 
+                                                                        $country = $parts[0];
                                                                     @endphp
                                                                     <option value="{{ $tz }}">
                                                                         {{ $tz }} ({{ $country }})
@@ -2052,7 +2052,7 @@ textarea {
                                                             @foreach($timezones as $tz)
                                                                 @php
                                                                     $parts = explode('/', $tz);
-                                                                    $country = $parts[0]; 
+                                                                    $country = $parts[0];
                                                                 @endphp
                                                                 <option value="{{ $tz }}">
                                                                     {{ $tz }} ({{ $country }})
@@ -2082,7 +2082,7 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple"> 
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
                                             <option value="1">Student</option>
                                             <option value="2">PhD Applicant</option>
                                             <option value="3">PhD Candidate</option>
@@ -2094,7 +2094,7 @@ textarea {
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
                                         <select class="form-control" name="audience_country">
-                                            <option selected disabled>All Countries</option> 
+                                            <option selected disabled>All Countries</option>
                                             @foreach($countries as $country)
                                                 <option value="{{ $country->id }}">{{ $country->name }}</option>
                                             @endforeach
@@ -2234,10 +2234,10 @@ textarea {
                             <div class="action-bar">
                                 <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button>
-                                 
+
                             </div>
                         </div>
-                    </div> 
+                    </div>
                 </form>
                 <!-- Publish Modal -->
                 <div id="pub-modal" class="pub-modal-overlay">
@@ -2271,13 +2271,13 @@ textarea {
             allowClear: true
         });
 
-       
+
         $('.select22').select2({
             placeholder: "Select Timezone",
             allowClear: true,
             width: '100%'
         });
-    
+
     });
     /* ─── Navigation ─── */
     function goToPage(n) {
@@ -2288,7 +2288,7 @@ textarea {
         if (n === 3) animateRing();
     }
 
-     
+
 
     /* ─── Close modal on backdrop click ─── */
     document.addEventListener('click', e => {
@@ -2885,19 +2885,19 @@ textarea {
             initTypeahead('member');
         });
 
-        
+
         let contentId = null;
         $('.content_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
-            let action = document.activeElement.value; // clicked button 
+            let action = document.activeElement.value; // clicked button
             console.log(action);
-            $('#btn_action_type').val(action); 
+            $('#btn_action_type').val(action);
             $('#current_step').val();
-            ajax_form(self, function(form, res){ 
-                contentId = res.content_id; 
-                console.log(contentId); 
-                $('#content_id').val(contentId);  
+            ajax_form(self, function(form, res){
+                contentId = res.content_id;
+                console.log(contentId);
+                $('#content_id').val(contentId);
                 //$(".configure_btn").addClass('disable_btn');
                 const baseUrl = window.location.origin;
                 window.location.href = `${baseUrl}/cafe/admin/event/edit/${contentId}`;

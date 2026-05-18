@@ -13,7 +13,7 @@ return [
     |
     */
 
-    
+
 
     'default' => env('FILESYSTEM_DRIVER', 'local'),
 
@@ -68,7 +68,7 @@ return [
         ],
 
         'tmp_aws_media' => [
-            'driver' => 'local', 
+            'driver' => 'local',
             'root' => base_path("/cafe/tmp_aws_media"),
             'url' => env('APP_URL').'/tmp_aws_media'
         ],
@@ -90,5 +90,5 @@ return [
         public_path('storage') => storage_path('app/public'),
     ],
 
-    
+
 ];
