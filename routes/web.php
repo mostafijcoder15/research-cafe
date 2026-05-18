@@ -30,6 +30,10 @@ Route::get('/clear-all', function() {
 //     // return redirect('http://research_applicant.test/login');
 // });
 
+Route::get('/register-cafe-demo',
+        [App\Http\Controllers\HomeController::class,'signupFormCafeDemo']
+)->name('register-cafe-demo');
+
 Route::post('/cafe-signin',
         [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin']
 )->name('cafe-signin');
