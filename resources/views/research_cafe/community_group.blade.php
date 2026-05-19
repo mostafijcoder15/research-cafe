@@ -336,7 +336,6 @@
 .post .post-text {
 	font-size: 14px;
 	line-height: 1.7;
-	margin-bottom: 12px;
 }
 /* ── Coment Thread ── */
 .post .comment-thread {
@@ -572,6 +571,57 @@
 	color: var(--success);
 	border: 1.5px solid rgba(46, 158, 97, 0.3);
 }
+.post.event.in-person .event-body .event-date-box{
+    background: var(--success-soft);
+    border-color: rgba(46, 158, 97, 0.12);
+}
+.post.event.in-person .event-body .event-date-box .event-month{
+    color: var(--success);
+}
+.post.event.in-person .event-body .event-date-box .event-day{
+    color: var(--success);
+}
+/* Member Tab */
+.members-search {
+	font-size: 13px;
+	font-weight: 500;
+	background: var(--surface);
+	border: 1.5px solid var(--border);
+	border-radius: 20px;
+	padding: 8px 16px;
+	outline: none;
+	width: 220px;
+	color: var(--text);
+}
+/* About Tab */
+.about-description {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 16px;
+}
+.guideline-item {
+	display: flex;
+	gap: 10px;
+	padding: 10px 12px;
+	background: var(--surface-alt);
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+    margin-bottom: .5rem;
+}
+.guideline-item:last-child {
+    margin-bottom: 0;
+}
+.guideline-item .guideline-icon {
+	font-size: 16px;
+    flex-shrink: 0;
+    top: .15rem;
+    position: relative;
+}
+.guideline-item .guideline-text {
+	font-size: 13px;
+	line-height: 1.55;
+        align-content: center;
+}
 /* ════════════════════════════════════════════
    COMMON
 ════════════════════════════════════════════ */
@@ -639,6 +689,12 @@
     border-bottom: none;
     padding-bottom: 0;
     margin-bottom: 0;
+}
+.tab-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 20px;
 }
 /* ════════════════════════════════════════════
    RIGHT SIDE
@@ -908,7 +964,8 @@
                                 <div class="event-weekday">Sat</div>
                             </div>
                             <div class="event-info">
-                                <div class="bold-line">Research Methods Workshop: Qualitative vs Quantitative</div>
+                                <span class="bold-line">Research Methods Workshop: Qualitative vs Quantitative</span>
+                                <span class="gen-badge orange ms-1">Online</span>
                                 <div class="icon-text mt-0 mb-3">
                                     <span class="item">
                                         <i class="fi fi-rr-clock"></i>
@@ -1051,17 +1108,323 @@
                 <!-- /tab-feed -->
                 <!-- ════ EVENTS TAB ════ -->
                 <div id="tab-events" class="page-tab-content">
-                    Tab 2
+                    <div class="tab-header">
+                        <div>
+                            <div class="bold-line">Upcoming Events</div>
+                            <div class="light-text mt-0">5 events scheduled for this community</div>
+                        </div>
+                        <button class="btn gen_btn" onclick="openEventModal()">
+                            Create Event
+                        </button>
+                    </div>
+                    <!-- Feed filter -->
+                    <div class="feed-filter mb-4">
+                        <span class="filter-label">Type:</span>
+                        <button class="filter-chip act">All <span class="filter-count-badge">3</span> </button>
+                        <button class="filter-chip">Online <span class="filter-count-badge">2</span> </button>
+                        <button class="filter-chip">In-Person <span class="filter-count-badge">1</span></button>
+                    </div>
+                    <!-- EVENT PREVIEW POST -->
+                    <div class="rc-card post event">
+                        <div class="event-body mt-0">
+                            <div class="event-date-box">
+                                <div class="event-month">May</div>
+                                <div class="event-day">17</div>
+                                <div class="event-weekday">Sat</div>
+                            </div>
+                            <div class="event-info">
+                                <span class="bold-line">Research Methods Workshop: Qualitative vs Quantitative</span>
+                                <span class="gen-badge orange ms-1">Online</span>
+                                <div class="icon-text mt-0 mb-3">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        14:00–16:00 BST
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-computer"></i>
+                                        Zoom (link on RSVP)
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-user"></i>
+                                        Dr. Rachel Moore
+                                    </span>
+                                </div>
+                                <div class="post-text">An interactive session exploring when and how to choose research methods. Ideal for postgraduate students designing their dissertations. Q&A session included — come with your questions!</div>
+                                <div class="d-flex mt-3">
+                                    <span class="gen-badge me-1">
+                                        <i class="fi fi-rr-flask"></i>
+                                        PhD Students
+                                    </span>
+                                    <span class="gen-badge">
+                                        <i class="fi fi-rr-book-open-cover"></i>
+                                        Master's Students
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="event-attendees">
+                                <div class="attendee-av person-av--navy">JM</div>
+                                <div class="attendee-av person-av--green">AM</div>
+                                <div class="attendee-av person-av--amber">DW</div>
+                                <div class="attendee-av person-av--purple">KL</div>
+                            </div>
+                            <span class="event-rsvp-count">+27 going</span>
+                            <button class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> RSVP</button>
+                        </div>
+                    </div>
+                    <div class="rc-card post event in-person">
+                        <div class="event-body mt-0">
+                            <div class="event-date-box">
+                                <div class="event-month">Jun</div>
+                                <div class="event-day">03</div>
+                                <div class="event-weekday">Tue</div>
+                            </div>
+                            <div class="event-info">
+                                <span class="bold-line">UK Community Networking Night — London</span>
+                                <span class="gen-badge green ms-1">In-Person</span>
+                                <div class="icon-text mt-0 mb-3">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        18:00–21:00 BST
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        King's College London, Strand
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-user"></i>
+                                        Sara Reynolds
+                                    </span>
+                                </div>
+                                <div class="post-text">An in-person evening for UK researchers to connect over drinks and light refreshments. Come meet fellow community members, share your work informally, and grow your network. Open to all levels — BSc to faculty.</div>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="event-attendees">
+                                <div class="attendee-av person-av--navy">JM</div>
+                                <div class="attendee-av person-av--green">AM</div>
+                                <div class="attendee-av person-av--amber">DW</div>
+                            </div>
+                            <span class="event-rsvp-count">+46 going</span>
+                            <button class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> RSVP</button>
+                        </div>
+                    </div>
+                    <div class="rc-card post event">
+                        <div class="event-body mt-0">
+                            <div class="event-date-box">
+                                <div class="event-month">Jun</div>
+                                <div class="event-day">18</div>
+                                <div class="event-weekday">Wed</div>
+                            </div>
+                            <div class="event-info">
+                                <span class="bold-line">AI in Research: Ethics, Tools & Practical Use</span>
+                                <span class="gen-badge orange ms-1">Online</span>
+                                <div class="icon-text mt-0 mb-3">
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        13:00–15:30 BST
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        University of Manchester + Online
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-user"></i>
+                                        Prof. Peter Baxter
+                                    </span>
+                                </div>
+                                <div class="post-text">A hybrid panel session exploring how AI tools are reshaping the research landscape — from literature review to data analysis. We'll discuss ethical implications and practical adoption strategies.</div>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="event-attendees">
+                                <div class="attendee-av person-av--navy">JM</div>
+                                <div class="attendee-av person-av--green">AM</div>
+                            </div>
+                            <span class="event-rsvp-count">+18 going</span>
+                            <button class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> RSVP</button>
+                        </div>
+                    </div>
                 </div>
                 <!-- /tab-events -->
                 <!-- ════ MEMBERS TAB ════ -->
                 <div id="tab-members" class="page-tab-content">
-                    Tab 3
+                    <div class="tab-header">
+                        <div>
+                            <div class="bold-line">Community Members</div>
+                            <div class="light-text">1,247 members across the United Kingdom</div>
+                        </div>
+                        <input class="members-search" placeholder="Search members…"/>
+                    </div>
+                    <div class="rc-card mb-4">
+                        <div class="card-header-rc">
+                            <div class="card-icon">
+                                <i class="fi fi-rr-star"></i>
+                            </div>
+                            <span class="card-title-rc">Community Leadership</span>
+                        </div>
+                        <div class="flex-item-list mt-4">
+                            <div class="flex-item">
+                                <div class="left">
+                                    RM
+                                </div>
+                                <div class="right">
+                                    <div class="bold-line-sm">Dr. Rachel Moore</div>
+                                    <div class="light-text mt-0">Senior Research Fellow · University of Birmingham</div>
+                                </div>
+                                <span class="gen-badge dark-blue">Advisor</span>
+                            </div>
+                            <div class="flex-item">
+                                <div class="left">
+                                    JM
+                                </div>
+                                <div class="right">
+                                    <div class="bold-line-sm">Prof. James Miller</div>
+                                    <div class="light-text mt-0">Academic Advisor · University of Oxford</div>
+                                </div>
+                                <span class="gen-badge dark-blue">Advisor</span>
+                            </div>
+                            <div class="flex-item">
+                                <div class="left">
+                                    SR
+                                </div>
+                                <div class="right">
+                                    <div class="bold-line-sm">Sara Reynolds</div>
+                                    <div class="light-text mt-0">PhD Computational Biology, Year 1</div>
+                                </div>
+                                <span class="gen-badge red">Ambassador</span>
+                            </div>
+                            <div class="flex-item">
+                                <div class="left">
+                                    AK
+                                </div>
+                                <div class="right">
+                                    <div class="bold-line-sm">Dr. Aisha Khan</div>
+                                    <div class="light-text mt-0">Senior Lecturer · Aston University</div>
+                                </div>
+                                <span class="gen-badge">Secretary</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rc-card mb-4">
+                        <div class="card-header-rc">
+                            <div class="card-icon">
+                                <i class="fi fi-rr-users"></i>
+                            </div>
+                            <span class="card-title-rc">Members</span>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6 mb-3">
+                                <div class="flex-item">
+                                    <div class="left">
+                                        TN
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold-line-sm">Tom Nguyen</div>
+                                        <div class="light-text mt-0">MSc Data Science</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="flex-item">
+                                    <div class="left">
+                                        AM
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold-line-sm">Alex Murphy</div>
+                                        <div class="light-text mt-0">BSc Psychology</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="flex-item">
+                                    <div class="left">
+                                        DW
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold-line-sm">Daniel Wright</div>
+                                        <div class="light-text mt-0">PhD Economics</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="flex-item">
+                                    <div class="left">
+                                        KL
+                                    </div>
+                                    <div class="right">
+                                        <div class="bold-line-sm">Kezia Lim</div>
+                                        <div class="light-text mt-0">MSc Neuroscience</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- /tab-members -->
                 <!-- ════ ABOUT TAB ════ -->
                 <div id="tab-about" class="page-tab-content">
-                    Tab 4
+                    <div class="rc-card mb-4">
+                        <div class="card-header-rc">
+                            <div class="card-icon">
+                                <i class="fi fi-rr-info"></i>
+                            </div>
+                            <span class="card-title-rc">About This Community</span>
+                        </div>
+                        <p class="about-description mt-3">
+                            The United Kingdom Community is a national hub for researchers, academics and students based across the UK. We bring together people from diverse disciplines and institutions to foster collaboration, share knowledge and support one another's research journeys.<br><br>
+                            Whether you're a first-year undergraduate writing your first essay or a tenured professor leading a major funded project, you are welcome here. Our community hosts regular events, workshops and discussions — all designed to help you grow as a researcher and as a person.
+                        </p>
+                        <div class="stat-list">
+                            <div class="stat-row">
+                                <i class="fi fi-rr-marker"></i>
+                                <span class="stat-label">Location</span>
+                                <span class="stat-val">United Kingdom</span>
+                            </div>
+                            <div class="stat-row">
+                                <i class="fi fi-rr-clock"></i>
+                                <span class="stat-label">Timezone</span>
+                                <span class="stat-val">Europe/London (GMT+0)</span>
+                            </div>
+                            <div class="stat-row">
+                                <i class="fi fi-rr-eye"></i>
+                                <span class="stat-label">Visibility</span>
+                                <span class="stat-val">Public</span>
+                            </div>
+                            <div class="stat-row">
+                                <i class="fi fi-rr-route"></i>
+                                <span class="stat-label">Founded</span>
+                                <span class="stat-val">January 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rc-card mb-4">
+                        <div class="card-header-rc">
+                            <div class="card-icon">
+                                <i class="fi fi-rr-rules"></i>
+                            </div>
+                            <span class="card-title-rc">Community Guidelines</span>
+                        </div>
+                        <div class="mt-3">
+                            <div class="guideline-item">
+                                <div class="guideline-icon"><i class="fi fi-rr-handshake"></i></div>
+                                <div class="guideline-text"><span class="bold-line-sm">Be respectful</span> — Engage with kindness and professionalism. Debate ideas, not people.</div>
+                            </div>
+                            <div class="guideline-item">
+                                <div class="guideline-icon"><i class="fi fi-rr-location-crosshairs"></i></div>
+                                <div class="guideline-text"><span class="bold-line-sm">Stay on topic</span> — Keep posts relevant to research, academia and the community's interests.</div>
+                            </div>
+                            <div class="guideline-item">
+                                <div class="guideline-icon"><i class="fi fi-rr-check-circle"></i></div>
+                                <div class="guideline-text"><span class="bold-line-sm">Credit your sources</span> — When sharing research or resources, attribute properly.</div>
+                            </div>
+                            <div class="guideline-item">
+                                <div class="guideline-icon"><i class="fi fi-rr-shield"></i></div>
+                                <div class="guideline-text"><span class="bold-line-sm">No spam or self-promotion</span> — Commercial promotion is not permitted without admin approval.</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- /tab-about -->
             </div>
