@@ -31,7 +31,7 @@
                                     @if($event->audience_country == 1000)
                                         <span class="item">
                                             <i class="fi fi-rr-marker"></i>
-                                            Any Country
+                                            Any country
                                         </span>
                                     @elseif($aud_country)
                                         <span class="item">
