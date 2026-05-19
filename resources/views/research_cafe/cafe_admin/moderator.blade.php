@@ -21,7 +21,7 @@
 @endpush
 @section('content')
 <div class="row">
-    <div class="col-lg-12 mt-5 pt-2"> 
+    <div class="col-lg-12 mt-5 pt-2">
             <div class="row">
                 <div class="col-md-10">
                     <h6 class="page_title">
@@ -54,14 +54,30 @@
                                             <tr>
                                                 <td class="text-center">{{ $key+1 }}</td>
                                                 <td>
-                                                    <a href="{{ url('admin/manage-event/details/'.$event->id) }}" class="bold_text hov_clr d-block">{{ $event->title }}</a> 
-                                                    @if($event->venue_city != '' && $event->venue_country != '')
+                                                    <a href="{{ url('admin/manage-event/details/'.$event->id) }}" class="bold_text hov_clr d-block">{{ $event->title }}</a>
+                                                    @php
+                                                        $aud_country = optional($event->audienceCountry)->name;
+                                                    @endphp
+                                                    @if($event->audience_country == 1000)
                                                         <span class="light_text">
-                                                            <i class="fi fi-rr-land-layer-location"></i> 
+                                                            <i class="fi fi-rr-land-layer-location"></i>
+                                                            Any Country
+                                                        </span>
+                                                        <br>
+                                                    @elseif($aud_country)
+                                                        <span class="light_text">
+                                                            <i class="fi fi-rr-land-layer-location"></i>
+                                                            {{ $aud_country }}
+                                                        </span>
+                                                        <br>
+                                                    @endif
+                                                    {{-- @if($event->venue_city != '' && $event->venue_country != '')
+                                                        <span class="light_text">
+                                                            <i class="fi fi-rr-land-layer-location"></i>
                                                             {{ $event->venue_city }}, {{ optional($event->venueCountry)->name ?? '' }}
                                                         </span>
                                                         <br>
-                                                    @endif 
+                                                    @endif --}}
                                                     @if($event->session_format == 'online')
                                                         <span class="light_text">
                                                             <i class="fi fi-rr-video-camera-alt"></i>
@@ -80,17 +96,17 @@
                                                         <span class="simpl_bdg ms-2">Intermediate</span>
                                                     @elseif($event->level == 'advanced')
                                                         <span class="simpl_bdg ms-2">Advanced</span>
-                                                    @endif 
+                                                    @endif
                                                 </td>
                                                 <td>
-                                                    @php 
-                                                        $date_time = $event->start_date . ' ' . $event->start_time;  
+                                                    @php
+                                                        $date_time = $event->start_date . ' ' . $event->start_time;
                                                     @endphp
 
                                                     {{ utc_to_ltz($date_time, 'd M Y, g:i A', local_tz($adminUser)) }}
 
-                                                    <br> 
-                                                    @php 
+                                                    <br>
+                                                    @php
                                                         $daysRemaining = null;
                                                     @endphp
 
@@ -115,21 +131,21 @@
                                                             <span class="text-warning">
                                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                                             </span>
-                                                        @endif 
-                                                    @endif 
+                                                        @endif
+                                                    @endif
                                                 </td>
                                                 <td>
                                                 {{ $event->host_type == 'member' ? 'Member' : 'Company'}}
                                                 </td>
-                                                <td> 
-                                                    <span class="simpl_bdg green_bdg">{{ $event->admission_type == "free" ? "Free" : "Paid"}}</span> 
+                                                <td>
+                                                    <span class="simpl_bdg green_bdg">{{ $event->admission_type == "free" ? "Free" : "Paid"}}</span>
                                                     <br>
                                                     {{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}
                                                 </td>
                                                 <td>
-                                                    {{ $event->registration_deadline 
-                                                        ? \Carbon\Carbon::parse($event->registration_deadline)->format('d-m') 
-                                                        : '' }} 
+                                                    {{ $event->registration_deadline
+                                                        ? \Carbon\Carbon::parse($event->registration_deadline)->format('d-m')
+                                                        : '' }}
                                                 </td>
                                                 <td class="text-center">
                                                     <span class="simpl_bdg green_bdg">Active</span>
@@ -145,12 +161,12 @@
                                                         </ul>
                                                     </div>
                                                 </td> --}}
-                                            </tr> 
+                                            </tr>
                                         @endforeach
                                     @else
                                         <tr>
                                             <td colspan="7" class="text-center text-danger">No Workshop available</td>
-                                        </tr> 
+                                        </tr>
                                     @endif
                                 </tbody>
                             </table>
@@ -159,7 +175,7 @@
                     {{-- <div class="no_info_box">No Event available</div> --}}
                 </div>
             </div>
-        
+
 
         <div class="row mt-4">
             <div class="col-md-10">
@@ -194,14 +210,30 @@
                                             <td class="text-center">{{ $key+1}}</td>
                                             <td>
                                                 <a href="{{ url('admin/manage-workshop/details/'.$workshop->id) }}" class="bold_text hov_clr d-block">{{ $workshop->title }}</a>
-                                                @if($workshop->venue_city != '' && $workshop->venue_country != '')
+                                                @php
+                                                    $aud_country = optional($workshop->audienceCountry)->name;
+                                                @endphp
+                                                @if($workshop->audience_country == 1000)
                                                     <span class="light_text">
-                                                        <i class="fi fi-rr-land-layer-location"></i> 
-                                                        {{ $workshop->venue_city }}, {{ optional($workshop->venueCountry)->name ?? '' }}
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        Any Country
+                                                    </span>
+                                                    <br>
+                                                @elseif($aud_country)
+                                                    <span class="light_text">
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        {{ $aud_country }}
                                                     </span>
                                                     <br>
                                                 @endif
-                                                
+                                                {{-- @if($workshop->venue_city != '' && $workshop->venue_country != '')
+                                                    <span class="light_text">
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        {{ $workshop->venue_city }}, {{ optional($workshop->venueCountry)->name ?? '' }}
+                                                    </span>
+                                                    <br>
+                                                @endif --}}
+
                                                 @if($workshop->session_format == 'online')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-video-camera-alt"></i>
@@ -222,15 +254,15 @@
                                                  @endif
                                             </td>
                                             <td>
-                                               @php 
-                                                    $date_time = $workshop->start_date . ' ' . $workshop->start_time; 
+                                               @php
+                                                    $date_time = $workshop->start_date . ' ' . $workshop->start_time;
                                                 @endphp
 
                                                 {{ utc_to_ltz($date_time, 'd M Y, g:i A', local_tz($adminUser)) }}
 
                                                 <br>
 
-                                                @php 
+                                                @php
                                                     $daysRemaining = null;
                                                 @endphp
 
@@ -255,20 +287,20 @@
                                                         <span class="text-warning">
                                                             {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                                         </span>
-                                                    @endif 
-                                                @endif 
+                                                    @endif
+                                                @endif
                                             </td>
                                             <td>
                                                 {{ $workshop->host_type == 'member' ? 'Member' : 'Company'}}
                                             </td>
                                             <td>
-                                                <span class="simpl_bdg green_bdg">{{ $workshop->admission_type == "free" ? "Free" : "Paid"}}</span> 
+                                                <span class="simpl_bdg green_bdg">{{ $workshop->admission_type == "free" ? "Free" : "Paid"}}</span>
                                                 <br>
                                                  {{ $workshop->admission_currency ?? ''}} {{ $workshop->admission_amount ?? ''}}
                                             </td>
                                             <td>
-                                                {{ $workshop->registration_deadline 
-                                                    ? \Carbon\Carbon::parse($workshop->registration_deadline)->format('d-m') 
+                                                {{ $workshop->registration_deadline
+                                                    ? \Carbon\Carbon::parse($workshop->registration_deadline)->format('d-m')
                                                     : '' }}
                                             </td>
                                             <td class="text-center">
@@ -291,7 +323,7 @@
                                     <tr>
                                         <td colspan="7" class="text-center text-danger">No Workshop available</td>
                                     </tr>
-                                @endif 
+                                @endif
                             </tbody>
                         </table>
                     </div>
@@ -333,14 +365,30 @@
                                             <td class="text-center">{{$key+1}}</td>
                                             <td>
                                                 <a href="{{ url('admin/manage-workshop/details/'.$course->id) }}" class="bold_text hov_clr d-block">{{ $course->title }}</a>
-                                                @if($course->venue_city != '' && $course->venue_country != '')
+                                                @php
+                                                    $aud_country = optional($course->audienceCountry)->name;
+                                                @endphp
+                                                @if($course->audience_country == 1000)
                                                     <span class="light_text">
-                                                        <i class="fi fi-rr-land-layer-location"></i> 
-                                                        {{ $course->venue_city }}, {{ optional($course->venueCountry)->name ?? '' }}
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        Any Country
+                                                    </span>
+                                                    <br>
+                                                @elseif($aud_country)
+                                                    <span class="light_text">
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        {{ $aud_country }}
                                                     </span>
                                                     <br>
                                                 @endif
-                                                
+                                                {{-- @if($course->venue_city != '' && $course->venue_country != '')
+                                                    <span class="light_text">
+                                                        <i class="fi fi-rr-land-layer-location"></i>
+                                                        {{ $course->venue_city }}, {{ optional($course->venueCountry)->name ?? '' }}
+                                                    </span>
+                                                    <br>
+                                                @endif --}}
+
                                                 @if($course->session_format == 'online')
                                                     <span class="light_text">
                                                         <i class="fi fi-rr-video-camera-alt"></i>
@@ -362,15 +410,15 @@
                                                  @endif
                                             </td>
                                             <td>
-                                                @php 
-                                                    $date_time = $course->start_date . ' ' . $course->start_time;  
+                                                @php
+                                                    $date_time = $course->start_date . ' ' . $course->start_time;
                                                 @endphp
 
                                                 {{ utc_to_ltz($date_time, 'd M Y, g:i A', local_tz($adminUser)) }}
 
                                                 <br>
 
-                                                @php 
+                                                @php
                                                     $daysRemaining = null;
                                                 @endphp
 
@@ -395,20 +443,20 @@
                                                         <span class="text-warning">
                                                             {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                                         </span>
-                                                    @endif 
+                                                    @endif
                                                 @endif
                                             </td>
                                             <td>
                                                 {{ $course->host_type == 'member' ? 'Member' : 'Company'}}
                                             </td>
                                             <td>
-                                                <span class="simpl_bdg green_bdg">{{ $course->admission_type == "free" ? "Free" : "Paid"}}</span> 
+                                                <span class="simpl_bdg green_bdg">{{ $course->admission_type == "free" ? "Free" : "Paid"}}</span>
                                                 <br>
                                                  {{ $course->admission_currency ?? ''}} {{ $course->admission_amount ?? ''}}
                                             </td>
                                             <td>
-                                                {{ $course->registration_deadline 
-                                                    ? \Carbon\Carbon::parse($course->registration_deadline)->format('d-m') 
+                                                {{ $course->registration_deadline
+                                                    ? \Carbon\Carbon::parse($course->registration_deadline)->format('d-m')
                                                     : '' }}
                                             </td>
                                             <td class="text-center">
@@ -430,8 +478,8 @@
                                 @else
                                     <tr>
                                         <td colspan="7" class="text-center text-danger">No Course available</td>
-                                    </tr> 
-                                @endif 
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
                     </div>
