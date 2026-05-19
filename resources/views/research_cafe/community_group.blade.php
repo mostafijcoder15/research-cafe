@@ -625,6 +625,19 @@
 /* ════════════════════════════════════════════
    COMMON
 ════════════════════════════════════════════ */
+.rc-card .card-header-rc.with-sub{
+    position: relative;
+    align-items: start;
+}
+.rc-card .card-header-rc.with-sub .card-icon{
+    margin-top: 0.2rem;
+}
+.rc-card .card-header-rc.with-sub .light-text{
+    display: block;
+    position: absolute;
+    left: 2.5rem;
+    top: .85rem;
+}
 /* stat rows */
 .stat-list .stat-row {
     display: flex;
@@ -1433,11 +1446,12 @@
             <div class="col-lg-4 right-side">
                 <!-- About -->
                 <div class="rc-card mb-4">
-                    <div class="card-header-rc">
+                    <div class="card-header-rc with-sub">
                         <div class="card-icon">
                             <i class="fi fi-rr-info"></i>
                         </div>
-                        <span class="card-title-rc">About</span>
+                        <span class="card-title-rc">About This Community</span>
+                        <span class="light-text">In-Country Community</span>
                     </div>
                     <p class="about-text">A national hub for UK-based researchers, academics &amp; students to connect, collaborate and grow.</p>
                     <div class="stat-list">
@@ -1506,11 +1520,12 @@
                 </div>
                 <!-- Leadership -->
                 <div class="rc-card mb-4">
-                    <div class="card-header-rc">
+                    <div class="card-header-rc with-sub">
                         <div class="card-icon">
                             <i class="fi fi-rr-star"></i>
                         </div>
-                        <span class="card-title-rc">Leadership</span>
+                        <span class="card-title-rc">Community Leaders</span>
+                        <span class="light-text">United Kingdom Community</span>
                     </div>
                     <div class="flex-item-list mt-2">
                         <div class="flex-item">
