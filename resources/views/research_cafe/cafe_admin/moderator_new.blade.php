@@ -600,6 +600,20 @@
 
                                                     <div class="icon-text">
                                                         @php
+                                                            $aud_country = optional($event->audienceCountry)->name;
+                                                        @endphp
+                                                        @if($event->audience_country == 1000)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                Any country
+                                                            </span>
+                                                        @elseif($aud_country)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                {{ $aud_country }}
+                                                            </span>
+                                                        @endif
+                                                        {{-- @php
                                                             $city = $event->venue_city;
                                                             $country = optional($event->venueCountry)->name;
                                                         @endphp
@@ -609,7 +623,7 @@
                                                                 <i class="fi fi-rr-marker"></i>
                                                                 {{ $city }}{{ $city && $country ? ', ' : '' }}{{ $country }}
                                                             </span>
-                                                        @endif
+                                                        @endif --}}
 
                                                         @php
                                                             $formats = [
@@ -846,6 +860,20 @@
 
                                                     <div class="icon-text">
                                                         @php
+                                                            $aud_country = optional($event->audienceCountry)->name;
+                                                        @endphp
+                                                        @if($event->audience_country == 1000)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                Any country
+                                                            </span>
+                                                        @elseif($aud_country)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                {{ $aud_country }}
+                                                            </span>
+                                                        @endif
+                                                        {{-- @php
                                                             $city = $event->venue_city;
                                                             $country = optional($event->venueCountry)->name;
                                                         @endphp
@@ -855,7 +883,7 @@
                                                                 <i class="fi fi-rr-marker"></i>
                                                                 {{ $city }}{{ $city && $country ? ', ' : '' }}{{ $country }}
                                                             </span>
-                                                        @endif
+                                                        @endif --}}
 
                                                         @php
                                                             $formats = [
@@ -1093,6 +1121,20 @@
 
                                                     <div class="icon-text">
                                                         @php
+                                                            $aud_country = optional($event->audienceCountry)->name;
+                                                        @endphp
+                                                        @if($event->audience_country == 1000)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                Any country
+                                                            </span>
+                                                        @elseif($aud_country)
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                {{ $aud_country }}
+                                                            </span>
+                                                        @endif
+                                                        {{-- @php
                                                             $city = $event->venue_city;
                                                             $country = optional($event->venueCountry)->name;
                                                         @endphp
@@ -1102,7 +1144,7 @@
                                                                 <i class="fi fi-rr-marker"></i>
                                                                 {{ $city }}{{ $city && $country ? ', ' : '' }}{{ $country }}
                                                             </span>
-                                                        @endif
+                                                        @endif --}}
 
                                                         @php
                                                             $formats = [

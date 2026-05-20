@@ -1297,12 +1297,25 @@
                                     </div>
                                 </div>
                                 <div class="col-auto d-flex">
-                                    <span class="icon-text me-3">
-                                        <span class="item">
-                                            <i class="fi fi-rr-marker"></i>
-                                            {{ optional($latestEvent->venueCountry)->name }}
+                                    @php
+                                        $aud_country = optional($latestEvent->audienceCountry)->name;
+                                    @endphp
+                                    @if($latestEvent->audience_country == 1000)
+                                        <span class="icon-text me-3">
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                Any country
+                                                {{-- {{ optional($latestEvent->venueCountry)->name }} --}}
+                                            </span>
                                         </span>
-                                    </span>
+                                    @elseif($aud_country)
+                                        <span class="icon-text me-3">
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                {{ $aud_country }}
+                                            </span>
+                                        </span>
+                                    @endif
                                     <span class="feat-badge">Event</span>
                                 </div>
                             </div>
@@ -1987,6 +2000,8 @@
                                                 $city = $latestWorkshop->venue_city;
                                                 $country = optional($latestWorkshop->venueCountry)->name;
 
+                                                $aud_country = optional($latestWorkshop->audienceCountry)->name;
+
                                             @endphp
                                             <div class="icon-text">
                                                 <div class="item"><i class="fi fi-rr-calendar"></i>{{ $startDateTime->format('d M Y') }}</div>
@@ -2006,17 +2021,34 @@
                                                     <div class="item"><i class="{{ $format['icon'] }}"></i>{{ $format['label'] }}</div>
                                                 @endif
                                             </div>
-                                            @if($city || $country)
+
+                                            <div class="icon-text mt-0">
+                                                @if($latestWorkshop->audience_country == 1000)
+                                                        <div class="item">
+                                                            <i class="fi fi-rr-marker"></i>
+                                                        Any country
+                                                        </div>
+                                                @elseif($aud_country)
+                                                    <div class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        {{ $aud_country }}
+                                                    </div>
+                                                @endif
+                                            </div>
+                                            {{-- @if($city || $country)
                                                 <div class="icon-text mt-0">
                                                     <div class="item"><i class="fi fi-rr-marker"></i>{{ $city }}{{ $city && $country ? ', ' : '' }}{{ $country }}</div>
                                                 </div>
-                                            @endif
+                                            @endif --}}
                                         </div>
                                         <div class="col-auto right">
                                             @php
                                                 $capacity = (int) ($latestWorkshop->capacity ?? 0);
                                                 $totalRegMembers = (int) ($latestWorkshop->event_reg_members_count ?? 0);
                                                 $seatsLeft = max($capacity - $totalRegMembers, 0);
+                                                $remainingPercentage = $capacity > 0
+                                                        ? ($seatsLeft / $capacity) * 100
+                                                        : 0;
                                                 $isFree = $latestWorkshop->admission_type === 'free';
 
                                                 $amount = $latestWorkshop->admission_amount;
@@ -2027,7 +2059,7 @@
                                             <div class="d-flex">
                                                 @if($seatsLeft == 0)
                                                     <span class="gen-badge left">Full</span>
-                                                @else
+                                                @elseif($remainingPercentage < 20)
                                                     <span class="gen-badge left">
                                                         Only {{ $seatsLeft }} seats left
                                                     </span>
@@ -2423,6 +2455,9 @@
                                             $capacity = (int) ($latestCourse->capacity ?? 0);
                                             $totalRegMembers = (int) ($latestCourse->event_reg_members_count ?? 0);
                                             $seatsLeft = max($capacity - $totalRegMembers, 0);
+                                            $remainingPercentage = $capacity > 0
+                                                        ? ($seatsLeft / $capacity) * 100
+                                                        : 0;
                                             $isFree = $latestCourse->admission_type === 'free';
 
                                             $amount = $latestCourse->admission_amount;
@@ -2435,7 +2470,7 @@
                                             <div class="d-flex">
                                                @if($seatsLeft == 0)
                                                     <span class="gen-badge left">Full</span>
-                                                @else
+                                                @elseif($remainingPercentage < 20)
                                                     <span class="gen-badge left">
                                                         Only {{ $seatsLeft }} seats left
                                                     </span>
