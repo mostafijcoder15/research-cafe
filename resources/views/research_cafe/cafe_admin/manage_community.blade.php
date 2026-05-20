@@ -377,6 +377,9 @@
                                             {{-- <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
                                                 <i class="fi fi-rr-eye"></i>
                                             </a> --}}
+                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
+                                                <i class="fi fi-rr-eye"></i>
+                                            </a>
                                             <a href="javascript:void()" class="act-btn" title="Edit">
                                                 <i class="fi fi-rr-pause"></i>
                                             </a>
@@ -427,9 +430,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            {{-- <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
+                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
                                                 <i class="fi fi-rr-eye"></i>
-                                            </a> --}}
+                                            </a>
                                             <a href="javascript:void()" class="act-btn" title="Edit">
                                                 <i class="fi fi-rr-pause"></i>
                                             </a>
@@ -481,9 +484,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            {{-- <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
+                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
                                                 <i class="fi fi-rr-eye"></i>
-                                            </a> --}}
+                                            </a>
                                             <a href="javascript:void()" class="act-btn" title="Edit">
                                                 <i class="fi fi-rr-pause"></i>
                                             </a>
@@ -535,9 +538,9 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">
-                                            {{-- <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
+                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
                                                 <i class="fi fi-rr-eye"></i>
-                                            </a> --}}
+                                            </a>
                                             <a href="javascript:void()" class="act-btn" title="Edit">
                                                 <i class="fi fi-rr-pause"></i>
                                             </a>
