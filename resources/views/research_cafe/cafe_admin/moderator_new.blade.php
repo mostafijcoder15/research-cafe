@@ -605,7 +605,7 @@
                                                         @if($event->audience_country == 1000)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-marker"></i>
-                                                                Any country
+                                                                Global
                                                             </span>
                                                         @elseif($aud_country)
                                                             <span class="item">
@@ -865,7 +865,7 @@
                                                         @if($event->audience_country == 1000)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-marker"></i>
-                                                                Any country
+                                                                Global
                                                             </span>
                                                         @elseif($aud_country)
                                                             <span class="item">
@@ -1126,7 +1126,7 @@
                                                         @if($event->audience_country == 1000)
                                                             <span class="item">
                                                                 <i class="fi fi-rr-marker"></i>
-                                                                Any country
+                                                                Global
                                                             </span>
                                                         @elseif($aud_country)
                                                             <span class="item">
