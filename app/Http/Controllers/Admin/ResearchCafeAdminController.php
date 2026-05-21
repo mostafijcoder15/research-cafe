@@ -1099,13 +1099,11 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.community_create', $data);
     }
 
-<<<<<<< HEAD
+
     public function researchCommunityGroup(){
         return view('research_cafe.cafe_admin.community_group');
     }
-=======
-     
->>>>>>> master
+ 
 
     // public function cafeAdminLogout(Request $request)
     // {
