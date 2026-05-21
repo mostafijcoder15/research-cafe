@@ -1061,8 +1061,8 @@
             <div class="col-md-9">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ url('my-community') }}">Communities</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/manage-community') }}">Manage Communities</a></li>
                         <li class="breadcrumb-item active" aria-current="page">United Kingdom</li>
                     </ul>
                 </nav>
@@ -1094,7 +1094,9 @@
                                         <i class="fi fi-rr-globe fi-sm"></i>
                                         Country
                                     </span>
-                                    <span class="gen-badge green ms-1">✓ Verified</span>
+                                    <span class="gen-badge green ms-1">Active</span>
+                                    {{-- <span class="gen-badge orange ms-1">Draft</span>
+                                    <span class="gen-badge red ms-1">Suspend</span> --}}
                                 </div>
                                 <div class="hero-stats">
                                     <div class="stat-card">
@@ -2156,9 +2158,6 @@
                                                             <span class="item">
                                                                 <i class="fi fi-rr-computer"></i>
                                                                 Online
-                                                            </span>
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-star text-warning"></i>
                                                             </span>
                                                         </div>
                                                     </td>
