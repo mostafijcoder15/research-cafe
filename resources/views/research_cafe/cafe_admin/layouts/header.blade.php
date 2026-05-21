@@ -133,8 +133,8 @@
                 <div class="col-5">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item mb-0">
-                            Hello,  
-                            <span class="hi_user">{{ Auth::guard('admin')->user()->name }}</span> 
+                            Hello,
+                            <span class="hi_user">{{ Auth::guard('admin')->user()->name }}</span>
                         </li>
                     </ul>
                 </div><!--end col-->
@@ -146,7 +146,7 @@
                                 My Profile
                             </a>
                         </li> --}}
-                         
+
                         <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community', 'admin/community-create']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
@@ -165,7 +165,7 @@
                                 Moderator
                             </a>
                         </li>
-                         
+
                         <li class="list-inline-item mb-0">
                             <a href="javascript:void()" class="my_profile_toggle">
                                 <i class="fi fi-rr-user"></i>
@@ -204,7 +204,7 @@
                                     </a>
                                 </div>
                             </div>
-                        </li> --}} 
+                        </li> --}}
                         <li class="list-inline-item mb-0">
                             <a href="{{ route('admin.logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 <i class="fi fi-rr-sign-out-alt"></i>
@@ -213,7 +213,7 @@
                             <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" class="d-none">
                                 @csrf
                             </form>
-                        </li> 
+                        </li>
                     </ul>
                 </div><!--end col-->
             </div><!--end row-->
@@ -224,9 +224,9 @@
     <div class="my_profile_toggle_part">
         <div class="container">
             <!-- Cafe Portal-->
-           
+
             <!-- Cafe Admin Portal-->
-             
+
             <div class="row">
             <div class="col-md-4">
                 <div class="white_box my-3">
@@ -236,7 +236,7 @@
                                 <i class="fi fi-rr-user"></i>
                                 Personal Information
                             </h6>
-                        </div> 
+                        </div>
                     </div>
                     <div class="personal_box">
                         <table>
@@ -244,26 +244,26 @@
                                 <tr>
                                     <td>Name</td>
                                     <td>{{ $adminUser->name }}</td>
-                                </tr> 
+                                </tr>
                                 <tr>
                                     <td>Designation</td>
                                     <td>{{ $adminUser->designation }}</td>
-                                </tr> 
+                                </tr>
                             </tbody>
-                        </table> 
+                        </table>
                     </div>
-                        
+
                     <hr>
                     <div class="row">
                         <div class="col-md-10">
                             <div class="light_text">Email Address</div>
                             <div>{{ $adminUser->email }}</div>
-                        </div> 
-                    </div> 
+                        </div>
+                    </div>
                 </div>
             </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-12 text-end mb-3">
                     <button type="button" class="btn gen_btn_cl my_profile_toggle_close me-0">Close</button>
@@ -286,21 +286,21 @@
             </span>
             <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" height="24" class="logo-dark-mode" alt="">
         </a>
-         
-        @if (Request::is('admin/moderator')) 
+
+        @if (Request::is('admin/moderator'))
             <div class="mod_dash">
                 Moderator Dashboard
             </div>
-        
-        @elseif (Request::is('admin/registered-member-list')) 
+
+        @elseif (Request::is('admin/registered-member-list'))
             <div class="mod_dash">
                 Manage Members
-            </div> 
-        @elseif (Request::is('member-profile')) 
+            </div>
+        @elseif (Request::is('member-profile'))
             <div class="mod_dash">
                 Member Profile
             </div>
-        @endif 
+        @endif
         <!-- End Logo container-->
         <div class="menu-extras">
             <div class="menu-item">
@@ -318,7 +318,7 @@
 
         <div id="navigation">
             <!-- Navigation Menu-->
-            <ul class="navigation-menu nav-light"> 
+            <ul class="navigation-menu nav-light">
                 @if (Request::is(['admin/moderator', 'admin/moderator/*', 'admin/manage-event', 'admin/manage-workshop', 'admin/manage-course', 'admin/manage-service', 'admin/create-event-new', 'admin/create-workshop', 'admin/create-course', 'admin/manage-event-details']))
                     <li><a href="{{ url('admin/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
                     <li class="{{ request()->is(['admin/create-event', 'admin/manage-event-details']) ? 'active' : '' }}"><a href="{{ url('admin/manage-event') }}" class="sub-menu-item">Manage Event</a></li>
@@ -327,7 +327,7 @@
                     {{-- <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li> --}}
                 @else
                     <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
-                    <li><a href="{{ url('/admin/question-category') }}" class="sub-menu-item">Q&A</a></li>
+                    {{-- <li><a href="{{ url('/admin/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}
                     {{-- <li class="has-submenu parent-menu-item">
                         <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
                         <ul class="submenu">
@@ -381,9 +381,9 @@
                             </li>
                         </ul>
                     </li> --}}
-                    <li class="{{ request()->is(['admin/my-community', 'admin/my-community-details']) ? 'active' : '' }}"><a href="{{ url('/admin/my-community') }}" class="sub-menu-item">Community</a></li>
+                    {{-- <li class="{{ request()->is(['admin/my-community', 'admin/my-community-details']) ? 'active' : '' }}"><a href="{{ url('/admin/my-community') }}" class="sub-menu-item">Community</a></li> --}}
                     {{-- <li><a href="javascript:void()" class="sub-menu-item">Resource</a></li> --}}
-                @endif 
+                @endif
             </ul><!--end navigation menu-->
         </div><!--end navigation-->
     </div><!--end container-->
