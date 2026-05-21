@@ -1092,12 +1092,20 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function researchCommunityCreateAdmin(){
-        return view('research_cafe.cafe_admin.community_create');
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.cafe_admin.community_create', $data);
     }
 
+<<<<<<< HEAD
     public function researchCommunityGroup(){
         return view('research_cafe.cafe_admin.community_group');
     }
+=======
+     
+>>>>>>> master
 
     // public function cafeAdminLogout(Request $request)
     // {
