@@ -790,6 +790,219 @@
 	flex: 1;
 	min-width: 0;
 }
+/* ════════════════════════════════════════════
+   MANAGE EVENT
+════════════════════════════════════════════ */
+/* ── Filter Bar ── */
+.manage-event .filter-bar {
+	background: var(--surface);
+	border-radius: var(--radius);
+	padding: 14px 18px;
+	margin-bottom: 20px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.manage-event .filter-bar .filter-label {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	white-space: nowrap;
+}
+.manage-event .filter-bar .filter-chip {
+	font-size: 12px;
+	font-weight: 600;
+	padding: 5px 14px;
+	border-radius: 20px;
+	border: 1.5px solid var(--border);
+	background: transparent;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all .15s;
+	white-space: nowrap;
+    display: flex;
+}
+.manage-event .filter-bar .filter-chip:hover {
+	color: #50519e;
+    border-color: #b2acc9;
+    background: #afaad659;
+}
+.manage-event .filter-bar .filter-chip.active {
+	border-color: #b2acc9;
+    background: #afaad659;
+    color: #50519e;
+}
+.manage-event .filter-bar .filter-chip .fi{
+    top: 1.5px;
+    position: relative;
+    margin-right: 6px;
+    font-size: 12px;
+}
+.manage-event .filter-bar .filter-chip .filter-count-badge {
+    background:#fff;
+    border-radius:10px;
+    padding:0 6px;
+    margin-left:4px;
+    color: #50519e;
+}
+.manage-event .filter-bar .filter-divider {
+	width: 1px;
+	height: 20px;
+	background: var(--border);
+	flex-shrink: 0;
+}
+.manage-event .filter-bar .search-box {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: var(--surface-alt);
+	border: 1.5px solid var(--border);
+	border-radius: 8px;
+	padding: 5px 12px;
+	flex: 1;
+	min-width: 180px;
+	max-width: 260px;
+	transition: border-color .15s;
+}
+.manage-event .filter-bar .search-box:focus-within {
+	border-color: var(--primary);
+}
+.manage-event .filter-bar .search-box i {
+	font-size: 13px;
+	color: var(--text-muted);
+}
+.manage-event .filter-bar .search-box input {
+	border: none;
+	background: transparent;
+	outline: none;
+	font-family: var(--font);
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--navy);
+	width: 100%;
+}
+.manage-event .filter-bar .search-box input::placeholder {
+	color: var(--text-muted);
+}
+/* ============================================================
+   DATA CARD (table wrapper)
+   ============================================================ */
+.data-card .card-header.card-header-events .card-header-title {
+    color: var(--primary);
+}
+.data-card .card-header.card-header-events .card-header-title .fi {
+    color: var(--primary);
+}
+.card-header-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+/* ── Type tabs ── */
+.manage-event .data-card .type-tabs {
+	display: flex;
+	gap: 4px;
+}
+.manage-event .data-card .type-tab {
+	font-size: 12px;
+	font-weight: 600;
+	padding: 6px 16px;
+	border-radius: 8px;
+	border: 1.5px solid transparent;
+	cursor: pointer;
+	transition: all .15s;
+	color: var(--text-muted);
+	background: transparent;
+	font-family: var(--font);
+}
+.manage-event .data-card .type-tab:hover {
+	background: var(--surface-alt);
+	color: var(--navy);
+}
+.manage-event .data-card .type-tab.active {
+	background: var(--primary-soft);
+	color: var(--primary);
+	border-color: rgba(91, 91, 214, 0.2);
+}
+.manage-event .data-card .admission-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0392b;
+}
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.manage-event .data-card .bar-track {
+	height: 5px;
+	background: #ece9f5;
+	border-radius: 10px;
+	overflow: hidden;
+}
+.manage-event .data-card .bar-fill {
+	height: 100%;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #5b5bd6, #7c7ce8);
+	animation: barFill .8s ease-out both;
+    transition: width 0.6s ease;
+}
+  
+.manage-event .data-card .bar-fill-low {
+    background: linear-gradient(90deg, #e74c3c, #ff6b6b);
+}
+
+.manage-event .data-card .bar-fill-mid {
+    background: linear-gradient(90deg, #f39c12, #f1c40f);
+}
+
+.manage-event .data-card .bar-fill-high {
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+}
+@keyframes barFill {
+	from {
+		width: 0;
+	}
+}
+.manage-event .data-card .reg-bar {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 100px;
+}
+.manage-event .data-card .reg-label {
+	font-size: 12px;
+	font-weight: 700;
+	color: #1e1b3a;
+}
+.manage-event .data-card .reg-pct-muted {
+	font-size: 10px;
+	font-weight: 600;
+	color: #7a779a;
+}
+.manage-event .data-card .reg-pct-crimson {
+	font-size: 10px;
+	font-weight: 600;
+	color: #c0392b;
+}
+.manage-event .data-card .reg-pct-green {
+	font-size: 10px;
+	font-weight: 600;
+	color: #2e9e61;
+}
+.manage-event .data-card .empty-state {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c0392b;
+}
+.manage-event .data-card .empty-state a { 
+    color: #5b5bd6; 
+    font-weight: 700; 
+    text-decoration: underline !important;
+}
 
 
 </style>
@@ -1675,7 +1888,330 @@
                 </div>
                 <div class="row manage-event d-none">
                     <div class="col-md-12">
-                        sdfhdjkf
+                        <!-- Events Table -->
+                        <div class="sec-label">
+                            <div class="row">
+                                <div class="col-md-9"> 
+                                    All Events 
+                                </div>
+                                <div class="col-md-3 text-end">
+                                    <a href="javascript:void()" type="button" class="btn gen_btn create-event-btn">Create New Event</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="create-event-form rc-card mb-4">
+                            <div class="row">
+                                <div class="col-md-12 form-group mb-3">
+                                    <label class="form-label">Event Title <span class="req">*</span></label>
+                                    <input type="text" class="form-control" id="eTitle" placeholder="e.g. Research Methods Workshop">
+                                </div>
+                                <div class="col-md-12 form-group mb-3">
+                                    <label class="form-label">Summary <span class="req">*</span></label>
+                                    <textarea id="summary-input" name="summary" class="form-control" placeholder="Brief overview of what attendees can expect…" oninput="updateSummaryCount(this)" style="resize:none; min-height:50px;"></textarea>
+                                </div>
+                                <div class="col-md-12 form-group mb-3">
+                                    <label class="form-label">Description <span class="req">*</span></label>
+                                    <textarea
+                                        class="form-control description"
+                                        name="description"
+                                        hidden
+                                    ></textarea>
+                                    <div class="editor" style="height:100px;">
+                                        <p>Add a Description ...</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Start Date <span class="req">*</span></label>
+                                    <input id="evt-start-date" name="start_date_online" class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Start Time <span class="req">*</span></label>
+                                    <input id="evt-start-time" class="form-control" type="time" name="start_time_online" oninput="updateBreakdownDuration()"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">End Date <span class="req">*</span></label>
+                                    <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online" oninput="updateBreakdownDuration()"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">End Time <span class="req">*</span></label>
+                                    <input id="evt-end-time" class="form-control" type="time" name="end_time_online" oninput="updateBreakdownDuration()"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Participant Capacity</label>
+                                    <input type="number" class="form-control" name="capacity" placeholder="e.g. 200"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Session Format <span class="req">*</span></label>
+                                    <select name="session_format" class="form-control" id="sessionFormat">
+                                        <option value="">Select Format</option>
+                                        <option value="online">Online</option>
+                                        <option value="in_person">In-Person</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group mb-3 d-none" id="sessionLinkField">
+                                    <label class="form-label">Session Link</label>
+                                    <input type="number" class="form-control" name="capacity" placeholder="https://meet.example.com/your-event-link"/>
+                                </div>
+                                <div class="col-md-6 form-group mb-3 d-none" id="venueField">
+                                    <label class="form-label">Venue Name</label>
+                                    <input type="number" class="form-control" name="venue" placeholder="e.g. Grand Hyatt Convention Centre"/>
+                                </div>
+                                <div class="col-md-12 text-end">
+                                    <button type="button" class="btn gen_btn_cl me-2">Close</button>
+                                    <button type="submit" class="btn gen_btn">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Filter Bar -->
+                        <div class="filter-bar mb-4">
+                            <span class="filter-label">Filter:</span>
+                            <button class="filter-chip active filter_section" data-status="all">All <span class="filter-count-badge">3</span> </button>
+                            <button class="filter-chip active-green filter_section" data-status="publish">Active <span class="filter-count-badge">1</span> </button>
+                            <button class="filter-chip filter_section" data-status="draft">Draft </button>
+                            <button class="filter-chip filter_section" data-status="paid">Paid <span class="filter-count-badge filter_section">2</span></button>
+                            <button class="filter-chip filter_section" data-status="free">Free </button>
+                            <div class="filter-divider"></div>
+                            <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person </button>
+                            <button class="filter-chip filter_section" data-status="online"><i class="fi fi-rr-computer d-flex fi-2"></i>Online </button>
+                            <div class="filter-divider"></div>
+                            <div class="search-box ms-auto">
+                                <i class="fi fi-rr-search d-flex"></i>
+                                <input type="text" class="search_section" placeholder="Search events…"/>
+                            </div>
+                        </div>
+                        <div class="data-card">
+                            <div class="card-header card-header-events">
+                                <div class="card-header-title">
+                                    <i class="fi fi-rr-clock d-flex"></i>
+                                    Events List
+                                    <span class="gen-badge">3 events</span>
+                                </div>
+                                <div class="card-header-right">
+                                    <div class="type-tabs">
+                                        <button class="type-tab active filter_section" data-status="all">All</button>
+                                        <button class="type-tab filter_section" data-status="publish">Active</button>
+                                        <button class="type-tab filter_section" data-status="draft">Draft</button>
+                                    </div>
+                                    <a class="act-link ms-3" href="#">Export CSV →</a>
+                                </div>
+                            </div>
+                            <div id="manage_event_list">
+                                <div class="table-card">
+                                    <div class="table-responsive">
+                                        <table class="table mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Event Title</th>
+                                                    <th>Date / Time</th>
+                                                    <th>Host</th>
+                                                    <th>Admission</th>
+                                                    <th>Registered</th>
+                                                    <th class="text-center">Status</th>
+                                                    <th class="text-center">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><span class="sl-num">1</span></td>
+                                                    <td>
+                                                        <a href="javascript:void()" class="bold_text hov_clr d-block me-2">Lipsum generator: Lorem Ipsum - All the facts</a>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                Armenia
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-computer"></i>
+                                                                Online
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-star text-warning"></i>
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        07 May 2026
+                                                        <span class="light-text d-block">
+                                                            12:00 AM - 12:00 AM
+                                                        </span>
+                                                        <span class="gen-badge green mt-1">
+                                                            <span class="pulse-dot"></span> Live
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        Cafe User<br>
+                                                        <span class="gen-badge mt-1">Member</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="gen-badge orange mb-1">
+                                                            Free
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="reg-bar">
+                                                            <div class="reg-label">
+                                                                0 / 25
+                                                            </div>
+                                                            <span class="reg-pct-muted">
+                                                                No registrations yet
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span class="gen-badge green">Active</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <div class="d-inline-flex gap-1">
+                                                            <a href="javascript:void()" class="act-btn" title="View">
+                                                                <i class="fi fi-rr-eye"></i>
+                                                            </a>
+                                                            <a href="javascript:void()" class="act-btn" title="Edit">
+                                                                <i class="fi fi-rr-pencil"></i>
+                                                            </a>
+                                                            <button class="act-btn danger delete_event" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td><span class="sl-num">2</span></td>
+                                                    <td>
+                                                        <a href="javascript:void()" class="bold_text hov_clr d-block me-2">What is Lorem Ipsum?</a>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-computer"></i>
+                                                                Online
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pending"></i>
+                                                                Expired
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        06 Feb 2026
+                                                        <span class="light-text d-block">
+                                                            12:00 AM - 12:00 AM
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        Hello Cafe<br>
+                                                        <span class="gen-badge mt-1">Member</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="gen-badge green mb-1">
+                                                            Paid
+                                                        </span>
+                                                        <br>
+                                                        <span class="admission-price">
+                                                            Â£ 50
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="reg-bar">
+                                                            <div class="reg-label">
+                                                                0 / 15
+                                                            </div>
+                                                            <span class="reg-pct-muted">
+                                                                No registrations yet
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span class="gen-badge red">Expired</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <div class="d-inline-flex gap-1">
+                                                            <a href="javascript:void()" class="act-btn" title="View">
+                                                                <i class="fi fi-rr-eye"></i>
+                                                            </a>
+                                                            <a href="javascript:void()" class="act-btn" title="Edit">
+                                                                <i class="fi fi-rr-pencil"></i>
+                                                            </a>
+                                                            <button class="act-btn danger delete_event" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td><span class="sl-num">3</span></td>
+                                                    <td>
+                                                        <a href="javascript:void()" class="bold_text hov_clr d-block me-2">What is Lorem Ipsum?</a>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-computer"></i>
+                                                                Online
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pending"></i>
+                                                                Expired
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        06 Feb 2026
+                                                        <span class="light-text d-block">
+                                                            12:00 AM - 12:00 AM
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        Hello Cafe<br>
+                                                        <span class="gen-badge mt-1">Member</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="gen-badge green mb-1">
+                                                            Paid
+                                                        </span>
+                                                        <br>
+                                                        <span class="admission-price">
+                                                            Â£ 50
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="reg-bar">
+                                                            <div class="reg-label">
+                                                                0 / 15
+                                                            </div>
+                                                            <span class="reg-pct-muted">
+                                                                No registrations yet
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span class="gen-badge red">Expired</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <div class="d-inline-flex gap-1">
+                                                            <a href="javascript:void()" class="act-btn" title="View">
+                                                                <i class="fi fi-rr-eye"></i>
+                                                            </a>
+                                                            <a href="javascript:void()" class="act-btn" title="Edit">
+                                                                <i class="fi fi-rr-pencil"></i>
+                                                            </a>
+                                                            <button class="act-btn danger delete_event" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                {{-- <tr>
+                                                    <td colspan="8" class="text-center text-danger">No Event available</td>
+                                                </tr> --}}
+                                            </tbody>
+                                        </table>
+                                        <!-- Pagination -->
+                                        <div class="pagination-bar">
+                                            <span class="pagination-info">
+                                                    Showing
+                                                    <strong>1–3</strong>
+                                                    of
+                                                    <strong>3</strong> events
+                                            </span>
+                                            <div class="pagination-controls">
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1940,7 +2476,6 @@
             });
 
         } 
-        
         // IF MANAGE EVENT IS ALREADY OPEN
         else {
 
@@ -1954,7 +2489,33 @@
             switchTab('feed');
 
         }
+    });
 
+    /* ── CREATE EVENT FORM ── */
+    $(".create-event-form").hide();
+    $(".create-event-btn").click(function(){
+        $(".create-event-form").slideToggle(200);
+    });
+
+    /* ── SESSION FORMAT ── */
+    const sessionFormat = document.getElementById('sessionFormat');
+    const sessionLinkField = document.getElementById('sessionLinkField');
+    const venueField = document.getElementById('venueField');
+
+    sessionFormat.addEventListener('change', function () {
+
+        // Hide both first
+        sessionLinkField.classList.add('d-none');
+        venueField.classList.add('d-none');
+
+        // Show based on selection
+        if (this.value === 'online') {
+            sessionLinkField.classList.remove('d-none');
+        }
+
+        if (this.value === 'in_person') {
+            venueField.classList.remove('d-none');
+        }
     });
 </script>
 @endpush
