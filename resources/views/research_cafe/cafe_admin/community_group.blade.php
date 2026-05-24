@@ -427,6 +427,7 @@
 	display: flex;
 	gap: 8px;
 	margin-top: 8px;
+    position: relative;
 }
 .post .comment-thread .comment-input-row .comment-input-av {
 	width: 28px;
@@ -443,6 +444,13 @@
 .post .comment-thread .comment-input-row .form-control {
 	border-radius: 20px;
     background: var(--surface);
+}
+.post .comment-thread .comment-input-row .btn-outline {
+	position: absolute;
+    right: 0;
+    border-radius: 20px;
+    padding: 4px 16px;
+    margin: 4px;
 }
 .post .post-actions {
 	padding: 10px 18px;
@@ -561,6 +569,14 @@
 }
 .post.event .event-body .event-info .icon-text {
     align-items: center;
+}
+.post.event .event-body .event-info .suitable {
+    font-size: 13px;
+    font-weight: 500;
+}
+.post.event .event-body .event-info .suitable span {
+    color: #8886aa;
+    margin-right: 4px;
 }
 .post.event .post-actions .event-attendees {
 	display: flex;
@@ -1274,6 +1290,7 @@
                                         <div class="comment-input-row">
                                             <div class="comment-input-av">SR</div>
                                             <input class="form-control" placeholder="Write a comment…"/>
+                                            <button class="btn btn-outline">Post</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1386,6 +1403,7 @@
                                         <div class="comment-input-row">
                                             <div class="comment-input-av">SR</div>
                                             <input class="form-control" placeholder="Write a comment…"/>
+                                            <button class="btn btn-outline">Post</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1444,6 +1462,7 @@
                                         <div class="comment-input-row">
                                             <div class="comment-input-av">SR</div>
                                             <input class="form-control" placeholder="Write a comment…"/>
+                                            <button class="btn btn-outline">Post</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1529,15 +1548,16 @@
                                             </span>
                                         </div>
                                         <div class="post-text">An interactive session exploring when and how to choose research methods. Ideal for postgraduate students designing their dissertations. Q&A session included — come with your questions!</div>
-                                        <div class="d-flex mt-3">
-                                            <span class="gen-badge me-1">
+                                        <div class="suitable mt-3">
+                                            <span>Suitable for:</span> PhD Students, Master's Students
+                                            {{-- <span class="gen-badge me-1">
                                                 <i class="fi fi-rr-flask"></i>
                                                 PhD Students
                                             </span>
                                             <span class="gen-badge">
                                                 <i class="fi fi-rr-book-open-cover"></i>
                                                 Master's Students
-                                            </span>
+                                            </span> --}}
                                         </div>
                                     </div>
                                 </div>
