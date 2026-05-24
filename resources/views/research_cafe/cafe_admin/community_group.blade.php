@@ -427,6 +427,7 @@
 	display: flex;
 	gap: 8px;
 	margin-top: 8px;
+    position: relative;
 }
 .post .comment-thread .comment-input-row .comment-input-av {
 	width: 28px;
@@ -443,6 +444,13 @@
 .post .comment-thread .comment-input-row .form-control {
 	border-radius: 20px;
     background: var(--surface);
+}
+.post .comment-thread .comment-input-row .btn-outline {
+	position: absolute;
+    right: 0;
+    border-radius: 20px;
+    padding: 4px 16px;
+    margin: 4px;
 }
 .post .post-actions {
 	padding: 10px 18px;
@@ -562,6 +570,14 @@
 .post.event .event-body .event-info .icon-text {
     align-items: center;
 }
+.post.event .event-body .event-info .suitable {
+    font-size: 13px;
+    font-weight: 500;
+}
+.post.event .event-body .event-info .suitable span {
+    color: #8886aa;
+    margin-right: 4px;
+}
 .post.event .post-actions .event-attendees {
 	display: flex;
 	align-items: center;
@@ -629,6 +645,12 @@
 	outline: none;
 	width: 220px;
 	color: var(--text);
+}
+.member-list .flex-item {
+    align-items: start;
+}
+.member-list .flex-item .left {
+    margin-top: 4px;
 }
 /* About Tab */
 .about-description {
@@ -793,6 +815,47 @@
 /* ════════════════════════════════════════════
    MANAGE EVENT
 ════════════════════════════════════════════ */
+/* ── Select 2 ── */
+.select2-container--bootstrap-5 .select2-selection {
+    padding: .375rem .75rem;
+    min-height: calc(1.1em + .75rem + 2px);
+}
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-search .select2-search__field {
+    font-size: .8rem;
+    line-height: 16px;
+    padding: 0;
+}
+.select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+    border-color: #afaad6 !important;
+    box-shadow: none;
+}
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+    height: 0.5rem;
+}
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+    padding: .25em .5em;
+    font-size: .8rem;
+}
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+    width: .5rem;
+    height: .5rem;
+    margin-right: .35rem;
+    margin-top: .025rem;
+}
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+    padding: .3rem .75rem;
+    font-weight: 300;
+    line-height: 1.25;
+    font-size: .85rem;
+}
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected {
+    color: inherit;
+    background-color: #e5e4f2;
+}
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+    color: inherit;
+    background-color: #e5e4f2;
+}
 /* ── Filter Bar ── */
 .manage-event .filter-bar {
 	background: var(--surface);
@@ -1014,8 +1077,8 @@
             <div class="col-md-9">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ url('my-community') }}">Communities</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('admin/manage-community') }}">Manage Communities</a></li>
                         <li class="breadcrumb-item active" aria-current="page">United Kingdom</li>
                     </ul>
                 </nav>
@@ -1047,7 +1110,9 @@
                                         <i class="fi fi-rr-globe fi-sm"></i>
                                         Country
                                     </span>
-                                    <span class="gen-badge green ms-1">✓ Verified</span>
+                                    <span class="gen-badge green ms-1">Active</span>
+                                    {{-- <span class="gen-badge orange ms-1">Draft</span>
+                                    <span class="gen-badge red ms-1">Suspend</span> --}}
                                 </div>
                                 <div class="hero-stats">
                                     <div class="stat-card">
@@ -1225,6 +1290,7 @@
                                         <div class="comment-input-row">
                                             <div class="comment-input-av">SR</div>
                                             <input class="form-control" placeholder="Write a comment…"/>
+                                            <button class="btn btn-outline">Post</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1337,6 +1403,7 @@
                                         <div class="comment-input-row">
                                             <div class="comment-input-av">SR</div>
                                             <input class="form-control" placeholder="Write a comment…"/>
+                                            <button class="btn btn-outline">Post</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1395,6 +1462,7 @@
                                         <div class="comment-input-row">
                                             <div class="comment-input-av">SR</div>
                                             <input class="form-control" placeholder="Write a comment…"/>
+                                            <button class="btn btn-outline">Post</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1480,15 +1548,16 @@
                                             </span>
                                         </div>
                                         <div class="post-text">An interactive session exploring when and how to choose research methods. Ideal for postgraduate students designing their dissertations. Q&A session included — come with your questions!</div>
-                                        <div class="d-flex mt-3">
-                                            <span class="gen-badge me-1">
+                                        <div class="suitable mt-3">
+                                            <span>Suitable for:</span> PhD Students, Master's Students
+                                            {{-- <span class="gen-badge me-1">
                                                 <i class="fi fi-rr-flask"></i>
                                                 PhD Students
                                             </span>
                                             <span class="gen-badge">
                                                 <i class="fi fi-rr-book-open-cover"></i>
                                                 Master's Students
-                                            </span>
+                                            </span> --}}
                                         </div>
                                     </div>
                                 </div>
@@ -1650,7 +1719,7 @@
                                     </div>
                                     <span class="card-title-rc">Members</span>
                                 </div>
-                                <div class="row mt-3">
+                                <div class="row mt-3 member-list">
                                     <div class="col-md-6 mb-3">
                                         <div class="flex-item">
                                             <div class="left">
@@ -1659,6 +1728,18 @@
                                             <div class="right">
                                                 <div class="bold-line-sm">Tom Nguyen</div>
                                                 <div class="light-text mt-0">MSc Data Science</div>
+                                                <div class="icon-text mt-0">
+                                                    <span class="item">
+                                                        {{-- <i class="fi fi-rr-calendar" title="Joined Date"></i> --}}
+                                                        Joined: 
+                                                        13 Dec 2025
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="action_btn" data-tooltip="Delete">
+                                                <a href="javascript:void()">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -1670,6 +1751,17 @@
                                             <div class="right">
                                                 <div class="bold-line-sm">Alex Murphy</div>
                                                 <div class="light-text mt-0">BSc Psychology</div>
+                                                <div class="icon-text mt-0">
+                                                    <span class="item">
+                                                        Joined: 
+                                                        13 Dec 2025
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="action_btn" data-tooltip="Delete">
+                                                <a href="javascript:void()">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -1681,6 +1773,17 @@
                                             <div class="right">
                                                 <div class="bold-line-sm">Daniel Wright</div>
                                                 <div class="light-text mt-0">PhD Economics</div>
+                                                <div class="icon-text mt-0">
+                                                    <span class="item">
+                                                        Joined: 
+                                                        13 Dec 2025
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="action_btn" data-tooltip="Delete">
+                                                <a href="javascript:void()">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -1692,6 +1795,17 @@
                                             <div class="right">
                                                 <div class="bold-line-sm">Kezia Lim</div>
                                                 <div class="light-text mt-0">MSc Neuroscience</div>
+                                                <div class="icon-text mt-0">
+                                                    <span class="item">
+                                                        Joined: 
+                                                        13 Dec 2025
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="action_btn" data-tooltip="Delete">
+                                                <a href="javascript:void()">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -1956,6 +2070,47 @@
                                     <label class="form-label">Venue Name</label>
                                     <input type="number" class="form-control" name="venue" placeholder="e.g. Grand Hyatt Convention Centre"/>
                                 </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Registration Deadline</label>
+                                    <input type="date" name="registration_deadline_online" class="form-control reg_deadline"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Deadline Time</label>
+                                    <input type="time" name="registration_deadline_time_online" class="form-control"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Audience</label>
+                                    <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
+                                        <option value="1">Student</option>
+                                        <option value="2">PhD Applicant</option>
+                                        <option value="3">PhD Candidate</option>
+                                        <option value="4">Post Doctoral Researcher</option>
+                                        <option value="5">Academic Faculty</option>
+                                        <option value="6">Research Professional</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 form-group mb-3">
+                                    <label class="form-label">Admission Type <span class="req">*</span></label>
+                                    <select name="admission_type" class="form-control" id="admissionType">
+                                        <option value="">Select Type</option>
+                                        <option value="free">Free</option>
+                                        <option value="paid">Paid</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 form-group mb-3 d-none" id="ticketPrice">
+                                    <label class="form-label">Ticket Price <span class="req">*</span></label>
+                                    <input type="number" name="admission_amount" class="form-control" placeholder="0.00" min="0" step="0.01"/>
+                                </div>
+                                <div class="col-md-3 form-group mb-3 d-none" id="admissionCurrency">
+                                    <label class="form-label">Currency <span class="req">*</span></label>
+                                    <select name="admission_currency" class="form-control">
+                                        <option selected disabled>Select currency</option>
+                                        <option value="$">$</option>
+                                        <option value="£">£</option>
+                                        <option value="€">€</option>
+                                        <option value="৳">৳</option>
+                                    </select>
+                                </div>
                                 <div class="col-md-12 text-end">
                                     <button type="button" class="btn gen_btn_cl me-2">Close</button>
                                     <button type="submit" class="btn gen_btn">Save</button>
@@ -2004,7 +2159,6 @@
                                                     <th>#</th>
                                                     <th>Event Title</th>
                                                     <th>Date / Time</th>
-                                                    <th>Host</th>
                                                     <th>Admission</th>
                                                     <th>Registered</th>
                                                     <th class="text-center">Status</th>
@@ -2025,9 +2179,6 @@
                                                                 <i class="fi fi-rr-computer"></i>
                                                                 Online
                                                             </span>
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-star text-warning"></i>
-                                                            </span>
                                                         </div>
                                                     </td>
                                                     <td>
@@ -2038,10 +2189,6 @@
                                                         <span class="gen-badge green mt-1">
                                                             <span class="pulse-dot"></span> Live
                                                         </span>
-                                                    </td>
-                                                    <td>
-                                                        Cafe User<br>
-                                                        <span class="gen-badge mt-1">Member</span>
                                                     </td>
                                                     <td>
                                                         <span class="gen-badge orange mb-1">
@@ -2093,10 +2240,6 @@
                                                         <span class="light-text d-block">
                                                             12:00 AM - 12:00 AM
                                                         </span>
-                                                    </td>
-                                                    <td>
-                                                        Hello Cafe<br>
-                                                        <span class="gen-badge mt-1">Member</span>
                                                     </td>
                                                     <td>
                                                         <span class="gen-badge green mb-1">
@@ -2152,10 +2295,6 @@
                                                         <span class="light-text d-block">
                                                             12:00 AM - 12:00 AM
                                                         </span>
-                                                    </td>
-                                                    <td>
-                                                        Hello Cafe<br>
-                                                        <span class="gen-badge mt-1">Member</span>
                                                     </td>
                                                     <td>
                                                         <span class="gen-badge green mb-1">
@@ -2516,6 +2655,30 @@
         if (this.value === 'in_person') {
             venueField.classList.remove('d-none');
         }
+    });
+
+    /* ── SELECT 2 ── */
+    $('.select2-multiple').select2({
+        theme: 'bootstrap-5',
+        placeholder: "Select Audiance",
+        allowClear: true
+    })
+
+    /* ── ADMISSION TYPE ── */
+    const admissionType = document.getElementById('admissionType');
+    const ticketPrice = document.getElementById('ticketPrice');
+    const admissionCurrency = document.getElementById('admissionCurrency');
+
+    admissionType.addEventListener('change', function () {
+
+        if (this.value === 'paid') {
+            ticketPrice.classList.remove('d-none');
+            admissionCurrency.classList.remove('d-none');
+        } else {
+            ticketPrice.classList.add('d-none');
+            admissionCurrency.classList.add('d-none');
+        }
+
     });
 </script>
 @endpush
