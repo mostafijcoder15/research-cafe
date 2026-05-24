@@ -18,6 +18,7 @@ use App\Models\EventSkill;
 use App\Models\EventSpeaker;
 use App\Models\EventMembership;
 use App\Models\Company;
+use App\Models\Community;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -1088,10 +1089,24 @@ class ResearchCafeAdminController extends Controller
     }
 
     public function researchManageCommunityAdmin(){
-        return view('research_cafe.cafe_admin.manage_community');
+
+        $counts = Community::query()
+            ->selectRaw("
+                COUNT(*) as allCount,
+                SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) as activeCount,
+                SUM(CASE WHEN status = 'draft' THEN 1 ELSE 0 END) as draftCount
+            ")
+            ->first();
+        $data =[
+                'activeCount'=> $counts->activeCount,
+                'draftCount'=> $counts->draftCount,
+                'allCount'=> $counts->allCount,
+            ];
+        return view('research_cafe.cafe_admin.manage_community', $data);
     }
 
     public function researchCommunityCreateAdmin(){
+
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [
             'countries'=> $countries,
@@ -1099,11 +1114,25 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.community_create', $data);
     }
 
+    public function researchCommunityEditAdmin($id){
+
+        $community = Community::findOrFail($id);
+
+        //$selectedAudiences = $community->audiences->pluck('id')->toArray();
+
+        $countries = Country::where('status',1)->orderBy('name','ASC')->get();
+        $data = [
+            'community'=> $community,
+            'countries'=> $countries,
+        ];
+        return view('research_cafe.cafe_admin.community_edit', $data);
+    }
+
 
     public function researchCommunityGroup(){
         return view('research_cafe.cafe_admin.community_group');
     }
- 
+
 
     // public function cafeAdminLogout(Request $request)
     // {

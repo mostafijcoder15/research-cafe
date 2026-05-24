@@ -8,6 +8,7 @@ use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
 use App\Models\Event;
 use App\Models\EventMembership;
+use App\Models\Community;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -80,13 +81,13 @@ class SubContentController extends Controller
 
         }elseif($name=="manage_event_list"){
 
-            $adminUser = Auth::guard('admin')->user(); 
+            $adminUser = Auth::guard('admin')->user();
 
             $timezone = local_tz($adminUser); // user timezone
-            $now = Carbon::now($timezone); 
+            $now = Carbon::now($timezone);
 
             $events =Event::withCount('event_reg_members')
-            ->with([ 
+            ->with([
                 'hostMember:id,first_name,last_name',
                 'hostCompany:id,name',
             ])
@@ -96,27 +97,27 @@ class SubContentController extends Controller
             ->when($req->filled('search_value'), function ($q) use ($req) {
                 $q->where('title', 'like', '%' . $req->search_value . '%');
             })
-            
+
             ->when($req->filter_status === 'publish', function ($q) {
                 $q->where('action_type', Event::ACTION_PUBLISH);
             })
-            
+
             ->when($req->filter_status === 'draft', function ($q) {
                 $q->where('action_type', Event::ACTION_DRAFT);
             })
-            
+
             ->when($req->filter_status === 'paid', function ($q) {
                 $q->where('admission_type', Event::ADMISSION_PAID);
             })
-            
+
             ->when($req->filter_status === 'free', function ($q) {
                 $q->where('admission_type', Event::ADMISSION_FREE);
             })
-            
+
             ->when($req->filter_status === 'in_person', function ($q) {
                 $q->where('session_format', Event::FORMAT_IN_PERSON);
             })
-            
+
             ->when($req->filter_status === 'online', function ($q) {
                 $q->where('session_format', Event::FORMAT_ONLINE);
             })
@@ -139,7 +140,7 @@ class SubContentController extends Controller
                 $event->is_live = $now->between($start, $end);
 
                 return $event;
-            }); 
+            });
 
 
             $page_sl = new PageSL($events);
@@ -149,7 +150,7 @@ class SubContentController extends Controller
                 'page_sl' => $page_sl,
                 'adminUser' => $adminUser,
             ];
-        }elseif($name=="event_member_list"){ 
+        }elseif($name=="event_member_list"){
 
             $data['eventMemberList'] = EventMembership::with('member')
                 ->where('event_id', $req->event_id)
@@ -186,10 +187,10 @@ class SubContentController extends Controller
                 'requirements',
                 'sessions',
                 'speakers',
-            ])->findOrFail($req->event_id); 
- 
+            ])->findOrFail($req->event_id);
 
-            $completion = [ 
+
+            $completion = [
                 'title_summary'      => !empty($editEvent->title) && !empty($editEvent->summary),
                 'description'        => !empty($editEvent->description),
                 'date_time'          => !empty($editEvent->start_date) && !empty($editEvent->end_date),
@@ -199,22 +200,22 @@ class SubContentController extends Controller
                 'learning_outcomes'  => $editEvent->learnings()->count() > 0,
                 'speakers'           => $editEvent->speakers()->count() > 0,
                 'banner'             => !empty($editEvent->banner),
-                'session_breakdown'  => $editEvent->sessions()->count() > 0,  
-                'event_tags'               => $editEvent->tags()->count() > 0, 
-            ]; 
+                'session_breakdown'  => $editEvent->sessions()->count() > 0,
+                'event_tags'               => $editEvent->tags()->count() > 0,
+            ];
 
             // count completed
             $total = count($completion);
             $completed = collect($completion)->filter()->count();
-            $percentage = round(($completed / $total) * 100);  
-        
+            $percentage = round(($completed / $total) * 100);
+
 
             $data = [
-                'editEvent' => $editEvent,  
+                'editEvent' => $editEvent,
                 'total'    => $total,
                 'completed' => $completed,
-                'percentage'=> $percentage, 
-                'completion'=> $completion, 
+                'percentage'=> $percentage,
+                'completion'=> $completion,
             ];
         }elseif($name=="workshop_content_review_publish_section"){
 
@@ -230,10 +231,10 @@ class SubContentController extends Controller
                 'requirements',
                 'sessions',
                 'speakers',
-            ])->findOrFail($req->event_id); 
- 
+            ])->findOrFail($req->event_id);
 
-            $completion = [ 
+
+            $completion = [
                 'title_summary'      => !empty($editEvent->title) && !empty($editEvent->summary),
                 'description'        => !empty($editEvent->description),
                 'date_time'          => !empty($editEvent->start_date) && !empty($editEvent->end_date),
@@ -243,32 +244,32 @@ class SubContentController extends Controller
                 'learning_outcomes'  => $editEvent->learnings()->count() > 0,
                 'speakers'           => $editEvent->speakers()->count() > 0,
                 'banner'             => !empty($editEvent->banner),
-                'session_breakdown'  => $editEvent->sessions()->count() > 0,  
-                'event_tags'               => $editEvent->tags()->count() > 0, 
-            ]; 
+                'session_breakdown'  => $editEvent->sessions()->count() > 0,
+                'event_tags'               => $editEvent->tags()->count() > 0,
+            ];
 
             // count completed
             $total = count($completion);
             $completed = collect($completion)->filter()->count();
-            $percentage = round(($completed / $total) * 100);  
-        
+            $percentage = round(($completed / $total) * 100);
+
 
             $data = [
-                'editEvent' => $editEvent,  
+                'editEvent' => $editEvent,
                 'total'    => $total,
                 'completed' => $completed,
-                'percentage'=> $percentage, 
-                'completion'=> $completion, 
+                'percentage'=> $percentage,
+                'completion'=> $completion,
             ];
-        }elseif($name=="manage_workshop_list"){ 
+        }elseif($name=="manage_workshop_list"){
 
-            $adminUser = Auth::guard('admin')->user(); 
+            $adminUser = Auth::guard('admin')->user();
 
             $timezone = local_tz($adminUser); // user timezone
-            $now = Carbon::now($timezone); 
+            $now = Carbon::now($timezone);
 
             $events = Event::withCount('event_reg_members')
-            ->with([ 
+            ->with([
                 'hostMember:id,first_name,last_name',
                 'hostCompany:id,name',
             ])
@@ -278,27 +279,27 @@ class SubContentController extends Controller
             ->when($req->filled('search_value'), function ($q) use ($req) {
                 $q->where('title', 'like', '%' . $req->search_value . '%');
             })
-            
+
             ->when($req->filter_status === 'publish', function ($q) {
                 $q->where('action_type', Event::ACTION_PUBLISH);
             })
-            
+
             ->when($req->filter_status === 'draft', function ($q) {
                 $q->where('action_type', Event::ACTION_DRAFT);
             })
-            
+
             ->when($req->filter_status === 'paid', function ($q) {
                 $q->where('admission_type', Event::ADMISSION_PAID);
             })
-            
+
             ->when($req->filter_status === 'free', function ($q) {
                 $q->where('admission_type', Event::ADMISSION_FREE);
             })
-            
+
             ->when($req->filter_status === 'in_person', function ($q) {
                 $q->where('session_format', Event::FORMAT_IN_PERSON);
             })
-            
+
             ->when($req->filter_status === 'online', function ($q) {
                 $q->where('session_format', Event::FORMAT_ONLINE);
             })
@@ -321,7 +322,7 @@ class SubContentController extends Controller
                 $event->is_live = $now->between($start, $end);
 
                 return $event;
-            }); 
+            });
 
 
             $page_sl = new PageSL($events);
@@ -332,7 +333,7 @@ class SubContentController extends Controller
                 'adminUser' => $adminUser,
             ];
 
-        }elseif($name=="workshop_member_list"){ 
+        }elseif($name=="workshop_member_list"){
 
             $data['workshopMemberList'] = EventMembership::with('member')
                 ->where('event_id', $req->event_id)
@@ -355,15 +356,15 @@ class SubContentController extends Controller
                 })
                 ->paginate(20);
 
-        }elseif($name=="manage_course_list"){ 
+        }elseif($name=="manage_course_list"){
 
-            $adminUser = Auth::guard('admin')->user(); 
+            $adminUser = Auth::guard('admin')->user();
 
             $timezone = local_tz($adminUser); // user timezone
-            $now = Carbon::now($timezone); 
+            $now = Carbon::now($timezone);
 
             $events = Event::withCount('event_reg_members')
-            ->with([ 
+            ->with([
                 'hostMember:id,first_name,last_name',
                 'hostCompany:id,name',
             ])
@@ -373,27 +374,27 @@ class SubContentController extends Controller
             ->when($req->filled('search_value'), function ($q) use ($req) {
                 $q->where('title', 'like', '%' . $req->search_value . '%');
             })
-            
+
             ->when($req->filter_status === 'publish', function ($q) {
                 $q->where('action_type', Event::ACTION_PUBLISH);
             })
-            
+
             ->when($req->filter_status === 'draft', function ($q) {
                 $q->where('action_type', Event::ACTION_DRAFT);
             })
-            
+
             ->when($req->filter_status === 'paid', function ($q) {
                 $q->where('admission_type', Event::ADMISSION_PAID);
             })
-            
+
             ->when($req->filter_status === 'free', function ($q) {
                 $q->where('admission_type', Event::ADMISSION_FREE);
             })
-            
+
             ->when($req->filter_status === 'in_person', function ($q) {
                 $q->where('session_format', Event::FORMAT_IN_PERSON);
             })
-            
+
             ->when($req->filter_status === 'online', function ($q) {
                 $q->where('session_format', Event::FORMAT_ONLINE);
             })
@@ -416,7 +417,7 @@ class SubContentController extends Controller
                 $event->is_live = $now->between($start, $end);
 
                 return $event;
-            }); 
+            });
 
 
             $page_sl = new PageSL($events);
@@ -427,7 +428,7 @@ class SubContentController extends Controller
                 'adminUser' => $adminUser,
             ];
 
-        }elseif($name=="course_member_list"){ 
+        }elseif($name=="course_member_list"){
 
             $data['courseMemberList'] = EventMembership::with('member')
                 ->where('event_id', $req->event_id)
@@ -464,10 +465,10 @@ class SubContentController extends Controller
                 'requirements',
                 'sessions',
                 'speakers',
-            ])->findOrFail($req->event_id); 
- 
+            ])->findOrFail($req->event_id);
 
-            $completion = [ 
+
+            $completion = [
                 'title_summary'      => !empty($editCourse->title) && !empty($editCourse->summary),
                 'description'        => !empty($editCourse->description),
                 'date_time'          => !empty($editCourse->start_date) && !empty($editCourse->end_date),
@@ -477,22 +478,63 @@ class SubContentController extends Controller
                 'learning_outcomes'  => $editCourse->learnings()->count() > 0,
                 'speakers'           => $editCourse->speakers()->count() > 0,
                 'banner'             => !empty($editCourse->banner),
-                'session_breakdown'  => $editCourse->sessions()->count() > 0,  
-                'event_tags'         => $editCourse->tags()->count() > 0, 
-            ]; 
+                'session_breakdown'  => $editCourse->sessions()->count() > 0,
+                'event_tags'         => $editCourse->tags()->count() > 0,
+            ];
 
             // count completed
             $total = count($completion);
             $completed = collect($completion)->filter()->count();
-            $percentage = round(($completed / $total) * 100);  
-        
+            $percentage = round(($completed / $total) * 100);
+
 
             $data = [
-                'editCourse'=> $editCourse,  
+                'editCourse'=> $editCourse,
                 'total'     => $total,
                 'completed' => $completed,
-                'percentage'=> $percentage, 
-                'completion'=> $completion, 
+                'percentage'=> $percentage,
+                'completion'=> $completion,
+            ];
+        }elseif($name=="manage_community_list"){
+
+            $adminUser = Auth::guard('admin')->user();
+
+            $communities = Community::with([
+                'advisor:id,first_name,last_name',
+                'secretary:id,first_name,last_name',
+                'ambassador:id,first_name,last_name',
+                'country:id,name,iso_3166_2',
+            ])
+
+            ->when($req->filled('search_value'), function ($q) use ($req) {
+                $q->where('community_name', 'like', '%' . $req->search_value . '%');
+            })
+
+            ->when($req->filter_status === 'published', function ($q) {
+                $q->where('status', 'published');
+            })
+
+            ->when($req->filter_status === 'draft', function ($q) {
+                $q->where('status', 'draft');
+            })
+
+            ->when($req->filter_status === 'country', function ($q) {
+                $q->where('community_type', 'country');
+            })
+            ->when($req->filter_status === 'campus', function ($q) {
+                $q->where('community_type', 'campus');
+            })
+
+            ->orderByDesc('created_at')
+            ->paginate(50);
+
+
+            $page_sl = new PageSL($communities);
+
+            $data = [
+                'communities'  => $communities,
+                'page_sl'      => $page_sl,
+                'adminUser'    => $adminUser,
             ];
         }
 

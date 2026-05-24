@@ -639,9 +639,11 @@
     .twitter-typeahead {
         width: 100%;
     }
+
     .tt-hint {
         color: #999;
     }
+
     .tt-menu {
         width: 100%;
         margin-top: 0.125rem;
@@ -657,6 +659,7 @@
     .typeahead-scrollable .tt-menu {
         max-height: 250px;
     }
+
     .tt-suggestion {
         color: #333;
         padding: 0.5rem 1rem;
@@ -672,6 +675,7 @@
         color: #333;
         background-color: #f5f5f5;
     }
+
     .tt-heading {
         padding: 0.5rem 1rem;
         display: block;
@@ -682,10 +686,15 @@
     .tt-dataset-group:first-child .tt-heading:first-child {
         margin-top: 0;
     }
+
     .typeahead-template .empty-message {
         padding: 0.5rem 1rem;
         text-align: center;
     }
+
+    /* //New */
+
+
 
 </style>
 @endpush
@@ -784,6 +793,7 @@
                             <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_community'])}}"  class="community_form">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                                 <input type="hidden" name="community_type" value="country">
+                                <input type="hidden" id="btn_action_type" name="action_type" value="draft" />
                                 <div class="row g-4 align-items-start">
                                     <!-- MAIN COLUMN -->
                                     <div class="col-lg-8">
@@ -978,8 +988,8 @@
                                                                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
                                                             {{-- <input type="text" class="form-control" id="searchInput" placeholder="Search by name or institution..." autocomplete="off" /> --}}
-                                                            <input type="text" class="form-control" id="typeahead" placeholder="Search by name or institution..." autocomplete="off" />
-                                                            <input type="hidden" name="member_id" id="member_id" value="">
+                                                            <input type="text" class="form-control" id="typeaheadAdvisor" placeholder="Search by name or institution..." autocomplete="off" />
+                                                            <input type="hidden" name="advisor_id" id="advisor_id" value="">
                                                         </div>
                                                         <!-- Dropdown -->
                                                         {{-- <div class="dropdown" id="dropdown">
@@ -1030,10 +1040,12 @@
                                                                 <circle cx="11" cy="11" r="8"/>
                                                                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
-                                                            <input type="text" class="form-control" id="secSearchInput" placeholder="Search by name or institution..." autocomplete="off" />
+                                                            {{-- <input type="text" class="form-control" id="secSearchInput" placeholder="Search by name or institution..." autocomplete="off" /> --}}
+                                                            <input type="text" class="form-control" id="typeaheadSecretary" placeholder="Search by name or institution..." autocomplete="off" />
+                                                            <input type="hidden" name="secretary_id" id="secretary_id" value="">
                                                         </div>
                                                         <!-- Dropdown -->
-                                                        <div class="dropdown" id="secDropdown">
+                                                        {{-- <div class="dropdown" id="secDropdown">
                                                             <div class="no-results" id="secNoResults">No results found</div>
                                                             <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
                                                                 <div class="avatar">RM</div>
@@ -1063,7 +1075,7 @@
                                                                     <div class="d-meta">Postdoctoral Researcher · Imperial College London</div>
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                     <!-- Selected section -->
                                                     <div id="secSelectedArea">
@@ -1108,11 +1120,12 @@
                                         </div>
                                         <!-- Submit -->
                                         <div class="d-flex justify-content-end gap-2 mt-1">
-                                            <button class="btn-rc btn-outline">
+
+                                            <button class="btn-rc btn-outline" type="submit" data-action="draft">
                                                 <i class="fi fi-rr-disk"></i>
                                                 Save as Draft
                                             </button>
-                                            <button class="btn gen_btn publish-btn-locked" id="publishBtn" onclick="handlePublish()">
+                                            <button class="btn gen_btn publish-btn-locked" id="publishBtn" type="submit" data-action="published">
                                                 <i class="fi fi-rr-rocket me-1"></i> Publish Community
                                             </button>
                                         </div>
@@ -1245,6 +1258,7 @@
                             <form method="POST" action="{{route('admin.ajax-post', ['name'=>'store_community'])}}"  class="community_form2">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                                 <input type="hidden" name="community_type" value="campus">
+                                <input type="hidden" id="btn_action_type2" name="action_type" value="draft"/>
                                 <div class="row g-4 align-items-start">
                                     <!-- MAIN COLUMN -->
                                     <div class="col-lg-8">
@@ -1413,9 +1427,11 @@
                                                             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
-                                                            <input type="text" class="form-control" id="searchInput2" placeholder="Search by name or institution..." autocomplete="off"/>
+                                                            {{-- <input type="text" class="form-control" id="searchInput2" placeholder="Search by name or institution..." autocomplete="off"/> --}}
+                                                            <input type="text" class="form-control" id="typeaheadAdvisor2" placeholder="Search by name or institution..." autocomplete="off"/>
+                                                            <input type="hidden" name="advisor_id" id="advisor_id2" value="">
                                                         </div>
-                                                        <div class="dropdown" id="dropdown2">
+                                                        {{-- <div class="dropdown" id="dropdown2">
                                                             <div class="no-results" id="noResults2">No results found</div>
                                                             <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
                                                                 <div class="avatar">RM</div>
@@ -1433,7 +1449,7 @@
                                                                 <div class="avatar">EC</div>
                                                                 <div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                     <div id="selectedArea2">
                                                         <span class="empty-msg" id="emptyMsg2">No one selected yet</span>
@@ -1449,9 +1465,11 @@
                                                             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
-                                                            <input type="text" class="form-control" id="secSearchInput2" placeholder="Search by name or institution..." autocomplete="off"/>
+                                                            {{-- <input type="text" class="form-control" id="secSearchInput2" placeholder="Search by name or institution..." autocomplete="off"/> --}}
+                                                            <input type="text" class="form-control" id="typeaheadSecretary2" placeholder="Search by name or institution..." autocomplete="off" />
+                                                            <input type="hidden" name="secretary_id" id="secretary_id2" value="">
                                                         </div>
-                                                        <div class="dropdown" id="secDropdown2">
+                                                        {{-- <div class="dropdown" id="secDropdown2">
                                                             <div class="no-results" id="secNoResults2">No results found</div>
                                                             <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
                                                                 <div class="avatar">RM</div>
@@ -1469,7 +1487,7 @@
                                                                 <div class="avatar">EC</div>
                                                                 <div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                     <div id="secSelectedArea2">
                                                         <span class="empty-msg" id="secEmptyMsg2">No one selected yet</span>
@@ -1485,9 +1503,11 @@
                                                             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
-                                                            <input type="text" class="form-control" id="ambSearchInput2" placeholder="Search by name or institution..." autocomplete="off"/>
+                                                            {{-- <input type="text" class="form-control" id="ambSearchInput2" placeholder="Search by name or institution..." autocomplete="off"/> --}}
+                                                            <input type="text" class="form-control" id="typeaheadAmbassador" placeholder="Search by name or institution..." autocomplete="off" />
+                                                            <input type="hidden" name="ambassador_id" id="ambassador_id" value="">
                                                         </div>
-                                                        <div class="dropdown" id="ambDropdown2">
+                                                        {{-- <div class="dropdown" id="ambDropdown2">
                                                             <div class="no-results" id="ambNoResults2">No results found</div>
                                                             <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
                                                                 <div class="avatar">RM</div>
@@ -1505,7 +1525,7 @@
                                                                 <div class="avatar">EC</div>
                                                                 <div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                     <div id="ambSelectedArea2">
                                                         <span class="empty-msg" id="ambEmptyMsg2">No one selected yet</span>
@@ -1549,10 +1569,10 @@
                                         </div>
                                         <!-- Submit -->
                                         <div class="d-flex justify-content-end gap-2 mt-1">
-                                            <button class="btn-rc btn-outline">
+                                            <button class="btn-rc btn-outline" type="submit" data-action="draft">
                                                 <i class="fi fi-rr-disk"></i> Save as Draft
                                             </button>
-                                            <button class="btn gen_btn publish-btn-locked" id="publishBtn2" onclick="handlePublish2()">
+                                            <button class="btn gen_btn publish-btn-locked" id="publishBtn2" type="submit" data-action="published">
                                                 <i class="fi fi-rr-rocket me-1"></i> Publish Community
                                             </button>
                                         </div>
@@ -1706,57 +1726,199 @@
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 <script>
     $(function(){
-        // Bloodhound Configuration
-        var states = new Bloodhound({
-        datumTokenizer: Bloodhound.tokenizers.obj.whitespace('first_name', 'last_name', 'email','register_type','sign_up'),
-        queryTokenizer: Bloodhound.tokenizers.whitespace,
-        remote: {
-            url: "{{ url('/search-memberr/%QUERY') }}",
-            wildcard: '%QUERY'
-        }
+
+        $('.aud-card').on('click', function () {
+
+            $(this).toggleClass('active');
+
+            let checkbox = $(this).find('input[type="checkbox"]');
+
+            checkbox.prop('checked', !checkbox.prop('checked'));
         });
 
-        // Typeahead Initialization
-        $('#typeahead').typeahead({
-        hint: true,
-        highlight: true,
-        minLength: 1
-        },
-        {
-        name: 'states',
-        source: states,
-        display: function(item) {
-            return item.email;
-            // if (item.last_name) {
-            //     return item.first_name + ' ' + item.last_name;
-            // } else {
-            //     return item.first_name;
-            // }
-        },
-        limit: 10,
-        templates: {
-            suggestion: function(row){
+        function initMemberTypeahead(inputSelector, hiddenSelector) {
 
-            var registerTypeLabel = '';
+            var memberSource = new Bloodhound({
+                datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                    'first_name',
+                    'last_name',
+                    'email',
+                    'membership_number'
+                ),
 
-            if (row.register_type == 1 && row.sign_up == 0) {
-                registerTypeLabel = '- DS';
-            } else if (row.sign_up == 1) {
-                registerTypeLabel = '- R';
-            }
-            return "<div class='text-left'>" + row.first_name + (row.last_name ? ' ' + row.last_name : '') + " <strong>(" + row.email + ")</strong> " + registerTypeLabel + "</div>";
-            }
+                queryTokenizer: Bloodhound.tokenizers.whitespace,
+
+                remote: {
+                    url: "{{ url('/admin/search-member') }}/%QUERY",
+                    wildcard: '%QUERY'
+                }
+            });
+
+            $(inputSelector).typeahead(
+            {
+                hint: true,
+                highlight: true,
+                minLength: 1
+            },
+            {
+                name: 'members',
+                source: memberSource,
+                display: function(item) {
+
+                    return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+                },
+
+                limit: 10,
+
+                templates: {
+                    suggestion: function(row) {
+
+                        return `
+                            <div class="text-left">
+                                ${row.first_name}
+                                ${row.last_name ? ' ' + row.last_name : ''}
+                                <strong>(${row.email})</strong>
+                            </div>
+                        `;
+                    }
+                }
+            })
+            .on('typeahead:selected', function(event, suggestion) {
+
+                $(inputSelector).val(
+                    suggestion.first_name + ' ' + (suggestion.last_name ?? '')
+                );
+
+                $(hiddenSelector).val(suggestion.id);
+
+            });
+
         }
-        }).on('typeahead:selected', function(event, suggestion) {
-            $('#typeahead').val(suggestion.email);
-            $('#member_id').val(suggestion.id); // Set the hidden input field with the supervisor_id
-            $('.co_supervisor').val(suggestion.first_name + (suggestion.last_name ? ' ' + suggestion.last_name : ''));
-            $('.email').val(suggestion.email);
-            $('.university').val(suggestion.university.name);
-            $('.country').val(suggestion.country_name.name);
-        });
 
+        // Advisor
+        initMemberTypeahead(
+            '#typeaheadAdvisor',
+            '#advisor_id'
+        );
+
+        // Secretary
+        initMemberTypeahead(
+            '#typeaheadSecretary',
+            '#secretary_id'
+        );
+
+
+        function initMemberCampusTypeahead(inputSelector2, hiddenSelector2) {
+
+                var memberSource = new Bloodhound({
+                    datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                        'first_name',
+                        'last_name',
+                        'email',
+                        'membership_number'
+                    ),
+
+                    queryTokenizer: Bloodhound.tokenizers.whitespace,
+
+                    remote: {
+                        url: "{{ url('/admin/search-member') }}/%QUERY",
+                        wildcard: '%QUERY'
+                    }
+                });
+
+            $(inputSelector2).typeahead(
+            {
+                hint: true,
+                highlight: true,
+                minLength: 1
+            },
+            {
+                name: 'members',
+                source: memberSource,
+                display: function(item) {
+
+                    return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+                },
+
+                limit: 10,
+
+                templates: {
+                    suggestion: function(row) {
+
+                        return `
+                            <div class="text-left">
+                                ${row.first_name}
+                                ${row.last_name ? ' ' + row.last_name : ''}
+                                <strong>(${row.email})</strong>
+                            </div>
+                        `;
+                    }
+                }
+            })
+            .on('typeahead:selected', function(event, suggestion) {
+
+                $(inputSelector2).val(
+                    suggestion.first_name + ' ' + (suggestion.last_name ?? '')
+                );
+
+                $(hiddenSelector2).val(suggestion.id);
+
+            });
+
+        }
+
+        // Advisor
+        initMemberCampusTypeahead(
+            '#typeaheadAdvisor2',
+            '#advisor_id2'
+        );
+
+        // Secretary
+        initMemberCampusTypeahead(
+            '#typeaheadSecretary2',
+            '#secretary_id2'
+        );
+
+        // Secretary
+        initMemberCampusTypeahead(
+            '#typeaheadAmbassador',
+            '#ambassador_id'
+        );
         //End Typeahead
+
+        var baseUrl = "{{ url('/') }}";
+
+        $('.community_form').on('submit', function(event){
+
+            event.preventDefault();
+            var self = $(this);
+
+            let clickedBtn = $(document.activeElement);
+
+            let action = clickedBtn.data('action');
+
+            $('#btn_action_type').val(action);
+
+            ajax_form(self, function(form, res){
+                window.location.href = baseUrl + '/admin/manage-community';
+            });
+        });
+
+        $('.community_form2').on('submit', function(event){
+
+            event.preventDefault();
+            var self = $(this);
+
+            let clickedBtn = $(document.activeElement);
+
+            let action = clickedBtn.data('action');
+
+            $('#btn_action_type2').val(action);
+
+            ajax_form(self, function(form, res){
+                window.location.href = baseUrl + '/admin/manage-community';
+            });
+        });
     });
 </script>
 <script>
@@ -2137,7 +2299,7 @@
 
 </script>
 
-/* ─── CAMPUS FORM ─── */
+
 <script>
     /* ─── CHAR COUNT (campusForm) ─── */
     const input2     = document.getElementById('fShort2');
