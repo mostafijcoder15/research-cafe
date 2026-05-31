@@ -300,9 +300,12 @@
                                                 <div class="title">{{ $event->title }}</div>
                                             </a> 
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>{{$duration}}</strong> 
+                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
+                                                    {{$duration}}
+                                                </div>
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong> 
                                                     @if(!empty($regDeadline))
-                                                        Enrolment Closes {{ $regDeadline->format('d M Y') }}
+                                                        Closes {{ $regDeadline->format('d M Y') }}
                                                     @endif
                                                 </div>
                                             </div>

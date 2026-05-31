@@ -296,17 +296,115 @@
     position: absolute;
     left: 0;
     width: 100%;
-    height: 60%;
+    /* height: 60%; */
+    height: 22rem;
     background-image: url('web/images/resized_image_768x512.png');
     background-size: cover;
     background-position: center;
     z-index: 1;
 }
+.featured-section .event-banner .inner{
+    z-index: 2;
+    position: inherit;
+    align-content: center;
+    text-align: center;
+    padding: 5rem;
+    height: 22rem;
+    width: 100%;
+}
+.featured-section .event-banner .inner .title{
+    font-size: 20px !important;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: .3rem;
+    display: block;
+}
+.featured-section .event-banner .inner p{
+    color: #c4c2d2;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.featured-section .event-banner .inner .speaker-text{
+    color: #a6a4bb;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    position: relative;
+}
+.featured-section .event-banner .inner .speaker-text::before{
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15rem;
+    height: 2px;
+    background: #666666;
+    border-radius: 20px;
+}
+.featured-section .event-banner .inner .speaker-box{
+    display: flex;
+    gap: 16px;
+    width: fit-content;
+    margin: 0 auto;
+}
+.featured-section .event-banner .inner .speaker-box .item{
+    width: 2rem;
+    height: 2rem;
+}
+.featured-section .event-banner .inner .speaker-box .item img{
+    border-radius: 8px;
+}
+.featured-section .event-banner .inner .speaker-box .item .name-text{
+    background: var(--primary-soft);
+    height: 100%;
+    border-radius: 8px;
+    align-content: center;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.featured-section .event-banner .inner .speaker-box .item.speaker-item{
+    position: relative;
+    cursor: pointer;
+}
+.featured-section .event-banner .inner .speaker-box .item.speaker-item .speaker-popup{
+    position: absolute;
+    bottom: -5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .2s;
+    z-index: 100;
+    line-height: 1.25;
+}
+.featured-section .event-banner .inner .speaker-box .item.speaker-item.active .speaker-popup{
+    opacity: 1;
+    visibility: visible;
+}
+.featured-section .event-banner .inner .speaker-box .item.speaker-item.active .speaker-popup::after{
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #fff;
+}
 .featured-section .event-banner::after{
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(67 62 107) 0%, rgb(67 62 107) 15%, rgba(245, 245, 255, 0.1) 50%, rgba(245, 245, 255, 0) 100%);
+    /* background: linear-gradient(to top, rgb(67 62 107) 0%, rgb(67 62 107) 15%, rgba(245, 245, 255, 0.1) 50%, rgba(245, 245, 255, 0) 100%); */
+    background: rgba(0, 0, 0, 0.5);
 }
 /* Feature header */
 .featured-section .feat-header {
@@ -320,46 +418,27 @@
 }
 .featured-section .feat-header .icon-text .item {
 	color: #fff;
+    font-size: 14px;
 }
 .featured-section .feat-header .feat-badge {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	font-size: 10px;
-	font-weight: 800;
-	letter-spacing: 1.4px;
-	text-transform: uppercase;
-	background: linear-gradient(135deg, #2a2880 0%, #4444aa 100%);
-	color: #fff;
-	border: none;
-	padding: 5px 14px 5px 10px;
-	border-radius: 20px;
-	/* box-shadow: 0 2px 10px rgba(68, 68, 170, 0.25); */
-    background: var(--primary-soft);
+	background: var(--primary-soft);
     color: var(--primary);
-    border: 1px solid #c8c8f0;
-}
-.featured-section .feat-header .feat-badge::before {
-	content: '';
-	display: block;
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	background: #e8521a;
-	box-shadow: 0 0 0 2px rgba(232, 82, 26, 0.4);
-	flex-shrink: 0;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-weight: 600;
 }
 /* Feat body */
 .featured-section .feat-body {
 	position: relative;
 	z-index: 2;
-    border: 1px solid #433e6b !important;
+    /* border: 1px solid #433e6b !important;
     border-radius: 20px;
-    margin: 180px 16px 16px;
+    margin: 180px 16px 16px; */
+    margin: 18.65rem 0 0;
 }
 .featured-section .feat-body .feat-col {
-	padding: 22px 24px 0;
-    border-right: 1px solid #433e6b;
+	padding: 14px 24px 0;
+    border-right: 1px solid #5c5785;
 }
 .featured-section .feat-body .feat-col:last-child {
     border-right: none;
@@ -377,24 +456,6 @@
 	line-height: 1.62;
 	margin-bottom: 18px;
 }
-.featured-section .feat-body .feat-info-table {
-	width: 100%;
-	border-collapse: collapse;
-	margin-bottom: 6px;
-}
-.featured-section .feat-body .feat-info-table .flex-box .flex-info .flex-label {
-	font-weight: 600;
-}
-.featured-section .feat-body .feat-info-table tr {
-	border-bottom: 1px solid rgba(68, 68, 170, 0.10);
-}
-.featured-section .feat-body .feat-info-table tr:last-child {
-	border-bottom: none;
-}
-.featured-section .feat-body .feat-info-table td {
-	padding: 9px 0;
-	vertical-align: middle;
-}
 .featured-section .feat-body .flex-box .flex-icon{
     border: 1px solid rgba(68, 68, 170, 0.15);
 }
@@ -404,20 +465,12 @@
     border-radius: 8px;
     margin-top: -5px;
 }
-.featured-section .feat-body .part-label {
-	font-size: 10px;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 1.2px;
-	color: var(--text-muted);
-	margin-bottom: 14px;
-    margin-top: 37px;
-}
 .featured-section .feat-body .event-details .flex-box{
     margin-bottom: 12px;
 }
 .featured-section .feat-body .event-details .flex-box .flex-info{
     align-self: flex-start;
+    line-height: 1.25;
 }
 .featured-section .feat-body .event-details .flex-box .flex-info .bold-line-sm{
     font-size: 12px !important;
@@ -457,6 +510,9 @@
     top: 1px;
     position: relative;
     margin-right: 6px;
+}
+.featured-section .feat-footer .flex-box img{
+    border-radius: 8px;
 }
 /* ─── UPCOMING SECTION ─── */
 .upcoming-section .view-all {
@@ -1273,16 +1329,83 @@
                 <!-- Featured Event -->
                 @if($latestEvent && !empty($latestEvent))
                     <div class="featured-section mb-4">
-                        <div class="event-banner"></div>
+                        <div class="event-banner">
+                            <div class="inner">
+                                <div class="bold-line">
+                                    <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title hov_clr">{{ $latestEvent->title }}</a>
+                                </div>
+                                <p class="mb-4">{{ $latestEvent->summary }}</p>
+                                @php
+                                    $hasSpeakersContent = $latestEvent->speakers && $latestEvent->speakers->isNotEmpty();
+                                @endphp
+                                @if($hasSpeakersContent)
+                                    <div class="col-lg-3 feat-col feat-col-last d-none">
+                                        <div class="part-label">Speakers</div>
+                                        @foreach($latestEvent->speakers as $speaker)
+                                            <div class="flex-box big">
+                                                <div class="avatar-box">
+                                                    @if($speaker->photo)
+                                                        <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
+                                                    @else
+                                                        <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
+                                                    @endif
+                                                </div>
+                                                {{-- <div class="avatar-box">DN</div> --}}
+                                                <div class="flex-info">
+                                                    <div class="bold-line-sm">{{ $speaker->name }}</div>
+                                                    <div class="flex-label">{{ $speaker->designation }}</div>
+                                                    <div class="uni-name">{{ $speaker->university }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="inline-divider"></div>
+                                            {{-- <div class="flex-box big">
+                                                <div class="avatar-box">
+                                                    <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="bold-line-sm">Demo Teacher</div>
+                                                    <div class="flex-label">Sr. Lecturer</div>
+                                                    <div class="uni-name">Demo University</div>
+                                                </div>
+                                            </div> --}}
+                                        @endforeach
+                                    </div>
+                                
+
+                                <div class="speaker-text">Speakers</div>
+                                <div class="speaker-box">
+                                    @foreach($latestEvent->speakers as $speaker)
+                                    <div class="item speaker-item">
+                                        @if($speaker->photo)
+                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
+                                        @else
+                                            <div class="name-text">
+                                                {{
+                                                    collect(explode(' ', $speaker->name))
+                                                        ->map(fn($word) => strtoupper(substr($word, 0, 1)))
+                                                        ->take(2)
+                                                        ->implode('')
+                                                }}
+                                            </div>
+                                        @endif
+                                        <div class="speaker-popup">
+                                            <div class="bold-line-sm">{{ $speaker->name }}</div>
+                                            <div class="light-text">{{ $speaker->designation }}</div>
+                                            <div class="light-text">{{ $speaker->university }}</div>
+                                        </div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                                @endif
+                            </div>
+                        </div>
                         <!-- Featured header -->
                         <div class="feat-header">
                             <div class="row align-items-center g-2">
                                 <div class="col">
-                                    <div class="bold-line">
+                                    {{-- <div class="bold-line">
                                         <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title hov_clr">{{ $latestEvent->title }}</a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-flex">
+                                    </div> --}}
                                     @php
                                         $aud_country = optional($latestEvent->audienceCountry)->name;
                                     @endphp
@@ -1302,7 +1425,9 @@
                                             </span>
                                         </span>
                                     @endif
-                                    <span class="feat-badge">Event</span>
+                                </div>
+                                <div class="col-auto d-flex">
+                                    <span class="gen-badge feat-badge">Event</span>
                                 </div>
                             </div>
                         </div>
@@ -1310,9 +1435,7 @@
                         <div class="feat-body">
                             <div class="row g-0">
                                 <!-- Col 1: Event info -->
-                                <div class="col-lg-6 feat-col feat-col-first">
-                                    <p class="feat-desc">{{ $latestEvent->summary }}</p>
-
+                                <div class="col-lg-3 feat-col feat-col-first">
                                     <div class="event-details">
                                         <div class="flex-box">
                                             <div class="flex-icon">
@@ -1343,11 +1466,13 @@
                                                         $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
                                                         $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);
                                                         $isEnded = $now->greaterThan($endDateTime);
+                                                        $duration = $startDateTime->diff($endDateTime);
                                                     @endphp
 
                                                     {{ $startDateTime->format('g:i A') }}
                                                     -
                                                     {{ $endDateTime->format('g:i A') }}
+                                                    ({{ $duration->h }}h {{ $duration->i }}m)
 
                                                 </span>
                                                 @if($isEnded)
@@ -1374,6 +1499,10 @@
                                                 @endif
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 feat-col feat-col-first">
+                                    <div class="event-details">
                                         @php
                                             $isOnline = $latestEvent->session_format == 'online';
                                             $isInPerson = $latestEvent->session_format == 'in_person';
@@ -1423,174 +1552,31 @@
                                             @php
                                                 $deadlineStr = $latestEvent->registration_deadline;
                                                 $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
+                                                $daysLeft = now()->diffInDays($deadlineDate, false);
                                             @endphp
                                         <div class="flex-box">
                                             <div class="flex-icon">
                                                 <i class="fi fi-rr-clock"></i>
                                             </div>
                                             <div class="flex-info">
-                                                <div class="flex-label">Reg. Closes </div>
+                                                <div class="flex-label">Registration Closes </div>
                                                 <span class="bold-line-sm">
                                                     {{ $deadlineDate->format('d M Y, g:i A') }}
+                                                    @if($daysLeft > 0)
+                                                        ({{ $daysLeft }} days left)
+                                                    @elseif($daysLeft == 0)
+                                                        (Last day)
+                                                    @else
+                                                        (Closed)
+                                                    @endif
                                                 </span>
                                             </div>
                                         </div>
                                         @endif
                                     </div>
-
-                                    <table class="feat-info-table d-none">
-                                        <tr>
-                                            <td>
-                                                <div class="flex-box">
-                                                    <div class="flex-icon">
-                                                        <i class="fi fi-rr-calendar"></i>
-                                                    </div>
-                                                    <div class="flex-info">
-                                                        <div class="flex-label">Date</div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                @php
-                                                    $eventStartDate = \Carbon\Carbon::parse($latestEvent->start_date);
-                                                    $eventEndDate = \Carbon\Carbon::parse($latestEvent->end_date);
-                                                @endphp
-                                                <span class="bold-line-sm">
-                                                    {{ $eventStartDate->format('d M Y') }}
-                                                </span>
-                                                <span class="gen-badge ms-2">{{ $eventStartDate->format('l') }}</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div class="flex-box">
-                                                    <div class="flex-icon">
-                                                        <i class="fi fi-rr-clock"></i>
-                                                    </div>
-                                                    <div class="flex-info">
-                                                        <div class="flex-label">Time &amp; Duration</div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <span class="bold-line-sm">
-                                                    @php
-                                                        $tz = 'UTC';
-                                                        $now = \Carbon\Carbon::now($tz);
-                                                        $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
-                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);
-                                                        $isEnded = $now->greaterThan($endDateTime);
-                                                    @endphp
-
-                                                    {{ $startDateTime->format('g:i A') }}
-                                                    -
-                                                    {{ $endDateTime->format('g:i A') }}
-
-                                                </span>
-                                                @if($isEnded)
-                                                <span class="gen-badge red ms-2">
-                                                   Expired
-                                                </span>
-                                                @else
-                                                    @php
-                                                        $duration = $startDateTime->diff($endDateTime);
-                                                        $hours = $duration->h;
-                                                        $minutes = $duration->i;
-                                                    @endphp
-
-                                                    @if($hours > 0 || $minutes > 0)
-                                                        <span class="gen-badge red ms-2">
-                                                            @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                            @endif
-                                                            @if($minutes > 0)
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                            @endif
-                                                        </span>
-                                                    @endif
-                                                @endif
-                                                {{-- <span class="gen-badge red ms-2">193 hrs</span> --}}
-                                            </td>
-                                        </tr>
-                                        @php
-                                            $isOnline = $latestEvent->session_format == 'online';
-                                            $isInPerson = $latestEvent->session_format == 'in_person';
-                                        @endphp
-                                        @if($isOnline || $isInPerson)
-                                            <tr>
-                                                <td>
-                                                    <div class="flex-box">
-                                                        <div class="flex-icon">
-                                                            @if($isOnline)
-                                                                <i class="fi fi-rr-video-camera-alt"></i>
-                                                            @else
-                                                                <i class="fi fi-rr-marker"></i>
-                                                            @endif
-                                                        </div>
-                                                        <div class="flex-info">
-                                                            <div class="flex-label">Event Format</div>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td><span class="bold-line-sm">{{ $isOnline ? 'Online' : 'In Person' }} </span></td>
-                                            </tr>
-                                        @endif
-                                        @if($latestEvent->venue_name || $latestEvent->venue_city || $latestEvent->venue_address)
-                                            <tr>
-                                                <td>
-                                                    <div class="flex-box">
-                                                        <div class="flex-icon">
-                                                            <i class="fi fi-rr-marker"></i>
-                                                        </div>
-                                                        <div class="flex-info">
-                                                            <div class="flex-label">Venue</div>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    @if($latestEvent->venue_name)
-                                                        <span class="bold-line-sm">{{ $latestEvent->venue_name }}</span>
-                                                        @if($latestEvent->venue_city || $latestEvent->venue_address)
-                                                            <br>
-                                                        @endif
-                                                    @endif
-                                                    @php
-                                                        $addressParts = array_filter([$latestEvent->venue_city, $latestEvent->venue_address]);
-                                                        $addressString = implode(', ', $addressParts);
-                                                    @endphp
-
-                                                    @if($addressString)
-                                                        <span class="light-text">{{ $addressString }}</span>
-                                                    @endif
-                                                </td>
-                                            </tr>
-                                        @endif
-                                        @if(!empty($latestEvent->registration_deadline))
-                                            @php
-                                                $deadlineStr = $latestEvent->registration_deadline;
-                                                $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
-                                            @endphp
-                                            <tr>
-                                                <td>
-                                                    <div class="flex-box">
-                                                        <div class="flex-icon">
-                                                            <i class="fi fi-rr-clock"></i>
-                                                        </div>
-                                                        <div class="flex-info">
-                                                            <div class="flex-label">Reg. Closes</div>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span class="bold-line-sm">{{ $deadlineDate->format('d M Y, g:i A') }}</span>
-                                                </td>
-                                            </tr>
-                                        @endif
-                                    </table>
                                 </div>
                                 <!-- Col 2: Event details -->
-                                <div class="col-lg-6 feat-col">
-                                    <div class="part-label">Event Details</div>
+                                <div class="col-lg-3 feat-col">
                                     <div class="event-details">
                                         @if($latestEvent->languages && $latestEvent->languages->isNotEmpty())
                                             <div class="flex-box">
@@ -1652,6 +1638,10 @@
                                                 </div>
                                             </div>
                                         @endif
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 feat-col">
+                                    <div class="event-details">
                                         @php
                                             $isCompletion = $latestEvent->certificate_completion;
                                             $isParticipation = $latestEvent->certificate_participation;
@@ -1706,39 +1696,6 @@
                                             </div>
                                         @endif
                                     </div>
-                                    {{-- @if($latestEvent->admission_currency && $latestEvent->admission_amount)
-                                        <div class="inline-divider"></div>
-                                        <div class="flex-box mb-2">
-                                            <div class="flex-icon"><i class="fi fi-rr-ticket"></i></div>
-                                            <div class="flex-info">
-                                                <div class="flex-label">Admission Fees</div>
-                                                <div class="bold-line-sm">{{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}</div>
-                                            </div>
-                                        </div>
-                                    @endif
-                                    @if($latestEvent->host_member_id || $latestEvent->host_company_id)
-                                        <div class="flex-box">
-                                            <div class="flex-icon">
-                                                @if(!empty($latestEvent->host_member_id))
-                                                    <i class="fi fi-rr-user"></i>
-                                                @elseif(!empty($latestEvent->host_company_id))
-                                                    <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                                @endif
-                                            </div>
-                                            <div class="flex-info">
-                                                <div class="flex-label">Hosted By</div>
-                                                <div class="bold-line-sm">
-                                                    @if($latestEvent->host_member_id)
-                                                        {{ optional($latestEvent->hostMember)->first_name }}
-                                                        {{ optional($latestEvent->hostMember)->last_name }}
-
-                                                    @elseif($latestEvent->host_company_id)
-                                                        {{ optional($latestEvent->hostCompany)->name }}
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endif --}}
                                 </div>
                                 <!-- Col 3: Speakers -->
                                 @php
@@ -2639,7 +2596,7 @@
                                         @if(!empty($deadline))
                                             <div class="col-auto">
                                                 <div class="icon-text reg-close">
-                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment Closes {{ $deadline->format('d M Y , g:i A') }}</strong></div>
+                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $deadline->format('d M Y , g:i A') }}</div>
                                                 </div>
                                             </div>
                                         @endif
@@ -2763,7 +2720,7 @@
                                                     @if(!empty($regDeadline))
                                                     <div class="col-auto">
                                                         <div class="icon-text reg-close">
-                                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment Closes {{ $regDeadline->format('d M Y') }}</strong></div>
+                                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $regDeadline->format('d M Y') }}</div>
                                                         </div>
                                                     </div>
                                                     @endif
@@ -2940,6 +2897,20 @@
 
 @push('js')
 <script>
+document.querySelectorAll('.speaker-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+        e.stopPropagation();
 
+        document.querySelectorAll('.speaker-item')
+            .forEach(el => el.classList.remove('active'));
+
+        this.classList.add('active');
+    });
+});
+
+document.addEventListener('click', () => {
+    document.querySelectorAll('.speaker-item')
+        .forEach(el => el.classList.remove('active'));
+});
 </script>
 @endpush

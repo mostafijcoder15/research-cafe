@@ -315,7 +315,7 @@
                                                         @endif
                                                     @endif
                                                 </div>
-                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 15 Mar 2026
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>
                                                     @if(!empty($regDeadline))
                                                        Closes {{ $regDeadline->format('d M Y') }}
                                                     @endif
