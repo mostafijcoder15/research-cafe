@@ -1623,7 +1623,7 @@ class AjaxController extends Controller
                 ['msg'=>'Admin note saved successfully.']
             );
         }elseif($name=="store_community"){
-            info($req->audience);
+            //info($req->audience);
 
             $rules = [
 

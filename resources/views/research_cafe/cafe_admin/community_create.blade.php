@@ -825,7 +825,7 @@
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Country <span class="req">*</span></label>
                                                         <select class="form-control" name="country_id" id="fCountry">
-                                                            <option selected>Select country…</option>
+                                                            <option value="" selected disabled>Select country…</option>
                                                             @foreach($countries as $country)
                                                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                                                             @endforeach
@@ -1298,7 +1298,7 @@
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Country <span class="req">*</span></label>
                                                         <select class="form-control" name="country_id" id="fCountry2">
-                                                            <option selected>Select country…</option>
+                                                            <option value="" selected disabled>Select country…</option>
                                                             @foreach($countries as $country)
                                                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                                                             @endforeach
