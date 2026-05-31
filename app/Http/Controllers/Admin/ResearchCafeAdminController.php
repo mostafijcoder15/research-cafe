@@ -19,6 +19,7 @@ use App\Models\EventSpeaker;
 use App\Models\EventMembership;
 use App\Models\Company;
 use App\Models\Community;
+use App\Models\CommunityAudience;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -1118,12 +1119,15 @@ class ResearchCafeAdminController extends Controller
 
         $community = Community::findOrFail($id);
 
-        //$selectedAudiences = $community->audiences->pluck('id')->toArray();
+        $selectedAudiences = CommunityAudience::where('community_id', $id)
+        ->pluck('audience')
+        ->toArray();
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [
             'community'=> $community,
             'countries'=> $countries,
+            'selectedAudiences'=> $selectedAudiences,
         ];
         return view('research_cafe.cafe_admin.community_edit', $data);
     }

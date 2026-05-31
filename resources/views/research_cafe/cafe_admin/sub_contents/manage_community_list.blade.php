@@ -111,7 +111,7 @@
                                     <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
                                         <i class="fi fi-rr-eye"></i>
                                     </a>
-                                    <a href="{{ url('admin/community/edit/') }}{{ $community->id }}" class="act-btn" title="Edit">
+                                    <a href="{{ url('admin/community/edit') }}/{{ $community->id }}" class="act-btn" title="Edit">
                                         <i class="fi fi-rr-pencil"></i>
                                     </a>
                                     <button class="act-btn danger delete_community" data-id="{{$community->id}}" title="Remove Community">

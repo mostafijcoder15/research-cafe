@@ -694,6 +694,11 @@
 
     /* //New */
 
+    .type-card.disabled {
+        pointer-events: none;
+        opacity: .7;
+    }
+
 
 
 </style>
@@ -760,6 +765,7 @@
 					<span class="sec-label-sub">Set up a new country or campus community. Fields marked * are required before publishing.</span>
 
 					<!-- TYPE SELECTOR -->
+                    <input type="hidden" id="communityType" value="{{ $community->community_type }}">
 					<div class="row g-3 mb-4 mt-1">
 						<div class="col-md-6">
 							<div class="type-card" data-target="countryForm">
@@ -794,6 +800,7 @@
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                                 <input type="hidden" name="community_type" value="country">
                                 <input type="hidden" id="btn_action_type" name="action_type" value="draft" />
+                                <input type="hidden" name="id" value="{{ $community->id }}">
                                 <div class="row g-4 align-items-start">
                                     <!-- MAIN COLUMN -->
                                     <div class="col-lg-8">
@@ -820,14 +827,17 @@
                                                     </div>
                                                     <div class="col-md-12 form-group mb-3">
                                                         <label class="form-label">Community Bio <span class="req">*</span></label>
-                                                        <textarea class="form-control" name="community_bio" value="{{ $community->community_bio }}" id="fBio" placeholder="A fuller description shown on the community profile page…"></textarea>
+                                                        <textarea class="form-control" name="community_bio" id="fBio" placeholder="A fuller description shown on the community profile page…">{{ $community->community_bio }}</textarea>
                                                     </div>
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Country <span class="req">*</span></label>
                                                         <select class="form-control" name="country_id" id="fCountry">
-                                                            <option selected>Select country…</option>
+                                                            <option value="">Select country…</option>
                                                             @foreach($countries as $country)
-                                                                <option value="{{ $country->id }}" {{ $community->country_id == $country->id ? 'selected' : '' }}>{{ $country->name }}</option>
+                                                                <option value="{{ $country->id }}"
+                                                                    {{ $community->country_id == $country->id ? 'selected' : '' }}>
+                                                                    {{ $country->name }}
+                                                                </option>
                                                             @endforeach
                                                         </select>
                                                     </div>
@@ -835,20 +845,7 @@
                                                         <label class="form-label">Region / City <span class="req">*</span></label>
                                                         <input type="text" name="city" value="{{ $community->city }}" class="form-control" placeholder="e.g. London, Birmingham…"/>
                                                     </div>
-                                                    {{-- <div class="col-md-12 form-group">
-                                                        <label class="form-label">Timezone <span class="req">*</span></label>
-                                                        <select class="form-control" id="fTimezone">
-                                                            <option value="">Select timezone…</option>
-                                                            <option>Europe/London (GMT+0)</option>
-                                                            <option>Europe/Berlin (GMT+1)</option>
-                                                            <option>Europe/Istanbul (GMT+3)</option>
-                                                            <option>Asia/Baku (GMT+4)</option>
-                                                            <option>America/New_York (GMT-5)</option>
-                                                            <option>America/Los_Angeles (GMT-8)</option>
-                                                            <option>Asia/Tokyo (GMT+9)</option>
-                                                            <option>Australia/Sydney (GMT+11)</option>
-                                                        </select>
-                                                    </div> --}}
+
                                                 </div>
                                             </div>
                                         </div>
@@ -866,8 +863,8 @@
                                                 <label class="form-label">Audience <span class="req">*</span></label>
                                                 <div class="row g-2" id="audienceGrid">
                                                     <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Bachelor's Students" class="d-none">
+                                                        <div class="aud-card {{ in_array('Bachelor\'s Students', $selectedAudiences) ? 'sel-i' : '' }}">
+                                                            <input type="checkbox" name="audience[]" value="Bachelor's Students" class="d-none" {{ in_array("Bachelor's Students", $selectedAudiences) ? 'checked' : '' }}>
                                                             <div class="aud-ic">
                                                                 <i class="fi fi-rr-graduation-cap"></i>
                                                             </div>
@@ -881,8 +878,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Master's Students" class="d-none">
+                                                        <div class="aud-card {{ in_array('Master\'s Students', $selectedAudiences) ? 'sel-i' : '' }}">
+                                                            <input type="checkbox" name="audience[]" value="Master's Students" class="d-none" {{ in_array("Master's Students", $selectedAudiences) ? 'checked' : '' }}>
                                                             <div class="aud-ic">
                                                                 <i class="fi fi-rr-book-open-cover"></i>
                                                             </div>
@@ -896,8 +893,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="MPhil Students" class="d-none">
+                                                        <div class="aud-card {{ in_array('MPhil Students', $selectedAudiences) ? 'sel-i' : '' }}">
+                                                            <input type="checkbox" name="audience[]" value="MPhil Students" class="d-none" {{ in_array('MPhil Students', $selectedAudiences) ? 'checked' : '' }}>
                                                             <div class="aud-ic">
                                                                 <i class="fi fi-rr-microscope"></i>
                                                             </div>
@@ -911,8 +908,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="PhD Students" class="d-none">
+                                                        <div class="aud-card {{ in_array('PhD Students', $selectedAudiences) ? 'sel-i' : '' }}">
+                                                            <input type="checkbox" name="audience[]" value="PhD Students" class="d-none" {{ in_array('PhD Students', $selectedAudiences) ? 'checked' : '' }}>
                                                             <div class="aud-ic">
                                                                 <i class="fi fi-rr-flask"></i>
                                                             </div>
@@ -926,8 +923,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Academics" class="d-none">
+                                                        <div class="aud-card {{ in_array('Academics', $selectedAudiences) ? 'sel-i' : '' }}">
+                                                            <input type="checkbox" name="audience[]" value="Academics" class="d-none" {{ in_array('Academics', $selectedAudiences) ? 'checked' : '' }}>
                                                             <div class="aud-ic">
                                                                 <i class="fi fi-rr-chalkboard-user"></i>
                                                             </div>
@@ -941,8 +938,13 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="selected-aud mt-3">
-                                                    <span class="gen-badge">
+                                                <div class="selected-aud mt-3" id="selectedAudienceBadges">
+                                                    @foreach($selectedAudiences as $audience)
+                                                        <span class="gen-badge">
+                                                            {{ $audience }}
+                                                        </span>
+                                                    @endforeach
+                                                    {{-- <span class="gen-badge">
                                                         <i class="fi fi-rr-graduation-cap"></i>
                                                         Bachelor's Students
                                                     </span>
@@ -961,7 +963,7 @@
                                                     <span class="gen-badge">
                                                         <i class="fi fi-rr-chalkboard-user"></i>
                                                         Academics
-                                                    </span>
+                                                    </span> --}}
                                                 </div>
                                                 <div class="field-hint mt-2">Select all that apply — at least one required</div>
                                             </div>
@@ -1099,21 +1101,34 @@
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Join Policy <span class="req">*</span></label>
                                                         <select class="form-control" name="join_policy">
-                                                            <option value="request">Request to Join (Approval required)</option>
-                                                            <option value="open">Open (Anyone can join)</option>
-                                                            <option value="invite">Invite Only</option>
+                                                            <option value="request" {{ $community->join_policy == 'request' ? 'selected' : '' }}>
+                                                                Request to Join (Approval required)
+                                                            </option>
+
+                                                            <option value="open" {{ $community->join_policy == 'open' ? 'selected' : '' }}>
+                                                                Open (Anyone can join)
+                                                            </option>
+
+                                                            <option value="invite" {{ $community->join_policy == 'invite' ? 'selected' : '' }}>
+                                                                Invite Only
+                                                            </option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Visibility</label>
                                                         <select class="form-control" name="visibility">
-                                                            <option value="public">Public (visible to all)</option>
-                                                            <option value="unlisted">Unlisted (link only)</option>
+                                                            <option value="public" {{ $community->visibility == 'public' ? 'selected' : '' }}>
+                                                                Public (visible to all)
+                                                            </option>
+
+                                                            <option value="unlisted" {{ $community->visibility == 'unlisted' ? 'selected' : '' }}>
+                                                                Unlisted (link only)
+                                                            </option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-12 form-group">
                                                         <label class="form-label">Welcome Message</label>
-                                                        <textarea class="form-control" name="welcome_msg" id="fWelcome" placeholder="Optional — shown to new members when they join."></textarea>
+                                                        <textarea class="form-control" name="welcome_msg" id="fWelcome" placeholder="Optional — shown to new members when they join.">{{ $community->welcome_msg }}</textarea>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1200,8 +1215,8 @@
                                                     <div class="preview-nm" id="prevName">Community Name</div>
                                                     <div class="preview-loc" id="prevLoc"><i class="fi fi-rr-marker"></i> —</div>
                                                     {{-- <div class="preview-desc" id="prevDesc"></div> --}}
-                                                    <div class="preview-aud">
-                                                        <span class="gen-badge">
+                                                    <div class="preview-aud" id="previewAudienceBadges">
+                                                        {{-- <span class="gen-badge">
                                                             <i class="fi fi-rr-graduation-cap"></i>
                                                             Bachelor's Students
                                                         </span>
@@ -1220,7 +1235,7 @@
                                                         <span class="gen-badge">
                                                             <i class="fi fi-rr-chalkboard-user"></i>
                                                             Academics
-                                                        </span>
+                                                        </span> --}}
                                                     </div>
                                                 </div>
                                             </div>
@@ -1717,6 +1732,8 @@
     </div>
 </div>
 
+
+
 @endsection
 
 @push('js')
@@ -1913,6 +1930,50 @@
     });
 </script>
 <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const communityType = document.getElementById('communityType').value;
+
+        let targetForm = '';
+        let activeCard = null;
+
+        if (communityType === 'country') {
+            targetForm = 'countryForm';
+            activeCard = document.querySelector('[data-target="countryForm"]');
+        } else if (communityType === 'campus') {
+            targetForm = 'campusForm';
+            activeCard = document.querySelector('[data-target="campusForm"]');
+        }
+
+        if (activeCard) {
+            // Remove all active classes
+            document.querySelectorAll('.type-card').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Hide all forms
+            document.querySelectorAll('.community-form').forEach(form => {
+                form.classList.add('d-none');
+            });
+
+            // Activate card
+            activeCard.classList.add('active');
+
+            // Show form
+            document.getElementById(targetForm)?.classList.remove('d-none');
+
+            // Hide empty state
+            document.getElementById('emptyState')?.classList.add('d-none');
+
+            // Show form area
+            document.querySelector('.formArea')?.classList.remove('d-none');
+        }
+    });
+
+    document.querySelectorAll('.type-card').forEach(card => {
+        card.classList.add('disabled');
+    });
     /* ─── TYPE SELECTION ─── */
     document.querySelectorAll('.type-card').forEach(type => {
         type.addEventListener('click', function () {
@@ -1942,6 +2003,53 @@
         });
     });
 
+    // New code
+    function updateAudienceBadges() {
+
+        const container = document.getElementById('selectedAudienceBadges');
+        const previewContainer = document.getElementById('previewAudienceBadges');
+
+        container.innerHTML = '';
+        previewContainer.innerHTML = '';
+
+        document.querySelectorAll('#audienceGrid input[type="checkbox"]:checked')
+            .forEach(function (checkbox) {
+
+                const badge = `
+                    <span class="gen-badge">
+                        ${checkbox.value}
+                    </span>
+                `;
+
+                container.innerHTML += badge;
+                previewContainer.innerHTML += badge;
+            });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        updateAudienceBadges();
+    });
+
+    document.querySelectorAll('#audienceGrid .aud-card').forEach(card => {
+
+        card.addEventListener('click', function () {
+
+            const checkbox = this.querySelector('input[type="checkbox"]');
+
+            checkbox.checked = !checkbox.checked;
+
+            this.classList.toggle('sel-i', checkbox.checked);
+
+            updateAudienceBadges();
+
+            updateChecklist();
+        });
+
+    });
+
+    console.log(document.querySelectorAll('#checklist .cl-item').length);
+
+
     /* ─── CHAR COUNT ─── */
     const input = document.getElementById('fShort');
     const charCount = document.getElementById('charCount');
@@ -1952,49 +2060,12 @@
         charCount.textContent = remaining;
     });
 
-    /* ─── Target & Preview Audience ─── */
-    // Map each card's name to its badge (by matching text content)
-    const audCards = document.querySelectorAll('#audienceGrid .aud-card');
-    const badges   = document.querySelectorAll('.selected-aud .gen-badge');
-    const previewBadges   = document.querySelectorAll('.preview-aud .gen-badge');
 
-    // Hide all badges initially
-    badges.forEach(b => b.style.display = 'none');
-    previewBadges.forEach(b => b.style.display = 'none');
-
-    audCards.forEach(card => {
-		card.addEventListener('click', () => {
-			const cardName = card.querySelector('.aud-nm').textContent.trim();
-			const isActive = card.classList.toggle('sel-i');
-
-			const badge = [...badges].find(b =>
-				b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
-			);
-			if (badge) badge.style.display = isActive ? 'inline-flex' : 'none';
-
-			// Mirror to preview
-			const previewBadge = [...previewBadges].find(b =>
-				b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
-			);
-			if (previewBadge) previewBadge.style.display = isActive ? 'inline-flex' : 'none';
-		});
-	});
 
 	// ─── Checklist Field Watcher ───
     const clItems = document.querySelectorAll('#checklist .cl-item');
     const clSummary = document.getElementById('clSummary');
 
-    // Map each checklist item index to its field check function
-    // Index matches the order in your <ul> (0-based)
-    // 0 = Community type (already done, skip)
-    // 1 = Community name
-    // 2 = Short description
-    // 3 = Community bio
-    // 4 = Country
-    // 5 = Timezone
-    // 6 = Target audience (handled separately)
-    // 7 = Advisor assigned (handled separately)
-    // 8 = Secretary assigned (handled separately)
 
     const fieldChecks = {
         1: () => document.getElementById('fName')?.value.trim().length > 0,
@@ -2002,7 +2073,7 @@
         3: () => document.getElementById('fBio')?.value.trim().length > 0,
         4: () => document.getElementById('fCountry')?.value !== '',
         //5: () => document.getElementById('fTimezone')?.value !== '',
-		6: () => document.querySelectorAll('#audienceGrid .aud-card.sel-i').length > 0,
+		6: () => document.querySelectorAll('#audienceGrid input[type="checkbox"]:checked').length > 0,
 		7: () => document.querySelectorAll('#selectedArea .sel-card').length > 0,
 		8: () => document.querySelectorAll('#secSelectedArea .sel-card').length > 0,
     };
