@@ -39,6 +39,8 @@ use App\Models\EventSkill;
 use App\Models\EventSpeaker;
 use App\Models\EventMembership;
 use App\Models\EventTag;
+use App\Models\Community;
+use App\Models\CommunityAudience;
 use App\Country;
 use Carbon\Carbon;
 use Session;
@@ -1619,6 +1621,109 @@ class AjaxController extends Controller
 
             return response(
                 ['msg'=>'Admin note saved successfully.']
+            );
+        }elseif($name=="store_community"){
+            info($req->audience);
+
+            $rules = [
+
+                'community_type'    => 'required|in:country,campus',
+
+                'community_name'    => 'required|string|max:255',
+
+                'short_description' => 'required|string|max:120',
+
+                'community_bio'     => 'required|string',
+
+                'country_id'        => 'required|integer|exists:countries,id',
+
+                'city'              => 'required|string|max:150',
+
+                'audience'          => 'required|array|min:1',
+
+                'advisor_id'        => 'required|integer|exists:users,id',
+
+                'secretary_id'      => 'required|integer|exists:users,id',
+
+                'join_policy'       => 'required|in:request,open,invite',
+            ];
+
+            $messages = [
+
+                'community_type.required' => 'Community type is required.',
+                'community_type.in'       => 'Invalid community type selected.',
+
+                'community_name.required' => 'Community name is required.',
+                'community_name.max'      => 'Community name must not exceed 255 characters.',
+
+                'short_description.required' => 'Short description is required.',
+                'short_description.max'      => 'Short description must not exceed 120 characters.',
+
+                'community_bio.required' => 'Community bio is required.',
+
+                'country_id.required' => 'Country is required.',
+                'country_id.exists'   => 'Selected country is invalid.',
+
+                'city.required' => 'City is required.',
+                'city.max'      => 'City name must not exceed 150 characters.',
+
+                'audience.required' => 'Please select at least one audience.',
+                'audience.min'      => 'Please select at least one audience.',
+
+                'advisor_id.required' => 'Community advisor is required.',
+                'advisor_id.exists'   => 'Selected advisor is invalid.',
+
+                'secretary_id.required' => 'Community secretary is required.',
+                'secretary_id.exists'   => 'Selected secretary is invalid.',
+
+                'join_policy.required' => 'Join policy is required.',
+                'join_policy.in'       => 'Invalid join policy selected.',
+            ];
+
+            $validator = \Validator::make(
+                $req->all(),
+                $rules,
+                $messages
+            );
+
+            $community = Community::create([
+                'community_type' => $req->community_type,
+                'community_name' => $req->community_name,
+                'slug' => \Str::slug($req->community_name),
+                'short_description' => $req->short_description,
+                'community_bio' => $req->community_bio,
+                'country_id' => $req->country_id,
+                'city' => $req->city,
+                'advisor_id' => $req->advisor_id,
+                'secretary_id' => $req->secretary_id,
+                'ambassador_id' => $req->ambassador_id,
+                'join_policy' => $req->join_policy,
+                'visibility' => $req->visibility,
+                'welcome_msg' => $req->welcome_msg,
+                'status' => $req->action_type,
+            ]);
+
+            if ($req->filled('audience') && is_array($req->audience)) {
+                foreach ($req->audience as $audience) {
+                    if (empty(trim($audience))) continue;
+                    CommunityAudience::create([
+                        'community_id' => $community->id,
+                        'audience' => $audience,
+                    ]);
+                }
+            }
+
+            return response(
+                ['msg'=>'Saved successfully.']
+            );
+
+        }elseif($name=="delete_community"){
+
+            $community = Community::findOrFail($req->delete_id);
+            $community->audiences()->delete();
+            $community->delete();
+            return response(
+                ['msg'=>'Deleted successfully.']
             );
         }
     }

@@ -195,7 +195,7 @@
                                 <div class="sec-eyebrow">Manage Community</div>
                                 <h1>Manage All Communities</h1>
                                 <p class="hero-sub">Oversee country and campus communities across Research Café — approve new communities, track members and events, and keep your network thriving.</p>
-                                
+
                                 <div class="hero-badges">
                                     <span class="gen-badge country">
                                         <i class="fi fi-rr-globe fi-sm"></i>
@@ -210,11 +210,11 @@
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">7</div>
+                                        <div class="stat-value">{{ $allCount ?? 0 }}</div>
                                         <div class="stat-label">Communities</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">5</div>
+                                        <div class="stat-value">{{ $activeCount ?? 0 }}</div>
                                         <div class="stat-label">Active</div>
                                     </div>
                                     <div class="stat-card">
@@ -222,7 +222,7 @@
                                         <div class="stat-label">Members</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">1</div>
+                                        <div class="stat-value stat-value-warn">{{ $draftCount ?? 0 }}</div>
                                         <div class="stat-label">Pending</div>
                                     </div>
                                 </div>
@@ -237,7 +237,7 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-indigo"><i class="fi fi-rr-network-user d-flex"></i></div>
                             <div>
-                                <div class="summary-count">7</div>
+                                <div class="summary-count">{{ $allCount ?? 0 }}</div>
                                 <div class="summary-title">Total Communities</div>
                             </div>
                         </div>
@@ -246,7 +246,7 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-green"><i class="fi fi-rr-check-circle d-flex"></i></div>
                             <div>
-                                <div class="summary-count">5</div>
+                                <div class="summary-count">{{ $activeCount ?? 0 }}</div>
                                 <div class="summary-title">Active</div>
                             </div>
                         </div>
@@ -255,7 +255,7 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-amber"><i class="fi fi-rr-clock d-flex"></i></div>
                             <div>
-                                <div class="summary-count">1</div>
+                                <div class="summary-count">{{ $draftCount ?? 0 }}</div>
                                 <div class="summary-title">Pending Review</div>
                             </div>
                         </div>
@@ -273,12 +273,12 @@
                 <!-- Community Table -->
                 <div class="sec-label">
                     <div class="row">
-                        <div class="col-md-8"> 
-                            All Communities 
+                        <div class="col-md-8">
+                            All Communities
                         </div>
                         <div class="col-md-4 text-end pe-0">
                             <a href="{{ url('admin/community-create') }}" type="button" class="btn gen_btn">Create New Communitiy</a>
-                        </div> 
+                        </div>
                     </div>
                 </div>
                 <!-- Filter Bar -->
@@ -288,27 +288,27 @@
                         <i class="fi fi-rr-grid d-flex fi-2"></i>
                         All Types
                     </button>
-                    <button class="filter-chip active-green filter_section" data-status="publish">
+                    <button class="filter-chip active-green filter_section" data-status="country">
                         <i class="fi fi-rr-globe d-flex fi-2"></i>
                         Country
                     </button>
-                    <button class="filter-chip filter_section" data-status="draft">
+                    <button class="filter-chip filter_section" data-status="campus">
                         <i class="fi fi-rr-bank d-flex fi-2"></i>
                         Campus
                     </button>
-                    <button class="filter-chip filter_section" data-status="paid">
+                    <button class="filter-chip filter_section" data-status="status">
                         <i class="fi fi-rr-settings-sliders d-flex fi-2"></i>
                         All Status
                     </button>
-                    <button class="filter-chip filter_section" data-status="free">
+                    <button class="filter-chip filter_section" data-status="published">
                         <i class="fi fi-rr-check-circle d-flex fi-2"></i>
                         Active
                     </button>
-                    <button class="filter-chip filter_section" data-status="in_person">
+                    {{-- <button class="filter-chip filter_section" data-status="in_person">
                         <i class="fi fi-rr-clock d-flex fi-2"></i>
                         Pending
-                    </button>
-                    <button class="filter-chip filter_section" data-status="online">
+                    </button> --}}
+                    <button class="filter-chip filter_section" data-status="draft">
                         <i class="fi fi-rr-document d-flex fi-2"></i>
                         Draft
                     </button>
@@ -317,256 +317,8 @@
                         <input type="text" class="search_section" placeholder="Search communities…"/>
                     </div>
                 </div>
-                <div class="table-card">
-                    <div class="table-responsive">
-                        <table class="table mb-0">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Community</th>
-                                    <th>Ambassador</th>
-                                    <th class="text-center">Type</th>
-                                    <th class="text-center">Members</th>
-                                    <th class="text-center">Events</th>
-                                    <th class="text-center">Status</th>
-                                    <th class="text-center">Actions</th>
-                                </tr>
-                            </thead> 
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <span class="sl-num">1</span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('/assets/img/flags/4x3/gb.svg') }}" class="img-fluid tooltips" alt="Flag" data-tooltip="United Kingdom" onerror="this.style.display='none';">
-                                                </div>
-                                            <div class="d-flex flex-column">
-                                                <span class="theme-bold">UK Community</span>
-                                                <div class="icon-text">
-                                                    <span class="item">
-                                                        <i class="fi fi-rr-marker"></i>
-                                                        United Kingdom, Europe
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        -
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge country">
-                                            <i class="fi fi-rr-globe fi-sm"></i>
-                                            Country
-                                        </span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">150</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">12</span>
-                                        <span class="text-success d-block">2 this week</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge green">Active</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            {{-- <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
-                                                <i class="fi fi-rr-eye"></i>
-                                            </a> --}}
-                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
-                                                <i class="fi fi-rr-eye"></i>
-                                            </a>
-                                            <a href="javascript:void()" class="act-btn" title="Edit">
-                                                <i class="fi fi-rr-pause"></i>
-                                            </a>
-                                            <button class="act-btn danger" title="Remove Community">
-                                                <i class="fi fi-rr-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <span class="sl-num">2</span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('/assets/img/flags/4x3/de.svg') }}" class="img-fluid tooltips" alt="Flag" data-tooltip="Germany" onerror="this.style.display='none';">
-                                                </div>
-                                            <div class="d-flex flex-column">
-                                                <span class="theme-bold">Germany Community</span>
-                                                <div class="icon-text">
-                                                    <span class="item">
-                                                        <i class="fi fi-rr-marker"></i>
-                                                        Germany, Europe
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        -
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge country">
-                                            <i class="fi fi-rr-globe fi-sm"></i>
-                                            Country
-                                        </span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">312</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">18</span>
-                                        <span class="text-info d-block">1 next week</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge green">Active</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
-                                                <i class="fi fi-rr-eye"></i>
-                                            </a>
-                                            <a href="javascript:void()" class="act-btn" title="Edit">
-                                                <i class="fi fi-rr-pause"></i>
-                                            </a>
-                                            <button class="act-btn danger" title="Remove Community">
-                                                <i class="fi fi-rr-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <span class="sl-num">3</span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar on-campus">
-                                                <i class="fi fi-rr-bank"></i>
-                                            </div>
-                                            <div class="d-flex flex-column">
-                                                <span class="theme-bold">Aston University</span>
-                                                <div class="icon-text">
-                                                    <span class="item">
-                                                        <i class="fi fi-rr-marker"></i>
-                                                        Birmingham, UK
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span class="bold-text">Tom</span>
-                                        <span class="light-text d-block">MSc Data Science, Yr 2</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge campus">
-                                            <i class="fi fi-rr-bank fi-sm"></i>
-                                            Campus
-                                        </span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">34</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">6</span>
-                                        <span class="text-success d-block">2 this week</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge green">Active</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
-                                                <i class="fi fi-rr-eye"></i>
-                                            </a>
-                                            <a href="javascript:void()" class="act-btn" title="Edit">
-                                                <i class="fi fi-rr-pause"></i>
-                                            </a>
-                                            <button class="act-btn danger" title="Remove Community">
-                                                <i class="fi fi-rr-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <span class="sl-num">4</span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-3">
-                                            <div class="avatar on-campus">
-                                                <i class="fi fi-rr-bank"></i>
-                                            </div>
-                                            <div class="d-flex flex-column">
-                                                <span class="theme-bold">Univ. of Manchester</span>
-                                                <div class="icon-text">
-                                                    <span class="item">
-                                                        <i class="fi fi-rr-marker"></i>
-                                                        Manchester, UK
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span class="bold-text">Alex</span>
-                                        <span class="light-text d-block">BSc Psychology, Yr 3</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge campus">
-                                            <i class="fi fi-rr-bank fi-sm"></i>
-                                            Campus
-                                        </span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">0</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="bold_text">0</span>
-                                        <span class="text-secondary d-block">none scheduled</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="gen-badge orange">Draft</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <a href="{{ url('admin/community-group') }}" class="act-btn" title="View">
-                                                <i class="fi fi-rr-eye"></i>
-                                            </a>
-                                            <a href="javascript:void()" class="act-btn" title="Edit">
-                                                <i class="fi fi-rr-pause"></i>
-                                            </a>
-                                            <button class="act-btn danger" title="Remove Community">
-                                                <i class="fi fi-rr-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                {{-- <tr>
-                                    <td colspan="7" class="text-center text-danger">No Community available</td>
-                                </tr> --}}
-                            </tbody> 
-                        </table>
-                        <!-- Pagination -->
-                            
-                        <div class="pagination-bar">
-                            <span class="pagination-info">Showing <strong>3</strong> of <strong>12</strong> communities</span>
-                            <div class="pagination-controls">
-                                <button class="page-btn" disabled><i class="fi fi-rr-angle-left d-flex fi-2"></i></button>
-                                <button class="page-btn active">1</button>
-                                <button class="page-btn" disabled><i class="fi fi-rr-angle-right d-flex fi-2"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div id="community_list"></div>
+
             </div>
         </div>
     </div>
@@ -575,5 +327,44 @@
 @endsection
 
 @push('js')
+<script>
+    $(function(){
+        fetch_sub_content(
+            '#community_list',
+            "{!! route('admin.sub-content', ['name'=>'manage_community_list']) !!}"
+        );
 
+        $(".filter_section").on("click", function(){
+
+            var filter_status = $(this).attr("data-status");
+
+            var obj ={
+                'filter_status':filter_status,
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_community_list']) }}?"+form_data;
+
+            fetch_sub_content(
+                '#community_list',url
+            );
+        })
+
+        $(".search_section").on("keyup", function(){
+            var search_value = $(this).val();
+            var obj ={
+                'search_value':search_value,
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_community_list']) }}?"+form_data;
+
+            fetch_sub_content(
+                '#community_list',url
+            );
+        });
+    });
+</script>
 @endpush
