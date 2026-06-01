@@ -1008,7 +1008,7 @@
                                                                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
                                                             {{-- <input type="text" class="form-control" id="searchInput" placeholder="Search by name or institution..." autocomplete="off" /> --}}
-                                                            <input type="text" value="{{ $advisorName }}" class="form-control" id="typeaheadAdvisor" placeholder="Search by name or institution..." autocomplete="off" />
+                                                            <input type="text" value="{{ $advisorName }}" class="form-control" id="typeaheadAdvisor" placeholder="Search by name or institution..." autocomplete="off"/>
                                                             <input type="hidden" name="advisor_id" id="advisor_id" value="{{ $advisorId }}">
                                                         </div>
                                                         <!-- Dropdown -->
@@ -2086,8 +2086,6 @@
     });
 
     // New code
-    
-
     function updateAudienceBadges() {
 
         const audienceIcons = {
@@ -2168,8 +2166,8 @@
         3: () => document.getElementById('fBio')?.value.trim().length > 0,
         4: () => document.getElementById('fCountry')?.value !== '',
         5: () => document.querySelectorAll('#audienceGrid input[type="checkbox"]:checked').length > 0,
-        6: () => document.getElementById('advisor_id')?.value !== '',
-        7: () => document.getElementById('secretary_id')?.value !== '',
+        6: () => document.getElementById('typeaheadAdvisor')?.value !== '',
+        7: () => document.getElementById('typeaheadSecretary')?.value !== '',
     };
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -2571,9 +2569,9 @@
         4:  () => document.getElementById('fUniversity2')?.value !== '',
         5: () => document.getElementById('fCountry2')?.value !== '',
         6:  () => document.querySelectorAll('#audienceGrid2 input[type="checkbox"]:checked').length > 0,
-        7:  () => document.getElementById('advisor_id2')?.value !== '',
-        8:  () => document.getElementById('secretary_id2')?.value !== '',
-        9: () => document.getElementById('ambassador_id2')?.value !== '',
+        7:  () => document.getElementById('typeaheadAdvisor2')?.value !== '',
+        8:  () => document.getElementById('typeaheadSecretary2')?.value !== '',
+        9: () => document.getElementById('typeaheadAmbassador')?.value !== '',
     };
 
     document.addEventListener('DOMContentLoaded', function () {

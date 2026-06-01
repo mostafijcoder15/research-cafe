@@ -2365,9 +2365,9 @@
         4:  () => document.getElementById('fUniversity2')?.value !== '',
         5: () => document.getElementById('fCountry2')?.value !== '',
         6:  () => document.querySelectorAll('#audienceGrid2 .aud-card.sel-i').length > 0,
-        7:  () => document.querySelectorAll('#selectedArea2 .sel-card').length > 0,
-        8:  () => document.querySelectorAll('#secSelectedArea2 .sel-card').length > 0,
-        9: () => document.querySelectorAll('#ambSelectedArea2 .sel-card').length > 0,
+        7: () => document.getElementById('advisor_id2')?.value !== '',
+        8: () => document.getElementById('secretary_id2')?.value !== '',
+        9: () => document.getElementById('ambassador_id')?.value !== '',
     };
 
      document.addEventListener('DOMContentLoaded', function () {
