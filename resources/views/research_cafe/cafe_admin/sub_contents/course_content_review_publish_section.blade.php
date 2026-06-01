@@ -8,9 +8,9 @@
             <div class="form-topbar-title">Preview Course</div>
             <div class="form-topbar-sub"> Review &amp; Publish</div>
             </div>
-        </div> 
+        </div>
     </div>
-    < 
+    
     <div class="row g-4 align-items-start">
         <!-- LEFT COLUMN -->
         <div class="col-lg-8">
@@ -26,13 +26,13 @@
                             <i class="fi fi-rr-pencil"></i> Edit
                         </button>
                     </div>
-                </div> 
+                </div>
                 @if(!empty($editCourse->banner))
-                    <div class="review-banner-placeholder"> 
+                    <div class="review-banner-placeholder">
                         <img src="{{ $editCourse->banner ? tmp_aws_media($editCourse->banner) : asset('/web/images/1200360.png') }}"
                         class="img-fluid rounded"
                         alt="">
-                    
+
                         {{-- <i class="fi fi-rr-picture d-flex"></i>
                         <span class="text-muted-sm">Event Banner</span>  --}}
                     </div>
@@ -65,14 +65,14 @@
                             </div>
                         </div>
                     @endif
-                    
+
                     <div class="col-md-3">
                         <div class="review-meta-key">Admission</div>
                         <div class="gen-badge green">
                             {{ $editCourse->admission_type == 'paid' ? 'Paid' : 'Free' }}
                         </div>
                     </div>
-                   
+
                     <div class="col-md-3">
                         <div class="review-meta-key">Featured</div>
                         <div class="gen-badge green">
@@ -80,7 +80,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 @if($editCourse->tags && $editCourse->tags->count())
                     <div class="review-divider"></div>
                     <div class="review-meta-key mb-2">Tags</div>
@@ -105,10 +105,10 @@
                     </div>
                 </div>
                 <div class="row g-3 mb-3">
-                    @php 
+                    @php
                         $isOnline = $editCourse->session_format == 'online';
-                        $isInPerson = $editCourse->session_format == 'in_person'; 
-                    @endphp 
+                        $isInPerson = $editCourse->session_format == 'in_person';
+                    @endphp
                     <div class="col-md-3">
                         <div class="review-meta-key">Format</div>
                         <span class="fmt-badge fmt-online">
@@ -186,7 +186,7 @@
                 </div>
                 <div class="review-divider"></div>
                 <div class="row g-3 mb-3">
-                    @if(isset($editCourse->registration_deadline) && $editCourse->registration_deadline != '') 
+                    @if(isset($editCourse->registration_deadline) && $editCourse->registration_deadline != '')
                         <div class="col-md-3">
                             <div class="review-meta-key">Reg. Deadline</div>
                             <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editCourse->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editCourse->registration_deadline)->setTimezone('UTC')->format('H:i A') }}</div>
@@ -203,7 +203,7 @@
                             <div class="review-meta-key">Language</div>
                             <div class="d-flex gap-2 mt-1">
                                 @foreach($editCourse->languages as $lng)
-                                    <span class="gen-badge">{{ $lng->language}}</span> 
+                                    <span class="gen-badge">{{ $lng->language}}</span>
                                 @endforeach
                             </div>
                         </div>
@@ -234,7 +234,7 @@
                                     }}
                             </div>
                         </div>
-                    @endif 
+                    @endif
 
                     @if($editCourse->audienceCountry)
                         <div class="col-md-3">
@@ -291,7 +291,7 @@
                                 <span class="gen-badge green">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</span>
                             </div>
                         @endif
-                        @if(!empty($isParticipation)) 
+                        @if(!empty($isParticipation))
                             <div class="col-md-3">
                                 <div class="review-meta-key">Cert. Participation</div>
                                 <span class="gen-badge green">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
@@ -302,7 +302,7 @@
             @endif
             <!-- What You'll Learn + Skills + Requirements -->
             @if(($editCourse->learnings && count($editCourse->learnings) > 0) || ($editCourse->skills && count($editCourse->skills) > 0) || ($editCourse->requirements && count($editCourse->requirements) > 0))
-                <div class="rc-card pb mb-3"> 
+                <div class="rc-card pb mb-3">
                     <div class="card-header-rc">
                         <div class="card-icon">
                             <i class="fi fi-rr-graduation-cap"></i>
@@ -320,7 +320,7 @@
                                 <div class="review-learn-item"><i class="fi fi-rr-check d-flex"></i>
                                     {{ $lgn->learning }}
                                 </div>
-                            @endforeach 
+                            @endforeach
                         </div>
                     @endif
                     @if($editCourse->skills && count($editCourse->skills) > 0)
@@ -339,7 +339,7 @@
                             @foreach($editCourse->requirements as $rk)
                                 <div class="review-req-item"><i class="fi fi-rr-circle d-flex req-bullet"></i>
                                     {{ $rk->requirement }}
-                                </div> 
+                                </div>
                             @endforeach
                         </div>
                     @endif
@@ -371,7 +371,7 @@
                                 <div class="review-agenda-desc">{{ $sns->description }}</div>
                             </div>
                         </div>
-                    @endforeach 
+                    @endforeach
                 </div>
              @endif
             <!-- Speakers -->
@@ -400,10 +400,10 @@
                             <div>
                                 <div class="review-speaker-name">{{ $spk->name}}</div>
                                 <div class="review-speaker-role">{{ $spk->designation }} · {{ $spk->university}}</div>
-                                <div class="review-speaker-role">{{ $spk->social_link }}</div> 
+                                <div class="review-speaker-role">{{ $spk->social_link }}</div>
                             </div>
                         </div>
-                    @endforeach 
+                    @endforeach
                 </div>
             @endif
             <div class="review-action-bar">
@@ -496,44 +496,44 @@
             <div class="sidebar-panel">
                 <div class="sidebar-panel-title">Course Snapshot</div>
                 <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">{{ $editCourse->start_date ?  date('d M Y', strtotime($editCourse->start_date)) : ''}}</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Duration</span> 
-                    @php 
+                <div class="snapshot-row"><span class="snapshot-label">Duration</span>
+                    @php
                         $tz = 'UTC';
-                        $now = \Carbon\Carbon::now($tz); 
+                        $now = \Carbon\Carbon::now($tz);
                         $start = \Carbon\Carbon::parse($editCourse->start_date, $tz);
-                        $end = \Carbon\Carbon::parse($editCourse->end_date, $tz);  
+                        $end = \Carbon\Carbon::parse($editCourse->end_date, $tz);
                         $isEnded = $now->greaterThan($end);
-                    @endphp  
+                    @endphp
 
                     @if($isEnded)
-                        <span class="snapshot-val">Expired</span> 
+                        <span class="snapshot-val">Expired</span>
                     @else
-                        @php 
+                        @php
                             $duration = $start->diff($end);
                             $hours    = $duration->h;
                             $minutes  = $duration->i;
                         @endphp
 
                         @if($hours > 0 || $minutes > 0)
-                            <span class="snapshot-va"> 
+                            <span class="snapshot-va">
                                 @if($hours > 0)
-                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                                @endif 
-                                @if($minutes > 0)  
-                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                @endif
+                                @if($minutes > 0)
+                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                 @endif
                             </span>
-                        @endif 
+                        @endif
                     @endif
                 </div>
                 <div class="snapshot-row"><span class="snapshot-label">Format</span>
-                    @php 
+                    @php
                         $isOnline = $editCourse->session_format == 'online';
-                        $isInPerson = $editCourse->session_format == 'in_person'; 
-                    @endphp 
+                        $isInPerson = $editCourse->session_format == 'in_person';
+                    @endphp
                     <span class="snapshot-val snapshot-val-primary">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                 </div>
-                <div class="snapshot-row"><span class="snapshot-label">Admission</span> 
+                <div class="snapshot-row"><span class="snapshot-label">Admission</span>
                     <span class="snapshot-val snapshot-val-success">{{ $editCourse->admission_type == "free" ? "Free" : "Paid"}}</span>
                 </div>
                 <div class="review-divider"></div>
@@ -553,7 +553,7 @@
                         @elseif($certificate_part)
                             Participation
                         @else
-                            
+
                         @endif
                     </span>
                 </div>

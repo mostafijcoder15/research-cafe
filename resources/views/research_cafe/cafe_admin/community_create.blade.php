@@ -2010,11 +2010,30 @@
         2: () => document.getElementById('fShort')?.value.trim().length > 0,
         3: () => document.getElementById('fBio')?.value.trim().length > 0,
         4: () => document.getElementById('fCountry')?.value !== '',
-        //5: () => document.getElementById('fTimezone')?.value !== '',
-		6: () => document.querySelectorAll('#audienceGrid .aud-card.sel-i').length > 0,
-		7: () => document.querySelectorAll('#selectedArea .sel-card').length > 0,
-		8: () => document.querySelectorAll('#secSelectedArea .sel-card').length > 0,
+		5: () => document.querySelectorAll('#audienceGrid .aud-card.sel-i').length > 0,
+		6: () => document.querySelectorAll('#selectedArea .sel-card').length > 0,
+		7: () => document.querySelectorAll('#secSelectedArea .sel-card').length > 0,
     };
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const countrySelect = document.getElementById('fCountry');
+        const prevLoc = document.getElementById('prevLoc');
+
+        function updateCountryPreview() {
+            const countryName = countrySelect.options[countrySelect.selectedIndex]?.text || '';
+
+            prevLoc.innerHTML = '<i class="fi fi-rr-marker"></i> ' +
+                (countrySelect.value ? countryName : '—');
+        }
+
+        // Edit page load
+        updateCountryPreview();
+
+        // When country changes
+        countrySelect.addEventListener('change', updateCountryPreview);
+
+    });
 
     function updateChecklist() {
         let done = 0;
@@ -2345,12 +2364,31 @@
         3:  () => document.getElementById('fBio2')?.value.trim().length > 0,
         4:  () => document.getElementById('fUniversity2')?.value !== '',
         5: () => document.getElementById('fCountry2')?.value !== '',
-        //5:  () => document.getElementById('fTimezone2')?.value !== '',
         6:  () => document.querySelectorAll('#audienceGrid2 .aud-card.sel-i').length > 0,
-        7:  () => document.querySelectorAll('#selectedArea2 .sel-card').length > 0,
-        8:  () => document.querySelectorAll('#secSelectedArea2 .sel-card').length > 0,
-        9: () => document.querySelectorAll('#ambSelectedArea2 .sel-card').length > 0,
+        7: () => document.getElementById('advisor_id2')?.value !== '',
+        8: () => document.getElementById('secretary_id2')?.value !== '',
+        9: () => document.getElementById('ambassador_id')?.value !== '',
     };
+
+     document.addEventListener('DOMContentLoaded', function () {
+
+        const countrySelect = document.getElementById('fCountry2');
+        const prevLoc2 = document.getElementById('prevLoc2');
+
+        function updateCountryPreview2() {
+            const countryName = countrySelect.options[countrySelect.selectedIndex]?.text || '';
+
+            prevLoc2.innerHTML = '<i class="fi fi-rr-marker"></i> ' +
+                (countrySelect.value ? countryName : '—');
+        }
+
+        // Edit page load
+        updateCountryPreview2();
+
+        // When country changes
+        countrySelect.addEventListener('change', updateCountryPreview2);
+
+    });
 
     function updateChecklist2() {
         let done = 0;
