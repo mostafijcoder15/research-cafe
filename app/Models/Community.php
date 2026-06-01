@@ -16,6 +16,7 @@ class Community extends Model
         'short_description',
         'community_bio',
         'country_id',
+        'institute',
         'city',
         'advisor_id',
         'secretary_id',
