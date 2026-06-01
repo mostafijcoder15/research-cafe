@@ -200,8 +200,8 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Event</div>
-                                <h1>All <em>Events</em></h1>
-                                <p class="hero-sub">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet aut totam quia voluptatibus sed repudiandae debitis. Dicta velit ullam laborum praesentium sunt debitis odio eos.</p>
+                                <h1>All Events at Research Café</h1>
+                                <p class="hero-sub">From academic writing to data analysis, discover our events designed to empower researchers at every stage.</p>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">

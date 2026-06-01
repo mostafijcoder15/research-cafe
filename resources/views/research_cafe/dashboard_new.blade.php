@@ -427,6 +427,17 @@
     padding: 3px 12px;
     font-weight: 600;
 }
+.featured-section .feat-header .price-badge {
+	background: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 20px;
+    padding: 10px 22px;
+    margin-right: -28px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
 /* Feat body */
 .featured-section .feat-body {
 	position: relative;
@@ -1339,63 +1350,30 @@
                                     $hasSpeakersContent = $latestEvent->speakers && $latestEvent->speakers->isNotEmpty();
                                 @endphp
                                 @if($hasSpeakersContent)
-                                    <div class="col-lg-3 feat-col feat-col-last d-none">
-                                        <div class="part-label">Speakers</div>
+                                    <div class="speaker-text">Speakers</div>
+                                    <div class="speaker-box">
                                         @foreach($latestEvent->speakers as $speaker)
-                                            <div class="flex-box big">
-                                                <div class="avatar-box">
-                                                    @if($speaker->photo)
-                                                        <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
-                                                    @else
-                                                        <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
-                                                    @endif
+                                        <div class="item speaker-item">
+                                            @if($speaker->photo)
+                                                <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker">
+                                            @else
+                                                <div class="name-text">
+                                                    {{
+                                                        collect(explode(' ', $speaker->name))
+                                                            ->map(fn($word) => strtoupper(substr($word, 0, 1)))
+                                                            ->take(2)
+                                                            ->implode('')
+                                                    }}
                                                 </div>
-                                                {{-- <div class="avatar-box">DN</div> --}}
-                                                <div class="flex-info">
-                                                    <div class="bold-line-sm">{{ $speaker->name }}</div>
-                                                    <div class="flex-label">{{ $speaker->designation }}</div>
-                                                    <div class="uni-name">{{ $speaker->university }}</div>
-                                                </div>
+                                            @endif
+                                            <div class="speaker-popup">
+                                                <div class="bold-line-sm">{{ $speaker->name }}</div>
+                                                <div class="light-text">{{ $speaker->designation }}</div>
+                                                <div class="light-text">{{ $speaker->university }}</div>
                                             </div>
-                                            <div class="inline-divider"></div>
-                                            {{-- <div class="flex-box big">
-                                                <div class="avatar-box">
-                                                    <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
-                                                </div>
-                                                <div class="flex-info">
-                                                    <div class="bold-line-sm">Demo Teacher</div>
-                                                    <div class="flex-label">Sr. Lecturer</div>
-                                                    <div class="uni-name">Demo University</div>
-                                                </div>
-                                            </div> --}}
+                                        </div>
                                         @endforeach
                                     </div>
-                                
-
-                                <div class="speaker-text">Speakers</div>
-                                <div class="speaker-box">
-                                    @foreach($latestEvent->speakers as $speaker)
-                                    <div class="item speaker-item">
-                                        @if($speaker->photo)
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
-                                        @else
-                                            <div class="name-text">
-                                                {{
-                                                    collect(explode(' ', $speaker->name))
-                                                        ->map(fn($word) => strtoupper(substr($word, 0, 1)))
-                                                        ->take(2)
-                                                        ->implode('')
-                                                }}
-                                            </div>
-                                        @endif
-                                        <div class="speaker-popup">
-                                            <div class="bold-line-sm">{{ $speaker->name }}</div>
-                                            <div class="light-text">{{ $speaker->designation }}</div>
-                                            <div class="light-text">{{ $speaker->university }}</div>
-                                        </div>
-                                    </div>
-                                    @endforeach
-                                </div>
                                 @endif
                             </div>
                         </div>
@@ -1426,8 +1404,11 @@
                                         </span>
                                     @endif
                                 </div>
-                                <div class="col-auto d-flex">
-                                    <span class="gen-badge feat-badge">Event</span>
+                                <div class="col-auto">
+                                    <span class="gen-badge feat-badge">Featured Event</span>
+                                    @if($latestEvent->admission_currency && $latestEvent->admission_amount)
+                                        <span class="gen-badge price-badge ms-2">{{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -1480,7 +1461,7 @@
                                                    Expired
                                                 </span>
                                                 @else
-                                                    @php
+                                                    {{-- @php
                                                         $duration = $startDateTime->diff($endDateTime);
                                                         $hours = $duration->h;
                                                         $minutes = $duration->i;
@@ -1495,13 +1476,13 @@
                                                                 {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                             @endif
                                                         </span>
-                                                    @endif
+                                                    @endif --}}
                                                 @endif
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-3 feat-col feat-col-first">
+                                <div class="col-lg-3 feat-col">
                                     <div class="event-details">
                                         @php
                                             $isOnline = $latestEvent->session_format == 'online';
@@ -1563,11 +1544,11 @@
                                                 <span class="bold-line-sm">
                                                     {{ $deadlineDate->format('d M Y, g:i A') }}
                                                     @if($daysLeft > 0)
-                                                        ({{ $daysLeft }} days left)
+                                                        <span class="text-success">({{ $daysLeft }} days left)</span>
                                                     @elseif($daysLeft == 0)
-                                                        (Last day)
+                                                        <span class="text-warning">(Last day)</span>
                                                     @else
-                                                        (Closed)
+                                                        <span class="text-danger">(Closed)</span>
                                                     @endif
                                                 </span>
                                             </div>
@@ -1578,17 +1559,6 @@
                                 <!-- Col 2: Event details -->
                                 <div class="col-lg-3 feat-col">
                                     <div class="event-details">
-                                        @if($latestEvent->languages && $latestEvent->languages->isNotEmpty())
-                                            <div class="flex-box">
-                                                <div class="flex-icon">
-                                                    <i class="fi fi-rr-globe"></i>
-                                                </div>
-                                                <div class="flex-info">
-                                                    <span class="flex-label">Language </span>
-                                                    <span class="bold-line-sm">{{ $latestEvent->languages->pluck('language')->implode(', ') ?? ''}}</span>
-                                                </div>
-                                            </div>
-                                        @endif
                                         @if($latestEvent->audiences && $latestEvent->audiences->isNotEmpty())
                                         @php
                                             $audienceList = [
@@ -1661,7 +1631,7 @@
                                                 </div>
                                             </div>
                                         @endif
-                                        @if($latestEvent->admission_currency && $latestEvent->admission_amount)
+                                        {{-- @if($latestEvent->admission_currency && $latestEvent->admission_amount)
                                             <div class="flex-box">
                                                 <div class="flex-icon">
                                                     <i class="fi fi-rr-ticket"></i>
@@ -1671,7 +1641,7 @@
                                                     <div class="bold-line-sm">{{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}</div>
                                                 </div>
                                             </div>
-                                        @endif
+                                        @endif --}}
                                         @if($latestEvent->host_member_id || $latestEvent->host_company_id)
                                             <div class="flex-box">
                                                 <div class="flex-icon">
@@ -1697,43 +1667,6 @@
                                         @endif
                                     </div>
                                 </div>
-                                <!-- Col 3: Speakers -->
-                                @php
-                                    $hasSpeakersContent = $latestEvent->speakers && $latestEvent->speakers->isNotEmpty();
-                                @endphp
-                                @if($hasSpeakersContent)
-                                    <div class="col-lg-3 feat-col feat-col-last d-none">
-                                        <div class="part-label">Speakers</div>
-                                        @foreach($latestEvent->speakers as $speaker)
-                                            <div class="flex-box big">
-                                                <div class="avatar-box">
-                                                    @if($speaker->photo)
-                                                        <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
-                                                    @else
-                                                        <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
-                                                    @endif
-                                                </div>
-                                                {{-- <div class="avatar-box">DN</div> --}}
-                                                <div class="flex-info">
-                                                    <div class="bold-line-sm">{{ $speaker->name }}</div>
-                                                    <div class="flex-label">{{ $speaker->designation }}</div>
-                                                    <div class="uni-name">{{ $speaker->university }}</div>
-                                                </div>
-                                            </div>
-                                            <div class="inline-divider"></div>
-                                            {{-- <div class="flex-box big">
-                                                <div class="avatar-box">
-                                                    <img src="{{ asset('web/images/male.png') }}" class="img-fluid" alt="Speaker">
-                                                </div>
-                                                <div class="flex-info">
-                                                    <div class="bold-line-sm">Demo Teacher</div>
-                                                    <div class="flex-label">Sr. Lecturer</div>
-                                                    <div class="uni-name">Demo University</div>
-                                                </div>
-                                            </div> --}}
-                                        @endforeach
-                                    </div>
-                                @endif
                             </div>
                         </div>
                         <!-- Footer bar -->
@@ -2071,7 +2004,367 @@
                     @endif
                     <!-- Workshop Strip -->
                     @if($latestWorkshop)
-                        <div class="strip-area workshop mb-4">
+                        <style>
+                            .featured-work-course {
+                                position: relative;
+                                overflow: hidden;
+                                border-radius: var(--radius);
+                                background: #3e7456;
+                            }
+                            .featured-work-course .featured-banner{
+                                position: absolute;
+                                left: 0;
+                                width: 100%;
+                                /* height: 60%; */
+                                height: 12rem;
+                                background-image: url('web/images/resized_image_768x512.png');
+                                background-size: cover;
+                                background-position: center;
+                                z-index: 1;
+                            }
+                            .featured-work-course .featured-banner .inner{
+                                z-index: 2;
+                                position: inherit;
+                                align-content: center;
+                                padding: 4rem 3rem;
+                                height: 12rem;
+                                width: 100%;
+                            }
+                            .featured-work-course .featured-banner .inner::after {
+                                content: "";
+                                position: absolute;
+                                inset: 0;
+                                background: rgba(0, 0, 0, 0.5);
+                            }
+                            .featured-work-course .featured-banner .inner * {
+                                z-index: 2;
+                                position: relative;
+                            }
+                            .featured-work-course .featured-banner .inner .title{
+                                font-size: 20px !important;
+                                font-weight: 700;
+                                color: #fff;
+                                margin-bottom: .3rem;
+                                display: block;
+                            }
+                            .featured-work-course .featured-banner .inner p{
+                                color: #c4c2d2;
+                                font-size: 1rem;
+                                font-weight: 500;
+                            }
+                            .featured-work-course .featured-header {
+                                position: relative;
+                                z-index: 2;
+                                padding: 16px 28px 12px;
+                                border-bottom: 1px solid rgba(68, 68, 170, 0.14);
+                            }
+                            .featured-work-course .featured-header a {
+                                color: #fff;
+                            }
+                            .featured-work-course .featured-header .icon-text .item {
+                                color: #fff;
+                                font-size: 14px;
+                            }
+                            .featured-work-course .featured-header .feat-badge {
+                                background: var(--success-soft);
+                                color: var(--success);
+                                border-radius: 20px;
+                                padding: 3px 12px;
+                                font-weight: 600;
+                            }
+                            .featured-work-course .featured-header .price-badge {
+                                background: var(--success);
+                                font-size: 14px;
+                                font-weight: 600;
+                                color: #fff;
+                                border-radius: 20px;
+                                padding: 10px 22px;
+                                margin-right: -28px;
+                                border-top-right-radius: 0;
+                                border-bottom-right-radius: 0;
+                            }
+                            .featured-work-course .featured-body {
+                                position: relative;
+                                z-index: 2;
+                                /* border: 1px solid #433e6b !important;
+                                border-radius: 20px;
+                                margin: 180px 16px 16px; */
+                                margin: 7.65rem 0 0;
+                            }
+                            .featured-work-course .featured-body .feat-col {
+                                padding: 14px 24px 0;
+                                border-right: 1px solid #57876c;
+                            }
+                            .featured-work-course .featured-body .feat-col:last-child {
+                                border-right: none;
+                            }
+                            .featured-work-course .featured-body .feat-col-first {
+                                padding-left: 28px;
+                            }
+                            .featured-work-course .featured-body .feat-col-last {
+                                padding-right: 28px;
+                            }
+                            .featured-work-course .featured-body .feat-desc {
+                                font-size: 14px;
+                                font-weight: 500;
+                                color: #eae4f8;
+                                line-height: 1.62;
+                                margin-bottom: 18px;
+                            }
+                            .featured-work-course .featured-body .flex-box .flex-icon{
+                                border: 1px solid rgba(68, 68, 170, 0.15);
+                            }
+                            .featured-work-course .featured-body .flex-box .flex-icon img{
+                                width: 30px;
+                                height: 30px;
+                                border-radius: 8px;
+                                margin-top: -5px;
+                            }
+                            .featured-work-course .featured-body .event-details .flex-box{
+                                margin-bottom: 12px;
+                            }
+                            .featured-work-course .featured-body .event-details .flex-box .flex-info{
+                                align-self: flex-start;
+                                line-height: 1.25;
+                            }
+                            .featured-work-course .featured-body .event-details .flex-box .flex-info .bold-line-sm{
+                                font-size: 12px !important;
+                                font-weight: 600;
+                                color: #eae4f8;
+                            }
+                            .featured-work-course .featured-body .event-details .flex-box .flex-info .flex-label{
+                                color: #bcb9d9;
+                            }
+                            .featured-work-course .featured-body .feat-col-last .flex-box .flex-info{
+                                line-height: 1.25;
+                            }
+                            .featured-work-course .featured-body .col-last .btn-rc-primary{
+                                background: var(--success);
+                            }
+                            .featured-work-course .featured-body .col-last .btn-rc-primary:hover{
+                                background: var(--success-light);
+                            }
+                            .featured-work-course .featured-body .col-last .d-flex{
+                                width: fit-content;
+                                margin-left: auto;
+                            }
+                        </style>
+                        <div class="featured-work-course mb-4">
+                            <div class="featured-banner">
+                                <div class="inner">
+                                    <div class="bold-line">
+                                        <a href="{{ url('/event/details/'.$latestWorkshop->id) }}" class="title hov_clr">{{ $latestWorkshop->title }}</a>
+                                    </div>
+                                    <p class="mb-4">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error numquam nemo minus omnis, quisquam maiores tempore molestias iusto magni molestiae iste consequuntur ipsum corporis incidunt?</p>
+                                </div>
+                            </div>
+                            @php
+                                $tz = 'UTC';
+                                $now = \Carbon\Carbon::now($tz);
+                                $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
+                                $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
+
+                                $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+
+                                $hours = floor($totalMinutes / 60);
+                                $minutes = $totalMinutes % 60;
+
+
+                                $formats = [
+                                    'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
+                                    'in_person' => ['icon' => 'fi fi-rr-user', 'label' => 'In Person'],
+                                ];
+
+                                $format = $formats[$latestWorkshop->session_format] ?? null;
+
+                                $city = $latestWorkshop->venue_city;
+                                $country = optional($latestWorkshop->venueCountry)->name;
+
+                                $aud_country = optional($latestWorkshop->audienceCountry)->name;
+
+                            @endphp
+                            <div class="featured-header">
+                                <div class="row align-items-center g-2">
+                                    <div class="col">
+                                        <span class="icon-text me-3">
+                                            @if($latestWorkshop->audience_country == 1000)
+                                                <div class="item">
+                                                    <i class="fi fi-rr-marker"></i>
+                                                    Global
+                                                </div>
+                                            @elseif($aud_country)
+                                                <div class="item">
+                                                    <i class="fi fi-rr-marker"></i>
+                                                    {{ $aud_country }}
+                                                </div>
+                                            @endif
+                                        </span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="gen-badge feat-badge">Featured Workshop</span>
+                                        <span class="gen-badge price-badge ms-2">£50</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="featured-body">
+                                <div class="row g-0">
+                                    <div class="col-lg-3 feat-col feat-col-first">
+                                        <div class="event-details">
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-calendar"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Date </div>
+                                                    <span class="bold-line-sm">
+                                                        {{ $startDateTime->format('d M Y') }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-clock"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Time &amp; Duration </div>
+                                                    <span class="bold-line-sm">
+                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        @if($hours > 0 || $minutes > 0)
+                                                        &middot;
+                                                            @if($hours > 0)
+                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                            @endif
+                                                            @if($minutes > 0)
+                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
+                                                            @endif
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 feat-col">
+                                        <div class="event-details">
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="{{ $format['icon'] }}"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Event Format </div>
+                                                    <span class="bold-line-sm">
+                                                        {{ $format['label'] }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            @php
+                                                $deadlineDateTime = $latestWorkshop->registration_deadline;
+
+                                                $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
+                                                $workDaysLeft = now()->diffInDays($deadline, false);
+                                            @endphp
+                                            @if($deadline)
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-clock"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Registration Closes </div>
+                                                    <span class="bold-line-sm">
+                                                        {{$deadline->format('d M Y')}}, {{ $deadline->format('g:i A') }}
+                                                        @if($workDaysLeft > 0)
+                                                            <span class="text-success">({{ $workDaysLeft }} days left)</span>
+                                                        @elseif($workDaysLeft == 0)
+                                                            <span class="text-warning">(Last day)</span>
+                                                        @else
+                                                            <span class="text-danger">(Closed)</span>
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 feat-col">
+                                        @php
+                                            $hostName = null;
+                                            $hostType = null;
+                                            $hostUni = null;
+
+                                            if ($latestWorkshop->host_type === 'member' && !empty($latestWorkshop->host_member_id)) {
+                                                $hostName = trim(($latestWorkshop->hostMember->first_name ?? '') . ' ' . ($latestWorkshop->hostMember->last_name ?? ''));
+                                                $hostType = 'Member';
+                                                $hostUni = $latestWorkshop->hostMember->university;
+                                            } elseif ($latestWorkshop->host_type === 'company' && !empty($latestWorkshop->host_company_id)) {
+                                                $hostName = $latestWorkshop->hostCompany->name ?? '';
+                                                $hostType = 'Organisation';
+                                                $hostUni = '';
+                                            }
+                                        @endphp
+                                        @if($hostName != null)
+                                        <div class="flex-box">
+                                            <div class="flex-icon">
+                                                <i class="fi fi-rr-user"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="flex-label">Instructor </div>
+                                                <span class="bold-line-sm">
+                                                    {{ $hostName }}  @if($hostUni)· {{ $hostUni }} @endif
+                                                </span>
+                                            </div>
+                                        </div>
+                                        @endif
+                                    </div>
+                                    <div class="col-lg-3 feat-col">
+                                        <div class="col-last text-end">
+                                            @php
+                                                $capacity = (int) ($latestWorkshop->capacity ?? 0);
+                                                $totalRegMembers = (int) ($latestWorkshop->event_reg_members_count ?? 0);
+                                                $seatsLeft = max($capacity - $totalRegMembers, 0);
+                                                $remainingPercentage = $capacity > 0
+                                                        ? ($seatsLeft / $capacity) * 100
+                                                        : 0;
+                                                $isFree = $latestWorkshop->admission_type === 'free';
+
+                                                $amount = $latestWorkshop->admission_amount;
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
+                                                    : number_format($amount, 2);
+                                            @endphp
+                                            <div class="d-flex mb-2">
+                                                @if($seatsLeft == 0)
+                                                    <span class="gen-badge text-success">Full</span>
+                                                @elseif($remainingPercentage < 20)
+                                                    <span class="gen-badge left">
+                                                        Only {{ $seatsLeft }} seats left
+                                                    </span>
+                                                @endif
+                                                <span class="gen-badge ms-2">Max {{ $capacity }}</span>
+                                            </div>
+                                            @if(!$hastWorkshopBooked)
+                                            <a href="{{ url('reserve-a-seat-new') . '/' . $latestWorkshop->id }}">
+                                                <button class="btn-rc btn-rc-primary">Reserve a Seat
+                                                    @if(!$isFree && !empty($amount))
+                                                        —
+                                                        {{ $latestWorkshop->admission_currency }}
+                                                        {{ $formattedAmount }}
+                                                    @endif
+                                                </button>
+                                            </a>
+                                            @else
+                                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
+                                                        <span class="gen-badge gray"> You have already reserved </span>
+                                                    </a>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="strip-area workshop mb-4 d-none">
                             <div class="blob-purple"></div>
                             <div class="blob-crimson"></div>
                             <div class="dot-grid"></div>

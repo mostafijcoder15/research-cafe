@@ -200,8 +200,8 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Course</div>
-                                <h1>All <em>Courses</em></h1>
-                                <p class="hero-sub">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet aut totam quia voluptatibus sed repudiandae debitis. Dicta velit ullam laborum praesentium sunt debitis odio eos.</p>
+                                <h1>All Courses at Research Café</h1>
+                                <p class="hero-sub">Browse expert-crafted courses that give researchers the knowledge, skills, and confidence to excel in their field.</p>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">

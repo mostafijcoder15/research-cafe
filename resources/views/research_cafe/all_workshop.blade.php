@@ -200,8 +200,8 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Workshop</div>
-                                <h1>All <em>Workshops</em></h1>
-                                <p class="hero-sub">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet aut totam quia voluptatibus sed repudiandae debitis. Dicta velit ullam laborum praesentium sunt debitis odio eos.</p>
+                                <h1>All Workshops at Research Café</h1>
+                                <p class="hero-sub">Discover practical, expert-led workshops that equip researchers with the tools and techniques they need to succeed.</p>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
