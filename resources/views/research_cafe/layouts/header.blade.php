@@ -788,7 +788,7 @@
                         <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
                     @else --}}
                         <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
-                        <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li>
+                        {{-- <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}
                         <li><a href="{{ url('/my-booking') }}" class="sub-menu-item">My Booking</a></li>
                         {{-- <li class="has-submenu parent-menu-item">
                             <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
