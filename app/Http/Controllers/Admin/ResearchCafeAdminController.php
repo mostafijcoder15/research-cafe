@@ -1133,8 +1133,22 @@ class ResearchCafeAdminController extends Controller
     }
 
 
-    public function researchCommunityGroup(){
-        return view('research_cafe.cafe_admin.community_group');
+    public function researchCommunityGroup($id){
+
+        $community = Community::findOrFail($id);
+
+        $community_type = $community->community_type;
+        
+        if($community_type == 'country'){
+            $type = 'Country';
+        }else{
+            $type = 'Campus';
+        }
+        $data = [
+            'community'=> $community,
+            'type'=> $type,
+        ];
+        return view('research_cafe.cafe_admin.community_group', $data);
     }
 
 

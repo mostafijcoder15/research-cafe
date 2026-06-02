@@ -959,10 +959,10 @@
 .data-card .card-header.card-header-events .card-header-title .fi {
     color: var(--primary);
 }
-.card-header-right { 
-    display: flex; 
-    align-items: center; 
-    gap: 10px; 
+.card-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 /* ── Type tabs ── */
 .manage-event .data-card .type-tabs {
@@ -1011,7 +1011,7 @@
 	animation: barFill .8s ease-out both;
     transition: width 0.6s ease;
 }
-  
+
 .manage-event .data-card .bar-fill-low {
     background: linear-gradient(90deg, #e74c3c, #ff6b6b);
 }
@@ -1061,9 +1061,9 @@
     font-weight: 600;
     color: #c0392b;
 }
-.manage-event .data-card .empty-state a { 
-    color: #5b5bd6; 
-    font-weight: 700; 
+.manage-event .data-card .empty-state a {
+    color: #5b5bd6;
+    font-weight: 700;
     text-decoration: underline !important;
 }
 
@@ -1079,12 +1079,12 @@
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('admin/dashboard') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="{{ url('admin/manage-community') }}">Manage Communities</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">United Kingdom</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ optional($community->country)->name ?? '' }}</li>
                     </ul>
                 </nav>
             </div>
             <div class="col-md-3 text-end">
-                
+
             </div>
             <div class="col-md-12">
                 <!-- ── HERO ── -->
@@ -1097,18 +1097,18 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <div class="sec-eyebrow">Country Community · United Kingdom</div>
+                                <div class="sec-eyebrow">{{ $type ?? '' }} Community · {{ optional($community->country)->name ?? '' }}</div>
                                 <h1>
-                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" alt="">
-                                    United Kingdom Community
+                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($community,'country.iso_3166_2','')).'.svg' }}" alt="">
+                                    {{ $community->community_name }}
                                 </h1>
-                                <p class="hero-sub">A national hub for UK-based researchers, academics & students — connecting minds, sharing knowledge and growing together across disciplines.</p>
+                                <p class="hero-sub">{{ $community->community_bio }}</p>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-badges text-end mb-3">
                                     <span class="gen-badge country">
                                         <i class="fi fi-rr-globe fi-sm"></i>
-                                        Country
+                                        {{ $type ?? '' }}
                                     </span>
                                     <span class="gen-badge green ms-1">Active</span>
                                     {{-- <span class="gen-badge orange ms-1">Draft</span>
@@ -1140,22 +1140,27 @@
                     <div class="tab-menu">
                         <div class="comm-tabs">
                             <button class="ctab act" onclick="switchTab('feed',this)">
-                                <i class="fi fi-rr-home"></i> 
-                                Feed 
+                                <i class="fi fi-rr-home"></i>
+                                Feed
                                 <span class="ctab-badge">12</span>
                             </button>
                             <button class="ctab" onclick="switchTab('events',this)">
-                                <i class="fi fi-rr-calendar"></i> 
-                                Events 
+                                <i class="fi fi-rr-calendar"></i>
+                                Events
                                 <span class="ctab-badge">5</span>
                             </button>
                             <button class="ctab" onclick="switchTab('members',this)">
-                                <i class="fi fi-rr-users"></i> 
+                                <i class="fi fi-rr-users"></i>
                                 Members
                             </button>
                             <button class="ctab" onclick="switchTab('about',this)">
-                                <i class="fi fi-rr-info"></i> 
+                                <i class="fi fi-rr-info"></i>
                                 About
+                            </button>
+                            <button class="ctab" onclick="switchTab('approval_waiting',this)">
+                                <i class="fi fi-rr-info"></i>
+                                Approval Waiting
+                                <span class="ctab-badge">12</span>
                             </button>
                         </div>
                         <button class="btn gen_btn manage-btn">
@@ -1206,12 +1211,12 @@
                                     </div>
                                     <div class="compose-toolbar">
                                         <label class="compose-tool">
-                                            <i class="fi fi-rr-picture"></i> 
+                                            <i class="fi fi-rr-picture"></i>
                                             Photo
                                             <span id="fileText"></span>
-                                            <input 
-                                                type="file" 
-                                                name="file" 
+                                            <input
+                                                type="file"
+                                                name="file"
                                                 accept=".jpg,.png,.jpeg"
                                                 hidden
                                                 onchange="showFileName(this)"
@@ -1653,8 +1658,7 @@
                             </div>
                         </div>
                         <!-- /tab-events -->
-                        <!-- ════ MEMBERS TAB ════ -->
-                        <div id="tab-members" class="page-tab-content">
+                           <div id="tab-members" class="page-tab-content">
                             <div class="tab-header">
                                 <div>
                                     <div class="bold-line">Community Members</div>
@@ -1731,7 +1735,7 @@
                                                 <div class="icon-text mt-0">
                                                     <span class="item">
                                                         {{-- <i class="fi fi-rr-calendar" title="Joined Date"></i> --}}
-                                                        Joined: 
+                                                        Joined:
                                                         13 Dec 2025
                                                     </span>
                                                 </div>
@@ -1753,7 +1757,7 @@
                                                 <div class="light-text mt-0">BSc Psychology</div>
                                                 <div class="icon-text mt-0">
                                                     <span class="item">
-                                                        Joined: 
+                                                        Joined:
                                                         13 Dec 2025
                                                     </span>
                                                 </div>
@@ -1775,7 +1779,7 @@
                                                 <div class="light-text mt-0">PhD Economics</div>
                                                 <div class="icon-text mt-0">
                                                     <span class="item">
-                                                        Joined: 
+                                                        Joined:
                                                         13 Dec 2025
                                                     </span>
                                                 </div>
@@ -1797,7 +1801,7 @@
                                                 <div class="light-text mt-0">MSc Neuroscience</div>
                                                 <div class="icon-text mt-0">
                                                     <span class="item">
-                                                        Joined: 
+                                                        Joined:
                                                         13 Dec 2025
                                                     </span>
                                                 </div>
@@ -1812,7 +1816,8 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- /tab-members -->
+                        <!-- /tab-members --><!-- ════ MEMBERS TAB ════ -->
+
                         <!-- ════ ABOUT TAB ════ -->
                         <div id="tab-about" class="page-tab-content">
                             <div class="rc-card mb-4">
@@ -1823,29 +1828,28 @@
                                     <span class="card-title-rc">About This Community</span>
                                 </div>
                                 <p class="about-description mt-3">
-                                    The United Kingdom Community is a national hub for researchers, academics and students based across the UK. We bring together people from diverse disciplines and institutions to foster collaboration, share knowledge and support one another's research journeys.<br><br>
-                                    Whether you're a first-year undergraduate writing your first essay or a tenured professor leading a major funded project, you are welcome here. Our community hosts regular events, workshops and discussions — all designed to help you grow as a researcher and as a person.
+                                    {{ $community->short_description }}
                                 </p>
                                 <div class="stat-list">
                                     <div class="stat-row">
                                         <i class="fi fi-rr-marker"></i>
                                         <span class="stat-label">Location</span>
-                                        <span class="stat-val">United Kingdom</span>
+                                        <span class="stat-val">{{ optional($community->country)->name ?? '' }}m</span>
                                     </div>
-                                    <div class="stat-row">
+                                    {{-- <div class="stat-row">
                                         <i class="fi fi-rr-clock"></i>
                                         <span class="stat-label">Timezone</span>
                                         <span class="stat-val">Europe/London (GMT+0)</span>
-                                    </div>
+                                    </div> --}}
                                     <div class="stat-row">
                                         <i class="fi fi-rr-eye"></i>
                                         <span class="stat-label">Visibility</span>
-                                        <span class="stat-val">Public</span>
+                                        <span class="stat-val">{{ $community->visibility == 'public' ? 'Public' : 'Unlisted'}} </span>
                                     </div>
                                     <div class="stat-row">
                                         <i class="fi fi-rr-route"></i>
                                         <span class="stat-label">Founded</span>
-                                        <span class="stat-val">January 2023</span>
+                                        <span class="stat-val">{{ \Carbon\Carbon::parse($community->created_at)->format('M Y') }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -1877,6 +1881,68 @@
                             </div>
                         </div>
                         <!-- /tab-about -->
+                         <!-- /tab-pendign -->
+                           <div id="tab-approval_waiting" class="page-tab-content">
+                            <div class="tab-header">
+                                <div>
+                                    <div class="bold-line">Community Members</div>
+                                    <div class="light-text">1,247 members across the United Kingdom</div>
+                                </div>
+                                <input class="members-search" placeholder="Search members…"/>
+                            </div>
+                            <div class="rc-card mb-4">
+                                <div class="card-header-rc">
+                                    <div class="card-icon">
+                                        <i class="fi fi-rr-star"></i>
+                                    </div>
+                                    <span class="card-title-rc">Community Leadership</span>
+                                </div>
+                                <div class="flex-item-list mt-4">
+                                    <div class="flex-item">
+                                        <div class="left">
+                                            RM
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold-line-sm">Dr. Rachel Moore</div>
+                                            <div class="light-text mt-0">Senior Research Fellow · University of Birmingham</div>
+                                        </div>
+                                        <span class="gen-badge dark-blue">Advisor</span>
+                                    </div>
+                                    <div class="flex-item">
+                                        <div class="left">
+                                            JM
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold-line-sm">Prof. James Miller</div>
+                                            <div class="light-text mt-0">Academic Advisor · University of Oxford</div>
+                                        </div>
+                                        <span class="gen-badge dark-blue">Advisor</span>
+                                    </div>
+                                    <div class="flex-item">
+                                        <div class="left">
+                                            SR
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold-line-sm">Sara Reynolds</div>
+                                            <div class="light-text mt-0">PhD Computational Biology, Year 1</div>
+                                        </div>
+                                        <span class="gen-badge red">Ambassador</span>
+                                    </div>
+                                    <div class="flex-item">
+                                        <div class="left">
+                                            AK
+                                        </div>
+                                        <div class="right">
+                                            <div class="bold-line-sm">Dr. Aisha Khan</div>
+                                            <div class="light-text mt-0">Senior Lecturer · Aston University</div>
+                                        </div>
+                                        <span class="gen-badge">Secretary</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- /tab-pending --><!-- ════  pending TAB ════ -->
                     </div>
                     <!-- /left column -->
                     <!-- ── SIDEBAR ── -->
@@ -1888,9 +1954,9 @@
                                     <i class="fi fi-rr-info"></i>
                                 </div>
                                 <span class="card-title-rc">About This Community</span>
-                                <span class="light-text">In-Country Community</span>
+                                <span class="light-text">In-{{ $type ?? '' }} Community</span>
                             </div>
-                            <p class="about-text">A national hub for UK-based researchers, academics &amp; students to connect, collaborate and grow.</p>
+                            <p class="about-text">{{ $community->community_bio }}</p>
                             <div class="stat-list">
                                 <div class="stat-row">
                                     <i class="fi fi-rr-users"></i>
@@ -1900,12 +1966,12 @@
                                 <div class="stat-row">
                                     <i class="fi fi-rr-globe"></i>
                                     <span class="stat-label">Type</span>
-                                    <span class="stat-val">Country</span>
+                                    <span class="stat-val">{{ $type ?? '' }}</span>
                                 </div>
                                 <div class="stat-row">
                                     <i class="fi fi-rr-lock"></i>
                                     <span class="stat-label">Join Policy</span>
-                                    <span class="stat-val">Request to Join</span>
+                                    <span class="stat-val">{{ ucfirst($community->join_policy) }} to Join</span>
                                 </div>
                                 <div class="stat-row">
                                     <i class="fi fi-rr-calendar"></i>
@@ -2005,8 +2071,8 @@
                         <!-- Events Table -->
                         <div class="sec-label">
                             <div class="row">
-                                <div class="col-md-9"> 
-                                    All Events 
+                                <div class="col-md-9">
+                                    All Events
                                 </div>
                                 <div class="col-md-3 text-end">
                                     <a href="javascript:void()" type="button" class="btn gen_btn create-event-btn">Create New Event</a>
@@ -2344,12 +2410,12 @@
                                                     <strong>3</strong> events
                                             </span>
                                             <div class="pagination-controls">
-                                                
+
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div> 
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2530,7 +2596,7 @@
             toast.style.transform = 'translateY(80px)';
             toast.style.opacity = '0';
         }, 3000);
-    } 
+    }
 
     /* ── EDITOR ── */
     function initQuillEditors() {
@@ -2614,7 +2680,7 @@
                 el.classList.remove('act');
             });
 
-        } 
+        }
         // IF MANAGE EVENT IS ALREADY OPEN
         else {
 
