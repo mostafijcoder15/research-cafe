@@ -2,7 +2,53 @@
 @push('title') Reserve Your Seat @endpush
 @push('css')
 <style>
-      
+    .hero .hero-content h1{
+        font-weight: 400;
+    }
+    .hero .hero-sub .fi{
+        font-size: .75rem;
+        margin-right: 4px;
+        top: 1px;
+        position: relative;
+    }
+    .hero .hero-sub img{
+        width: 1.25rem;
+        border-radius: .25rem;
+        margin-left: .25rem;
+    }
+    .hero .hero-sub .bold{
+        font-weight: 700;
+    }
+    .event-page .hero .gen-badge{
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
+    .workshop-page .hero .gen-badge{
+        background: var(--success-soft);
+        color: var(--success);
+    }
+    .course-page .hero .gen-badge{
+        background: var(--accent-soft);
+        color: var(--accent-c);
+    }
+    .event-page .hero .hero-content .sec-eyebrow {
+        color: var(--primary);
+    }
+    .event-page .hero .hero-content .sec-eyebrow::before {
+        background: var(--primary);
+    }
+    .workshop-page .hero .hero-content .sec-eyebrow {
+        color: var(--success);
+    }
+    .workshop-page .hero .hero-content .sec-eyebrow::before {
+        background: var(--success);
+    }
+    .course-page .hero .hero-content .sec-eyebrow {
+        color: var(--accent-c);
+    }
+    .course-page .hero .hero-content .sec-eyebrow::before {
+        background: var(--accent-c);
+    }
     .page_title .sub_line{
         color: #737578;
         font-weight: 300;
@@ -250,6 +296,36 @@
         border-top-left-radius: 0.75rem;
         border-top-right-radius: .75rem;
         background-image: linear-gradient(to right, #413c6d 80%, #6e436e);
+        background: linear-gradient(135deg, #232045 0%, #2e9e61 40%, #38a26a 100%);
+    }
+    .reserve_a_seat .right_box .event_box .user-info-item .left img{
+        border-radius: 8px;
+        margin-top: 4px;
+    }
+    .reserve_a_seat .right_box .event_box .user-info-item .right .bold-line-sm{
+        color: #fff;
+    }
+    .reserve_a_seat .right_box .event_box .user-info-item .right .light-text{
+        color: #bcb9d9;
+    }
+    .event-page .reserve_a_seat .right_box .event_box {
+        background: linear-gradient(135deg, #232045 0%, #5b5bd6 40%, #5b5bd6 100%);
+    }
+    .workshop-page .reserve_a_seat .right_box .event_box {
+        background: linear-gradient(135deg, #232045 0%, #2e9e61 40%, #38a26a 100%);
+    }
+    .course-page .reserve_a_seat .right_box .event_box {
+        background: linear-gradient(135deg, #232045 0%, #c43e0e 40%, #c6481c 100%);
+    }
+    .reserve_a_seat .right_box .event_box::before {
+        content: '';
+        position: absolute;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        border: 28px solid rgba(255, 255, 255, 0.08);
+        right: -40px;
+        top: -50px;
     }
     .reserve_a_seat .right_box .event_box .featured_bdg {
         font-weight: 600;
@@ -700,22 +776,32 @@
     .user-info-item .left .fi {
         background: var(--primary-soft);
         font-size: 14px;
-        width: 1.75rem;
-        height: 1.75rem;
+        width: 1.875rem;
+        height: 1.875rem;
         border-radius: .375rem;
         text-align: center;
-        line-height: 30px;
+        line-height: 32px;
         color: var(--primary);
         display: block;
-        margin-top: 0.45rem;
+        margin-top: 0.3rem;
     }
     .user-info-item .right {
         width: calc(100% - 2rem);
+        align-self: flex-start;
+        line-height: 1.25;
     }
 </style>
 @endpush
 @section('content')
-<div class="row">
+<div class="row
+@if($featuredEvent->create_type=="event")
+event-page
+@elseif($featuredEvent->create_type=="workshop")
+workshop-page
+@elseif($featuredEvent->create_type=="course")
+course-page
+@endif
+">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
@@ -727,13 +813,100 @@
                     </ul>
                 </nav>
 
-                <h6 class="page_title mb-2">
-                    <i class="fi fi-rr-reservation-table"></i>
-                    Reserve Your Seat
-                    {{-- <span class="sub_line">Complete the form below to secure your place at the masterclass.</span> --}}
-                </h6>
+                <div class="hero mb-4">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dots"></div>
+                    <div class="hero-stripes"></div>
+                    <div class="hero-blob-purple"></div>
+                    <div class="hero-blob-crimson"></div>
+                    <div class="px-4 hero-content">
+                        <div class="row align-items-center hero-inner">
+                            <div class="col">
+                                <div class="sec-eyebrow">
+                                    <div class="gen-badge">
+                                        @php
+                                            $type = [
+                                                'event'=>'Event',
+                                                'workshop'=>'Workshop',
+                                                'course'=>'Course',
+                                            ];
+                                        @endphp
+                                        {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }} 
+                                    </div>
+                                    Reserve Your Seat
+                                </div>
+                                <h1>{{ $featuredEvent->title }}</h1>
+                                <span class="hero-sub">
+                                    <i class="fi fi-rr-calendar"></i>
+                                    @php
+                                        $tz = 'UTC';
+                                        $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
+                                        $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
+                                        //$now = \Carbon\Carbon::now($tz); 
+                                        //$isEnded = $now->greaterThan($eventEndDate);
 
-                <div class="main_title">{{ $featuredEvent->title }}</div>
+                                        $duration = $eventStartDate->diff($eventEndDate);
+
+                                        $parts = [];
+
+                                        if ($duration->d > 0) {
+                                            $parts[] = $duration->d . ' day' . ($duration->d > 1 ? 's' : '');
+                                        }
+
+                                        if ($duration->h > 0) {
+                                            $parts[] = $duration->h . ' hour' . ($duration->h > 1 ? 's' : '');
+                                        }
+
+                                        if ($duration->i > 0) {
+                                            $parts[] = $duration->i . ' minute' . ($duration->i > 1 ? 's' : '');
+                                        }
+
+                                        $isOnline = $featuredEvent->session_format == 'online';
+                                        $isInPerson = $featuredEvent->session_format == 'in_person';
+                                        
+                                    @endphp
+                                    Date : <span class="bold">{{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}</span>
+                                </span>
+                                <span class="hero-sub ms-2">
+                                    <i class="fi fi-rr-clock"></i>
+                                    Time & Duration : <span class="bold">{{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }} 
+                                            ( {{ implode(' ', $parts) }} )</span>
+                                </span>
+                                @if($isOnline || $isInPerson)
+                                <span class="hero-sub ms-2">
+                                    @if($isOnline)
+                                        <i class="fi fi-rr-computer"></i>
+                                    @elseif($isInPerson)
+                                        <i class="fi fi-rr-marker"></i>
+                                    @endif
+                                    Format : <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }}</span>
+                                </span>
+                                @endif
+                            </div>
+                            <div class="col-auto">
+                                {{-- <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $upcomingBooking ?? 0}}</div>
+                                        <div class="stat-label">Upcoming</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">0</div>
+                                        <div class="stat-label">Attended</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $totalBookings ?? 0}}</div>
+                                        <div class="stat-label">Total<br>Bookings</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value stat-value-warn">{{ $formattedPaid ?? 0}}</div>
+                                        <div class="stat-label">Total Paid</div>
+                                    </div>
+                                </div> --}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-rule"></div>
+                </div>
 
                 <div class="reserve_a_seat">
                     <div class="row">
@@ -774,7 +947,7 @@
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="row">
-                                                    <div class="col-md-6 mb-2">
+                                                    <div class="col-md-6 mb-3">
                                                         <div class="user-info-item">
                                                             <div class="left">
                                                                 <i class="fi fi-rr-user"></i>
@@ -785,7 +958,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6 mb-2">
+                                                    <div class="col-md-6 mb-3">
                                                         <div class="user-info-item">
                                                             <div class="left">
                                                                 <i class="fi fi-rr-envelope"></i>
@@ -840,7 +1013,7 @@
                                         <div class="row g-3">
                                             <div class="col-md-12 form-group">
                                                 <label for="phone" class="form-label">Phone Number<span class="text-danger">*</span></label>
-                                                <input type="text" name="phone" class="form-control" placeholder="Phone Number" required="">
+                                                <input type="text" name="phone" class="form-control" placeholder="Provide Phone Number" required="">
                                             </div> 
                                         </div>
                                     </div>
@@ -859,7 +1032,7 @@
                                         <div class="row"> 
                                             <div class="col-md-12 form-group mb-3">
                                                 <label for="study_field" class="form-label">Field of Study <span class="text-danger">*</span></label>
-                                                <input type="text" name="study_field" class="form-control" placeholder="Field of Study" required="">
+                                                <input type="text" name="study_field" class="form-control" placeholder="Provide Field of Study" required="">
                                             </div>
                                             {{-- <div class="col-md-12 form-group">
                                                 <label for="challenge" class="form-label">What's your biggest challenge?</label>
@@ -1083,7 +1256,7 @@
                         <div class="col-md-4">
                             <div class="right_box">
                                 <div class="event_box">
-                                    <span class="simpl_bdg featured_bdg">
+                                    {{-- <span class="simpl_bdg featured_bdg">
                                         <span class="dot">&nbsp;</span>
                                         @php
                                             $type = [
@@ -1094,7 +1267,6 @@
                                         @endphp
                                         {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }} 
                                     </span>
-                                    {{-- <div class="title">{{ $featuredEvent->title }}</div> --}}
                                     <div class="item">
                                         <i class="fi fi-rr-calendar"></i>
                                         @php
@@ -1138,35 +1310,58 @@
                                     @if($isOnline || $isInPerson)
                                         <div class="item">
                                             @if($isOnline)
-                                               <i class="fi fi-rr-live-alt"></i>
+                                                <i class="fi fi-rr-live-alt"></i>
                                             @elseif($isInPerson)
                                                 <i class="fi fi-rr-marker"></i>
                                             @endif
                                             
                                             <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                                         </div>
-                                    @endif
+                                    @endif --}}
+                                    
                                     @php
                                         $hostName = null;
                                         $hostType = null;
                                         $hostUni = null;
+                                        $hostDes = null;
+                                        $hostCoun = null;
 
                                         if ($featuredEvent->host_type === 'member' && !empty($featuredEvent->host_member_id)) {
                                             $hostName = trim(($featuredEvent->hostMember->first_name ?? '') . ' ' . ($featuredEvent->hostMember->last_name ?? ''));
                                             $hostType = 'Member';
                                             $hostUni = $featuredEvent->hostMember->university;
+                                            $hostDes = $featuredEvent->hostMember->designation;
+                                            $hostCoun = $featuredEvent->hostMember->country->name;
                                         } elseif ($featuredEvent->host_type === 'company' && !empty($featuredEvent->host_company_id)) {
                                             $hostName = $featuredEvent->hostCompany->name ?? '';
                                             $hostType = 'Organisation';
                                             $hostUni = '';
+                                            $hostDes = '';
+                                            $hostCoun = '';
                                         }
                                     @endphp
                                     @if($hostName != null)
-                                        <div class="item pb-0">
-                                            <i class="fi fi-rr-network"></i>
-                                            <span class="bold">Hosted by {{ $hostName }}</span>
+                                        <div class="user-info-item mb-3">
+                                            <div class="left">
+                                                <i class="fi fi-rr-user"></i>
+                                            </div>
+                                            <div class="right">
+                                                <div class="light-text">Host</div>
+                                                <div class="bold-line-sm">{{ $hostName }}</div>
+                                                <div class="light-text">{{ $hostDes }}</div>
+                                                <div class="light-text">{{ $hostUni }}, {{ $hostCoun }}</div>
+                                            </div>
                                         </div>
                                     @endif
+                                    <div class="user-info-item">
+                                        <div class="left">
+                                            <img src="{{ asset('/web/images/ra-square-logo-blue.png') }}" height="32" alt="">
+                                        </div>
+                                        <div class="right">
+                                            <div class="light-text">Event By</div>
+                                            <div class="bold-line-sm">Research Café</div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="order_other">
                                     <div class="light_text mb-3 light_title">Order Summary</div>
