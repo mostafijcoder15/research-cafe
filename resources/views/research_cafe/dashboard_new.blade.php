@@ -1340,40 +1340,18 @@
     font-weight: 700;
 }
 
-.image-actions {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    opacity: 0;
-    transition: .3s;
+.delete-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    opacity:0;
+    transition:.3s;
 }
 
-.user-box:hover .image-actions {
-    opacity: 1;
+.user-box.saved:hover .delete-btn{
+    opacity:1;
 }
 
-.upload-btn,
-.delete-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: #333;
-}
-
-.delete-btn {
-    background: #dc3545;
-    color: #fff;
-}
 </style>
 @endpush
 @section('content')
@@ -1394,21 +1372,44 @@
                                 <div class="sec-eyebrow">Member Dashboard</div>
                                 <div class="welcome-flex">
                                     <div class="left">
-                                        <div class="user-box">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" id="profilePreview" alt="">
+                                        @php
+                                            $hasPhoto = !empty($cafeUser->profile_photo);
+                                        @endphp
 
+                                        <div class="user-box {{ $hasPhoto ? 'saved' : '' }}">
+                                            <!-- Your Photo -->
+                                            <img
+                                                src="{{ $hasPhoto
+                                                        ? tmp_aws_media($cafeUser->profile_photo)
+                                                        : asset('web/images/01.jpg') }}"
+                                                id="profilePreview"
+                                                class="img-fluid"
+                                                alt="Profile">
                                             <div class="image-actions">
                                                 <label for="profilePhoto" class="upload-btn">
                                                     <i class="fi fi-rr-camera"></i>
                                                 </label>
 
-                                                <button type="button" class="delete-btn d-none" id="removePhoto">
-                                                    <i class="fi fi-rr-trash"></i>
-                                                </button>
+                                                @if($hasPhoto)
+                                                    <button type="button" class="delete-btn" id="removePhoto">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </button>
+                                                @endif
                                             </div>
 
-                                            <input type="file" id="profilePhoto" name="profile_photo" accept="image/*" hidden>
+                                            <input type="file"
+                                                id="profilePhoto"
+                                                name="profile_photo"
+                                                accept="image/*"
+                                                hidden>
                                         </div>
+                                        <button type="submit"
+                                                class="btn btn-primary mt-3 d-none"
+                                                id="savePhotoBtn">
+                                            Save Photo
+                                        </button>
+
+
                                         {{-- <div class="user-box">
                                             <!-- Your Photo -->
                                             <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="">
@@ -1759,7 +1760,7 @@
                                             </div>
                                         </div>
                                         @endif
-                                        @if($latestEvent->venue_name || $latestEvent->venue_city || $latestEvent->venue_address)
+                                        {{-- @if($latestEvent->venue_name || $latestEvent->venue_city || $latestEvent->venue_address)
                                         <div class="flex-box">
                                             <div class="flex-icon">
                                                 <i class="fi fi-rr-marker"></i>
@@ -1782,7 +1783,7 @@
                                                 @endif
                                             </div>
                                         </div>
-                                        @endif
+                                        @endif --}}
                                         @if(!empty($latestEvent->registration_deadline))
                                             @php
                                                 $deadlineStr = $latestEvent->registration_deadline;
@@ -1954,6 +1955,21 @@
 
                                         // show warning when 80%+ booked (20% left)
                                         $showLimited = $percentBooked >= 80;
+
+                                        // Registration deadline check
+                                        $registrationClosed = false;
+
+                                        if (!empty($latestEvent->registration_deadline)) {
+                                            $deadline = \Carbon\Carbon::parse($latestEvent->registration_deadline);
+
+                                            // Deadline date passed
+                                            $registrationClosed = now()->gt($deadline);
+                                        }
+
+                                        // Disable registration if full OR deadline passed
+                                        $isClosed = $isFull || $registrationClosed;
+
+
                                     @endphp
 
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
@@ -1969,9 +1985,16 @@
                                             @endif
                                         </span>
                                         <span class="gen-badge">Live Q&amp;A</span>
-                                        <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
+
+                                        {{-- <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
                                             <button class="btn-rc btn-rc-primary {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
-                                                {{ $isFull ? 'Sold Out' : 'Reserve a Seat' }}
+                                                {{ $isFull ? 'Reserve Closed' : 'Reserve a Seat' }}
+                                            </button>
+                                        </a> --}}
+
+                                        <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
+                                            <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
+                                                {{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
                                             </button>
                                         </a>
                                     </div>
@@ -2112,8 +2135,8 @@
                                                 @if(!empty($event->host_company_id) || !empty($event->host_member_id))
                                                     <div class="item drop-pop">
                                                         <i class="fi fi-rr-user"></i>Host &nbsp;
-                                                        <strong>
-                                                            {{-- {{ optional($event->added_by)->name}} --}}
+                                                        {{-- <strong>
+
                                                             @if($event->host_member_id)
                                                                 {{ optional($event->hostMember)->first_name }}
                                                                 {{ optional($event->hostMember)->last_name }}
@@ -2121,13 +2144,20 @@
                                                             @elseif($event->host_company_id)
                                                                 {{ optional($event->hostCompany)->name }}
                                                             @endif
-                                                        </strong>
+                                                        </strong> --}}
                                                         <div class="drop-popup">
                                                             <div class="bold-line-sm">
-                                                                Mostafizur Rahman
+                                                                @if($event->host_member_id)
+                                                                    {{ optional($event->hostMember)->first_name }}
+                                                                    {{ optional($event->hostMember)->last_name }}
+                                                                @else
+                                                                    {{ optional($event->hostCompany)->name }}
+                                                                @endif
                                                             </div>
-                                                            <div class="light-text">Consultant</div>
-                                                            <div class="light-text">Aston University, United Kingdom</div>
+                                                            @if($event->host_member_id)
+                                                                <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
+                                                                <div class="light-text">{{ optional($event->hostMember)->university }}, {{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
+                                                            @endif
                                                         </div>
                                                     </div>
 
@@ -2318,6 +2348,14 @@
 
                                 $aud_country = optional($latestWorkshop->audienceCountry)->name;
 
+                                $isFree = $latestWorkshop->admission_type === 'free';
+
+                                $amount = $latestWorkshop->admission_amount;
+                                $formattedAmount = fmod($amount, 1) == 0
+                                    ? number_format($amount, 0)
+                                    : number_format($amount, 2);
+
+
                             @endphp
                             <div class="featured-header">
                                 <div class="row align-items-center g-2">
@@ -2339,7 +2377,7 @@
                                     <div class="col-auto">
                                         {{-- <span class="gen-badge feat-badge">Featured Workshop</span> --}}
                                         <span class="gen-badge price-badge ms-2">
-                                            <span>£50</span>
+                                            <span>@if(!$isFree && !empty($amount)) {{ $latestWorkshop->admission_currency }} {{ $formattedAmount  }}@else Free @endif</span>
                                             <span>Workshop</span>
                                         </span>
                                     </div>
@@ -2479,12 +2517,18 @@
                                                 $remainingPercentage = $capacity > 0
                                                         ? ($seatsLeft / $capacity) * 100
                                                         : 0;
-                                                $isFree = $latestWorkshop->admission_type === 'free';
+                                                // Registration deadline check
+                                                $registrationClosed = false;
 
-                                                $amount = $latestWorkshop->admission_amount;
-                                                $formattedAmount = fmod($amount, 1) == 0
-                                                    ? number_format($amount, 0)
-                                                    : number_format($amount, 2);
+                                                if (!empty($latestEvent->registration_deadline)) {
+                                                    $deadline = \Carbon\Carbon::parse($latestEvent->registration_deadline);
+
+                                                    // Deadline date passed
+                                                    $registrationClosed = now()->gt($deadline);
+                                                }
+
+                                                // Disable registration if full OR deadline passed
+                                                $isClosed = $registrationClosed;
                                             @endphp
                                             <div class="d-flex mb-2">
                                                 @if($seatsLeft == 0)
@@ -2500,8 +2544,8 @@
                                                 </span>
                                             </div>
                                             @if(!$hastWorkshopBooked)
-                                            <a href="{{ url('reserve-a-seat-new') . '/' . $latestWorkshop->id }}">
-                                                <button class="btn-rc btn-rc-primary">Reserve a Seat
+                                            <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id) }}">
+                                                <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
                                                     @if(!$isFree && !empty($amount))
                                                         —
                                                         {{ $latestWorkshop->admission_currency }}
@@ -2632,9 +2676,23 @@
                                                     }
                                                 @endphp
                                                 <div class="icon-text">
-                                                    @if($hostName)
+                                                    {{-- @if($hostName)
                                                         <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>Trainer &nbsp;<strong>{{ $hostName }}</strong></div>
-                                                    @endif
+                                                    @endif --}}
+
+                                                    <div class="item drop-pop">
+                                                        <i class="fi fi-rr-user"></i>Trainer &nbsp;
+
+                                                        <div class="drop-popup">
+                                                            <div class="bold-line-sm">
+                                                                {{ $hostName }}
+                                                            </div>
+                                                            @if($workshop->host_member_id)
+                                                                <div class="light-text">{{ optional($workshop->hostMember)->designation }}</div>
+                                                                <div class="light-text">{{ optional($workshop->hostMember)->university }}, {{ optional(optional($workshop->hostMember)->instituteCountry)->name }}</div>
+                                                            @endif
+                                                        </div>
+                                                    </div>
                                                 </div>
 
                                                 @php
@@ -2837,6 +2895,13 @@
                                 $format = $formats[$latestCourse->session_format] ?? null;
                                 $aud_country_course = optional($latestCourse->audienceCountry)->name;
 
+                                $isFree = $latestCourse->admission_type === 'free';
+
+                                $amount = $latestCourse->admission_amount;
+                                $formattedAmount = fmod($amount, 1) == 0
+                                    ? number_format($amount, 0)
+                                    : number_format($amount, 2);
+
                             @endphp
                             <div class="featured-header">
                                 <div class="row align-items-center g-2">
@@ -2858,7 +2923,7 @@
                                     <div class="col-auto">
                                         {{-- <span class="gen-badge feat-badge">Featured Course</span> --}}
                                         <span class="gen-badge price-badge ms-2">
-                                            <span>£50</span>
+                                            <span>@if(!$isFree && !empty($amount)) {{ $latestCourse->admission_currency }} {{ $formattedAmount }} @else Free @endif</span>
                                             <span>Course</span>
                                         </span>
                                     </div>
@@ -3008,6 +3073,19 @@
                                                 $formattedAmount = fmod($amount, 1) == 0
                                                     ? number_format($amount, 0)
                                                     : number_format($amount, 2);
+
+                                                // Registration deadline check
+                                                $registrationClosed = false;
+
+                                                if (!empty($latestCourse->registration_deadline)) {
+                                                    $deadline = \Carbon\Carbon::parse($latestCourse->registration_deadline);
+
+                                                    // Deadline date passed
+                                                    $registrationClosed = now()->gt($deadline);
+                                                }
+
+                                                // Disable registration if full OR deadline passed
+                                                $isClosed = (!$isFree && !empty($amount)) || $registrationClosed;
                                             @endphp
 
                                             <div class="d-flex mb-2">
@@ -3023,8 +3101,13 @@
                                                     Maximum Participant {{ $capacity }}
                                                 </span>
                                             </div>
-                                            @if(!$isFree && !empty($amount))
-                                                <button class="btn-rc btn-rc-primary">Enroll Now</button>
+                                            @if($isClosed)
+                                                {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
+                                                <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
+                                                <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
+                                                    {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
+                                                </button>
+                                            </a>
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ $latestCourse->admission_currency }} {{ $formattedAmount }}</button> --}}
                                             @endif
                                         </div>
@@ -3153,9 +3236,22 @@
                                                 @endphp
 
                                                 <div class="icon-text">
-                                                    @if($hostName)
+                                                    {{-- @if($hostName)
                                                         <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>Instructor &nbsp;<strong>{{ $hostName }}</strong></div>
-                                                    @endif
+                                                    @endif --}}
+                                                    <div class="item drop-pop">
+                                                        <i class="fi fi-rr-user"></i>Instructor &nbsp;
+
+                                                        <div class="drop-popup">
+                                                            <div class="bold-line-sm">
+                                                                {{ $hostName }}
+                                                            </div>
+                                                            @if($course->host_member_id)
+                                                                <div class="light-text">{{ optional($course->hostMember)->designation }}</div>
+                                                                <div class="light-text">{{ optional($course->hostMember)->university }}, {{ optional(optional($course->hostMember)->instituteCountry)->name }}</div>
+                                                            @endif
+                                                        </div>
+                                                    </div>
                                                 </div>
 
                                                 @php
@@ -3309,85 +3405,38 @@
 
 @push('js')
 <script>
-
 document.addEventListener('DOMContentLoaded', function () {
 
-    const photoInput = document.getElementById('profilePhoto');
-    const preview = document.getElementById('profilePreview');
-    const removeBtn = document.getElementById('removePhoto');
+    const profilePhoto = document.getElementById('profilePhoto');
+    const profilePreview = document.getElementById('profilePreview');
+    const saveBtn = document.getElementById('savePhotoBtn');
 
-    // if (preview.src !== defaultImage) {
-    //     removeBtn.classList.remove('d-none');
-    // }
+   // console.log(document.getElementById('profilePhoto'));
+    //console.log(document.getElementById('savePhotoBtn'));
 
-    const defaultImage = preview.src;
+    if (profilePhoto) {
+        profilePhoto.addEventListener('change', function () {
 
-    photoInput.addEventListener('change', function () {
+            const file = this.files[0];
 
-        const file = this.files[0];
+            if (!file) return;
 
-        if (file) {
             const reader = new FileReader();
 
-            reader.onload = function (e) {
-                preview.src = e.target.result;
-                removeBtn.classList.remove('d-none');
+            reader.onload = function(e) {
+                profilePreview.src = e.target.result;
+
+                // Show save button
+                saveBtn.classList.remove('d-none');
             };
 
             reader.readAsDataURL(file);
-        }
-    });
-
-    removeBtn.addEventListener('click', function () {
-
-        preview.src = defaultImage;
-        photoInput.value = '';
-        removeBtn.classList.add('d-none');
-    });
+        });
+    }
 
 });
-
-document.getElementById('profilePhoto').addEventListener('change', function () {
-
-    const file = this.files[0];
-
-    if (!file) return;
-
-    // Preview
-    const reader = new FileReader();
-
-    reader.onload = function (e) {
-        document.getElementById('profilePreview').src = e.target.result;
-    };
-
-    reader.readAsDataURL(file);
-
-    // Upload
-    const formData = new FormData();
-    formData.append('profile_photo', file);
-
-    fetch("{{ route('ajax-post', ['name' => 'profile_photo_upload']) }}", {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': "{{ csrf_token() }}"
-        },
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-
-        if (data.success) {
-            window.location.href= '/dashboard';
-        } else {
-            alert(data.message || 'Upload failed');
-        }
-
-    })
-    .catch(error => {
-        console.error(error);
-    });
-
-});
+</script>
+<script>
 
 document.querySelectorAll('.speaker-item').forEach(item => {
     item.addEventListener('click', function(e) {
@@ -3404,5 +3453,6 @@ document.addEventListener('click', () => {
     document.querySelectorAll('.speaker-item')
         .forEach(el => el.classList.remove('active'));
 });
+</script>
 
 @endpush
