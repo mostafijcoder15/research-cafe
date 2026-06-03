@@ -1331,6 +1331,14 @@
     top: 1px;
     position: relative;
 }
+.hero .welcome-flex .right .hero-sub img{
+    width: 1.25rem;
+    border-radius: .25rem;
+    margin-left: .25rem;
+}
+.hero .welcome-flex .right .hero-sub .bold{
+    font-weight: 700;
+}
 </style>
 @endpush
 @section('content')
@@ -1364,7 +1372,7 @@
                                         <h1>Welcome back,<br><span>{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</span></h1>
                                         <span class="hero-sub">
                                             <i class="fi fi-rr-first-award"></i>
-                                            Global Membership Position #7
+                                            Global Membership Position <span class="bold">#7</span>
                                         </span>
                                         @php
                                             $location = optional($cafeUser->presentLocation)->name;
@@ -1373,7 +1381,8 @@
                                         @if($location || $country)
                                         <span class="hero-sub ms-2">
                                             <i class="fi fi-rr-marker"></i>
-                                            Your Current Location : {{ $location }}
+                                            Your Current Location : <span class="bold">{{ $location }}</span>
+                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($cafeUser,'presentLocation.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
                                         </span>
                                         @endif
                                     </div>
