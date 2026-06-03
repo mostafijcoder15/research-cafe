@@ -1358,6 +1358,41 @@
     top: 1px;
     position: relative;
 }
+
+.image-actions {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: .3s;
+}
+
+.user-box:hover .image-actions {
+    opacity: 1;
+}
+
+.upload-btn,
+.delete-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #333;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: #fff;
+}
 </style>
 @endpush
 @section('content')
@@ -1379,13 +1414,28 @@
                                 <div class="welcome-flex">
                                     <div class="left">
                                         <div class="user-box">
-                                            {{-- Your Photo --}}
+                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" id="profilePreview" alt="">
+
+                                            <div class="image-actions">
+                                                <label for="profilePhoto" class="upload-btn">
+                                                    <i class="fi fi-rr-camera"></i>
+                                                </label>
+
+                                                <button type="button" class="delete-btn d-none" id="removePhoto">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </button>
+                                            </div>
+
+                                            <input type="file" id="profilePhoto" name="profile_photo" accept="image/*" hidden>
+                                        </div>
+                                        {{-- <div class="user-box">
+                                            <!-- Your Photo -->
                                             <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="">
                                             <label for="profilePhoto" class="upload-btn">
                                                 <i class="fi fi-rr-camera"></i>
                                             </label>
                                             <input type="file" id="profilePhoto" name="profile_photo" accept="image/*" hidden>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                     <div class="right">
                                         <h1>Welcome back,<br><span>{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</span></h1>
@@ -1595,7 +1645,23 @@
                                 </div>
                                 <div class="col-auto">
                                     <span class="gen-badge price-badge ms-2">
-                                        <span>Free</span>
+                                        @php
+                                            $isFree = $latestEvent->admission_type === 'free';
+                                            $amount = $latestEvent->admission_amount;
+                                            $formattedAmount = fmod($amount, 1) == 0
+                                                ? number_format($amount, 0)
+                                                : number_format($amount, 2);
+                                        @endphp
+
+                                        @if(!$isFree && !empty($amount))
+                                            <span>
+                                                {{ $latestEvent->admission_currency }}
+                                                {{ $formattedAmount }}
+                                            </span>
+                                        @else
+                                            <span>Free</span>
+                                        @endif
+
                                         <span>Event</span>
                                     </span>
                                     {{-- @if($latestEvent->admission_currency && $latestEvent->admission_amount)
@@ -1645,13 +1711,27 @@
                                                     {{ $startDateTime->format('g:i A') }}
                                                     -
                                                     {{ $endDateTime->format('g:i A') }}
-                                                    ({{ $duration->h }}h {{ $duration->i }}m)
+                                                    @if($duration->days || $duration->h || $duration->i)
+                                                        (
+                                                        @if($duration->days)
+                                                            {{ $duration->days }}d
+                                                        @endif
+
+                                                        @if($duration->h)
+                                                            {{ $duration->h }}h
+                                                        @endif
+
+                                                        @if($duration->i)
+                                                            {{ $duration->i }}m
+                                                        @endif
+                                                        )
+                                                    @endif
 
                                                 </span>
                                                 @if($isEnded)
-                                                <span class="gen-badge red ms-2">
-                                                   Expired
-                                                </span>
+                                                    <span class="gen-badge red ms-2">
+                                                        Expired
+                                                    </span>
                                                 @else
                                                     {{-- @php
                                                         $duration = $startDateTime->diff($endDateTime);
@@ -1896,12 +1976,12 @@
                                         <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
                                             <i class="fi fi-rr-user"></i>
                                             @if($isFull)
-                                                Full · Max {{ $maxCapacity }}
+                                                Full · Participant limit to {{ $maxCapacity }}
                                             @else
                                             @if($showLimited)
                                                 Only {{ $remaining }} seats left ·
                                             @endif
-                                            Max {{ $maxCapacity }}
+                                                Participant limit to {{ $maxCapacity }}
                                             @endif
                                         </span>
                                         <span class="gen-badge">Live Q&amp;A</span>
@@ -2003,18 +2083,33 @@
                                                 @else
                                                     @php
                                                         $duration = $startDateTime->diff($endDateTime);
-                                                        $hours = $duration->h;
-                                                        $minutes = $duration->i;
+                                                        //$hours = $duration->h;
+                                                        //$minutes = $duration->i;
                                                     @endphp
+                                                    @if($duration->days || $duration->h || $duration->i)
+                                                        (
+                                                        @if($duration->days)
+                                                            {{ $duration->days }}d
+                                                        @endif
 
-                                                    @if($hours > 0 || $minutes > 0)
+                                                        @if($duration->h)
+                                                            {{ $duration->h }}h
+                                                        @endif
+
+                                                        @if($duration->i)
+                                                            {{ $duration->i }}m
+                                                        @endif
+                                                        )
+                                                    @endif
+
+                                                    {{-- @if($hours > 0 || $minutes > 0)
                                                         @if($hours > 0)
                                                             {{ $hours }} {{ \Str::plural('Hour', $hours) }}
                                                         @endif
                                                         @if($minutes > 0)
                                                             {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                         @endif
-                                                    @endif
+                                                    @endif --}}
                                                 @endif
                                             </div>
                                             @if(!empty($event->registration_deadline))
@@ -2031,7 +2126,7 @@
                                         <div class="card-footer">
                                             <div class="icon-text">
                                                 @if(!empty($event->host_company_id) || !empty($event->host_member_id))
-                                                    <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;
+                                                    <div class="item"><i class="fi fi-rr-user"></i>Host &nbsp;
                                                         <strong>
                                                             {{-- {{ optional($event->added_by)->name}} --}}
                                                             @if($event->host_member_id)
@@ -2211,10 +2306,11 @@
                                 $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
                                 $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
 
-                                $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+                                // $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+                                $duration = $startDateTime->diff($endDateTime);
 
-                                $hours = floor($totalMinutes / 60);
-                                $minutes = $totalMinutes % 60;
+                                //$hours = floor($totalMinutes / 60);
+                                //$minutes = $totalMinutes % 60;
 
 
                                 $formats = [
@@ -2279,7 +2375,22 @@
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
                                                         {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
-                                                        @if($hours > 0 || $minutes > 0)
+                                                        @if($duration->days || $duration->h || $duration->i)
+                                                            &middot;
+                                                            @if($duration->days)
+                                                                {{ $duration->days }}d
+                                                            @endif
+
+                                                            @if($duration->h)
+                                                                {{ $duration->h }}h
+                                                            @endif
+
+                                                            @if($duration->i)
+                                                                {{ $duration->i }}m
+                                                            @endif
+
+                                                        @endif
+                                                        {{-- @if($hours > 0 || $minutes > 0)
                                                         &middot;
                                                             @if($hours > 0)
                                                                 {{ $hours }} {{ \Str::plural('Hour', $hours) }}
@@ -2287,7 +2398,7 @@
                                                             @if($minutes > 0)
                                                                 {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                             @endif
-                                                        @endif
+                                                        @endif --}}
                                                     </span>
                                                 </div>
                                             </div>
@@ -2340,7 +2451,7 @@
                                                 $hostName = null;
                                                 $hostType = null;
                                                 $hostUni = null;
-    
+
                                                 if ($latestWorkshop->host_type === 'member' && !empty($latestWorkshop->host_member_id)) {
                                                     $hostName = trim(($latestWorkshop->hostMember->first_name ?? '') . ' ' . ($latestWorkshop->hostMember->last_name ?? ''));
                                                     $hostType = 'Member';
@@ -2480,18 +2591,34 @@
                                                 @else
                                                     @php
                                                         $duration = $startDateTime->diff($endDateTime);
-                                                        $hours = $duration->h;
-                                                        $minutes = $duration->i;
+                                                        //$hours = $duration->h;
+                                                        //$minutes = $duration->i;
                                                     @endphp
 
-                                                    @if($hours > 0 || $minutes > 0)
+                                                    @if($duration->days || $duration->h || $duration->i)
+                                                        @if($duration->days)
+                                                            {{ $duration->days }}d
+                                                        @endif
+
+                                                        @if($duration->h)
+                                                            {{ $duration->h }}h
+                                                        @endif
+
+                                                        @if($duration->i)
+                                                            {{ $duration->i }}m
+                                                        @endif
+
+                                                    @endif
+
+
+                                                    {{-- @if($hours > 0 || $minutes > 0)
                                                         @if($hours > 0)
                                                             {{ $hours }} {{ \Str::plural('hour', $hours) }}
                                                         @endif
                                                         @if($minutes > 0)
                                                             {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                         @endif
-                                                    @endif
+                                                    @endif --}}
                                                 @endif
                                                 </div>
                                                 @if(!empty($regDeadline))
@@ -2513,7 +2640,7 @@
                                                 @endphp
                                                 <div class="icon-text">
                                                     @if($hostName)
-                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>By &nbsp;<strong>{{ $hostName }}</strong></div>
+                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>Trainer &nbsp;<strong>{{ $hostName }}</strong></div>
                                                     @endif
                                                 </div>
 
@@ -2698,10 +2825,11 @@
 
                                 // $diffInDays = $startDateTime->diffInDays($endDateTime);
 
-                                $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+                               // $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+                                $duration = $startDateTime->diff($endDateTime);
 
-                                $hours = floor($totalMinutes / 60);
-                                $minutes = $totalMinutes % 60;
+                               // $hours = floor($totalMinutes / 60);
+                                //$minutes = $totalMinutes % 60;
 
                                 // round weeks
                                 // $weeks = max(1, round($diffInDays / 7));
@@ -2766,7 +2894,22 @@
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
                                                         {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
-                                                        @if($hours > 0 || $minutes > 0)
+                                                        @if($duration->days || $duration->h || $duration->i)
+                                                            &middot;
+                                                            @if($duration->days)
+                                                                {{ $duration->days }}d
+                                                            @endif
+
+                                                            @if($duration->h)
+                                                                {{ $duration->h }}h
+                                                            @endif
+
+                                                            @if($duration->i)
+                                                                {{ $duration->i }}m
+                                                            @endif
+
+                                                        @endif
+                                                        {{-- @if($hours > 0 || $minutes > 0)
                                                         &middot;
                                                             @if($hours > 0)
                                                                 {{ $hours }} {{ \Str::plural('Hour', $hours) }}
@@ -2774,7 +2917,7 @@
                                                             @if($minutes > 0)
                                                                 {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                             @endif
-                                                        @endif
+                                                        @endif --}}
                                                     </span>
                                                 </div>
                                             </div>
@@ -2915,6 +3058,7 @@
                                                 $endDateTime = \Carbon\Carbon::parse($course->end_date, $tz);
 
                                                 $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
+                                                $duration = $startDateTime->diff($endDateTime);
 
                                                 $hours = floor($totalMinutes / 60);
                                                 $minutes = $totalMinutes % 60;
@@ -2969,14 +3113,28 @@
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-stats"></i>
                                                     <strong>
-                                                        @if($hours > 0 || $minutes > 0)
+                                                        @if($duration->days || $duration->h || $duration->i)
+                                                            @if($duration->days)
+                                                                {{ $duration->days }}d
+                                                            @endif
+
+                                                            @if($duration->h)
+                                                                {{ $duration->h }}h
+                                                            @endif
+
+                                                            @if($duration->i)
+                                                                {{ $duration->i }}m
+                                                            @endif
+
+                                                        @endif
+                                                        {{-- @if($hours > 0 || $minutes > 0)
                                                             @if($hours > 0)
                                                                 {{ $hours }} {{ \Str::plural('Hour', $hours) }}
                                                             @endif
                                                             @if($minutes > 0)
                                                                 {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                             @endif
-                                                        @endif
+                                                        @endif --}}
                                                     </strong>
                                                     @if(!empty($regDeadline))
                                                     <div class="col-auto">
@@ -3003,7 +3161,7 @@
 
                                                 <div class="icon-text">
                                                     @if($hostName)
-                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>By &nbsp;<strong>{{ $hostName }}</strong></div>
+                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>Instructor &nbsp;<strong>{{ $hostName }}</strong></div>
                                                     @endif
                                                 </div>
 
@@ -3158,6 +3316,86 @@
 
 @push('js')
 <script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const photoInput = document.getElementById('profilePhoto');
+    const preview = document.getElementById('profilePreview');
+    const removeBtn = document.getElementById('removePhoto');
+
+    // if (preview.src !== defaultImage) {
+    //     removeBtn.classList.remove('d-none');
+    // }
+
+    const defaultImage = preview.src;
+
+    photoInput.addEventListener('change', function () {
+
+        const file = this.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                removeBtn.classList.remove('d-none');
+            };
+
+            reader.readAsDataURL(file);
+        }
+    });
+
+    removeBtn.addEventListener('click', function () {
+
+        preview.src = defaultImage;
+        photoInput.value = '';
+        removeBtn.classList.add('d-none');
+    });
+
+});
+
+document.getElementById('profilePhoto').addEventListener('change', function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    // Preview
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+        document.getElementById('profilePreview').src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+
+    // Upload
+    const formData = new FormData();
+    formData.append('profile_photo', file);
+
+    fetch("{{ route('ajax-post', ['name' => 'profile_photo_upload']) }}", {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': "{{ csrf_token() }}"
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.success) {
+            window.location.href= '/dashboard';
+        } else {
+            alert(data.message || 'Upload failed');
+        }
+
+    })
+    .catch(error => {
+        console.error(error);
+    });
+
+});
+
 document.querySelectorAll('.speaker-item').forEach(item => {
     item.addEventListener('click', function(e) {
         e.stopPropagation();

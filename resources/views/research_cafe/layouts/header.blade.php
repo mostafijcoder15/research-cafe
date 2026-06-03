@@ -500,12 +500,12 @@
                                             <input type="text" class="form-control" name="institute_name" value="{{ $cafeProfile->university }}" autocomplete="off">
                                         </div>
                                     @endif
-                                    @if(!empty($cafeProfile->designation))
+                                    {{-- @if(!empty($cafeProfile->designation)) --}}
                                         <div class="col-md-12 form-group mb-3">
                                             <label class="form-label" for="designation">Designation</label>
                                             <input type="text" class="form-control" name="designation" value="{{ $cafeProfile->designation }}" autocomplete="off">
                                         </div>
-                                    @endif
+                                    {{-- @endif --}}
                                     @if(!empty($cafeProfile->institute_country))
                                         <div class="col-md-6 form-group mb-3">
                                             <label class="form-label" for="location">Location</label>
