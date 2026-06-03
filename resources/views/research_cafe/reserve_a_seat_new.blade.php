@@ -2,6 +2,7 @@
 @push('title') Reserve Your Seat @endpush
 @push('css')
 <style>
+<<<<<<< HEAD
     .hero .hero-content h1{
         font-weight: 400;
     }
@@ -49,6 +50,9 @@
     .course-page .hero .hero-content .sec-eyebrow::before {
         background: var(--accent-c);
     }
+=======
+
+>>>>>>> ff479e93dcf4fb16780d83a8d69bd40ecf1d558d
     .page_title .sub_line{
         color: #737578;
         font-weight: 300;
@@ -284,7 +288,7 @@
         padding: 1rem;
         width: 100%;
     }
-    
+
     .reserve_a_seat .right_box{
         background: #fff;
         /* height: 100%;
@@ -928,7 +932,7 @@ course-page
                             </div> --}}
                             <form action="{{ route('stripe.post') }}" method="post"  id="checkout-form">
                                 @csrf
-                                <input type='hidden' name='stripeToken' id='stripe-token-id'> 
+                                <input type='hidden' name='stripeToken' id='stripe-token-id'>
                                 <input type='hidden' name='user_id' value="{{ $cafeUser->id}}">
                                 <input type='hidden' name='event_id' value="{{ $featuredEvent->id}}">
                                 <input type='hidden' name='admission_type' value="{{ $featuredEvent->admission_type}}">
@@ -1014,7 +1018,7 @@ course-page
                                             <div class="col-md-12 form-group">
                                                 <label for="phone" class="form-label">Phone Number<span class="text-danger">*</span></label>
                                                 <input type="text" name="phone" class="form-control" placeholder="Provide Phone Number" required="">
-                                            </div> 
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1029,7 +1033,7 @@ course-page
                                         </div>
                                     </div>
                                     <div class="box_body">
-                                        <div class="row"> 
+                                        <div class="row">
                                             <div class="col-md-12 form-group mb-3">
                                                 <label for="study_field" class="form-label">Field of Study <span class="text-danger">*</span></label>
                                                 <input type="text" name="study_field" class="form-control" placeholder="Provide Field of Study" required="">
@@ -1042,15 +1046,6 @@ course-page
                                     </div>
                                 </div>
                                 <div class="box mt-4">
-                                    <div class="box_head">
-                                        <div class="left">
-                                            <i class="fi fi-rr-users"></i>
-                                        </div>
-                                        <div class="right">
-                                            <div class="main_line">Number of Seats</div>
-                                            <span class="light_text">You can book up to 3 seats per registration</span>
-                                        </div>
-                                    </div>
                                     @php
                                         $totalReg = $featuredEvent->event_reg_members_count ?? 0;
                                         $maxCapacity = (int) ($featuredEvent->capacity ?? 0);
@@ -1064,12 +1059,22 @@ course-page
 
                                         $percentBooked = $maxCapacity > 0
                                             ? min(100, ($totalReg / $maxCapacity) * 100)
-                                            : 0;  
+                                            : 0;
                                         $filledPercent = round($percentBooked);
                                         $percentLeft = 100 - $percentBooked;
 
                                         $showLimited = $percentBooked >= 80; // 20% left
                                     @endphp
+                                    <div class="box_head">
+                                        <div class="left">
+                                            <i class="fi fi-rr-users"></i>
+                                        </div>
+                                        <div class="right">
+                                            <div class="main_line">Number of Seats</div>
+                                            <span class="light_text">You can book up to {{ $maxCapacity }} seats per registration</span>
+                                        </div>
+                                    </div>
+
                                     <div class="box_body">
                                         <div class="row">
                                             <div class="col-md-6 form-group mb-3">
@@ -1096,7 +1101,7 @@ course-page
                                                 <div class="seat-wrapper">
                                                     <div class="seat-info">
                                                         <span class="filled-text">
-                                                            <span id="filled">{{ $totalReg }}</span> / 
+                                                            <span id="filled">{{ $totalReg }}</span> /
                                                             <span id="total">{{ $maxCapacity }}</span> seats filled
                                                         </span>
                                                         <span class="left-text">
@@ -1105,7 +1110,7 @@ course-page
                                                     </div>
                                                     <div class="progress-bar">
                                                         <div class="progress" id="progress" style="width: {{  $filledPercent }}%;"></div>
-                                                    </div> 
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1152,7 +1157,7 @@ course-page
                                                         <label for="card_number" class="form-label">Card Number <span class="text-danger">*</span></label>
                                                         <div id="card-element" class="form-control"></div>
                                                     </div>
-                                                    
+
                                                 </div>
                                             </div>
                                             {{-- <div id="paypal_form" class="payment_details" style="display:none">
@@ -1265,7 +1270,7 @@ course-page
                                                 'course'=>'Course',
                                             ];
                                         @endphp
-                                        {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }} 
+                                        {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }}
                                     </span>
                                     <div class="item">
                                         <i class="fi fi-rr-calendar"></i>
@@ -1273,7 +1278,7 @@ course-page
                                             $tz = 'UTC';
                                             $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
                                             $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
-                                            //$now = \Carbon\Carbon::now($tz); 
+                                            //$now = \Carbon\Carbon::now($tz);
                                             //$isEnded = $now->greaterThan($eventEndDate);
 
                                             $duration = $eventStartDate->diff($eventEndDate);
@@ -1294,7 +1299,7 @@ course-page
 
                                             $isOnline = $featuredEvent->session_format == 'online';
                                             $isInPerson = $featuredEvent->session_format == 'in_person';
-                                            
+
                                         @endphp
                                         <span class="bold">
                                             {{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}
@@ -1303,7 +1308,7 @@ course-page
                                     <div class="item">
                                         <i class="fi fi-rr-clock"></i>
                                         <span class="bold">
-                                            {{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }} 
+                                            {{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }}
                                             ( {{ implode(' ', $parts) }} )
                                         </span>
                                     </div>
@@ -1314,7 +1319,7 @@ course-page
                                             @elseif($isInPerson)
                                                 <i class="fi fi-rr-marker"></i>
                                             @endif
-                                            
+
                                             <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                                         </div>
                                     @endif --}}
@@ -1477,7 +1482,7 @@ course-page
 
     let qtyInput = document.getElementById("qty");
 
-    const MAX_QTY = {{ $max_reservation }};  
+    const MAX_QTY = {{ $max_reservation }};
 
     function increaseQty() {
         let current = parseInt(qtyInput.value) || 1;
@@ -1505,8 +1510,8 @@ course-page
 
     function updateConfirmBtn() {
         let qty = parseInt(qtyInput.value) || 1;
-        
-        let total =  qty * PRICE_PER_SEAT; 
+
+        let total =  qty * PRICE_PER_SEAT;
 
         let currency = CURRENCY;
 
@@ -1527,7 +1532,7 @@ course-page
         `${currency}${total}`;
 
         document.querySelector('.seat_no').textContent =
-        `${qty}`; 
+        `${qty}`;
     }
 
     let activePayTarget = null;
@@ -1559,7 +1564,7 @@ course-page
     cardElement.on("blur", function () {
         document.getElementById("card-element").classList.remove("stripe-focus");
     });
-     
+
     /*------------------------------------------
     --------------------------------------------
     Create Token Code
@@ -1581,12 +1586,12 @@ course-page
         if (studyField === "") {
             pop_up_error_msg("Please enter your field of study.");
             return;
-        } 
+        }
 
         if (cardHolderName === "") {
             pop_up_error_msg("Please enter the cardholder name.");
             return;
-        }  
+        }
 
         let agreeCheckbox = document.querySelector("input[type='checkbox'][required]");
         if (!agreeCheckbox.checked) {
@@ -1611,7 +1616,7 @@ course-page
     }
 
     function createFreeBooking() {
-        // Validate Cardholder Name 
+        // Validate Cardholder Name
         let phone = document.querySelector("input[name='phone']").value.trim();
         let studyField = document.querySelector("input[name='study_field']").value.trim();
 
@@ -1625,7 +1630,7 @@ course-page
         if (studyField === "") {
             pop_up_error_msg("Please enter your field of study.");
             return;
-        }  
+        }
 
         let agreeCheckbox = document.querySelector("input[type='checkbox'][required]");
         if (!agreeCheckbox.checked) {
@@ -1633,10 +1638,10 @@ course-page
             return;
         }
 
-        document.getElementById("fee_booking_btn").disabled = true; 
-         
+        document.getElementById("fee_booking_btn").disabled = true;
+
         document.getElementById('checkout-form').submit();
-           
+
     }
 </script>
 
@@ -1797,7 +1802,7 @@ course-page
         }, 4000);
     }
 
-    
+
 
 </script>
 
