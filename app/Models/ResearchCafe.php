@@ -45,11 +45,12 @@ class ResearchCafe extends Authenticatable
         'has_ambassador_portal_access',
         // 'is_research_cafe_consultant',
         // 'is_research_cafe_peer',
-        'admin_notes', 
+        'admin_notes',
         'status',
         'last_logged_timezone',
         'last_logged_at',
         'last_session_id',
+        'profile_photo',
     ];
 
     public $timestamps = true;

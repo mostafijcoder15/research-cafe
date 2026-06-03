@@ -389,6 +389,32 @@ class AjaxController extends Controller
                     ], 403);
                 }
             }
+        }elseif($name=="profile_photo_upload"){
+
+            info($req->all());
+
+            $user = Auth::guard('researchcafe')->user();
+
+            if($req->profile_photo instanceof \Illuminate\Http\UploadedFile){
+
+                \Log::info('Upload start');
+
+                $media = upload_aws_media($req->profile_photo,[
+                    'model' =>get_class($user),
+                    'model_id'=>$user->id,
+                    'document_type'=>'profile_photo'
+                ]);
+
+                \Log::info('Upload end');
+
+                ResearchCafe::where('id', $user->id)->update([
+                    'profile_photo' => $media->id
+                ]);
+            }
+
+            return response([
+                'msg' => 'Profile photo uploaded successfully.',
+            ]);
         }
     }
 }
