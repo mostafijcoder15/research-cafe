@@ -811,6 +811,41 @@ input.form-control, select.form-control, textarea.form-control {
 .act-link:hover {
     color: #7c7ce8;
 }
+.drop-pop{
+    position: relative;
+    cursor: pointer;
+}
+.drop-pop .drop-popup{
+    position: absolute;
+    bottom: -5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .2s;
+    z-index: 100;
+    line-height: 1.25;
+}
+.drop-pop.active .drop-popup{
+    opacity: 1;
+    visibility: visible;
+}
+.drop-pop.active .drop-popup::after{
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #fff;
+}
 
 
 /* ── CARDS ── */

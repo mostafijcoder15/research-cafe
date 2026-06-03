@@ -269,41 +269,6 @@
     font-size: .8rem;
     font-weight: 600;
 }
-.featured-section .event-banner .inner .speaker-box .item.speaker-item{
-    position: relative;
-    cursor: pointer;
-}
-.featured-section .event-banner .inner .speaker-box .item.speaker-item .speaker-popup{
-    position: absolute;
-    bottom: -5.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    min-width: 180px;
-    opacity: 0;
-    visibility: hidden;
-    transition: .2s;
-    z-index: 100;
-    line-height: 1.25;
-}
-.featured-section .event-banner .inner .speaker-box .item.speaker-item.active .speaker-popup{
-    opacity: 1;
-    visibility: visible;
-}
-.featured-section .event-banner .inner .speaker-box .item.speaker-item.active .speaker-popup::after{
-    content: '';
-    position: absolute;
-    top: -10%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid #fff;
-}
 .featured-section .event-banner::after{
     content: "";
     position: absolute;
@@ -490,7 +455,7 @@
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;
-	overflow: hidden;
+	/* overflow: hidden; */
 	border-radius: var(--radius);
 	border: none;
 	transition: transform 0.2s, box-shadow 0.2s;
@@ -503,7 +468,7 @@
 		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
 }
 .upcoming-section .card:hover {
-	transform: translateY(-3px);
+	/* transform: translateY(-3px); */
 	box-shadow: 0 8px 32px rgba(91, 91, 214, 0.16);
 }
 .upcoming-section .card .card-thumb {
@@ -511,6 +476,8 @@
 	height: 120px;
 	overflow: hidden;
 	flex-shrink: 0;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
 }
 .upcoming-section .card .card-thumb .thumb-bg {
     width: 100%;
@@ -591,6 +558,8 @@
 	display: flex;
 	flex-direction: column;
 	background: #ffffff;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
 }
 .upcoming-section .card .card-body .title {
 	font-size: 13px;
@@ -1304,15 +1273,12 @@
 
 .hero .welcome-flex{
     display: flex;
-    gap: 20px;
+    gap: 16px;
     width: 100%;
 }
 .hero .welcome-flex .left{
     width: 4.5rem;
     height: 4.5rem;
-    border-radius: 8px;
-    background: var(--primary-soft);
-    border: 2px solid rgb(217 217 233);
     position: relative;
     overflow: hidden;
 }
@@ -1321,10 +1287,13 @@
     align-items: center;
 }
 .hero .welcome-flex .left .user-box{
-    width: 100%;
-    height: 100%;
+    width: 4rem;
+    height: 4rem;
     position: relative;
     display: flex;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    border: 2px solid rgb(217 217 233);
     align-items: center;
     justify-content: center;
     font-size: 13px;
@@ -1332,6 +1301,10 @@
     color: var(--primary);
     flex-shrink: 0;
     letter-spacing: -0.5px;
+    top: 4px;
+}
+.hero .welcome-flex .left .user-box img{
+    height: 100%;
 }
 .hero .welcome-flex .left .user-box .upload-btn{
     position: absolute;
@@ -1391,7 +1364,7 @@
                                         <h1>Welcome back,<br><span>{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</span></h1>
                                         <span class="hero-sub">
                                             <i class="fi fi-rr-first-award"></i>
-                                            You're our 1st member
+                                            Global Membership Position #7
                                         </span>
                                         @php
                                             $location = optional($cafeUser->presentLocation)->name;
@@ -1545,7 +1518,7 @@
                                     <div class="speaker-text">Speakers</div>
                                     <div class="speaker-box">
                                         @foreach($latestEvent->speakers as $speaker)
-                                        <div class="item speaker-item">
+                                        <div class="item drop-pop">
                                             @if($speaker->photo)
                                                 <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker">
                                             @else
@@ -1558,7 +1531,7 @@
                                                     }}
                                                 </div>
                                             @endif
-                                            <div class="speaker-popup">
+                                            <div class="drop-popup">
                                                 <div class="bold-line-sm">{{ $speaker->name }}</div>
                                                 <div class="light-text">{{ $speaker->designation }}</div>
                                                 <div class="light-text">{{ $speaker->university }}</div>
@@ -1854,6 +1827,8 @@
                                                             {{ optional($latestEvent->hostCompany)->name }}
                                                         @endif
                                                     </div>
+                                                    <div class="flex-label">{{ optional($latestEvent->hostMember)->designation }}</div>
+                                                    <div class="flex-label">{{ optional($latestEvent->hostMember)->university }}</div>
                                                 </div>
                                             </div>
                                         @endif
@@ -2031,7 +2006,8 @@
                                         <div class="card-footer">
                                             <div class="icon-text">
                                                 @if(!empty($event->host_company_id) || !empty($event->host_member_id))
-                                                    <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;
+                                                    <div class="item drop-pop">
+                                                        <i class="fi fi-rr-user"></i>By &nbsp;
                                                         <strong>
                                                             {{-- {{ optional($event->added_by)->name}} --}}
                                                             @if($event->host_member_id)
@@ -2042,7 +2018,15 @@
                                                                 {{ optional($event->hostCompany)->name }}
                                                             @endif
                                                         </strong>
+                                                        <div class="drop-popup">
+                                                            <div class="bold-line-sm">
+                                                                Mostafizur Rahman
+                                                            </div>
+                                                            <div class="light-text">Consultant</div>
+                                                            <div class="light-text">Aston University, United Kingdom</div>
+                                                        </div>
                                                     </div>
+                                                    
                                                 @endif
                                             </div>
                                             @if($event->speakers && count($event->speakers) > 0)
@@ -3157,21 +3141,5 @@
 @endsection
 
 @push('js')
-<script>
-document.querySelectorAll('.speaker-item').forEach(item => {
-    item.addEventListener('click', function(e) {
-        e.stopPropagation();
 
-        document.querySelectorAll('.speaker-item')
-            .forEach(el => el.classList.remove('active'));
-
-        this.classList.add('active');
-    });
-});
-
-document.addEventListener('click', () => {
-    document.querySelectorAll('.speaker-item')
-        .forEach(el => el.classList.remove('active'));
-});
-</script>
 @endpush

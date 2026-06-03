@@ -331,6 +331,22 @@
             tooltip = null;
         }
     });
+
+    document.querySelectorAll('.drop-pop').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.stopPropagation();
+
+            document.querySelectorAll('.drop-pop')
+                .forEach(el => el.classList.remove('active'));
+
+            this.classList.add('active');
+        });
+    });
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.drop-pop')
+            .forEach(el => el.classList.remove('active'));
+    });
 </script>
 
 @stack('js')
