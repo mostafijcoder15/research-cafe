@@ -1399,20 +1399,19 @@
                                         <form class="photo_form" method="POST" action="{{ route('ajax-post',['name'=>'profile_photo_upload']) }}" enctype="multipart/form-data">
                                             @csrf
                                             <div class="user-box {{ $hasPhoto ? 'saved' : '' }}">
-                                                @if($hasPhoto)
+
+                                                    <span id="initials" class="{{ $hasPhoto ? 'd-none' : '' }}">
+                                                        {{ strtoupper(substr($cafeUser->first_name ?? '', 0, 1) . substr($cafeUser->last_name ?? '', 0, 1)) }}
+                                                    </span>
+
                                                     <img
                                                     src="{{ $hasPhoto
                                                             ? tmp_aws_media($cafeUser->profile_photo)
                                                             : asset('web/images/01.jpg') }}"
                                                     id="profilePreview"
-                                                    class="img-fluid"
+                                                    class="img-fluid {{ !$hasPhoto ? 'd-none' : '' }}"
                                                     alt="Profile">
-                                                @else
-                                                    <span>
-                                                        {{ strtoupper(substr($cafeUser->first_name ?? '', 0, 1) . substr($cafeUser->last_name ?? '', 0, 1)) }}
-                                                    </span>
 
-                                                @endif
                                                 <div class="image-actions">
                                                     <label for="profilePhoto" class="upload-btn">
                                                         <i class="fi fi-rr-camera"></i>
@@ -1423,11 +1422,6 @@
                                                         <i class="fi fi-rr-disk"></i>
                                                     </button>
 
-                                                    {{-- @if($hasPhoto)
-                                                        <button type="button" class="delete-btn" id="removePhoto">
-                                                            <i class="fi fi-rr-trash"></i>
-                                                        </button>
-                                                    @endif --}}
                                                 </div>
 
                                                 <input type="file"
@@ -1931,7 +1925,14 @@
                                             <div class="flex-box">
                                                 <div class="flex-icon">
                                                     @if(!empty($latestEvent->host_member_id))
-                                                        <i class="fi fi-rr-user"></i>
+                                                        @php
+                                                            $host_photo = optional($latestEvent->hostMember)->profile_photo ?? '';
+                                                        @endphp
+                                                        @if($host_photo)
+                                                            <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                        @else
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
                                                     @elseif(!empty($latestEvent->host_company_id))
                                                         <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
                                                     @endif
@@ -1947,8 +1948,10 @@
                                                             {{ optional($latestEvent->hostCompany)->name }}
                                                         @endif
                                                     </div>
-                                                    <div class="flex-label">{{ optional($latestEvent->hostMember)->designation }}</div>
-                                                    <div class="flex-label">{{ optional($latestEvent->hostMember)->university }}</div>
+                                                    @if($latestEvent->host_member_id)
+                                                        <div class="flex-label">{{ optional($latestEvent->hostMember)->designation }}</div>
+                                                        <div class="flex-label">{{ optional($latestEvent->hostMember)->university }}, {{ optional(optional($latestEvent->hostMember)->instituteCountry)->name ?? ''  }}</div>
+                                                    @endif
                                                 </div>
                                             </div>
                                         @endif
@@ -1968,7 +1971,7 @@
                                         <div class="flex-info">
                                             <div class="flex-label">Event By</div>
                                             <div class="bold-line-sm">
-                                                Research Café
+                                                {{ $latestEvent->event_by ?: 'Research Café' }}
                                             </div>
                                         </div>
                                     </div>
@@ -2164,8 +2167,19 @@
                                             @if(!empty($event->host_company_id) || !empty($event->host_member_id))
                                             <div class="flex-box host-box drop-pop">
                                                 <div class="flex-icon">
-                                                    <i class="fi fi-rr-user"></i>
-                                                    {{-- <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Host"> --}}
+                                                    @php
+                                                        $host_photo = optional($event->hostMember)->profile_photo ?? '';
+                                                    @endphp
+                                                    @if($event->host_type === 'member')
+                                                        @if($host_photo)
+                                                            <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                        @else
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    @endif
+                                                    @if($event->host_type === 'company')
+                                                        <i class="fi fi-rr-user"></i>
+                                                    @endif
                                                 </div>
                                                 <div class="flex-info">
                                                     <div class="flex-label">Host</div>
@@ -2525,16 +2539,31 @@
                                                     $hostUni = '';
                                                 }
                                             @endphp
+
                                             @if($hostName != null)
                                             <div class="flex-box">
+                                                @php
+                                                    $host_photo = optional($latestWorkshop->hostMember)->profile_photo ?? '';
+                                                @endphp
                                                 <div class="flex-icon">
-                                                    <i class="fi fi-rr-user"></i>
+                                                    @if($latestWorkshop->host_type === 'member')
+                                                        @if($host_photo)
+                                                            <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                        @else
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    @endif
+                                                    @if($latestWorkshop->host_type === 'company')
+                                                        <i class="fi fi-rr-user"></i>
+                                                    @endif
                                                 </div>
                                                 <div class="flex-info">
                                                     <div class="flex-label">Trainer </div>
                                                     <div class="bold-line-sm">{{ $hostName }}</div>
-                                                    <div class="flex-label">Designation</div>
-                                                    <div class="flex-label">{{ $hostUni }}</div>
+                                                    @if(!empty($latestWorkshop->host_member_id))
+                                                        <div class="flex-label">{{ optional($latestWorkshop->hostMember)->designation }}</div>
+                                                        <div class="flex-label">{{ $hostUni }}, {{ optional(optional($latestWorkshop->hostMember)->instituteCountry)->name }}</div>
+                                                    @endif
                                                 </div>
                                             </div>
                                             @endif
@@ -2709,8 +2738,19 @@
                                                 @endphp
                                                 <div class="flex-box host-box drop-pop">
                                                     <div class="flex-icon">
-                                                        <i class="fi fi-rr-user"></i>
-                                                        {{-- <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Host"> --}}
+                                                        @php
+                                                            $host_photo = optional($workshop->hostMember)->profile_photo ?? '';
+                                                        @endphp
+                                                        @if($workshop->host_type === 'member')
+                                                            @if($host_photo)
+                                                                <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                            @else
+                                                                <i class="fi fi-rr-user"></i>
+                                                            @endif
+                                                        @endif
+                                                        @if($workshop->host_type === 'company')
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
                                                     </div>
                                                     <div class="flex-info">
                                                         <div class="flex-label">Trainer</div>
@@ -3080,13 +3120,27 @@
                                             @if($hostName != null)
                                             <div class="flex-box">
                                                 <div class="flex-icon">
-                                                    <i class="fi fi-rr-user"></i>
+                                                    @php
+                                                        $host_photo = optional($latestCourse->hostMember)->profile_photo;
+                                                    @endphp
+                                                    @if($latestCourse->host_type === 'member')
+                                                        @if($host_photo)
+                                                            <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                        @else
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    @endif
+                                                    @if($latestCourse->host_type === 'company')
+                                                        <i class="fi fi-rr-user"></i>
+                                                    @endif
                                                 </div>
                                                 <div class="flex-info">
                                                     <div class="flex-label">Instructor </div>
                                                     <div class="bold-line-sm">{{ $hostName }}</div>
-                                                    <div class="flex-label">Designation</div>
-                                                    <div class="flex-label">{{ $hostUni }}</div>
+                                                    @if(!empty($latestCourse->host_member_id))
+                                                        <div class="flex-label">{{  optional($latestCourse->hostMember)->designation }}</div>
+                                                        <div class="flex-label">{{ $hostUni }} , {{ optional(optional($latestCourse->hostMember)->instituteCountry)->name ?? '' }}</div>
+                                                    @endif
                                                 </div>
                                             </div>
                                             @endif
@@ -3271,8 +3325,19 @@
 
                                                 <div class="flex-box host-box drop-pop">
                                                     <div class="flex-icon">
-                                                        <i class="fi fi-rr-user"></i>
-                                                        {{-- <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Host"> --}}
+                                                        @php
+                                                            $host_photo = optional($course->hostMember)->profile_photo;
+                                                        @endphp
+                                                        @if($course->host_type === 'member')
+                                                            @if($host_photo)
+                                                                <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                            @else
+                                                                <i class="fi fi-rr-user"></i>
+                                                            @endif
+                                                        @endif
+                                                        @if($course->host_type === 'company')
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
                                                     </div>
                                                     <div class="flex-info">
                                                         <div class="flex-label">Instructor</div>
@@ -3442,42 +3507,74 @@
 
 @push('js')
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function () {
 
-    const profilePhoto = document.getElementById('profilePhoto');
-    const profilePreview = document.getElementById('profilePreview');
-    const saveBtn = document.getElementById('savePhotoBtn');
-    console.log(saveBtn);
+        const profilePhoto = document.getElementById('profilePhoto');
+        const profilePreview = document.getElementById('profilePreview');
+        const initials = document.getElementById('initials');
+        const saveBtn = document.getElementById('savePhotoBtn');
 
-    if (!profilePhoto || !profilePreview || !saveBtn) {
-        console.log('Element not found');
-        return;
-    }
+        profilePhoto.addEventListener('change', function () {
 
-    profilePhoto.addEventListener('change', function () {
+            const file = this.files[0];
 
-        const file = this.files[0];
+            if (!file) {
+                saveBtn.classList.add('d-none');
+                return;
+            }
 
-        if (!file) {
-            saveBtn.classList.add('d-none');
-            return;
-        }
+            const reader = new FileReader();
 
-        const reader = new FileReader();
+            reader.onload = function (e) {
 
-        reader.onload = function (e) {
+                profilePreview.src = e.target.result;
 
-            profilePreview.src = e.target.result;
+                profilePreview.classList.remove('d-none');
+                initials.classList.add('d-none');
 
-            saveBtn.classList.remove('d-none');
+                saveBtn.classList.remove('d-none');
+            };
 
-            console.log('Save button shown');
-            console.log(saveBtn);
-        };
+            reader.readAsDataURL(file);
+        });
 
-        reader.readAsDataURL(file);
     });
-});
+// document.addEventListener('DOMContentLoaded', function () {
+
+//     const profilePhoto = document.getElementById('profilePhoto');
+//     const profilePreview = document.getElementById('profilePreview');
+//     const saveBtn = document.getElementById('savePhotoBtn');
+//     console.log(saveBtn);
+
+//     if (!profilePhoto || !profilePreview || !saveBtn) {
+//         console.log('Element not found');
+//         return;
+//     }
+
+//     profilePhoto.addEventListener('change', function () {
+
+//         const file = this.files[0];
+
+//         if (!file) {
+//             saveBtn.classList.add('d-none');
+//             return;
+//         }
+
+//         const reader = new FileReader();
+
+//         reader.onload = function (e) {
+
+//             profilePreview.src = e.target.result;
+
+//             saveBtn.classList.remove('d-none');
+
+//             console.log('Save button shown');
+//             console.log(saveBtn);
+//         };
+
+//         reader.readAsDataURL(file);
+//     });
+// });
 $(function(){
     $('.photo_form').on('submit', function(event){
         event.preventDefault();
