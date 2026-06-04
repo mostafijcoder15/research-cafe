@@ -627,7 +627,7 @@
 }
 
 .gen-bdg-semi {
-    font-size: 11px; 
+    font-size: 11px;
     color: var(--primary);
     background: #2d2b5512;
     border-radius: 5px;
@@ -703,19 +703,19 @@
                 @if($nextBooking)
                     @php
                         $tz = 'UTC';
-                        $now = \Carbon\Carbon::now($tz);  
+                        $now = \Carbon\Carbon::now($tz);
                         $startDateTime = \Carbon\Carbon::parse($nextBooking->start_date, $tz);
                         $eventStartDate =  $startDateTime;
-                        $endDateTime = \Carbon\Carbon::parse($nextBooking->end_date, $tz);  
+                        $endDateTime = \Carbon\Carbon::parse($nextBooking->end_date, $tz);
                         $isEnded = $now->greaterThan($endDateTime);
 
                         $isOnline = $nextBooking->session_format == 'online';
                         $isInPerson = $nextBooking->session_format == 'in_person';
-                        
+
                         $isFree = $nextBooking->admission_type === 'free';
                         $amount = $nextBooking->paid_amount ?? 0;
-                        
-                        $showMeetingLink = false; 
+
+                        $showMeetingLink = false;
                         // show link before 2 hours
                         //$showMeetingLink = $now;
 
@@ -723,16 +723,16 @@
                             $startDateTime->copy()->subHours(2),
                             $endDateTime
                         );
-                       
+
                     @endphp
-                    
+
                     <div class="next-alert">
                         <div class="next-top">
                             <span><span class="live-dot"></span> Your next booking starts soon — access details are now live</span>
                             <div class="countdown">Starts in: <span class="cd-unit" id="cdD">00</span>d <span class="cd-unit" id="cdH">00</span>h <span class="cd-unit" id="cdM">00</span>m <span class="cd-unit" id="cdS">00</span>s</div>
                         </div>
                         <div class="next-body">
-                            <div class="fmt-icon fmt-icon--online"> 
+                            <div class="fmt-icon fmt-icon--online">
                                 @if($isOnline)
                                     <i class="fi fi-rr-computer"></i>
                                 @elseif($isInPerson)
@@ -743,8 +743,8 @@
                             <div class="next-info">
                                 <a href="{{ url('/event/details/'.$nextBooking->id) }}">
                                     <div class="bold-line">{{ $nextBooking->title }}  </div>
-                                </a> 
-                               
+                                </a>
+
                                 <div class="icon-text mb-2">
                                     <div class="item">
                                         <span class="gen-badge course">
@@ -758,7 +758,7 @@
                                          {{ $create_type[$nextBooking->create_type] ?? '' }}
                                     </span>
                                     </div>
-                                    
+
                                     <div class="item"><i class="fi fi-rr-calendar"></i>
                                         <strong>{{ $startDateTime->format('l') }}, {{ $startDateTime->format('d M Y') }}</strong>
                                     </div>
@@ -791,31 +791,31 @@
                                             <button type="button" class="btn-rc-light-sm" onclick="copyMeetingLink(this)" data-link="{{ $nextBooking->venue_session_link }}">Copy Link</button>
                                         </div>
                                     @else
-                                        <div class="link-reveal locked"> 
+                                        <div class="link-reveal locked">
                                             <div class="label"><i class="fi fi-rr-link-alt"></i> Meeting link will appear here 2 hours before the event</div>
                                         </div>
                                     @endif
                                 @else
                                    <div class="link-reveal">
-                                        <i class="fi fi-rr-marker"></i> 
+                                        <i class="fi fi-rr-marker"></i>
                                         <div class="lr-label">
                                             {{ $nextBooking->venue_name ?? '' }}
-                                            @if($nextBooking->venue_address) 
+                                            @if($nextBooking->venue_address)
                                                 ,{{ $nextBooking->venue_address ?? '' }}
                                             @endif
-                                            @if($nextBooking->venue_city) 
+                                            @if($nextBooking->venue_city)
                                                 ,{{ $nextBooking->venue_city ?? '' }}
-                                             @endif 
-                                        </div> 
+                                             @endif
+                                        </div>
                                     </div>
                                 @endif
                             </div>
                             <div class="next-actions">
                                 @if($isInPerson)
-                                    <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                    <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$nextBooking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
                                 @endif
-                                @if(!$isFree && !empty($amount)) 
-                                    <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ $create_type[$nextBooking->create_type] ?? '' }} - RESERVE A SEAT">Confirmation</button> 
+                                @if(!$isFree && !empty($amount))
+                                    <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ $create_type[$nextBooking->create_type] ?? '' }} - RESERVE A SEAT">Confirmation</button>
                                 @endif
                             </div>
                         </div>
@@ -906,7 +906,7 @@
                                     <h4>March 2026</h4>
                                     <button><i class="fi fi-rr-angle-small-right"></i></button>
                                 </div>
-                                 
+
                                 <div class="cal-grid">
                                     <div class="cal-dn">M</div>
                                     <div class="cal-dn">T</div>
@@ -966,8 +966,8 @@
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Qualitative Research — Mar 1</div>
                                         <p class="light-text">
-                                            <span class="gen-badge course">Course</span> · 
-                                            <i class="fi fi-rr-computer"></i> · 
+                                            <span class="gen-badge course">Course</span> ·
+                                            <i class="fi fi-rr-computer"></i> ·
                                             RC-2026-0314-C
                                         </p>
                                     </div>
@@ -976,8 +976,8 @@
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Writing Clinic — Mar 8</div>
                                         <p class="light-text">
-                                            <span class="gen-badge workshop">Workshop</span> · 
-                                            <i class="fi fi-rr-marker"></i> · 
+                                            <span class="gen-badge workshop">Workshop</span> ·
+                                            <i class="fi fi-rr-marker"></i> ·
                                             RC-2026-0314-C
                                         </p>
                                     </div>
@@ -986,8 +986,8 @@
                                     <div class="ref-info">
                                         <div class="bold-line-sm">AI Keynote — Mar 14</div>
                                         <p class="light-text">
-                                            <span class="gen-badge event">Event</span> · 
-                                            <i class="fi fi-rr-computer"></i> · 
+                                            <span class="gen-badge event">Event</span> ·
+                                            <i class="fi fi-rr-computer"></i> ·
                                             RC-2026-0314-C
                                         </p>
                                     </div>
@@ -996,8 +996,8 @@
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Systematic Review — Mar 22</div>
                                         <p class="light-text">
-                                            <span class="gen-badge course">Course</span> · 
-                                            <i class="fi fi-rr-marker"></i> · 
+                                            <span class="gen-badge course">Course</span> ·
+                                            <i class="fi fi-rr-marker"></i> ·
                                             RC-2026-0314-C
                                         </p>
                                     </div>
@@ -1006,8 +1006,8 @@
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Data Viz Bootcamp — Mar 29</div>
                                         <p class="light-text">
-                                            <span class="gen-badge workshop">Workshop</span> · 
-                                            <i class="fi fi-rr-computer"></i> · 
+                                            <span class="gen-badge workshop">Workshop</span> ·
+                                            <i class="fi fi-rr-computer"></i> ·
                                             RC-2026-0314-C
                                         </p>
                                     </div>
@@ -1016,8 +1016,8 @@
                                     <div class="ref-info">
                                         <div class="bold-line-sm">Ethics Colloquium — Feb 20</div>
                                         <p class="light-text">
-                                            <span class="gen-badge event">Event</span> · 
-                                            <i class="fi fi-rr-marker"></i> · 
+                                            <span class="gen-badge event">Event</span> ·
+                                            <i class="fi fi-rr-marker"></i> ·
                                             RC-2026-0314-C
                                         </p>
                                     </div>
@@ -1076,7 +1076,7 @@
     // Booking Calender
     window.bookingDates = @json($bookingDates);
 
-  
+
     let current = new Date();
     let bookingDates = window.bookingDates || {};
 
@@ -1138,9 +1138,9 @@
             ) ? "today" : "";
 
                 grid.innerHTML += `
-                <div class="cal-d 
-                    ${bookingDates[dayStr] ? 'has-bk' : ''} 
-                    ${bookingClass} 
+                <div class="cal-d
+                    ${bookingDates[dayStr] ? 'has-bk' : ''}
+                    ${bookingClass}
                     ${isToday}">
                     ${d}
                 </div>
@@ -1216,7 +1216,7 @@
     renderCalendar(current);
 
     // End Booking Calender
- 
+
     setTimeout(function() {
         let alertBox = document.getElementById('success-alert');
         if (alertBox) {
@@ -1262,7 +1262,7 @@
 
     const eventStartStr = "{{ \Carbon\Carbon::parse($eventStartDate, 'UTC')->toIso8601String() }}";
 
-    const startTime = eventStartStr ? new Date(eventStartStr).getTime() : null; 
+    const startTime = eventStartStr ? new Date(eventStartStr).getTime() : null;
 
     function updateCountdown() {
 
@@ -1279,9 +1279,9 @@
         }
 
         const now = new Date().getTime();
-        
+
         let distance = startTime - now;
-        
+
 
         // When countdown finished
         if (distance <= 0) {
@@ -1290,7 +1290,7 @@
             cdH.innerText = '00';
             cdM.innerText = '00';
             cdS.innerText = '00';
-            return; 
+            return;
         }
 
         const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -1305,7 +1305,7 @@
     }
 
     updateCountdown();
-    setInterval(updateCountdown, 1000); 
+    setInterval(updateCountdown, 1000);
 
     // Tabs
     document.querySelectorAll('.tab').forEach(tab => {
@@ -1319,37 +1319,37 @@
         fetch_sub_content(
             '#booking-list',
             "{!! route('cafe.sub-content', ['name'=>'booking_list']) !!}",
-        ); 
+        );
 
         $(".tab_section_filter").on("click", function(){
 
             var filter_status = $(this).attr("data-status");
 
             var obj ={
-                'filter_status':filter_status, 
+                'filter_status':filter_status,
             }
 
             var form_data =$.param(obj);
 
-            var url = "{{ route('cafe.sub-content', ['name'=>'booking_list']) }}?"+form_data;  
+            var url = "{{ route('cafe.sub-content', ['name'=>'booking_list']) }}?"+form_data;
 
             fetch_sub_content(
-                '#booking-list',url 
+                '#booking-list',url
             );
         });
 
         $(".search_section").on("keyup", function(){
             var search_value = $(this).val();
             var obj ={
-                'search_value':search_value, 
+                'search_value':search_value,
             }
 
             var form_data =$.param(obj);
 
-            var url = "{{ route('cafe.sub-content', ['name'=>'booking_list']) }}?"+form_data;   
+            var url = "{{ route('cafe.sub-content', ['name'=>'booking_list']) }}?"+form_data;
 
             fetch_sub_content(
-                '#booking-list',url 
+                '#booking-list',url
             );
         });
 

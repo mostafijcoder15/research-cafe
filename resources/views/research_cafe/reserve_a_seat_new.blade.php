@@ -835,7 +835,7 @@ course-page
                                                 'course'=>'Course',
                                             ];
                                         @endphp
-                                        {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }} 
+                                        {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }}
                                     </div>
                                     Reserve Your Seat
                                 </div>
@@ -846,7 +846,7 @@ course-page
                                         $tz = 'UTC';
                                         $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
                                         $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
-                                        //$now = \Carbon\Carbon::now($tz); 
+                                        //$now = \Carbon\Carbon::now($tz);
                                         //$isEnded = $now->greaterThan($eventEndDate);
 
                                         $duration = $eventStartDate->diff($eventEndDate);
@@ -867,13 +867,13 @@ course-page
 
                                         $isOnline = $featuredEvent->session_format == 'online';
                                         $isInPerson = $featuredEvent->session_format == 'in_person';
-                                        
+
                                     @endphp
                                     Date : <span class="bold">{{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}</span>
                                 </span>
                                 <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-clock"></i>
-                                    Time & Duration : <span class="bold">{{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }} 
+                                    Time & Duration : <span class="bold">{{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }}
                                             ( {{ implode(' ', $parts) }} )</span>
                                 </span>
                                 @if($isOnline || $isInPerson)
@@ -1071,7 +1071,7 @@ course-page
                                         </div>
                                         <div class="right">
                                             <div class="main_line">Number of Seats</div>
-                                            <span class="light_text">You can book up to {{ $maxCapacity }} seats per registration</span>
+                                            <span class="light_text">You can book up to {{ $max_reservation }} seats per registration</span>
                                         </div>
                                     </div>
 
@@ -1323,7 +1323,7 @@ course-page
                                             <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                                         </div>
                                     @endif --}}
-                                    
+
                                     @php
                                         $hostName = null;
                                         $hostType = null;

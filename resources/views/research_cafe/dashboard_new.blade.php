@@ -1340,7 +1340,7 @@
     font-weight: 700;
 }
 
-.delete-btn{
+/* .delete-btn{
     position:absolute;
     top:10px;
     right:10px;
@@ -1350,7 +1350,7 @@
 
 .user-box.saved:hover .delete-btn{
     opacity:1;
-}
+} */
 
 </style>
 @endpush
@@ -1375,39 +1375,41 @@
                                         @php
                                             $hasPhoto = !empty($cafeUser->profile_photo);
                                         @endphp
-
-                                        <div class="user-box {{ $hasPhoto ? 'saved' : '' }}">
-                                            <!-- Your Photo -->
-                                            <img
+                                        <form class="photo_form" method="POST" action="{{ route('ajax-post',['name'=>'profile_photo_upload']) }}" enctype="multipart/form-data">
+                                            @csrf
+                                            <div class="user-box {{ $hasPhoto ? 'saved' : '' }}">
+                                                <img
                                                 src="{{ $hasPhoto
                                                         ? tmp_aws_media($cafeUser->profile_photo)
                                                         : asset('web/images/01.jpg') }}"
                                                 id="profilePreview"
                                                 class="img-fluid"
                                                 alt="Profile">
-                                            <div class="image-actions">
-                                                <label for="profilePhoto" class="upload-btn">
-                                                    <i class="fi fi-rr-camera"></i>
-                                                </label>
+                                                <div class="image-actions">
+                                                    <label for="profilePhoto" class="upload-btn">
+                                                        <i class="fi fi-rr-camera"></i>
+                                                    </label>
 
-                                                @if($hasPhoto)
-                                                    <button type="button" class="delete-btn" id="removePhoto">
-                                                        <i class="fi fi-rr-trash"></i>
+                                                     <button class="upload-btn d-none"
+                                                            id="savePhotoBtn">
+                                                        <i class="fi fi-rr-disk"></i>
                                                     </button>
-                                                @endif
-                                            </div>
 
-                                            <input type="file"
-                                                id="profilePhoto"
-                                                name="profile_photo"
-                                                accept="image/*"
-                                                hidden>
-                                        </div>
-                                        <button type="submit"
-                                                class="btn btn-primary mt-3 d-none"
-                                                id="savePhotoBtn">
-                                            Save Photo
-                                        </button>
+                                                    @if($hasPhoto)
+                                                        <button type="button" class="delete-btn" id="removePhoto">
+                                                            <i class="fi fi-rr-trash"></i>
+                                                        </button>
+                                                    @endif
+                                                </div>
+
+                                                <input type="file"
+                                                    id="profilePhoto"
+                                                    name="profile_photo"
+                                                    accept="image/*"
+                                                    hidden>
+                                            </div>
+                                        </form>
+
 
 
                                         {{-- <div class="user-box">
@@ -3410,29 +3412,45 @@ document.addEventListener('DOMContentLoaded', function () {
     const profilePhoto = document.getElementById('profilePhoto');
     const profilePreview = document.getElementById('profilePreview');
     const saveBtn = document.getElementById('savePhotoBtn');
+    console.log(saveBtn);
 
-   // console.log(document.getElementById('profilePhoto'));
-    //console.log(document.getElementById('savePhotoBtn'));
-
-    if (profilePhoto) {
-        profilePhoto.addEventListener('change', function () {
-
-            const file = this.files[0];
-
-            if (!file) return;
-
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-                profilePreview.src = e.target.result;
-
-                // Show save button
-                saveBtn.classList.remove('d-none');
-            };
-
-            reader.readAsDataURL(file);
-        });
+    if (!profilePhoto || !profilePreview || !saveBtn) {
+        console.log('Element not found');
+        return;
     }
+
+    profilePhoto.addEventListener('change', function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            saveBtn.classList.add('d-none');
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            profilePreview.src = e.target.result;
+
+            saveBtn.classList.remove('d-none');
+
+            console.log('Save button shown');
+            console.log(saveBtn);
+        };
+
+        reader.readAsDataURL(file);
+    });
+});
+$(function(){
+    $('.photo_form').on('submit', function(event){
+        event.preventDefault();
+        var self = $(this);
+        ajax_form(self, function(res){
+            window.location.reload();
+        });
+    });
 
 });
 </script>
@@ -3453,6 +3471,8 @@ document.addEventListener('click', () => {
     document.querySelectorAll('.speaker-item')
         .forEach(el => el.classList.remove('active'));
 });
+
+
 </script>
 
 @endpush
