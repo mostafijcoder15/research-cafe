@@ -586,11 +586,13 @@
     border-top: 1px solid rgba(91, 91, 214, 0.15);
     margin-top: auto;
     background: transparent;
+    min-height: 50px;
 }
 .upcoming-section .card .card-body .card-footer .icon-text .item strong {
     color: var(--navy);
     font-weight: 700;
     font-size: 12px;
+    margin-top: 2px;
 }
 .upcoming-section .card .card-body .card-footer .speakers {
 	display: flex;
@@ -613,6 +615,18 @@
 }
 .upcoming-section .card .card-body .card-footer .speakers .speaker img {
 	border-radius: 50%;
+}
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-icon {
+	margin-top: 0;
+}
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-icon img {
+	border-radius: 8px;
+}
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info {
+	line-height: 1.25;
+}
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info .bold-line-sm {
+	font-size: 12px !important;
 }
 /* ─── Event ─── */
 .upcoming-section.event .card .card-thumb .thumb-badges .date-badge {
@@ -722,7 +736,7 @@
     margin-top: 0;
 }
 .strip-area .content .top-row .left .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.2px;
     text-transform: uppercase;
@@ -738,8 +752,8 @@
     border-radius: 2px;
 }
 .strip-area .content .top-row .left .title {
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 20px;
+    font-weight: 700;
     color: var(--navy);
     letter-spacing: -0.2px;
     line-height: 1.25;
@@ -749,7 +763,7 @@
     overflow: hidden;
 }
 .strip-area .content .top-row .left p {
-    font-size: 12px;
+    font-size: .9rem;
     font-weight: 500;
     color: #4a4770;
     line-height: 1.55;
@@ -757,7 +771,7 @@
 }
 .strip-area .content .top-row .gen-badge {
     border-radius: 20px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 }
 .strip-area .content .top-row .right .gen-badge {
@@ -2143,38 +2157,40 @@
                                             @endif
                                         </div>
                                         <div class="card-footer">
-                                            <div class="icon-text">
-                                                @if(!empty($event->host_company_id) || !empty($event->host_member_id))
-                                                    <div class="item drop-pop">
-                                                        <i class="fi fi-rr-user"></i>Host &nbsp;
-                                                        {{-- <strong>
+                                            @if(!empty($event->host_company_id) || !empty($event->host_member_id))
+                                            <div class="flex-box host-box drop-pop">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-user"></i>
+                                                    {{-- <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Host"> --}}
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Host</div>
+                                                    <span class="bold-line-sm">
+                                                        @if($event->host_member_id)
+                                                            {{ optional($event->hostMember)->first_name }}
+                                                            {{ optional($event->hostMember)->last_name }}
 
-                                                            @if($event->host_member_id)
-                                                                {{ optional($event->hostMember)->first_name }}
-                                                                {{ optional($event->hostMember)->last_name }}
-
-                                                            @elseif($event->host_company_id)
-                                                                {{ optional($event->hostCompany)->name }}
-                                                            @endif
-                                                        </strong> --}}
-                                                        <div class="drop-popup">
-                                                            <div class="bold-line-sm">
-                                                                @if($event->host_member_id)
-                                                                    {{ optional($event->hostMember)->first_name }}
-                                                                    {{ optional($event->hostMember)->last_name }}
-                                                                @else
-                                                                    {{ optional($event->hostCompany)->name }}
-                                                                @endif
-                                                            </div>
-                                                            @if($event->host_member_id)
-                                                                <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
-                                                                <div class="light-text">{{ optional($event->hostMember)->university }}, {{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
-                                                            @endif
-                                                        </div>
+                                                        @elseif($event->host_company_id)
+                                                            {{ optional($event->hostCompany)->name }}
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                                <div class="drop-popup">
+                                                    <div class="bold-line-sm">
+                                                        @if($event->host_member_id)
+                                                            {{ optional($event->hostMember)->first_name }}
+                                                            {{ optional($event->hostMember)->last_name }}
+                                                        @else
+                                                            {{ optional($event->hostCompany)->name }}
+                                                        @endif
                                                     </div>
-
-                                                @endif
+                                                    @if($event->host_member_id)
+                                                        <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
+                                                        <div class="light-text">{{ optional($event->hostMember)->university }}, {{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
+                                                    @endif
+                                                </div>
                                             </div>
+                                            @endif
                                             @if($event->speakers && count($event->speakers) > 0)
                                                 <div class="speakers">
                                                     {{-- <div class="speaker">
@@ -2687,23 +2703,25 @@
                                                         $hostType = 'Organisation';
                                                     }
                                                 @endphp
-                                                <div class="icon-text">
-                                                    {{-- @if($hostName)
-                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>Trainer &nbsp;<strong>{{ $hostName }}</strong></div>
-                                                    @endif --}}
-
-                                                    <div class="item drop-pop">
-                                                        <i class="fi fi-rr-user"></i>Trainer &nbsp;
-
-                                                        <div class="drop-popup">
-                                                            <div class="bold-line-sm">
-                                                                {{ $hostName }}
-                                                            </div>
-                                                            @if($workshop->host_member_id)
-                                                                <div class="light-text">{{ optional($workshop->hostMember)->designation }}</div>
-                                                                <div class="light-text">{{ optional($workshop->hostMember)->university }}, {{ optional(optional($workshop->hostMember)->instituteCountry)->name }}</div>
-                                                            @endif
+                                                <div class="flex-box host-box drop-pop">
+                                                    <div class="flex-icon">
+                                                        <i class="fi fi-rr-user"></i>
+                                                        {{-- <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Host"> --}}
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Trainer</div>
+                                                        <span class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="drop-popup">
+                                                        <div class="bold-line-sm">
+                                                            {{ $hostName }}
                                                         </div>
+                                                        @if($event->host_member_id)
+                                                            <div class="light-text">{{ optional($workshop->hostMember)->designation }}</div>
+                                                            <div class="light-text">{{ optional($workshop->hostMember)->university }}, {{ optional(optional($workshop->hostMember)->instituteCountry)->name }}</div>
+                                                        @endif
                                                     </div>
                                                 </div>
 
@@ -2834,7 +2852,7 @@
                                         <div class="eyebrow">Research Internship</div>
                                         <div class="title">3-Month Research Internship Programme</div>
                                         <p class="mb-0">Hands-on research experience led by PhD mentors — exclusively for Research Café Members. Build your academic portfolio and professional network in a structured, certificate-bearing programme.</p>
-                                        <div class="d-flex">
+                                        <div class="d-flex mt-1">
                                             <span class="gen-badge me-2">✓ 3-month programme</span>
                                             <span class="gen-badge me-2">✓ PhD mentor-led</span>
                                             <span class="gen-badge">✓ Certificate of completion</span>
@@ -3247,22 +3265,25 @@
                                                     }
                                                 @endphp
 
-                                                <div class="icon-text">
-                                                    {{-- @if($hostName)
-                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>Instructor &nbsp;<strong>{{ $hostName }}</strong></div>
-                                                    @endif --}}
-                                                    <div class="item drop-pop">
-                                                        <i class="fi fi-rr-user"></i>Instructor &nbsp;
-
-                                                        <div class="drop-popup">
-                                                            <div class="bold-line-sm">
-                                                                {{ $hostName }}
-                                                            </div>
-                                                            @if($course->host_member_id)
-                                                                <div class="light-text">{{ optional($course->hostMember)->designation }}</div>
-                                                                <div class="light-text">{{ optional($course->hostMember)->university }}, {{ optional(optional($course->hostMember)->instituteCountry)->name }}</div>
-                                                            @endif
+                                                <div class="flex-box host-box drop-pop">
+                                                    <div class="flex-icon">
+                                                        <i class="fi fi-rr-user"></i>
+                                                        {{-- <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Host"> --}}
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Instructor</div>
+                                                        <span class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="drop-popup">
+                                                        <div class="bold-line-sm">
+                                                            {{ $hostName }}
                                                         </div>
+                                                        @if($event->host_member_id)
+                                                            <div class="light-text">{{ optional($course->hostMember)->designation }}</div>
+                                                            <div class="light-text">{{ optional($course->hostMember)->university }}, {{ optional(optional($course->hostMember)->instituteCountry)->name }}</div>
+                                                        @endif
                                                     </div>
                                                 </div>
 
@@ -3391,7 +3412,7 @@
                                         <div class="eyebrow">Research Freelance</div>
                                         <div class="title">Earn from Your Expertise</div>
                                         <p class="mb-0">We're launching freelance research assignments exclusively for Research Café Members — part-time and full-time opportunities available.</p>
-                                        <div class="d-flex">
+                                        <div class="d-flex mt-1">
                                             <span class="gen-badge me-2">✓ Flexible remote work</span>
                                             <span class="gen-badge me-2">✓ Competitive pay rates</span>
                                             <span class="gen-badge">✓ PhD mentor collaboration</span>
