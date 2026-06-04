@@ -1385,16 +1385,20 @@
                                         <form class="photo_form" method="POST" action="{{ route('ajax-post',['name'=>'profile_photo_upload']) }}" enctype="multipart/form-data">
                                             @csrf
                                             <div class="user-box {{ $hasPhoto ? 'saved' : '' }}">
-                                                {{-- <span>
-                                                    {{ strtoupper(substr($cafeUser->first_name ?? '', 0, 1) . substr($cafeUser->last_name ?? '', 0, 1)) }}
-                                                </span> --}}
-                                                <img
-                                                src="{{ $hasPhoto
-                                                        ? tmp_aws_media($cafeUser->profile_photo)
-                                                        : asset('web/images/01.jpg') }}"
-                                                id="profilePreview"
-                                                class="img-fluid"
-                                                alt="Profile">
+                                                @if($hasPhoto)
+                                                    <img
+                                                    src="{{ $hasPhoto
+                                                            ? tmp_aws_media($cafeUser->profile_photo)
+                                                            : asset('web/images/01.jpg') }}"
+                                                    id="profilePreview"
+                                                    class="img-fluid"
+                                                    alt="Profile">
+                                                @else
+                                                    <span>
+                                                        {{ strtoupper(substr($cafeUser->first_name ?? '', 0, 1) . substr($cafeUser->last_name ?? '', 0, 1)) }}
+                                                    </span>
+
+                                                @endif
                                                 <div class="image-actions">
                                                     <label for="profilePhoto" class="upload-btn">
                                                         <i class="fi fi-rr-camera"></i>
@@ -1405,11 +1409,11 @@
                                                         <i class="fi fi-rr-disk"></i>
                                                     </button>
 
-                                                    @if($hasPhoto)
+                                                    {{-- @if($hasPhoto)
                                                         <button type="button" class="delete-btn" id="removePhoto">
                                                             <i class="fi fi-rr-trash"></i>
                                                         </button>
-                                                    @endif
+                                                    @endif --}}
                                                 </div>
 
                                                 <input type="file"
