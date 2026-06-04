@@ -9,6 +9,12 @@
 .welcome-hero {
 	position: relative;
 }
+.hero .hero-content .sec-eyebrow {
+    color: var(--text-muted);
+}
+.hero .hero-content .sec-eyebrow::before{
+    background: var(--text-muted);
+}
 .welcome-hero .membership-card {
 	position: relative;
 	z-index: 3;
@@ -1277,34 +1283,35 @@
     width: 100%;
 }
 .hero .welcome-flex .left{
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 5.5rem;
+    height: 5.5rem;
     position: relative;
-    overflow: hidden;
+    /* overflow: hidden; */
 }
 .hero .welcome-flex .right{
     width: calc(100% - 4.5rem);
     align-items: center;
 }
 .hero .welcome-flex .left .user-box{
-    width: 4rem;
-    height: 4rem;
+    width: 5.5rem;
+    height: 5.5rem;
     position: relative;
     display: flex;
-    border-radius: 8px;
-    background: var(--primary-soft);
-    border: 2px solid rgb(217 217 233);
+    border-radius: 9px;
+    background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+    /* border: 2px solid rgb(217 217 233); */
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
     flex-shrink: 0;
     letter-spacing: -0.5px;
     top: 4px;
 }
 .hero .welcome-flex .left .user-box img{
     height: 100%;
+    border-radius: 8px;
 }
 .hero .welcome-flex .left .user-box .upload-btn{
     position: absolute;
@@ -1378,6 +1385,9 @@
                                         <form class="photo_form" method="POST" action="{{ route('ajax-post',['name'=>'profile_photo_upload']) }}" enctype="multipart/form-data">
                                             @csrf
                                             <div class="user-box {{ $hasPhoto ? 'saved' : '' }}">
+                                                {{-- <span>
+                                                    {{ strtoupper(substr($cafeUser->first_name ?? '', 0, 1) . substr($cafeUser->last_name ?? '', 0, 1)) }}
+                                                </span> --}}
                                                 <img
                                                 src="{{ $hasPhoto
                                                         ? tmp_aws_media($cafeUser->profile_photo)
