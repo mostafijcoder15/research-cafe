@@ -758,7 +758,7 @@
 
             @if(!empty($cafeProfile->membership_number))
                 <div class="membership_no">
-                    Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
+                    Your Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
                 </div>
             @endif
 
