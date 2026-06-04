@@ -194,6 +194,33 @@
 .audience-flex-box .flex-info .icon-text .item .fi {
     margin-right: 3px;
 }
+.audience-flex-box .meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 24px;
+	margin-top: 22px;
+	padding-top: 18px;
+	border-top: 1px solid var(--border);
+	align-items: center;
+}
+.audience-flex-box .meta-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #4e4b6e;
+}
+.audience-flex-box .meta-item strong {
+	font-weight: 700;
+	color: var(--navy);
+}
+.audience-flex-box .meta-item i {
+	color: var(--primary);
+	font-size: 14px;
+	line-height: 1;
+    margin-top: 2px;
+}
 
 /* Learn grid */
 .learn-item {
@@ -901,31 +928,10 @@ course-page
                             </div>
                             @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
                             <div class="audience-flex-box mt-3">
-                                {{-- <div class="flex-icon">
-                                    <i class="fi fi-rr-user"></i>
-                                </div> --}}
-                                <div class="flex-info">
-                                    <div class="flex-label">Suitable for</div>
-                                    @php
-                                        $audienceList = [
-                                            1 => 'Student',
-                                            2 => 'PhD Applicant',
-                                            3 => 'PhD Candidate',
-                                            4 => 'Post Doctoral Researcher',
-                                            5 => 'Academic Faculty',
-                                            6 => 'Research Professional',
-                                        ];
-                                    @endphp
-
-                                    <div class="icon-text mt-0 mb-3">
-                                        @foreach ($eventDetails->audiences as $audience)
-                                            <span class="item">
-                                                <i class="fi fi-rr-user"></i>
-                                                {{ $audienceList[$audience->audience] ?? '' }}
-                                            </span>
-                                        @endforeach
-                                    </div>
-                                    {{-- <div class="bold_text">
+                                <div class="meta-row">
+                                    <div class="meta-item">
+                                        <i class="fi fi-rr-users"></i> 
+                                        Suitable for: 
                                         @php
                                             $audienceList = [
                                                 1 => 'Student',
@@ -936,13 +942,13 @@ course-page
                                                 6 => 'Research Professional',
                                             ];
                                         @endphp
-                                        {{
-                                            $eventDetails->audiences
-                                                ->pluck('audience')
-                                                ->map(fn ($id) => $audienceList[$id] ?? '')
-                                                ->implode(', ')
-                                        }}
-                                    </div> --}}
+                                        @foreach ($eventDetails->audiences as $audience)
+                                            <strong>
+                                                {{ $audienceList[$audience->audience] ?? '' }}
+                                            </strong>
+                                            @if(!$loop->last), @endif
+                                        @endforeach
+                                    </div>
                                 </div>
                             </div>
                             @endif
@@ -1301,8 +1307,10 @@ course-page
                                                     {{ $company->name }}
                                                 @endif
                                             </div>
-                                            {{-- <div class="host-name">Dr. Ananya Krishnan</div> --}}
-                                            <div class="host-role">{{ $member->designation ?? '' }}</div>
+                                            @if($eventDetails->host_member_id && $member)
+                                                <div class="host-role">{{ $member->designation ?? '' }}</div>
+                                                <div class="host-role">{{ $member->university ?? '' }}, {{ $member->country->name ?? '' }}</div>
+                                            @endif
                                         </div>
                                     </div>
                                 @endif
