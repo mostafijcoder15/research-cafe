@@ -569,18 +569,41 @@
 }
 
 /* Host card */
+.host-sec-title{
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+.event-page .host-sec-title{
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.workshop-page .host-sec-title{
+    background: var(--success-soft);
+    color: var(--success);
+}
+.course-page .host-sec-title{
+    background: var(--accent-soft);
+    color: var(--accent-c);
+}
 .host-row {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	margin-bottom: 14px;
+    align-items: start;
 }
 .host-row .host-ava {
 	width: 42px;
 	height: 42px;
 	border-radius: 10px;
-	background: var(--primary-soft);
-	color: var(--primary);
+	background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+	color: #fff;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -596,7 +619,10 @@
 .host-row .host-role {
 	font-size: 11px;
 	color: var(--text-muted);
-	margin-top: 1px;
+}
+.host-row:nth-last-child(-n+2) .host-ava{
+    background: var(--primary-soft);
+    color: var(--primary);
 }
 
 .cert-box {
@@ -1282,7 +1308,15 @@ course-page
                             <!-- Host -->
                             <div class="rc-card pb mb-3">
                                 @if($eventDetails->host_member_id || $eventDetails->host_company_id)
-                                    <div class="sec-label">Hosted By</div>
+                                    <div class="host-sec-title">
+                                        @if($eventDetails->create_type=="event")
+                                            Session Host
+                                        @elseif($eventDetails->create_type=="workshop")
+                                            Session Tutor
+                                        @elseif($eventDetails->create_type=="course")
+                                            Session Instructor
+                                        @endif
+                                    </div>
                                     @php
                                         $member = $eventDetails->hostMember;
                                         $company = $eventDetails->hostCompany;
@@ -1291,7 +1325,7 @@ course-page
                                         $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
                                     @endphp
                                     <div class="host-row">
-                                        <div class="host-ava">
+                                        <div class="host-ava mt-1">
                                             @if($eventDetails->host_member_id && $member)
                                                 {{ $firstInitial }}{{ $lastInitial }}
                                             @elseif($eventDetails->host_company_id && $company && $company->logo)
@@ -1309,7 +1343,8 @@ course-page
                                             </div>
                                             @if($eventDetails->host_member_id && $member)
                                                 <div class="host-role">{{ $member->designation ?? '' }}</div>
-                                                <div class="host-role">{{ $member->university ?? '' }}, {{ $member->country->name ?? '' }}</div>
+                                                <div class="host-role">{{ $member->university ?? '' }}</div>
+                                                <div class="host-role">{{ $member->country->name ?? '' }}</div>
                                             @endif
                                         </div>
                                     </div>
@@ -1320,20 +1355,44 @@ course-page
                                 @endphp
 
                                 @if(!is_null($isCompletion) || !is_null($isParticipation))
-                                    <div class="row g-2">
 
-                                        {{-- Completion --}}
+                                    @if(!is_null($isCompletion) && $isCompletion == 1)
+                                        <div class="host-row">
+                                            <div class="host-ava">
+                                                <i class="fi fi-rr-diploma"></i>
+                                            </div>
+                                            <div>
+                                                <div class="host-name">
+                                                    <div>Completion Certificate</div> 
+                                                    <span class="cert-box-val text-success">✓ Available</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if(!is_null($isParticipation) && $isParticipation == 1)
+                                        <div class="host-row">
+                                            <div class="host-ava">
+                                                <i class="fi fi-rr-document"></i>
+                                            </div>
+                                            <div>
+                                                <div class="host-name">
+                                                    <div>Participation Certificate</div> 
+                                                    <span class="cert-box-val text-success">✓ Available</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    {{-- <div class="row g-2">
                                         @if(!is_null($isCompletion) && $isCompletion == 1)
                                             <div class="col-6">
                                                 <div class="cert-box">
                                                     <i class="fi fi-rr-diploma"></i>
-                                                    <span class="cert-box-lbl">Completion</span>
-                                                    <span class="cert-box-val text-success">✓ Available</span>
+                                                    <span class="cert-box-lbl d-block">Completion</span>
+                                                    <div class="host-role">✓ Available</div>
                                                 </div>
                                             </div>
                                         @endif
 
-                                        {{-- Participation --}}
                                         @if(!is_null($isParticipation) && $isParticipation == 1)
                                             <div class="col-6">
                                                 <div class="cert-box">
@@ -1343,7 +1402,7 @@ course-page
                                                 </div>
                                             </div>
                                         @endif
-                                    </div>
+                                    </div> --}}
                                 @endif
                             </div>
 
