@@ -824,6 +824,51 @@
         box-shadow: inset 0 0 0 0.125em #50519e61;
     }
 
+
+    .avatar-col .left{
+        width: 5.5rem;
+        height: 5.5rem;
+        position: relative;
+        /* overflow: hidden; */
+    }
+    .avatar-col .left .user-box{
+        width: 5.5rem;
+        height: 5.5rem;
+        position: relative;
+        display: flex;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+        /* border: 2px solid rgb(217 217 233); */
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 800;
+        color: #fff;
+        flex-shrink: 0;
+        letter-spacing: -0.5px;
+        top: 4px;
+    }
+    .avatar-col .left .user-box img{
+        height: 100%;
+        border-radius: 8px;
+    }
+    .avatar-col .left .user-box .upload-btn{
+        position: absolute;
+        right: -5px;
+        bottom: -5px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+        border: 2px solid #fff;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -852,16 +897,94 @@
                             <div class="row align-items-center g-0">
                                 <!-- Avatar -->
                                 <div class="col-auto avatar-col">
-                                    <div class="avatar-wrap">
+                                    <div class="left">
+                                        <form class="photo_form" method="POST" action="" enctype="multipart/form-data">
+                                            <div class="user-box">
+                                                    <span id="initials" class="">
+                                                        {{ strtoupper(substr($registeredMember->first_name,0,1) . substr($registeredMember->last_name,0,1)) }}
+                                                    </span>
+                                                    <img
+                                                    src="{{ asset('web/images/01.jpg') }}"
+                                                    id="profilePreview"
+                                                    class="img-fluid d-none"
+                                                    alt="Profile">
+
+                                                <div class="image-actions">
+                                                    <label for="profilePhoto" class="upload-btn">
+                                                        <i class="fi fi-rr-camera"></i>
+                                                    </label>
+                                                    <button class="upload-btn d-none"
+                                                            id="savePhotoBtn">
+                                                        <i class="fi fi-rr-disk"></i>
+                                                    </button>
+                                                </div>
+
+                                                <input type="file"
+                                                    id="profilePhoto"
+                                                    name="profile_photo"
+                                                    accept="image/*"
+                                                    hidden>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    {{-- <div class="avatar-wrap">
                                         <div class="avatar-ring">
                                             <div class="avatar-inner">
                                                 {{ strtoupper(substr($registeredMember->first_name,0,1) . substr($registeredMember->last_name,0,1)) }}
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                 </div>
                                 <!-- Name + chips -->
                                 <div class="col hero-info-col px-3">
+                                    {{-- <div class="welcome-flex">
+                                        <div class="left">
+                                            <form class="photo_form" method="POST" action="" enctype="multipart/form-data">
+                                                <div class="user-box">
+
+                                                        <span id="initials" class="d-none">
+                                                            JH
+                                                        </span>
+
+                                                        <img
+                                                        src="{{ asset('web/images/01.jpg') }}"
+                                                        id="profilePreview"
+                                                        class="img-fluid d-none"
+                                                        alt="Profile">
+
+                                                    <div class="image-actions">
+                                                        <label for="profilePhoto" class="upload-btn">
+                                                            <i class="fi fi-rr-camera"></i>
+                                                        </label>
+
+                                                        <button class="upload-btn d-none"
+                                                                id="savePhotoBtn">
+                                                            <i class="fi fi-rr-disk"></i>
+                                                        </button>
+
+                                                    </div>
+
+                                                    <input type="file"
+                                                        id="profilePhoto"
+                                                        name="profile_photo"
+                                                        accept="image/*"
+                                                        hidden>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="right">
+                                            <h1>Welcome back,<br><span>Jakir Hossain</span></h1>
+                                            <span class="hero-sub">
+                                                <i class="fi fi-rr-first-award"></i>
+                                                Global Membership Position <span class="bold">#7</span>
+                                            </span>
+                                            <span class="hero-sub ms-2">
+                                                <i class="fi fi-rr-marker"></i>
+                                                Your Current Location : <span class="bold">Bangladesh</span>
+                                                <img src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                            </span>
+                                        </div>
+                                    </div> --}}
                                     <div class="hero-eyebrow">Member Profile</div>
                                     <div class="hero-name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
                                     <div class="hero-meta">
@@ -1902,6 +2025,40 @@
     document.addEventListener("DOMContentLoaded", function () {
         let el = document.querySelector('.tab-event');
         switchTab('events', el);
+    });
+
+    // PHOTO UPLOAD
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const profilePhoto = document.getElementById('profilePhoto');
+        const profilePreview = document.getElementById('profilePreview');
+        const initials = document.getElementById('initials');
+        const saveBtn = document.getElementById('savePhotoBtn');
+
+        profilePhoto.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                saveBtn.classList.add('d-none');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                profilePreview.src = e.target.result;
+
+                profilePreview.classList.remove('d-none');
+                initials.classList.add('d-none');
+
+                saveBtn.classList.remove('d-none');
+            };
+
+            reader.readAsDataURL(file);
+        });
+
     });
 </script>
 @endpush
