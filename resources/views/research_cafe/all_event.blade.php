@@ -230,7 +230,7 @@
                             <div class="sec-label">Upcoming Events</div>
                         </div>
                         <div class="col-md-2">
-                            
+
                         </div>
                     </div>
                     <div class="row g-3">
@@ -246,21 +246,21 @@
                                             <div class="thumb-overlay"></div>
                                             @php
                                                 $tz = 'UTC';
-                                                $now = \Carbon\Carbon::now($tz);  
+                                                $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
-                                                $formattedAmount = fmod($amount, 1) == 0 
-                                                    ? number_format($amount, 0) 
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
                                                 $regDeadline  = \Carbon\Carbon::parse($event->registration_deadline, $tz);
                                             @endphp
                                             <div class="thumb-badges">
-                                                <div class="date-badge"> 
+                                                <div class="date-badge">
                                                     {{ $startDateTime->format('d M Y') }}
                                                     <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
                                                 </div>
@@ -293,25 +293,25 @@
                                             <div class="gen-badge event mb-2">Event</div>
                                             <a href="{{ url('/event/details/'. $event->id) }}" >
                                                 <div class="title">{{ $event->title }}</div>
-                                            </a> 
+                                            </a>
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
-                                                    @if($isEnded) 
+                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
+                                                    @if($isEnded)
                                                         Expired
                                                     @else
-                                                        @php 
+                                                        @php
                                                             $duration = $startDateTime->diff($endDateTime);
                                                             $hours = $duration->h;
                                                             $minutes = $duration->i;
                                                         @endphp
 
-                                                        @if($hours > 0 || $minutes > 0) 
+                                                        @if($hours > 0 || $minutes > 0)
                                                             @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}  
+                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
                                                             @endif
-                                                            @if($minutes > 0)  
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
-                                                            @endif 
+                                                            @if($minutes > 0)
+                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
+                                                            @endif
                                                         @endif
                                                     @endif
                                                 </div>
@@ -337,7 +337,13 @@
 
                                                 <div class="icon-text">
                                                     @if($hostName)
-                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>By &nbsp;<strong>{{ $hostName }}</strong></div>
+                                                        @php
+                                                            $host_photo = optional($event->hostMember)->profile_photo;
+                                                        @endphp
+                                                        <div class="item">
+                                                            <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
+                                                            By  &nbsp;<strong>{{ $hostName }}</strong>
+                                                        </div>
                                                     @endif
                                                 </div>
                                                 @php
@@ -355,7 +361,7 @@
                                                                     <i class="fi fi-rr-user" data-tooltip="{{ $spk->name}}"></i>
                                                                 </div>
                                                             @endif
-                                                        @endforeach 
+                                                        @endforeach
                                                     </div>
                                                 @endif
                                             </div>

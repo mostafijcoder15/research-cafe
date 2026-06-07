@@ -956,8 +956,8 @@ course-page
                             <div class="audience-flex-box mt-3">
                                 <div class="meta-row">
                                     <div class="meta-item">
-                                        <i class="fi fi-rr-users"></i> 
-                                        Suitable for: 
+                                        <i class="fi fi-rr-users"></i>
+                                        Suitable for:
                                         @php
                                             $audienceList = [
                                                 1 => 'Student',
@@ -1327,7 +1327,16 @@ course-page
                                     <div class="host-row">
                                         <div class="host-ava mt-1">
                                             @if($eventDetails->host_member_id && $member)
-                                                {{ $firstInitial }}{{ $lastInitial }}
+                                                @php
+                                                    $host_photo = optional($eventDetails->hostMember)->profile_photo;
+                                                @endphp
+                                                @if($eventDetails->host_type === 'member')
+                                                    @if($host_photo)
+                                                        <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                    @else
+                                                        {{ $firstInitial }}{{ $lastInitial }} 
+                                                    @endif
+                                                @endif
                                             @elseif($eventDetails->host_company_id && $company && $company->logo)
                                                 <img src="{{ tmp_aws_media($company->logo) }}" alt="Host Avatar" class="img-fluid">
                                             @endif
@@ -1363,7 +1372,7 @@ course-page
                                             </div>
                                             <div>
                                                 <div class="host-name">
-                                                    <div>Completion Certificate</div> 
+                                                    <div>Completion Certificate</div>
                                                     <span class="cert-box-val text-success">✓ Available</span>
                                                 </div>
                                             </div>
@@ -1376,7 +1385,7 @@ course-page
                                             </div>
                                             <div>
                                                 <div class="host-name">
-                                                    <div>Participation Certificate</div> 
+                                                    <div>Participation Certificate</div>
                                                     <span class="cert-box-val text-success">✓ Available</span>
                                                 </div>
                                             </div>
