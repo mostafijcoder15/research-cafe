@@ -3276,6 +3276,7 @@
                                             <a href="{{ url('/event/details/'. $course->id) }})" class="title hov_clr d-block">{{ $course->title }}</a>
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-stats"></i>
+                                                    Duration
                                                     <strong>
                                                         @if($duration->days || $duration->h || $duration->i)
                                                             @if($duration->days)
