@@ -878,7 +878,7 @@ course-page
                 <div class="status-bar mb-4">
                     <div class="container-fluid d-flex align-items-center justify-content-between">
                         <div class="event-by big">
-                            <img src="http://research-cafe.test/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
+                            <img src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
                             <div class="flex-info">
                                 <div class="flex-label">
                                     @if($eventDetails->create_type=="event")
@@ -1334,7 +1334,7 @@ course-page
                                                     @if($host_photo)
                                                         <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
                                                     @else
-                                                        {{ $firstInitial }}{{ $lastInitial }} 
+                                                        {{ $firstInitial }}{{ $lastInitial }}
                                                     @endif
                                                 @endif
                                             @elseif($eventDetails->host_company_id && $company && $company->logo)

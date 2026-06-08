@@ -1824,6 +1824,30 @@ class AjaxController extends Controller
                 ['msg'=>'Updated successfully.']
             );
 
+        }elseif($name=="profile_photo_upload"){
+
+            $member = ResearchCafe::find($req->id);
+
+            if($req->profile_photo instanceof \Illuminate\Http\UploadedFile){
+
+                if ($member->profile_photo) {
+                    delete_aws_media($member->profile_photo);
+                }
+
+                $media = upload_aws_media($req->profile_photo,[
+                    'model' =>get_class($member),
+                    'model_id'=>$member->id,
+                    'document_type'=>'profile_photo'
+                ]);
+
+                ResearchCafe::where('id', $member->id)->update([
+                    'profile_photo' => $media->id
+                ]);
+            }
+
+            return response([
+                'msg' => 'Profile photo uploaded successfully.',
+            ]);
         }
     }
 }

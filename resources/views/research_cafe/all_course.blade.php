@@ -14,7 +14,7 @@
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;
-	overflow: hidden;
+	/* overflow: hidden; */
 	border-radius: var(--radius);
 	border: none;
 	transition: transform 0.2s, box-shadow 0.2s;
@@ -27,7 +27,7 @@
 		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
 }
 .upcoming-section .card:hover {
-	transform: translateY(-3px);
+	/* transform: translateY(-3px); */
 	box-shadow: 0 8px 32px rgba(91, 91, 214, 0.16);
 }
 .upcoming-section .card .card-thumb {
@@ -35,6 +35,8 @@
 	height: 120px;
 	overflow: hidden;
 	flex-shrink: 0;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
 }
 .upcoming-section .card .card-thumb .thumb-bg {
     width: 100%;
@@ -115,6 +117,8 @@
 	display: flex;
 	flex-direction: column;
 	background: #ffffff;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
 }
 .upcoming-section .card .card-body .title {
 	font-size: 13px;
@@ -182,6 +186,46 @@
 .upcoming-section.course .card .card-body .icon-text .fi {
 	color: var(--accent-c);
 }
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-icon img {
+    border-radius: 8px;
+}
+
+.flex-box {
+    display: flex;
+
+    gap: 11px;
+    transition: background 0.15s;
+}
+
+.flex-box:last-child {
+    border-bottom: none;
+}
+
+.flex-box .flex-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    line-height: 32px;
+    text-align: center;
+    margin-top: 1px;
+}
+
+.flex-box .flex-info .flex-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info .bold-line-sm {
+    font-size: 12px !important;
+}
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info {
+    line-height: 1.25;
+}
 </style>
 @endpush
 @section('content')
@@ -238,7 +282,7 @@
                             <div class="sec-label">Research Skill Development — Courses</div>
                         </div>
                         <div class="col-md-2">
-                            
+
                         </div>
                     </div>
                     <div class="row g-3 mb-4">
@@ -254,19 +298,19 @@
                                             <div class="thumb-overlay"></div>
                                             @php
                                                 $tz = 'UTC';
-                                                $now = \Carbon\Carbon::now($tz);  
+                                                $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);  
-                                                  
-                                                $diffInDays = $startDateTime->diffInDays($endDateTime); 
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+
+                                                $diffInDays = $startDateTime->diffInDays($endDateTime);
                                                 // round weeks
-                                                $weeks = max(1, round($diffInDays / 7)); 
+                                                $weeks = max(1, round($diffInDays / 7));
                                                 $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
-                                                $formattedAmount = fmod($amount, 1) == 0 
-                                                    ? number_format($amount, 0) 
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
                                                 $regDeadline  = \Carbon\Carbon::parse($event->registration_deadline, $tz);
@@ -276,7 +320,7 @@
                                                     {{ $startDateTime->format('d M Y') }}
                                                     <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
                                                 </div>
-                                                
+
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
                                                         {{ $event->admission_currency }}
@@ -306,12 +350,12 @@
                                             <div class="gen-badge course mb-2">Course</div>
                                             <a href="{{ url('/event/details/'. $event->id) }}" >
                                                 <div class="title">{{ $event->title }}</div>
-                                            </a> 
+                                            </a>
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 
+                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
                                                     {{$duration}}
                                                 </div>
-                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong> 
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>
                                                     @if(!empty($regDeadline))
                                                         Closes {{ $regDeadline->format('d M Y') }}
                                                     @endif
@@ -330,11 +374,58 @@
                                                         $hostType = 'Organisation';
                                                     }
                                                 @endphp
-                                                <div class="icon-text"> 
-                                                    @if($hostName)
-                                                        <div class="item"><i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>By &nbsp;<strong>{{ $hostName }}</strong></div>
-                                                    @endif
+                                                <div class="flex-box host-box drop-pop">
+                                                    <div class="flex-icon">
+                                                        @php
+                                                            $host_photo = optional($event->hostMember)->profile_photo;
+                                                        @endphp
+                                                        @if($event->host_type === 'member')
+                                                            @if($host_photo)
+                                                                <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                            @else
+                                                                <i class="fi fi-rr-user"></i>
+                                                            @endif
+                                                        @endif
+                                                        @if($event->host_type === 'company')
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Instructor</div>
+                                                        <span class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="drop-popup">
+                                                        <div class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </div>
+                                                        @if($event->host_member_id)
+                                                            <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
+                                                            <div class="light-text">{{ optional($event->hostMember)->university }}, {{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
+                                                        @endif
+                                                    </div>
                                                 </div>
+                                                {{-- <div class="icon-text">
+                                                    @if($hostName)
+                                                        @php
+                                                            $host_photo = optional($event->hostMember)->profile_photo;
+                                                        @endphp
+                                                        <div class="item">
+                                                            @if($event->host_type === 'member')
+                                                                @if($host_photo)
+                                                                    <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                                @else
+                                                                    <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
+                                                                @endif
+                                                            @endif
+                                                            @if($event->host_type === 'company')
+                                                                <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
+                                                            @endif
+                                                            </i>By &nbsp;<strong>{{ $hostName }}</strong>
+                                                        </div>
+                                                    @endif
+                                                </div> --}}
                                                 @php
                                                     $hasSpeakers = $event->speakers && $event->speakers->isNotEmpty();
                                                 @endphp
@@ -350,7 +441,7 @@
                                                                     <i class="fi fi-rr-user" data-tooltip="{{ $spk->name}}"></i>
                                                                 </div>
                                                             @endif
-                                                        @endforeach 
+                                                        @endforeach
                                                     </div>
                                                 @endif
                                             </div>

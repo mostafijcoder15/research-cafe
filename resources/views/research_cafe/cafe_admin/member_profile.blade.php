@@ -898,15 +898,23 @@
                                 <!-- Avatar -->
                                 <div class="col-auto avatar-col">
                                     <div class="left">
-                                        <form class="photo_form" method="POST" action="" enctype="multipart/form-data">
+                                        @php
+                                            $hasPhoto = !empty($registeredMember->profile_photo);
+                                        @endphp
+                                        <form class="photo_form" method="POST" action="{{ route('admin.ajax-post',['name'=>'profile_photo_upload']) }}" enctype="multipart/form-data">
+                                            @csrf
+                                            <input type="hidden" name="id" value="{{ $registeredMember->id }}">
                                             <div class="user-box">
-                                                    <span id="initials" class="">
+                                                    <span id="initials" class="{{ $hasPhoto ? 'd-none' : '' }}">
                                                         {{ strtoupper(substr($registeredMember->first_name,0,1) . substr($registeredMember->last_name,0,1)) }}
                                                     </span>
+
                                                     <img
-                                                    src="{{ asset('web/images/01.jpg') }}"
+                                                    src="{{ $hasPhoto
+                                                            ? tmp_aws_media($registeredMember->profile_photo)
+                                                            : asset('web/images/01.jpg') }}"
                                                     id="profilePreview"
-                                                    class="img-fluid d-none"
+                                                    class="img-fluid {{ !$hasPhoto ? 'd-none' : '' }}"
                                                     alt="Profile">
 
                                                 <div class="image-actions">
@@ -1512,6 +1520,51 @@
 @endsection
 
 @push('js')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const profilePhoto = document.getElementById('profilePhoto');
+        const profilePreview = document.getElementById('profilePreview');
+        const initials = document.getElementById('initials');
+        const saveBtn = document.getElementById('savePhotoBtn');
+
+        profilePhoto.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                saveBtn.classList.add('d-none');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                profilePreview.src = e.target.result;
+
+                profilePreview.classList.remove('d-none');
+                initials.classList.add('d-none');
+
+                saveBtn.classList.remove('d-none');
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+    });
+
+$(function(){
+    $('.photo_form').on('submit', function(event){
+        event.preventDefault();
+        var self = $(this);
+        ajax_form(self, function(res){
+            window.location.reload();
+        });
+    });
+
+});
+</script>
 <script>
 
     $(document).ready(function() {
