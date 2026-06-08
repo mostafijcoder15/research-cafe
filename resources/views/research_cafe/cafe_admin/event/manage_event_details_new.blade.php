@@ -980,29 +980,29 @@
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 <div class="hero-eyebrow">
-                                    <span class="hero-ey-lbl">Upcoming Event</span> 
+                                    <span class="hero-ey-lbl">Upcoming Event</span>
                                     @php
                                         $tz = 'UTC';
-                                        $now = \Carbon\Carbon::now($tz); 
+                                        $now = \Carbon\Carbon::now($tz);
 
                                         $startDateTime =  \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')
                                                 ->setTimezone($tz)
                                                 ->format('Y-m-d H:i:s');
-                                            
-                                        
+
+
                                         $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')
                                                 ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s'); 
+                                                ->format('Y-m-d H:i:s');
 
                                         $startDate = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
 
-                                        $endDate = \Carbon\Carbon::parse($eventDetails->end_date, $tz); 
+                                        $endDate = \Carbon\Carbon::parse($eventDetails->end_date, $tz);
 
                                         $isEnded = $now->greaterThan($startDate);
 
-                                        $isPublished = $eventDetails->action_type == 'publish'; 
-                                        
-                                        $reg_deadline = null; 
+                                        $isPublished = $eventDetails->action_type == 'publish';
+
+                                        $reg_deadline = null;
 
                                         if (!empty($eventDetails->registration_deadline)) {
                                             $reg_deadline = \Carbon\Carbon::parse(
@@ -1018,14 +1018,14 @@
                                             $eventEndDateTime = \Carbon\Carbon::parse(
                                                 $eventDetails->end_date
                                             );
-                                        } 
-                                         
+                                        }
+
                                         $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
 
-                                        
+
                                         $isOnline = $eventDetails->session_format == 'online';
-                                        $isInPerson = $eventDetails->session_format == 'in_person'; 
-                                 
+                                        $isInPerson = $eventDetails->session_format == 'in_person';
+
                                     @endphp
 
                                     @if($isPublished && !$isRegEnded)
@@ -1048,7 +1048,7 @@
                                     <span class="hero-id__status">
                                         @if($isPublished && !$isEventEnded)
                                             Published
-                                        @elseif(!$isPublished && !$isEventEnded) 
+                                        @elseif(!$isPublished && !$isEventEnded)
                                             Draft
                                         @endif
                                     </span>
@@ -1064,20 +1064,20 @@
                                         @php
                                             $tz = 'UTC';
 
-                                            $start = $eventDetails->start_date 
-                                                ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz) 
+                                            $start = $eventDetails->start_date
+                                                ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)
                                                 : null;
 
-                                            $end = $eventDetails->end_date 
-                                                ? \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz) 
+                                            $end = $eventDetails->end_date
+                                                ? \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz)
                                                 : null;
                                             if ($start && $end && $end->lessThan($start)) {
                                                 $end->addDay(); // handle overnight event
                                             }
                                         @endphp
                                         <span class="stat-value">
-                                            {{ $start && $end 
-                                            ? $start->format('g') . '–' . $end->format('g A') 
+                                            {{ $start && $end
+                                            ? $start->format('g') . '–' . $end->format('g A')
                                             : ($start ? $start->format('g A') : '') }}
                                         </span>
                                         <span class="stat-label">Time</span>
@@ -1091,9 +1091,9 @@
                                                     $minutes = $diff->i;
                                                 @endphp
 
-                                                {{ 
-                                                    ($hours ? $hours . ' hrs ' : '') . 
-                                                    ($minutes ? $minutes . ' min' : '') 
+                                                {{
+                                                    ($hours ? $hours . ' hrs ' : '') .
+                                                    ($minutes ? $minutes . ' min' : '')
                                                 }}
                                             @endif
                                         </span>
@@ -1102,8 +1102,8 @@
                                     @php
                                         $isPaid = $eventDetails->admission_type == 'paid';
                                         $amount = $eventDetails->admission_amount;
-                                        $formattedAmount = fmod($amount, 1) == 0 
-                                            ? number_format($amount, 0) 
+                                        $formattedAmount = fmod($amount, 1) == 0
+                                            ? number_format($amount, 0)
                                             : number_format($amount, 2);
                                     @endphp
                                     @if($isPaid && !empty($amount))
@@ -1132,7 +1132,7 @@
                                         <div class="cd-dot"></div>
                                         <div class="cd-label"> <span id="event_duration_time">Event Starts In </span></div>
                                     </div>
-                                    
+
                                     <div class="cd-units" id="countdown-units">
                                         <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div>
                                         <div class="cd-sep">:</div>
@@ -1146,7 +1146,7 @@
                                         <div class="cd-footer">
                                             <strong>{{ $eventDetails->start_date  ? \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : '' }}</strong>
                                             <div class="cd-footer-dot"></div>
-                                            <span>{{ $eventDetails->start_date 
+                                            <span>{{ $eventDetails->start_date
                                                 ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                                 : null }}</span>
                                             <div class="cd-footer-dot"></div>
@@ -1168,27 +1168,27 @@
                         <div class="rc-card pb mb-3">
                             <div class="sec-label">Event Details</div>
                                 @if(!empty($eventDetails->banner))
-                                    <div class="review-banner-placeholder"> 
+                                    <div class="review-banner-placeholder">
                                         <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
                                         class="img-fluid rounded"
-                                        alt=""> 
+                                        alt="">
                                         {{-- <i class="fi fi-rr-picture d-flex"></i>
                                         <span class="text-muted-sm">Event Banner</span>  --}}
                                     </div>
-                                @endif 
+                                @endif
                             <p class="about-det-body">{!! $eventDetails->description !!}</p>
                             <div class="meta-row">
                                 @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
                                     <div class="meta-item">
-                                        <i class="fi fi-rr-comment-alt"></i> 
-                                        Language: 
+                                        <i class="fi fi-rr-comment-alt"></i>
+                                        Language:
                                         <strong>{{ $eventDetails->languages->pluck('language')->implode(', ') }}</strong>
                                     </div>
                                 @endif
                                 @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
                                     <div class="meta-item">
-                                        <i class="fi fi-rr-users"></i> 
-                                        Suitable for: 
+                                        <i class="fi fi-rr-users"></i>
+                                        Suitable for:
                                         <strong>
                                             @php
                                                 $audienceList = [
@@ -1199,7 +1199,7 @@
                                                     5 => 'Academic Faculty',
                                                     6 => 'Research Professional',
                                                 ];
-                                            @endphp 
+                                            @endphp
                                             {{
                                                 $eventDetails->audiences
                                                     ->pluck('audience')
@@ -1220,15 +1220,15 @@
                                         <div class="gen-bdg-bold">
                                             {{ \Carbon\Carbon::parse($sns->start_time)->format('h:i A') }}
                                             -
-                                            {{ \Carbon\Carbon::parse($sns->end_time)->format('h:i A') }} 
+                                            {{ \Carbon\Carbon::parse($sns->end_time)->format('h:i A') }}
                                         </div>
                                         <div style="flex: 1;">
                                             <div class="agenda-title">{{ $sns->session}}</div>
                                             <div class="agenda-desc">{{ $sns->description }}</div>
                                         </div>
-                                    </div>  
+                                    </div>
                                 @endforeach
-                                 
+
                                {{-- <div class="agenda-item">
                                     <div class="gen-bdg-bold">4:00 PM</div>
                                     <div>
@@ -1265,7 +1265,7 @@
                                                         <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
                                                     @else
                                                         <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
-                                                    @endif                  
+                                                    @endif
                                                 </div>
                                                 <div>
                                                     <div class="sp-name">{{ $spk->name}}</div>
@@ -1331,20 +1331,20 @@
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Time</span>
                                     <span class="info-val">
-                                        {{ $eventDetails->start_date 
+                                        {{ $eventDetails->start_date
                                                 ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                                 : null }}
-                                            - 
+                                            -
                                         {{-- {{ utc_to_ltz($eventDetails->end_time, 'g:i A', local_tz($adminUser)) }} --}}
-                                        {{ $eventDetails->end_date 
+                                        {{ $eventDetails->end_date
                                                 ? \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                                 : null }}
                                     </span>
                                 </div>
-                                 
-                                <div class="info-row"> 
+
+                                <div class="info-row">
                                     @if($isOnline)
-                                        <i class="fi fi-rr-video-camera-alt info-icon"></i> 
+                                        <i class="fi fi-rr-video-camera-alt info-icon"></i>
                                     @else
                                         <i class="fi fi-rr-marker info-icon"></i>
                                     @endif
@@ -1357,7 +1357,7 @@
                                             <i class="fi fi-rr-home info-icon"></i>
                                             <span class="info-key">Venue</span>
                                             <span class="info-val ms-auto">
-                                                {{ $eventDetails->venue_city }}, 
+                                                {{ $eventDetails->venue_city }},
                                                 {{ $eventDetails->venueCountry->name ?? ''}}
                                             </span>
                                         </div>
@@ -1369,43 +1369,43 @@
                                         <i class="fi fi-rr-money-bill-wave info-icon"></i>
                                         <span class="info-key">Fee</span>
                                         <span class="info-val info-val--accent">
-                                            {{ $eventDetails->admission_currency ?? ''}} 
+                                            {{ $eventDetails->admission_currency ?? ''}}
                                             {{ $formattedAmount }}
                                          </span>
                                     </div>
-                                @endif 
-                               
+                                @endif
+
                                 <div class="info-row">
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
                                     @if($isEnded)
                                        <span class="info-val"> Expired </span>
                                     @else
-                                        @php 
+                                        @php
                                             $duration = $startDate->diff($endDate);
                                             $hours = $duration->h;
                                             $minutes = $duration->i;
-                                        @endphp 
+                                        @endphp
                                         @if($hours > 0 || $minutes > 0)
-                                            <span class="info-val"> 
+                                            <span class="info-val">
                                                 @if($hours > 0)
-                                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                                                @endif 
-                                                @if($minutes > 0)  
-                                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                                @endif
+                                                @if($minutes > 0)
+                                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                                                 @endif
                                             </span>
                                         @endif
                                     @endif
-                                     
+
                                 </div>
                                 @php
                                     $totalReg = $eventDetails->event_reg_members_count ?? 0;
-                                    $maxCapacity = (int) ($eventDetails->capacity ?? 0); 
+                                    $maxCapacity = (int) ($eventDetails->capacity ?? 0);
 
                                     $percentage = $maxCapacity > 0
                                         ? min(100, ($totalReg / $maxCapacity) * 100)
-                                        : 0; 
+                                        : 0;
                                     $filledPercent = round($percentage);
 
                                     $remaining = max($maxCapacity - $totalReg, 0);
@@ -1422,7 +1422,7 @@
 
                                     <div class="capacity-bar-wrap">
                                         <div class="capacity-bar-track">
-                                            <div class="capacity-bar-fill" 
+                                            <div class="capacity-bar-fill"
                                                 style="width: {{  $filledPercent }}%;">
                                             </div>
                                         </div>
@@ -1441,8 +1441,8 @@
                                                 {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
                                             </span>
                                         </div>
-                                    
-                                        @php 
+
+                                        @php
                                             $daysRemaining = null;
                                             $deadlineDateTime = $eventDetails->registration_deadline;
 
@@ -1455,20 +1455,20 @@
                                             <div class="info-hint--warning">Registration closed</div>
 
                                         @elseif($daysRemaining == 0)
-                                            <div class="info-hint--warning">Deadline is today</div> 
+                                            <div class="info-hint--warning">Deadline is today</div>
                                         @else
                                             <div class="info-hint--warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </div>
-                                        @endif 
-                                    @endif 
+                                        @endif
+                                    @endif
                                 </div>
                                 <div class="info-row info-row--block-sm">
-                                    @php 
+                                    @php
                                         $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
                                     @endphp
-                                    
-                                    <div class="info-row-inner"> 
+
+                                    <div class="info-row-inner">
                                         @if($isPublished && !$isEventEnded)
                                             <span class="gen-badge {{ $classType }}">
                                                 Published
@@ -1477,8 +1477,8 @@
                                             <span class="gen-badge {{ $classType }}">
                                                 Draft
                                             </span>
-                                        @endif 
-                                    </div> 
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1486,7 +1486,7 @@
                         @php
                             $isCompletion = $eventDetails->certificate_completion;
                             $isParticipation = $eventDetails->certificate_participation;
-                        @endphp 
+                        @endphp
                         @if(!is_null($isCompletion) || !is_null($isParticipation))
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label sec-label--tight">Certification</div>
@@ -1495,21 +1495,21 @@
                                         <div class="cert-icon">
                                             <i class="fi fi-rr-shield-trust"></i>
                                         </div>
-                                        <div> 
+                                        <div>
                                             <div class="cert-title">Certificate of Completion</div>
-                                            <div class="cert-desc">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</div>  
+                                            <div class="cert-desc">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</div>
                                         </div>
                                     @endif
                                     @if(!is_null($isParticipation))
                                         <div class="cert-icon">
                                             <i class="fi fi-rr-diploma"></i>
                                         </div>
-                                        <div> 
+                                        <div>
                                             <div class="cert-title">Certificate of Participation</div>
-                                            <div class="cert-desc">{{ $isParticipation == 1 ? 'Yes' : 'No'}}</div> 
+                                            <div class="cert-desc">{{ $isParticipation == 1 ? 'Yes' : 'No'}}</div>
                                         </div>
                                     @endif
-                                    
+
                                 </div>
                             </div>
                         @endif
@@ -1537,7 +1537,7 @@
                                 @if(!empty($eventDetails->host_company_id) && $company)
                                     <div class="sec-label sec-label--tight">Organizer</div>
                                         <div class="d-flex align-items-center gap-3">
-                                            <div class="org-avatar"> 
+                                            <div class="org-avatar">
                                                 @if($eventDetails->host_company_id && $company && $company->logo)
                                                     <img src="{{ tmp_aws_media($company->logo) }}" alt="Company" class="img-fluid">
                                                 @else
@@ -1558,7 +1558,16 @@
                                         <div class="sec-label sec-label--tight">Host</div>
                                         <div class="d-flex align-items-center gap-3">
                                             <div class="org-avatar">
-                                                {{ $firstInitial }}{{ $lastInitial }}
+                                                @php
+                                                    $host_photo = optional($eventDetails->hostMember)->profile_photo;
+                                                @endphp
+                                                @if($eventDetails->host_type === 'member')
+                                                    @if($host_photo)
+                                                        <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                    @else
+                                                        {{ $firstInitial }}{{ $lastInitial }}
+                                                    @endif
+                                                @endif 
                                             </div>
                                             <div>
                                             <div class="org-name">
@@ -1568,7 +1577,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                @endif 
+                                @endif
                             </div>
                         @endif
                     <!-- /col-lg-4 -->
@@ -1603,7 +1612,7 @@
                             <div class="stat-lbl">Days to Event</div>
                             <div class="stat-sub">
                                 {{ $eventDetails->start_date ?  \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : ''}},
-                                {{ $eventDetails->start_date 
+                                {{ $eventDetails->start_date
                                     ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                     : null }}
                             </div>
@@ -1646,7 +1655,7 @@
                             <button onclick="toggleAddForm()" class="inline-form__close">×</button>
                         </div>
                         <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
-                            <div class="row g-2 align-items-end"> 
+                            <div class="row g-2 align-items-end">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                                 <input type="hidden" name="event_id" value="{{ $eventDetails->id }}" />
                                 <div class="col-md-3 form-group">
@@ -1675,12 +1684,12 @@
                                 <div class="col-md-3">
                                     <label class="form-label">Note</label>
                                     <input id="inlineNote" type="text" name="comments" class="form-control inline-input" placeholder="Optional note…"/>
-                                </div> 
+                                </div>
                             </div>
                             <div class="d-flex justify-content-end mt-3">
                                 <button class="btn-rc btn-rc-primary submit-btn">Add Member</button>
                             </div>
-                        </form> 
+                        </form>
                         <div id="inlineError" class="inline-error" style="display:none;"></div>
                     </div>
 
@@ -1743,8 +1752,8 @@
     setInterval(updateCountdown, 1000);
 
     const eventStartAuto = eventStartStr ? new Date(eventStartStr.replace(' ', 'T')) : null;
-    const eventEndAuto   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null; 
- 
+    const eventEndAuto   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null;
+
 
     // function updateCountdown() {
     //     const now = new Date();
@@ -1804,8 +1813,8 @@
 
     // // Update every second
     // setInterval(updateCountdown, 1000);
- 
-    
+
+
 
     function autoDayCountdown() {
         var now = new Date().getTime();
@@ -1822,19 +1831,19 @@
 
         if (now > eventEndAuto) {
             countdownEl.innerText = "Expired";
-        } 
+        }
         else if (now >= eventStart && now <= eventEndAuto) {
             countdownEl.innerText = "Live";
-        } 
+        }
         else if (diffDays > 1) {
             countdownEl.innerText = diffDays; // 5,4,3...
-        } 
+        }
         else if (diffDays === 1) {
             countdownEl.innerText = "1";
-        } 
+        }
         else if (diffDays === 0) {
             countdownEl.innerText = "Today";
-        } 
+        }
         else {
             countdownEl.innerText = "Expired";
         }
@@ -1889,8 +1898,8 @@
             $('#typeahead').val(suggestion.membership_number);
             $('#member_id').val(suggestion.id);
             $('.member_name').val(suggestion.first_name + (suggestion.last_name ? ' ' + suggestion.last_name : ''));
-        }); 
-        
+        });
+
         $('.member_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
@@ -1903,7 +1912,7 @@
         fetch_sub_content(
             '#event_member_list',
             "{!! route('admin.sub-content', ['name'=>'event_member_list']) !!}" + "?event_id=" + event_id,
-        ); 
+        );
 
         $("#type_filtering").on("change", function () {
 
@@ -1932,7 +1941,7 @@
 
             fetch_sub_content('#event_member_list', url);
         });
-     
+
     });
 </script>
 @endpush

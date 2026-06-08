@@ -23,16 +23,38 @@
                                 <td><span class="sl-num">{{ $page_sl->sl($key) }}</span></td>
                                 <td>
                                     <div class="d-flex gap-3">
-                                        @if(cn($row,'natinality'))
+                                        @php
+                                            $hasPhoto = !empty($row->profile_photo);
+                                        @endphp
+                                        <div class="avatar">
+                                            @if($hasPhoto)
+                                                <img
+                                                    src="{{ tmp_aws_media($row->profile_photo) }}"
+                                                    class="img-fluid"
+                                                    alt="Profile">
+                                            @else
+                                            <span style="color: #272727;">
+                                                {{
+                                                    strtoupper(
+                                                        substr($row->first_name ?? '', 0, 1) .
+                                                        substr($row->last_name ?? '', 0, 1)
+                                                    )
+                                                }}
+                                            </span>
+
+                                            @endif
+                                        </div>
+                                        {{-- @if(cn($row,'natinality'))
                                             <div class="avatar">
                                                 <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
                                             </div>
-                                        @endif
+                                        @endif --}}
                                         <div class="d-flex flex-column gap-1">
                                             <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
                                             @if($row->membership_number)
                                                 <span class="light-text mt-0">{{$row->membership_number}}</span>
                                             @endif
+                                             • <span class="light-text mt-0">{{ cn($row,'country.name','')}}</span>
                                         </div>
                                     </div>
                                 </td>
@@ -118,13 +140,13 @@
                 </tbody>
             </table>
 
-            <!-- Pagination --> 
+            <!-- Pagination -->
             <div class="pagination-bar">
                 <span class="pagination-info">Showing <strong>{{ $registeredMemberList->firstItem() ?? 0 }}–{{ $registeredMemberList->lastItem() ?? 0 }}</strong> of <strong>{{ $registeredMemberList->total() }}</strong> members</span>
                 <div class="pagination-controls">
                     {{ $registeredMemberList->appends(request()->all())->links('pagination::bootstrap-4') }}
                 </div>
-            </div> 
+            </div>
         </div>
     </div>
 </div>

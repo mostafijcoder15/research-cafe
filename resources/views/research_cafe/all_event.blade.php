@@ -14,7 +14,7 @@
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;
-	overflow: hidden;
+	/* overflow: hidden; */
 	border-radius: var(--radius);
 	border: none;
 	transition: transform 0.2s, box-shadow 0.2s;
@@ -27,7 +27,7 @@
 		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
 }
 .upcoming-section .card:hover {
-	transform: translateY(-3px);
+	/* transform: translateY(-3px); */
 	box-shadow: 0 8px 32px rgba(91, 91, 214, 0.16);
 }
 .upcoming-section .card .card-thumb {
@@ -35,6 +35,8 @@
 	height: 120px;
 	overflow: hidden;
 	flex-shrink: 0;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
 }
 .upcoming-section .card .card-thumb .thumb-bg {
     width: 100%;
@@ -115,6 +117,8 @@
 	display: flex;
 	flex-direction: column;
 	background: #ffffff;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
 }
 .upcoming-section .card .card-body .title {
 	font-size: 13px;
@@ -181,6 +185,46 @@
 }
 .upcoming-section.event .card .card-body .icon-text .fi {
 	color: var(--primary);
+}
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-icon img {
+    border-radius: 8px;
+}
+
+.flex-box {
+    display: flex;
+
+    gap: 11px;
+    transition: background 0.15s;
+}
+
+.flex-box:last-child {
+    border-bottom: none;
+}
+
+.flex-box .flex-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    line-height: 32px;
+    text-align: center;
+    margin-top: 1px;
+}
+
+.flex-box .flex-info .flex-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info .bold-line-sm {
+    font-size: 12px !important;
+}
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info {
+    line-height: 1.25;
 }
 </style>
 @endpush
@@ -343,17 +387,60 @@
                                                     }
                                                 @endphp
 
-                                                <div class="icon-text">
+                                                <div class="flex-box host-box drop-pop">
+                                                    <div class="flex-icon">
+                                                        @php
+                                                            $host_photo = optional($event->hostMember)->profile_photo;
+                                                        @endphp
+                                                        @if($event->host_type === 'member')
+                                                            @if($host_photo)
+                                                                <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                            @else
+                                                                <i class="fi fi-rr-user"></i>
+                                                            @endif
+                                                        @endif
+                                                        @if($event->host_type === 'company')
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Instructor</div>
+                                                        <span class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="drop-popup">
+                                                        <div class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </div>
+                                                        @if($event->host_member_id)
+                                                            <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
+                                                            <div class="light-text">{{ optional($event->hostMember)->university }}, {{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+
+                                                {{-- <div class="icon-text">
                                                     @if($hostName)
                                                         @php
                                                             $host_photo = optional($event->hostMember)->profile_photo;
                                                         @endphp
                                                         <div class="item">
-                                                            <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
-                                                            By  &nbsp;<strong>{{ $hostName }}</strong>
+                                                            @if($event->host_type === 'member')
+                                                                @if($host_photo)
+                                                                    <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                                @else
+                                                                    <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
+                                                                @endif
+                                                            @endif
+                                                            @if($event->host_type === 'company')
+                                                                <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
+                                                            @endif
+
+                                                            By &nbsp;<strong>{{ $hostName }}</strong>
                                                         </div>
                                                     @endif
-                                                </div>
+                                                </div> --}}
                                                 @php
                                                     $hasSpeakers = $event->speakers && $event->speakers->isNotEmpty();
                                                 @endphp

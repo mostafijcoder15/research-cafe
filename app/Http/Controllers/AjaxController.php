@@ -391,13 +391,15 @@ class AjaxController extends Controller
             }
         }elseif($name=="profile_photo_upload"){
 
-            info($req->all());
+            //info($req->all());
 
             $user = Auth::guard('researchcafe')->user();
 
             if($req->profile_photo instanceof \Illuminate\Http\UploadedFile){
 
-                \Log::info('Upload start');
+                if ($user->profile_photo) {
+                    delete_aws_media($user->profile_photo);
+                }
 
                 $media = upload_aws_media($req->profile_photo,[
                     'model' =>get_class($user),
@@ -405,7 +407,7 @@ class AjaxController extends Controller
                     'document_type'=>'profile_photo'
                 ]);
 
-                \Log::info('Upload end');
+
 
                 ResearchCafe::where('id', $user->id)->update([
                     'profile_photo' => $media->id

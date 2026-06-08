@@ -2,7 +2,7 @@
 @push('title') Reserve Your Seat @endpush
 @push('css')
 <style>
-<<<<<<< HEAD
+
     .hero .hero-content h1{
         font-weight: 400;
     }
@@ -50,9 +50,7 @@
     .course-page .hero .hero-content .sec-eyebrow::before {
         background: var(--accent-c);
     }
-=======
 
->>>>>>> ff479e93dcf4fb16780d83a8d69bd40ecf1d558d
     .page_title .sub_line{
         color: #737578;
         font-weight: 300;
@@ -1348,13 +1346,26 @@ course-page
                                     @if($hostName != null)
                                         <div class="user-info-item mb-3">
                                             <div class="left">
-                                                <i class="fi fi-rr-user"></i>
+                                                @if (!empty($featuredEvent->host_member_id))
+                                                    @php
+                                                        $host_photo = optional($featuredEvent->hostMember)->profile_photo ?? '';
+                                                    @endphp
+                                                    @if($host_photo)
+                                                        <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                    @else
+                                                        <i class="fi fi-rr-user"></i>
+                                                    @endif
+                                                @else
+                                                    <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                                                @endif
                                             </div>
                                             <div class="right">
                                                 <div class="light-text">Host</div>
                                                 <div class="bold-line-sm">{{ $hostName }}</div>
                                                 <div class="light-text">{{ $hostDes }}</div>
-                                                <div class="light-text">{{ $hostUni }}, {{ $hostCoun }}</div>
+                                                @if($featuredEvent->host_member_id)
+                                                    <div class="light-text">{{ $hostUni ?? '' }}, {{ $hostCoun ?? '' }}</div>
+                                                @endif
                                             </div>
                                         </div>
                                     @endif
