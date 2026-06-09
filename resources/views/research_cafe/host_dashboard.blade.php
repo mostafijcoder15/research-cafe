@@ -126,6 +126,9 @@
 	pointer-events: none;
 }
 /* ── Cards Grid (list-only) Old backup in NP ── */
+.list-view .item-col{
+    margin-bottom: 1rem;
+}
 /* ── ITEM CARD ── */
 .list-view .item-card {
 	background: var(--surface);
@@ -155,65 +158,69 @@
 	gap: 8px;
 	align-items: center;
 }
-.list-view .item-card .item-card-body .item-card-head .item-title {
-	font-size: 15px;
-	font-weight: 800;
+.list-view .item-card .item-card-body .item-card-head .gen-badge {
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+.list-view .item-card .item-card-body .item-card-head .gen-badge.event {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.list-view .item-card .item-card-body .item-card-head .gen-badge.workshop {
+    background: var(--success-soft);
+    color: var(--success);
+}
+.list-view .item-card .item-card-body .item-card-head .gen-badge.course {
+    background: var(--accent-soft);
+    color: var(--accent-c);
+}
+.list-view .item-card .item-card-body .item-card-head .bold-line {
 	color: var(--navy);
 	line-height: 1.3;
 	flex: 1;
 	margin-top: 6px;
+    margin-bottom: -5px;
 }
-.list-view .item-card .item-card-body .item-card-head .item-title a {
+.list-view .item-card .item-card-body .item-card-head .bold-line a {
 	color: inherit;
 }
-.list-view .item-card .item-card-body .item-card-head .item-title a:hover {
+.list-view .item-card.event-card .item-card-body .icon-text .item i {
 	color: var(--primary);
 }
-.list-view .item-card .item-card-body .item-card-head .item-status-dot {
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	flex-shrink: 0;
-	margin-top: 5px;
+.list-view .item-card.event-card .item-card-body .icon-text .item a {
+	color: var(--primary);
 }
-.list-view .item-card .item-card-body .item-card-head .item-status-dot.upcoming {
-	background: var(--primary);
-	box-shadow: 0 0 0 3px rgba(91, 91, 214, .2);
+.list-view .item-card.course-card .item-card-body .icon-text .item i {
+	color: var(--accent-c);
 }
-.list-view .item-card .item-card-body .item-card-head .item-status-dot.ongoing {
-	background: var(--warning);
-	box-shadow: 0 0 0 3px rgba(201, 122, 16, .2);
-	animation: pulse 2s infinite;
+.list-view .item-card.course-card .item-card-body .icon-text .item a {
+	color: var(--accent-c);
 }
-.list-view .item-card .item-card-body .item-card-head .item-status-dot.completed {
-	background: var(--success);
+.list-view .item-card.workshop-card .item-card-body .icon-text .item i {
+	color: var(--success);
 }
-.list-view .item-card .item-card-body .item-card-head .item-status-dot.draft {
-	background: var(--text-muted);
+.list-view .item-card.workshop-card .item-card-body .icon-text .item a {
+	color: var(--success);
 }
-.list-view .item-card .item-card-body .item-card-head .item-status-dot.cancelled {
-	background: var(--accent);
-}
-.list-view .item-card .item-card-body .item-meta {
-	display: flex;
-	flex-direction: row;
+/* Right panel */
+.list-view .item-card .item-card-footer {
+    display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: 4px 14px;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 16px;
+	min-width: 270px;
+	max-width: 296px;
+	background: #cfc4f4a6;
+	border-radius: 0 var(--radius) var(--radius) 0;
 }
-.list-view .item-card .item-card-body .item-meta .item-meta-chip {
+.list-view .list-right {
 	display: flex;
-	align-items: center;
-	gap: 6px;
-	font-size: 11.5px;
-	font-weight: 500;
-	color: var(--text-muted);
-}
-.list-view .item-card .item-card-body .item-meta .item-meta-chip i {
-	font-size: 12px;
-	color: var(--primary);
-	line-height: 1;
-	flex-shrink: 0;
+	flex-direction: column;
+	gap: 8px;
 }
 .list-view .item-card .item-card-footer .item-stats-row {
 	display: grid;
@@ -225,31 +232,23 @@
 	background: rgba(255, 255, 255, 0.7);
 	border-radius: 6px;
 	text-align: center;
+    width: 4rem;
 }
 .list-view .item-card .item-card-footer .item-stats-row .item-stat .item-stat-val {
-	font-size: 13px;
+	font-size: 15px;
 	font-weight: 800;
 	color: var(--navy);
 	display: block;
 	line-height: 1;
 }
 .list-view .item-card .item-card-footer .item-stats-row .item-stat .item-stat-lbl {
-	font-size: 8px;
+	font-size: 9px;
 	font-weight: 700;
 	letter-spacing: .8px;
 	text-transform: uppercase;
 	color: var(--text-muted);
 	display: block;
 	margin-top: 3px;
-}
-.list-view .item-card .item-card-footer {
-	padding: 10px 20px 12px 22px;
-	background: var(--surface);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-	flex-wrap: wrap;
 }
 .list-view .item-card .item-card-footer .status-badge {
 	font-size: 10.5px;
@@ -293,23 +292,6 @@
 	gap: 6px;
 	align-self: self-end;
 }
-/* Right panel */
-.list-view .item-card .item-card-footer {
-	flex-direction: column;
-	align-items: stretch;
-	justify-content: center;
-	gap: 8px;
-	padding: 12px 16px;
-	min-width: 230px;
-	max-width: 256px;
-	background: #cfc4f4a6;
-	border-radius: 0 var(--radius) var(--radius) 0;
-}
-.list-view .list-right {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-}
 /* Empty State */
 .no-results {
 	text-align: center;
@@ -336,7 +318,97 @@
 .no-results.hidden {
 	display: none !important;
 }
-
+/* Modal */
+.create-new-btn{
+    position: absolute;
+    bottom: -46px;
+    right: 13px;
+}
+.create-new-btn .fi{
+    font-size: .6rem;
+    margin-right: 4px;
+}
+.create-modal{
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    background: rgba(30, 27, 58, .55);
+    backdrop-filter: blur(4px);
+}
+.create-modal .create-modal-content{
+    width: 90%;
+    max-width: 328px;
+    padding: 28px 30px;
+    border-radius: 16px;
+    background: var(--surface);
+    animation: fadeUp .25s ease-out;
+}
+.create-modal .create-modal-content .create-modal-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.create-modal .create-modal-content .create-modal-header .create-modal-title{
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+}
+.create-modal .create-modal-content .create-modal-header .create-modal-close{
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text-muted);
+}
+.create-options{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.create-options .create-card{
+    text-align: center;
+    padding: 20px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all .15s ease;
+    width: 8rem;
+}
+.create-options .create-card:hover{
+    transform: translateY(-2px);
+}
+.create-options .create-card .create-icon{
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+.create-options .create-card .create-label{
+    font-size: 12px;
+    font-weight: 800;
+}
+.create-options .create-card .create-desc{
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+.create-options .create-card.course-card .create-icon, .create-options .create-card.course-card .create-label{
+    color: var(--accent-c);
+}
+.create-options .create-card.workshop-card .create-icon, .create-options .create-card.workshop-card .create-label{
+    color: var(--success);
+}
+.create-options .create-card.course-card:hover{
+    background: var(--accent-soft);
+    border-color: #f5b89a;
+}
+.create-options .create-card.workshop-card:hover{
+    background: var(--success-soft);
+    border-color: #a8ddd5;
+}
 </style>
 @endpush
 @section('content')
@@ -392,6 +464,9 @@
                                         <div class="stat-delta text-danger">Needs attention</div>
                                     </div>
                                 </div>
+                                <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
+                                    <i class="fi fi-rr-plus"></i> Create New Session
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -435,598 +510,648 @@
                             <div class="item-card-body">
                                 <div class="item-card-head">
                                     <div>
-                                        <span class="item-type-tag event">Event</span>
-                                        <div class="item-title"><a href="#">Research Bootcamp Intro</a></div>
+                                        <span class="gen-badge event">Event</span>
+                                        <div class="bold-line hov_clr"><a href="#">4th Research Café Session</a></div>
                                     </div>
-                                    <div class="item-status-dot cancelled"></div>
+                                    <div class="item-status-dot upcoming"></div>
                                 </div>
-                                <div class="item-meta">
-                                    <div class="item-meta-chip"><i class="fi fi-rr-calendar"></i> 20 Jan 2026</div>
-                                    <div class="item-meta-chip"><i class="fi fi-rr-clock"></i> 4:00 – 6:00 PM</div>
-                                    <div class="item-meta-chip"><i class="fi fi-rr-marker"></i> <span class="loc-label inperson">In-person</span> <a href="https://maps.google.com/?q=Dhaka+Bangladesh" target="_blank" style="color:var(--primary);font-weight:600;">Research Hub, Gulshan-1, Dhaka</a></div>
+                                <div class="icon-text mt-1">
+                                    <span class="item">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        10 Apr 2026
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        In-Person
+                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                    </span>
                                 </div>
                             </div>
                             <div class="item-card-footer">
                                 <div class="list-right">
                                     <div class="item-stats-row">
-                                        <div class="item-stat"><span class="item-stat-val" style="color:var(--accent);">2</span><span class="item-stat-lbl">Registered</span></div>
-                                        <div class="item-stat"><span class="item-stat-val">0</span><span class="item-stat-lbl">Attended</span></div>
-                                        <div class="item-stat"><span class="item-stat-val">—</span><span class="item-stat-lbl">Refunded</span></div>
-                                        <div class="item-stat"><span class="item-stat-val">£0</span><span class="item-stat-lbl">Earnings</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">8</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">5</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">6</span><span class="item-stat-lbl">Days Left</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£175</span><span class="item-stat-lbl">Earnings</span></div>
                                     </div>
-                                    <span class="status-badge cancelled">Cancelled</span>
+                                    <span class="status-badge upcoming">Upcoming</span>
                                     <div class="card-actions">
-                                        <button class="btn-rc-light-sm">View</button>
-                                        <button class="btn-rc-light-sm">Reuse →</button>
+                                        <button class="btn-rc-light-sm">Manage →</button>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-
-
-                        <div class="rc-card">
-                            <div class="status-dot upcoming"></div>
-                            <div class="gen-badge type event">Event</div>
-                            <a href="javascript:void()" class="bold-line-sm hov_clr">4th Research Café Session</a>
-                            <div class="icon-text my-2">
-                                <span class="gen-badge green">In-Person</span>
-                                <span class="item">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    10 Apr 2026
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-clock"></i>
-                                    3:00 – 5:00 PM
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-marker"></i>
-                                    Dhaka
-                                </span>
-                            </div>
-                            <div class="stats-row">
-                                <div class="stat-cell">
-                                    <span class="stat-val">8</span>
-                                    <span class="stat-lbl">Registered</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">5</span>
-                                    <span class="stat-lbl">Paid</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">6</span>
-                                    <span class="stat-lbl">Confirmed</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val gold">£175</span>
-                                    <span class="stat-lbl">Earnings</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="gen-badge dark-blue">Upcoming</span>
-                            <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£250</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£175</span></div>
-                            <div class="card-actions">
-                                <button class="btn-rc-light-sm" onclick="showToast('Opening event…')">View</button>
-                                <a href="javascript:void()" class="btn-rc-light-sm">Manage →</a>
                             </div>
                         </div>
                     </div>
                     <!-- EVENT: 3rd Research Café Session -->
                     <div class="item-col" data-type="event" data-status="completed" data-date="2026-03-10" data-members="12" data-earn="252">
-                        <div class="item-card">
-                            <div class="card-stripe event"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag event">Event</span>
-                                    <div class="card-title"><a href="#">3rd Research Café Session</a></div>
+                        <div class="item-card event-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge event">Event</span>
+                                        <div class="bold-line hov_clr"><a href="#">3rd Research Café Session</a></div>
+                                    </div>
+                                    <div class="item-status-dot completed"></div>
                                 </div>
-                                <div class="status-dot completed"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip"><i class="fi fi-rr-calendar"></i> 10 Mar 2026</div>
-                                <div class="meta-chip"><i class="fi fi-rr-clock"></i> 3:00 – 5:00 PM</div>
-                                <div class="meta-chip"><i class="fi fi-rr-home"></i> Dhaka</div>
-                                </div>
-                                <div class="stats-row">
-                                <div class="stat-cell"><span class="stat-val">12</span><span class="stat-lbl">Registered</span></div>
-                                <div class="stat-cell"><span class="stat-val">10</span><span class="stat-lbl">Attended</span></div>
-                                <div class="stat-cell"><span class="stat-val">2</span><span class="stat-lbl">Absent</span></div>
-                                <div class="stat-cell"><span class="stat-val gold">£252</span><span class="stat-lbl">Paid</span></div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                10 Mar 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge orange">Free</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge completed">Completed</span>
-                                <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£360</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£252</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening event…')">View</button>
-                                <button class="card-btn manage" onclick="showToast('Opening host panel…')">Report →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">12</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">10</span><span class="item-stat-lbl">Attended</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">2</span><span class="item-stat-lbl">Absent</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£252</span><span class="item-stat-lbl">Earned</span></div>
+                                    </div>
+                                    <span class="status-badge completed">Completed</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Report →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- EVENT: 5th Research Café Session (Draft) -->
                     <div class="item-col" data-type="event" data-status="draft" data-date="2026-05-15" data-members="0" data-earn="0">
-                        <div class="item-card">
-                            <div class="card-stripe event"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag event">Event</span>
-                                    <div class="card-title"><a href="#">5th Research Café Session</a></div>
+                        <div class="item-card event-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge event">Event</span>
+                                        <div class="bold-line hov_clr"><a href="#">5th Research Café Session</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot draft"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip"><i class="fi fi-rr-calendar"></i> 15 May 2026</div>
-                                <div class="meta-chip"><i class="fi fi-rr-clock"></i> TBC</div>
-                                <div class="meta-chip"><i class="fi fi-rr-home"></i> Dhaka</div>
-                                </div>
-                                <div class="stats-row">
-                                <div class="stat-cell"><span class="stat-val">0</span><span class="stat-lbl">Registered</span></div>
-                                <div class="stat-cell"><span class="stat-val">15</span><span class="stat-lbl">Capacity</span></div>
-                                <div class="stat-cell"><span class="stat-val">—</span><span class="stat-lbl">Fee</span></div>
-                                <div class="stat-cell"><span class="stat-val">—</span><span class="stat-lbl">Earnings</span></div>
+                                <div class="icon-text mt-1">
+                                    <span class="item">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        15 May 2026
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        TBC
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        In-Person
+                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                    </span>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge draft">Draft</span>
-                                <div class="earn-inline earn-inline-pending"><span class="earn-inline-label">Earnings</span><span class="earn-inline-dash">—</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening editor…')">Edit</button>
-                                <button class="card-btn manage" onclick="showToast('Publishing…','success')">Publish →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">0</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">15</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Fee</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge draft">Draft</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Publish →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- EVENT: 2nd Research Café Session -->
                     <div class="item-col" data-type="event" data-status="completed" data-date="2026-02-08" data-members="10" data-earn="210">
-                        <div class="item-card">
-                            <div class="card-stripe event"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag event">Event</span>
-                                    <div class="card-title"><a href="#">2nd Research Café Session</a></div>
+                        <div class="item-card event-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge event">Event</span>
+                                        <div class="bold-line hov_clr"><a href="#">2nd Research Café Session</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot completed"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip"><i class="fi fi-rr-calendar"></i> 08 Feb 2026</div>
-                                <div class="meta-chip"><i class="fi fi-rr-clock"></i> 2:00 – 4:00 PM</div>
-                                <div class="meta-chip"><i class="fi fi-rr-home"></i> Chittagong</div>
-                                </div>
-                                <div class="stats-row">
-                                <div class="stat-cell"><span class="stat-val">10</span><span class="stat-lbl">Registered</span></div>
-                                <div class="stat-cell"><span class="stat-val">9</span><span class="stat-lbl">Attended</span></div>
-                                <div class="stat-cell"><span class="stat-val">1</span><span class="stat-lbl">Absent</span></div>
-                                <div class="stat-cell"><span class="stat-val gold">£210</span><span class="stat-lbl">Paid</span></div>
+                                <div class="icon-text mt-1">
+                                    <span class="item">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        08 Feb 2026
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        2:00 – 4:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-computer"></i>
+                                        Online
+                                        <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
+                                    </span>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge completed">Completed</span>
-                                <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£300</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£210</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening event…')">View</button>
-                                <button class="card-btn manage" onclick="showToast('Opening report…')">Report →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">10</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">9</span><span class="item-stat-lbl">Attended</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">1</span><span class="item-stat-lbl">Absent</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£210</span><span class="item-stat-lbl">Earned</span></div>
+                                    </div>
+                                    <span class="status-badge completed">Completed</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Report →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- EVENT: Open Research Night -->
                     <div class="item-col" data-type="event" data-status="upcoming" data-date="2026-04-28" data-members="3" data-earn="63">
-                        <div class="rc-card">
-                            <div class="status-dot upcoming"></div>
-                            <div class="gen-badge type event">Event</div>
-                            <a href="javascript:void()" class="bold-line-sm hov_clr">Open Research Night</a>
-                            <div class="icon-text my-2">
-                                <span class="gen-badge orange">Online</span>
-                                <span class="item">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    28 Apr 2026
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-clock"></i>
-                                    6:00 – 9:00 PM
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-computer"></i>
-                                    Zoom (link on RSVP)
-                                </span>
-                            </div>
-                            <div class="stats-row">
-                                <div class="stat-cell">
-                                    <span class="stat-val">3</span>
-                                    <span class="stat-lbl">Registered</span>
+                        <div class="item-card event-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge event">Event</span>
+                                        <div class="bold-line hov_clr"><a href="#">Open Research Night</a></div>
+                                    </div>
                                 </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">20</span>
-                                    <span class="stat-lbl">Capacity</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">3</span>
-                                    <span class="stat-lbl">Paid</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val gold">£63</span>
-                                    <span class="stat-lbl">Earnings</span>
+                                <div class="icon-text mt-1">
+                                    <span class="item">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        28 Apr 2026
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        6:00 – 9:00 PM <span class="mx-1">&bull;</span> 3 hours
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-computer"></i>
+                                        Online
+                                        <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
+                                    </span>
                                 </div>
                             </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="gen-badge dark-blue">Upcoming</span>
-                            <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£90</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£63</span></div>
-                            <div class="card-actions">
-                                <button class="btn-rc-light-sm" onclick="showToast('Opening event…')">View</button>
-                                <a href="javascript:void()" class="btn-rc-light-sm">Manage →</a>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">3</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">20</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">3</span><span class="item-stat-lbl">Days Left</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£63</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge upcoming">Upcoming</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Manage →</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <!-- EVENT: Research Bootcamp Intro (Cancelled) -->
                     <div class="item-col" data-type="event" data-status="cancelled" data-date="2026-01-20" data-members="2" data-earn="0">
-                        <div class="item-card">
-                            <div class="card-stripe event"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag event">Event</span>
-                                    <div class="card-title"><a href="#">Research Bootcamp Intro</a></div>
+                        <div class="item-card event-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge event">Event</span>
+                                        <div class="bold-line hov_clr"><a href="#">Research Bootcamp Intro</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot cancelled"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip"><i class="fi fi-rr-calendar"></i> 20 Jan 2026</div>
-                                <div class="meta-chip"><i class="fi fi-rr-clock"></i> 4:00 – 6:00 PM</div>
-                                <div class="meta-chip"><i class="fi fi-rr-home"></i> Dhaka</div>
-                                </div>
-                                <div class="stats-row">
-                                <div class="stat-cell"><span class="stat-val accent">2</span><span class="stat-lbl">Registered</span></div>
-                                <div class="stat-cell"><span class="stat-val">0</span><span class="stat-lbl">Attended</span></div>
-                                <div class="stat-cell"><span class="stat-val">—</span><span class="stat-lbl">Refunded</span></div>
-                                <div class="stat-cell"><span class="stat-val">£0</span><span class="stat-lbl">Earnings</span></div>
+                                <div class="icon-text mt-1">
+                                    <span class="item">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        20 Jan 2026
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-clock"></i>
+                                        4:00 – 6:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                    </span>
+                                    <span class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        In-Person
+                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                    </span>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge cancelled">Cancelled</span>
-                                <div class="earn-inline earn-inline-zero"><span class="earn-inline-label">Earnings</span><span class="earn-inline-net accent">£0</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening event…')">View</button>
-                                <button class="card-btn manage" onclick="showToast('Reopening as draft…')">Reuse →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">8</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">5</span><span class="item-stat-lbl">Attended</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">6</span><span class="item-stat-lbl">Absent</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£175</span><span class="item-stat-lbl">Earned</span></div>
+                                    </div>
+                                    <span class="status-badge completed">Completed</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Report →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- COURSE: Research Methodology 101 -->
                     <div class="item-col" data-type="course" data-status="ongoing" data-date="2026-03-01" data-members="18" data-earn="756">
-                        <div class="rc-card">
-                            <div class="status-dot ongoing"></div>
-                            <div class="gen-badge type course">Course</div>
-                            <a href="javascript:void()" class="bold-line-sm hov_clr">Research Methodology 101</a>
-                            <div class="icon-text my-2">
-                                <span class="gen-badge orange">Online</span>
-                                <span class="item">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    1 Mar – 30 Apr 2026
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-book-alt"></i>
-                                    8 modules
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-computer"></i>
-                                    Zoom (link on RSVP)
-                                </span>
-                            </div>
-                            <div class="stats-row">
-                                <div class="stat-cell">
-                                    <span class="stat-val">18</span>
-                                    <span class="stat-lbl">Enrolled</span>
+                        <div class="item-card course-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge course">Course</span>
+                                        <div class="bold-line hov_clr"><a href="#">Research Methodology 101</a></div>
+                                    </div>
                                 </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">14</span>
-                                    <span class="stat-lbl">Active</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">4</span>
-                                    <span class="stat-lbl">Inactive</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val gold">£756</span>
-                                    <span class="stat-lbl">Earnings</span>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                1 Mar – 30 Apr 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                29 days
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-computer"></i>
+                                                Online
+                                                <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="gen-badge orange">Ongoing</span>
-                            <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£1,080</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£756</span></div>
-                            <div class="card-actions">
-                                <button class="btn-rc-light-sm" onclick="showToast('Opening event…')">View</button>
-                                <a href="javascript:void()" class="btn-rc-light-sm">Manage →</a>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">7</span><span class="item-stat-lbl">Enrolled</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">20</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">6</span><span class="item-stat-lbl">Days Left</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£294</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge upcoming">Upcoming</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Manage →</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <!-- COURSE: Academic Writing Fundamentals -->
                     <div class="item-col" data-type="course" data-status="upcoming" data-date="2026-05-01" data-members="7" data-earn="294">
-                        <div class="rc-card">
-                            <div class="status-dot upcoming"></div>
-                            <div class="gen-badge type course">Course</div>
-                            <a href="javascript:void()" class="bold-line-sm hov_clr">Academic Writing Fundamentals</a>
-                            <div class="icon-text my-2">
-                                <span class="gen-badge green">In-Person</span>
-                                <span class="item">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    1 May – 30 Jun 2026
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-book-alt"></i>
-                                    6 modules
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-marker"></i>
-                                    Kingston University
-                                </span>
-                            </div>
-                            <div class="stats-row">
-                                <div class="stat-cell">
-                                    <span class="stat-val">7</span>
-                                    <span class="stat-lbl">Enrolled</span>
+                        <div class="item-card course-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge course">Course</span>
+                                        <div class="bold-line hov_clr"><a href="#">Academic Writing Fundamentals</a></div>
+                                    </div>
                                 </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">20</span>
-                                    <span class="stat-lbl">Capacity</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">6</span>
-                                    <span class="stat-lbl">Paid</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val gold">£294</span>
-                                    <span class="stat-lbl">Earnings</span>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                1 May – 30 Jun 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                29 days
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge orange">Free</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="gen-badge dark-blue">Upcoming</span>
-                            <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£420</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£294</span></div>
-                            <div class="card-actions">
-                                <button class="btn-rc-light-sm" onclick="showToast('Opening event…')">View</button>
-                                <a href="javascript:void()" class="btn-rc-light-sm">Manage →</a>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">7</span><span class="item-stat-lbl">Enrolled</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">20</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">6</span><span class="item-stat-lbl">Days Left</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£294</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge upcoming">Upcoming</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Manage →</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <!-- COURSE: Literature Review Masterclass -->
                     <div class="item-col" data-type="course" data-status="completed" data-date="2025-12-01" data-members="22" data-earn="462">
-                        <div class="item-card">
-                            <div class="card-stripe course"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag course">Course</span>
-                                    <div class="card-title"><a href="#">Literature Review Masterclass</a></div>
+                        <div class="item-card course-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge course">Course</span>
+                                        <div class="bold-line hov_clr"><a href="#">Literature Review Masterclass</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot completed"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip course"><i class="fi fi-rr-calendar"></i> Dec 2025 – Jan 2026</div>
-                                <div class="meta-chip course"><i class="fi fi-rr-book-alt"></i> 5 modules</div>
-                                <div class="meta-chip course"><i class="fi fi-rr-marker"></i> Online</div>
-                                </div>
-                                <div class="prog-wrap">
-                                <div class="prog-hdr"><span>Completion rate</span><span class="prog-hdr-right">86%</span></div>
-                                <div class="prog-track">
-                                    <div class="prog-fill course" style="width:86%;"></div>
-                                </div>
-                                </div>
-                                <div class="stats-row mt-6">
-                                <div class="stat-cell"><span class="stat-val">22</span><span class="stat-lbl">Enrolled</span></div>
-                                <div class="stat-cell"><span class="stat-val">19</span><span class="stat-lbl">Completed</span></div>
-                                <div class="stat-cell"><span class="stat-val">3</span><span class="stat-lbl">Dropped</span></div>
-                                <div class="stat-cell"><span class="stat-val gold">£462</span><span class="stat-lbl">Earned</span></div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                Dec 2025 – Jan 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                30 days
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-computer"></i>
+                                                Online
+                                                <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge orange">Free</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge completed">Completed</span>
-                                <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£660</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£462</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening course…')">View</button>
-                                <button class="card-btn manage" onclick="showToast('Opening report…')">Report →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">22</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">19</span><span class="item-stat-lbl">Attended</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">3</span><span class="item-stat-lbl">Absent</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£462</span><span class="item-stat-lbl">Earned</span></div>
+                                    </div>
+                                    <span class="status-badge completed">Completed</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Report →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- COURSE: Qualitative Research Methods (Draft) -->
                     <div class="item-col" data-type="course" data-status="draft" data-date="2026-06-01" data-members="0" data-earn="0">
-                        <div class="item-card">
-                            <div class="card-stripe course"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag course">Course</span>
-                                    <div class="card-title"><a href="#">Qualitative Research Methods</a></div>
+                        <div class="item-card course-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge course">Course</span>
+                                        <div class="bold-line hov_clr"><a href="#">Qualitative Research Methods</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot draft"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip course"><i class="fi fi-rr-calendar"></i> Jun – Aug 2026</div>
-                                <div class="meta-chip course"><i class="fi fi-rr-book-alt"></i> 10 modules (planned)</div>
-                                <div class="meta-chip course"><i class="fi fi-rr-marker"></i> Online</div>
-                                </div>
-                                <div class="prog-wrap">
-                                <div class="prog-hdr"><span>Content ready</span><span class="prog-hdr-right">3 / 10 modules</span></div>
-                                <div class="prog-track">
-                                    <div class="prog-fill course faded" style="width:30%;"></div>
-                                </div>
-                                </div>
-                                <div class="stats-row mt-6">
-                                <div class="stat-cell"><span class="stat-val">0</span><span class="stat-lbl">Enrolled</span></div>
-                                <div class="stat-cell"><span class="stat-val">25</span><span class="stat-lbl">Capacity</span></div>
-                                <div class="stat-cell"><span class="stat-val">—</span><span class="stat-lbl">Fee</span></div>
-                                <div class="stat-cell"><span class="stat-val">—</span><span class="stat-lbl">Earnings</span></div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                Jun – Aug 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-computer"></i>
+                                                Online
+                                                <a href="https://meet.google.com/tbd-link-here" class="ms-2" target="_blank">Link TBC</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge orange">Free</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge draft">Draft</span>
-                                <div class="earn-inline earn-inline-pending"><span class="earn-inline-label">Earnings</span><span class="earn-inline-dash">—</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening editor…')">Edit</button>
-                                <button class="card-btn manage" onclick="showToast('Publishing…','success')">Publish →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">0</span><span class="item-stat-lbl">Enrolled</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">25</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Fee</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge draft">Draft</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Publish →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- COURSE: Data Analysis with SPSS -->
                     <div class="item-col" data-type="course" data-status="completed" data-date="2025-10-01" data-members="15" data-earn="315">
-                        <div class="item-card">
-                            <div class="card-stripe course"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag course">Course</span>
-                                    <div class="card-title"><a href="#">Data Analysis with SPSS</a></div>
+                        <div class="item-card course-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge course">Course</span>
+                                        <div class="bold-line hov_clr"><a href="#">Data Analysis with SPSS</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot completed"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip course"><i class="fi fi-rr-calendar"></i> Oct – Nov 2025</div>
-                                <div class="meta-chip course"><i class="fi fi-rr-book-alt"></i> 4 modules</div>
-                                <div class="meta-chip course"><i class="fi fi-rr-marker"></i> In-person</div>
-                                </div>
-                                <div class="prog-wrap">
-                                <div class="prog-hdr"><span>Completion rate</span><span class="prog-hdr-right">93%</span></div>
-                                <div class="prog-track">
-                                    <div class="prog-fill course" style="width:93%;"></div>
-                                </div>
-                                </div>
-                                <div class="stats-row mt-6">
-                                <div class="stat-cell"><span class="stat-val">15</span><span class="stat-lbl">Enrolled</span></div>
-                                <div class="stat-cell"><span class="stat-val">14</span><span class="stat-lbl">Completed</span></div>
-                                <div class="stat-cell"><span class="stat-val">1</span><span class="stat-lbl">Dropped</span></div>
-                                <div class="stat-cell"><span class="stat-val gold">£315</span><span class="stat-lbl">Earned</span></div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                Oct – Nov 2025
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                30 days
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge completed">Completed</span>
-                                <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£450</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£315</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening course…')">View</button>
-                                <button class="card-btn manage" onclick="showToast('Opening report…')">Report →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">15</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">14</span><span class="item-stat-lbl">Attended</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">1</span><span class="item-stat-lbl">Absent</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£315</span><span class="item-stat-lbl">Earned</span></div>
+                                    </div>
+                                    <span class="status-badge completed">Completed</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Report →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- WORKSHOP: Academic CV & Cover Letter -->
                     <div class="item-col" data-type="workshop" data-status="upcoming" data-date="2026-04-18" data-members="11" data-earn="231">
-                        <div class="rc-card">
-                            <div class="status-dot upcoming"></div>
-                            <div class="gen-badge type workshop">Workshop</div>
-                            <a href="javascript:void()" class="bold-line-sm hov_clr">Academic CV &amp; Cover Letter</a>
-                            <div class="icon-text my-2">
-                                <span class="gen-badge orange">Online</span>
-                                <span class="item">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    18 Apr 2026
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-clock"></i>
-                                    10:00 AM – 1:00 PM
-                                </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-computer"></i>
-                                    Zoom (link on RSVP)
-                                </span>
-                            </div>
-                            <div class="stats-row">
-                                <div class="stat-cell">
-                                    <span class="stat-val">11</span>
-                                    <span class="stat-lbl">Registered</span>
+                        <div class="item-card workshop-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge workshop">Workshop</span>
+                                        <div class="bold-line hov_clr"><a href="#">Academic CV & Cover Letter</a></div>
+                                    </div>
                                 </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">15</span>
-                                    <span class="stat-lbl">Capacity</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val">9</span>
-                                    <span class="stat-lbl">Paid</span>
-                                </div>
-                                <div class="stat-cell">
-                                    <span class="stat-val gold">£231</span>
-                                    <span class="stat-lbl">Earnings</span>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                18 Apr 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                10:00 AM – 1:00 PM <span class="mx-1">&bull;</span> 3 hours
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge orange">Free</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="gen-badge dark-blue">Upcoming</span>
-                            <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£330</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£231</span></div>
-                            <div class="card-actions">
-                                <button class="btn-rc-light-sm" onclick="showToast('Opening event…')">View</button>
-                                <a href="javascript:void()" class="btn-rc-light-sm">Manage →</a>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">8</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">5</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">6</span><span class="item-stat-lbl">Days Left</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£175</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge upcoming">Upcoming</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Manage →</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <!-- WORKSHOP: Statistical Analysis Basics -->
                     <div class="item-col" data-type="workshop" data-status="completed" data-date="2026-02-22" data-members="9" data-earn="189">
-                        <div class="item-card">
-                            <div class="card-stripe workshop"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag workshop">Workshop</span>
-                                    <div class="card-title"><a href="#">Statistical Analysis Basics</a></div>
+                        <div class="item-card workshop-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge workshop">Workshop</span>
+                                        <div class="bold-line hov_clr"><a href="#">Statistical Analysis Basics</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot completed"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip workshop"><i class="fi fi-rr-calendar"></i> 22 Feb 2026</div>
-                                <div class="meta-chip workshop"><i class="fi fi-rr-clock"></i> 9:00 AM – 12:00 PM</div>
-                                <div class="meta-chip workshop"><i class="fi fi-rr-home"></i> Dhaka</div>
-                                </div>
-                                <div class="stats-row">
-                                <div class="stat-cell"><span class="stat-val">9</span><span class="stat-lbl">Registered</span></div>
-                                <div class="stat-cell"><span class="stat-val">9</span><span class="stat-lbl">Attended</span></div>
-                                <div class="stat-cell"><span class="stat-val">0</span><span class="stat-lbl">Absent</span></div>
-                                <div class="stat-cell"><span class="stat-val gold">£189</span><span class="stat-lbl">Earned</span></div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                22 Feb 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                9:00 AM – 12:00 PM <span class="mx-1">&bull;</span> 15 hours
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge completed">Completed</span>
-                                <div class="earn-inline"><span class="earn-inline-label">Gross</span><span class="earn-inline-gross">£270</span><span class="earn-inline-sep">→</span><span class="earn-inline-label">Your 70%</span><span class="earn-inline-net">£189</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening workshop…')">View</button>
-                                <button class="card-btn manage" onclick="showToast('Opening report…')">Report →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">9</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">9</span><span class="item-stat-lbl">Attended</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">0</span><span class="item-stat-lbl">Absent</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£189</span><span class="item-stat-lbl">Earned</span></div>
+                                    </div>
+                                    <span class="status-badge completed">Completed</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Report →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- WORKSHOP: Grant Writing Essentials (Draft) -->
                     <div class="item-col" data-type="workshop" data-status="draft" data-date="2026-05-08" data-members="0" data-earn="0">
-                        <div class="item-card">
-                            <div class="card-stripe workshop"></div>
-                            <div class="card-body">
-                                <div class="card-head">
-                                <div class="card-head-left">
-                                    <span class="type-tag workshop">Workshop</span>
-                                    <div class="card-title"><a href="#">Grant Writing Essentials</a></div>
+                        <div class="item-card workshop-card">
+                            <div class="item-card-body">
+                                <div class="item-card-head">
+                                    <div>
+                                        <span class="gen-badge workshop">Workshop</span>
+                                        <div class="bold-line hov_clr"><a href="#">Grant Writing Essentials</a></div>
+                                    </div>
                                 </div>
-                                <div class="status-dot draft"></div>
-                                </div>
-                                <div class="card-meta">
-                                <div class="meta-chip workshop"><i class="fi fi-rr-calendar"></i> 08 May 2026</div>
-                                <div class="meta-chip workshop"><i class="fi fi-rr-clock"></i> TBC</div>
-                                <div class="meta-chip workshop"><i class="fi fi-rr-marker"></i> Online</div>
-                                </div>
-                                <div class="stats-row">
-                                <div class="stat-cell"><span class="stat-val">0</span><span class="stat-lbl">Registered</span></div>
-                                <div class="stat-cell"><span class="stat-val">12</span><span class="stat-lbl">Capacity</span></div>
-                                <div class="stat-cell"><span class="stat-val">—</span><span class="stat-lbl">Fee</span></div>
-                                <div class="stat-cell"><span class="stat-val">—</span><span class="stat-lbl">Earnings</span></div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="icon-text mt-1">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                08 May 2026
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                TBC
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-computer"></i>
+                                                Online
+                                                <a href="https://meet.google.com/gwt-esnt-xyz" class="ms-2" target="_blank">Link TBC</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <span class="status-badge draft">Draft</span>
-                                <div class="earn-inline earn-inline-pending"><span class="earn-inline-label">Earnings</span><span class="earn-inline-dash">—</span></div>
-                                <div class="card-actions">
-                                <button class="card-btn view" onclick="showToast('Opening editor…')">Edit</button>
-                                <button class="card-btn manage" onclick="showToast('Publishing…','success')">Publish →</button>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">0</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">12</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Fee</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge draft">Draft</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Publish →</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1039,6 +1164,32 @@
                     <p id="noResultsTitle">No sessions found</p>
                     <span id="noResultsMsg">Try adjusting your filters or search term.</span>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CREATE MODAL -->
+<div id="createModal" class="create-modal">
+    <div class="create-modal-content" onclick="event.stopPropagation()">
+        <div class="create-modal-header">
+            <div class="create-modal-title">Create New Session</div>
+            <button class="create-modal-close" onclick="closeCreateModal()">×</button>
+        </div>
+        <div class="create-options">
+            <div class="create-card course-card">
+                <div class="create-icon">
+                    <i class="fi fi-rr-book-alt"></i>
+                </div>
+                <div class="create-label">Course</div>
+                <div class="create-desc">Multi-module</div>
+            </div>
+            <div class="create-card workshop-card">
+                <div class="create-icon">
+                    <i class="fi fi-rr-tools"></i>
+                </div>
+                <div class="create-label">Workshop</div>
+                <div class="create-desc">Hands-on session</div>
             </div>
         </div>
     </div>
