@@ -51,6 +51,7 @@ class ResearchCafe extends Authenticatable
         'last_logged_at',
         'last_session_id',
         'profile_photo',
+        'designation',
     ];
 
     public $timestamps = true;

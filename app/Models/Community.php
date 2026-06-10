@@ -52,4 +52,9 @@ class Community extends Model
         return $this->hasMany(CommunityAudience::class);
     }
 
+    public function events()
+    {
+        return $this->hasMany(Event::class);
+    }
+
 }

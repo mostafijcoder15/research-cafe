@@ -1133,9 +1133,13 @@ class ResearchCafeAdminController extends Controller
     }
 
 
-    public function researchCommunityGroup($id){
-
-        $community = Community::findOrFail($id);
+    public function researchCommunityGroup($id){ 
+         
+        $community = Community::with(['advisor', 'secretary', 'ambassador'])
+            ->withCount(['events' => function ($query) {
+                $query->where('status', 1);
+            }])
+            ->findOrFail($id);
 
         $community_type = $community->community_type;
         
@@ -1144,6 +1148,14 @@ class ResearchCafeAdminController extends Controller
         }else{
             $type = 'Campus';
         }
+
+        // $community_events = Event::where('community_id', $req->community_id)
+        //         ->where('status', 1)
+        //         ->where('create_type','community_event')
+        //         ->orderByDesc('created_at')
+        //         ->paginate(50);
+
+
         $data = [
             'community'=> $community,
             'type'=> $type,
