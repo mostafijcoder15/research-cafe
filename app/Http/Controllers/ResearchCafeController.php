@@ -84,9 +84,11 @@ class ResearchCafeController extends Controller
 
         $cafeUser = Auth::guard('researchcafe')->user();
 
-        $myMembershipPosition = ResearchCafe::where('status', 1)
-            ->where('created_at', '<=', $cafeUser->created_at)
-            ->count();
+        // $myMembershipPosition = ResearchCafe::where('status', 1)
+        //     ->where('created_at', '<=', $cafeUser->created_at)
+        //     ->count();
+
+        $myMembershipPosition = ResearchCafe::where('id', '<=', $cafeUser->id)->count();
 
         $member_science = Carbon::parse($cafeUser->created_at)->format('F Y');
 

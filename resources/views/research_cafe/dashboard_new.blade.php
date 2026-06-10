@@ -1447,7 +1447,7 @@
                                         <h1>Welcome back,<br><span>{{ $cafeUser->first_name }} {{ $cafeUser->last_name }}</span></h1>
                                         <span class="hero-sub">
                                             <i class="fi fi-rr-first-award"></i>
-                                            Global Membership Position <span class="bold">#7</span>
+                                            Global Membership Position <span class="bold">#{{ $myMembershipPosition }}</span>
                                         </span>
                                         @php
                                             $location = optional($cafeUser->presentLocation)->name;
