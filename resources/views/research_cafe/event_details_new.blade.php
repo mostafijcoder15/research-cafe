@@ -7,6 +7,15 @@
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 }
+.hero .gen-badge .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+    margin-right: 5px;
+}
 .hero .hero-content h1 {
     font-size: 1.25rem !important;
     font-weight: 700;
@@ -202,6 +211,7 @@
 	padding-top: 18px;
 	border-top: 1px solid var(--border);
 	align-items: center;
+    width: 100%;
 }
 .audience-flex-box .meta-item {
 	display: flex;
@@ -611,6 +621,9 @@
 	font-weight: 800;
 	flex-shrink: 0;
 }
+.host-row .host-ava img {
+	border-radius: 10px;
+}
 .host-row .host-name {
 	font-size: 13px;
 	font-weight: 700;
@@ -719,7 +732,6 @@
 .course-page .hero-stat-icon .fi {
     color: #c0392b;
 }
-
 </style>
 @endpush
 @section('content')
@@ -762,7 +774,13 @@ course-page
                     <div class="hero-rule"></div>
 
                     <div class="px-4 hero-content">
-                        <div class="sec-eyebrow">{{$contentType}} Details</div>
+                        <div class="sec-eyebrow">
+                            {{$contentType}} Details
+                            <span class="gen-badge green">
+                                <span class="pulse-dot"></span>
+                                Registration Open
+                            </span>
+                        </div>
                         <h1>
                             {{ $eventDetails->title }}
                             {{-- : <em>Strategies for 2025</em> --}}
@@ -969,10 +987,7 @@ course-page
                                             ];
                                         @endphp
                                         @foreach ($eventDetails->audiences as $audience)
-                                            <strong>
-                                                {{ $audienceList[$audience->audience] ?? '' }}
-                                            </strong>
-                                            @if(!$loop->last), @endif
+                                            <strong>{{ $audienceList[$audience->audience] ?? '' }}@if(!$loop->last), @endif</strong>
                                         @endforeach
                                     </div>
                                 </div>

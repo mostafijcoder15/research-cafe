@@ -20,6 +20,28 @@
 .hero .hero-sub .bold {
     font-weight: 700;
 }
+/* ── About Section ── */
+.about-section{
+    /* background: linear-gradient(135deg, var(--primary-soft), #f0eeff);
+    border: 1.5px solid rgba(91, 91, 214, 0.18); */
+}
+.about-section .sec-label .btn-rc-light{
+    position: absolute;
+    right: 28px;
+}
+.about-section .card-header-rc.with-sub {
+    position: relative;
+    align-items: start;
+}
+.about-section .card-header-rc.with-sub .light-text {
+    display: block;
+    position: absolute;
+    left: 2.5rem;
+    top: .85rem;
+}
+.about-section .card-header-rc.with-sub .card-icon {
+    margin-top: 0.2rem;
+}
 /* ── Section Controls Row ── */
 .section-controls {
 	display: flex;
@@ -32,7 +54,7 @@
 .section-controls .tab-bar {
 	display: flex;
 	align-items: center;
-	gap: 4px;
+	gap: 2px;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-sm);
@@ -40,7 +62,7 @@
 	width: fit-content;
 }
 .section-controls .tab-bar .tab-btn {
-	padding: .48rem 1.05rem;
+	padding: .48rem .75rem;
     border-radius: var(--radius-sm);
     font-size: 13px;
     font-weight: 600;
@@ -54,6 +76,9 @@
     display: flex;
     align-items: center;
     gap: .4rem;
+}
+.section-controls .tab-bar .tab-btn#tab-approval{
+    color: #d97706;
 }
 .section-controls .tab-bar .tab-btn.active {
 	background: #50519e;
@@ -73,6 +98,15 @@
 }
 .section-controls .tab-bar .tab-btn.active.draft {
 	background: #7a779a;
+}
+.section-controls .tab-bar .tab-btn.active.approval {
+    background: #e38806;
+    color: #fff !important;
+}
+.section-controls .tab-bar .tab-btn .fi {
+    top: 1px;
+    position: relative;
+    margin-right: 2px;
 }
 .section-controls .section-filter-group {
 	display: flex;
@@ -151,6 +185,38 @@
 	gap: 12px;
 	justify-content: center;
 }
+.list-view .item-card .item-card-body .flex-box{
+    display: flex;
+    width: 100%;
+}
+.list-view .item-card .item-card-body .flex-box .left{
+    width: 5.75rem;
+}
+.list-view .item-card .item-card-body .flex-box .right{
+    width: calc(100% - 5.75rem);
+}
+.list-view .item-card .item-card-body .flex-box .left .date-box{
+    background: var(--primary-soft);
+    border: 1px solid #c8c8f0;
+    border-radius: var(--radius-sm);
+    width: 4.5rem;
+    height: 4.5rem;
+    text-align: center;
+    align-content: space-evenly;
+}
+.list-view .item-card .item-card-body .flex-box .left .date-box .date{
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--navy);
+}
+.list-view .item-card .item-card-body .flex-box .left .date-box .month{
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--navy);
+}
 .list-view .item-card .item-card-body .item-card-head {
 	display: flex;
 	align-items: flex-start;
@@ -175,6 +241,12 @@
     background: var(--accent-soft);
     color: var(--accent-c);
 }
+.list-view .item-card .item-card-body .item-card-head .gen-badge.green {
+    text-transform: none;
+    letter-spacing: normal;
+    background: #ffffff;
+    color: var(--text-muted);
+}
 .list-view .item-card .item-card-body .item-card-head .bold-line {
 	color: var(--navy);
 	line-height: 1.3;
@@ -185,11 +257,24 @@
 .list-view .item-card .item-card-body .item-card-head .bold-line a {
 	color: inherit;
 }
+.list-view .item-card.event-card .item-card-body .flex-box .left .date-box{
+    border-color: #c8c8f0;
+}
+.list-view .item-card.event-card .item-card-body .flex-box .left .date-box .date, .list-view .item-card.event-card .item-card-body .flex-box .left .date-box .month{
+    color: var(--primary);
+}
 .list-view .item-card.event-card .item-card-body .icon-text .item i {
 	color: var(--primary);
 }
 .list-view .item-card.event-card .item-card-body .icon-text .item a {
 	color: var(--primary);
+}
+.list-view .item-card.course-card .item-card-body .flex-box .left .date-box{
+    background: var(--accent-soft);
+    border-color: #f5b89a;
+}
+.list-view .item-card.course-card .item-card-body .flex-box .left .date-box .date, .list-view .item-card.course-card .item-card-body .flex-box .left .date-box .month{
+    color: var(--accent-c);
 }
 .list-view .item-card.course-card .item-card-body .icon-text .item i {
 	color: var(--accent-c);
@@ -197,11 +282,30 @@
 .list-view .item-card.course-card .item-card-body .icon-text .item a {
 	color: var(--accent-c);
 }
+.list-view .item-card.workshop-card .item-card-body .flex-box .left .date-box{
+    background: var(--success-soft);
+    border-color: #a8ddd5;
+}
+.list-view .item-card.workshop-card .item-card-body .flex-box .left .date-box .date, .list-view .item-card.workshop-card .item-card-body .flex-box .left .date-box .month{
+    color: var(--success);
+}
 .list-view .item-card.workshop-card .item-card-body .icon-text .item i {
 	color: var(--success);
 }
 .list-view .item-card.workshop-card .item-card-body .icon-text .item a {
 	color: var(--success);
+}
+.list-view .item-card .item-card-body .submitted-on {
+	font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 4px;
+}
+.list-view .item-card .item-card-body .submitted-on .fi {
+	top: 2px;
+    position: relative;
+    margin-right: 4px;
 }
 /* Right panel */
 .list-view .item-card .item-card-footer {
@@ -282,6 +386,10 @@
 .list-view .item-card .item-card-footer .status-badge.draft {
 	background: var(--bg);
 	color: var(--text-muted);
+}
+.list-view .item-card .item-card-footer .status-badge.approval {
+	background: #fbf4d7;
+    color: #d97706;
 }
 .list-view .item-card .item-card-footer .status-badge.cancelled {
 	background: var(--accent-soft);
@@ -472,6 +580,33 @@
                     </div>
                     <div class="hero-rule"></div>
                 </div>
+                <div class="rc-card about-section mb-4">
+                    <div class="card-header-rc with-sub">
+                        <div class="card-icon">
+                            <i class="fi fi-rr-info"></i>
+                        </div>
+                        <span class="card-title-rc">About Yourself</span>
+                        <span class="light-text">Visible only for members</span>
+                        <div class="card-header-right">
+                            <button class="btn-edit edit-about">
+                                <i class="fi fi-rr-pencil"></i> Update
+                            </button>
+                        </div>
+                    </div>
+                    <p class="mt-3 mb-0 about-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Optio consequatur eos libero voluptate unde. Laboriosam, optio quos, iure, inventore nemo hic ut minus non praesentium similique atque voluptas enim dolorum eligendi minima. Quidem id voluptates quibusdam magnam sed, laborum ea?</p>
+                    {{-- <span class="text-danger mt-3 d-block">No information available.</span> --}}
+                    <div class="row edit-about-form mt-3">
+                        <div class="col-md-10 pe-0">
+                            <textarea class="form-control" name="" id="" rows="2">Enter text here ...</textarea>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <button type="button" class="btn gen_btn_cl mt-2 close-about-form">
+                                <i class="fi fi-rr-cross"></i>
+                            </button>
+                            <button type="submit" class="btn gen_btn mt-2">Update</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="section-controls">
                     <div class="tab-bar">
                         <button class="tab-btn active" id="tab-all" onclick="filterTab('all')">All <span class="tab-count" id="cnt-all">7</span></button>
@@ -480,6 +615,7 @@
                         <button class="tab-btn" id="tab-workshop" onclick="filterTab('workshop')">Workshops <span class="tab-count" id="cnt-workshop">1</span></button>
                         <button class="tab-btn" id="tab-archive" onclick="filterTab('archive')">Archive <span class="tab-count" id="cnt-archive">6</span></button>
                         <button class="tab-btn" id="tab-draft" onclick="filterTab('draft')">Drafts <span class="tab-count" id="cnt-draft">3</span></button>
+                        <button class="tab-btn" id="tab-approval" onclick="filterTab('approval')"><i class="fi fi-rr-triangle-warning"></i>Approval Awaiting <span class="tab-count" id="cnt-approval">2</span></button>
                     </div>
                     <div class="section-filter-group">
                         <div class="bc-search">
@@ -508,27 +644,39 @@
                     <div class="item-col" data-type="event" data-status="upcoming" data-date="2026-04-10" data-members="8" data-earn="175">
                         <div class="item-card event-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge event">Event</span>
-                                        <div class="bold-line hov_clr"><a href="#">4th Research Café Session</a></div>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">10</div>
+                                            <div class="month">Apr</div>
+                                        </div>
                                     </div>
-                                    <div class="item-status-dot upcoming"></div>
-                                </div>
-                                <div class="icon-text mt-1">
-                                    <span class="item">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        10 Apr 2026
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-clock"></i>
-                                        3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-marker"></i>
-                                        In-Person
-                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                    </span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge event">Event</span>
+                                                <span class="gen-badge green ms-1">
+                                                    <i class="fi fi-rr-calendar-xmark"></i>
+                                                    Registration closes on 30 Mar 2026
+                                                </span>
+                                                <div class="bold-line hov_clr"><a href="#">4th Research Café Session</a></div>
+                                            </div>
+                                            <div class="item-status-dot upcoming"></div>
+                                        </div>
+                                        <div class="icon-text mt-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                            </span>
+                                        </div>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="item-card-footer">
@@ -541,6 +689,8 @@
                                     </div>
                                     <span class="status-badge upcoming">Upcoming</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Manage →</button>
                                     </div>
                                 </div>
@@ -551,33 +701,41 @@
                     <div class="item-col" data-type="event" data-status="completed" data-date="2026-03-10" data-members="12" data-earn="252">
                         <div class="item-card event-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge event">Event</span>
-                                        <div class="bold-line hov_clr"><a href="#">3rd Research Café Session</a></div>
-                                    </div>
-                                    <div class="item-status-dot completed"></div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                10 Mar 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                In-Person
-                                                <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">10</div>
+                                            <div class="month">Mar</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge orange">Free</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge event">Event</span>
+                                                <div class="bold-line hov_clr"><a href="#">3rd Research Café Session</a></div>
+                                            </div>
+                                            <div class="item-status-dot completed"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        In-Person
+                                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge orange">Free for Members</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -591,6 +749,8 @@
                                     </div>
                                     <span class="status-badge completed">Completed</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Report →</button>
                                     </div>
                                 </div>
@@ -601,26 +761,34 @@
                     <div class="item-col" data-type="event" data-status="draft" data-date="2026-05-15" data-members="0" data-earn="0">
                         <div class="item-card event-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge event">Event</span>
-                                        <div class="bold-line hov_clr"><a href="#">5th Research Café Session</a></div>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">15</div>
+                                            <div class="month">May</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="icon-text mt-1">
-                                    <span class="item">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        15 May 2026
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-clock"></i>
-                                        TBC
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-marker"></i>
-                                        In-Person
-                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                    </span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge event">Event</span>
+                                                <div class="bold-line hov_clr"><a href="#">5th Research Café Session</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="icon-text mt-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                TBC
+                                            </span>
+                                        </div>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="item-card-footer">
@@ -634,6 +802,7 @@
                                     <span class="status-badge draft">Draft</span>
                                     <div class="card-actions">
                                         <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Publish →</button>
                                     </div>
                                 </div>
@@ -644,26 +813,37 @@
                     <div class="item-col" data-type="event" data-status="completed" data-date="2026-02-08" data-members="10" data-earn="210">
                         <div class="item-card event-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge event">Event</span>
-                                        <div class="bold-line hov_clr"><a href="#">2nd Research Café Session</a></div>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">08</div>
+                                            <div class="month">Feb</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="icon-text mt-1">
-                                    <span class="item">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        08 Feb 2026
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-clock"></i>
-                                        2:00 – 4:00 PM <span class="mx-1">&bull;</span> 2 hours
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-computer"></i>
-                                        Online
-                                        <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
-                                    </span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge event">Event</span>
+                                                <div class="bold-line hov_clr"><a href="#">2nd Research Café Session</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="icon-text mt-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                2:00 – 4:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                            </span>
+                                        </div>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-computer"></i>
+                                                Online
+                                                <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">
+                                                    <i class="fi fi-rr-link-alt me-1"></i>
+                                                    meet.google.com/abc-defg-hij
+                                                </a>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="item-card-footer">
@@ -676,6 +856,8 @@
                                     </div>
                                     <span class="status-badge completed">Completed</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Report →</button>
                                     </div>
                                 </div>
@@ -686,26 +868,41 @@
                     <div class="item-col" data-type="event" data-status="upcoming" data-date="2026-04-28" data-members="3" data-earn="63">
                         <div class="item-card event-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge event">Event</span>
-                                        <div class="bold-line hov_clr"><a href="#">Open Research Night</a></div>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">28</div>
+                                            <div class="month">Apr</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="icon-text mt-1">
-                                    <span class="item">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        28 Apr 2026
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-clock"></i>
-                                        6:00 – 9:00 PM <span class="mx-1">&bull;</span> 3 hours
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-computer"></i>
-                                        Online
-                                        <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
-                                    </span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge event">Event</span>
+                                                <span class="gen-badge green ms-1">
+                                                    <i class="fi fi-rr-calendar-xmark"></i>
+                                                    Registration closes on 20 Apr 2026
+                                                </span>
+                                                <div class="bold-line hov_clr"><a href="#">Open Research Night</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="icon-text mt-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                6:00 – 9:00 PM <span class="mx-1">&bull;</span> 3 hours
+                                            </span>
+                                        </div>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-computer"></i>
+                                                Online
+                                                <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">
+                                                    <i class="fi fi-rr-link-alt me-1"></i>
+                                                    meet.google.com/abc-defg-hij
+                                                </a>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="item-card-footer">
@@ -718,6 +915,8 @@
                                     </div>
                                     <span class="status-badge upcoming">Upcoming</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Manage →</button>
                                     </div>
                                 </div>
@@ -728,26 +927,34 @@
                     <div class="item-col" data-type="event" data-status="cancelled" data-date="2026-01-20" data-members="2" data-earn="0">
                         <div class="item-card event-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge event">Event</span>
-                                        <div class="bold-line hov_clr"><a href="#">Research Bootcamp Intro</a></div>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">20</div>
+                                            <div class="month">Jan</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="icon-text mt-1">
-                                    <span class="item">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        20 Jan 2026
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-clock"></i>
-                                        4:00 – 6:00 PM <span class="mx-1">&bull;</span> 2 hours
-                                    </span>
-                                    <span class="item">
-                                        <i class="fi fi-rr-marker"></i>
-                                        In-Person
-                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                    </span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge event">Event</span>
+                                                <div class="bold-line hov_clr"><a href="#">Research Bootcamp Intro</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="icon-text mt-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                4:00 – 6:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                            </span>
+                                        </div>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-marker"></i>
+                                                In-Person
+                                                <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="item-card-footer">
@@ -760,6 +967,8 @@
                                     </div>
                                     <span class="status-badge completed">Completed</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Report →</button>
                                     </div>
                                 </div>
@@ -770,32 +979,47 @@
                     <div class="item-col" data-type="course" data-status="ongoing" data-date="2026-03-01" data-members="18" data-earn="756">
                         <div class="item-card course-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge course">Course</span>
-                                        <div class="bold-line hov_clr"><a href="#">Research Methodology 101</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                1 Mar – 30 Apr 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                29 days
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-computer"></i>
-                                                Online
-                                                <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">01</div>
+                                            <div class="month">Mar</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge green">Paid</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge course">Course</span>
+                                                <span class="gen-badge green ms-1">
+                                                    <i class="fi fi-rr-calendar-xmark"></i>
+                                                    Registration closes on 15 Feb 2026
+                                                </span>
+                                                <div class="bold-line hov_clr"><a href="#">Research Methodology 101</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-computer"></i>
+                                                        Online
+                                                        <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">
+                                                            <i class="fi fi-rr-link-alt me-1"></i>
+                                                            meet.google.com/abc-defg-hij
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge green">Paid Session</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -809,6 +1033,8 @@
                                     </div>
                                     <span class="status-badge upcoming">Upcoming</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Manage →</button>
                                     </div>
                                 </div>
@@ -819,32 +1045,44 @@
                     <div class="item-col" data-type="course" data-status="upcoming" data-date="2026-05-01" data-members="7" data-earn="294">
                         <div class="item-card course-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge course">Course</span>
-                                        <div class="bold-line hov_clr"><a href="#">Academic Writing Fundamentals</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                1 May – 30 Jun 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                29 days
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                In-Person
-                                                <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">01</div>
+                                            <div class="month">May</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge orange">Free</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge course">Course</span>
+                                                <span class="gen-badge green ms-1">
+                                                    <i class="fi fi-rr-calendar-xmark"></i>
+                                                    Registration closes on 15 Apr 2026
+                                                </span>
+                                                <div class="bold-line hov_clr"><a href="#">Academic Writing Fundamentals</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        In-Person
+                                                        <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge orange">Free for Members</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -858,6 +1096,8 @@
                                     </div>
                                     <span class="status-badge upcoming">Upcoming</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Manage →</button>
                                     </div>
                                 </div>
@@ -868,32 +1108,43 @@
                     <div class="item-col" data-type="course" data-status="completed" data-date="2025-12-01" data-members="22" data-earn="462">
                         <div class="item-card course-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge course">Course</span>
-                                        <div class="bold-line hov_clr"><a href="#">Literature Review Masterclass</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                Dec 2025 – Jan 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                30 days
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-computer"></i>
-                                                Online
-                                                <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">meet.google.com/abc-defg-hij</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">10</div>
+                                            <div class="month">Dec</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge orange">Free</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge course">Course</span>
+                                                <div class="bold-line hov_clr"><a href="#">Literature Review Masterclass</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-computer"></i>
+                                                        Online
+                                                        <a href="meet.google.com/abc-defg-hij" class="ms-2" target="_blank">
+                                                            <i class="fi fi-rr-link-alt me-1"></i>
+                                                            meet.google.com/abc-defg-hij
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge orange">Free for Members</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -907,6 +1158,8 @@
                                     </div>
                                     <span class="status-badge completed">Completed</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Report →</button>
                                     </div>
                                 </div>
@@ -917,28 +1170,37 @@
                     <div class="item-col" data-type="course" data-status="draft" data-date="2026-06-01" data-members="0" data-earn="0">
                         <div class="item-card course-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge course">Course</span>
-                                        <div class="bold-line hov_clr"><a href="#">Qualitative Research Methods</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                Jun – Aug 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-computer"></i>
-                                                Online
-                                                <a href="https://meet.google.com/tbd-link-here" class="ms-2" target="_blank">Link TBC</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">13</div>
+                                            <div class="month">Jun</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge orange">Free</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge course">Course</span>
+                                                <div class="bold-line hov_clr"><a href="#">Qualitative Research Methods</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-computer"></i>
+                                                        Online
+                                                        <a href="https://meet.google.com/tbd-link-here" class="ms-2" target="_blank">
+                                                            <i class="fi fi-rr-link-alt me-1"></i>
+                                                            Link TBC
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge orange">Free for Members</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -953,6 +1215,7 @@
                                     <span class="status-badge draft">Draft</span>
                                     <div class="card-actions">
                                         <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Publish →</button>
                                     </div>
                                 </div>
@@ -963,32 +1226,40 @@
                     <div class="item-col" data-type="course" data-status="completed" data-date="2025-10-01" data-members="15" data-earn="315">
                         <div class="item-card course-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge course">Course</span>
-                                        <div class="bold-line hov_clr"><a href="#">Data Analysis with SPSS</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                Oct – Nov 2025
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                30 days
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                In-Person
-                                                <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">07</div>
+                                            <div class="month">Oct</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge green">Paid</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge course">Course</span>
+                                                <div class="bold-line hov_clr"><a href="#">Data Analysis with SPSS</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        3:00 – 5:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        In-Person
+                                                        <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge green">Paid Session</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1002,6 +1273,8 @@
                                     </div>
                                     <span class="status-badge completed">Completed</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Report →</button>
                                     </div>
                                 </div>
@@ -1012,32 +1285,44 @@
                     <div class="item-col" data-type="workshop" data-status="upcoming" data-date="2026-04-18" data-members="11" data-earn="231">
                         <div class="item-card workshop-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge workshop">Workshop</span>
-                                        <div class="bold-line hov_clr"><a href="#">Academic CV & Cover Letter</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                18 Apr 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                10:00 AM – 1:00 PM <span class="mx-1">&bull;</span> 3 hours
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                In-Person
-                                                <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">18</div>
+                                            <div class="month">Apr</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge orange">Free</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge workshop">Workshop</span>
+                                                <span class="gen-badge green ms-1">
+                                                    <i class="fi fi-rr-calendar-xmark"></i>
+                                                    Registration closes on 15 Apr 2026
+                                                </span>
+                                                <div class="bold-line hov_clr"><a href="#">Academic CV & Cover Letter</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        10:00 AM – 1:00 PM <span class="mx-1">&bull;</span> 3 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        In-Person
+                                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge orange">Free for Members</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1051,6 +1336,8 @@
                                     </div>
                                     <span class="status-badge upcoming">Upcoming</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Manage →</button>
                                     </div>
                                 </div>
@@ -1061,32 +1348,40 @@
                     <div class="item-col" data-type="workshop" data-status="completed" data-date="2026-02-22" data-members="9" data-earn="189">
                         <div class="item-card workshop-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge workshop">Workshop</span>
-                                        <div class="bold-line hov_clr"><a href="#">Statistical Analysis Basics</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                22 Feb 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                9:00 AM – 12:00 PM <span class="mx-1">&bull;</span> 15 hours
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                In-Person
-                                                <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">22</div>
+                                            <div class="month">Feb</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge green">Paid</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge workshop">Workshop</span>
+                                                <div class="bold-line hov_clr"><a href="#">Statistical Analysis Basics</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        9:00 AM – 12:00 PM <span class="mx-1">&bull;</span> 15 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        In-Person
+                                                        <a href="https://www.google.com/maps?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge green">Paid Session</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1100,6 +1395,8 @@
                                     </div>
                                     <span class="status-badge completed">Completed</span>
                                     <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Report →</button>
                                     </div>
                                 </div>
@@ -1110,32 +1407,43 @@
                     <div class="item-col" data-type="workshop" data-status="draft" data-date="2026-05-08" data-members="0" data-earn="0">
                         <div class="item-card workshop-card">
                             <div class="item-card-body">
-                                <div class="item-card-head">
-                                    <div>
-                                        <span class="gen-badge workshop">Workshop</span>
-                                        <div class="bold-line hov_clr"><a href="#">Grant Writing Essentials</a></div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="icon-text mt-1">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                08 May 2026
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-clock"></i>
-                                                TBC
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-computer"></i>
-                                                Online
-                                                <a href="https://meet.google.com/gwt-esnt-xyz" class="ms-2" target="_blank">Link TBC</a>
-                                            </span>
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">08</div>
+                                            <div class="month">May</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1 text-end">
-                                        <span class="gen-badge green">Paid</span>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge workshop">Workshop</span>
+                                                <div class="bold-line hov_clr"><a href="#">Grant Writing Essentials</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        TBC
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-computer"></i>
+                                                        Online
+                                                        <a href="https://meet.google.com/gwt-esnt-xyz" class="ms-2" target="_blank">
+                                                            <i class="fi fi-rr-link-alt me-1"></i>
+                                                            Link TBC
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end ps-0">
+                                                <span class="gen-badge green">Paid Session</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1150,12 +1458,146 @@
                                     <span class="status-badge draft">Draft</span>
                                     <div class="card-actions">
                                         <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
                                         <button class="btn-rc-light-sm">Publish →</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <!-- EVENT: Approval Awaiting -->
+                    <div class="item-col" data-type="event" data-status="approval" data-date="2026-04-22" data-members="5" data-earn="105">
+                        <div class="item-card event-card">
+                            <div class="item-card-body">
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">22</div>
+                                            <div class="month">Apr</div>
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge event">Event</span>
+                                                <div class="bold-line hov_clr"><a href="#">Research Networking Night</a></div>
+                                            </div>
+                                            <div class="item-status-dot upcoming"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        5:00 – 7:00 PM <span class="mx-1">&bull;</span> 2 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        In-Person
+                                                        <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 text-end ps-0">
+                                                <span class="gen-badge orange">Free for Members</span>
+                                                <span class="submitted-on">
+                                                    <i class="fi fi-rr-time-fast"></i>
+                                                    Submited for approval on 13 Mar 2025
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">5</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">15</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">12</span><span class="item-stat-lbl">Days Left</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">£105</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge approval">Awaiting Approval</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
+                                        <button class="btn-rc-light-sm">Review →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WORKSHOP: Approval Awaiting -->
+                    <div class="item-col" data-type="workshop" data-status="approval" data-date="2026-05-03" data-members="0" data-earn="0">
+                        <div class="item-card workshop-card">
+                            <div class="item-card-body">
+                                <div class="flex-box">
+                                    <div class="left">
+                                        <div class="date-box">
+                                            <div class="date">03</div>
+                                            <div class="month">May</div>
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="item-card-head">
+                                            <div>
+                                                <span class="gen-badge workshop">Workshop</span>
+                                                <div class="bold-line hov_clr"><a href="#">Thesis Writing Workshop</a></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <div class="icon-text mt-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                        10:00 AM – 1:00 PM <span class="mx-1">&bull;</span> 3 hours
+                                                    </span>
+                                                </div>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-computer"></i>
+                                                        Online
+                                                        <a href="https://meet.google.com/tbd-link" class="ms-2" target="_blank">
+                                                            <i class="fi fi-rr-link-alt me-1"></i>
+                                                            Link TBC
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 text-end ps-0">
+                                                <span class="gen-badge green">Paid Session</span>
+                                                <span class="submitted-on">
+                                                    <i class="fi fi-rr-time-fast"></i>
+                                                    Submited for approval on 05 Apr 2025
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item-card-footer">
+                                <div class="list-right">
+                                    <div class="item-stats-row">
+                                        <div class="item-stat"><span class="item-stat-val">0</span><span class="item-stat-lbl">Registered</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">20</span><span class="item-stat-lbl">Capacity</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Fee</span></div>
+                                        <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Earnings</span></div>
+                                    </div>
+                                    <span class="status-badge approval">Awaiting Approval</span>
+                                    <div class="card-actions">
+                                        <button class="btn-rc-light-sm">Edit</button>
+                                        <button class="btn-rc-light-sm">Delete</button>
+                                        <button class="btn-rc-light-sm">Review →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
                 <!-- /cardsGrid -->
                 <!-- No Results -->
@@ -1199,6 +1641,16 @@
 
 @push('js')
 <script>
+$(".edit-about-form").hide();
+$(".edit-about").click(function () {
+    $(".about-text").slideToggle(300);
+    $(".edit-about-form").slideToggle(300);
+});
+$(".close-about-form").click(function () {
+    $(".edit-about-form").slideUp(300);
+    $(".about-text").slideToggle(300);
+});
+
     let activeTab = 'all',
         activeStatus = '',
         activeSort = 'date-asc',
@@ -1225,7 +1677,7 @@ function filterTab(type) {
         }
     }
 
-    if (sf) sf.style.display = (type === 'archive' || type === 'draft') ? 'none' : '';
+    if (sf) sf.style.display = (type === 'archive' || type === 'draft' || type === 'approval') ? 'none' : '';
     applyFilters();
 }
 
@@ -1270,6 +1722,8 @@ function applyFilters() {
             show = ARCHIVE_STATUSES.includes(status) && searchMatch;
         } else if (activeTab === 'draft') {
             show = DRAFT_STATUSES.includes(status) && searchMatch;
+        } else if (activeTab === 'approval') {
+            show = status === 'approval' && searchMatch;
         } else {
             const typeMatch = activeTab === 'all' || type === activeTab;
             const statusAllowed = MAIN_STATUSES.includes(status);
@@ -1320,7 +1774,8 @@ function updateTabCounts() {
         courses = 0,
         workshops = 0,
         archive = 0,
-        drafts = 0;
+        drafts = 0,
+        approval = 0;
     cols.forEach(col => {
         const s = col.dataset.status,
             t = col.dataset.type;
@@ -1336,6 +1791,7 @@ function updateTabCounts() {
         if (t === 'event') events++;
         if (t === 'course') courses++;
         if (t === 'workshop') workshops++;
+        if (s === 'approval') { approval++; return; }
     });
     document.getElementById('cnt-all').textContent = all;
     document.getElementById('cnt-event').textContent = events;
@@ -1343,6 +1799,7 @@ function updateTabCounts() {
     document.getElementById('cnt-workshop').textContent = workshops;
     document.getElementById('cnt-archive').textContent = archive;
     document.getElementById('cnt-draft').textContent = drafts;
+    document.getElementById('cnt-approval').textContent = approval;
 }
 
 updateTabCounts();
@@ -1382,5 +1839,7 @@ function showToast(msg, type) {
         setTimeout(() => t.remove(), 320);
     }, 3000);
 } 
+
+
 </script>
 @endpush
