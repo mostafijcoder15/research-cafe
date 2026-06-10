@@ -568,6 +568,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_details');
     }
 
+    public function researchHostDashboard(){
+        return view('research_cafe.host_dashboard');
+    }
+
 
 
     public function header_resource_modal(){
