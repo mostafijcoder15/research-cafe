@@ -1066,6 +1066,22 @@ class AjaxController extends Controller
             return response()->json([
                 'msg' => 'Ambassador updated successfully.'
             ]);
+        }elseif($name=="host_dashboard_settings"){
+
+            $host = ResearchCafe::find($req->id);
+
+            if (!$host) {
+                return response()->json([
+                    'msg' => 'Host not found!'
+                ], 404);
+            }
+
+            $host->host_dashboard_access = $req->status; 
+            $host->save();
+
+            return response()->json([
+                'msg' => 'Host updated successfully.'
+            ]);
         }elseif($name=="member_admin_note"){
 
             $validator=\Validator::make($req->all(), [
@@ -1419,9 +1435,7 @@ class AjaxController extends Controller
                 'msg'=>'Community event saved successfully.', 
             ]); 
             
-        }elseif($name=="community_event_update"){
-
-            info($req->all());
+        }elseif($name=="community_event_update"){ 
 
             $rules = [
                 'title'              => 'required|string|max:255',

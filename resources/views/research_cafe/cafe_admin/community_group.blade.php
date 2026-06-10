@@ -2289,14 +2289,14 @@
                         <!-- Filter Bar -->
                         <div class="filter-bar mb-4">
                             <span class="filter-label">Filter:</span>
-                            <button class="filter-chip active filter_section" data-status="all">All <span class="filter-count-badge">3</span> </button>
-                            <button class="filter-chip active-green filter_section" data-status="publish">Active <span class="filter-count-badge">1</span> </button>
-                            <button class="filter-chip filter_section" data-status="draft">Draft </button>
-                            <button class="filter-chip filter_section" data-status="paid">Paid <span class="filter-count-badge filter_section">2</span></button>
-                            <button class="filter-chip filter_section" data-status="free">Free </button>
+                            <button class="filter-chip active filter_section" data-status="all">All <span class="filter-count-badge">{{ $community->all_events_count ?? 0 }}</span> </button>
+                            <button class="filter-chip active-green filter_section" data-status="publish">Active <span class="filter-count-badge">{{ $community->active_events_count ?? 0 }}</span></button>
+                            <button class="filter-chip filter_section" data-status="draft">Draft <span class="filter-count-badge">{{ $community->draft_events_count ?? 0 }}</span></button>
+                            <button class="filter-chip filter_section" data-status="paid">Paid <span class="filter-count-badge">{{ $community->paid_events_count ?? 0 }}</span></button>
+                            <button class="filter-chip filter_section" data-status="free">Free <span class="filter-count-badge">{{ $community->free_events_count ?? 0 }}</span></button>
                             <div class="filter-divider"></div>
-                            <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person </button>
-                            <button class="filter-chip filter_section" data-status="online"><i class="fi fi-rr-computer d-flex fi-2"></i>Online </button>
+                            <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person <span class="filter-count-badge">{{ $community->online_events_count ?? 0 }}</span></button>
+                            <button class="filter-chip filter_section" data-status="online"><i class="fi fi-rr-computer d-flex fi-2"></i>Online <span class="filter-count-badge">{{ $community->in_person_events_count ?? 0 }}</span></button>
                             <div class="filter-divider"></div>
                             <div class="search-box ms-auto">
                                 <i class="fi fi-rr-search d-flex"></i>
@@ -2347,6 +2347,40 @@
                 );
             });
         }); 
+
+        $(".filter_section").on("click", function(){
+
+            var filter_status = $(this).attr("data-status");
+
+            var obj ={
+                'community_id':community_id,
+                'filter_status':filter_status,
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_community_event_list']) }}?"+form_data;
+
+            fetch_sub_content(
+                '#manage_event_list',url
+            );
+        });
+
+        $(".search_section").on("keyup", function(){
+            var search_value = $(this).val();
+            var obj ={
+                'community_id':community_id,
+                'search_value':search_value,
+            }
+
+            var form_data =$.param(obj);
+
+            var url = "{{ route('admin.sub-content', ['name'=>'manage_community_event_list']) }}?"+form_data;
+
+            fetch_sub_content(
+                '#manage_event_list',url
+            );
+        });
         
     });
  

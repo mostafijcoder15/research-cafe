@@ -536,6 +536,7 @@ class SubContentController extends Controller
                 'page_sl'      => $page_sl,
                 'adminUser'    => $adminUser,
             ];
+            
         }elseif($name=="manage_community_event_list"){
 
             $adminUser = Auth::guard('admin')->user(); 
@@ -543,6 +544,30 @@ class SubContentController extends Controller
             $community_events = Event::where('community_id', $req->community_id)
                 ->where('status', 1)
                 ->where('create_type','community_event')
+                ->when($req->filled('search_value'), function ($q) use ($req) {
+                    $q->where('title', 'like', '%' . $req->search_value . '%');
+                })
+
+                ->when($req->filter_status === 'publish', function ($q) {
+                    $q->where('action_type', 'publish');
+                })
+
+                ->when($req->filter_status === 'draft', function ($q) {
+                    $q->where('action_type', 'draft');
+                })
+
+                ->when($req->filter_status === 'paid', function ($q) {
+                    $q->where('admission_type', 'paid');
+                })
+                ->when($req->filter_status === 'free', function ($q) {
+                    $q->where('admission_type', 'free');
+
+                })->when($req->filter_status === 'in_person', function ($q) {
+                    $q->where('session_format', 'in_person');
+
+                })->when($req->filter_status === 'online', function ($q) {
+                    $q->where('session_format', 'online');
+                })
                 ->orderByDesc('created_at')
                 ->paginate(50);
 

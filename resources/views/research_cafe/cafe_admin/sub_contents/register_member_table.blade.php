@@ -10,9 +10,9 @@
                         <th>#</th>
                         <th>Member</th>
                         <th>University / Institution</th>
-                        <th>Role</th>
+                        <th>User Type</th>
                         <th>Email</th>
-                        <th>Moderator</th>
+                        <th>Role</th>
                         <th class="text-center">Actions</th>
                     </tr>
                 </thead>
@@ -124,7 +124,15 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="gen-badge red">No</div>
+                                    @php
+                                        $dashboardAccess = [
+                                            '1' => ['color' => 'green', 'label' => 'Yes'],
+                                            '0' => ['color' => 'red', 'label' => 'No'],
+                                        ];
+
+                                        $hostDashboardAccess = $dashboardAccess[$row->host_dashboard_access] ?? null; 
+                                    @endphp
+                                    <div class="gen-badge {{ $hostDashboardAccess['color'] }}">{{ $hostDashboardAccess['label'] }}</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
