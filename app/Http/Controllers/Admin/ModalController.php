@@ -3,27 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Proposal;
-use App\User;
-use App\StudentProposal;
+use App\Http\Controllers\Controller; 
 use App\Country;
-use App\Models\ReferUser;
-use App\Models\Admin;
-use App\Models\Requirement;
-use App\Models\University;
-use App\Models\Publication;
-use App\Models\FeedbackReason;
-use App\Models\Supervisor;
-use App\Models\MyProject;
-use App\Models\MyProjectBatchEmailSection;
-use App\Models\MyProjectDocumentRequirement;
-use App\Models\Department;
-use App\Models\FundingStatus;
-use App\Models\EmailVerificationOtp;
-use App\Workexperience;
-use App\Institution;
-use App\Score;
+use App\Models\ReferUser; 
+use App\Models\Event; 
 use Hash;
 use DB;
 use Session;
@@ -43,9 +26,7 @@ class ModalController extends Controller{
             'carbon'=>$carbon
         ];
 
-        if($name=="apply_student_proposal"){
-           
-        }elseif($name=="community_approval"){
+        if($name=="community_approval"){
             
         }elseif($name=="manage_user"){
             
@@ -56,6 +37,10 @@ class ModalController extends Controller{
         }elseif($name=="cafe_booking_entry_pass"){
 
         }elseif($name=="manage_community_view"){
+
+        }elseif($name=="community_evant_details"){
+
+            $data['community_events'] = Event::find($req->id); 
 
         }else $name='default';
 

@@ -25,6 +25,7 @@ class Event extends Model
         'create_type',
         'action_type',
         'event_by',
+        'community_id',
         'generate_code',
         'content_serial',
         'title',

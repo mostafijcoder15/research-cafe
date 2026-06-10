@@ -1362,6 +1362,13 @@
                                     <button class="tog active-no" onclick="toggle(this,'no')" data-group="g2">No</button>
                                     </div>
                                 </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Host Dashboard Access?</span>
+                                    <div class="toggle-group">
+                                    <button class="tog {{ $registeredMember->host_dashboard_access == 1 ? 'active-yes' : '' }}" onclick="host_toggle(this,'yes')" data-id="{{ $registeredMember->id }}"  data-group="g2">Yes</button>
+                                    <button class="tog {{ $registeredMember->host_dashboard_access == 0 ? 'active-no' : '' }}" onclick="host_toggle(this,'no')" data-id="{{ $registeredMember->id }}"  data-group="g2" >No</button>
+                                    </div>
+                                </div>
                                 <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
                                 <div class="note-wrap">
                                     <div class="note-display" id="noteDisplay" onclick="openNoteEditor()" data-note="{{ $registeredMember->admin_notes }}" title="Click to add a note">{{ $registeredMember->admin_notes ?: 'No admin notes added for this member yet.' }}</div>
@@ -1924,6 +1931,64 @@ $(function(){
                     setTimeout(function(){
                         window.location.reload();
                     }, 1000);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
+
+            }
+        });
+    }
+
+
+    function host_toggle(clicked, val) {
+
+        const isYes = val === 'yes';
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) {
+            return;
+        }
+
+        var id = $(clicked).data("id");
+        var status = isYes ? 1 : 0;
+
+        var form_data = {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            status: status,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: "You want to access the Host Dashboard!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm){
+
+            if(isConfirm){
+
+                const group = clicked.closest('.toggle-group');
+
+                group.querySelectorAll('.tog').forEach(b => {
+                    b.classList.remove('active-yes','active-no');
+                });
+
+                clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'host_dashboard_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+
+                    // // Optional reload
+                    // setTimeout(function(){
+                    //     window.location.reload();
+                    // }, 1000);
                 })
                 .fail(function(err){
                     pop_up_msg(err_msg(err), 'error');

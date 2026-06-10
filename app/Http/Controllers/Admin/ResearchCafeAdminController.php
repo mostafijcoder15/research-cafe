@@ -1133,9 +1133,44 @@ class ResearchCafeAdminController extends Controller
     }
 
 
-    public function researchCommunityGroup($id){
+    public function researchCommunityGroup($id){  
+        
+        $community = Community::with(['advisor', 'secretary', 'ambassador'])
+            ->withCount([
+                'events as all_events_count' => function ($query) {
+                    $query->where('status', 1);
+                }, 
+                'events as active_events_count' => function ($query) {
+                    $query->where('action_type', 'publish');
+                    $query->where('status', 1);
+                },
 
-        $community = Community::findOrFail($id);
+                'events as draft_events_count' => function ($query) {
+                    $query->where('action_type', 'draft');
+                    $query->where('status', 1);
+                },
+
+                'events as paid_events_count' => function ($query) {
+                    $query->where('admission_type', 'paid');
+                    $query->where('status', 1);
+                },
+
+                'events as free_events_count' => function ($query) {
+                    $query->where('admission_type', 'free');
+                    $query->where('status', 1);
+                },
+
+                'events as online_events_count' => function ($query) {
+                    $query->where('session_format', 'online');
+                    $query->where('status', 1);
+                },
+
+                'events as in_person_events_count' => function ($query) {
+                    $query->where('session_format', 'in_person');
+                    $query->where('status', 1);
+                },
+            ])
+            ->findOrFail($id);
 
         $community_type = $community->community_type;
         
@@ -1143,7 +1178,9 @@ class ResearchCafeAdminController extends Controller
             $type = 'Country';
         }else{
             $type = 'Campus';
-        }
+        } 
+
+
         $data = [
             'community'=> $community,
             'type'=> $type,
