@@ -145,14 +145,16 @@
                                 <i class="fi fi-rr-user"></i>
                                 My Profile
                             </a>
-                        </li> --}}
+                        </li> --}} 
 
-                        <li class="list-inline-item mb-0">
-                            <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard']) ? 'current' : '' }}">
-                                <i class="fi fi-rr-house-user"></i>
-                                Host Dashboard
-                            </a>
-                        </li>
+                        @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 1) 
+                            <li class="list-inline-item mb-0">
+                                <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard']) ? 'current' : '' }}">
+                                    <i class="fi fi-rr-house-user"></i>
+                                    Host Dashboard
+                                </a>
+                            </li>
+                        @endif
                         <li class="list-inline-item mb-0">
                             <a href="javascript:void()" class="my_profile_toggle">
                                 <i class="fi fi-rr-user"></i>

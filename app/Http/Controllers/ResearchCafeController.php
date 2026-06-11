@@ -571,7 +571,55 @@ class ResearchCafeController extends Controller
     }
 
     public function researchHostDashboard(){
-        return view('research_cafe.host_dashboard');
+
+        if(Auth::guard('researchcafe')->user()->host_dashboard_access != 1){
+            abort(403);
+        }
+
+        $hostUser = Auth::guard('researchcafe')->user();
+
+        $counts = Event::query()
+            ->where('host_member_id', $hostUser->id)
+            ->where('status', 1) 
+            ->selectRaw("
+                COUNT(*) as allCount,
+                SUM(CASE WHEN create_type = 'event' THEN 1 ELSE 0 END) as eventCount,
+                SUM(CASE WHEN create_type = 'workshop' THEN 1 ELSE 0 END) as workshopCount,
+                SUM(CASE WHEN create_type = 'course' THEN 1 ELSE 0 END) as courseCount,
+                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as activeCount, 
+                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as draftCount
+                ")
+            ->first(); 
+
+        $hour = now()->hour;
+
+        if ($hour < 12) {
+            $greeting = 'Good Morning';
+        } elseif ($hour < 17) {
+            $greeting = 'Good Afternoon';
+        } elseif ($hour < 20) {
+            $greeting = 'Good Evening';
+        } else {
+            $greeting = 'Good Night';
+        } 
+            
+        $data = [
+            'hostUser'      => $hostUser,
+            'greeting'      => $greeting, 
+            'allCount'      => $counts->allCount,
+            'eventCount'    => $counts->eventCount,
+            'workshopCount' => $counts->workshopCount,
+            'courseCount'   => $counts->courseCount,
+            'activeCount'   => $counts->activeCount,
+            'draftCount'    => $counts->draftCount,
+        ];
+
+       // dd($data);
+        return view('research_cafe.host_dashboard', $data);
+    }
+
+    public function researchHostDashboardV2(){ 
+        return view('research_cafe.host_dashboard_design');
     }
 
     public function researchHostDashboardEvent(){

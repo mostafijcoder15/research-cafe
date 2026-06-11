@@ -87,6 +87,37 @@ class SubContentController extends Controller
 
             $data['allBookingList'] = $allBookingList; 
             
+        }elseif($name=="manage_host_tab_list"){
+            
+            $hostUser = Auth::guard('researchcafe')->user();
+
+            $hostEvents = Event::where('host_member_id', $hostUser->id)
+                // ->whereIn('create_type', ['workshop', 'course'])
+                // ->when($req->filled('search_value'), function ($q) use ($req) {
+                //     $q->where('title', 'like', '%' . $req->search_value . '%');
+                // }) 
+                ->when($req->filter_status === 'event', function ($q) {
+                    $q->where('create_type', 'event');
+                })
+                ->when($req->filter_status === 'course', function ($q) {
+                    $q->where('create_type', 'course');
+                })
+                ->when($req->filter_status === 'workshop', function ($q) {
+                    $q->where('create_type', 'workshop');
+                }) 
+                ->when($req->filter_status === 'archive', function ($q) {
+                    $q->where('action_type', 'publish');
+                }) 
+                ->when($req->filter_status === 'draft', function ($q) {
+                    $q->where('action_type', 'draft');
+                }) 
+                ->when($req->filter_status === 'paid', function ($q) {
+                    $q->where('admission_type', 'paid');
+                }) 
+                ->orderByDesc('created_at')
+                ->get();
+
+            $data['hostEvents'] = $hostEvents;
         }
 
 		else $name='default';
