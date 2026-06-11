@@ -103,6 +103,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboard'])
                 ->name('cafe-host-dashboard');
 
+        Route::get('host-dashboard-event',
+                [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboardEvent'])
+                ->name('cafe-host-dashboard-event');
+
         Route::get('my-booking',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyBooking'])
                 ->name('cafe-my-booking');

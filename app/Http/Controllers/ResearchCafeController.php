@@ -574,6 +574,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.host_dashboard');
     }
 
+    public function researchHostDashboardEvent(){
+        return view('research_cafe.host_dashboard_event');
+    }
+
 
 
     public function header_resource_modal(){
