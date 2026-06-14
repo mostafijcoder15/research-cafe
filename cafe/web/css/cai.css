@@ -361,7 +361,7 @@ body{
 .table-card tbody tr:nth-child(6) {
 	animation-delay: 0.30s;
 }
-@keyframes rowIn {
+/* @keyframes rowIn {
 	from {
 		opacity: 0;
 		transform: translateY(6px);
@@ -371,7 +371,7 @@ body{
 		opacity: 1;
 		transform: translateY(0);
 	}
-}
+} */
 .table-card td {
 	padding: 12px 18px;
     vertical-align: top !important;
@@ -845,6 +845,22 @@ input.form-control, select.form-control, textarea.form-control {
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
     border-bottom: 8px solid #fff;
+}
+.dropdown.badge-drop .dropdown-toggle{
+	cursor: pointer;
+}
+.dropdown.badge-drop .dropdown-toggle .fi{
+	margin-right: 0;
+    margin-left: 4px;
+}
+.dropdown.badge-drop .dropdown-menu.show .dropdown-item {
+    font-size: .825rem;
+    cursor: pointer;
+    font-weight: 300;
+}
+.dropdown.badge-drop .dropdown-menu.show .dropdown-item:active {
+    background-color: #eaeaf9;
+    color: currentColor;
 }
 
 

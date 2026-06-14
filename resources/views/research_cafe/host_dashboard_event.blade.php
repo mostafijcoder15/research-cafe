@@ -23,6 +23,9 @@
 /* ══════════════════════════════════════
    SESSION STATUS CARD
 ══════════════════════════════════════ */
+.status-card {
+	min-height: 20.7rem;
+}
 #statusOptions .status-option {
 	display: flex;
 	align-items: center;
@@ -149,7 +152,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 11px 0;
+	padding: 7px 0;
 	font-size: 13px;
 }
 .fee-card .fee-row .fee-lbl {
@@ -273,49 +276,6 @@
 /* ══════════════════════════════════════
    MEMBERS TABLE
 ══════════════════════════════════════ */
-.data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
-.data-table th { font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--text-muted); padding: 10px 14px; background: var(--surface-alt); white-space: nowrap; text-align: left; }
-.data-table th:first-child { border-radius: 8px 0 0 0; }
-.data-table th:last-child  { border-radius: 0 8px 0 0; }
-.data-table td { padding: 11px 14px; border-bottom: 1px solid var(--surface-alt); vertical-align: middle; color: var(--navy); }
-.data-table tbody tr:hover td { background: var(--surface-alt); }
-.data-table tbody tr:last-child td { border-bottom: none; }
-.table-responsive { overflow-x: auto; overflow-y: visible; }
-.member-name-cell { display: flex; align-items: center; gap: 10px; }
-.flag-emoji { font-size: 18px; line-height: 1; flex-shrink: 0; }
-.member-name { color: var(--navy); display: block; font-weight: 700; }
-.member-id { font-size: 11px; color: var(--text-muted); font-family: monospace; }
-.member-country { font-size: 13px; font-weight: 600; color: var(--navy); }
-.att-sel { border: none;
-    outline: none;
-    cursor: pointer;
-    padding: 3px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 400; }
-.att-sel.att-confirmed { background: rgba(42, 158, 138, 0.10);
-    color: #1e7a6a; }
-.att-sel.att-attended  { background-color: var(--primary-soft); color: var(--primary); }
-.att-sel.att-absent    { background: rgba(212, 71, 42, 0.09);
-    color: #d4472a; }
-.att-sel.att-pending   { background: rgba(217, 119, 6, .1);
-    color: #d97706; }
-.pay-status { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; border-radius: 20px; padding: 3px 10px; }
-.pay-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
-.pay-status.paid    { background: rgba(22,163,74,.1); color: #16a34a; }
-.pay-status.waived  { background: var(--primary-soft); color: var(--primary); }
-.pay-status.pending { background: rgba(217,119,6,.1); color: #d97706; }
-.user-type-pill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
-.user-type-pill.student       { background: var(--primary-soft); color: var(--primary); }
-.user-type-pill.phd-applicant { background: var(--warning-soft); color: var(--warning); }
-.user-type-pill.faculty       { background: var(--success-soft); color: var(--success); }
-.user-type-pill.phd-candidate { background: var(--accent-soft);  color: var(--accent); }
-/* .save-row-btn { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 6px; border: none; background: var(--primary-soft); color: var(--primary); cursor: pointer; font-family: var(--font); transition: all .15s; white-space: nowrap; }
-.save-row-btn:hover { background: var(--primary); color: #fff; } */
-.save-row-btn.saved { background: var(--success-soft); color: var(--success); }
-.td-date { font-size: 12px; color: var(--text-muted); }
-
-
 .table-card td .gen-badge.role-phd-applicant {
 	background: rgba(45, 43, 85, 0.09) !important;
 	color: #3a3870;
@@ -339,6 +299,26 @@
 .table-card td .gen-badge.role-student {
 	background: rgba(64, 112, 64, 0.10) !important;
 	color: #3a6e3a;
+}
+.table-card td .gen-badge.att-confirmed {
+	background: rgba(42, 158, 138, 0.10);
+	color: #1e7a6a;
+}
+.table-card td .gen-badge.att-attended {
+	background-color: var(--primary-soft);
+	color: var(--primary);
+}
+.table-card td .gen-badge.att-absent {
+	background: rgba(212, 71, 42, 0.09);
+	color: #d4472a;
+}
+.table-card td .gen-badge.att-pending {
+	background: rgba(217, 119, 6, .1);
+	color: #d97706;
+}
+.table-card td .save-row-btn.saved {
+	background: var(--success-soft);
+	color: var(--success);
 }
 </style>
 @endpush
@@ -404,39 +384,39 @@
                 <div class="row">
                     <div class="col-md-6">
                         <!-- Session Status -->
-                        <div class="rc-card">
+                        <div class="rc-card status-card">
                             <div class="sec-label">Update Session Status</div>
                             <div id="statusOptions">
                                 <div class="status-option selected-upcoming" data-val="upcoming" onclick="selectStatus(this)">
                                     <div class="status-radio"></div>
                                     <div class="status-dot status-dot-upcoming"></div>
                                     <div class="status-info">
-                                        <div class="bold-line-sm">Upcoming</div>
-                                        <div class="light-text mt-0">Scheduled, not yet started</div>
+                                        <span class="bold-line-sm">Upcoming</span>
+                                        <span class="light-text mt-0 ms-2">Scheduled, not yet started</span>
                                     </div>
                                 </div>
                                 <div class="status-option" data-val="ongoing" onclick="selectStatus(this)">
                                     <div class="status-radio"></div>
                                     <div class="status-dot status-dot-ongoing"></div>
                                     <div class="status-info">
-                                        <div class="bold-line-sm">Ongoing</div>
-                                        <div class="light-text mt-0">Session is currently in progress</div>
+                                        <span class="bold-line-sm">Ongoing</span>
+                                        <span class="light-text mt-0 ms-2">Session is currently in progress</span>
                                     </div>
                                 </div>
                                 <div class="status-option" data-val="completed" onclick="selectStatus(this)">
                                     <div class="status-radio"></div>
                                     <div class="status-dot status-dot-completed"></div>
                                     <div class="status-info">
-                                        <div class="bold-line-sm">Completed</div>
-                                        <div class="light-text mt-0">Session ended successfully</div>
+                                        <span class="bold-line-sm">Completed</span>
+                                        <span class="light-text mt-0 ms-2">Session ended successfully</span>
                                     </div>
                                 </div>
                                 <div class="status-option" data-val="cancelled" onclick="selectStatus(this)">
                                     <div class="status-radio"></div>
                                     <div class="status-dot status-dot-cancelled"></div>
                                     <div class="status-info">
-                                        <div class="bold-line-sm">Cancelled</div>
-                                        <div class="light-text mt-0">Session was cancelled</div>
+                                        <span class="bold-line-sm">Cancelled</span>
+                                        <span class="light-text mt-0 ms-2">Session was cancelled</span>
                                     </div>
                                 </div>
                             </div>
@@ -542,12 +522,23 @@
                                         <td class="text-center"><span class="gen-badge user-type role-student">Student</span></td>
                                         <td class="text-center"><span class="gen-badge green">Paid</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-confirmed" onchange="styleAttSel(this)" aria-label="Attendance status">
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
+                                            {{-- <select class="att-sel att-confirmed" onchange="styleAttSel(this)" aria-label="Attendance status">
                                                 <option value="confirmed" selected>Confirmed</option>
                                                 <option value="attended">Attended</option>
                                                 <option value="absent">Absent</option>
                                                 <option value="pending">Pending</option>
-                                            </select>
+                                            </select> --}}
                                         </td>
                                         <td class="text-center"><span class="light-text">22 Feb 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -568,12 +559,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-phd-applicant">PhD Applicant</span></td>
                                         <td class="text-center"><span class="gen-badge green">Paid</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-confirmed" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed" selected>Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent">Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">23 Feb 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -594,12 +590,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-student">Student</span></td>
                                         <td class="text-center"><span class="gen-badge orange">Pending</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-pending" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed">Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent">Absent</option>
-                                                <option value="pending" selected>Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-pending dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Pending <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">25 Feb 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -620,12 +621,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-phd-student">PhD Student</span></td>
                                         <td class="text-center"><span class="gen-badge green">Paid</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-confirmed" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed" selected>Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent">Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">26 Feb 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -646,12 +652,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-faculty">Academic Faculty</span></td>
                                         <td class="text-center"><span class="gen-badge dark-blue">Waived</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-confirmed" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed" selected>Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent">Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">28 Feb 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -672,12 +683,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-faculty">Academic Faculty</span></td>
                                         <td class="text-center"><span class="gen-badge green">Paid</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-confirmed" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed" selected>Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent">Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">01 Mar 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -698,12 +714,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-phd-applicant">PhD Applicant</span></td>
                                         <td class="text-center"><span class="gen-badge orange">Pending</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-pending" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed">Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent">Absent</option>
-                                                <option value="pending" selected>Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-pending dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Pending <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">02 Mar 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -724,12 +745,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-phd-student">PhD Student</span></td>
                                         <td class="text-center"><span class="gen-badge orange">Pending</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-absent" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed">Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent" selected>Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-absent dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Absent <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">03 Mar 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -750,12 +776,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-postdoc">Postdoctoral Researcher</span></td>
                                         <td class="text-center"><span class="gen-badge orange">Pending</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-absent" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed">Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent" selected>Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-absent dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Absent <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">03 Mar 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -776,12 +807,17 @@
                                         <td class="text-center"><span class="gen-badge user-type role-research">Research Professional</span></td>
                                         <td class="text-center"><span class="gen-badge orange">Pending</span></td>
                                         <td class="text-center">
-                                            <select class="att-sel att-absent" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed">Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent" selected>Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select>
+                                            <div class="dropdown badge-drop att-drop">
+                                                <div class="gen-badge att-sel att-absent dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Absent <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                                </ul>
+                                            </div>
                                         </td>
                                         <td class="text-center"><span class="light-text">03 Mar 2026</span></td>
                                         <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
@@ -810,11 +846,33 @@
 
 @push('js')
 <script>
-// ── ATTENDANCE SELECT STYLING ──
-function styleAttSel(sel) {
-    sel.className = 'att-sel';
-    const map = { confirmed:'att-confirmed', attended:'att-attended', absent:'att-absent', pending:'att-pending' };
-    if(map[sel.value]) sel.classList.add(map[sel.value]);
+// ── ATTENDANCE DROPDOWN ──
+const attMap = {
+    confirmed : { cls: 'att-confirmed', label: 'Confirmed' },
+    attended  : { cls: 'att-attended',  label: 'Attended'  },
+    absent    : { cls: 'att-absent',    label: 'Absent'    },
+    pending   : { cls: 'att-pending',   label: 'Pending'   },
+};
+
+function setAttStatus(item, val) {
+    const toggle = item.closest('.att-drop').querySelector('.att-sel');
+
+    // Remove all old status classes
+    toggle.classList.remove('att-confirmed', 'att-attended', 'att-absent', 'att-pending');
+
+    // Apply new class
+    toggle.classList.add(attMap[val].cls);
+
+    // Update label text (keep the icon element)
+    const icon = toggle.querySelector('.fi');
+    toggle.textContent = attMap[val].label + ' ';
+    toggle.appendChild(icon);
+
+    // Store value on the element so updateAttendedCount() can read it
+    toggle.dataset.val = val;
+
+    updateAttendedCount();
+    updateBannerStats();
 }
 
 // ── STATUS SELECTOR ──
@@ -844,39 +902,6 @@ function saveStatus() {
         showToast('🎉 Earnings will be processed within 3–5 business days.', 'gold');
         }
     }, 900);
-}
-
-// ── ROW SAVE ──
-function saveRow(btn) {
-    btn.textContent = '…';
-    btn.disabled = true;
-    setTimeout(() => {
-        btn.textContent = 'Saved ✓';
-        btn.disabled = false;
-        btn.classList.add('saved');
-        document.getElementById('lastSaved').textContent = new Date().toLocaleTimeString();
-        updateAttendedCount();
-        updateBannerStats();
-        setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 3000);
-    }, 500);
-}
-
-// ── BULK SAVE ──
-function saveAllAttendance() {
-    const rows = document.querySelectorAll('#membersBody tr');
-    let count = 0;
-    rows.forEach(tr => {
-        if(tr.style.display !== 'none') count++;
-    });
-    showToast(`Attendance saved for ${count} member${count !== 1 ? 's' : ''}.`, 'success');
-    document.getElementById('lastSaved').textContent = new Date().toLocaleTimeString();
-    updateAttendedCount();
-    updateBannerStats();
-    document.querySelectorAll('.save-row-btn').forEach(b => {
-        b.textContent = 'Saved ✓';
-        b.classList.add('saved');
-        setTimeout(() => { b.textContent = 'Save'; b.classList.remove('saved'); }, 2500);
-    });
 }
 
 // ── FILTER ──
@@ -912,33 +937,60 @@ function filterByPayment(val) {
     document.getElementById('visibleCount').textContent = vis;
 }
 
-// ── COUNTS ──
+// ── BULK SAVE ──
+function saveAllAttendance() {
+    const rows = document.querySelectorAll('#membersBody tr');
+    let count = 0;
+    rows.forEach(tr => {
+        if (tr.style.display !== 'none') count++;
+    });
+
+    document.querySelectorAll('.save-row-btn').forEach(b => {
+        b.textContent = 'Saved ✓';
+        b.classList.add('saved');
+        setTimeout(() => { b.textContent = 'Save'; b.classList.remove('saved'); }, 2500);
+    });
+
+    showToast(`Attendance saved for ${count} member${count !== 1 ? 's' : ''}.`, 'success');
+    updateAttendedCount();
+    updateBannerStats();
+}
+
+// ── ROW SAVE ──
+function saveRow(btn) {
+    btn.textContent = '…';
+    btn.disabled = true;
+    setTimeout(() => {
+        btn.textContent = 'Saved ✓';
+        btn.disabled = false;
+        btn.classList.add('saved');
+        updateAttendedCount();
+        updateBannerStats();
+        setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 3000);
+    }, 500);
+}
+
+// ── COUNTS (fixed to use data-val instead of select.value) ──
 function updateAttendedCount() {
     let att = 0;
     document.querySelectorAll('#membersBody tr').forEach(tr => {
-        const sel = tr.querySelector('.att-sel');
-        if(sel && sel.value === 'attended') att++;
+        const toggle = tr.querySelector('.att-sel');
+        if (toggle && toggle.dataset.val === 'attended') att++;
     });
     document.getElementById('attendedCount').textContent = att + ' attended';
 }
 
 function updateBannerStats() {
     const rows = document.querySelectorAll('#membersBody tr');
-    let confirmed = 0, paid = 0;
+    let paid = 0;
     rows.forEach(tr => {
-        const sel = tr.querySelector('.att-sel');
-        if(sel && (sel.value === 'confirmed' || sel.value === 'attended')) confirmed++;
-        if(tr.dataset.payment === 'paid') paid++;
+        if (tr.dataset.payment === 'paid') paid++;
     });
-    document.getElementById('banner-confirmed').textContent = confirmed;
-    document.getElementById('banner-paid').textContent = paid;
     const earnings = paid * 50 * 0.7;
-    document.getElementById('banner-earnings').textContent = '£' + earnings;
     document.getElementById('fee-paid-count').textContent = paid + ' member' + (paid !== 1 ? 's' : '');
     document.getElementById('fee-gross').textContent = '£' + (paid * 50);
     document.getElementById('fee-commission').textContent = '− £' + Math.round(paid * 50 * 0.3);
     document.getElementById('fee-total').textContent = '£' + earnings;
-    document.getElementById('banner-earnings').textContent = '£' + earnings;
 }
 
 // ── TOAST ──
