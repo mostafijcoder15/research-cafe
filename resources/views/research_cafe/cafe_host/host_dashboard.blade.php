@@ -1578,18 +1578,22 @@
         </div>
         <div class="create-options">
             <div class="create-card course-card">
-                <div class="create-icon">
-                    <i class="fi fi-rr-book-alt"></i>
-                </div>
-                <div class="create-label">Course</div>
-                <div class="create-desc">Multi-module</div>
+                <a href="{{ route('cafe-host-course-create')}}">
+                    <div class="create-icon">
+                        <i class="fi fi-rr-book-alt"></i>
+                    </div>
+                    <div class="create-label">Course</div>
+                    <div class="create-desc">Multi-module</div>
+                </a> 
             </div>
             <div class="create-card workshop-card">
-                <div class="create-icon">
-                    <i class="fi fi-rr-tools"></i>
-                </div>
-                <div class="create-label">Workshop</div>
-                <div class="create-desc">Hands-on session</div>
+                <a href="{{ route('cafe-host-workshop-create')}}">
+                    <div class="create-icon">
+                        <i class="fi fi-rr-tools"></i>
+                    </div>
+                    <div class="create-label">Workshop</div>
+                    <div class="create-desc">Hands-on session</div> 
+                </a> 
             </div>
         </div>
     </div>

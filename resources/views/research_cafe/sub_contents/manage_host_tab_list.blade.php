@@ -27,10 +27,19 @@
 
             $duration = $startDateTime->diff($endDateTime);
 
-            $isEnded = $now->greaterThan($endDateTime); 
+            $isEnded = $now->greaterThan($endDateTime);  
+            
+            $regDate = \Carbon\Carbon::parse($event->registration_deadline, $tz)->endOfDay();
+
+            $daysLeft = now($tz)->startOfDay()->diffInDays($regDate, false);
+
+            $daysLeft = $daysLeft < 0 ? 0 : $daysLeft;
 
             $month = $startDateTime->format('M');      // May
             $day = $startDateTime->format('d');        // 17
+
+            $totalReg = $event->event_reg_members_count ?? 0;
+            $maxCapacity = (int) ($event->capacity ?? 0);
             
         @endphp
         <div class="item-col">
@@ -85,7 +94,12 @@
                                 <span class="item">
                                     <i class="{{ $format['icon'] }}"></i>
                                     {{ $format['label'] }}
-                                    <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">Research Hub, Gulshan-1, Dhaka</a>
+                                    <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">
+                                        {{-- Research Hub, Gulshan-1, Dhaka --}}
+                                        {{ $event->venue_name ? ' - ' . $event->venue_name : '' }}
+                                        {{ $event->venue_address ? ', ' . $event->venue_address  : '' }}
+                                        {{ $event->venue_city ? ', ' . $event->venue_city  : '' }} 
+                                    </a>
                                 </span>
                             </div>
                         </div>
@@ -94,15 +108,36 @@
                 <div class="item-card-footer">
                     <div class="list-right">
                         <div class="item-stats-row">
-                            <div class="item-stat"><span class="item-stat-val">8</span><span class="item-stat-lbl">Registered</span></div>
-                            <div class="item-stat"><span class="item-stat-val">5</span><span class="item-stat-lbl">Capacity</span></div>
-                            <div class="item-stat"><span class="item-stat-val">6</span><span class="item-stat-lbl">Days Left</span></div>
+                            <div class="item-stat"><span class="item-stat-val">{{ $totalReg }}</span><span class="item-stat-lbl">Registered</span></div>
+                            <div class="item-stat"><span class="item-stat-val">{{ $maxCapacity }}</span><span class="item-stat-lbl">Capacity</span></div> 
+                            <div class="item-stat">
+                                @if($daysLeft > 1)
+                                    <span class="item-stat-val">{{ $daysLeft }}</span>
+                                    <span class="item-stat-lbl">Days Left</span>
+
+                                @elseif($daysLeft === 1)
+                                    <span class="item-stat-val">1</span>
+                                    <span class="item-stat-lbl">Last Day</span>  
+                                @else
+                                    <span class="item-stat-val">0</span>
+                                    <span class="item-stat-lbl">Closed</span>
+                                @endif
+                            </div>
                             <div class="item-stat"><span class="item-stat-val">£175</span><span class="item-stat-lbl">Earnings</span></div>
                         </div>
                         <span class="status-badge upcoming">Upcoming</span>
-                        <div class="card-actions">
-                            <button class="btn-rc-light-sm">Edit</button>
-                            <button class="btn-rc-light-sm">Delete</button>
+                        <div class="card-actions"> 
+                                @if($event->create_type === 'workshop')
+                                    <button class="btn-rc-light-sm">
+                                        <a href="{{ route('cafe-host-workshop-edit', ['id' => $event->id]) }}" class="btn-link">Edit</a>
+                                    </button>
+                                @endif
+                                @if($event->create_type === 'course')
+                                    <button class="btn-rc-light-sm">
+                                        <a href="{{ route('cafe-host-course-edit', ['id' => $event->id]) }}" class="btn-link">Edit</a>
+                                    </button>
+                                @endif  
+                            <button class="btn-rc-light-sm delete_event" data-id="{{$event->id}}">Delete</button>
                             <button class="btn-rc-light-sm">Manage →</button>
                         </div>
                     </div>
@@ -117,3 +152,36 @@
         <span id="noResultsMsg">Try adjusting your filters or search term.</span>
     </div>
 @endif
+
+<script>
+    $(function(){
+        
+        $('.delete_event').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('ajax-post', ['name'=>'delete_host_course_workshop']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+    });
+</script>
