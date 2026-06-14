@@ -119,257 +119,255 @@ class AjaxController extends Controller
 
 
         }elseif($name=="store_content"){ 
-                    $rules = [
-                        'title'       => 'required|string|max:255',
-                        'summary'     => 'required|string',
-                        'event_by'    => 'required|string|max:255',
-                        'banner'      => 'nullable|image|dimensions:width=1200,height=360',
-                        'description' => 'required|string',
-                        'session_format' => 'required|in:online,in_person',
-                        'admission_type' => 'required|in:free,paid',
-                        'host_type' => 'required|in:member,company',
-                    ];
+            $rules = [
+                'title'       => 'required|string|max:255',
+                'summary'     => 'required|string',
+                'event_by'    => 'required|string|max:255',
+                'banner'      => 'nullable|image|dimensions:width=1200,height=360',
+                'description' => 'required|string',
+                'session_format' => 'required|in:online,in_person',
+                'admission_type' => 'required|in:free,paid',
+                'host_type' => 'required|in:member,company',
+            ];
 
-                    if ($req->session_format == 'online') {
+            if ($req->session_format == 'online') {
 
-                        $rules['start_date_online'] = 'required|date';
-                        $rules['start_time_online'] = 'required';
-                        $rules['end_date_online']   = 'required|date|after_or_equal:start_date_online';
-                        $rules['end_time_online']   = 'required';
+                $rules['start_date_online'] = 'required|date';
+                $rules['start_time_online'] = 'required';
+                $rules['end_date_online']   = 'required|date|after_or_equal:start_date_online';
+                $rules['end_time_online']   = 'required';
 
-                        $rules['venue_session_link'] = 'required|url';
+                $rules['venue_session_link'] = 'required|url';
 
-                    } else {
+            } else {
 
-                        $rules['start_date_ip'] = 'required|date';
-                        $rules['start_time_ip'] = 'required';
-                        $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
-                        $rules['end_time_ip']   = 'required';
+                $rules['start_date_ip'] = 'required|date';
+                $rules['start_time_ip'] = 'required';
+                $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
+                $rules['end_time_ip']   = 'required';
 
-                        $rules['venue_name']    = 'required';
-                        $rules['venue_address'] = 'required';
-                        $rules['venue_city']    = 'required';
-                        $rules['venue_post_code']= 'required';
-                        $rules['venue_country'] = 'required';
-                    }
+                $rules['venue_name']    = 'required';
+                $rules['venue_address'] = 'required';
+                $rules['venue_city']    = 'required';
+                $rules['venue_post_code']= 'required';
+                $rules['venue_country'] = 'required';
+            }
 
-                    if($req->admission_type == 'paid'){
-                        $rules['admission_amount'] = 'required|numeric';
-                        $rules['admission_currency'] = 'required';
-                    }
+            if($req->admission_type == 'paid'){
+                $rules['admission_amount'] = 'required|numeric';
+                $rules['admission_currency'] = 'required';
+            }
 
-                    $validator = \Validator::make($req->all(), $rules,[
+            $validator = \Validator::make($req->all(), $rules,[
 
-                        'title.required' => 'Event title is required.',
-                        'title.max'      => 'Event title must not exceed 255 characters.',
-                        'summary.required' => 'Event summary is required.',
-                        // Banner
-                        'banner.image' => 'Banner must be an image file.',
-                        'banner.dimensions' => 'Banner size must be 1200x360 pixels.',
+                'title.required' => 'Event title is required.',
+                'title.max'      => 'Event title must not exceed 255 characters.',
+                'summary.required' => 'Event summary is required.',
+                // Banner
+                'banner.image' => 'Banner must be an image file.',
+                'banner.dimensions' => 'Banner size must be 1200x360 pixels.',
 
-                        'description.required' => 'Event description is required.',
+                'description.required' => 'Event description is required.',
 
-                        'session_format.required' => 'Please select a session format.',
-                        'session_format.in'       => 'Invalid session format selected.',
+                'session_format.required' => 'Please select a session format.',
+                'session_format.in'       => 'Invalid session format selected.',
 
-                        // ONLINE
-                        'start_date_online.required' => 'Start date is required.',
-                        'start_time_online.required' => 'Start time is required.',
-                        'end_date_online.required'   => 'End date is required.',
-                        'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+                // ONLINE
+                'start_date_online.required' => 'Start date is required.',
+                'start_time_online.required' => 'Start time is required.',
+                'end_date_online.required'   => 'End date is required.',
+                'end_date_online.after_or_equal' => 'End date cannot be before start date.',
 
-                        // IN PERSON
-                        'start_date_ip.required' => 'Start date is required.',
-                        'start_time_ip.required' => 'Start time is required.',
-                        'end_date_ip.required'   => 'End date is required.',
-                        'end_date_ip.after_or_equal' => 'End date cannot be before start date.',
+                // IN PERSON
+                'start_date_ip.required' => 'Start date is required.',
+                'start_time_ip.required' => 'Start time is required.',
+                'end_date_ip.required'   => 'End date is required.',
+                'end_date_ip.after_or_equal' => 'End date cannot be before start date.',
 
-                        // Venue
-                        'venue_session_link.required' => 'Session link is required for online event.',
-                        'venue_session_link.url'      => 'Please enter a valid URL.',
+                // Venue
+                'venue_session_link.required' => 'Session link is required for online event.',
+                'venue_session_link.url'      => 'Please enter a valid URL.',
 
-                        'venue_name.required'    => 'Venue name is required.',
-                        'venue_address.required' => 'Venue address is required.',
-                        'venue_city.required'    => 'City is required.',
-                        'venue_post_code.required'=> 'Post code is required.',
-                        'venue_country.required' => 'Country is required.',
+                'venue_name.required'    => 'Venue name is required.',
+                'venue_address.required' => 'Venue address is required.',
+                'venue_city.required'    => 'City is required.',
+                'venue_post_code.required'=> 'Post code is required.',
+                'venue_country.required' => 'Country is required.',
 
-                        'admission_type.required' => 'Admission type is required.',
-                        'admission_amount.required' => 'Ticket price field is required.',
-                        'admission_currency.required' => 'Currency field is required.',
+                'admission_type.required' => 'Admission type is required.',
+                'admission_amount.required' => 'Ticket price field is required.',
+                'admission_currency.required' => 'Currency field is required.',
 
-                        'host_type.required' => 'Host type field is required.',
+                'host_type.required' => 'Host type field is required.',
 
-                    ]);
+            ]);
 
-                    if($validator->fails()){
-                        $errors=$validator->errors()->all();
-                        return response(['msg'=>$errors[0]], 422);
-                    }
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+            }  
 
-                
+            $user = Auth::guard('admin')->user();
 
-                $user = Auth::guard('admin')->user();
+            if ($req->session_format == 'online') {
 
-                if ($req->session_format == 'online') {
+                $start_datetime = ($req->start_date_online && $req->start_time_online)
+                    ? Carbon::parse($req->start_date_online . ' ' . $req->start_time_online)
+                        ->format('Y-m-d H:i:s')
+                    : null;
 
-                    $start_datetime = ($req->start_date_online && $req->start_time_online)
-                        ? Carbon::parse($req->start_date_online . ' ' . $req->start_time_online)
-                            ->format('Y-m-d H:i:s')
-                        : null;
+                $end_datetime = ($req->end_date_online && $req->end_time_online)
+                    ? Carbon::parse($req->end_date_online . ' ' . $req->end_time_online)
+                        ->format('Y-m-d H:i:s')
+                    : null;
 
-                    $end_datetime = ($req->end_date_online && $req->end_time_online)
-                        ? Carbon::parse($req->end_date_online . ' ' . $req->end_time_online)
-                            ->format('Y-m-d H:i:s')
-                        : null;
+                $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
+                            ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
+                                ->format('Y-m-d H:i:s')
+                            : null;
 
-                    $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
-                                ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
-                                    ->format('Y-m-d H:i:s')
-                                : null;
+                $time_zone = $req->time_zone_online;
 
-                    $time_zone = $req->time_zone_online;
+            } else {
 
-                } else {
+                $start_datetime = ($req->start_date_ip && $req->start_time_ip)
+                    ? Carbon::parse($req->start_date_ip . ' ' . $req->start_time_ip)
+                        ->format('Y-m-d H:i:s')
+                    : null;
 
-                    $start_datetime = ($req->start_date_ip && $req->start_time_ip)
-                        ? Carbon::parse($req->start_date_ip . ' ' . $req->start_time_ip)
-                            ->format('Y-m-d H:i:s')
-                        : null;
+                $end_datetime = ($req->end_date_ip && $req->end_time_ip)
+                    ? Carbon::parse($req->end_date_ip . ' ' . $req->end_time_ip)
+                        ->format('Y-m-d H:i:s')
+                    : null;
 
-                    $end_datetime = ($req->end_date_ip && $req->end_time_ip)
-                        ? Carbon::parse($req->end_date_ip . ' ' . $req->end_time_ip)
-                            ->format('Y-m-d H:i:s')
-                        : null;
+                $reg_datetime = ($req->registration_deadline_ip && $req->registration_deadline_time_ip)
+                            ? Carbon::parse($req->registration_deadline_ip . ' ' . $req->registration_deadline_time_ip)
+                                ->format('Y-m-d H:i:s')
+                            : null;
 
-                    $reg_datetime = ($req->registration_deadline_ip && $req->registration_deadline_time_ip)
-                                ? Carbon::parse($req->registration_deadline_ip . ' ' . $req->registration_deadline_time_ip)
-                                    ->format('Y-m-d H:i:s')
-                                : null;
+                $time_zone = $req->time_zone_ip;
+            }
 
-                    $time_zone = $req->time_zone_ip;
-                }
+            if($req->featured_status == 'on'){
+                $featured_status = 1;
+            }
 
-                if($req->featured_status == 'on'){
-                    $featured_status = 1;
-                }
+            $createType = $req->create_type;
 
-                $createType = $req->create_type;
+            $year = Carbon::now()->format('Y');
 
-                $year = Carbon::now()->format('Y');
+            $yearPrefix = now()->format('y');
 
-                $yearPrefix = now()->format('y');
-
-                // Current Month => 03
-                $monthPrefix = now()->format('m');
+            // Current Month => 03
+            $monthPrefix = now()->format('m');
 
 
-                $lastSerial = DB::table('events')
-                    ->where('create_type', $createType)
-                    ->whereYear('created_at', $year)
-                    ->max('content_serial');
+            $lastSerial = DB::table('events')
+                ->where('create_type', $createType)
+                ->whereYear('created_at', $year)
+                ->max('content_serial');
 
-                $next = $lastSerial ? $lastSerial + 1 : 1;
+            $next = $lastSerial ? $lastSerial + 1 : 1;
 
-                $formattedSequence = str_pad($next, 3, '0', STR_PAD_LEFT);
+            $formattedSequence = str_pad($next, 3, '0', STR_PAD_LEFT);
 
-                $prefix = strtoupper(substr($createType, 0, 3));
+            $prefix = strtoupper(substr($createType, 0, 3));
 
-                $generateCode = [
-                    'code' => "{$prefix}-{$yearPrefix}{$monthPrefix}-{$formattedSequence}",
-                    'serial' => $next
-                ];
+            $generateCode = [
+                'code' => "{$prefix}-{$yearPrefix}{$monthPrefix}-{$formattedSequence}",
+                'serial' => $next
+            ];
 
-                $event = Event::create([
-                    'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
-                    'generate_code'=> $generateCode['code'],
-                    'content_serial'=> $generateCode['serial'],
-                    'action_type'  => $req->action_type,
-                    'event_by'     => $req->event_by ?? 'Research Café',
-                    'title'        => $req->title,
-                    'summary'      => $req->summary,
-                    'description'  => $req->description,
-                    'session_format' => $req->session_format,
-                    'venue_session_link'=> $req->venue_session_link,
-                    'venue_name'    => $req->venue_name,
-                    'venue_address' => $req->venue_address,
-                    'venue_city'    => $req->venue_city,
-                    'venue_post_code'=> $req->venue_post_code,
-                    'venue_country' => $req->venue_country,
-                    'start_date'    => $start_datetime,
-                    //'start_time' => $start_time,
-                    'end_date'      => $end_datetime,
-                    //'end_time'   => $end_time,
-                    'registration_deadline' => $reg_datetime,
-                    //'registration_deadline_time' => $registration_deadline_time,
-                    'time_zone' => $time_zone,
-                    'level' => $req->level,
-                    'capacity' => $req->capacity,
-                    'max_reservation' => $req->max_reservation,
-                    'admission_type' => $req->admission_type,
-                    'admission_currency' => $req->admission_currency,
-                    'admission_amount' => $req->admission_amount,
-                    'certificate_completion' => $req->certificate_completion,
-                    'certificate_participation' => $req->certificate_participation,
-                    'host_type'       => $req->host_type,
-                    'host_member_id'  => $req->host_member_id,
-                    'host_company_id' => $req->host_company_id,
-                    'event_category' => $req->event_category,
-                    'featured_status' => $featured_status ?? 0,
-                    'audience_country' => $req->audience_country,
-                    'created_by'=> $user->id,
+            $event = Event::create([
+                'create_type'  => $req->create_type, // 1= Event; 2 = Workshop; 3 = Course
+                'generate_code'=> $generateCode['code'],
+                'content_serial'=> $generateCode['serial'],
+                'action_type'  => $req->action_type,
+                'event_by'     => $req->event_by ?? 'Research Café',
+                'title'        => $req->title,
+                'summary'      => $req->summary,
+                'description'  => $req->description,
+                'session_format' => $req->session_format,
+                'venue_session_link'=> $req->venue_session_link,
+                'venue_name'    => $req->venue_name,
+                'venue_address' => $req->venue_address,
+                'venue_city'    => $req->venue_city,
+                'venue_post_code'=> $req->venue_post_code,
+                'venue_country' => $req->venue_country,
+                'start_date'    => $start_datetime,
+                //'start_time' => $start_time,
+                'end_date'      => $end_datetime,
+                //'end_time'   => $end_time,
+                'registration_deadline' => $reg_datetime,
+                //'registration_deadline_time' => $registration_deadline_time,
+                'time_zone' => $time_zone,
+                'level' => $req->level,
+                'capacity' => $req->capacity,
+                'max_reservation' => $req->max_reservation,
+                'admission_type' => $req->admission_type,
+                'admission_currency' => $req->admission_currency,
+                'admission_amount' => $req->admission_amount,
+                'certificate_completion' => $req->certificate_completion,
+                'certificate_participation' => $req->certificate_participation,
+                'host_type'       => $req->host_type,
+                'host_member_id'  => $req->host_member_id,
+                'host_company_id' => $req->host_company_id,
+                'event_category' => $req->event_category,
+                'featured_status' => $featured_status ?? 0,
+                'audience_country' => $req->audience_country,
+                'created_by'=> $user->id,
+            ]);
+
+            if($req->banner instanceof \Illuminate\Http\UploadedFile){
+
+                $media = upload_aws_media($req->banner,[
+                    'model' =>get_class($event),
+                    'model_id'=>$event->id,
+                    'document_type'=>'event_banner'
                 ]);
 
-                if($req->banner instanceof \Illuminate\Http\UploadedFile){
+                $event_data = Event::find($event->id);
+                $event_data->banner = $media->id;
+                $event_data->update();
+            }
 
-                    $media = upload_aws_media($req->banner,[
-                        'model' =>get_class($event),
-                        'model_id'=>$event->id,
-                        'document_type'=>'event_banner'
+            $eventId = $event->id;
+
+            if ($req->filled('audience') && is_array($req->audience)) {
+                foreach ($req->audience as $aud) {
+                    if (empty(trim($aud))) continue;
+                    EventAudience::create([
+                        'event_id' => $eventId,
+                        'audience' => $aud,
                     ]);
-
-                    $event_data = Event::find($event->id);
-                    $event_data->banner = $media->id;
-                    $event_data->update();
                 }
+            }
 
-                $eventId = $event->id;
-
-                if ($req->filled('audience') && is_array($req->audience)) {
-                    foreach ($req->audience as $aud) {
-                        if (empty(trim($aud))) continue;
-                        EventAudience::create([
-                            'event_id' => $eventId,
-                            'audience' => $aud,
-                        ]);
-                    }
+            if ($req->filled('languages') && is_array($req->languages)) {
+                foreach ($req->languages as $lang) {
+                    if (empty(trim($lang))) continue;
+                    EventLanguage::create([
+                        'event_id' => $eventId,
+                        'language' => $lang,
+                    ]);
                 }
+            }
 
-                if ($req->filled('languages') && is_array($req->languages)) {
-                    foreach ($req->languages as $lang) {
-                        if (empty(trim($lang))) continue;
-                        EventLanguage::create([
-                            'event_id' => $eventId,
-                            'language' => $lang,
-                        ]);
-                    }
+            if ($req->filled('tags') && is_array($req->tags)) {
+                foreach ($req->tags as $tag) {
+                    if (empty(trim($tag))) continue;
+                    EventTag::create([
+                        'event_id' => $eventId,
+                        'tag' => $tag,
+                    ]);
                 }
+            } 
+                
 
-                if ($req->filled('tags') && is_array($req->tags)) {
-                    foreach ($req->tags as $tag) {
-                        if (empty(trim($tag))) continue;
-                        EventTag::create([
-                            'event_id' => $eventId,
-                            'tag' => $tag,
-                        ]);
-                    }
-                } 
-                 
-
-                return response([
-                    'msg'=>'Saved as draft successfully.',
-                    'content_id' => $eventId
-                ]); 
+            return response([
+                'msg'=>'Saved as draft successfully.',
+                'content_id' => $eventId
+            ]); 
  
         }elseif($name=="update_content"){
 

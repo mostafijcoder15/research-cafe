@@ -2000,7 +2000,8 @@
                                         }
 
                                         // Disable registration if full OR deadline passed
-                                        $isClosed = $isFull || $registrationClosed;
+                                        // $isClosed = $isFull || $registrationClosed;
+                                        $isClosed = $registrationClosed;
 
 
                                     @endphp
@@ -3173,7 +3174,8 @@
                                                 }
 
                                                 // Disable registration if full OR deadline passed
-                                                $isClosed = (!$isFree && !empty($amount)) || $registrationClosed;
+                                                // $isClosed = (!$isFree && !empty($amount)) || $registrationClosed;
+                                                $isClosed = $registrationClosed;
                                             @endphp
 
                                             <div class="d-flex mb-2">
