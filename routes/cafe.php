@@ -104,12 +104,28 @@ Route::middleware(['cafe.auth'])->group(function () {
                 ->name('cafe-host-dashboard');
         
         Route::get('host-dashboard-v2',
-        [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboardV2'])
+                [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboardV2'])
         ->name('cafe-host-dashboard-v2');
 
         Route::get('host-dashboard-event',
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboardEvent'])
-                ->name('cafe-host-dashboard-event');
+        ->name('cafe-host-dashboard-event');
+
+        Route::get('host/course/create',
+                [App\Http\Controllers\ResearchCafeController::class,'hostCourseCreate'])
+        ->name('cafe-host-course-create');
+
+        Route::get('host/course/edit/{id}',
+                [App\Http\Controllers\ResearchCafeController::class,'hostCourseEdit'])
+        ->name('cafe-host-course-edit');
+
+        Route::get('host/workshop/create',
+                [App\Http\Controllers\ResearchCafeController::class,'hostWorkshopCreate'])
+        ->name('cafe-host-workshop-create');
+
+        Route::get('host/workshop/edit/{id}',
+                [App\Http\Controllers\ResearchCafeController::class,'hostWorkshopEdit'])
+        ->name('cafe-host-workshop-edit');
 
         Route::get('my-booking',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyBooking'])

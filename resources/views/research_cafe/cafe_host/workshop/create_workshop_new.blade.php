@@ -1,0 +1,2630 @@
+@extends('research_cafe.layouts.master')
+@push('title') Workshop Create @endpush
+@push('css')
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
+{{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+
+<style>
+    /* ═══════════════════════════════════════
+    HERO BANNER
+    ═══════════════════════════════════════ */
+    .hero-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 14px;
+        padding-bottom: 4px;
+    }
+    .hero-panel .hero-abstract {
+        position: relative;
+        width: 340px;
+        height: 220px;
+        flex-shrink: 0;
+    }
+    .hero-panel .hero-abstract svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+    /* Floating info cards */
+    .hero-panel .hab-card {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(91, 91, 214, 0.18);
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(91, 91, 214, 0.10);
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        animation: floatCard 4s ease-in-out infinite;
+    }
+    .hero-panel .hab-card:nth-child(2) {
+        animation-delay: -1.3s;
+    }
+    .hero-panel .hab-card:nth-child(3) {
+        animation-delay: -2.6s;
+    }
+    @keyframes floatCard {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+    .hero-panel .hab-card-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .hero-panel .hab-icon-indigo {
+        background: var(--success-soft);
+        color: var(--success);
+    }
+    .hero-panel .hab-icon-crimson {
+        background: var(--accent-soft);
+        color: var(--accent);
+    }
+    .hero-panel .hab-icon-green {
+        background: var(--success-soft);
+        color: var(--success);
+    }
+    .hero-panel .hab-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+    .hero-panel .hab-card-label {
+        font-size: 9px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+    }
+    .hero-panel .hab-card-val {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--navy);
+    }
+    .hero-panel .hero-rule {
+        height: 3px;
+        background: linear-gradient(to right, transparent 0%, rgba(91, 91, 214, 0.25) 25%, rgba(139, 92, 246, 0.2) 50%, rgba(192, 57, 43, 0.18) 75%, transparent 100%);
+    }
+
+    /* ═══════════════════════════════════════
+    PAGE SYSTEM
+    ═══════════════════════════════════════ */
+    .page {
+        display: none;
+        padding-bottom: 40px;
+    }
+    .page.active {
+        display: block;
+        animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ═══════════════════════════════════════
+    FORM TOPBAR & STEP TRAIL
+    ═══════════════════════════════════════ */
+    .form-topbar {
+        background: linear-gradient(135deg, #fdf5ff 0%, #fce8f3 100%);
+        border-radius: var(--radius);
+        padding: 18px 24px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid rgba(139, 67, 195, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .form-topbar .form-topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .form-topbar .form-topbar-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        background: var(--success-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--success);
+        flex-shrink: 0;
+    }
+    .form-topbar .form-topbar-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--navy);
+        letter-spacing: -0.2px;
+        line-height: 1.2;
+    }
+    .form-topbar .form-topbar-sub {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    .form-topbar .step-trail {
+        display: flex;
+        align-items: center;
+        gap: 0;
+    }
+    .form-topbar .step-node {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+    }
+    .form-topbar .step-node+.step-node::before {
+        content: '';
+        width: 32px;
+        height: 2px;
+        background: var(--border);
+        margin-right: 8px;
+        flex-shrink: 0;
+        border-radius: 2px;
+    }
+    .form-topbar .step-node.done+.step-node::before {
+        background: linear-gradient(90deg, var(--success-soft), var(--border));
+    }
+    .form-topbar .step-bubble {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        flex-shrink: 0;
+        border: 2px solid var(--border);
+        background: var(--surface);
+        color: var(--text-muted);
+        transition: all 0.2s;
+    }
+    .form-topbar .step-node.done .step-bubble {
+        background: var(--success-soft);
+        border-color: var(--success-soft);
+        color: var(--success);
+    }
+    .form-topbar .step-node.active .step-bubble {
+        background: var(--success);
+        border-color: var(--success);
+        color: #fff;
+        box-shadow: 0 2px 10px rgba(91, 91, 214, 0.3);
+    }
+    .form-topbar .step-node-label {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+    .form-topbar .step-node-name {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+    .form-topbar .step-node-status {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        opacity: 0.85;
+    }
+    .form-topbar .step-node.active .step-node-name {
+        color: var(--success);
+    }
+    .form-topbar .step-node.active .step-node-status {
+        color: var(--success);
+        opacity: 0.8;
+    }
+    .form-topbar .step-node.done .step-node-name {
+        color: var(--success);
+    }
+    .form-topbar .step-node.done .step-node-status {
+        color: var(--success);
+        opacity: 1;
+    }
+
+    /* ═══════════════════════════════════════
+    FORM FIELDS
+    ═══════════════════════════════════════ */
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+        line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+    RICH TEXT EDITOR
+    ═══════════════════════════════════════ */
+    /* Fonts */
+    .ql-font-sans { font-family: sans-serif; }
+    .ql-font-serif { font-family: serif; }
+    .ql-font-monospace { font-family: monospace; }
+    .ql-font-arial { font-family: Arial, sans-serif; }
+    .ql-font-roboto { font-family: 'Roboto', sans-serif; }
+    .ql-font-times { font-family: 'Times New Roman', serif; }
+    .ql-font-courier { font-family: 'Courier New', monospace; }
+    .ql-font-georgia { font-family: Georgia, serif; }
+    .ql-font-verdana { font-family: Verdana, sans-serif; }
+    .ql-font-tahoma { font-family: Tahoma, sans-serif; }
+
+    /* FONT LABELS */
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="sans-serif"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="sans-serif"]::before {
+        content: "sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="serif"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="serif"]::before {
+        content: "serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="monospace"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="monospace"]::before {
+        content: "monospace";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before {
+        content: "Arial, sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="roboto"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="roboto"]::before {
+        content: "'Roboto', sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times"]::before {
+        content: "'Times New Roman', serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="courier"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="courier"]::before {
+        content: "'Courier New', monospace";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="georgia"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="georgia"]::before {
+        content: "Georgia, serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="verdana"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="verdana"]::before {
+        content: "Verdana, sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="tahoma"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="tahoma"]::before {
+        content: "Tahoma, sans-serif";
+    }
+
+    /* SIZE LABELS */
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="10px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="10px"]::before {
+        content: "10";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before {
+        content: "12";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before {
+        content: "14";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="16px"]::before {
+        content: "16";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before {
+        content: "18";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before {
+        content: "24";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="32px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="32px"]::before {
+        content: "32";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="48px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="48px"]::before {
+        content: "48";
+    }
+
+    /* Bold fix */
+    .ql-editor strong,
+    .ql-editor b {
+        font-weight: 700 !important;
+    }
+
+    /* ═══════════════════════════════════════
+    RADIO CARDS
+    ═══════════════════════════════════════ */
+    .radio-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+    }
+    .radio-group .radio-card {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border);
+        background: var(--surface-alt);
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        transition: all 0.15s;
+    }
+    .radio-group .radio-card input {
+        display: none;
+    }
+    .radio-group .radio-card:has(input:checked) {
+        border-color: var(--success);
+        background: var(--success-soft);
+        color: var(--success);
+        box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
+    }
+    .radio-group .radio-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        background: #fff;
+        transition: all 0.15s;
+    }
+    .radio-group .radio-card:has(input:checked) .radio-dot {
+        border-color: var(--success);
+        background: var(--success);
+    }
+
+    /* ═══════════════════════════════════════
+    CHECKBOXES
+    ═══════════════════════════════════════ */
+    .check-group {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 4px;
+    }
+    .check-group .check-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+    }
+    .check-group .check-item input {
+        display: none;
+    }
+    .check-group .check-box {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 2px solid var(--border);
+        background: var(--surface-alt);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+    }
+    .check-group .check-item input:checked~.check-box {
+        background: var(--success);
+        border-color: var(--success);
+    }
+    .check-group .check-item input:checked~.check-box::after {
+        content: '';
+        width: 5px;
+        height: 9px;
+        border: 2px solid #fff;
+        border-top: none;
+        border-left: none;
+        transform: rotate(45deg) translate(-1px, -1px);
+        display: block;
+    }
+
+    /* ═══════════════════════════════════════
+    TAG INPUT
+    ═══════════════════════════════════════ */
+    .tag-input-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        background: var(--surface-alt);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 7px 10px;
+        min-height: 44px;
+        cursor: text;
+        transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .tag-input-wrap:focus-within {
+        border-color: var(--border-focus);
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
+    }
+    .tag-input-wrap .tag {
+        color: var(--var-navy);
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 4px;
+        font-weight: 400;
+        background: #e5e4f2;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .tag-input-wrap .tag-x {
+        cursor: pointer;
+        opacity: 0.6;
+        font-size: 14px;
+    }
+    .tag-input-wrap .tag-x:hover {
+        opacity: 1;
+    }
+    .tag-input-wrap .tag-input {
+        border: none;
+        background: transparent;
+        outline: none;
+        font-size: 13px;
+        font-family: var(--font);
+        color: var(--text);
+        min-width: 80px;
+        flex: 1;
+    }
+    .tag-input-wrap .tag-input::placeholder {
+        color: var(--text-placeholder);
+    }
+
+    /* ═══════════════════════════════════════
+    SEARCH WRAP
+    ═══════════════════════════════════════ */
+    .search-wrap {
+        position: relative;
+    }
+    .search-wrap input {
+        padding-right: 36px;
+    }
+    .search-wrap .search-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+    }
+
+    /* ═══════════════════════════════════════
+    UPLOAD ZONE
+    ═══════════════════════════════════════ */
+    .upload-zone {
+        border: 2px dashed var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-alt);
+        padding: 24px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+        position: relative;
+        min-height: 140px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .upload-zone:hover {
+        border-color: var(--success);
+        background: var(--success-soft);
+    }
+    .upload-zone .fi-rr-picture {
+        font-size: 26px;
+        color: var(--success);
+        margin: 0 auto;
+        width: fit-content;
+    }
+    .upload-zone .upload-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--navy);
+        margin-top: 6px;
+    }
+    .upload-zone .upload-sub {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 3px;
+        font-weight: 500;
+    }
+    .upload-zone .upload-preview {
+        display: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--radius-sm);
+        position: absolute;
+        inset: 0;
+    }
+
+    /* ═══════════════════════════════════════
+    FIELD FOOTER / CAPACITY HINTS
+    ═══════════════════════════════════════ */
+    .field-footer {
+        display: flex;
+        justify-content: flex-end;
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+        font-weight: 500;
+    }
+    .capacity-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+        font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════
+    BUTTONS
+    ═══════════════════════════════════════ */
+    .action-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        padding-top: 8px;
+    }
+    .btn-outline {
+        background: transparent;
+        color: var(--success);
+        border: 1.5px solid var(--success);
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .btn-outline:hover {
+        background: var(--success-soft);
+    }
+    .almost-ready-notice .btn-pill-accent {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1.5px solid rgba(192, 57, 43, 0.18);
+        border-radius: 20px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: var(--font);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.15s;
+    }
+    .almost-ready-notice .btn-pill-accent:hover {
+        background: #fbd9d6;
+    }
+    .almost-ready-notice .btn-dismiss {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        transition: background 0.15s;
+    }
+    .almost-ready-notice .btn-dismiss:hover {
+        background: var(--surface-alt);
+    }
+    .publish-panel .btn {
+        font-family: var(--font);
+        font-size: 14px;
+        font-weight: 700;
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 11px 24px;
+        cursor: pointer;
+        transition: all 0.18s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .publish-panel .btn-white {
+        background: #fff;
+        color: var(--success);
+        border: none;
+    }
+    .publish-panel .btn-white:hover {
+        background: var(--success-soft);
+    }
+    .publish-panel .btn-ghost-white {
+        background: transparent;
+        color: rgba(255, 255, 255, 0.75);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        font-family: var(--font);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: var(--radius-sm);
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    /* ═══════════════════════════════════════
+    DATE / SESSION LAYOUT
+    ═══════════════════════════════════════ */
+    .session-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 20px;
+        align-items: stretch;
+    }
+    .dates-col {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+    }
+    .venue-col {
+        display: none;
+        flex-direction: column;
+    }
+    .venue-col.active {
+        display: flex;
+    }
+    .dates-panel {
+        background: var(--surface-alt);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 16px 18px;
+        flex: 1;
+    }
+    .dates-online-inner {
+        display: flex;
+        gap: 24px;
+    }
+    .dates-online-inner.hidden {
+        display: none;
+    }
+    .dates-inperson-inner {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .dates-inperson-inner.active {
+        display: flex;
+    }
+    .date-section-header {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 12px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+    }
+    .date-section-header.text-primary {
+        color: var(--success);
+    }
+    .date-section-header.text-accent {
+        color: var(--accent);
+    }
+    .dates-divider {
+        width: 1px;
+        background: var(--border);
+        flex-shrink: 0;
+        border-radius: 2px;
+    }
+    .dates-left,
+    .dates-right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .venue-inner {
+        background: #fff8f7;
+        border: 1.5px solid #f5c6c6;
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+    }
+    .venue-inner input,
+    .venue-inner select {
+        background: #fff;
+    }
+
+    /* ═══════════════════════════════════════
+    ACCORDION
+    ═══════════════════════════════════════ */
+    .accordion {
+        background: var(--surface);
+        border-radius: var(--radius);
+        margin-bottom: 16px;
+        overflow: hidden;
+        border: none;
+    }
+    .accordion .acc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 28px;
+        cursor: pointer;
+        transition: background 0.15s;
+        border-bottom: 1.5px solid transparent;
+    }
+    .accordion .acc-header:hover {
+        background: var(--surface-alt);
+    }
+    .accordion .acc-header.open {
+        border-bottom-color: var(--border);
+    }
+    .accordion .acc-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .accordion .acc-icon {
+        color: var(--success);
+        display: flex;
+        align-items: center;
+    }
+    .accordion .acc-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--navy);
+    }
+    .accordion .acc-sub {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 3px;
+        font-weight: 500;
+    }
+    .accordion .acc-toggle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: var(--surface-alt);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--success);
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+    .accordion .acc-header.open .acc-toggle {
+        background: var(--success);
+        color: #fff;
+        border-color: var(--success);
+        transform: rotate(45deg);
+    }
+    .accordion .acc-body {
+        display: none;
+        padding: 24px 28px 28px;
+        animation: slideDown 0.2s ease;
+    }
+    .accordion .acc-body.open {
+        display: block;
+    }
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ═══════════════════════════════════════
+    ENTRY CARDS (inside accordions)
+    ═══════════════════════════════════════ */
+    .entry-card {
+        background: var(--surface-alt);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        position: relative;
+        animation: fadeIn 0.2s ease;
+    }
+    .entry-card .entry-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+    }
+    .entry-card .entry-card-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--success);
+    }
+    .entry-card .entry-remove {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: transparent;
+        border: 1.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text-muted);
+        transition: all 0.15s;
+    }
+    .entry-card .entry-remove:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+    .accordion .add-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--success);
+        background: var(--success-soft);
+        border: 1.5px dashed var(--success-light);
+        border-radius: var(--radius-sm);
+        padding: 10px 18px;
+        cursor: pointer;
+        transition: all 0.15s;
+        width: 100%;
+        justify-content: center;
+        margin-top: 4px;
+    }
+    .accordion .add-btn:hover {
+        background: var(--navy-mid);
+        color: #fff;
+        border-color: var(--navy-mid);
+        border-style: solid;
+        box-shadow: 0 2px 12px rgba(30, 27, 58, 0.22);
+    }
+
+    /* ═══════════════════════════════════════
+    SPEAKER CARD
+    ═══════════════════════════════════════ */
+    .speaker-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--success-soft);
+        border: 2px dashed var(--success-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--success);
+        flex-shrink: 0;
+        overflow: hidden;
+        transition: background 0.15s;
+    }
+    .speaker-avatar:hover {
+        background: var(--success);
+        color: #fff;
+    }
+    .speaker-form {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 16px;
+        align-items: start;
+    }
+
+    /* ═══════════════════════════════════════
+    LEARN / REQUIREMENT ITEMS
+    ═══════════════════════════════════════ */
+    .learn-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        margin-bottom: 8px;
+        animation: fadeIn 0.2s ease;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .learn-item:focus-within {
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
+    }
+    .learn-item input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        font-family: var(--font);
+        font-size: 14px;
+        color: var(--text);
+        outline: none;
+    }
+    .learn-drag {
+        color: var(--border);
+        cursor: grab;
+        flex-shrink: 0;
+    }
+    .learn-del {
+        color: var(--text-muted);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: color 0.15s;
+    }
+    .learn-del:hover {
+        color: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════
+    SOCIAL ROW
+    ═══════════════════════════════════════ */
+    .social-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .social-prefix {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-width: 80px;
+        text-align: right;
+    }
+    /* ═══════════════════════════════════════
+    SESSION BREAKDOWN DURATION BAR
+    ═══════════════════════════════════════ */
+    .breakdown-bar {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        background: var(--success-soft);
+        border: 1.5px solid rgba(91, 91, 214, 0.18);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+    .breakdown-bar .breakdown-bar-label {
+        background: rgba(91, 91, 214, 0.10);
+        border-right: 1.5px solid rgba(91, 91, 214, 0.15);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--success);
+        white-space: nowrap;
+    }
+    .breakdown-bar .breakdown-bar-body {
+        flex: 1;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .breakdown-bar .breakdown-bar-part {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .breakdown-bar .breakdown-bar-part-label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: var(--success);
+        opacity: 0.7;
+    }
+    .breakdown-bar .breakdown-bar-part-val {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+    }
+    .breakdown-bar .breakdown-bar-arrow {
+        color: rgba(91, 91, 214, 0.35);
+        font-size: 13px;
+    }
+    .breakdown-bar .breakdown-duration-pill {
+        display: none;
+        background: rgba(91, 91, 214, 0.12);
+        color: var(--success);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+    .breakdown-bar .breakdown-bar-hint {
+        padding: 10px 16px;
+        border-left: 1.5px solid rgba(91, 91, 214, 0.12);
+        flex-shrink: 0;
+        font-size: 11px;
+        color: var(--success);
+        font-weight: 500;
+        opacity: 0.75;
+    }
+
+    /* ═══════════════════════════════════════
+    TIME PAIR
+    ═══════════════════════════════════════ */
+    .time-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .time-pair input {
+        text-align: center;
+    }
+
+    /* ═══════════════════════════════════════
+    REVIEW PAGE
+    ═══════════════════════════════════════ */
+    .review-banner-placeholder {
+        width: 100%;
+        aspect-ratio: 16 / 7;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(135deg, #e8e8f8, #d4d4f5, #c8c8f0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+    .review-meta-key {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 4px;
+    }
+    .review-meta-val {
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .review-meta-val-lg {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--navy);
+    }
+    .review-meta-val-link {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--success);
+        word-break: break-all;
+    }
+    .review-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 14px 0;
+    }
+    .review-agenda-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .review-agenda-item:last-child {
+        border-bottom: none;
+    }
+    .review-agenda-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+    }
+    .review-agenda-desc {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 3px;
+        line-height: 1.5;
+    }
+    .review-speaker-row {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .review-speaker-row:last-child {
+        border-bottom: none;
+    }
+    .speaker-avatar-initials {
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+    .speaker-avatar-initials img {
+        border-radius: 4px;
+    }
+    .review-speaker-name {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #3e3b60;
+    }
+    .review-speaker-role {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+    .review-learn-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text);
+        line-height: 1.5;
+    }
+    .review-req-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text);
+        line-height: 1.5;
+    }
+    .req-bullet {
+        font-size: 7px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+        margin-top: 5px;
+    }
+
+    /* ═══════════════════════════════════════
+    ALMOST READY NOTICE
+    ═══════════════════════════════════════ */
+    .almost-ready-notice {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        background: var(--surface);
+        border-radius: var(--radius);
+        border: 1.5px solid var(--border);
+        overflow: hidden;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 12px rgba(91, 91, 214, 0.06);
+    }
+    .almost-ready-stripe {
+        width: 52px;
+        flex-shrink: 0;
+        background: linear-gradient(160deg, #fff8f2 0%, #fdecea 100%);
+        border-right: 1.5px solid #f5c6c6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .almost-ready-body {
+        flex: 1;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .almost-ready-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 3px;
+    }
+    .almost-ready-desc {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 400;
+        line-height: 1.5;
+    }
+    .almost-ready-dismiss {
+        padding: 0 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-left: 1px solid var(--border);
+    }
+
+    /* ═══════════════════════════════════════
+    SIDEBAR: PUBLISH PANEL
+    ═══════════════════════════════════════ */
+    .publish-panel {
+        border-radius: var(--radius);
+        padding: 22px;
+        margin-bottom: 16px;
+        background: var(--success);
+    }
+
+    .publish-panel-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 6px;
+    }
+
+    .publish-panel-desc {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    /* ═══════════════════════════════════════
+    SIDEBAR: COMPLETION / SNAPSHOT
+    ═══════════════════════════════════════ */
+    .sidebar-panel {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 22px;
+        margin-bottom: 16px;
+    }
+    .sidebar-panel-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 14px;
+    }
+    .completion-ring {
+        position: relative;
+        width: 80px;
+        height: 80px;
+    }
+    .completion-ring svg {
+        transform: rotate(-90deg);
+    }
+    .completion-ring-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .completion-pct {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+    }
+    .completion-label {
+        font-size: 10px;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+    .completion-count {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .completion-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .completion-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .completion-icon-ok {
+        background: var(--success-soft);
+        color: var(--success);
+    }
+    .completion-icon-warn {
+        background: #fef3c7;
+        color: #d97706;
+    }
+    .completion-item.text-warning {
+        color: #d97706;
+    }
+    .snapshot-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    .snapshot-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+    .snapshot-val {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+    }
+    .snapshot-val-primary {
+        color: var(--success);
+    }
+    .snapshot-val-success {
+        color: var(--success);
+    }
+
+    /* ═══════════════════════════════════════
+    BOTTOM ACTION BAR (Review page)
+    ═══════════════════════════════════════ */
+    .review-action-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 18px 26px;
+        margin-top: 4px;
+    }
+
+    /* ═══════════════════════════════════════
+    PUBLISH MODAL
+    ═══════════════════════════════════════ */
+    .pub-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(30, 27, 58, 0.45);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+    }
+    .pub-modal-overlay.active {
+        display: flex;
+    }
+    .pub-modal {
+        background: #fff;
+        border-radius: 14px;
+        padding: 36px 32px;
+        max-width: 420px;
+        width: 90%;
+        text-align: center;
+        animation: fadeIn 0.2s ease;
+    }
+    .pub-modal-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--success-soft);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+    }
+    .pub-modal-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+    .pub-modal-desc {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+
+    /* ═══════════════════════════════════════
+    UTILITY
+    ═══════════════════════════════════════ */
+    .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 16px 0;
+    }
+    .divider-dashed {
+        border-top: 1px dashed rgba(91, 91, 214, 0.2);
+        margin: 14px 0;
+    }
+    .text-muted-sm {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════════════
+    RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 768px) {
+
+        .grid-2-responsive,
+        .grid-3-responsive,
+        .grid-4-responsive,
+        .speaker-fields,
+        .dates-online-inner {
+            flex-direction: column;
+        }
+
+        .speaker-form {
+            grid-template-columns: 1fr;
+        }
+
+        .session-split {
+            grid-template-columns: 1fr;
+        }
+
+        .card,
+        .acc-body,
+        .acc-header {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .step-trail {
+            display: none;
+        }
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding-bottom: 60px;
+        }
+    }
+
+    .sticky-top {
+        z-index: 2;
+    }
+    .rc-card .card-header-rc{
+        margin-bottom: 1rem;
+    }
+    .fmt-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+        font-size: 14px;
+    }
+    .fmt-badge .fi {
+        margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════
+    For Workshop theme
+    ═══════════════════════════════════════ */
+    .hero .hero-content h1 em {
+        color: var(--success);
+    }
+    .hero .hero-content .sec-eyebrow{
+        color: var(--success);
+    }
+    .hero .hero-content .sec-eyebrow::before{
+        background: var(--success);
+    }
+    .btn-rc-primary {
+        background: var(--success);
+    }
+    .btn-rc-primary:hover {
+        background: var(--success-light);
+        box-shadow: 0 6px 20px rgba(84, 168, 122, 0.35);
+    }
+
+
+    /* ------------------------------------------------------------------------------
+  *
+  *  # Twiter Typeahead
+  *
+  *  Styles for typeahead.bundle.min.js - input suggestion engine
+  *
+  * ---------------------------------------------------------------------------- */
+    .twitter-typeahead {
+        width: 100%;
+    }
+    .tt-hint {
+        color: #999;
+    }
+    .tt-menu {
+        width: 100%;
+        margin-top: 0.125rem;
+        min-width: 11.25rem;
+        padding: 0.5rem 0;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        max-height: 350px;
+        overflow-y: auto;
+        border-radius: 0.1875rem;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+    .typeahead-scrollable .tt-menu {
+        max-height: 250px;
+    }
+    .tt-suggestion {
+        color: #333;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: all ease-in-out 0.15s;
+    }
+    @media screen and (prefers-reduced-motion: reduce) {
+        .tt-suggestion {
+        transition: none;
+        }
+    }
+    .tt-suggestion:hover, .tt-suggestion:focus, .tt-suggestion.tt-cursor {
+        color: #333;
+        background-color: #f5f5f5;
+    }
+    .tt-heading {
+        padding: 0.5rem 1rem;
+        display: block;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .tt-dataset-group:first-child .tt-heading:first-child {
+        margin-top: 0;
+    }
+    .typeahead-template .empty-message {
+        padding: 0.5rem 1rem;
+        text-align: center;
+    }
+
+
+    .select2-container--bootstrap-5 .select2-selection {
+        padding: .375rem .75rem;
+        min-height: calc(1.1em + .75rem + 2px);
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search .select2-search__field {
+        font-size: .8rem;
+        line-height: 16px;
+        padding: 0;
+    }
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+        border-color: #afaad6 !important;
+        box-shadow: none;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+        height: 0.5rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+        padding: .25em .5em;
+        font-size: .8rem;
+    }
+    .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+        width: .5rem;
+        height: .5rem;
+        margin-right: .35rem;
+        margin-top: .025rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+        padding: .3rem .75rem;
+        font-weight: 300;
+        line-height: 1.25;
+        font-size: .85rem;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+    .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+        color: inherit;
+        background-color: #e5e4f2;
+    }
+
+    #banner-zone {
+        position: relative;
+    }
+
+    #banner-remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: red;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        display: none;
+        z-index: 10;
+    }
+
+    #banner-remove:hover {
+        background: darkred;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 38px;
+        padding: 6px 12px;
+    }
+    .select2-selection__rendered {
+        line-height: 24px !important;
+    }
+    .select2-selection__arrow {
+        height: 36px !important;
+    }
+
+</style>
+@endpush
+@section('content')
+<div class="row">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('cafe/host-dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="javascript:void(0)">All Workshop</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Create Workshop</li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-12 step_1_title">
+                <!-- ── HERO ── -->
+                <div class="hero mb-4">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dots"></div>
+                    <div class="hero-stripes"></div>
+                    <div class="hero-blob-purple"></div>
+                    <div class="hero-blob-crimson"></div>
+                    <div class="px-4 hero-content">
+                        <div class="row align-items-end g-4">
+                            <div class="col-lg-12">
+                                <div class="sec-eyebrow">Research Café · Workshop Creator</div>
+                                <h1>Create &amp; Publish The Next Workshop</h1>
+                                <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
+                                  
+                            </div>
+                           
+                        </div>
+                    </div>
+                    <div class="hero-rule"></div>
+                </div>
+                <form method="POST" action="{{route('ajax-post', ['name'=>'create_course_workshop'])}}"  class="content_form">
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                    <input type="hidden" name="create_type" value="workshop"/>
+                    <input type="hidden" id="btn_action_type" name="action_type">
+                    <input type="hidden" id="current_step" name="current_step" value="1">
+                    <input type="hidden" name="content_id" id="content_id" value="">
+                    <!-- ══════════════════════════════════════
+                    PAGE 1 — Session Details
+                    ══════════════════════════════════════ -->
+                    <div id="page1" class="page active">
+                        <div class="page-container"> 
+                            <!-- Basic Info -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Basic Information</div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label">Title <span class="req">*</span></label>
+                                        <input type="text" name="title" class="form-control" placeholder="Enter a clear, descriptive event title"/>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6 d-flex flex-column">
+                                        <div class="field-group flex-grow-1">
+                                            <label class="form-label">Summary <span class="req">*</span> <span class="hint">Words Limit: 0/150</span></label>
+                                            <textarea name="summary" id="summary-input" class="form-control" placeholder="Brief overview of what attendees can expect…"
+                                                oninput="updateSummaryCount(this)" class="flex-grow-1" style="resize:none; min-height:140px;"></textarea>
+                                            <div class="field-footer"><span id="summary-count">0 / 150 words</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 d-flex flex-column">
+                                        <div class="field-group flex-grow-1">
+                                            <label class="form-label">Workshop Banner</label>
+                                            <div class="upload-zone flex-grow-1" id="banner-zone">
+                                                <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;"/>
+                                                <div id="banner-placeholder">
+                                                    <i class="fi fi-rr-picture d-flex"></i>
+                                                    <div class="upload-title">Upload Banner Image</div>
+                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                </div>
+                                                <img id="banner-preview" class="upload-preview" style="display:none;"/>
+                                                <button type="button" id="banner-remove">✕</button>
+                                            </div>  
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group">
+                                        <label class="form-label">Description <span class="req">*</span></label>
+                                        <textarea
+                                            class="form-control description"
+                                            name="description"
+                                            hidden
+                                        ></textarea>
+
+                                        <div class="editor" style="height:250px;">
+                                            <p>Add a Description ...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-12 form-group mt-3">
+                                        <label class="form-label">Workshop By<span class="req">*</span></label>
+                                        <input type="text" name="event_by" class="form-control" placeholder="Enter workshop by name.."/>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Session Details -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Session Details</div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group mb-3">
+                                        <label class="form-label">Session Format <span class="req">*</span></label>
+                                        <div class="radio-group">
+                                            <label class="radio-card">
+                                                <input type="radio" name="session_format" value="online" checked onchange="toggleVenueFields(this.value)"/>
+                                                <div class="radio-dot"></div>
+                                                <i class="fi fi-rr-globe d-flex"></i> Online
+                                            </label>
+                                            <label class="radio-card">
+                                                <input type="radio" name="session_format" value="in_person" onchange="toggleVenueFields(this.value)"/>
+                                                <div class="radio-dot"></div>
+                                                <i class="fi fi-rr-marker d-flex"></i> In Person
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 form-group mb-3" id="session-link-field">
+                                        <label class="form-label">Session Link</label>
+                                        <input type="url" name="venue_session_link" class="form-control" placeholder="https://meet.example.com/your-event-link"/>
+                                    </div>
+                                </div>
+                                <!-- Session split: venue + dates -->
+                                <div class="session-split" id="session-split">
+                                    <!-- Venue col (in-person only) -->
+                                    <div id="venue-col" class="venue-col">
+                                        <div class="date-section-header text-accent">
+                                            <i class="fi fi-rr-marker d-flex"></i>
+                                            Venue Address
+                                        </div>
+                                        <div class="venue-inner">
+                                            <div class="row">
+                                                <div class="form-group col-12 mb-3">
+                                                    <label class="form-label">Venue Name</label>
+                                                    <input type="text" name="venue_name" class="form-control" placeholder="e.g. Grand Hyatt Convention Centre"/>
+                                                </div>
+                                                <div class="form-group col-12 mb-3">
+                                                    <label class="form-label">Street Address</label>
+                                                    <input type="text" name="venue_address" class="form-control" placeholder="Street address"/>
+                                                </div>
+                                                <div class="form-group col-6 mb-3">
+                                                    <label class="form-label">City</label>
+                                                    <input type="text" name="venue_city" class="form-control" placeholder="e.g. London"/>
+                                                </div>
+                                                <div class="form-group col-6 mb-3">
+                                                    <label class="form-label">Postcode</label>
+                                                    <input type="text" name="venue_post_code" class="form-control" placeholder="e.g. SW1A 1AA"/>
+                                                </div>
+                                                <div class="form-group col-6 mb-3">
+                                                    <label class="form-label">Country</label>
+                                                    <select class="form-control" name="venue_country">
+                                                        <option value="" disabled selected>Select country</option>
+                                                        @foreach($countries as $country)
+                                                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                        <!-- Dates col -->
+                                        <div id="dates-col" class="dates-col">
+                                        <div class="date-section-header text-primary">
+                                            <i class="fi fi-rr-calendar d-flex"></i>
+                                            Date &amp; Time
+                                        </div>
+                                        <!-- Online layout -->
+                                        <div id="dates-online" class="dates-panel">
+                                            <div class="dates-online-inner">
+                                                <div class="dates-left">
+                                                    <div class="row g-2">
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Start Date <span class="req">*</span></label>
+                                                            <input type="date" id="evt-start-date" name="start_date_online" class="form-control start_date"  oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        </div>
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Start Time <span class="req">*</span></label>
+                                                            <input id="evt-start-time" class="form-control" type="time"  name="start_time_online"  oninput="updateBreakdownDuration()"/>
+                                                        </div>
+                                                        <div class="form-group col-6">
+                                                            <label class="form-label">End Date <span class="req">*</span></label>
+                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online"  oninput="updateBreakdownDuration()"/>
+                                                        </div>
+                                                        <div class="form-group col-6">
+                                                            <label class="form-label">End Time <span class="req">*</span></label>
+                                                            <input id="evt-end-time" class="form-control" type="time" name="end_time_online" oninput="updateBreakdownDuration()"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="dates-divider"></div>
+                                                <div class="dates-right">
+                                                    <div class="row g-2">
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Registration Deadline</label>
+                                                            <input type="date" name="registration_deadline_online" class="form-control reg_deadline"/>
+                                                        </div>
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Deadline Time</label>
+                                                            <input type="time" name="registration_deadline_time_online" class="form-control"/>
+                                                        </div>
+                                                        @php
+                                                            $timezones = DateTimeZone::listIdentifiers();
+                                                        @endphp
+                                                        <div class="form-group col-12">
+                                                            <label>Timezone</label>
+                                                            <select name="time_zone_online" class="form-control select22">
+                                                                <option value="">Select Timezone</option>
+                                                                @foreach($timezones as $tz)
+                                                                    @php
+                                                                        $parts = explode('/', $tz);
+                                                                        $country = $parts[0];
+                                                                    @endphp
+                                                                    <option value="{{ $tz }}">
+                                                                        {{ $tz }} ({{ $country }})
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- In-person layout -->
+                                        <div id="dates-inperson" class="dates-panel" style="display:none;">
+                                            <div class="dates-inperson-inner active">
+                                                <div class="row g-2">
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">Start Date <span class="req">*</span></label>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">Start Time <span class="req">*</span></label>
+                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">End Date <span class="req">*</span></label>
+                                                        <input id="evt-end-date-ip" type="date" name="end_date_ip" class="form-control end_date" oninput="updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">End Time <span class="req">*</span></label>
+                                                        <input id="evt-end-time-ip" type="time" name="end_time_ip" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">Registration Deadline</label>
+                                                         <input type="date" name="registration_deadline_ip" class="form-control reg_deadline"/>
+                                                    </div>
+                                                    <div class="form-group col-6 mb-3">
+                                                        <label class="form-label">Deadline Time</label>
+                                                        <input type="time" name="registration_deadline_time_ip" class="form-control"/>
+                                                    </div>
+                                                    <div class="form-group col-12">
+                                                        <label class="form-label">Timezone</label>
+                                                        <select name="time_zone_ip" class="form-control select22">
+                                                            <option value="">Select Timezone</option>
+                                                            @foreach($timezones as $tz)
+                                                                @php
+                                                                    $parts = explode('/', $tz);
+                                                                    $country = $parts[0];
+                                                                @endphp
+                                                                <option value="{{ $tz }}">
+                                                                    {{ $tz }} ({{ $country }})
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Audience & Access -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Audience &amp; Access</div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-4 mb-3">
+                                        <label class="form-label">Level</label>
+                                        <select class="form-control" name="level">
+                                            <option selected disabled>Select one</option>
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                            <option value="all_levels">All Levels</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-3">
+                                        <label class="form-label">Audience</label>
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
+                                            <option value="1">Student</option>
+                                            <option value="2">PhD Applicant</option>
+                                            <option value="3">PhD Candidate</option>
+                                            <option value="4">Post Doctoral Researcher</option>
+                                            <option value="5">Academic Faculty</option>
+                                            <option value="6">Research Professional</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-3">
+                                        <label class="form-label">Audience Country</label>
+                                        <select class="form-control" name="audience_country">
+                                            <option value="1000" selected>All Countries</option>
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-4 mb-2">
+                                        <label class="form-label">Language</label>
+                                        <div class="tag-input-wrap" id="p1-lang"> 
+                                            <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')"/>
+                                            <div id="language-hidden"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-2">
+                                        <label class="form-label">Participant Capacity</label>
+                                        <input type="number" name="capacity" class="form-control" placeholder="e.g. 200"/>
+                                        <div class="capacity-hint">Leave blank for unlimited</div>
+                                    </div>
+                                    <div class="form-group col-md-4 mb-2">
+                                        <label class="form-label">Registration Limit</label>
+                                        <input type="number" name="max_reservation" class="form-control" placeholder="e.g. 150"/>
+                                        <div class="capacity-hint">Max registrations allowed per member</div>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-4">
+                                        <label class="form-label">Admission Type <span class="req">*</span></label>
+                                        <div class="radio-group">
+                                            <label class="radio-card">
+                                                <input type="radio" name="admission_type" value="free" checked/>
+                                                <div class="radio-dot"></div>
+                                                Free
+                                            </label>
+                                            <label class="radio-card">
+                                                <input type="radio" name="admission_type" value="paid"/>
+                                                <div class="radio-dot"></div>
+                                                Paid
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4" id="p1-price" style="display:none;">
+                                        <label class="form-label">Ticket Price <span class="req">*</span></label>
+                                        <input type="number" name="admission_amount" class="form-control" placeholder="0.00" min="0" step="0.01"/>
+                                    </div>
+                                    <div class="form-group col-md-4" id="p1-currency" style="display:none;">
+                                        <label class="form-label">Currency <span class="req">*</span></label>
+                                        <select name="admission_currency" class="form-control">
+                                            <option selected disabled>Select currency</option>
+                                            <option value="$">$</option>
+                                            <option value="£">£</option>
+                                            <option value="€">€</option>
+                                            <option value="৳">৳</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Host & Certificates -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label"> Certificates</div>
+                                {{-- <div class="row g-3">
+                                    <div class="form-group col-md-6 mb-3">
+                                        <label class="form-label">Host Type <span class="req">*</span></label>
+                                        <div class="radio-group">
+                                            <label class="radio-card">
+                                                <input class="host_type_select" type="radio" name="host_type" value="member" checked/>
+                                                <div class="radio-dot"></div>
+                                                Member
+                                            </label>
+                                            <label class="radio-card">
+                                                <input class="host_type_select" type="radio" name="host_type" value="company"/>
+                                                <div class="radio-dot"></div>
+                                                Company
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-3">
+                                        <label class="form-label">Manage Host</label>
+                                        <div class="search-wrap">
+                                            <input type="text" id="typeahead" class="form-control" placeholder="Search host by name…" autocomplete="off"/>
+                                            <span class="search-icon"><i class="fi fi-rr-search d-flex"></i></span>
+                                            <input type="hidden" name="host_member_id" id="host_member_id" value="{{ old('host_member_id') }}">
+                                            <input type="hidden" name="host_company_id" id="host_company_id" value="{{ old('host_company_id') }}">
+                                        </div>
+                                    </div>
+                                </div> --}}
+                                <div class="row g-3">
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Certificate of Completion</label>
+                                        <div class="check-group">
+                                            <label class="check-item"><input type="radio" name="certificate_completion" value="1"/><span class="check-box"></span> Yes</label>
+                                            <label class="check-item"><input type="radio" name="certificate_completion" value="0"/><span class="check-box"></span> No</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Certificate of Participation</label>
+                                        <div class="check-group">
+                                            <label class="check-item"><input type="radio" name="certificate_participation" value="1"/><span class="check-box"></span> Yes</label>
+                                            <label class="check-item"><input type="radio" type="radio" name="certificate_participation" value="0"/><span class="check-box"></span> No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Visibility & Tags -->
+                            <div class="rc-card pb mb-3">
+                                <div class="sec-label">Visibility &amp; Tags</div>
+                                <div class="row g-3">
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Workshop Category</label>
+                                        <select class="form-control" name="event_category">
+                                            <option selected disabled>Select category</option>
+                                            <option value="Event">Event</option>
+                                            <option value="Conference">Conference</option>
+                                            <option value="Workshop">Workshop</option>
+                                            <option value="Course">Course</option>
+                                            <option value="ResearchCon Student">ResearchCon Student</option>
+                                            <option value="ResearchCon Academic">ResearchCon Academic</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Featured Workshop</label>
+                                        <div class="check-group">
+                                            <label class="check-item"><input  type="checkbox" name="featured_status"/><span class="check-box"></span> Yes — promote on homepage</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
+                                        <div class="tag-input-wrap" id="p1-tags">
+                                        <input  class="tag-input" class="form-control" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')"/>
+                                            <!-- Hidden container -->
+                                        <div id="tags-hidden"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="action-bar">
+                                <a href="{{ url('cafe/host-dashboard') }}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <!-- Publish Modal -->
+                <div id="pub-modal" class="pub-modal-overlay">
+                    <div class="pub-modal">
+                        <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--success);"></i></div>
+                        <div class="pub-modal-title">Workshop Published!</div>
+                        <div class="pub-modal-desc">Your event <strong>"The Future of AI in Enterprise"</strong> is now live and visible to your selected audience.</div>
+                        <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
+                        View Workshop →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+
+@push('js')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+<!-- typeahead -->
+<script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.select2-multiple').select2({
+            theme: 'bootstrap-5',
+            placeholder: "Select Audiance",
+            allowClear: true
+        });
+
+        $('.select22').select2({
+            placeholder: "Select Timezone",
+            allowClear: true,
+            width: '100%'
+        });
+    });
+    /* ─── Navigation ─── */
+    function goToPage(n) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + n).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (n === 3) animateRing();
+    }
+
+    /* ─── Progress ring ─── */
+    function animateRing() {
+        const ring = document.getElementById('prog-ring');
+        if (!ring) return;
+        const c = 2 * Math.PI * 35;
+        ring.style.strokeDasharray  = c;
+        ring.style.strokeDashoffset = c;
+        requestAnimationFrame(() => {
+            ring.style.transition      = 'stroke-dashoffset 1.2s ease';
+            ring.style.strokeDashoffset = c * 0.10;
+        });
+    }
+
+    /* ─── Close modal on backdrop click ─── */
+    document.addEventListener('click', e => {
+        const modal = document.getElementById('pub-modal');
+        if (modal && e.target === modal) modal.classList.remove('active');
+    });
+
+    /* ─── Breakdown duration banner ─── */
+    function updateBreakdownDuration() {
+        const ip = document.getElementById('dates-inperson').style.display !== 'none';
+
+        const sd = ip ? document.getElementById('evt-start-date-ip').value : document.getElementById('evt-start-date').value;
+        const st = ip ? document.getElementById('evt-start-time-ip').value : document.getElementById('evt-start-time').value;
+        const ed = ip ? document.getElementById('evt-end-date-ip').value   : document.getElementById('evt-end-date').value;
+        const et = ip ? document.getElementById('evt-end-time-ip').value   : document.getElementById('evt-end-time').value;
+
+        const startInputIp = document.getElementById('evt-start-date-ip');
+        const endInputIp   = document.getElementById('evt-end-date-ip');
+        const startInput = document.getElementById('evt-start-date');
+        const endInput   = document.getElementById('evt-end-date');
+
+        // 👉 Clear previous validation
+        endInput.setCustomValidity('');
+
+        const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
+        const fmtTime = t => {
+            if (!t) return null;
+            const [h, m] = t.split(':').map(Number);
+            return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`;
+        };
+
+        document.getElementById('bd-start-val').textContent = [fmtDate(sd), fmtTime(st)].filter(Boolean).join(', ') || '—';
+        document.getElementById('bd-end-val').textContent   = [fmtDate(ed), fmtTime(et)].filter(Boolean).join(', ') || '—';
+
+        const pill = document.getElementById('bd-duration-pill');
+
+        if (sd && st && ed && et) {
+            const start = new Date(`${sd}T${st}`);
+            const end   = new Date(`${ed}T${et}`);
+
+            // 🚨 VALIDATION
+            if (end <= start) {
+                endInputIp.setCustomValidity('End date/time must be greater than start date/time');
+                endInput.setCustomValidity('End date/time must be greater than start date/time');
+                endInputIp.reportValidity();
+                endInput.reportValidity();
+                pill.style.display = 'none';
+                return;
+            }
+
+            const diff = end - start;
+
+            const mins = Math.round(diff / 60000);
+            pill.textContent  = `${Math.floor(mins/60) ? Math.floor(mins/60) + 'h ' : ''}${mins%60 ? mins%60 + 'm' : ''} total`.trim();
+            pill.style.display = 'inline-block';
+            return;
+        }
+
+        pill.style.display = 'none';
+    }
+
+    function setMinEndDate() {
+        const startDateIp = document.getElementById('evt-start-date-ip').value;
+        const startDate = document.getElementById('evt-start-date').value;
+        document.getElementById('evt-end-date-ip').min = startDateIp;
+        document.getElementById('evt-end-date').min = startDate;
+    }
+    /* ─── Summary word count ─── */
+    function updateSummaryCount(el) {
+        const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
+         document.getElementById('summary-count').textContent = words + ' / 150 words';
+    }
+
+
+
+
+    /* ─── Venue toggle ─── */
+    function toggleVenueFields(val) {
+        const ip = val === 'in_person';
+        document.getElementById('session-link-field').style.display = ip ? 'none' : '';
+        document.getElementById('venue-col').classList.toggle('active', ip);
+        document.getElementById('dates-col').style.gridColumn = ip ? 'auto' : '1 / -1';
+        document.getElementById('dates-online').style.display   = ip ? 'none' : '';
+        document.getElementById('dates-inperson').style.display = ip ? '' : 'none';
+        toggleInputs('dates-online', !ip);
+        toggleInputs('dates-inperson', ip);
+    }
+
+    function toggleInputs(containerId, enable) {
+        document.querySelectorAll(`#${containerId} input, #${containerId} select`).forEach(el => {
+            el.disabled = !enable;
+        });
+    }
+
+    /* ─── Admission radio ─── */
+
+
+    function initQuillEditors() {
+
+        var Font = Quill.import('formats/font');
+        Font.whitelist = [
+            'sans','serif','monospace','arial','roboto',
+            'times','courier','georgia','verdana','tahoma'
+        ];
+        Quill.register(Font, true);
+
+        var SizeStyle = Quill.import('attributors/style/size');
+        SizeStyle.whitelist = [
+            '10px','12px','14px','16px','18px','24px','32px','48px'
+        ];
+        Quill.register(SizeStyle, true);
+
+        var toolbarOptions = [
+            [{ header: [1, 2, false] }],
+            [{ font: Font.whitelist }],
+            [{ size: SizeStyle.whitelist }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ list: 'ordered' }, { list: 'bullet' }],
+            ['link'],
+            ['clean']
+        ];
+
+        $('.editor').each(function () {
+
+            if ($(this).data('quill')) return;
+
+            var editor = this;
+            var textarea = $(this).prev('.description')[0];
+
+            var quill = new Quill(editor, {
+                theme: 'snow',
+                modules: { toolbar: toolbarOptions }
+            });
+
+            $(this).data('quill', quill);
+
+            quill.on('text-change', function () {
+                textarea.value = quill.root.innerHTML;
+            });
+
+        });
+    }
+
+    initQuillEditors();
+
+
+    /* ─── Admission radio ─── */
+    document.querySelectorAll('input[name="admission_type"]').forEach(r => {
+        r.addEventListener('change', () => {
+            const pf = document.getElementById('p1-price');
+            const pc = document.getElementById('p1-currency');
+
+            if (pf) pf.style.display = r.value === 'paid' ? '' : 'none';
+            if (pc) pc.style.display = r.value === 'paid' ? '' : 'none';
+        });
+    });
+
+    // Languages
+    function addTagLanguage(e, wrapId) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            let input = e.target;
+            let value = input.value.trim();
+
+            if (value === '') return;
+
+            // Create tag
+            let tag = document.createElement('span');
+            tag.className = 'tag';
+
+            // Tag content + remove button
+            tag.innerHTML = value +
+                ' <span class="tag-x" onclick="removeTagLanguage(this)">×</span>';
+
+            document.getElementById(wrapId).insertBefore(tag, input);
+
+            // Hidden input
+            let hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'languages[]';
+            hidden.value = value;
+
+            // link hidden input with tag
+            tag.setAttribute('data-value', value);
+            tag.hiddenInput = hidden;
+
+            document.getElementById('language-hidden').appendChild(hidden);
+
+            input.value = '';
+        }
+    }
+
+    function removeTagLanguage(el) {
+        let tag = el.closest('.tag');
+
+        // remove hidden input also
+        if (tag.hiddenInput) {
+            tag.hiddenInput.remove();
+        }
+
+        tag.remove();
+    }
+
+    // Tags
+    function addTags(e, wrapId) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            let input = e.target;
+            let value = input.value.trim();
+
+            if (value === '') return;
+
+            // Create tag
+            let tag = document.createElement('span');
+            tag.className = 'tag';
+
+            // Tag content + remove button
+            tag.innerHTML = value +
+                ' <span class="tag-x" onclick="removeTags(this)">×</span>';
+
+            document.getElementById(wrapId).insertBefore(tag, input);
+
+            // Hidden input
+            let hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'tags[]';
+            hidden.value = value;
+
+            // link hidden input with tag
+            tag.setAttribute('data-value', value);
+            tag.hiddenInput = hidden;
+
+            document.getElementById('tags-hidden').appendChild(hidden);
+
+            input.value = '';
+        }
+    }
+
+    function removeTags(el) {
+        let tag = el.closest('.tag');
+
+        // remove hidden input also
+        if (tag.hiddenInput) {
+            tag.hiddenInput.remove();
+        }
+
+        tag.remove();
+    }
+
+    /* ─── Banner preview ─── */
+    // CLICK TO OPEN FILE
+    document.getElementById('banner-zone').addEventListener('click', function(e) {
+        if (e.target.closest('#banner-remove')) return;
+        document.getElementById('banner-input').click();
+    });
+
+    // FILE CHANGE → PREVIEW
+    document.getElementById('banner-input').addEventListener('change', function () {
+        previewBanner(this);
+    });
+
+    function previewBanner(input) {
+        const file = input.files?.[0];
+        if (!file) return;
+
+        const imgCheck = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        imgCheck.onload = function () {
+            const width = imgCheck.width;
+            const height = imgCheck.height;
+
+            //  dimension check
+            if (width !== 1200 || height !== 630) {
+                // alert(`Image must be 1200×630. Got ${width}×${height}`);
+                    pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`,'error');
+                input.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('banner-placeholder').style.display = 'none';
+
+                const img = document.getElementById('banner-preview');
+                img.src = e.target.result;
+                img.style.display = 'block';
+
+                document.getElementById('banner-remove').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        };
+
+        imgCheck.src = objectUrl;
+    }
+
+    // REMOVE BUTTON
+    document.getElementById('banner-remove').addEventListener('click', function(e) {
+        e.stopPropagation();
+
+        const input = document.getElementById('banner-input');
+        const img = document.getElementById('banner-preview');
+
+        input.value = "";
+        img.src = "";
+        img.style.display = "none";
+
+        document.getElementById('banner-placeholder').style.display = 'block';
+        this.style.display = 'none';
+    });
+
+
+    $(function(){
+         // Member Bloodhound
+        // var memberBH = new Bloodhound({
+        //     datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+        //         'first_name', 'last_name', 'email', 'membership_number'
+        //     ),
+        //     queryTokenizer: Bloodhound.tokenizers.whitespace,
+        //     remote: {
+        //         url: "{{ url('/admin/search-member/%QUERY') }}",
+        //         wildcard: '%QUERY'
+        //     }
+        // });
+
+        // // Company Bloodhound
+        // var companyBH = new Bloodhound({
+        //     datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+        //         'name','email'
+        //     ),
+        //     queryTokenizer: Bloodhound.tokenizers.whitespace,
+        //     remote: {
+        //         url: "{{ url('/admin/search-company/%QUERY') }}",
+        //         wildcard: '%QUERY'
+        //     }
+        // });
+
+        // function initTypeahead(sourceType) {
+
+        //     $('#typeahead').typeahead('destroy'); // VERY IMPORTANT
+
+        //     let source = sourceType === 'company' ? companyBH : memberBH;
+
+        //     $('#typeahead').typeahead(
+        //         {
+        //             hint: true,
+        //             highlight: true,
+        //             minLength: 1
+        //         },
+        //         {
+        //             name: sourceType,
+        //             source: source,
+        //             display: function (item) {
+        //                 if (sourceType === 'company') {
+        //                     return item.name + ' (' + item.email + ')';
+        //                 } else {
+        //                     return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+        //                 }
+        //             },
+        //             limit: 10,
+        //             templates: {
+        //                 suggestion: function (row) {
+
+        //                     if (sourceType === 'company') {
+        //                         return `
+        //                             <div class="text-left">
+        //                                 ${row.name}
+        //                                 <strong>(${row.email})</strong>
+        //                             </div>
+        //                         `;
+        //                     }
+
+        //                     return `
+        //                         <div class="text-left">
+        //                             ${row.first_name} ${row.last_name ?? ''}
+        //                             <strong>(${row.email})</strong>
+        //                         </div>
+        //                     `;
+        //                 }
+        //             }
+        //         }
+        //     ).on('typeahead:selected', function (event, suggestion) {
+
+        //         if (sourceType === 'company') {
+        //             $('#host_company_id').val(suggestion.id);
+        //             $('#host_member_id').val('');
+        //         } else {
+        //             $('#host_member_id').val(suggestion.id);
+        //             $('#host_company_id').val('');
+        //         }
+
+        //         $('#typeahead').val(suggestion.email);
+        //     });
+        // }
+
+        // $('.host_type_select').on('change', function () {
+        //     let type = $(this).val();
+
+        //     // clear fields
+        //     $('#typeahead').val('');
+        //     $('#host_member_id').val('');
+        //     $('#host_company_id').val('');
+
+        //     initTypeahead(type);
+        // });
+
+        // $(document).ready(function () {
+        //     initTypeahead('member');
+        // });
+
+        let contentId = null;
+        $('.content_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            let action = document.activeElement.value; // clicked button
+            
+            $('#btn_action_type').val(action);
+            $('#current_step').val();
+            ajax_form(self, function(form, res){
+                contentId = res.content_id; 
+                $('#content_id').val(contentId); 
+                const baseUrl = window.location.origin;
+                window.location.href = `${baseUrl}/cafe/host/workshop/edit/${contentId}`;
+            });
+        });
+    });
+</script>
+@endpush
