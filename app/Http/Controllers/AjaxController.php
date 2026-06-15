@@ -547,11 +547,7 @@ class AjaxController extends Controller
                             : null;
 
                 $time_zone = $req->time_zone_ip;
-            }
-
-            if($req->featured_status == 'on'){
-                $featured_status = 1;
-            }
+            } 
 
             $createType = $req->create_type;
 
@@ -610,7 +606,7 @@ class AjaxController extends Controller
                 'host_type'        => 'member',
                 'host_member_id'   =>$user->id, 
                 'event_category'   => $req->event_category,
-                'featured_status'  => $featured_status ?? 0,
+                'featured_status'  => 0,
                 'audience_country' => $req->audience_country,
                 'created_by'=> $user->id,
             ]);
@@ -780,11 +776,8 @@ class AjaxController extends Controller
                             : null;  
 
                 $time_zone = $req->time_zone_ip;
-            } 
-
-            if($req->featured_status == 'on'){
-                $featured_status = 1;
-            }
+            }  
+            
 
             if($req->action_type == 'publish'){
                 $published_at = Carbon::now();
@@ -823,7 +816,7 @@ class AjaxController extends Controller
                 'host_type'       => 'member',
                 'host_member_id'  => $user->id, 
                 'event_category' => $req->event_category,
-                'featured_status' => $featured_status ?? 0,
+                'featured_status' => 0,
                 'audience_country' => $req->audience_country,
                 'updated_by'=> $user->id,
 

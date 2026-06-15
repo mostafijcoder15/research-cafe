@@ -2192,7 +2192,8 @@ textarea {
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label">Visibility &amp; Tags</div>
                                 <div class="row g-3">
-                                    <div class="form-group col-md-6">
+                                    <input type="hidden" name="event_category" value="Workshop"/>
+                                    {{-- <div class="form-group col-md-6">
                                         <label class="form-label">Workshop Category</label>
                                         <select class="form-control" name="event_category">
                                             <option selected disabled>Select category</option>
@@ -2209,7 +2210,7 @@ textarea {
                                         <div class="check-group">
                                             <label class="check-item"><input type="checkbox" name="featured_status" {{ old('featured_status', $editEvent->featured_status) === 1 ? 'checked' : '' }}/><span class="check-box"></span> Yes — promote on homepage</label>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <div class="form-group col-md-12">
                                         <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
                                         <div class="tag-input-wrap" id="p1-tags">

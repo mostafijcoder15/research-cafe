@@ -709,7 +709,7 @@ class ResearchCafeController extends Controller
     }
 
     public function manageSessionDetails(){
-        return view('research_cafe.manage_session_details');
+        return view('research_cafe.cafe_host.manage_session_details');
     }
 
     public function researchHostEarnings(){
