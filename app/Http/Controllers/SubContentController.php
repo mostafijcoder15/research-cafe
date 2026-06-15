@@ -92,32 +92,54 @@ class SubContentController extends Controller
             $hostUser = Auth::guard('researchcafe')->user();
 
             $hostEvents = Event::where('host_member_id', $hostUser->id)
-                // ->whereIn('create_type', ['workshop', 'course'])
-                // ->when($req->filled('search_value'), function ($q) use ($req) {
-                //     $q->where('title', 'like', '%' . $req->search_value . '%');
-                // }) 
+
+                // Default: only publish for all tabs except draft
+                ->when($req->filter_status !== 'draft' && $req->filter_status !== 'archive' && $req->filter_status !== 'approval_awaiting', function ($q) {
+                    $q->where('action_type', 'publish')
+                      ->where('end_date', '>', now());
+                })
+
+                // Event filter
                 ->when($req->filter_status === 'event', function ($q) {
                     $q->where('create_type', 'event');
                 })
+
+                // Course filter
                 ->when($req->filter_status === 'course', function ($q) {
                     $q->where('create_type', 'course');
                 })
+
+                // Workshop filter
                 ->when($req->filter_status === 'workshop', function ($q) {
                     $q->where('create_type', 'workshop');
-                }) 
+                })
+
+                // ARCHIVE = publish + expired
                 ->when($req->filter_status === 'archive', function ($q) {
-                    $q->where('action_type', 'publish');
-                }) 
+                    $q->where('action_type', 'publish')
+                      ->where('end_date', '<', now());
+                })
+
+                // DRAFT = only draft
                 ->when($req->filter_status === 'draft', function ($q) {
                     $q->where('action_type', 'draft');
-                }) 
+                })
+
+                // PAID = publish + paid
                 ->when($req->filter_status === 'paid', function ($q) {
-                    $q->where('admission_type', 'paid');
-                }) 
+                    $q->where('admission_type', 'paid')
+                      ->where('action_type', 'publish');
+                })
+
+                // APPROVAL WAITING = pending + expired
+                ->when($req->filter_status === 'approval_awaiting', function ($q) {
+                    $q->where('action_type', 'pending'); 
+                })  
                 ->orderByDesc('created_at')
                 ->get();
 
             $data['hostEvents'] = $hostEvents;
+
         }elseif($name=="course_content_review_publish_section"){
 
             $editCourse = Event::with([

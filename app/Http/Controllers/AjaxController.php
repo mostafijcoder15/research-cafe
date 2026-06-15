@@ -390,9 +390,7 @@ class AjaxController extends Controller
                     ], 403);
                 }
             }
-        }elseif($name=="profile_photo_upload"){
-
-            //info($req->all());
+        }elseif($name=="profile_photo_upload"){ 
 
             $user = Auth::guard('researchcafe')->user();
 
@@ -418,6 +416,7 @@ class AjaxController extends Controller
             return response([
                 'msg' => 'Profile photo uploaded successfully.',
             ]);
+
         }elseif($name=="create_course_workshop"){
             $rules = [
                 'title'       => 'required|string|max:255',
@@ -1102,13 +1101,37 @@ class AjaxController extends Controller
             $event->sessions()->delete();
             $event->skills()->delete(); 
             $event->tags()->delete();
-            //$event->event_reg_members()->delete();
+            $event->event_reg_members()->delete();
 
             // Finally delete event
             $event->delete();
             return response(
                 ['msg'=>'Deleted successfully.']
             );
+
+        }elseif($name=="update_about_yourself"){
+
+            $validator = \Validator::make($req->all(), [
+                'about_yourself' => 'required|string',
+            ],[
+                'about_yourself.required'=>'The about yourself field is required.',
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+             }
+
+             $user = Auth::guard('researchcafe')->user();
+
+             ResearchCafe::where('id', $user->id)->update([
+                 'about_yourself' => $req->about_yourself,
+             ]);
+
+             return response([
+                 'msg' => 'About yourself updated successfully.',
+                 'about_yourself' => $req->about_yourself,
+             ]);
         }
            
     }
