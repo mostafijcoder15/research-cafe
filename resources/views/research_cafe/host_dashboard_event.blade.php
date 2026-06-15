@@ -307,6 +307,15 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('host-dashboard') }}">Host Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Manage Session</li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-12">
 				<!-- ── Hero Banner ── -->
                 <div class="hero mb-4">
                     <div class="hero-bg"></div>
