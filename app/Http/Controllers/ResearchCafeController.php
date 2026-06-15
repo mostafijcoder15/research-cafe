@@ -640,6 +640,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.host_earnings');
     }
 
+    public function researchHostRegistration(){
+        return view('research_cafe.host_registration');
+    }
+
 
     public function hostCourseCreate(){
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
