@@ -107,9 +107,9 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboardV2'])
         ->name('cafe-host-dashboard-v2');
 
-        Route::get('host-dashboard-event',
-                [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboardEvent'])
-        ->name('cafe-host-dashboard-event');
+        Route::get('manage-session-details',
+                [App\Http\Controllers\ResearchCafeController::class,'manageSessionDetails'])
+        ->name('cafe-manage-session-details');
 
         Route::get('host/course/create',
                 [App\Http\Controllers\ResearchCafeController::class,'hostCourseCreate'])

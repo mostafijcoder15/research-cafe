@@ -590,16 +590,87 @@ class ResearchCafeController extends Controller
 
         $counts = Event::query()
             ->where('host_member_id', $hostUser->id)
-            ->where('status', 1) 
+            ->where('status', 1)
             ->selectRaw("
-                COUNT(*) as allCount,
-                SUM(CASE WHEN create_type = 'event' THEN 1 ELSE 0 END) as eventCount,
-                SUM(CASE WHEN create_type = 'workshop' THEN 1 ELSE 0 END) as workshopCount,
-                SUM(CASE WHEN create_type = 'course' THEN 1 ELSE 0 END) as courseCount,
-                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as activeCount, 
-                SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as draftCount
-                ")
+                SUM(CASE 
+                    WHEN action_type = 'publish' 
+                    AND end_date > NOW()
+                    THEN 1 ELSE 0 
+                    END
+                ) as allCount,
+
+                SUM(
+                    CASE
+                        WHEN create_type = 'event'
+                        AND action_type = 'publish'
+                        AND end_date > NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as eventCount,
+
+                SUM(
+                    CASE
+                        WHEN create_type = 'workshop'
+                        AND action_type = 'publish'
+                        AND end_date > NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as workshopCount,
+
+                SUM(
+                    CASE
+                        WHEN create_type = 'course'
+                        AND action_type = 'publish'
+                        AND end_date > NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as courseCount,
+
+                SUM(CASE 
+                    WHEN action_type = 'pending' 
+                    THEN 1 ELSE 0 END
+                ) as approvalAwaitingCount,
+
+                SUM(CASE 
+                    WHEN action_type = 'draft' 
+                    AND end_date > NOW()
+                    THEN 1 ELSE 0 
+                    END
+                ) as draftCount,
+
+                SUM(
+                    CASE
+                        WHEN action_type = 'publish'
+                        AND end_date < NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as archiveCount
+            ")
             ->first(); 
+
+        $baseQuery = Event::where('host_member_id', $hostUser->id)
+            ->where('action_type', 'publish')
+            ->where('status', 1);
+
+        $totalSession = (clone $baseQuery)->count();
+
+        $totalUpcoming = (clone $baseQuery)
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now())
+            ->count();
+
+        $totalUpcomingCurrentMonth = (clone $baseQuery)
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now())
+            ->whereMonth('start_date', now()->month)
+            ->whereYear('start_date', now()->year)
+            ->count();
+
+        $nextUpcomingDate = (clone $baseQuery)
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now())
+            ->orderBy('start_date', 'asc')
+            ->value('start_date'); 
 
         $hour = now()->hour;
 
@@ -616,15 +687,20 @@ class ResearchCafeController extends Controller
         $data = [
             'hostUser'      => $hostUser,
             'greeting'      => $greeting, 
+            'totalSession'  => $totalSession, 
             'allCount'      => $counts->allCount,
             'eventCount'    => $counts->eventCount,
             'workshopCount' => $counts->workshopCount,
             'courseCount'   => $counts->courseCount,
-            'activeCount'   => $counts->activeCount,
+            'approvalAwaitingCount'   => $counts->approvalAwaitingCount,
+            'archiveCount'  => $counts->archiveCount,
             'draftCount'    => $counts->draftCount,
+            'totalUpcoming' => $totalUpcoming,
+            'totalUpcomingCurrentMonth' => $totalUpcomingCurrentMonth,
+            'nextUpcomingDate' => $nextUpcomingDate,
         ];
 
-       // dd($data);
+        
         return view('research_cafe.cafe_host.host_dashboard', $data);
     }
 
@@ -632,8 +708,8 @@ class ResearchCafeController extends Controller
         return view('research_cafe.host_dashboard_design');
     }
 
-    public function researchHostDashboardEvent(){
-        return view('research_cafe.host_dashboard_event');
+    public function manageSessionDetails(){
+        return view('research_cafe.manage_session_details');
     }
 
     public function researchHostEarnings(){

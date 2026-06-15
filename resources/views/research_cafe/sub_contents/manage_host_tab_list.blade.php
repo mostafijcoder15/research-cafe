@@ -61,7 +61,7 @@
                                         Registration closes on {{ $regDateTime->format('d M Y') }}
                                     </span>
                                     <div class="bold-line hov_clr">
-                                        <a href="#">{{ $event->title }}</a>
+                                        <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a>
                                     </div>
                                 </div>
                                 <div class="item-status-dot upcoming"></div>
@@ -96,7 +96,7 @@
                                     {{ $format['label'] }}
                                     <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">
                                         {{-- Research Hub, Gulshan-1, Dhaka --}}
-                                        {{ $event->venue_name ? ' - ' . $event->venue_name : '' }}
+                                        {{ $event->venue_name ? '  ' . $event->venue_name : '' }}
                                         {{ $event->venue_address ? ', ' . $event->venue_address  : '' }}
                                         {{ $event->venue_city ? ', ' . $event->venue_city  : '' }} 
                                     </a>
@@ -125,20 +125,44 @@
                             </div>
                             <div class="item-stat"><span class="item-stat-val">£175</span><span class="item-stat-lbl">Earnings</span></div>
                         </div>
-                        <span class="status-badge upcoming">Upcoming</span>
+                        @php
+                            $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);
+                            $isCompleted = $event->action_type === 'publish';
+                            $isApprovalAwaiting = $event->action_type === 'pending';
+                            $isDraft = $event->action_type === 'draft';
+                        @endphp
+                        @if($isUpcoming && !$isApprovalAwaiting && !$isDraft)
+                            <span class="status-badge upcoming">Upcoming</span>
+                        @elseif($isCompleted)
+                            <span class="status-badge completed">Completed</span>
+                        @elseif($isApprovalAwaiting)
+                            <span class="status-badge approval">Awaiting Approval</span>
+                        @elseif($isDraft)
+                            <span class="status-badge draft">Draft</span>
+                        @endif
                         <div class="card-actions"> 
-                                @if($event->create_type === 'workshop')
+                            @if($event->create_type === 'workshop')
+                                <a href="{{ route('cafe-host-workshop-edit', ['id' => $event->id]) }}" class="btn-link">
                                     <button class="btn-rc-light-sm">
-                                        <a href="{{ route('cafe-host-workshop-edit', ['id' => $event->id]) }}" class="btn-link">Edit</a>
+                                        Edit
                                     </button>
-                                @endif
-                                @if($event->create_type === 'course')
+                                </a>
+                            @endif
+                            @if($event->create_type === 'course')
+                                <a href="{{ route('cafe-host-course-edit', ['id' => $event->id]) }}" class="btn-link">
                                     <button class="btn-rc-light-sm">
-                                        <a href="{{ route('cafe-host-course-edit', ['id' => $event->id]) }}" class="btn-link">Edit</a>
+                                        Edit
                                     </button>
-                                @endif  
-                            <button class="btn-rc-light-sm delete_event" data-id="{{$event->id}}">Delete</button>
-                            <button class="btn-rc-light-sm">Manage →</button>
+                                </a>
+                            @endif  
+                            @if($isApprovalAwaiting || $isDraft)
+                                <button class="btn-rc-light-sm delete_event" data-id="{{$event->id}}">Delete</button>
+                            @endif
+                            <a href="{{ route('cafe-host-course-edit', ['id' => $event->id]) }}">
+                                <button class="btn-rc-light-sm">
+                                    Manage →
+                                </button>
+                            </a>
                         </div>
                     </div>
                 </div>
