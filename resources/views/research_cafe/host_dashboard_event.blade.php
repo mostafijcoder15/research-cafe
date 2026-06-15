@@ -8,6 +8,11 @@
 .hero .hero-content .sec-eyebrow::before {
     background: var(--text-muted);
 }
+.hero .hero-content h1 {
+    font-size: 1.25rem !important;
+    font-weight: 700;
+
+}
 .hero h1 span {
     font-weight: 400;
 }
@@ -23,23 +28,22 @@
 /* ══════════════════════════════════════
    SESSION STATUS CARD
 ══════════════════════════════════════ */
-.status-card {
-	min-height: 20.7rem;
+.status-card #statusOptions {
+	display: flex;
+    gap: 12px;
 }
 #statusOptions .status-option {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	padding: 7px 14px;
+	padding: 10px 14px;
 	background: var(--surface-alt);
 	border-radius: var(--radius-sm);
 	cursor: pointer;
 	margin-bottom: 8px;
 	transition: all .15s;
 	user-select: none;
-}
-#statusOptions .status-option:last-child {
-	margin-bottom: 0;
+    width: 14rem;
 }
 #statusOptions .status-option:hover:not([class*="selected"]) {
 	background: var(--primary-soft);
@@ -84,23 +88,17 @@
 	border-color: var(--accent);
 	box-shadow: 0 0 0 3px rgba(192, 57, 43, .2);
 }
-#statusOptions .status-option .status-dot {
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
-	flex-shrink: 0;
+#statusOptions .status-option.selected-upcoming .status-info .bold-line-sm{
+    color: var(--primary);
 }
-#statusOptions .status-option .status-dot-upcoming {
-	background: var(--primary);
+#statusOptions .status-option.selected-ongoing .status-info .bold-line-sm{
+    color: var(--warning);
 }
-#statusOptions .status-option .status-dot-ongoing {
-	background: var(--warning);
+#statusOptions .status-option.selected-completed .status-info .bold-line-sm{
+    color: var(--success);
 }
-#statusOptions .status-option .status-dot-completed {
-	background: var(--success);
-}
-#statusOptions .status-option .status-dot-cancelled {
-	background: var(--accent);
+#statusOptions .status-option.selected-cancelled .status-info .bold-line-sm{
+    color: var(--accent);
 }
 #statusOptions .status-option .status-info {
 	flex: 1;
@@ -119,34 +117,24 @@
 	opacity: .55;
 	cursor: not-allowed;
 }
-.status-saved-note {
-	text-align: center;
-}
 /* ══════════════════════════════════════
    FEE BREAKDOWN CARD
 ══════════════════════════════════════ */
-.fee-card {
-	background: linear-gradient(135deg, #50519e 0%, #50519e 60%, #50519e 100%);
-	border-radius: var(--radius);
-	position: relative;
-	overflow: hidden;
+.status-card .sec-label::after{
+    display: none;
 }
-.fee-card::before {
-	content: '£';
-	position: absolute;
-	right: 16px;
-	top: 8px;
-	font-size: 72px;
-	font-weight: 800;
-	color: rgba(255, 255, 255, 0.05);
-	line-height: 1;
-	pointer-events: none;
+.fee-card{
+    background: #f4f4f5;
+    border-radius: var(--radius);
+    padding: 1rem;
 }
-.fee-card .sec-label {
-    color: #f0c040;
-}
-.fee-card .sec-label::after {
-    background: #6a6bac;
+.fee-card .gen-badge.breakdown{
+    background: #f0c0405e;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #8f6800;
+    margin-bottom: 6px;
+    padding: 4px 10px;
 }
 .fee-card .fee-row {
 	display: flex;
@@ -156,16 +144,12 @@
 	font-size: 13px;
 }
 .fee-card .fee-row .fee-lbl {
-	color: rgba(255, 255, 255, 0.65);
+	font-size: 12.5px;
+    color: #8886aa;
 	font-weight: 500;
-}
-.fee-card .fee-row .fee-lbl.muted {
-	color: rgba(255, 255, 255, 0.45);
-	font-size: 12px;
 }
 .fee-card .fee-row .fee-val {
 	font-weight: 700;
-	color: #fff;
 }
 .fee-card .fee-row .fee-val.green {
 	color: #6ee7a0;
@@ -182,9 +166,6 @@
 	color: var(--text-muted);
 }
 .fee-card .fee-total-row {
-	margin-top: 10px;
-	padding-top: 12px;
-	border-top: 1px solid rgba(255, 255, 255, 0.15);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -194,25 +175,24 @@
 	font-weight: 800;
 	letter-spacing: 1px;
 	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.7);
 }
 .fee-card .fee-total-row .fee-total-val {
 	font-size: 22px;
 	font-weight: 800;
-	color: #f0c040;
+	color: #50519e;
 	letter-spacing: -0.5px;
 }
 .fee-card .fee-notice {
 	margin-top: 10px;
     padding: 8px 10px;
-    background: rgb(157 131 67 / 38%);
+    background: rgb(241 225 187 / 38%);
     border-radius: var(--radius-sm);
     font-size: 12px;
     font-weight: 600;
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #e2b544;
+    color: #c4992b;
 }
 .fee-card .fee-notice .fi {
 	font-size: 12px;
@@ -337,24 +317,23 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <div class="sec-eyebrow">Event Dashboard</div>
+                                <div class="sec-eyebrow">Manage Session</div>
                                 <h1>4th Research Café Session</h1>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
-                                    10 Apr 2026, 3:00 – 5:00 PM
+                                    <span class="bold">10 Apr 2026</span>
                                 </span>
                                 <span class="hero-sub ms-2">
-                                    <i class="fi fi-rr-marker"></i>
-                                    <span class="gen-badge me-1">In-Person</span>
-                                    Research Hub, Gulshan-1, Dhaka
+                                    <i class="fi fi-rr-clock"></i>
+                                    <span class="bold">3:00 – 5:00 PM</span>
+                                </span>
+                                <span class="hero-sub ms-2">
+                                    <span class="gen-badge">In-Person</span>
                                 </span>
                                 <br>
-                                <span class="hero-sub mt-1 d-inline-block">
-                                    <i class="fi fi-rr-user"></i>
-                                    Dr. Tanvir Ahmed
-                                </span>
-                                <span class="hero-sub ms-2 mt-1 d-inline-block">
-                                    <span class="gen-bdg-bold">EVT-2026-001</span>
+                                <span class="hero-sub">
+                                    <i class="fi fi-rr-marker"></i>
+                                    Research Hub, Gulshan-1, Dhaka
                                 </span>
                             </div>
                             <div class="col-auto">
@@ -371,10 +350,6 @@
                                         <div class="stat-value">5</div>
                                         <div class="stat-label">Days Left</div>
                                     </div>
-                                    <div class="stat-card">
-                                        <div class="stat-value">£175</div>
-                                        <div class="stat-label">Your Earnings (70%)</div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -382,81 +357,89 @@
                     <div class="hero-rule"></div>
                 </div>
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-12">
                         <!-- Session Status -->
                         <div class="rc-card status-card">
                             <div class="sec-label">Update Session Status</div>
-                            <div id="statusOptions">
-                                <div class="status-option selected-upcoming" data-val="upcoming" onclick="selectStatus(this)">
-                                    <div class="status-radio"></div>
-                                    <div class="status-dot status-dot-upcoming"></div>
-                                    <div class="status-info">
-                                        <span class="bold-line-sm">Upcoming</span>
-                                        <span class="light-text mt-0 ms-2">Scheduled, not yet started</span>
+                            <div class="row">
+                                <div class="col-md-10">
+                                    <div id="statusOptions">
+                                        <div class="status-option selected-upcoming" data-val="upcoming" onclick="selectStatus(this)">
+                                            <div class="status-radio"></div>
+                                            <div class="status-info">
+                                                <div class="bold-line-sm">Upcoming</div>
+                                                <div class="light-text mt-0">Scheduled, not yet started</div>
+                                            </div>
+                                        </div>
+                                        <div class="status-option" data-val="ongoing" onclick="selectStatus(this)">
+                                            <div class="status-radio"></div>
+                                            <div class="status-info">
+                                                <div class="bold-line-sm">Ongoing</div>
+                                                <div class="light-text mt-0">Session is currently in progress</div>
+                                            </div>
+                                        </div>
+                                        <div class="status-option" data-val="completed" onclick="selectStatus(this)">
+                                            <div class="status-radio"></div>
+                                            <div class="status-info">
+                                                <div class="bold-line-sm">Completed</div>
+                                                <div class="light-text mt-0">Session ended successfully</div>
+                                            </div>
+                                        </div>
+                                        <div class="status-option" data-val="cancelled" onclick="selectStatus(this)">
+                                            <div class="status-radio"></div>
+                                            <div class="status-info">
+                                                <div class="bold-line-sm">Cancelled</div>
+                                                <div class="light-text mt-0">Session was cancelled</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="status-option" data-val="ongoing" onclick="selectStatus(this)">
-                                    <div class="status-radio"></div>
-                                    <div class="status-dot status-dot-ongoing"></div>
-                                    <div class="status-info">
-                                        <span class="bold-line-sm">Ongoing</span>
-                                        <span class="light-text mt-0 ms-2">Session is currently in progress</span>
-                                    </div>
-                                </div>
-                                <div class="status-option" data-val="completed" onclick="selectStatus(this)">
-                                    <div class="status-radio"></div>
-                                    <div class="status-dot status-dot-completed"></div>
-                                    <div class="status-info">
-                                        <span class="bold-line-sm">Completed</span>
-                                        <span class="light-text mt-0 ms-2">Session ended successfully</span>
-                                    </div>
-                                </div>
-                                <div class="status-option" data-val="cancelled" onclick="selectStatus(this)">
-                                    <div class="status-radio"></div>
-                                    <div class="status-dot status-dot-cancelled"></div>
-                                    <div class="status-info">
-                                        <span class="bold-line-sm">Cancelled</span>
-                                        <span class="light-text mt-0 ms-2">Session was cancelled</span>
-                                    </div>
+                                <div class="col-md-2">
+                                    <button class="btn gen_btn status-save-btn" id="statusSaveBtn" onclick="saveStatus()">
+                                        <i class="fi fi-rr-check-circle"></i> Save Status
+                                    </button>
                                 </div>
                             </div>
-                            <button class="btn gen_btn status-save-btn mt-3" id="statusSaveBtn" onclick="saveStatus()">
-                                <i class="fi fi-rr-check-circle"></i> Save Status
-                            </button>
-                            <div class="light-text status-saved-note" id="statusSavedNote"></div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <!-- Fee Breakdown -->
-                        <div class="rc-card fee-card">
-                            <div class="sec-label">Your Earnings Breakdown</div>
-                            <div class="fee-row">
-                                <span class="fee-lbl">Event fee / student</span>
-                                <span class="fee-val">£50</span>
-                            </div>
-                            <div class="fee-row">
-                                <span class="fee-lbl">Paid registrations</span>
-                                <span class="fee-val" id="fee-paid-count">5 members</span>
-                            </div>
-                            <div class="fee-row">
-                                <span class="fee-lbl">Gross collected</span>
-                                <span class="fee-val" id="fee-gross">£250</span>
-                            </div>
-                            <div class="fee-row">
-                                <span class="fee-lbl muted">Platform commission (30%)</span>
-                                <span class="fee-val red" id="fee-commission">− £75</span>
-                            </div>
-                            <div class="fee-row">
-                                <span class="fee-lbl muted">Waived fees (1 member)</span>
-                                <span class="fee-val fee-val-muted">£0</span>
-                            </div>
-                            <div class="fee-total-row">
-                                <span class="fee-total-lbl">Your Share (70%)</span>
-                                <span class="fee-total-val" id="fee-total">£175</span>
-                            </div>
-                            <div class="fee-notice">
-                                <i class="fi fi-rr-information fee-notice-icon"></i>
-                                Payment processed after session is marked <strong>Completed</strong>
+                            <div class="fee-card mt-3">
+                                <div class="gen-badge breakdown">Your Earnings Breakdown</div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="fee-row">
+                                            <span class="fee-lbl">Session fee / per member</span>
+                                            <span class="fee-val">£50</span>
+                                        </div>
+                                        <div class="fee-row">
+                                            <span class="fee-lbl">Paid registrations</span>
+                                            <span class="fee-val" id="fee-paid-count">5 members</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="fee-row">
+                                            <span class="fee-lbl">Gross collected</span>
+                                            <span class="fee-val" id="fee-gross">£250</span>
+                                        </div>
+                                        <div class="fee-row">
+                                            <span class="fee-lbl muted">Platform commission (30%)</span>
+                                            <span class="fee-val red" id="fee-commission">− £75</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="fee-row">
+                                            <span class="fee-lbl muted">Waived fees (1 member)</span>
+                                            <span class="fee-val fee-val-muted">£0</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="fee-total-row">
+                                            <span class="fee-total-lbl">Your Share (70%)</span>
+                                            <span class="fee-total-val" id="fee-total">£175</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fee-notice">
+                                    <i class="fi fi-rr-information fee-notice-icon"></i>
+                                    Payment will be processed after session is marked <strong>Completed</strong>
+                                </div>
                             </div>
                         </div>
                     </div>
