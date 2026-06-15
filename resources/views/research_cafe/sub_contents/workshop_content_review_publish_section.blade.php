@@ -380,7 +380,7 @@
                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                 <div class="d-flex gap-3">
                     <button class="btn-rc btn-outline" type="submit" data-action="draft" {{ $editEvent->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
-                    <button class="btn-rc btn-rc-primary" type="submit" data-action="publish"  onclick="document.getElementById('pub-modal').classList.add('active')">
+                    <button class="btn-rc btn-rc-primary" type="submit" data-action="pending"  onclick="document.getElementById('pub-modal').classList.add('active')">
                     <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
                     </button>
                 </div>
@@ -394,7 +394,7 @@
             <div class="publish-panel">
                 <div class="publish-panel-title">Ready to go live?</div>
                 <div class="publish-panel-desc">Your workshop will be visible to your selected audience immediately after publishing.</div>
-                <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="publish"  onclick="document.getElementById('pub-modal').classList.add('active')">
+                <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="pending"  onclick="document.getElementById('pub-modal').classList.add('active')">
                 <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
                 </button>
                 <button class="btn-ghost-white w-100" type="submit" data-action="draft" {{ $editEvent->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>

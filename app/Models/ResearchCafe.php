@@ -20,6 +20,7 @@ class ResearchCafe extends Authenticatable
         'first_name',
         'last_name',
         'phone',
+        'about_yourself',
         'study_field',
         'email',
         'membership_number',

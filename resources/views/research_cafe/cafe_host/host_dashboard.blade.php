@@ -542,7 +542,7 @@
                                 </h1>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar-day"></i>
-                                    Upcoming sessions this month <span class="bold">3</span>
+                                    Upcoming sessions this month <span class="bold">{{ $totalUpcomingCurrentMonth }}</span>
                                 </span>
                                 <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-hourglass-start"></i>
@@ -552,14 +552,14 @@
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">14</div>
+                                        <div class="stat-value">{{ $totalSession }}</div>
                                         <div class="stat-label">Total Sessions</div>
-                                        <div class="stat-delta"> 2 this month</div>
+                                        <div class="stat-delta"> {{ $totalUpcomingCurrentMonth }} this month</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">3</div>
+                                        <div class="stat-value"> {{ $totalUpcoming }}</div>
                                         <div class="stat-label">Upcoming</div>
-                                        <div class="stat-delta">Next: 10 Apr</div>
+                                        <div class="stat-delta">Next: {{ $nextUpcomingDate ? \Carbon\Carbon::parse($nextUpcomingDate)->format('d M') : '' }}</div>
                                     </div>
                                     <div class="stat-card">
                                         <div class="stat-value text-warning">£1,820</div>
@@ -567,7 +567,7 @@
                                         <div class="stat-delta">£245 vs last month</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value text-danger">2</div>
+                                        <div class="stat-value text-danger">-</div>
                                         <div class="stat-label">Pending Actions</div>
                                         <div class="stat-delta text-danger">Needs attention</div>
                                     </div>
@@ -593,19 +593,22 @@
                             </button>
                         </div>
                     </div>
-                    <p class="mt-3 mb-0 about-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Optio consequatur eos libero voluptate unde. Laboriosam, optio quos, iure, inventore nemo hic ut minus non praesentium similique atque voluptas enim dolorum eligendi minima. Quidem id voluptates quibusdam magnam sed, laborum ea?</p>
-                    {{-- <span class="text-danger mt-3 d-block">No information available.</span> --}}
-                    <div class="row edit-about-form mt-3">
-                        <div class="col-md-10 pe-0">
-                            <textarea class="form-control" name="" id="" rows="2">Enter text here ...</textarea>
+
+                    <p class="mt-3 mb-0 about-text">{{ $hostUser->about_yourself }}</p>
+                    <form method="POST" action="{{route('ajax-post', ['name'=>'update_about_yourself'])}}"  class="update_about_form">
+                        <div class="row edit-about-form mt-3"> 
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                            <div class="col-md-10 pe-0">
+                                <textarea class="form-control" name="about_yourself"  rows="2" placeholder="Enter text here ...">{{ $hostUser->about_yourself }}</textarea>
+                            </div>
+                            <div class="col-md-2 text-center">
+                                <button type="button" class="btn gen_btn_cl mt-2 close-about-form">
+                                    <i class="fi fi-rr-cross"></i>
+                                </button>
+                                <button class="btn gen_btn mt-2">Update</button>
+                            </div>
                         </div>
-                        <div class="col-md-2 text-center">
-                            <button type="button" class="btn gen_btn_cl mt-2 close-about-form">
-                                <i class="fi fi-rr-cross"></i>
-                            </button>
-                            <button type="submit" class="btn gen_btn mt-2">Update</button>
-                        </div>
-                    </div>
+                    </form>
                 </div>
                 <div class="section-controls">
                     <div class="tab-bar">
@@ -619,15 +622,15 @@
                         @if($workshopCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="workshop" id="tab-workshop">Workshops <span class="tab-count" id="cnt-workshop">{{ $workshopCount }}</span></button>
                         @endif
-                        @if($activeCount > 0)  
-                            <button class="tab-btn tab_section_filter" data-status="archive" id="tab-archive">Archive <span class="tab-count" id="cnt-archive">{{ $activeCount }}</span></button>
+                        @if($archiveCount > 0)  
+                            <button class="tab-btn tab_section_filter" data-status="archive" id="tab-archive">Archive <span class="tab-count" id="cnt-archive">{{ $archiveCount }}</span></button>
                         @endif
                         @if($draftCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="draft" id="tab-draft">Drafts <span class="tab-count" id="cnt-draft">{{ $draftCount }}</span></button>
                         @endif
-                        {{-- @if($approvalCount > 0) --}}
-                            <button class="tab-btn tab_section_filter" data-status="approval" id="tab-approval"><i class="fi fi-rr-triangle-warning"></i>Approval Awaiting <span class="tab-count" id="cnt-approval">{{ '0' }}</span></button>
-                        {{-- @endif  --}}
+                        @if($approvalAwaitingCount > 0)
+                            <button class="tab-btn tab_section_filter" data-status="approval_awaiting" id="tab-approval"><i class="fi fi-rr-triangle-warning"></i>Approval Awaiting <span class="tab-count" id="cnt-approval">{{ $approvalAwaitingCount }}</span></button>
+                        @endif 
                     </div>
                     <div class="section-filter-group">
                         <div class="bc-search">
@@ -1632,6 +1635,17 @@
             fetch_sub_content(
                 '#manage_host_tab_list',url
             );
+        });
+
+        $('.update_about_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this); 
+            ajax_form(self, function(form, res){ 
+                $('.about-text').text(res.about_yourself);
+                form.find('textarea[name="about_yourself"]').val(res.about_yourself);
+                $(".edit-about-form").slideUp(300);
+                $(".about-text").slideToggle(300);
+            });
         });
     });
 
