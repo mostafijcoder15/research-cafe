@@ -717,7 +717,11 @@ class ResearchCafeController extends Controller
     }
 
     public function researchHostRegistration(){
-        return view('research_cafe.host_registration');
+        $hostUser = Auth::guard('researchcafe')->user();
+        $data = [
+            'hostUser' => $hostUser,
+        ];
+        return view('research_cafe.cafe_host.host_registration', $data);
     }
 
 

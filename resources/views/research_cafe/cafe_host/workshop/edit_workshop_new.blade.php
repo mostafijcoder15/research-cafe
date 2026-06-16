@@ -1746,7 +1746,7 @@ textarea {
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('cafe/host-dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('/host-dashboard') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="javascript:void(0)">All Workshop</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit Workshop</li>
                     </ul>
@@ -2285,7 +2285,7 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <a href="{{ url('host-dashboard')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline">Save as Draft</button> --}}
                                 <button type="submit" class="btn-rc btn-rc-primary btn-continue" data-step="2">
                                     Continue to Next Step
@@ -2429,7 +2429,7 @@ textarea {
                         <div class="pub-modal-title">Workshop Published!</div>
                         <div class="pub-modal-desc">Your workshop <strong>"{{ $editEvent->title }}"</strong> is now live and visible to your selected audience.</div>
                         <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
-                        <a href="{{ url('admin/manage-workshop') }}">View Workshop →</a>
+                        <a href="{{ url('/host-dashboard') }}">View Workshop →</a>
                         </button>
                     </div>
                 </div>
@@ -3444,6 +3444,7 @@ textarea {
         ); 
 
         var baseUrl = "{{ url('/') }}";
+         
 
         $(".workshop_continue_to_review").on('click', function(e){
             e.preventDefault();
@@ -3498,8 +3499,8 @@ textarea {
                 }
 
                 //  ONLY publish button triggers redirect
-                if(action === 'publish'){
-                    window.location.href = baseUrl + '/cafe/host-dashboard';
+                if(action === 'pending'){
+                    window.location.href = baseUrl + '/host-dashboard';
                     return;
                 }
 

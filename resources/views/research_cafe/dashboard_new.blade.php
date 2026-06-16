@@ -3193,7 +3193,7 @@
                                                     Maximum Participant {{ $capacity }}
                                                 </span>
                                             </div>
-                                            @if($isClosed)
+                                            {{-- @if($isClosed) --}}
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
                                                 <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
                                                 <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
@@ -3201,7 +3201,7 @@
                                                 </button>
                                             </a>
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ $latestCourse->admission_currency }} {{ $formattedAmount }}</button> --}}
-                                            @endif
+                                            {{-- @endif --}}
                                         </div>
                                     </div>
                                 </div>

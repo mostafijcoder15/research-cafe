@@ -101,7 +101,7 @@
                                     @endif
                                 </div>
                                 @if($event->host_status == 1)
-                                    <span class="gen-badge orange mb-1"> 
+                                    <span class="gen-badge orange mt-1"> 
                                         Host
                                     </span>
                                 @endif
