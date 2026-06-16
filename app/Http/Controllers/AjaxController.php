@@ -780,9 +780,9 @@ class AjaxController extends Controller
             }  
             
 
-            if($req->action_type == 'publish'){
-                $published_at = Carbon::now();
-            }
+            // if($req->action_type == 'pending'){
+            //     $published_at = Carbon::now();
+            // }
 
 
             $editEvent = Event::findOrFail($req->id);
@@ -791,7 +791,7 @@ class AjaxController extends Controller
             $editEvent->update([
                 'action_type'  => $req->action_type,
                 'event_by'     => $req->event_by ?? 'Research Café',
-                'published_at' => $published_at ?? null,
+                //'published_at' => $published_at ?? null,
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
@@ -1074,10 +1074,10 @@ class AjaxController extends Controller
                 return response(['msg' => 'Please review and publish it.']);
             }
 
-            if (in_array($req->action_type, ['draft', 'publish'])) {
+            if (in_array($req->action_type, ['draft', 'pending'])) {
                 $message = $req->action_type === 'draft'
                     ? 'Saved as draft successfully.'
-                    : 'Published successfully.';
+                    : 'Updated successfully.';
 
                 return response([
                     'msg' => $message,
