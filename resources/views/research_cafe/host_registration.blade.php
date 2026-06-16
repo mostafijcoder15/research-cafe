@@ -11,15 +11,22 @@
 .hero .hero-content .hero-sub {
     max-width: 650px;
 }
-.hero .hero-content .right-box{
-    background: #fff;
-    padding: 1rem;
-    border-radius: 20px;
-    width: 16rem;
+.hero .hero-sub .bold {
+    font-weight: 700;
 }
-.hero .hero-content .right-box .d-flex{
-    gap: 8px;
-    flex-flow: wrap;
+.hero .hero-content .right-box{
+    /* background: #fff;
+    padding: 1rem;
+    border-radius: 20px; */
+    width: 10rem;
+}
+.hero .hero-content .right-box .role-type{
+    display: table-caption;
+}
+.hero .hero-content .right-box .role-type .gen-badge{
+    background: transparent !important;
+    font-weight: 600;
+    padding: 3px 0;
 }
 .hero .hero-content .gen-badge.role-phd-applicant {
     background: rgba(45, 43, 85, 0.09) !important;
@@ -33,6 +40,184 @@
     background: rgba(212, 71, 42, 0.10) !important;
     color: var(--accent);
 }
+.form-control[readonly] {
+    background-color: #ede8ec;
+}
+.form-control:disabled {
+    background-color: #ede8ec;
+}
+/* ── Check Grid ── */
+#hostInterestGrid .rc-check-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--navy);
+	background: var(--surface-alt);
+	border: 1.5px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 10px 12px;
+	cursor: pointer;
+	transition: all 0.15s;
+	margin-bottom: 0;
+	height: 100%;
+}
+#hostInterestGrid .rc-check-item.workshop:hover {
+	border-color: #a8ddd5;
+}
+#hostInterestGrid .rc-check-item.course:hover {
+	border-color: #f5b89a;
+}
+#hostInterestGrid .rc-check-item input {
+	width: 15px;
+	height: 15px;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+#hostInterestGrid .rc-check-item.workshop input {
+	accent-color: var(--success);
+}
+#hostInterestGrid .rc-check-item.course input {
+	accent-color: var(--accent-c);
+}
+#hostInterestGrid .rc-check-item.workshop.checked {
+	border-color: var(--success);
+    background: var(--success-soft);
+}
+#hostInterestGrid .rc-check-item.course.checked {
+	border-color: var(--accent-c);
+    background: var(--accent-soft);
+}
+.rc-hint {
+    font-size: 10.5px; 
+    font-weight: 500; 
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+/* ── Terms ── */
+.rc-terms {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--text-muted);
+	line-height: 1.55;
+	margin-bottom: 22px;
+}
+.rc-terms input {
+	accent-color: #372580;
+	width: 15px;
+	height: 15px;
+	flex-shrink: 0;
+	margin-top: 2px;
+	cursor: pointer;
+}
+.rc-free-note {
+    display: flex; 
+    align-items: center; 
+    gap: 6px;
+    font-size: 12px; 
+    font-weight: 700; 
+    color: #2e9e61;
+}
+.rc-free-note::before { 
+    content: '✓'; 
+    font-weight: 900; 
+}
+/* ── Success State ── */
+.rc-success {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 50px 20px;
+	gap: 14px;
+}
+.rc-success.show {
+	display: flex;
+}
+.rc-success .rc-success-icon {
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background: var(--success-soft);
+	color: var(--success);
+	font-size: 28px;
+	font-weight: 900;
+}
+.rc-success .rc-success-title {
+	font-size: 18px;
+	font-weight: 800;
+	color: var(--navy);
+}
+.rc-success .rc-success-text {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--text-muted);
+	line-height: 1.65;
+	max-width: 380px;
+}
+/* ── Steps ── */
+.get-started{
+    /* background: rgb(0 0 0 / 8%); */
+}
+.rc-step {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 6px 0;
+}
+.rc-step .rc-step-num {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background: var(--primary-soft);
+	border: 1px solid var(--border);
+	color: var(--primary);
+	font-size: 11px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.rc-step .rc-step-text {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.45;
+	padding-top: 2px;
+}
+.rc-step-connector {
+	width: 1px;
+	height: 12px;
+	background: rgb(215 212 229);
+	margin-left: 10.5px;
+}
+/* ── Perks ── */
+.rc-perk {
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.45;
+}
+.rc-perk-icon {
+	width: 22px;
+	height: 22px;
+	border-radius: 7px;
+	flex-shrink: 0;
+	background: var(--primary-soft);
+	color: var(--primary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	font-weight: 900;
+}
+
 </style>
 @endpush
 @section('content')
@@ -51,8 +236,8 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Become a Consultant</div>
-                                <h1>Share your expertise Earn on your terms</h1>
-                                <p class="hero-sub">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions to our global community of future researchers, doctoral candidates and early stage of academics . Earn from your sessions — registration is completely free.</p>
+                                <h1>Share your expertise, Earn on your terms</h1>
+                                <p class="hero-sub">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
                             </div>
                             <div class="col-auto">
                                 <div class="right-box">
@@ -60,7 +245,7 @@
                                         <i class="fi fi-rr-free me-2"></i>
                                         Free to Register
                                     </div>
-                                    <div class="d-flex mt-4">
+                                    <div class="role-type mt-3">
                                         <span class="gen-badge user-type role-phd-applicant">PhD Applicant</span>
                                         <span class="gen-badge role-faculty">Academic Faculty</span>
                                         <span class="gen-badge role-research">Research Professional</span>
@@ -73,25 +258,147 @@
                 </div>
                 <div class="row g-4 align-items-start">
                     <div class="col-12 col-lg-8">
-                        <div class="rc-card">
+                        <div class="rc-card pb">
                             <div id="hostFormView">
-                                <div class="sec-label mb-1">Registration Form</div>
-                                <span class="light-text">Tell us a bit about yourself and what you'd like to host. Our team usually reviews applications within 2–3 business days.</span>
-                                <div class="row g-3 mt-2">
-                                    <div class="col-12 col-sm-6 form-group mb-3">
-                                        <label class="form-label">Full Name <span class="req">*</span></label>
-                                        <input class="form-control" type="text" name="fullName" placeholder="e.g. Dr. Amara Okafor" required>
+                                <div class="card-header-rc with-sub">
+                                    <div class="card-icon">
+                                        <i class="fi fi-rr-registration-paper"></i>
                                     </div>
-                                    <div class="col-12 col-sm-6 form-group mb-3">
-                                        <label class="form-label">Email Address <span class="req">*</span></label>
-                                        <input class="form-control" type="email" name="email" placeholder="you@university.edu" required>
+                                    <span class="card-title-rc">Registration Form</span>
+                                    <span class="light-text">Tell us a bit about yourself and what you'd like to host. Our team usually reviews applications within 2–3 business days.</span>
+                                </div>
+                                {{-- <div class="sec-label mb-1">Registration Form</div> --}}
+                                <form id="hostRegisterForm" onsubmit="submitHostForm(event)" novalidate>
+                                    <div class="row mt-4">
+                                        <div class="col-12 col-sm-6 form-group mb-3">
+                                            <label class="form-label">Full Name <span class="req">*</span></label>
+                                            <input class="form-control" type="text" name="fullName" placeholder="e.g. Dr. Amara Okafor" value="Dr. Amara Okafor" readonly required>
+                                        </div>
+                                        <div class="col-12 col-sm-6 form-group mb-3">
+                                            <label class="form-label">Email Address <span class="req">*</span></label>
+                                            <input class="form-control" type="email" name="email" placeholder="you@university.edu" value="amara@university.edu" readonly required>
+                                        </div>
+                                        <div class="col-12 col-sm-6 form-group mb-3">
+                                            <label class="form-label">Role / Position <span class="req">*</span></label>
+                                            <select class="form-control" name="role" disabled required>
+                                                <option value="" disabled >Select your role</option>
+                                                <option selected>PhD Candidate</option>
+                                                <option>Postdoctoral Researcher</option>
+                                                <option>Academic Faculty</option>
+                                                <option>Independent Researcher</option>
+                                                <option>Industry Researcher</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-sm-6 form-group mb-3">
+                                            <label class="form-label">University / Institution <span class="req">*</span></label>
+                                            <input class="form-control" type="text" name="institution" placeholder="e.g. University of Manchester" value="University of Manchester" readonly required>
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group mb-3">
+                                            <label class="form-label">Field of Research / Discipline <span class="req">*</span></label>
+                                            <input class="form-control" type="text" name="field" placeholder="e.g. Computational Biology" required>
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group mb-3">
+                                            <label class="form-label">Academic Profile Link</label>
+                                            <input class="form-control" type="url" name="profileUrl" placeholder="LinkedIn">
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group mb-3">
+                                            <input class="form-control" type="url" name="profileUrl" placeholder="ORCID">
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group mb-3">
+                                            <input class="form-control" type="url" name="profileUrl" placeholder="Google Scholar">
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group mb-3">
+                                            <label class="form-label">What would you like to host? <span class="req">*</span></label>
+                                            <div class="row" id="hostInterestGrid">
+                                                <div class="col-6">
+                                                    <label class="rc-check-item w-100 workshop">
+                                                        <input type="checkbox" name="interests" value="Workshops" onchange="toggleCheckItem(this)"> Workshops
+                                                    </label>
+                                                </div>
+                                                <div class="col-6">
+                                                    <label class="rc-check-item w-100 course">
+                                                        <input type="checkbox" name="interests" value="Courses" onchange="toggleCheckItem(this)"> Courses
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group mb-3">
+                                            <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
+                                            <textarea class="form-control" name="bio" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…" required></textarea>
+                                            <div class="rc-hint">This helps our team match you with the right audience.</div>
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group">
+                                            <label class="rc-terms">
+                                                <input type="checkbox" name="terms" required>
+                                                <span>I agree to the <span class="bold_text">Host Terms</span> and <span class="bold_text">Community Guidelines</span>, and confirm the information provided is accurate.</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-12 col-sm-12 form-group">
+                                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                                <div class="rc-free-note">Free to register — no payment required</div>
+                                                <button type="submit" class="btn gen_btn">Submit Application</button>
+                                            </div>
+                                        </div>
                                     </div>
+                                </form>
+                            </div>
+                            <!-- Success View -->
+                            <div id="hostSuccessView" class="rc-success">
+                                <div class="rc-success-icon d-flex align-items-center justify-content-center">✓</div>
+                                <div class="rc-success-title">Application Received!</div>
+                                <div class="rc-success-text">Thanks for registering as a host on Research Café. Our team typically reviews applications within 2–3 business days — we'll email you with next steps once you're verified.</div>
+                                <div class="d-flex flex-wrap gap-2 justify-content-center mt-2">
+                                    <button class="btn-rc-light" onclick="resetHostForm()">Back to Dashboard</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-12 col-lg-4">
-
+                        <!-- How To Get Started -->
+                        <div class="rc-card mb-4 get-started pb">
+                            <div class="sec-label">How To Get Started</div>
+                            <div class="rc-step">
+                                <div class="rc-step-num">1</div>
+                                <div class="rc-step-text">Register your interest by filling out the form</div>
+                            </div>
+                            <div class="rc-step-connector"></div>
+                            <div class="rc-step">
+                                <div class="rc-step-num">2</div>
+                                <div class="rc-step-text">Get verified by our team</div>
+                            </div>
+                            <div class="rc-step-connector"></div>
+                            <div class="rc-step">
+                                <div class="rc-step-num">3</div>
+                                <div class="rc-step-text">List your first session</div>
+                            </div>
+                        </div>
+                        <!-- Why Host With Us -->
+                        <div class="rc-card pb">
+                            <div class="sec-label">Why Offer Session With Us</div>
+                            <div class="d-flex flex-column gap-3 mt-4">
+                                <div class="rc-perk">
+                                    <div class="rc-perk-icon">✓</div>
+                                    Free to register — no fees, ever
+                                </div>
+                                <div class="rc-perk">
+                                    <div class="rc-perk-icon">✓</div>
+                                    Flexible scheduling around your academic commitments
+                                </div>
+                                <div class="rc-perk">
+                                    <div class="rc-perk-icon">✓</div>
+                                    Reach a global community of PhDs, faculty and researchers
+                                </div>
+                                <div class="rc-perk">
+                                    <div class="rc-perk-icon">✓</div>
+                                    Earn from workshops, courses and mentorship sessions
+                                </div>
+                                <div class="rc-perk">
+                                    <div class="rc-perk-icon">✓</div>
+                                    Build your academic profile and professional network
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -102,139 +409,26 @@
 @endsection
 
 @push('js')
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
 <script>
-// ── PERIOD TOGGLE ──
-function setPeriod(period, btn) {
-    document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    showToast('Loading ' + btn.textContent + ' data…');
+function toggleCheckItem(input) {
+    input.closest('.rc-check-item').classList.toggle('checked', input.checked);
 }
-
-// ── TABLE FILTER ──
-function filterTable(type) {
-    const rows = document.querySelectorAll('#earningsTable tbody tr');
-    rows.forEach(row => {
-        row.style.display = (type === 'all' || row.dataset.type === type) ? '' : 'none';
-    });
-}
-
-// ── TOAST ──
-function showToast(msg, type) {
-    const wrap = document.getElementById('toastWrap');
-    const t = document.createElement('div');
-    t.className = 'toast-msg' + (type === 'success' ? ' success' : '');
-    t.innerHTML = (type === 'success' ? '✓ ' : 'ℹ ') + msg;
-    wrap.appendChild(t);
-    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),320); }, 3000);
-}
-
-// ── EARNINGS BAR CHART ──
-const ctx = document.getElementById('earningsChart').getContext('2d');
-const earningsChart = new Chart(ctx, {
-    type: 'bar',
-    data: {
-        labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
-        datasets: [
-        {
-            label: 'Gross',
-            data: [320, 410, 580, 460, 580, 700],
-            backgroundColor: 'rgba(183,134,11,0.18)',
-            borderColor: '#b7860b',
-            borderWidth: 2,
-            borderRadius: 6,
-            borderSkipped: false,
-        },
-        {
-            label: 'Your Share',
-            data: [224, 287, 406, 322, 406, 490],
-            backgroundColor: 'rgba(46,158,97,0.18)',
-            borderColor: '#2e9e61',
-            borderWidth: 2,
-            borderRadius: 6,
-            borderSkipped: false,
-        },
-        {
-            label: 'Platform Fee',
-            data: [96, 123, 174, 138, 174, 210],
-            backgroundColor: 'rgba(192,57,43,0.12)',
-            borderColor: '#c0392b',
-            borderWidth: 1.5,
-            borderRadius: 6,
-            borderSkipped: false,
-        }
-        ]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-        legend: { display: false },
-        tooltip: {
-            backgroundColor: '#1e1b3a',
-            titleFont: { family: "'Assistant', sans-serif", size: 12, weight: '700' },
-            bodyFont:  { family: "'Assistant', sans-serif", size: 12 },
-            padding: 10,
-            cornerRadius: 8,
-            callbacks: {
-            label: ctx => ' ' + ctx.dataset.label + ': £' + ctx.parsed.y
-            }
-        }
-        },
-        scales: {
-        x: {
-            grid: { display: false },
-            ticks: { font: { family: "'Assistant', sans-serif", size: 11, weight: '600' }, color: '#7a779a' }
-        },
-        y: {
-            grid: { color: 'rgba(224,220,242,0.6)', drawBorder: false },
-            ticks: {
-            font: { family: "'Assistant', sans-serif", size: 11 }, color: '#7a779a',
-            callback: v => '£' + v
-            }
-        }
-        }
+function submitHostForm(e) {
+    e.preventDefault();
+    const checked = document.querySelectorAll('#hostInterestGrid input:checked');
+    if (checked.length === 0) {
+        alert('Please select at least one hosting interest.');
+        return;
     }
-});
-
-// ── DONUT CHART ──
-const dctx = document.getElementById('donutChart').getContext('2d');
-new Chart(dctx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Events', 'Courses', 'Workshops'],
-        datasets: [{
-        data: [756, 1260, 584],
-        backgroundColor: ['#5b5bd6', '#e8521a', '#059669'],
-        borderColor: '#ffffff',
-        borderWidth: 3,
-        hoverOffset: 6
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '68%',
-        plugins: {
-        legend: { display: false },
-        tooltip: {
-            backgroundColor: '#1e1b3a',
-            titleFont: { family: "'Assistant', sans-serif", size: 12, weight: '700' },
-            bodyFont:  { family: "'Assistant', sans-serif", size: 12 },
-            padding: 10,
-            cornerRadius: 8,
-            callbacks: { label: ctx => ' £' + ctx.parsed + ' (' + Math.round(ctx.parsed / 2600 * 100) + '%)' }
-        }
-        }
-    }
-});
-
-// ── ANIMATE PROGRESS BAR ON LOAD ──
-window.addEventListener('load', () => {
-    const fill = document.querySelector('.eb-progress-fill');
-    if (fill) { fill.style.width = '0'; setTimeout(() => { fill.style.width = '86.9%'; }, 300); }
-});
+    document.getElementById('hostFormView').style.display = 'none';
+    document.getElementById('hostSuccessView').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetHostForm() {
+    document.getElementById('hostRegisterForm').reset();
+    document.querySelectorAll('.rc-check-item.checked').forEach(el => el.classList.remove('checked'));
+    document.getElementById('hostSuccessView').classList.remove('show');
+    document.getElementById('hostFormView').style.display = 'block';
+}
 </script>
 @endpush

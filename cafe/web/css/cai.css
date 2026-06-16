@@ -902,6 +902,19 @@ input.form-control, select.form-control, textarea.form-control {
 	font-weight: 700;
 	color: var(--navy);
 }
+.rc-card .card-header-rc.with-sub {
+    position: relative;
+    align-items: start;
+}
+.rc-card .card-header-rc.with-sub .card-icon {
+    margin-top: 0.2rem;
+}
+.rc-card .card-header-rc.with-sub .light-text {
+    display: block;
+    position: absolute;
+    left: 2.5rem;
+    top: .85rem;
+}
 .rc-card .card-header-rc .card-header-right {
 	margin-left: auto;
 	display: flex;
