@@ -1702,7 +1702,7 @@
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('cafe/host-dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('/host-dashboard') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="javascript:void(0)">All Workshop</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Create Workshop</li>
                     </ul>
@@ -2105,7 +2105,7 @@
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label">Visibility &amp; Tags</div>
                                 <div class="row g-3">
-                                    <input text="hidden" name="event_category" value="Workshop"/>
+                                    <input type="hidden" name="event_category" value="Workshop"/>
                                     {{-- <div class="form-group col-md-6">
                                         <label class="form-label">Workshop Category</label>
                                         <select class="form-control" name="event_category">
@@ -2135,7 +2135,7 @@
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <a href="{{ url('cafe/host-dashboard') }}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <a href="{{ url('/host-dashboard') }}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button>
                             </div>
                         </div>
@@ -2623,6 +2623,7 @@
                 contentId = res.content_id; 
                 $('#content_id').val(contentId); 
                 const baseUrl = window.location.origin;
+                console.log('baseUrl', baseUrl); 
                 window.location.href = `${baseUrl}/cafe/host/workshop/edit/${contentId}`;
             });
         });

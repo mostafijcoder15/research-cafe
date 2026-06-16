@@ -1745,7 +1745,7 @@
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('cafe/host-dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('/host-dashboard') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="javascript:void(0)">All Course</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit Course</li>
                     </ul>
@@ -2266,7 +2266,7 @@
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <a href="{{ url('admin/manage-course')}}" class="btn-rc btn-rc-cancel">Cancel</a> 
+                                <a href="{{ url('/host-dashboard')}}" class="btn-rc btn-rc-cancel">Cancel</a> 
                                 <button type="submit" class="btn-rc btn-rc-primary btn-continue" data-step="2">
                                     Continue to Next Step
                                     <i class="fi fi-rr-arrow-right d-flex"></i>
@@ -2409,7 +2409,7 @@
                         <div class="pub-modal-title">Course Published!</div>
                         <div class="pub-modal-desc">Your course <strong>"{{ $editCourse->title }}"</strong> is now live and visible to your selected audience.</div>
                         <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
-                        <a href="{{ url('admin/manage-course') }}">View Course →</a>
+                        <a href="{{ url('/host-dashboard') }}">View Course →</a>
                         </button>
                     </div>
                 </div>
@@ -3377,6 +3377,7 @@
         ); 
 
         var baseUrl = "{{ url('/') }}";
+        //console.log('Base URL:', baseUrl);
 
 
         $(".course_continue_to_review").on('click', function(e){
@@ -3434,8 +3435,8 @@
                 }
 
                 //  ONLY publish button triggers redirect
-                if(action === 'publish'){
-                    window.location.href = baseUrl + '/cafe/host-dashboard';
+                if(action === 'pending'){
+                    window.location.href = baseUrl + '/host-dashboard';
                     return;
                 }
 
