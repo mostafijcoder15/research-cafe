@@ -1730,6 +1730,12 @@
         max-width: 100%;
     }
 
+    .disabled-zone {
+        pointer-events: none;
+        opacity: 0.6;
+        cursor: not-allowed;
+    } 
+
 </style>
 @endpush
 @section('content')
@@ -1787,20 +1793,20 @@
                                 <div class="row">
                                     <div class="col-md-12 form-group mb-3">
                                         <label class="form-label">Title <span class="req">*</span></label>
-                                        <input type="text" name="title" value="{{ $editCourse->title }}"  class="form-control" placeholder="Enter a clear, descriptive event title"/>
+                                        <input type="text" name="title" value="{{ $editCourse->title }}"  class="form-control {{ $isPublished ? 'disabled-zone' : '' }}"   placeholder="Enter a clear, descriptive event title"/>
                                     </div>
                                 </div>
                                 <div class="row g-3">
                                     <div class="col-md-6 d-flex flex-column">
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Summary <span class="req">*</span> <span class="hint">Words Limit: 0/150</span></label>
-                                            <textarea id="summary-input" name="summary" class="form-control flex-grow-1" placeholder="Brief overview of what attendees can expect…"
+                                            <textarea id="summary-input" name="summary" class="form-control flex-grow-1 {{ $isPublished ? 'disabled-zone' : '' }}" placeholder="Brief overview of what attendees can expect…"
                                                 oninput="updateSummaryCount(this)"  style="resize:none; min-height:140px;">{{ $editCourse->summary }}</textarea>
                                             <div class="field-footer"><span id="summary-count">0 / 150 words</span></div>
                                         </div>
                                     </div>
                                     <div class="col-md-6 d-flex flex-column">
-                                        <div class="field-group flex-grow-1">
+                                        <div class="field-group flex-grow-1 {{ $isPublished ? 'disabled-zone' : '' }}">
                                             <label class="form-label">Course Banner</label> 
                                             <input type="hidden" name="old_banner" id="old-banner"
                                                 value="{{ isset($editCourse->banner) ? tmp_aws_media($editCourse->banner) : '' }}">
@@ -1810,7 +1816,7 @@
                                             <div class="upload-zone flex-grow-1" id="banner-zone">
 
                                                 <input type="file" name="banner" id="banner-input"
-                                                    accept="image/*" style="display:none;" />
+                                                    accept="image/*" style="display:none;" {{ $isPublished ? 'readonly' : ''}}/>
 
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
@@ -1819,8 +1825,9 @@
                                                 </div>
 
                                                 <img id="banner-preview" class="upload-preview" style="display:none;" />
-
-                                                <button type="button" id="banner-remove">✕</button>
+                                                
+                                                <button type="button" id="banner-remove" {{ $isPublished ? 'disabled' : '' }}>✕</button>
+                                               
                                             </div>
                                         </div>
                                     </div>
@@ -1831,10 +1838,10 @@
                                         <textarea
                                             class="form-control description"
                                             name="description"
-                                            hidden
+                                            hidden 
                                         >{{ $editCourse->description }}</textarea>
 
-                                        <div class="editor" style="height:250px;">
+                                        <div class="editor {{ $isPublished ? 'disabled-zone' : '' }}" style="height:250px;">
                                              {!! $editCourse->description !!}
                                         </div>
                                     </div>
@@ -1843,7 +1850,7 @@
                                 <div class="row">
                                     <div class="col-md-12 form-group mt-3">
                                         <label class="form-label">Course By<span class="req">*</span></label>
-                                        <input type="text" name="event_by" value="{{ $editCourse->event_by}}" class="form-control" placeholder="Enter course by name.."/>
+                                        <input type="text" name="event_by" value="{{ $editCourse->event_by}}" class="form-control" {{ $isPublished ? 'readonly' : ''}} placeholder="Enter course by name.."/>
                                     </div>
                                 </div>
                             </div>
@@ -2027,7 +2034,7 @@
                                 <div class="row g-3">
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Level</label>
-                                        <select class="form-control" name="level">
+                                        <select class="form-control" name="level" {{ $isPublished ? 'disabled' : ''}}>
                                             <option selected disabled>Select one</option>
                                             <option value="beginner" {{$editCourse->level == 'beginner' ? 'selected' : ''}}>Beginner</option>
                                             <option value="intermediate" {{ $editCourse->level == 'intermediate' ? 'selected' : ''}}>Intermediate</option>
@@ -2037,7 +2044,7 @@
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
+                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple" {{ $isPublished ? 'disabled' : ''}}>
                                             <option value="1" {{ in_array(1, $selectedAudiences) ? 'selected' : '' }}>Student</option>
                                             <option value="2" {{ in_array(2, $selectedAudiences) ? 'selected' : '' }}>PhD Applicant</option>
                                             <option value="3" {{ in_array(3, $selectedAudiences) ? 'selected' : '' }}>PhD Candidate</option>
@@ -2048,7 +2055,7 @@
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
-                                        <select class="form-control" name="audience_country">
+                                        <select class="form-control" name="audience_country" {{ $isPublished ? 'disabled' : ''}}>
                                             <option value="1000" {{ (!isset($editCourse) || $editCourse->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
                                             @foreach($countries as $country)
                                                 <option value="{{ $country->id }}" {{ (isset($editCourse) && $editCourse->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
@@ -2059,19 +2066,19 @@
                                 <div class="row g-3">
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Language</label>
-                                        <div class="tag-input-wrap" id="p1-lang">
+                                        <div class="tag-input-wrap {{ $isPublished ? 'disabled-zone' : '' }}" id="p1-lang">
                                             <div class="tag">English <span class="tag-x" onclick="this.closest('.tag').remove()">×</span></div>
-                                            <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')"/>
+                                            <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')" {{ $isPublished ? 'disabled' : ''}}/>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Participant Capacity</label>
-                                        <input type="number" name="capacity" value="{{ old('capacity', $editCourse->capacity ?? '') }}" class="form-control" placeholder="e.g. 200"/>
+                                        <input type="number" name="capacity" value="{{ old('capacity', $editCourse->capacity ?? '') }}" class="form-control" placeholder="e.g. 200" {{ $isPublished ? 'disabled' : ''}}/>
                                         <div class="capacity-hint">Leave blank for unlimited</div>
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editCourse->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150"/>
+                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editCourse->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150" {{ $isPublished ? 'disabled' : ''}}/>
                                         <div class="capacity-hint">Max registrations allowed per member</div>
                                     </div>
                                 </div>
@@ -2083,32 +2090,70 @@
                                     @endphp
                                     <div class="form-group col-md-4">
                                         <label class="form-label">Admission Type <span class="req">*</span></label>
-                                        <div class="radio-group">
-                                            <label class="radio-card">
-                                                <input type="radio" name="admission_type" value="free" {{ $admissionType == 'free' ? 'checked' : ''}}/>
-                                                <div class="radio-dot"></div>
-                                                Free
-                                            </label>
-                                            <label class="radio-card">
-                                                <input type="radio" name="admission_type" value="paid" {{ $admissionType == 'paid' ? 'checked' : ''}}/>
-                                                <div class="radio-dot"></div>
-                                                Paid
-                                            </label>
-                                        </div>
+                                        @if($isPublished)
+                                            <input type="hidden" name="admission_type" value="{{ $admissionType }}">
+
+                                            <div class="radio-group">
+                                                <label class="radio-card">
+                                                    <input type="radio" value="free"
+                                                        {{ $admissionType == 'free' ? 'checked' : '' }}
+                                                        disabled>
+                                                    <div class="radio-dot"></div>
+                                                    Free
+                                                </label>
+
+                                                <label class="radio-card">
+                                                    <input type="radio" value="paid"
+                                                        {{ $admissionType == 'paid' ? 'checked' : '' }}
+                                                        disabled>
+                                                    <div class="radio-dot"></div>
+                                                    Paid
+                                                </label>
+                                            </div>
+                                        @else
+                                            <div class="radio-group">
+                                                <label class="radio-card">
+                                                    <input type="radio" name="admission_type" value="free"
+                                                        {{ $admissionType == 'free' ? 'checked' : '' }}>
+                                                    <div class="radio-dot"></div>
+                                                    Free
+                                                </label>
+
+                                                <label class="radio-card">
+                                                    <input type="radio" name="admission_type" value="paid"
+                                                        {{ $admissionType == 'paid' ? 'checked' : '' }}>
+                                                    <div class="radio-dot"></div>
+                                                    Paid
+                                                </label>
+                                            </div>
+                                        @endif
                                     </div>
                                    <div class="form-group col-md-4" id="p1-price" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}">
                                         <label class="form-label">Ticket Price <span class="req">*</span></label>
-                                        <input type="number" name="admission_amount" value="{{ $admissionAmount }}" class="form-control" placeholder="0.00" min="0" step="0.01"/>
+                                        <input type="number" name="admission_amount" value="{{ $admissionAmount }}" class="form-control" placeholder="0.00" min="0" step="0.01" {{ $isPublished ? 'readonly' : ''}}/>
                                     </div>
-                                    <div class="form-group col-md-4" id="p1-currency" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}>
+                                    <div class="form-group col-md-4" id="p1-currency" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}">
                                         <label class="form-label">Currency <span class="req">*</span></label>
-                                        <select name="admission_currency" class="form-control">
-                                            <option selected disabled>Select currency</option>
-                                            <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
-                                            <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                            <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
-                                            <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                        </select>
+                                        @if($isPublished)
+                                            <select name="admission_currency" class="form-control" disabled>
+                                                <option selected disabled>Select currency</option>
+                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
+                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
+                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
+                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
+                                            </select>
+                                            <input type="hidden"
+                                                name="admission_currency"
+                                                value="{{ $admissionCurrency }}">
+                                        @else
+                                            <select name="admission_currency" class="form-control" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}">
+                                                <option selected disabled>Select currency</option>
+                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
+                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
+                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
+                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
+                                            </select>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -2174,15 +2219,15 @@
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Certificate of Completion</label>
                                         <div class="check-group">
-                                            <label class="check-item"><input type="radio" name="certificate_completion" value="1"  {{ (old('certificate_completion', $editCourse->certificate_completion) === 1) ? 'checked' : '' }}/><span class="check-box"></span> Yes</label>
-                                            <label class="check-item"><input type="radio" name="certificate_completion" value="0" {{ (old('certificate_completion', $editCourse->certificate_completion) === 0) ? 'checked' : '' }}/><span class="check-box"></span> No</label>
+                                            <label class="check-item"><input type="radio" name="certificate_completion" value="1"  {{ (old('certificate_completion', $editCourse->certificate_completion) === 1) ? 'checked' : '' }} {{ $isPublished ? 'readonly' : '' }} /><span class="check-box"></span> Yes</label>
+                                            <label class="check-item"><input type="radio" name="certificate_completion" value="0" {{ (old('certificate_completion', $editCourse->certificate_completion) === 0) ? 'checked' : '' }} {{ $isPublished ? 'readonly' : '' }}/><span class="check-box"></span> No</label>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Certificate of Participation</label>
                                         <div class="check-group">
-                                            <label class="check-item"><input type="radio" name="certificate_participation" value="1" {{ (old('certificate_participation', $editCourse->certificate_participation) === 1) ? 'checked' : '' }}/><span class="check-box"></span> Yes</label>
-                                            <label class="check-item"><input type="radio" type="radio" name="certificate_participation" value="0" {{ (old('certificate_participation', $editCourse->certificate_participation) === 0) ? 'checked' : '' }}/><span class="check-box"></span> No</label>
+                                            <label class="check-item"><input type="radio" name="certificate_participation" value="1" {{ (old('certificate_participation', $editCourse->certificate_participation) === 1) ? 'checked' : '' }} {{ $isPublished ? 'disabled' : '' }}/><span class="check-box"></span> Yes</label>
+                                            <label class="check-item"><input type="radio" type="radio" name="certificate_participation" value="0" {{ (old('certificate_participation', $editCourse->certificate_participation) === 0) ? 'checked' : '' }} {{ $isPublished ? 'disabled' : '' }}/><span class="check-box"></span> No</label>
                                         </div>
                                     </div>
                                 </div>
@@ -2191,7 +2236,7 @@
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label">Visibility &amp; Tags</div>
                                 <div class="row g-3">
-                                    <input text="hidden" name="event_category" value="Course"/>
+                                    <input type="hidden"  name="event_category" value="Course"/>
                                     {{-- <div class="form-group col-md-6">
                                         <label class="form-label">Course Category</label>
                                         <select class="form-control" name="event_category">
@@ -2212,8 +2257,8 @@
                                     </div> --}}
                                     <div class="form-group col-md-12">
                                         <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
-                                        <div class="tag-input-wrap" id="p1-tags">
-                                            <input class="form-control tag-input" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')"/>
+                                        <div class="tag-input-wrap {{ $isPublished ? 'disabled-zone' : '' }}" id="p1-tags">
+                                            <input class="form-control tag-input"  placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')" {{ $isPublished ? 'readonly' : '' }}/>
                                                 <!-- Hidden container -->
                                             <div id="tags-hidden"></div>
                                         </div>

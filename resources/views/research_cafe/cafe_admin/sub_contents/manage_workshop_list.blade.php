@@ -99,6 +99,11 @@
                                         </span>
                                     @endif
                                 </div>
+                                @if($event->host_status == 1)
+                                    <span class="gen-badge orange mb-1"> 
+                                        Host
+                                    </span>
+                                @endif
                             </td>
                             <td>
                                 {{ $startDateTime->format('d M Y') }}

@@ -635,9 +635,9 @@
                     <div class="section-filter-group">
                         <div class="bc-search">
                             <i class="fi fi-rr-search"></i>
-                            <input type="text" id="globalSearch" placeholder="Search sessions…" oninput="globalSearchFn(this.value)"/>
+                            <input type="text" class="search_section" id="globalSearch" placeholder="Search sessions…"/>
                         </div>
-                        <select class="sec-filter" id="statusFilter" onchange="filterStatus(this.value)">
+                        <select class="sec-filter status_filter" id="statusFilter">
                             <option value="">All Statuses</option>
                             <option value="upcoming">Upcoming</option>
                             <option value="ongoing">Ongoing</option>
@@ -1620,22 +1620,95 @@
             "{!! route('cafe.sub-content', ['name'=>'manage_host_tab_list']) !!}",
         );
 
-        $(".tab_section_filter").on("click", function(){
+        let current_filter_status = '';
+        let current_search_value = '';
+        let current_status_value = '';
 
-            var filter_status = $(this).attr("data-status");
+        // TAB CLICK
+        $(".tab_section_filter").on("click", function () {
 
-            var obj ={
-                'filter_status':filter_status,
-            }
+            current_filter_status = $(this).attr("data-status");
 
-            var form_data =$.param(obj);
-
-            var url = "{{ route('cafe.sub-content', ['name'=>'manage_host_tab_list']) }}?"+form_data;
-
-            fetch_sub_content(
-                '#manage_host_tab_list',url
-            );
+            loadData();
         });
+
+
+        // SEARCH INPUT
+        $(".search_section").on("keyup", function () {
+
+            current_search_value = $(this).val();
+
+            loadData();
+        });
+
+        $(".status_filter").on("change", function () {
+
+            current_status_value = $(this).val();
+
+            loadData();
+        });
+
+
+        // COMMON FUNCTION
+        function loadData() {
+
+            var obj = {
+                filter_status: current_filter_status,
+                search_value: current_search_value,
+                status_value: current_status_value,
+            };
+
+            var form_data = $.param(obj);
+
+            var url = "{{ route('cafe.sub-content', ['name'=>'manage_host_tab_list']) }}?" + form_data;
+
+            fetch_sub_content('#manage_host_tab_list', url);
+        }
+
+        let typingTimer;
+
+        $(".search_section").on("keyup", function () {
+
+            clearTimeout(typingTimer);
+
+            current_search_value = $(this).val();
+
+            typingTimer = setTimeout(() => {
+                loadData();
+            }, 300);
+        });
+
+        // $(".tab_section_filter").on("click", function(){
+
+        //     var filter_status = $(this).attr("data-status");
+
+        //     var obj ={
+        //         'filter_status':filter_status,
+        //     }
+
+        //     var form_data =$.param(obj);
+
+        //     var url = "{{ route('cafe.sub-content', ['name'=>'manage_host_tab_list']) }}?"+form_data;
+
+        //     fetch_sub_content(
+        //         '#manage_host_tab_list',url
+        //     );
+        // });
+
+        // $(".search_section").on("keyup", function(){
+        //     var search_value = $(this).val();
+        //     var obj ={
+        //         'search_value':search_value, 
+        //     }
+
+        //     var form_data =$.param(obj);
+
+        //     var url = "{{ route('cafe.sub-content', ['name'=>'manage_host_tab_list']) }}?"+form_data;  
+
+        //     fetch_sub_content(
+        //         '#manage_host_tab_list',url
+        //     );
+        // });
 
         $('.update_about_form').on('submit', function(event){
             event.preventDefault();
