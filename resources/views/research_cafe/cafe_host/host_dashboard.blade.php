@@ -544,10 +544,10 @@
                                     <i class="fi fi-rr-calendar-day"></i>
                                     Upcoming sessions this month <span class="bold">{{ $totalUpcomingCurrentMonth }}</span>
                                 </span>
-                                <span class="hero-sub ms-2">
+                                {{-- <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-hourglass-start"></i>
                                     Pending payment approvals <span class="bold">2</span>
-                                </span>
+                                </span> --}}
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
@@ -562,9 +562,9 @@
                                         <div class="stat-delta">Next: {{ $nextUpcomingDate ? \Carbon\Carbon::parse($nextUpcomingDate)->format('d M') : '' }}</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value text-warning">£1,820</div>
+                                        <div class="stat-value text-warning">0</div>
                                         <div class="stat-label">Total Earnings (70%)</div>
-                                        <div class="stat-delta">£245 vs last month</div>
+                                        <div class="stat-delta">£0 vs last month</div>
                                     </div>
                                     <div class="stat-card">
                                         <div class="stat-value text-danger">-</div>
@@ -585,7 +585,7 @@
                         <div class="card-icon">
                             <i class="fi fi-rr-info"></i>
                         </div>
-                        <span class="card-title-rc">About Yourself</span>
+                        <span class="card-title-rc">Short Bio / Areas of Expertise</span>
                         <span class="light-text">Visible only for members</span>
                         <div class="card-header-right">
                             <button class="btn-edit edit-about">

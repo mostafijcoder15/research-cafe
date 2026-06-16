@@ -123,7 +123,7 @@
                                     <span class="item-stat-lbl">Closed</span>
                                 @endif
                             </div>
-                            <div class="item-stat"><span class="item-stat-val">£175</span><span class="item-stat-lbl">Earnings</span></div>
+                            <div class="item-stat"><span class="item-stat-val">£0</span><span class="item-stat-lbl">Earnings</span></div>
                         </div>
                         @php
                             $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);
@@ -155,10 +155,10 @@
                                     </button>
                                 </a>
                             @endif  
-                            @if($isApprovalAwaiting || $isDraft)
+                            @if($isDraft)
                                 <button class="btn-rc-light-sm delete_event" data-id="{{$event->id}}">Delete</button>
                             @endif
-                            <a href="{{ route('cafe-host-course-edit', ['id' => $event->id]) }}">
+                            <a href="{{ route('cafe-manage-session-details') }}">
                                 <button class="btn-rc-light-sm">
                                     Manage →
                                 </button>
