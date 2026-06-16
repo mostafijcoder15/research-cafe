@@ -1373,6 +1373,8 @@
     opacity:1;
 } */
 
+
+
 </style>
 @endpush
 @section('content')

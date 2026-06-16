@@ -122,6 +122,61 @@
         -moz-appearance: textfield; /* Firefox */
     }
 
+    /* ════════════════════════════════════════════
+    WELCOME BANNER
+    ════════════════════════════════════════════ */
+    .host-banner {
+        background: #fff;
+        padding: 16px 20px;
+        gap: 14px;
+        position: relative;
+    }
+    .host-banner .title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--navy);
+        letter-spacing: -0.2px;
+        line-height: 1.25;
+            margin-bottom: 10px;
+    }
+    .host-banner p {
+        font-size: 14px;
+        color: #4e4b6ec9;
+    }
+    .host-banner p .bold {
+        font-weight: 700;
+        font-size: 13px;
+    }
+    .host-banner .d-flex .gen-badge {
+        /* border-radius: 20px;
+        color: #0e5030;
+        background: rgba(20, 140, 80, 0.12);
+        border: 1px solid rgba(20, 140, 80, 0.25); */
+    }
+    .host-banner .col-md-3{
+        align-content: center;
+    }
+    .host-banner .col-md-3 .btn .fi{
+        top: 1.5px;
+        position: relative;
+        margin-right: 6px;
+    }
+    .host-banner .host-close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 2px;
+        flex-shrink: 0;
+        position: absolute;
+        right: 12px;
+        top: 0;
+    }
+    body:has(.host-banner) section {
+        padding-top: 280px;
+    }
+
 </style>
 
 <!-- Navbar STart -->
@@ -870,8 +925,31 @@
             </ul><!--end navigation menu-->
         </div><!--end navigation-->
     </div><!--end container-->
+    @if(Request::is('dashboard'))
+    <!-- Welcome banner -->
+    <div class="host-banner" id="hostBanner">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-9">
+                    <div class="title">Share your expertise, Earn on your terms</div>
+                    <p class="mb-0">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions <br> to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
+                    {{-- <div class="d-flex mt-1">
+                        <span class="gen-badge me-2">✓ Free to register</span>
+                        <span class="gen-badge me-2">✓ Flexible scheduling</span>
+                        <span class="gen-badge">✓ Global academic audience</span>
+                    </div> --}}
+                </div>
+                <div class="col-md-3 text-end">
+                    <a href="{{ url('host-registration') }}" class="btn gen_btn">
+                        <i class="fi fi-rr-registration-paper"></i>
+                        Register as a Consultant
+                    </a>
+                    {{-- <button class="host-close" onclick="document.getElementById('hostBanner').remove()">×</button> --}}
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
 </header><!--end header-->
 <!-- Navbar End -->
-
-
 
