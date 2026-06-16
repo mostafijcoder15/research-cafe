@@ -609,6 +609,7 @@ class AjaxController extends Controller
                 'featured_status'  => 0,
                 'audience_country' => $req->audience_country,
                 'created_by'=> $user->id,
+                'host_status'=> 1,
             ]);
 
             if($req->banner instanceof \Illuminate\Http\UploadedFile){
@@ -819,6 +820,7 @@ class AjaxController extends Controller
                 'featured_status' => 0,
                 'audience_country' => $req->audience_country,
                 'updated_by'=> $user->id,
+                'host_status'=> 1,
 
             ]);
 

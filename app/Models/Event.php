@@ -67,6 +67,7 @@ class Event extends Model
         'host_company_id',
         'status',
         'featured_status',
+        'host_status',
         'banner',
         'published_at',
         'created_by',
