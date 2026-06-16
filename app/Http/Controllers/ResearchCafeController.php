@@ -583,7 +583,7 @@ class ResearchCafeController extends Controller
     public function researchHostDashboard(){
 
         if(Auth::guard('researchcafe')->user()->host_dashboard_access != 1){
-            abort(403);
+            return redirect()->route('cafe-dashboard');
         }
 
         $hostUser = Auth::guard('researchcafe')->user();
@@ -776,6 +776,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
+        $isPublished = $editCourse->action_type == 'publish';
+
 
         $data = [
             'editCourse' => $editCourse,
@@ -787,6 +789,7 @@ class ResearchCafeController extends Controller
             'sessionsBreakdownList' => $sessionsBreakdownList, 
             'skillList'    => $skillList,
             'tags'    => $tags,
+            'isPublished'    => $isPublished,
         ];
 
         return view('research_cafe.cafe_host.course.edit_course_new', $data);
@@ -847,6 +850,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
+        $isPublished = $editEvent->action_type == 'publish';
+
 
         $data = [
             'editEvent' => $editEvent,
@@ -858,6 +863,7 @@ class ResearchCafeController extends Controller
             'sessionsBreakdownList' => $sessionsBreakdownList, 
             'skillList'    => $skillList,
             'tags'    => $tags,
+            'isPublished'    => $isPublished,
         ];
 
         return view('research_cafe.cafe_host.workshop.edit_workshop_new', $data);

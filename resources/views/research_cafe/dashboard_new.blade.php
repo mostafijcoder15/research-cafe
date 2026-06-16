@@ -2763,7 +2763,7 @@
                                                         <div class="bold-line-sm">
                                                             {{ $hostName }}
                                                         </div>
-                                                        @if($event->host_member_id)
+                                                        @if($workshop->host_member_id)
                                                             <div class="light-text">{{ optional($workshop->hostMember)->designation }}</div>
                                                             <div class="light-text">{{ optional($workshop->hostMember)->university }}, {{ optional(optional($workshop->hostMember)->instituteCountry)->name }}</div>
                                                         @endif
@@ -3352,7 +3352,7 @@
                                                         <div class="bold-line-sm">
                                                             {{ $hostName }}
                                                         </div>
-                                                        @if($event->host_member_id)
+                                                        @if($course->host_member_id)
                                                             <div class="light-text">{{ optional($course->hostMember)->designation }}</div>
                                                             <div class="light-text">{{ optional($course->hostMember)->university }}, {{ optional(optional($course->hostMember)->instituteCountry)->name }}</div>
                                                         @endif
@@ -3360,11 +3360,11 @@
                                                 </div>
 
                                                 @php
-                                                    $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
+                                                    $hasSpeakers = $course->speakers && $course->speakers->isNotEmpty();
                                                 @endphp
                                                 @if($hasSpeakers)
                                                     <div class="speakers">
-                                                        @foreach($workshop->speakers as $spk)
+                                                        @foreach($course->speakers as $spk)
                                                             @if($spk->photo)
                                                                 <div class="speaker">
                                                                     <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="{{ $spk->name}}">

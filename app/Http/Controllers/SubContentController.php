@@ -91,27 +91,45 @@ class SubContentController extends Controller
             
             $hostUser = Auth::guard('researchcafe')->user();
 
-            $hostEvents = Event::where('host_member_id', $hostUser->id)
+            $hostEvents = Event::where('host_member_id', $hostUser->id) 
 
-                // Default: only publish for all tabs except draft
-                ->when($req->filter_status !== 'draft' && $req->filter_status !== 'archive' && $req->filter_status !== 'approval_awaiting', function ($q) {
-                    $q->where('action_type', 'publish')
-                      ->where('end_date', '>', now());
+                ->when($req->filled('search_value'), function ($q) use ($req) {
+                    $q->where('title', 'like', '%' . $req->search_value . '%');
                 })
+
+                ->when($req->status_value ==='upcoming', function ($q) use ($req) {
+                    $q->where('start_date', '>', now())
+                      ->where('end_date', '>=', now());
+                }) 
+
+                ->when($req->status_value ==='ongoing', function ($q) use ($req) {
+                    $q->where('start_date', '<=', now())
+                      ->where('end_date', '>=', now());
+                })
+
+                ->when($req->status_value ==='completed', function ($q) use ($req) {
+                    $q->where('start_date', '<=', now())
+                      ->where('end_date', '>=', now());
+                })
+
+                ->when($req->status_value ==='draft', function ($q) use ($req) {
+                    $q->where('action_type', 'draft');
+                })
+
+                ->when($req->status_value ==='cancelled', function ($q) use ($req) {
+                    $q->where('action_type', 'publish')
+                      ->where('end_date', '<', now());
+                })
+                
+                // Default: only publish for all tabs except draft
+                // ->when($req->filter_status !== 'draft' && $req->filter_status !== 'archive' && $req->filter_status !== 'approval_awaiting', function ($q) {
+                //     $q->where('action_type', 'publish')
+                //       ->where('end_date', '>', now());
+                // })
 
                 // Event filter
-                ->when($req->filter_status === 'event', function ($q) {
-                    $q->where('create_type', 'event');
-                })
-
-                // Course filter
-                ->when($req->filter_status === 'course', function ($q) {
-                    $q->where('create_type', 'course');
-                })
-
-                // Workshop filter
-                ->when($req->filter_status === 'workshop', function ($q) {
-                    $q->where('create_type', 'workshop');
+                ->when(in_array($req->filter_status, ['event', 'course', 'workshop']), function ($q) use ($req) {
+                    $q->where('create_type', $req->filter_status);
                 })
 
                 // ARCHIVE = publish + expired
@@ -134,7 +152,14 @@ class SubContentController extends Controller
                 // APPROVAL WAITING = pending + expired
                 ->when($req->filter_status === 'approval_awaiting', function ($q) {
                     $q->where('action_type', 'pending'); 
-                })  
+                }) 
+                
+                // Applies ONLY if we are NOT viewing drafts, archives, or pending items
+                ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting']), function ($q) {
+                    $q->where('action_type', 'publish')
+                    ->where('end_date', '>', now());
+                })
+
                 ->orderByDesc('created_at')
                 ->get();
 
