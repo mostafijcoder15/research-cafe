@@ -236,7 +236,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Become a Consultant</div>
-                                <h1>Share your expertise, Earn on your terms</h1>
+                                <h1>Share your expertise <span class="mx-1 light-text">&bull;</span> Earn for your session</h1>
                                 <p class="hero-sub">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
                             </div>
                             <div class="col-auto">
@@ -338,7 +338,7 @@
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
                                             <textarea class="form-control" name="bio" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…" required></textarea>
-                                            <div class="rc-hint">This helps our team match you with the right audience.</div>
+                                            <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
                                             <label class="rc-terms">

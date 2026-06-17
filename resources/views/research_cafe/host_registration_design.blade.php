@@ -243,10 +243,10 @@
                                 <div class="right-box">
                                     <div class="gen-badge green">
                                         <i class="fi fi-rr-free me-2"></i>
-                                        Free to Register
+                                        Join as a Consultant
                                     </div>
                                     <div class="role-type mt-3">
-                                        <span class="gen-badge user-type role-phd-applicant">PhD Applicant</span>
+                                        <span class="gen-badge user-type role-phd-applicant">PhD Candidate</span>
                                         <span class="gen-badge role-faculty">Academic Faculty</span>
                                         <span class="gen-badge role-research">Research Professional</span>
                                     </div>
