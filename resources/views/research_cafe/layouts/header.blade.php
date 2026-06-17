@@ -858,10 +858,12 @@
         <div class="role-badge">
             <span class="gen-badge"><i class="fi fi-rr-user"></i>Member</span>
             {{-- <span class="gen-badge"><i class="fi fi-rr-users-alt"></i>Community Ambassador</span> --}}
-            <span class="gen-badge"><i class="fi fi-rr-user-shield"></i>Community Advisor</span>
+            {{-- <span class="gen-badge"><i class="fi fi-rr-user-shield"></i>Community Advisor</span> --}}
             {{-- <span class="gen-badge"><i class="fi fi-rr-briefcase"></i>Advisor</span> --}}
-            <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span>
-            <span class="gen-badge"><i class="fi fi-rr-tie"></i>Consultant</span>
+            {{-- <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span> --}}
+            @if($cafeProfile->host_dashboard_access == 1)
+                <span class="gen-badge"><i class="fi fi-rr-tie"></i>Consultant</span>
+            @endif
             {{-- <span class="gen-badge"><i class="fi fi-rr-memo-circle-check"></i>Community Secretary</span> --}}
         </div>
 
