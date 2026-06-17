@@ -132,7 +132,12 @@
 
                                         $hostDashboardAccess = $dashboardAccess[$row->host_dashboard_access] ?? null; 
                                     @endphp
-                                    <div class="gen-badge {{ $hostDashboardAccess['color'] }}">{{ $hostDashboardAccess['label'] }}</div>
+                                    @if($hostDashboardAccess)
+                                        <div class="gen-badge {{ $hostDashboardAccess['color'] }}">
+                                            {{ $hostDashboardAccess['label'] }}
+                                        </div>
+                                    @endif
+                                     
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
