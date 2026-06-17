@@ -927,28 +927,30 @@
     </div><!--end container-->
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
-    <div class="host-banner" id="hostBanner">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-9">
-                    <div class="title">Share your expertise <span class="mx-1 light-text">&bull;</span> Earn for your session</div>
-                    <p class="mb-0">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions <br> to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
-                    {{-- <div class="d-flex mt-1">
-                        <span class="gen-badge me-2">✓ Free to register</span>
-                        <span class="gen-badge me-2">✓ Flexible scheduling</span>
-                        <span class="gen-badge">✓ Global academic audience</span>
-                    </div> --}}
-                </div>
-                <div class="col-md-3 text-end">
-                    <a href="{{ url('host-registration') }}" class="btn gen_btn">
-                        <i class="fi fi-rr-registration-paper"></i>
-                        Register as a Consultant
-                    </a>
-                    {{-- <button class="host-close" onclick="document.getElementById('hostBanner').remove()">×</button> --}}
+        @if(in_array($cafeProfile->current_level, [3,4,5,6]))
+            <div class="host-banner" id="hostBanner">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="title">Share your expertise <span class="mx-1 light-text">&bull;</span> Earn for your session</div>
+                            <p class="mb-0">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions <br> to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
+                            {{-- <div class="d-flex mt-1">
+                                <span class="gen-badge me-2">✓ Free to register</span>
+                                <span class="gen-badge me-2">✓ Flexible scheduling</span>
+                                <span class="gen-badge">✓ Global academic audience</span>
+                            </div> --}}
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <a href="{{ url('host-registration') }}" class="btn gen_btn">
+                                <i class="fi fi-rr-registration-paper"></i>
+                                Register as a Consultant
+                            </a>
+                            {{-- <button class="host-close" onclick="document.getElementById('hostBanner').remove()">×</button> --}}
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
+        @endif
     @endif
 </header><!--end header-->
 <!-- Navbar End -->
