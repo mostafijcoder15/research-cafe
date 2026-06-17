@@ -125,6 +125,17 @@
     /* ════════════════════════════════════════════
     WELCOME BANNER
     ════════════════════════════════════════════ */
+    #hostBanner {
+        position: fixed;
+        top: 156px;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        transition: transform 0.3s ease;
+    }
+    #hostBanner.hide {
+        transform: translateY(-100%);
+    }
     .host-banner {
         background: #ddd2db;
         padding: 16px 20px;
@@ -175,6 +186,9 @@
     }
     body:has(.host-banner) section {
         padding-top: 280px;
+    }
+    body:has(.host-banner.submitted) section {
+        padding-top: 255px;
     }
 
 </style>
@@ -819,11 +833,37 @@
             <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" height="24" class="logo-dark-mode" alt="">
         </a>
 
-            @if(!empty($cafeProfile->membership_number))
-                <div class="membership_no">
-                    Your Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
-                </div>
-            @endif
+        {{-- @if(!empty($cafeProfile->membership_number))
+            <div class="membership_no">
+                Your Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
+            </div>
+        @endif --}}
+        <style>
+            .role-badge{
+                float: right;
+                margin-top: 2.5rem;
+                margin-right: .25rem;
+                gap: 10px;
+                display: flex;
+            }
+            .role-badge .gen-badge{
+                position: relative;
+                overflow: hidden;
+                padding: 3px 12px;
+                font-weight: 600;
+                background: #6a658f;
+                color: #fff;
+            }
+        </style>
+        <div class="role-badge">
+            <span class="gen-badge"><i class="fi fi-rr-user"></i>Member</span>
+            {{-- <span class="gen-badge"><i class="fi fi-rr-users-alt"></i>Community Ambassador</span> --}}
+            <span class="gen-badge"><i class="fi fi-rr-user-shield"></i>Community Advisor</span>
+            {{-- <span class="gen-badge"><i class="fi fi-rr-briefcase"></i>Advisor</span> --}}
+            <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span>
+            <span class="gen-badge"><i class="fi fi-rr-tie"></i>Consultant</span>
+            {{-- <span class="gen-badge"><i class="fi fi-rr-memo-circle-check"></i>Community Secretary</span> --}}
+        </div>
 
 
         <!-- End Logo container-->
@@ -927,7 +967,7 @@
     </div><!--end container-->
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
-    <div class="host-banner" id="hostBanner">
+    <div class="host-banner d-none" id="hostBanner">
         <div class="container">
             <div class="row">
                 <div class="col-md-9">
@@ -949,7 +989,38 @@
             </div>
         </div>
     </div>
+    <div class="host-banner submitted" id="hostBanner">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-9">
+                    <div class="title">Your Application is Under Review</div>
+                    <p class="mb-0">Thank you for applying as a Research Café Consultant. Our team is verifying the information you submitted and will email you as soon as a decision is made - usually within <span class="bold">2-3 business days</span>. No further action is needed from you right now.</p>
+                </div>
+                <div class="col-md-3 text-end">
+                    <a href="javascript:void()" class="btn btn-rc-light disabled">
+                        <i class="fi fi-rr-clock"></i>
+                        Awaiting Approval
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
     @endif
 </header><!--end header-->
 <!-- Navbar End -->
+<script>
+    let lastScrollTop = 0;
+
+    $(window).on('scroll', function () {
+        let scrollTop = $(this).scrollTop();
+
+        if (scrollTop > lastScrollTop && scrollTop > 100) {
+            $('#hostBanner').addClass('hide');
+        } else {
+            $('#hostBanner').removeClass('hide');
+        }
+
+        lastScrollTop = scrollTop;
+    });
+</script>
 

@@ -179,6 +179,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCommunityGroup'])
                 ->name('admin-cafe-community-group');
 
+        Route::get('host-verification',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchHostVerification'])
+                ->name('admin-cafe-host-verification');
+
         Route::get('sub-content/{name}', [
                 App\Http\Controllers\Admin\SubContentController::class, 'get'
         ])->name('admin.sub-content');

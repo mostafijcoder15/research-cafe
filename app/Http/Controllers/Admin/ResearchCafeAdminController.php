@@ -1188,6 +1188,10 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.community_group', $data);
     }
 
+    public function researchHostVerification(){
+        return view('research_cafe.cafe_admin.host_verfication');
+    }
+
 
     // public function cafeAdminLogout(Request $request)
     // {
