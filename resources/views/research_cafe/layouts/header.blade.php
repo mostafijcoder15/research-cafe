@@ -970,7 +970,7 @@
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
     @if(in_array($cafeProfile->current_level, [3,4,5,6]))
-        <div class="host-banner {{ $cafeProfile->host_dashboard_access == null ? '' : 'd-none' }}" id="hostBanner">
+        <div class="host-banner {{ in_array($cafeProfile->host_dashboard_access, [0, 1]) ? 'd-none' : '' }}" id="hostBanner">
             <div class="container">
                 <div class="row">
                     <div class="col-md-9">
@@ -992,7 +992,7 @@
                 </div>
             </div>
         </div>
-        <div class="host-banner submitted {{ $cafeProfile->host_dashboard_access == 0  ? '' : 'd-none' }}" id="hostBanner">
+        <div class="host-banner submitted {{ in_array($cafeProfile->host_dashboard_access, [null, 1]) ? 'd-none' : '' }}" id="hostBanner">
             <div class="container">
                 <div class="row">
                     <div class="col-md-9">
