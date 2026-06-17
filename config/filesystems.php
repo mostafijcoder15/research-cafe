@@ -69,7 +69,7 @@ return [
 
         'tmp_aws_media' => [
             'driver' => 'local',
-            'root' => base_path("/cafe/tmp_aws_media"),
+            'root' => base_path(env('TMP_AWS_MEDIA_PATH')),
             'url' => env('APP_URL').'/tmp_aws_media'
         ],
 
