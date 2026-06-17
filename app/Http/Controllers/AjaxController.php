@@ -1127,6 +1127,41 @@ class AjaxController extends Controller
                  'msg' => 'About yourself updated successfully.',
                  'about_yourself' => $req->about_yourself,
              ]);
+
+        }elseif($name=="host_registration"){
+
+            $validator = \Validator::make($req->all(), [
+                'field_of_research' => 'required|string',
+                'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
+                'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop',
+                'about_yourself' => 'required|string',
+                'terms_condition' => 'accepted',
+            ],[
+                'field_of_research.required'=>'Field of research field is required.', 
+                'like_to_host_workshop.required_without' => 'Please select either workshop or course.',
+                'like_to_host_course.required_without'   => 'Please select either workshop or course.',
+                'about_yourself.required'=>'Bio field is required.',
+                'terms_condition.accepted' => 'Please accept the terms and conditions.',
+                ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+             }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $researchcafe = ResearchCafe::find($user->id);
+            $researchcafe->field_of_research = $req->field_of_research;
+            $researchcafe->about_yourself = $req->about_yourself;
+            $researchcafe->like_to_host_workshop = $req->like_to_host_workshop;
+            $researchcafe->like_to_host_course = $req->like_to_host_course;
+            $researchcafe->terms_condition = 1;
+            $researchcafe->save(); 
+              
+             return response([
+                'msg' => 'Registration saved successfully.', 
+             ]);
         }
            
     }
