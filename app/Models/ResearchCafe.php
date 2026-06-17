@@ -54,6 +54,12 @@ class ResearchCafe extends Authenticatable
         'last_session_id',
         'profile_photo',
         'designation',
+        'field_of_research',
+        'academic_profile_linkedin',
+        'academic_profile_orcid',
+        'academic_profile_google_schlar',
+        'like_to_host_workshop',
+        'like_to_host_course',
     ];
 
     public $timestamps = true;

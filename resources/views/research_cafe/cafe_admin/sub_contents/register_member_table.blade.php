@@ -126,7 +126,7 @@
                                 <td>
                                     @php
                                         $dashboardAccess = [
-                                            '1' => ['color' => 'green', 'label' => 'Yes'],
+                                            '1' => ['color' => 'green', 'label' => 'Host'],
                                             '0' => ['color' => 'red', 'label' => 'No'],
                                         ];
 

@@ -3585,7 +3585,7 @@ $(function(){
         event.preventDefault();
         var self = $(this);
         ajax_form(self, function(res){
-            window.location.reload();
+           // window.location.reload();
         });
     });
 

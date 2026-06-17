@@ -967,7 +967,8 @@
     </div><!--end container-->
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
-    <div class="host-banner d-none" id="hostBanner">
+    @if(in_array($cafeProfile->current_level, [3,4,5,6]))
+    <div class="host-banner" id="hostBanner">
         <div class="container">
             <div class="row">
                 <div class="col-md-9">
@@ -989,7 +990,7 @@
             </div>
         </div>
     </div>
-    <div class="host-banner submitted" id="hostBanner">
+    <div class="host-banner submitted d-none" id="hostBanner">
         <div class="container">
             <div class="row">
                 <div class="col-md-9">
@@ -1005,6 +1006,7 @@
             </div>
         </div>
     </div>
+    @endif
     @endif
 </header><!--end header-->
 <!-- Navbar End -->

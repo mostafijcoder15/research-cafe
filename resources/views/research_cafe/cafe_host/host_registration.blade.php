@@ -246,19 +246,45 @@
                                         Free to Register
                                     </div>
                                     <div class="role-type mt-3">
+                                         
+                                        {{-- <span class="gen-badge user-type role-phd-applicant">PhD Applicant</span>
+                                        <span class="gen-badge role-faculty">Academic Faculty</span>
+                                        <span class="gen-badge role-research">Research Professional</span> --}}
+
                                         @php
-                                            $levelType =[
-                                                1=>'Student',
-                                                2=>'PhD Applicant',
-                                                3=>'PhD Student',
-                                                4=>'Postdoctoral Researcher',
-                                                5=>'Academic Faculty',
-                                                6=>'Research Professional'
+                                            $levelType = [
+                                                1 => [
+                                                    'label' => 'Student',
+                                                    'class' => 'role-faculty'
+                                                ],
+                                                2 => [
+                                                    'label' => 'PhD Applicant',
+                                                    'class' => 'role-phd-applicant'
+                                                ],
+                                                3 => [
+                                                    'label' => 'PhD Student',
+                                                    'class' => 'role-phd-applicant'
+                                                ],
+                                                4 => [
+                                                    'label' => 'Postdoctoral Researcher',
+                                                    'class' => 'role-research'
+                                                ],
+                                                5 => [
+                                                    'label' => 'Academic Faculty',
+                                                    'class' => 'role-faculty'
+                                                ],
+                                                6 => [
+                                                    'label' => 'Research Professional',
+                                                    'class' => 'role-research'
+                                                ]
                                             ];
                                         @endphp
-                                        <span class="gen-badge user-type role-phd-applicant">{{ $levelType[$hostUser->current_level] }}</span>
-                                        <span class="gen-badge role-faculty">Academic Faculty</span>
-                                        <span class="gen-badge role-research">Research Professional</span>
+
+                                        @if(isset($levelType[$hostUser->current_level]))
+                                            <span class="gen-badge user-type {{ $levelType[$hostUser->current_level]['class'] }}">
+                                                {{ $levelType[$hostUser->current_level]['label'] }}
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -292,7 +318,8 @@
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
                                             <label class="form-label">Role / Position <span class="req">*</span></label>
-                                            <select class="form-control" name="role" disabled required>
+                                            <input class="form-control" type="text" name="designation" value="{{ $hostUser->designation }}" readonly>
+                                            {{-- <select class="form-control" name="role" required>
                                                 <option value="" disabled >Select your role</option>
                                                 <option selected>PhD Candidate</option>
                                                 <option>Postdoctoral Researcher</option>
@@ -300,56 +327,56 @@
                                                 <option>Independent Researcher</option>
                                                 <option>Industry Researcher</option>
                                                 <option>Other</option>
-                                            </select>
+                                            </select> --}}
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
                                             <label class="form-label">University / Institution <span class="req">*</span></label>
-                                            <input class="form-control" type="text" name="institution" placeholder="e.g. University of Manchester" value="{{ $hostUser->university }}" readonly required>
+                                            <input class="form-control" type="text" name="institution" placeholder="e.g. University of Manchester" value="{{ $hostUser->university }}" readonly>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <label class="form-label">Field of Research / Discipline <span class="req">*</span></label>
-                                            <input class="form-control" type="text" name="field" placeholder="e.g. Computational Biology" required>
+                                            <input class="form-control" type="text" name="field_of_research" value="{{ $hostUser->field_of_research }}" placeholder="e.g. Computational Biology">
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <label class="form-label">Academic Profile Link</label>
-                                            <input class="form-control" type="url" name="profileUrl" placeholder="LinkedIn">
+                                            <input class="form-control" type="url" name="academic_profile_linkedin" value="{{ $hostUser->academic_profile_linkedin }}" placeholder="LinkedIn">
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
-                                            <input class="form-control" type="url" name="profileUrl" placeholder="ORCID">
+                                            <input class="form-control" type="url" name="academic_profile_orcid" value="{{ $hostUser->academic_profile_orcid }}" placeholder="ORCID">
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
-                                            <input class="form-control" type="url" name="profileUrl" placeholder="Google Scholar">
+                                            <input class="form-control" type="url" name="academic_profile_google_scholar" value="{{ $hostUser->academic_profile_google_scholar }}" placeholder="Google Scholar">
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <label class="form-label">What would you like to host? <span class="req">*</span></label>
                                             <div class="row" id="hostInterestGrid">
                                                 <div class="col-6">
                                                     <label class="rc-check-item w-100 workshop">
-                                                        <input type="checkbox" name="interests" value="Workshops" onchange="toggleCheckItem(this)"> Workshops
+                                                        <input type="checkbox" name="like_to_host_workshop" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_workshop == 1 ? 'checked' : '' }}> Workshops
                                                     </label>
                                                 </div>
                                                 <div class="col-6">
                                                     <label class="rc-check-item w-100 course">
-                                                        <input type="checkbox" name="interests" value="Courses" onchange="toggleCheckItem(this)"> Courses
+                                                        <input type="checkbox" name="like_to_host_course" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_course == 1 ? 'checked' : '' }}> Courses
                                                     </label>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
-                                            <textarea class="form-control" name="bio" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…" required></textarea>
+                                            <textarea class="form-control" name="about_yourself" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…">{{ $hostUser->about_yourself }}</textarea>
                                             <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
                                             <label class="rc-terms">
-                                                <input type="checkbox" name="terms" required>
+                                                <input type="checkbox" name="terms_condition" {{ $hostUser->terms_condition == 1 ? 'checked' : '' }}>
                                                 <span>I agree to the <span class="bold_text">Host Terms</span> and <span class="bold_text">Community Guidelines</span>, and confirm the information provided is accurate.</span>
                                             </label>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
                                             <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                                                 <div class="rc-free-note">Free to register — no payment required</div>
-                                                <button type="submit" class="btn gen_btn">Submit Application</button>
+                                                <button class="btn gen_btn">Submit Application</button>
                                             </div>
                                         </div>
                                     </div>
@@ -422,6 +449,7 @@
 
 @push('js')
 <script>
+
 function toggleCheckItem(input) {
     input.closest('.rc-check-item').classList.toggle('checked', input.checked);
 }
@@ -442,5 +470,16 @@ function resetHostForm() {
     document.getElementById('hostSuccessView').classList.remove('show');
     document.getElementById('hostFormView').style.display = 'block';
 }
+
+$(function(){
+    $('.host_reg_form').on('submit', function(event){
+        event.preventDefault();
+        var self = $(this); 
+        ajax_form(self, function(form, res){ 
+            //const baseUrl = window.location.origin;
+            //window.location.href = `${baseUrl}/cafe/host/course/edit/${contentId}`;
+        });
+    });
+});
 </script>
 @endpush

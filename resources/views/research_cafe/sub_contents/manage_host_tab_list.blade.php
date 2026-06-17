@@ -94,12 +94,18 @@
                                 <span class="item">
                                     <i class="{{ $format['icon'] }}"></i>
                                     {{ $format['label'] }}
-                                    <a href="https://maps.google.com/?q=Dhaka+Bangladesh" class="ms-2" target="_blank">
-                                        {{-- Research Hub, Gulshan-1, Dhaka --}}
-                                        {{ $event->venue_name ? '  ' . $event->venue_name : '' }}
-                                        {{ $event->venue_address ? ', ' . $event->venue_address  : '' }}
-                                        {{ $event->venue_city ? ', ' . $event->venue_city  : '' }} 
-                                    </a>
+                                    @if($event->session_format === 'online' && $event->venue_session_link)
+                                        <a href="{{ $event->venue_session_link }}" class="ms-2" target="_blank">
+                                            {{ $event->venue_session_link }}
+                                        </a> 
+                                    @else
+                                        <a href="javascript:void(0)" class="ms-2" target="_blank">
+                                            {{-- Research Hub, Gulshan-1, Dhaka --}}
+                                            {{ $event->venue_name ? '  ' . $event->venue_name : '' }}
+                                            {{ $event->venue_address ? ', ' . $event->venue_address  : '' }}
+                                            {{ $event->venue_city ? ', ' . $event->venue_city  : '' }} 
+                                        </a>
+                                    @endif
                                 </span>
                             </div>
                         </div>
