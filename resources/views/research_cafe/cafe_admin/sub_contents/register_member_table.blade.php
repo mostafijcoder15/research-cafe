@@ -51,10 +51,13 @@
                                         @endif --}}
                                         <div class="d-flex flex-column gap-1">
                                             <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
-                                            @if($row->membership_number)
-                                                <span class="light-text mt-0">{{$row->membership_number}}</span>
-                                            @endif
-                                             • <span class="light-text mt-0">{{ cn($row,'country.name','')}}</span>
+                                            <span class="light-text mt-0">
+                                                @if($row->membership_number)
+                                                {{$row->membership_number}}
+                                                @endif
+                                                <span class="mx-1">&bull;</span>
+                                                {{ cn($row,'country.name','')}}
+                                            </span>
                                         </div>
                                     </div>
                                 </td>
