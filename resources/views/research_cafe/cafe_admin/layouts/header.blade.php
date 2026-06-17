@@ -133,7 +133,7 @@
                 <div class="col-5">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item mb-0">
-                            Hello, test for server
+                            Hello,
                             <span class="hi_user">{{ Auth::guard('admin')->user()->name }}</span>
                         </li>
                     </ul>
