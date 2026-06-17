@@ -476,8 +476,8 @@ $(function(){
         event.preventDefault();
         var self = $(this); 
         ajax_form(self, function(form, res){ 
-            //const baseUrl = window.location.origin;
-            //window.location.href = `${baseUrl}/cafe/host/course/edit/${contentId}`;
+            const baseUrl = window.location.origin;
+            window.location.href = `${baseUrl}/cafe/dashboard`;
         });
     });
 });
