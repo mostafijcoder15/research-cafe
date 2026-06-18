@@ -190,7 +190,6 @@
         <button  class="btn-modal-rc verified_btn"  data-status="2"><i class="fi fi-rr-check"></i>Approve Host</button>
     </div>
 </form>
-@endsection
 <script>
     $(function(){
 
@@ -210,3 +209,5 @@
          });
     });
 </script>
+@endsection
+
