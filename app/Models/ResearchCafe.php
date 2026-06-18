@@ -60,6 +60,7 @@ class ResearchCafe extends Authenticatable
         'academic_profile_google_schlar',
         'like_to_host_workshop',
         'like_to_host_course',
+        'host_submitted_at',
     ];
 
     public $timestamps = true;

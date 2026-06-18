@@ -1157,10 +1157,12 @@ class AjaxController extends Controller
             $researchcafe->like_to_host_workshop = $req->like_to_host_workshop;
             $researchcafe->like_to_host_course = $req->like_to_host_course;
             $researchcafe->terms_condition = 1;
+            $researchcafe->host_dashboard_access = 0; 
+            $researchcafe->host_submitted_at = now();
             $researchcafe->save(); 
               
              return response([
-                'msg' => 'Registration saved successfully.', 
+                'msg' => 'Application saved successfully.Your Application is Under Review', 
              ]);
         }
            

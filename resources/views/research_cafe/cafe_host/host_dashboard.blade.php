@@ -1580,24 +1580,28 @@
             <button class="create-modal-close" onclick="closeCreateModal()">×</button>
         </div>
         <div class="create-options">
-            <div class="create-card course-card">
-                <a href="{{ route('cafe-host-course-create')}}">
-                    <div class="create-icon">
-                        <i class="fi fi-rr-book-alt"></i>
-                    </div>
-                    <div class="create-label">Course</div>
-                    <div class="create-desc">Multi-module</div>
-                </a> 
-            </div>
-            <div class="create-card workshop-card">
-                <a href="{{ route('cafe-host-workshop-create')}}">
-                    <div class="create-icon">
-                        <i class="fi fi-rr-tools"></i>
-                    </div>
-                    <div class="create-label">Workshop</div>
-                    <div class="create-desc">Hands-on session</div> 
-                </a> 
-            </div>
+            @if($hostUser->like_to_host_course == 1)
+                <div class="create-card course-card">
+                    <a href="{{ route('cafe-host-course-create')}}">
+                        <div class="create-icon">
+                            <i class="fi fi-rr-book-alt"></i>
+                        </div>
+                        <div class="create-label">Course</div>
+                        <div class="create-desc">Multi-module</div>
+                    </a> 
+                </div>
+            @endif
+            @if($hostUser->like_to_host_workshop == 1)
+                <div class="create-card workshop-card">
+                    <a href="{{ route('cafe-host-workshop-create')}}">
+                        <div class="create-icon">
+                            <i class="fi fi-rr-tools"></i>
+                        </div>
+                        <div class="create-label">Workshop</div>
+                        <div class="create-desc">Hands-on session</div> 
+                    </a> 
+                </div>
+            @endif
         </div>
     </div>
 </div>

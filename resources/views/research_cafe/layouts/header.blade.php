@@ -858,10 +858,12 @@
         <div class="role-badge">
             <span class="gen-badge"><i class="fi fi-rr-user"></i>Member</span>
             {{-- <span class="gen-badge"><i class="fi fi-rr-users-alt"></i>Community Ambassador</span> --}}
-            <span class="gen-badge"><i class="fi fi-rr-user-shield"></i>Community Advisor</span>
+            {{-- <span class="gen-badge"><i class="fi fi-rr-user-shield"></i>Community Advisor</span> --}}
             {{-- <span class="gen-badge"><i class="fi fi-rr-briefcase"></i>Advisor</span> --}}
-            <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span>
-            <span class="gen-badge"><i class="fi fi-rr-tie"></i>Consultant</span>
+            {{-- <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span> --}}
+            @if($cafeProfile->host_dashboard_access == 1)
+                <span class="gen-badge"><i class="fi fi-rr-tie"></i>Consultant</span>
+            @endif
             {{-- <span class="gen-badge"><i class="fi fi-rr-memo-circle-check"></i>Community Secretary</span> --}}
         </div>
 
@@ -968,44 +970,44 @@
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
     @if(in_array($cafeProfile->current_level, [3,4,5,6]))
-    <div class="host-banner" id="hostBanner">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-9">
-                    <div class="title">Share your expertise <span class="mx-1 light-text">&bull;</span> Earn for your session</div>
-                    <p class="mb-0">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions <br> to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
-                    {{-- <div class="d-flex mt-1">
-                        <span class="gen-badge me-2">✓ Free to register</span>
-                        <span class="gen-badge me-2">✓ Flexible scheduling</span>
-                        <span class="gen-badge">✓ Global academic audience</span>
-                    </div> --}}
-                </div>
-                <div class="col-md-3 text-end">
-                    <a href="{{ url('host-registration') }}" class="btn gen_btn">
-                        <i class="fi fi-rr-registration-paper"></i>
-                        Register as a Consultant
-                    </a>
-                    {{-- <button class="host-close" onclick="document.getElementById('hostBanner').remove()">×</button> --}}
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="host-banner submitted d-none" id="hostBanner">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-9">
-                    <div class="title">Your Application is Under Review</div>
-                    <p class="mb-0">Thank you for applying as a Research Café Consultant. Our team is verifying the information you submitted and will email you as soon as a decision is made - usually within <span class="bold">2-3 business days</span>. No further action is needed from you right now.</p>
-                </div>
-                <div class="col-md-3 text-end">
-                    <a href="javascript:void()" class="btn btn-rc-light disabled">
-                        <i class="fi fi-rr-clock"></i>
-                        Awaiting Approval
-                    </a>
+        <div class="host-banner {{ in_array($cafeProfile->host_dashboard_access, [0, 1]) ? 'd-none' : '' }}" id="hostBanner">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="title">Share your expertise <span class="mx-1 light-text">&bull;</span> Earn for your session</div>
+                        <p class="mb-0">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions <br> to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
+                        {{-- <div class="d-flex mt-1">
+                            <span class="gen-badge me-2">✓ Free to register</span>
+                            <span class="gen-badge me-2">✓ Flexible scheduling</span>
+                            <span class="gen-badge">✓ Global academic audience</span>
+                        </div> --}}
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <a href="{{ url('host-registration') }}" class="btn gen_btn">
+                            <i class="fi fi-rr-registration-paper"></i>
+                            Register as a Consultant
+                        </a>
+                        {{-- <button class="host-close" onclick="document.getElementById('hostBanner').remove()">×</button> --}}
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+        <div class="host-banner submitted {{ in_array($cafeProfile->host_dashboard_access, [null, 1]) ? 'd-none' : '' }}" id="hostBanner">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="title">Your Application is Under Review</div>
+                        <p class="mb-0">Thank you for applying as a Research Café Consultant. Our team is verifying the information you submitted and will email you as soon as a decision is made - usually within <span class="bold">2-3 business days</span>. No further action is needed from you right now.</p>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <a href="javascript:void()" class="btn btn-rc-light disabled">
+                            <i class="fi fi-rr-clock"></i>
+                            Awaiting Approval
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     @endif
     @endif
 </header><!--end header-->
