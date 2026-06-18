@@ -582,6 +582,47 @@ class SubContentController extends Controller
 
             $data['editEvent'] = Event::find($req->edit_id);
             $data['selectedAudiences'] = $data['editEvent']->audiences->pluck('audience')->toArray();
+        }elseif($name=="host_registered_member_list"){
+
+            $adminUser = Auth::guard('admin')->user();
+
+            $query = ResearchCafe::where('status',1)->where('member_type', 1);
+
+            if($req->search){
+                $search = $req->search;
+                $query->where(function($q) use ($search){
+
+                    $q->where('first_name','like','%'.$search.'%')
+                    ->orWhere('last_name','like','%'.$search.'%')
+                    ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ['%'.$search.'%'])
+                    ->orWhere('email','like','%'.$search.'%')
+                    ->orWhere('membership_number','like','%'.$search.'%')
+                    ->orWhere('university','like','%'.$search.'%');
+
+                });
+            }
+
+            if($req->sort == 'name'){
+                $query->orderBy('first_name','ASC');
+            }
+            elseif($req->sort == 'role'){
+                $query->orderBy('current_level','ASC');
+            }
+            elseif($req->sort == 'university'){
+                $query->orderBy('university','ASC');
+            }
+            else{
+                $query->orderBy('created_at','DESC'); // default
+            }
+            $registeredHostMember = $query->paginate(50);
+
+            $page_sl = new PageSL($registeredHostMember);
+
+            $data = [
+                'adminUser' => $adminUser,
+                'registeredHostMember' => $registeredHostMember,
+                'page_sl' => $page_sl
+            ];
         }
 
 		else $name='default';

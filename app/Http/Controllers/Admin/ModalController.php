@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller; 
 use App\Country;
 use App\Models\ReferUser; 
+use App\Models\ResearchCafe; 
 use App\Models\Event; 
 use Hash;
 use DB;
@@ -39,7 +40,7 @@ class ModalController extends Controller{
         }elseif($name=="manage_community_view"){
 
         }elseif($name=="host_management"){
-
+            $data['host_user'] = ResearchCafe::find($req->id);
         }elseif($name=="community_evant_details"){
 
             $data['community_events'] = Event::find($req->id); 
