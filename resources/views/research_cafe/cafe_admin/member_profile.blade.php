@@ -869,6 +869,13 @@
         border: 2px solid #fff;
     }
 
+    .social{
+        gap: 0.5rem;
+    }
+    .social a:hover{
+        opacity: .5;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1384,6 +1391,71 @@
                                             </div>
                                         </form>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <!-- Applicant Details -->
+                    <div class="col-6">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-user"></i>
+                                </div>
+                                <span class="card-title-rc">Applicant Information</span>
+                                <div class="card-header-right">
+                                    
+                                </div>
+                            </div>
+                            <div class="rc-card-body">
+                                <div class="info-row">
+                                    <span class="info-key">Field of Research</span>
+                                    <span class="info-val">Linguistics & Cognitive Science</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-key">Academic Profile</span>
+                                    <span class="info-val">
+                                        <div class="d-flex social">
+                                            <a href="javascript:void" class="act-link">LinkedIn ↗</a>
+                                            <a href="javascript:void" class="act-link">Google Scholar ↗</a>
+                                            <a href="javascript:void" class="act-link">ORCID ↗</a>
+                                        </div>
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-key">Submitted On</span>
+                                    <span class="info-val">14 Jun 2026, 1:11 AM</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-key">Approved On</span>
+                                    <span class="info-val">22 Jun 2026, 2:00 PM</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-key">Wants to Host</span>
+                                    <span class="info-val">
+                                        <span class="gen-badge me-1">Courses</span>
+                                        <span class="gen-badge">Webinars / Talks</span>
+                                    </span>
+                                </div>
+                                <div class="info-row d-inline-block">
+                                    <span class="info-key d-block mb-2">Bio / Areas of Expertise</span>
+                                    <span class="info-val">
+                                        Professor of cognitive linguistics interested in offering an introductory course on psycholinguistics for graduate students worldwide, alongside occasional public talks.
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-key">Current Status</span>
+                                    <span class="info-val">
+                                        <span class="gen-badge orange">Pending</span>
+                                    </span>
+                                </div>
+                                <div class="info-row d-inline-block">
+                                    <span class="info-key d-block mb-2">Admin Notes (internal only)</span>
+                                    <span class="info-val">
+                                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, nulla sit veritatis nam consectetur aspernatur?
+                                    </span>
                                 </div>
                             </div>
                         </div>
