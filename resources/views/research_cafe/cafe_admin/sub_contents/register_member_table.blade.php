@@ -53,10 +53,12 @@
                                             <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
                                             <span class="light-text mt-0">
                                                 @if($row->membership_number)
-                                                {{$row->membership_number}}
+                                                    {{$row->membership_number}}
                                                 @endif
-                                                <span class="mx-1">&bull;</span>
-                                                {{ cn($row,'country.name','')}}
+                                                @if($row->membership_number && cn($row,'country.name',''))
+                                                    <span class="mx-1">&bull;</span>
+                                                     {{ cn($row,'country.name','')}}
+                                                @endif  
                                             </span>
                                         </div>
                                     </div>
