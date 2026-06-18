@@ -185,9 +185,9 @@
     </div>
     <div class="modal-footer-rc">
         <div class="modal-footer-actions">
-            <button type="submit" class="btn-rc-light verified_btn" data-status="3"><i class="fi fi-rr-cross"></i>Reject</button>
+            <button  class="btn-rc-light verified_btn" data-status="3"><i class="fi fi-rr-cross"></i>Reject</button>
         </div>
-        <button type="submit" class="btn-modal-rc verified_btn"  data-status="2"><i class="fi fi-rr-check"></i>Approve Host</button>
+        <button  class="btn-modal-rc verified_btn"  data-status="2"><i class="fi fi-rr-check"></i>Approve Host</button>
     </div>
 </form>
 @endsection
