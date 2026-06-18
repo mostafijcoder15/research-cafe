@@ -45,7 +45,7 @@
 <form class="verification_form" action="{{route('admin.ajax-post', ['name'=>'host_dashboard_approved']) }}" method="POST" enctype="multipart/form-data">
 {{ csrf_field() }}
 <input type="hidden" name="id" value="{{ $host_user->id }}">
-<input type="text" id="host_type_value" name="host_type" value="">
+<input type="hidden" id="host_type_value" name="host_type">
     <div class="body-inner">
         <div class="row">
             <div class="col-md-12">
@@ -59,13 +59,13 @@
                                 src="{{ tmp_aws_media($host_user->profile_photo) }}"
                                 class="img-fluid"
                                 alt="Profile">
-                        @else 
+                        @else
                             {{
                                 strtoupper(
                                     substr($host_user->first_name ?? '', 0, 1) .
                                     substr($host_user->last_name ?? '', 0, 1)
                                 )
-                            }} 
+                            }}
 
                         @endif
                     </div>
@@ -88,13 +88,13 @@
                                 4 => 'role-postdoc',
                                 5 => 'role-faculty',
                                 6 => 'role-research',
-                            ]; 
-                            
+                            ];
+
                         @endphp
                         <span class="light-text">
                             @if($host_user->current_level)
                                 {{ in_array($host_user->current_level, array_keys($levelMap)) ? $levelMap[$host_user->current_level] : '' }}
-                            @endif 
+                            @endif
                             @if($host_user->current_level && $host_user->membership_number)
                                 &bull;
                                 {{$host_user->membership_number}}
@@ -125,14 +125,14 @@
                             <div class="text-value">
                                 <div class="d-flex social">
                                     @if($host_user->academic_profile_linkedin)
-                                        <a href="{{ $host_user->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>   
+                                        <a href="{{ $host_user->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
                                     @endif
                                     @if($host_user->academic_profile_google_schlar)
                                         <a href="{{ $host_user->academic_profile_google_schlar }}" class="act-link">Google Scholar ↗</a>
                                     @endif
                                     @if($host_user->academic_profile_orcid)
                                         <a href="{{ $host_user->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
-                                    @endif 
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -141,8 +141,8 @@
                     @if($host_user->host_submitted_at)
                         <div class="col-md-6 mb-3">
                             <div class="text-label">Submitted On</div>
-                            <div class="text-value"> 
-                                {{ date('d M Y, g:i A', strtotime($host_user->host_submitted_at)) }} 
+                            <div class="text-value">
+                                {{ date('d M Y, g:i A', strtotime($host_user->host_submitted_at)) }}
                             </div>
                         </div>
                     @endif
@@ -169,7 +169,7 @@
                         <div class="text-label">Current Status</div>
                         @if($host_user->host_dashboard_access == 1)
                             <span class="gen-badge orange">Pending</span>
-                        @elseif($host_user->host_dashboard_access == 2) 
+                        @elseif($host_user->host_dashboard_access == 2)
                             <span class="gen-badge green">Approved</span>
                         @elseif($host_user->host_dashboard_access == 3)
                             <span class="gen-badge red">Rejected</span>
@@ -193,16 +193,18 @@
 @endsection
 <script>
     $(function(){
-        $('.verified_btn').on('click', function(){
-            var self = $(this);  
-            var host_status = self.attr('data-status');
-            $('#host_type_value').find('input[name="host_type"]').val(host_status);
+
+        $('.verified_btn').on('click', function () {
+            let host_status = $(this).data('status');
+
+            // hidden/text input এ value set
+            $('#host_type_value').val(host_status);
         });
 
-        $('.verification_form').on('submit', function(event){ 
-            event.preventDefault(); 
-            var self = $(this); 
-            ajax_form(self, function(self){ 
+        $('.verification_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(self){
                window.location.reload();
             });
          });
