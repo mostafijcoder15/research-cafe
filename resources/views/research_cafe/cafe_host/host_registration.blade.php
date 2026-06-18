@@ -313,11 +313,11 @@
                                             <input class="form-control" type="text" name="fullName" placeholder="e.g. Dr. Amara Okafor" value="{{ $hostUser->first_name}} {{ $hostUser->last_name }}" readonly required>
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
-                                            <label class="form-label">Email Address <span class="req">*</span></label>
+                                            <label class="form-label">Registared Email Address <span class="req">*</span></label>
                                             <input class="form-control" type="email" name="email" placeholder="you@university.edu" value="{{ $hostUser->email }}" readonly required>
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
-                                            <label class="form-label">Role / Position <span class="req">*</span></label>
+                                            <label class="form-label">Designation <span class="req">*</span></label>
                                             <input class="form-control" type="text" name="designation" value="{{ $hostUser->designation }}" readonly>
                                             {{-- <select class="form-control" name="role" required>
                                                 <option value="" disabled >Select your role</option>
@@ -330,7 +330,7 @@
                                             </select> --}}
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
-                                            <label class="form-label">University / Institution <span class="req">*</span></label>
+                                            <label class="form-label">Institute currently associated with <span class="req">*</span></label>
                                             <input class="form-control" type="text" name="institution" placeholder="e.g. University of Manchester" value="{{ $hostUser->university }}" readonly>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">

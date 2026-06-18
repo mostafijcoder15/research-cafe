@@ -127,17 +127,17 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @php
+                                    {{-- @php
                                         $dashboardAccess = [
                                             '1' => ['color' => 'green', 'label' => 'Host'],
-                                            '0' => ['color' => 'red', 'label' => 'No'],
+                                            // '0' => ['color' => 'red', 'label' => 'No'],
                                         ];
 
                                         $hostDashboardAccess = $dashboardAccess[$row->host_dashboard_access] ?? null; 
-                                    @endphp
-                                    @if($hostDashboardAccess)
-                                        <div class="gen-badge {{ $hostDashboardAccess['color'] }}">
-                                            {{ $hostDashboardAccess['label'] }}
+                                    @endphp --}}
+                                    @if($row->host_dashboard_access == 1)
+                                        <div class="gen-badge green">
+                                           Host
                                         </div>
                                     @endif
                                      
