@@ -586,7 +586,7 @@
                             <i class="fi fi-rr-info"></i>
                         </div>
                         <span class="card-title-rc">Short Bio / Areas of Expertise</span>
-                        <span class="light-text">Visible only for members</span>
+                        <span class="light-text">This help members to learn about your background and expertise before they reserve their spot.</span>
                         <div class="card-header-right">
                             <button class="btn-edit edit-about">
                                 <i class="fi fi-rr-pencil"></i> Update

@@ -708,8 +708,22 @@ class ResearchCafeController extends Controller
         return view('research_cafe.host_dashboard_design');
     }
 
-    public function manageSessionDetails(){
-        return view('research_cafe.cafe_host.manage_session_details');
+    public function manageSessionDetails($id){
+
+        $sessionDetails = Event::with([
+            'languages',
+            'audiences',  
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions', 
+        ])->findOrFail($id);
+
+        $data = [
+            'sessionDetails' => $sessionDetails,
+        ];
+        
+        return view('research_cafe.cafe_host.manage_session_details', $data);
     }
 
     public function researchHostEarnings(){

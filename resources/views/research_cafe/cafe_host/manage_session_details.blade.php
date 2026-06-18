@@ -2,304 +2,304 @@
 @push('title') Manage Session Details @endpush
 @push('css')
 <style>
-.hero .hero-content .sec-eyebrow {
-    color: var(--text-muted);
-}
-.hero .hero-content .sec-eyebrow::before {
-    background: var(--text-muted);
-}
-.hero .hero-content h1 {
-    font-size: 1.25rem !important;
-    font-weight: 700;
+    .hero .hero-content .sec-eyebrow {
+        color: var(--text-muted);
+    }
+    .hero .hero-content .sec-eyebrow::before {
+        background: var(--text-muted);
+    }
+    .hero .hero-content h1 {
+        font-size: 1.25rem !important;
+        font-weight: 700;
 
-}
-.hero h1 span {
-    font-weight: 400;
-}
-.hero .hero-sub .fi {
-    font-size: .75rem;
-    margin-right: 4px;
-    top: 1px;
-    position: relative;
-}
-.hero .hero-sub .bold {
-    font-weight: 700;
-}
-/* ══════════════════════════════════════
-   SESSION STATUS CARD
-══════════════════════════════════════ */
-.status-card #statusOptions {
-	display: flex;
-    gap: 12px;
-}
-#statusOptions .status-option {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	padding: 10px 14px;
-	background: var(--surface-alt);
-	border-radius: var(--radius-sm);
-	cursor: pointer;
-	margin-bottom: 8px;
-	transition: all .15s;
-	user-select: none;
-    width: 14rem;
-}
-#statusOptions .status-option:hover:not([class*="selected"]) {
-	background: var(--primary-soft);
-}
-#statusOptions .status-option.selected-upcoming {
-	background: var(--primary-soft);
-}
-#statusOptions .status-option.selected-ongoing {
-	background: var(--warning-soft);
-}
-#statusOptions .status-option.selected-completed {
-	background: var(--success-soft);
-}
-#statusOptions .status-option.selected-cancelled {
-	background: var(--accent-soft);
-}
-#statusOptions .status-option .status-radio {
-	width: 16px;
-	height: 16px;
-	border-radius: 50%;
-	border: 2px solid var(--border);
-	flex-shrink: 0;
-	transition: all .15s;
-}
-#statusOptions .status-option.selected-upcoming .status-radio {
-	background: var(--primary);
-	border-color: var(--primary);
-	box-shadow: 0 0 0 3px rgba(91, 91, 214, .2);
-}
-#statusOptions .status-option.selected-ongoing .status-radio {
-	background: var(--warning);
-	border-color: var(--warning);
-	box-shadow: 0 0 0 3px rgba(201, 122, 16, .2);
-}
-#statusOptions .status-option.selected-completed .status-radio {
-	background: var(--success);
-	border-color: var(--success);
-	box-shadow: 0 0 0 3px rgba(46, 158, 97, .2);
-}
-#statusOptions .status-option.selected-cancelled .status-radio {
-	background: var(--accent);
-	border-color: var(--accent);
-	box-shadow: 0 0 0 3px rgba(192, 57, 43, .2);
-}
-#statusOptions .status-option.selected-upcoming .status-info .bold-line-sm{
-    color: var(--primary);
-}
-#statusOptions .status-option.selected-ongoing .status-info .bold-line-sm{
-    color: var(--warning);
-}
-#statusOptions .status-option.selected-completed .status-info .bold-line-sm{
-    color: var(--success);
-}
-#statusOptions .status-option.selected-cancelled .status-info .bold-line-sm{
-    color: var(--accent);
-}
-#statusOptions .status-option .status-info {
-	flex: 1;
-}
-.status-save-btn {
-	font-size: .95rem;
-    padding: 1rem;
-    width: 100%;
-}
-.status-save-btn .fi {
-	top: 2px;
-    position: relative;
-    margin-right: 6px;
-}
-.status-save-btn:disabled {
-	opacity: .55;
-	cursor: not-allowed;
-}
-/* ══════════════════════════════════════
-   FEE BREAKDOWN CARD
-══════════════════════════════════════ */
-.status-card .sec-label::after{
-    display: none;
-}
-.fee-card{
-    background: #f4f4f5;
-    border-radius: var(--radius);
-    padding: 1rem;
-}
-.fee-card .gen-badge.breakdown{
-    background: #f0c0405e;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: #8f6800;
-    margin-bottom: 6px;
-    padding: 4px 10px;
-}
-.fee-card .fee-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 7px 0;
-	font-size: 13px;
-}
-.fee-card .fee-row .fee-lbl {
-	font-size: 12.5px;
-    color: #8886aa;
-	font-weight: 500;
-}
-.fee-card .fee-row .fee-val {
-	font-weight: 700;
-}
-.fee-card .fee-row .fee-val.green {
-	color: #6ee7a0;
-}
-.fee-card .fee-row .fee-val.red {
-	color: #f87171;
-}
-.fee-card .fee-row .fee-val.gold {
-	color: #f0c040;
-	font-size: 16px;
-	font-weight: 800;
-}
-.fee-card .fee-row .fee-val-muted {
-	color: var(--text-muted);
-}
-.fee-card .fee-total-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-.fee-card .fee-total-row .fee-total-lbl {
-	font-size: 11px;
-	font-weight: 800;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-}
-.fee-card .fee-total-row .fee-total-val {
-	font-size: 22px;
-	font-weight: 800;
-	color: #50519e;
-	letter-spacing: -0.5px;
-}
-.fee-card .fee-notice {
-	margin-top: 10px;
-    padding: 8px 10px;
-    background: rgb(241 225 187 / 38%);
-    border-radius: var(--radius-sm);
-    font-size: 12px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #c4992b;
-}
-.fee-card .fee-notice .fi {
-	font-size: 12px;
-}
-/* ── TABLE TOOLBAR ── */
-.table-toolbar {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin-bottom: 16px;
-	flex-wrap: wrap;
-}
-.table-toolbar .t-search {
-	position: relative;
-	flex: 1;
-	min-width: 200px;
-}
-.table-toolbar .t-search input {
-	width: 100%;
-	font-family: var(--font);
-	font-size: 13px;
-	border: none;
-	border-radius: var(--radius-sm);
-	padding: 8px 12px 8px 36px;
-	background: var(--surface-alt);
-	color: var(--navy);
-	outline: none;
-}
-.table-toolbar .t-search input:focus {
-	background: #fff;
-	outline: 2px solid var(--primary-soft);
-}
-.table-toolbar .t-search i {
-	position: absolute;
-	left: 11px;
-	top: 50%;
-	transform: translateY(-50%);
-	color: var(--text-muted);
-	font-size: 13px;
-	pointer-events: none;
-}
-.table-toolbar .t-filter-sel {
-	font-family: var(--font);
-	font-size: 12px;
-	font-weight: 600;
-	border: none;
-	border-radius: var(--radius-sm);
-	padding: 8px 16px 8px 12px;
-	background: var(--surface-alt);
-	color: var(--navy);
-	outline: none;
-	cursor: pointer;
-}
-.table-toolbar .gen_btn .fi{
-    top: 2px;
-    position: relative;
-    margin-right: 6px;
-}
+    }
+    .hero h1 span {
+        font-weight: 400;
+    }
+    .hero .hero-sub .fi {
+        font-size: .75rem;
+        margin-right: 4px;
+        top: 1px;
+        position: relative;
+    }
+    .hero .hero-sub .bold {
+        font-weight: 700;
+    }
+    /* ══════════════════════════════════════
+    SESSION STATUS CARD
+    ══════════════════════════════════════ */
+    .status-card #statusOptions {
+        display: flex;
+        gap: 12px;
+    }
+    #statusOptions .status-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        background: var(--surface-alt);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        margin-bottom: 8px;
+        transition: all .15s;
+        user-select: none;
+        width: 14rem;
+    }
+    #statusOptions .status-option:hover:not([class*="selected"]) {
+        background: var(--primary-soft);
+    }
+    #statusOptions .status-option.selected-upcoming {
+        background: var(--primary-soft);
+    }
+    #statusOptions .status-option.selected-ongoing {
+        background: var(--warning-soft);
+    }
+    #statusOptions .status-option.selected-completed {
+        background: var(--success-soft);
+    }
+    #statusOptions .status-option.selected-cancelled {
+        background: var(--accent-soft);
+    }
+    #statusOptions .status-option .status-radio {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        flex-shrink: 0;
+        transition: all .15s;
+    }
+    #statusOptions .status-option.selected-upcoming .status-radio {
+        background: var(--primary);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(91, 91, 214, .2);
+    }
+    #statusOptions .status-option.selected-ongoing .status-radio {
+        background: var(--warning);
+        border-color: var(--warning);
+        box-shadow: 0 0 0 3px rgba(201, 122, 16, .2);
+    }
+    #statusOptions .status-option.selected-completed .status-radio {
+        background: var(--success);
+        border-color: var(--success);
+        box-shadow: 0 0 0 3px rgba(46, 158, 97, .2);
+    }
+    #statusOptions .status-option.selected-cancelled .status-radio {
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, .2);
+    }
+    #statusOptions .status-option.selected-upcoming .status-info .bold-line-sm{
+        color: var(--primary);
+    }
+    #statusOptions .status-option.selected-ongoing .status-info .bold-line-sm{
+        color: var(--warning);
+    }
+    #statusOptions .status-option.selected-completed .status-info .bold-line-sm{
+        color: var(--success);
+    }
+    #statusOptions .status-option.selected-cancelled .status-info .bold-line-sm{
+        color: var(--accent);
+    }
+    #statusOptions .status-option .status-info {
+        flex: 1;
+    }
+    .status-save-btn {
+        font-size: .95rem;
+        padding: 1rem;
+        width: 100%;
+    }
+    .status-save-btn .fi {
+        top: 2px;
+        position: relative;
+        margin-right: 6px;
+    }
+    .status-save-btn:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+    }
+    /* ══════════════════════════════════════
+    FEE BREAKDOWN CARD
+    ══════════════════════════════════════ */
+    .status-card .sec-label::after{
+        display: none;
+    }
+    .fee-card{
+        background: #f4f4f5;
+        border-radius: var(--radius);
+        padding: 1rem;
+    }
+    .fee-card .gen-badge.breakdown{
+        background: #f0c0405e;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #8f6800;
+        margin-bottom: 6px;
+        padding: 4px 10px;
+    }
+    .fee-card .fee-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 0;
+        font-size: 13px;
+    }
+    .fee-card .fee-row .fee-lbl {
+        font-size: 12.5px;
+        color: #8886aa;
+        font-weight: 500;
+    }
+    .fee-card .fee-row .fee-val {
+        font-weight: 700;
+    }
+    .fee-card .fee-row .fee-val.green {
+        color: #6ee7a0;
+    }
+    .fee-card .fee-row .fee-val.red {
+        color: #f87171;
+    }
+    .fee-card .fee-row .fee-val.gold {
+        color: #f0c040;
+        font-size: 16px;
+        font-weight: 800;
+    }
+    .fee-card .fee-row .fee-val-muted {
+        color: var(--text-muted);
+    }
+    .fee-card .fee-total-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .fee-card .fee-total-row .fee-total-lbl {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .fee-card .fee-total-row .fee-total-val {
+        font-size: 22px;
+        font-weight: 800;
+        color: #50519e;
+        letter-spacing: -0.5px;
+    }
+    .fee-card .fee-notice {
+        margin-top: 10px;
+        padding: 8px 10px;
+        background: rgb(241 225 187 / 38%);
+        border-radius: var(--radius-sm);
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #c4992b;
+    }
+    .fee-card .fee-notice .fi {
+        font-size: 12px;
+    }
+    /* ── TABLE TOOLBAR ── */
+    .table-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+    .table-toolbar .t-search {
+        position: relative;
+        flex: 1;
+        min-width: 200px;
+    }
+    .table-toolbar .t-search input {
+        width: 100%;
+        font-family: var(--font);
+        font-size: 13px;
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 8px 12px 8px 36px;
+        background: var(--surface-alt);
+        color: var(--navy);
+        outline: none;
+    }
+    .table-toolbar .t-search input:focus {
+        background: #fff;
+        outline: 2px solid var(--primary-soft);
+    }
+    .table-toolbar .t-search i {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 13px;
+        pointer-events: none;
+    }
+    .table-toolbar .t-filter-sel {
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 600;
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 8px 16px 8px 12px;
+        background: var(--surface-alt);
+        color: var(--navy);
+        outline: none;
+        cursor: pointer;
+    }
+    .table-toolbar .gen_btn .fi{
+        top: 2px;
+        position: relative;
+        margin-right: 6px;
+    }
 
 
-/* ══════════════════════════════════════
-   MEMBERS TABLE
-══════════════════════════════════════ */
-.table-card td .gen-badge.role-phd-applicant {
-	background: rgba(45, 43, 85, 0.09) !important;
-	color: #3a3870;
-}
-.table-card td .gen-badge.role-phd-student {
-	background: rgba(42, 158, 138, 0.10) !important;
-	color: #1e7a6a;
-}
-.table-card td .gen-badge.role-research {
-	background: rgba(212, 71, 42, 0.10) !important;
-	color: var(--accent);
-}
-.table-card td .gen-badge.role-faculty {
-	background: var(--warning-soft);
-    color: var(--warning);
-}
-.table-card td .gen-badge.role-postdoc {
-	background: rgba(48, 96, 160, 0.10) !important;
-	color: #305898;
-}
-.table-card td .gen-badge.role-student {
-	background: rgba(64, 112, 64, 0.10) !important;
-	color: #3a6e3a;
-}
-.table-card td .gen-badge.att-confirmed {
-	background: rgba(42, 158, 138, 0.10);
-	color: #1e7a6a;
-}
-.table-card td .gen-badge.att-attended {
-	background-color: var(--primary-soft);
-	color: var(--primary);
-}
-.table-card td .gen-badge.att-absent {
-	background: rgba(212, 71, 42, 0.09);
-	color: #d4472a;
-}
-.table-card td .gen-badge.att-pending {
-	background: rgba(217, 119, 6, .1);
-	color: #d97706;
-}
-.table-card td .save-row-btn.saved {
-	background: var(--success-soft);
-	color: var(--success);
-}
+    /* ══════════════════════════════════════
+    MEMBERS TABLE
+    ══════════════════════════════════════ */
+    .table-card td .gen-badge.role-phd-applicant {
+        background: rgba(45, 43, 85, 0.09) !important;
+        color: #3a3870;
+    }
+    .table-card td .gen-badge.role-phd-student {
+        background: rgba(42, 158, 138, 0.10) !important;
+        color: #1e7a6a;
+    }
+    .table-card td .gen-badge.role-research {
+        background: rgba(212, 71, 42, 0.10) !important;
+        color: var(--accent);
+    }
+    .table-card td .gen-badge.role-faculty {
+        background: var(--warning-soft);
+        color: var(--warning);
+    }
+    .table-card td .gen-badge.role-postdoc {
+        background: rgba(48, 96, 160, 0.10) !important;
+        color: #305898;
+    }
+    .table-card td .gen-badge.role-student {
+        background: rgba(64, 112, 64, 0.10) !important;
+        color: #3a6e3a;
+    }
+    .table-card td .gen-badge.att-confirmed {
+        background: rgba(42, 158, 138, 0.10);
+        color: #1e7a6a;
+    }
+    .table-card td .gen-badge.att-attended {
+        background-color: var(--primary-soft);
+        color: var(--primary);
+    }
+    .table-card td .gen-badge.att-absent {
+        background: rgba(212, 71, 42, 0.09);
+        color: #d4472a;
+    }
+    .table-card td .gen-badge.att-pending {
+        background: rgba(217, 119, 6, .1);
+        color: #d97706;
+    }
+    .table-card td .save-row-btn.saved {
+        background: var(--success-soft);
+        color: var(--success);
+    }
 </style>
 @endpush
 @section('content')
@@ -325,40 +325,98 @@
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
+                            @php 
+                                $formats = [
+                                            'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
+                                            'in_person' => ['icon' => 'fi fi-rr-marker', 'label' => 'In Person'],
+                                        ];
+
+                                $format = $formats[$sessionDetails->session_format] ?? null;
+                                
+                                $tz = 'UTC';
+
+                                $now = \Carbon\Carbon::now($tz);
+
+                                $startDateTime = \Carbon\Carbon::parse($sessionDetails->start_date, $tz);
+                                $endDateTime = \Carbon\Carbon::parse($sessionDetails->end_date, $tz);
+                                $regDateTime = \Carbon\Carbon::parse($sessionDetails->registration_deadline, $tz);
+
+                                $duration = $startDateTime->diff($endDateTime);
+
+                                $isEnded = $now->greaterThan($endDateTime);  
+                                
+                                $regDate = \Carbon\Carbon::parse($sessionDetails->registration_deadline, $tz)->endOfDay();
+
+                                $daysLeft = now($tz)->startOfDay()->diffInDays($regDate, false);
+
+                                $daysLeft = $daysLeft < 0 ? 0 : $daysLeft;  
+
+                                $totalReg = $sessionDetails->event_reg_members_count ?? 0;
+                                $maxCapacity = (int) ($sessionDetails->capacity ?? 0);
+                                
+                            @endphp
                             <div class="col">
                                 <div class="sec-eyebrow">Manage Session</div>
-                                <h1>4th Research Café Session</h1>
+                                <a href="{{ url('/event/details/'. $sessionDetails->id) }}" class="title hov_clr"><h1>{{ $sessionDetails->title }}</h1></a>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
-                                    <span class="bold">10 Apr 2026</span>
+                                    <span class="bold">{{ $startDateTime->format('d M Y') }}</span>
                                 </span>
                                 <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-clock"></i>
-                                    <span class="bold">3:00 – 5:00 PM</span>
+                                    <span class="bold">
+                                        {{ $startDateTime->format('g:i A') }}
+                                        -
+                                        {{ $endDateTime->format('g:i A') }}
+                                    </span>
                                 </span>
                                 <span class="hero-sub ms-2">
-                                    <span class="gen-badge">In-Person</span>
+                                    <span class="gen-badge">{{ $format['label'] }}</span>
                                 </span>
                                 <br>
-                                <span class="hero-sub">
-                                    <i class="fi fi-rr-marker"></i>
-                                    Research Hub, Gulshan-1, Dhaka
-                                </span>
+                                @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
+                                    <span class="hero-sub">
+                                        <i class="{{ $format['icon'] }}"></i>
+                                        <a href="{{ $sessionDetails->venue_session_link }}" class="ms-2 hov_clr" target="_blank">
+                                            {{ $sessionDetails->venue_session_link }}
+                                        </a> 
+                                    </span>
+                                @else
+                                    <span class="hero-sub">
+                                        <i class="{{ $format['icon'] }}"></i>
+                                         {{ $sessionDetails->venue_name ? '  ' . $sessionDetails->venue_name : '' }}
+                                        {{ $sessionDetails->venue_address ? ', ' . $sessionDetails->venue_address  : '' }}
+                                        {{ $sessionDetails->venue_city ? ', ' . $sessionDetails->venue_city  : '' }}
+                                    </span> 
+                                @endif
+                                
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">8</div>
+                                        <div class="stat-value">{{ $totalReg }}</div>
                                         <div class="stat-label">Registered</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">6</div>
+                                        <div class="stat-value">{{ $maxCapacity}}</div>
                                         <div class="stat-label">Capacity</div>
                                     </div>
-                                    <div class="stat-card">
-                                        <div class="stat-value">5</div>
-                                        <div class="stat-label">Days Left</div>
-                                    </div>
+                                    @if($daysLeft > 1)
+                                        <div class="stat-card">
+                                            <div class="stat-value">{{ $daysLeft }}</div>
+                                            <div class="stat-label">Days Left</div>
+                                        </div> 
+                                    @elseif($daysLeft === 1)
+                                        <div class="stat-card">
+                                            <div class="stat-value">1</div>
+                                            <div class="stat-label">Last Day</div>
+                                        </div> 
+                                    @else
+                                        <div class="stat-card">
+                                            <div class="stat-value">0</div>
+                                            <div class="stat-label">Closed</div>
+                                        </div>
+                                    @endif 
                                 </div>
                             </div>
                         </div>
@@ -369,18 +427,24 @@
                     <div class="col-md-12">
                         <!-- Session Status -->
                         <div class="rc-card status-card">
+                            @php
+                                $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);
+                                $isCompleted = $sessionDetails->action_type === 'publish';
+                                $isApprovalAwaiting = $sessionDetails->action_type === 'pending';
+                                $isDraft = $sessionDetails->action_type === 'draft';
+                            @endphp
                             <div class="sec-label">Update Session Status</div>
                             <div class="row">
                                 <div class="col-md-10">
                                     <div id="statusOptions">
-                                        <div class="status-option selected-upcoming" data-val="upcoming" onclick="selectStatus(this)">
+                                        <div class="status-option selected-upcoming" @if($isUpcoming && !$isApprovalAwaiting && !$isDraft) data-val="upcoming" onclick="selectStatus(this)" @endif >
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Upcoming</div>
                                                 <div class="light-text mt-0">Scheduled, not yet started</div>
                                             </div>
                                         </div>
-                                        <div class="status-option" data-val="ongoing" onclick="selectStatus(this)">
+                                        <div class="status-option"  data-val="ongoing" onclick="selectStatus(this)">
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Ongoing</div>

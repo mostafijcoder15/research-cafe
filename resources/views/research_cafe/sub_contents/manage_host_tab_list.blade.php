@@ -58,7 +58,14 @@
                                     <span class="gen-badge {{ $event->create_type }}">{{$levelType}}</span>
                                     <span class="gen-badge green ms-1">
                                         <i class="fi fi-rr-calendar-xmark"></i>
-                                        Registration closes on {{ $regDateTime->format('d M Y') }}
+                                        
+                                        @if($daysLeft > 1)
+                                            Registration closes on {{ $regDateTime->format('d M Y') }}  <span class="mx-1">&bull;</span>   {{ $daysLeft }} Days left
+                                        @elseif($daysLeft === 1)
+                                           Registration closes on {{ $regDateTime->format('d M Y') }}  <span class="mx-1">&bull;</span> Last day
+                                        @else
+                                          <span class="text-danger"> Registration Closed </span>
+                                        @endif
                                     </span>
                                     <div class="bold-line hov_clr">
                                         <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a>
@@ -99,7 +106,7 @@
                                             {{ $event->venue_session_link }}
                                         </a> 
                                     @else
-                                        <a href="javascript:void(0)" class="ms-2" target="_blank">
+                                        <a href="javascript:void(0);" class="ms-2">
                                             {{-- Research Hub, Gulshan-1, Dhaka --}}
                                             {{ $event->venue_name ? '  ' . $event->venue_name : '' }}
                                             {{ $event->venue_address ? ', ' . $event->venue_address  : '' }}
@@ -164,7 +171,7 @@
                             @if($isDraft)
                                 <button class="btn-rc-light-sm delete_event" data-id="{{$event->id}}">Delete</button>
                             @endif
-                            <a href="{{ route('cafe-manage-session-details') }}">
+                            <a href="{{ route('cafe-manage-session-details', ['id' => $event->id]) }}">
                                 <button class="btn-rc-light-sm">
                                     Manage →
                                 </button>
