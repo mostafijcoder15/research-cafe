@@ -116,6 +116,11 @@
   .modal-footer-rc .btn-modal-rc:hover {
       background: #2d2a52;
   }
+  .modal-footer-rc .btn-modal-rc .fi {
+      top: 2px;
+      position: relative;
+      margin-right: 6px;
+  }
   .modal-footer-rc .btn-rc-light .fi {
       top: 1.5px;
       position: relative;

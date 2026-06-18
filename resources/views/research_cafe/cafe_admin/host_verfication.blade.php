@@ -96,6 +96,17 @@
 	background: rgba(64, 112, 64, 0.10) !important;
 	color: #3a6e3a;
 }
+.table-card td .gen-badge.role {
+	background: #fff !important;
+    padding: 0;
+    font-weight: 600;
+}
+.table-card td .uni-country .avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+}
 </style>
 @endpush
 @section('content')
@@ -165,10 +176,9 @@
                         <table class="table mb-0">
                             <thead>
                                 <tr>
-                                <th>Applicant</th>
+                                <th style="width: 25%;">Applicant</th>
                                 <th>Role</th>
                                 <th>Institution</th>
-                                <th>Field</th>
                                 <th>Submitted</th>
                                 <th>Status</th>
                                 <th></th>
@@ -185,21 +195,34 @@
                                                 <span class="theme-bold">Dr. Hana Suzuki</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        hana.suzuki@kyoto-u.ac.jp
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-faculty">Academic Faculty</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-faculty">Academic Faculty</span>
                                     </td>
-                                    <td class="field-text">Kyoto University</td>
-                                    <td class="field-text">Linguistics & Cognitive Science</td>
-                                    <td class="date-text">14 Jun 2026</td>
-                                    <td><span class="status-pill pending">Pending</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(7)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">Kyoto University </span>
+                                                <span class="light-text d-block mt-1">Linguistics & Cognitive Science</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>14 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge orange">Pending</span></td>
+                                    <td>
+                                        <button class="btn-rc-light-sm open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_management'])}}" data-title="HOST APPLICATION">Review →</button>
+                                    </td>
                                 </tr>
                                 <tr data-id="5" data-status="pending" data-search="dr. priya raghavan p.raghavan@nus.edu.sg national university of singapore">
                                     <td>
@@ -211,21 +234,32 @@
                                                 <span class="theme-bold">Dr. Priya Raghavan</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        p.raghavan@nus.edu.sg
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-faculty">Academic Faculty</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-faculty">Academic Faculty</span>
                                     </td>
-                                    <td class="field-text">National University of Singapore</td>
-                                    <td class="field-text">Public Health & Epidemiology</td>
-                                    <td class="date-text">13 Jun 2026</td>
-                                    <td><span class="status-pill pending">Pending</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(5)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">National University of Singapore </span>
+                                                <span class="light-text d-block mt-1">Public Health & Epidemiology</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>13 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge orange">Pending</span></td>
+                                    <td><button class="btn-rc-light-sm" onclick="openDetail(5)">Review →</button></td>
                                 </tr>
                                 <tr data-id="2" data-status="pending" data-search="rohan mehta rohan.mehta@phd.ox.ac.uk university of oxford">
                                     <td>
@@ -237,21 +271,32 @@
                                                 <span class="theme-bold">Rohan Mehta</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        rohan.mehta@phd.ox.ac.uk
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-phd-applicant">PhD Applicant</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-phd-applicant">PhD Applicant</span>
                                     </td>
-                                    <td class="field-text">University of Oxford</td>
-                                    <td class="field-text">Quantum Information Theory</td>
-                                    <td class="date-text">12 Jun 2026</td>
-                                    <td><span class="status-pill pending">Pending</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(2)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">University of Oxford </span>
+                                                <span class="light-text d-block mt-1">Quantum Information Theory</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>12 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge orange">Pending</span></td>
+                                    <td><button class="btn-rc-light-sm" onclick="openDetail(2)">Review →</button></td>
                                 </tr>
                                 <tr data-id="1" data-status="pending" data-search="dr. amara okafor amara.okafor@manchester.ac.uk university of manchester">
                                     <td>
@@ -263,21 +308,32 @@
                                                 <span class="theme-bold">Dr. Amara Okafor</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        amara.okafor@manchester.ac.uk
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-faculty">Academic Faculty</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-faculty">Academic Faculty</span>
                                     </td>
-                                    <td class="field-text">University of Manchester</td>
-                                    <td class="field-text">Computational Biology</td>
-                                    <td class="date-text">10 Jun 2026</td>
-                                    <td><span class="status-pill pending">Pending</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(1)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">University of Manchester </span>
+                                                <span class="light-text d-block mt-1">Computational Biology</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>10 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge orange">Pending</span></td>
+                                    <td><button class="btn-rc-light-sm" onclick="openDetail(1)">Review →</button></td>
                                 </tr>
                                 <tr data-id="6" data-status="approved" data-search="tomás almeida tomas.almeida@usp.br university of são paulo">
                                     <td>
@@ -289,21 +345,32 @@
                                                 <span class="theme-bold">Tomás Almeida</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        tomas.almeida@usp.br
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-phd-applicant">PhD Applicant</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-phd-applicant">PhD Applicant</span>
                                     </td>
-                                    <td class="field-text">University of São Paulo</td>
-                                    <td class="field-text">Renewable Energy Systems</td>
-                                    <td class="date-text">9 Jun 2026</td>
-                                    <td><span class="status-pill approved">Approved</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(6)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">University of São Paulo </span>
+                                                <span class="light-text d-block mt-1">Renewable Energy Systems</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>9 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge green">Approved</span></td>
+                                    <td><button class="btn-rc-light-sm" onclick="openDetail(6)">Review →</button></td>
                                 </tr>
                                 <tr data-id="3" data-status="approved" data-search="dr. elena castillo e.castillo@unav.es university of navarra">
                                     <td>
@@ -315,21 +382,32 @@
                                                 <span class="theme-bold">Dr. Elena Castillo</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        e.castillo@unav.es
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-postdoc">Postdoctoral Researcher</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-postdoc">Postdoctoral Researcher</span>
                                     </td>
-                                    <td class="field-text">University of Navarra</td>
-                                    <td class="field-text">Environmental Policy</td>
-                                    <td class="date-text">8 Jun 2026</td>
-                                    <td><span class="status-pill approved">Approved</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(3)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">University of Navarra </span>
+                                                <span class="light-text d-block mt-1">Environmental Policy</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>8 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge green">Approved</span></td>
+                                    <td><button class="btn-rc-light-sm" onclick="openDetail(3)">Review →</button></td>
                                 </tr>
                                 <tr data-id="8" data-status="rejected" data-search="daniel obi d.obi@research.ed.ac.uk edinburgh bioscience ltd.">
                                     <td>
@@ -341,21 +419,32 @@
                                                 <span class="theme-bold">Daniel Obi</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        d.obi@research.ed.ac.uk
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-research">Research Professional</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-research">Research Professional</span>
                                     </td>
-                                    <td class="field-text">Edinburgh Bioscience Ltd.</td>
-                                    <td class="field-text">Synthetic Biology</td>
-                                    <td class="date-text">7 Jun 2026</td>
-                                    <td><span class="status-pill rejected">Rejected</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(8)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">Edinburgh Bioscience Ltd </span>
+                                                <span class="light-text d-block mt-1">Synthetic Biology</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>7 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge red">Rejected</span></td>
+                                    <td><button class="btn-rc-light-sm" onclick="openDetail(8)">Review →</button></td>
                                 </tr>
                                 <tr data-id="4" data-status="rejected" data-search="james whitfield jwhitfield@gmail.com unaffiliated">
                                     <td>
@@ -367,21 +456,32 @@
                                                 <span class="theme-bold">James Whitfield</span>
                                                 <div class="icon-text">
                                                     <span class="item">
-                                                        <i class="fi fi-rr-envelope"></i>
-                                                        jwhitfield@gmail.com
+                                                        2502-1008-02
+                                                        <span class="mx-1">&bull;</span>
+                                                        Azerbaijan
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <span class="gen-badge role-research">Research Professional</span>
+                                        <div class="mb-1">Consultant</div>
+                                        <span class="gen-badge role role-research">Research Professional</span>
                                     </td>
-                                    <td class="field-text">Unaffiliated</td>
-                                    <td class="field-text">History of Science</td>
-                                    <td class="date-text">5 Jun 2026</td>
-                                    <td><span class="status-pill rejected">Rejected</span></td>
-                                    <td><button class="review-btn" onclick="openDetail(4)">Review →</button></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                            <div class="avatar">
+                                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="">Unaffiliated </span>
+                                                <span class="light-text d-block mt-1">History of Science</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>5 Jun 2026, 1:11 AM</td>
+                                    <td><span class="gen-badge red">Rejected</span></td>
+                                    <td><button class="btn-rc-light-sm" onclick="openDetail(4)">Review →</button></td>
                                 </tr>
                             </tbody>
                         </table>

@@ -38,6 +38,8 @@ class ModalController extends Controller{
 
         }elseif($name=="manage_community_view"){
 
+        }elseif($name=="host_management"){
+
         }elseif($name=="community_evant_details"){
 
             $data['community_events'] = Event::find($req->id); 
