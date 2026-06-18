@@ -117,9 +117,9 @@
                     <div class="text-label">Academic Profile</div>
                     <div class="text-value">
                         <div class="d-flex social">
-                            <a href="javascript:void" data-tooltip="LinkedIn"><img src="{{ asset('web/images/linkedin.svg') }}" alt="LinkedIn"></a>
-                            <a href="javascript:void" data-tooltip="Google Scholar"><img src="{{ asset('web/images/googlescholar.svg') }}" alt="Google Scholar"></a>
-                            <a href="javascript:void" data-tooltip="ORCID"><img src="{{ asset('web/images/orcid.svg') }}" alt="ORCID"></a>
+                            <a href="javascript:void" class="act-link">LinkedIn ↗</a>
+                            <a href="javascript:void" class="act-link">Google Scholar ↗</a>
+                            <a href="javascript:void" class="act-link">ORCID ↗</a>
                         </div>
                     </div>
                 </div>
