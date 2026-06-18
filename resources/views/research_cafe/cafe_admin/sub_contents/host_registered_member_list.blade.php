@@ -26,8 +26,8 @@
                                     @if($hasPhoto)
                                         <img
                                             src="{{ tmp_aws_media($row->profile_photo) }}"
-                                            class="img-fluid"
-                                            alt="Profile" width="20px" height="20px">
+                                            class=""
+                                            alt="Profile" width="40px" height="40px">
                                     @else
                                     <span class="avatar1">
                                         {{

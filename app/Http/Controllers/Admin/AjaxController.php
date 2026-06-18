@@ -1570,6 +1570,7 @@ class AjaxController extends Controller
             $host_user = ResearchCafe::find($req->id);
             $host_user->host_approved_at = now();
             $host_user->host_dashboard_access = $req->host_type; // 2 for approved, 3  for rejected
+            $host_user->host_notes = $req->host_notes; // 2 for approved, 3  for rejected
             $host_user->save();
 
             // Send approval email to the host user
