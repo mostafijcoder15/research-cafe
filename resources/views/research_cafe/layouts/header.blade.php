@@ -216,7 +216,7 @@
                             </a>
                         </li> --}} 
 
-                        @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 1) 
+                        @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 2) <!--2 for approved-->
                             <li class="list-inline-item mb-0">
                                 <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard']) ? 'current' : '' }}">
                                     <i class="fi fi-rr-house-user"></i>
@@ -861,7 +861,7 @@
             {{-- <span class="gen-badge"><i class="fi fi-rr-user-shield"></i>Community Advisor</span> --}}
             {{-- <span class="gen-badge"><i class="fi fi-rr-briefcase"></i>Advisor</span> --}}
             {{-- <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span> --}}
-            @if($cafeProfile->host_dashboard_access == 1)
+            @if($cafeProfile->host_dashboard_access == 2)
                 <span class="gen-badge"><i class="fi fi-rr-tie"></i>Consultant</span>
             @endif
             {{-- <span class="gen-badge"><i class="fi fi-rr-memo-circle-check"></i>Community Secretary</span> --}}
@@ -970,7 +970,7 @@
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
         @if(in_array($cafeProfile->current_level, [3,4,5,6]))
-            @if(is_null($cafeProfile->host_dashboard_access))
+            @if($cafeProfile->host_dashboard_access === 0)
                 <div class="host-banner" id="hostBanner">
                     <div class="container">
                         <div class="row">
@@ -994,7 +994,7 @@
                     </div>
                 </div>
             @endif
-            @if($cafeProfile->host_dashboard_access === 0)
+            @if($cafeProfile->host_dashboard_access === 1)
                 <div class="host-banner submitted" id="hostBanner">
                     <div class="container">
                         <div class="row">

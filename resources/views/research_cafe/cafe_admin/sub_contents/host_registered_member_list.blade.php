@@ -129,11 +129,11 @@
                                 @endif
                             </td>
                             <td>
-                                @if($row->host_dashboard_access == 0)
+                                @if($row->host_dashboard_access == 1)
                                     <span class="gen-badge orange">Pending</span>
-                                @elseif($row->host_dashboard_access == 1)
-                                    <span class="gen-badge green">Approved</span>
                                 @elseif($row->host_dashboard_access == 2)
+                                    <span class="gen-badge green">Approved</span>
+                                @elseif($row->host_dashboard_access == 3)
                                     <span class="gen-badge red">Rejected</span>
                                 @endif
                             </td>
