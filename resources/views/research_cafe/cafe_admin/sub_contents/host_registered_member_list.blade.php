@@ -1,0 +1,421 @@
+
+<!-- ── MAIN ── -->
+<div class="sec-label">All Hosts</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                <th style="width: 25%;">Applicant</th>
+                <th>Role</th>
+                <th>Institution</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if(count($registeredHostMember) > 0)
+                    @foreach($registeredHostMember as $key=>$row)
+                        <tr>
+                            <td>
+                                <div class="d-flex gap-3 name-section">
+                                    @php
+                                        $hasPhoto = !empty($row->profile_photo);
+                                    @endphp
+                                    @if($hasPhoto)
+                                        <img
+                                            src="{{ tmp_aws_media($row->profile_photo) }}"
+                                            class="img-fluid"
+                                            alt="Profile">
+                                    @else
+                                    <span class="avatar1">
+                                        {{
+                                            strtoupper(
+                                                substr($row->first_name ?? '', 0, 1) .
+                                                substr($row->last_name ?? '', 0, 1)
+                                            )
+                                        }}
+                                    </span>
+
+                                    @endif
+                                     
+                                    <div class="d-flex flex-column">
+                                        <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                @if($row->membership_number)
+                                                    {{$row->membership_number}}
+                                                @endif
+                                                @if($row->membership_number && cn($row,'country.name',''))
+                                                    <span class="mx-1">&bull;</span>
+                                                    {{ cn($row,'country.name','')}}
+                                                @endif
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @php
+                                    $levelMap = [
+                                        1 => 'Student',
+                                        2 => 'PhD Applicant',
+                                        3 => 'PhD Student',
+                                        4 => 'Postdoctoral Researcher',
+                                        5 => 'Academic Faculty',
+                                        6 => 'Research Professional',
+                                    ];
+
+                                    $classMap = [
+                                        1 => 'role-student',
+                                        2 => 'role-phd-applicant',
+                                        3 => 'role-phd-student',
+                                        4 => 'role-postdoc',
+                                        5 => 'role-faculty',
+                                        6 => 'role-research',
+                                    ];
+
+                                    $roles = [];
+
+                                    if ($row->has_moderator_portal_access) {
+                                        $roles[] = 'Moderator';
+                                    }
+
+                                    if ($row->has_ambassador_portal_access) {
+                                        $roles[] = 'Ambassador';
+                                    }
+
+                                    if ($row->has_host_portal_access) {
+                                        $roles[] = 'Host';
+                                    }
+
+                                     // Default Host
+                                    if (empty($roles)) {
+                                        $roles[] = 'Consultant';
+                                    }
+
+                                    
+                                @endphp
+                                @if(count($roles))
+                                    <div class="mb-1">{{ implode(', ', $roles) }}</div>
+                                @endif
+                                {{-- <div class="mb-1">Consultant</div> --}}
+                                
+                                @if($row->current_level)
+                                    <span class="gen-badge role {{ $classMap[$row->current_level] }}">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</span>
+                                @endif
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                    @if(cn($row,'instituteCountry'))
+                                        <div class="avatar">
+                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
+                                        </div>
+                                    @endif 
+                                    <div class="d-flex flex-column"> 
+                                        @if($row->university)
+                                            <span class="uni-name">{{$row->university}}</span>
+                                        @endif
+                                        @if($row->study_field)
+                                            <span class="light-text d-block mt-1">{{$row->study_field}}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @if($row->host_submitted_at)
+                                    {{ date('d M Y, g:i A', strtotime($row->host_submitted_at)) }}
+                                @endif
+                            </td>
+                            <td>
+                                @if($row->host_dashboard_access == 0)
+                                    <span class="gen-badge orange">Pending</span>
+                                @elseif($row->host_dashboard_access == 1)
+                                    <span class="gen-badge green">Approved</span>
+                                @elseif($row->host_dashboard_access == 2)
+                                    <span class="gen-badge red">Rejected</span>
+                                @endif
+                            </td>
+                            <td>
+                                <button class="btn-rc-light-sm open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_management','id'=>$row->id])}}" data-title="HOST APPLICATION">Review →</button>
+                            </td>
+                        </tr>
+                    @endforeach
+                @endif
+                {{-- <tr data-id="5" data-status="pending" data-search="dr. priya raghavan p.raghavan@nus.edu.sg national university of singapore">
+                    <td>
+                        <div class="d-flex gap-3">
+                            <div class="avatar">
+                                PR
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="theme-bold">Dr. Priya Raghavan</span>
+                                <div class="icon-text">
+                                    <span class="item">
+                                        2502-1008-02
+                                        <span class="mx-1">&bull;</span>
+                                        Azerbaijan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mb-1">Consultant</div>
+                        <span class="gen-badge role role-faculty">Academic Faculty</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                            <div class="avatar">
+                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="">National University of Singapore </span>
+                                <span class="light-text d-block mt-1">Public Health & Epidemiology</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>13 Jun 2026, 1:11 AM</td>
+                    <td><span class="gen-badge orange">Pending</span></td>
+                    <td><button class="btn-rc-light-sm" onclick="openDetail(5)">Review →</button></td>
+                </tr>
+                <tr data-id="2" data-status="pending" data-search="rohan mehta rohan.mehta@phd.ox.ac.uk university of oxford">
+                    <td>
+                        <div class="d-flex gap-3">
+                            <div class="avatar">
+                                RM
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="theme-bold">Rohan Mehta</span>
+                                <div class="icon-text">
+                                    <span class="item">
+                                        2502-1008-02
+                                        <span class="mx-1">&bull;</span>
+                                        Azerbaijan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mb-1">Consultant</div>
+                        <span class="gen-badge role role-phd-applicant">PhD Applicant</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                            <div class="avatar">
+                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="">University of Oxford </span>
+                                <span class="light-text d-block mt-1">Quantum Information Theory</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>12 Jun 2026, 1:11 AM</td>
+                    <td><span class="gen-badge orange">Pending</span></td>
+                    <td><button class="btn-rc-light-sm" onclick="openDetail(2)">Review →</button></td>
+                </tr>
+                <tr data-id="1" data-status="pending" data-search="dr. amara okafor amara.okafor@manchester.ac.uk university of manchester">
+                    <td>
+                        <div class="d-flex gap-3">
+                            <div class="avatar">
+                                AO
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="theme-bold">Dr. Amara Okafor</span>
+                                <div class="icon-text">
+                                    <span class="item">
+                                        2502-1008-02
+                                        <span class="mx-1">&bull;</span>
+                                        Azerbaijan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mb-1">Consultant</div>
+                        <span class="gen-badge role role-faculty">Academic Faculty</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                            <div class="avatar">
+                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="">University of Manchester </span>
+                                <span class="light-text d-block mt-1">Computational Biology</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>10 Jun 2026, 1:11 AM</td>
+                    <td><span class="gen-badge orange">Pending</span></td>
+                    <td><button class="btn-rc-light-sm" onclick="openDetail(1)">Review →</button></td>
+                </tr>
+                <tr data-id="6" data-status="approved" data-search="tomás almeida tomas.almeida@usp.br university of são paulo">
+                    <td>
+                        <div class="d-flex gap-3">
+                            <div class="avatar">
+                                TA
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="theme-bold">Tomás Almeida</span>
+                                <div class="icon-text">
+                                    <span class="item">
+                                        2502-1008-02
+                                        <span class="mx-1">&bull;</span>
+                                        Azerbaijan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mb-1">Consultant</div>
+                        <span class="gen-badge role role-phd-applicant">PhD Applicant</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                            <div class="avatar">
+                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="">University of São Paulo </span>
+                                <span class="light-text d-block mt-1">Renewable Energy Systems</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>9 Jun 2026, 1:11 AM</td>
+                    <td><span class="gen-badge green">Approved</span></td>
+                    <td><button class="btn-rc-light-sm" onclick="openDetail(6)">Review →</button></td>
+                </tr>
+                <tr data-id="3" data-status="approved" data-search="dr. elena castillo e.castillo@unav.es university of navarra">
+                    <td>
+                        <div class="d-flex gap-3">
+                            <div class="avatar">
+                                EC
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="theme-bold">Dr. Elena Castillo</span>
+                                <div class="icon-text">
+                                    <span class="item">
+                                        2502-1008-02
+                                        <span class="mx-1">&bull;</span>
+                                        Azerbaijan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mb-1">Consultant</div>
+                        <span class="gen-badge role role-postdoc">Postdoctoral Researcher</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                            <div class="avatar">
+                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="">University of Navarra </span>
+                                <span class="light-text d-block mt-1">Environmental Policy</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>8 Jun 2026, 1:11 AM</td>
+                    <td><span class="gen-badge green">Approved</span></td>
+                    <td><button class="btn-rc-light-sm" onclick="openDetail(3)">Review →</button></td>
+                </tr>
+                <tr data-id="8" data-status="rejected" data-search="daniel obi d.obi@research.ed.ac.uk edinburgh bioscience ltd.">
+                    <td>
+                        <div class="d-flex gap-3">
+                            <div class="avatar">
+                                DO
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="theme-bold">Daniel Obi</span>
+                                <div class="icon-text">
+                                    <span class="item">
+                                        2502-1008-02
+                                        <span class="mx-1">&bull;</span>
+                                        Azerbaijan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mb-1">Consultant</div>
+                        <span class="gen-badge role role-research">Research Professional</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                            <div class="avatar">
+                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="">Edinburgh Bioscience Ltd </span>
+                                <span class="light-text d-block mt-1">Synthetic Biology</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>7 Jun 2026, 1:11 AM</td>
+                    <td><span class="gen-badge red">Rejected</span></td>
+                    <td><button class="btn-rc-light-sm" onclick="openDetail(8)">Review →</button></td>
+                </tr>
+                <tr data-id="4" data-status="rejected" data-search="james whitfield jwhitfield@gmail.com unaffiliated">
+                    <td>
+                        <div class="d-flex gap-3">
+                            <div class="avatar">
+                                JW
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="theme-bold">James Whitfield</span>
+                                <div class="icon-text">
+                                    <span class="item">
+                                        2502-1008-02
+                                        <span class="mx-1">&bull;</span>
+                                        Azerbaijan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mb-1">Consultant</div>
+                        <span class="gen-badge role role-research">Research Professional</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                            <div class="avatar">
+                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="">Unaffiliated </span>
+                                <span class="light-text d-block mt-1">History of Science</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>5 Jun 2026, 1:11 AM</td>
+                    <td><span class="gen-badge red">Rejected</span></td>
+                    <td><button class="btn-rc-light-sm" onclick="openDetail(4)">Review →</button></td>
+                </tr> --}}
+            </tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none;">No applications match this filter.</div>
+    </div>
+</div>
+
+
+<script>
+
+    $(function(){
+        $('.page-link').on('click',function(ev) {
+            ev.preventDefault();
+            $('#hostMemberTable').load($(this).attr('href'));
+        });
+    });
+
+</script>

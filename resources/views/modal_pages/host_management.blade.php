@@ -47,12 +47,50 @@
         <div class="col-md-12">
             <div class="host-row">
                 <div class="host-ava mt-1">
-                    HS
+                   @php
+                        $hasPhoto = !empty($host_user->profile_photo);
+                    @endphp
+                    @if($hasPhoto)
+                        <img
+                            src="{{ tmp_aws_media($host_user->profile_photo) }}"
+                            class="img-fluid"
+                            alt="Profile">
+                    @else 
+                        {{
+                            strtoupper(
+                                substr($host_user->first_name ?? '', 0, 1) .
+                                substr($host_user->last_name ?? '', 0, 1)
+                            )
+                        }} 
+
+                    @endif
                 </div>
                 <div>
-                    <div class="bold-line mb-0">Dr. Hana Suzuki</div>
+                    <div class="bold-line mb-0">{{$host_user->first_name }} {{$host_user->last_name }}</div>
+                    @php
+                        $levelMap = [
+                            1 => 'Student',
+                            2 => 'PhD Applicant',
+                            3 => 'PhD Student',
+                            4 => 'Postdoctoral Researcher',
+                            5 => 'Academic Faculty',
+                            6 => 'Research Professional',
+                        ];
+
+                        $classMap = [
+                            1 => 'role-student',
+                            2 => 'role-phd-applicant',
+                            3 => 'role-phd-student',
+                            4 => 'role-postdoc',
+                            5 => 'role-faculty',
+                            6 => 'role-research',
+                        ]; 
+                        
+                    @endphp
                     <span class="light-text">
-                        Academic Faculty
+                        @if($host_user->current_level)
+                            {{ in_array($host_user->current_level, array_keys($levelMap)) ? $levelMap[$host_user->current_level] : '' }}
+                        @endif
                         &bull;
                         2502-1008-02
                     </span>
@@ -64,7 +102,7 @@
                     <div class="text-value">hana.suzuki@kyoto-u.ac.jp</div>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <div class="text-label">Role / Position</div>
+                    <div class="text-label">Designation</div>
                     <div class="text-value">Academic Faculty</div>
                 </div>
                 <div class="col-md-6 mb-3">
