@@ -169,7 +169,7 @@ class ResearchCafeController extends Controller
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now())
             ->when($latestWorkshop, fn($q) => $q->where('id', '!=', $latestWorkshop->id))
-            ->orderBy('start_date', 'asc') 
+            ->orderBy('start_date', 'asc')
             ->get();
 
 
@@ -582,7 +582,7 @@ class ResearchCafeController extends Controller
 
     public function researchHostDashboard(){
 
-        if(Auth::guard('researchcafe')->user()->host_dashboard_access != 1){
+        if(Auth::guard('researchcafe')->user()->host_dashboard_access != 2){
             return redirect()->route('cafe-dashboard');
         }
 
@@ -592,10 +592,10 @@ class ResearchCafeController extends Controller
             ->where('host_member_id', $hostUser->id)
             ->where('status', 1)
             ->selectRaw("
-                SUM(CASE 
-                    WHEN action_type = 'publish' 
+                SUM(CASE
+                    WHEN action_type = 'publish'
                     AND end_date > NOW()
-                    THEN 1 ELSE 0 
+                    THEN 1 ELSE 0
                     END
                 ) as allCount,
 
@@ -626,15 +626,15 @@ class ResearchCafeController extends Controller
                     END
                 ) as courseCount,
 
-                SUM(CASE 
-                    WHEN action_type = 'pending' 
+                SUM(CASE
+                    WHEN action_type = 'pending'
                     THEN 1 ELSE 0 END
                 ) as approvalAwaitingCount,
 
-                SUM(CASE 
-                    WHEN action_type = 'draft' 
+                SUM(CASE
+                    WHEN action_type = 'draft'
                     AND end_date > NOW()
-                    THEN 1 ELSE 0 
+                    THEN 1 ELSE 0
                     END
                 ) as draftCount,
 
@@ -646,7 +646,7 @@ class ResearchCafeController extends Controller
                     END
                 ) as archiveCount
             ")
-            ->first(); 
+            ->first();
 
         $baseQuery = Event::where('host_member_id', $hostUser->id)
             ->where('action_type', 'publish')
@@ -670,7 +670,7 @@ class ResearchCafeController extends Controller
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now())
             ->orderBy('start_date', 'asc')
-            ->value('start_date'); 
+            ->value('start_date');
 
         $hour = now()->hour;
 
@@ -682,12 +682,12 @@ class ResearchCafeController extends Controller
             $greeting = 'Good Evening';
         } else {
             $greeting = 'Good Night';
-        } 
-            
+        }
+
         $data = [
             'hostUser'      => $hostUser,
-            'greeting'      => $greeting, 
-            'totalSession'  => $totalSession, 
+            'greeting'      => $greeting,
+            'totalSession'  => $totalSession,
             'allCount'      => $counts->allCount,
             'eventCount'    => $counts->eventCount,
             'workshopCount' => $counts->workshopCount,
@@ -700,11 +700,11 @@ class ResearchCafeController extends Controller
             'nextUpcomingDate' => $nextUpcomingDate,
         ];
 
-        
+
         return view('research_cafe.cafe_host.host_dashboard', $data);
     }
 
-    public function researchHostDashboardV2(){ 
+    public function researchHostDashboardV2(){
         return view('research_cafe.host_dashboard_design');
     }
 
@@ -712,17 +712,17 @@ class ResearchCafeController extends Controller
 
         $sessionDetails = Event::with([
             'languages',
-            'audiences',  
+            'audiences',
             'learnings',
             'skills',
             'requirements',
-            'sessions', 
+            'sessions',
         ])->findOrFail($id);
 
         $data = [
             'sessionDetails' => $sessionDetails,
         ];
-        
+
         return view('research_cafe.cafe_host.manage_session_details', $data);
     }
 
@@ -767,7 +767,7 @@ class ResearchCafeController extends Controller
         $languageList = $editCourse->languages->pluck('language')->implode(',') ?? '';
         $tags = $editCourse->tags->pluck('tag')->implode(',') ?? '';
         $selectedAudiences = $editCourse->audiences->pluck('audience')->toArray();
-         
+
 
         $learningList = $editCourse->learnings
             ->pluck('learning', 'id')
@@ -786,7 +786,7 @@ class ResearchCafeController extends Controller
                     'end_time'   => $item->end_time,
                     'description' => $item->description,
                 ];
-            }); 
+            });
 
         $skillList = $editCourse->skills->pluck('skill')->implode(',') ?? '';
 
@@ -804,7 +804,7 @@ class ResearchCafeController extends Controller
             'selectedAudiences' => $selectedAudiences,
             'learningList' => $learningList,
             'requirementList' => $requirementList,
-            'sessionsBreakdownList' => $sessionsBreakdownList, 
+            'sessionsBreakdownList' => $sessionsBreakdownList,
             'skillList'    => $skillList,
             'tags'    => $tags,
             'isPublished'    => $isPublished,
@@ -814,7 +814,7 @@ class ResearchCafeController extends Controller
     }
 
     public function hostWorkshopCreate(){
-        
+
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [
             'countries'=> $countries,
@@ -841,7 +841,7 @@ class ResearchCafeController extends Controller
         $languageList = $editEvent->languages->pluck('language')->implode(',') ?? '';
         $tags = $editEvent->tags->pluck('tag')->implode(',') ?? '';
         $selectedAudiences = $editEvent->audiences->pluck('audience')->toArray();
-         
+
 
         $learningList = $editEvent->learnings
             ->pluck('learning', 'id')
@@ -860,7 +860,7 @@ class ResearchCafeController extends Controller
                     'end_time'   => $item->end_time,
                     'description' => $item->description,
                 ];
-            }); 
+            });
 
         $skillList = $editEvent->skills->pluck('skill')->implode(',') ?? '';
 
@@ -878,7 +878,7 @@ class ResearchCafeController extends Controller
             'selectedAudiences' => $selectedAudiences,
             'learningList' => $learningList,
             'requirementList' => $requirementList,
-            'sessionsBreakdownList' => $sessionsBreakdownList, 
+            'sessionsBreakdownList' => $sessionsBreakdownList,
             'skillList'    => $skillList,
             'tags'    => $tags,
             'isPublished'    => $isPublished,
