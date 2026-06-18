@@ -1563,6 +1563,22 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Deleted successfully.']
             );
+        }elseif($name=="host_dashboard_approved"){
+
+            info($req->all());
+
+            $host_user = ResearchCafe::find($req->id);
+            $host_user->host_approved_at = now();
+            $host_user->host_dashboard_access = $req->host_type; // 2 for approved, 3  for rejected
+            $host_user->save();
+
+            // Send approval email to the host user
+            // Mail::send('emails.host_approval', ['user' => $host_user], function ($message) use ($host_user) {
+            //     $message->to($host_user->email)
+            //         ->subject('Your Host Application has been Approved');
+            // });
+
+            return response(['msg'=>'Host member approved successfully.']);
         }
     }
 }

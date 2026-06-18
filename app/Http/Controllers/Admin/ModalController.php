@@ -56,19 +56,8 @@ class ModalController extends Controller{
         //$user=Auth::user();*
         $carbon=new \Carbon\Carbon;
 
-        if($name=='host_member_approved'){ 
-            $host_user = ResearchCafe::find($req->id);
-            $host_user->host_approved_at = now();
-            $host_user->host_dashboard_access = 2; // 2 for approved, 3  for rejected
-            $host_user->save();
-
-            // Send approval email to the host user
-            // Mail::send('emails.host_approval', ['user' => $host_user], function ($message) use ($host_user) {
-            //     $message->to($host_user->email)
-            //         ->subject('Your Host Application has been Approved');
-            // });
-
-            return response(['msg'=>'Host member approved successfully.']);
+        if($name=='host_member_approved2'){ 
+            
         }
 
         return response(['msg'=>'No name argument found.'], 403);

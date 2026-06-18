@@ -62,7 +62,8 @@ class ResearchCafe extends Authenticatable
         'like_to_host_workshop',
         'like_to_host_course',
         'host_submitted_at',
-        'member_type' // 1 for host ; 0 for normal
+        'member_type', // 1 for host ; 0 for normal
+        'host_notes'
     ];
 
     public $timestamps = true;

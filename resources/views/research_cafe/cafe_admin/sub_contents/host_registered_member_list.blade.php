@@ -76,31 +76,31 @@
                                         6 => 'role-research',
                                     ];
 
-                                    $roles = [];
+                                    // $roles = [];
 
-                                    if ($row->has_moderator_portal_access) {
-                                        $roles[] = 'Moderator';
-                                    }
+                                    // if ($row->has_moderator_portal_access) {
+                                    //     $roles[] = 'Moderator';
+                                    // }
 
-                                    if ($row->has_ambassador_portal_access) {
-                                        $roles[] = 'Ambassador';
-                                    }
+                                    // if ($row->has_ambassador_portal_access) {
+                                    //     $roles[] = 'Ambassador';
+                                    // }
 
-                                    if ($row->has_host_portal_access) {
-                                        $roles[] = 'Host';
-                                    }
+                                    // if ($row->has_host_portal_access) {
+                                    //     $roles[] = 'Host';
+                                    // }
 
-                                     // Default Host
-                                    if (empty($roles)) {
-                                        $roles[] = 'Consultant';
-                                    }
+                                    //  // Default Host
+                                    // if (empty($roles)) {
+                                    //     $roles[] = 'Consultant';
+                                    // }
 
                                     
                                 @endphp
-                                @if(count($roles))
+                                {{-- @if(count($roles))
                                     <div class="mb-1">{{ implode(', ', $roles) }}</div>
-                                @endif
-                                {{-- <div class="mb-1">Consultant</div> --}}
+                                @endif --}}
+                                <div class="mb-1">{{ $row->designation }}</div>
                                 
                                 @if($row->current_level)
                                     <span class="gen-badge role {{ $classMap[$row->current_level] }}">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</span>
@@ -117,8 +117,8 @@
                                         @if($row->university)
                                             <span class="uni-name">{{$row->university}}</span>
                                         @endif
-                                        @if($row->study_field)
-                                            <span class="light-text d-block mt-1">{{$row->study_field}}</span>
+                                        @if($row->field_of_research)
+                                            <span class="light-text d-block mt-1">{{$row->field_of_research}}</span>
                                         @endif
                                     </div>
                                 </div>
@@ -129,11 +129,11 @@
                                 @endif
                             </td>
                             <td>
-                                @if($row->host_dashboard_access == 1)
+                                @if($row->host_dashboard_access == 0)
                                     <span class="gen-badge orange">Pending</span>
-                                @elseif($row->host_dashboard_access == 2)
+                                @elseif($row->host_dashboard_access == 1)
                                     <span class="gen-badge green">Approved</span>
-                                @elseif($row->host_dashboard_access == 3)
+                                @elseif($row->host_dashboard_access == 2)
                                     <span class="gen-badge red">Rejected</span>
                                 @endif
                             </td>

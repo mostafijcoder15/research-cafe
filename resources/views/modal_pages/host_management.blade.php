@@ -42,120 +42,169 @@
     }
 </style>
 @section('main')
-<div class="body-inner">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="host-row">
-                <div class="host-ava mt-1">
-                   @php
-                        $hasPhoto = !empty($host_user->profile_photo);
-                    @endphp
-                    @if($hasPhoto)
-                        <img
-                            src="{{ tmp_aws_media($host_user->profile_photo) }}"
-                            class="img-fluid"
-                            alt="Profile">
-                    @else 
-                        {{
-                            strtoupper(
-                                substr($host_user->first_name ?? '', 0, 1) .
-                                substr($host_user->last_name ?? '', 0, 1)
-                            )
-                        }} 
-
-                    @endif
-                </div>
-                <div>
-                    <div class="bold-line mb-0">{{$host_user->first_name }} {{$host_user->last_name }}</div>
+<form class="verification_form" action="{{route('admin.ajax-post', ['name'=>'host_dashboard_approved']) }}" method="POST" enctype="multipart/form-data">
+{{ csrf_field() }}
+<input type="hidden" name="id" value="{{ $host_user->id }}">
+<input type="text" id="host_type_value" name="host_type" value="">
+    <div class="body-inner">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="host-row">
+                    <div class="host-ava mt-1">
                     @php
-                        $levelMap = [
-                            1 => 'Student',
-                            2 => 'PhD Applicant',
-                            3 => 'PhD Student',
-                            4 => 'Postdoctoral Researcher',
-                            5 => 'Academic Faculty',
-                            6 => 'Research Professional',
-                        ];
+                            $hasPhoto = !empty($host_user->profile_photo);
+                        @endphp
+                        @if($hasPhoto)
+                            <img
+                                src="{{ tmp_aws_media($host_user->profile_photo) }}"
+                                class="img-fluid"
+                                alt="Profile">
+                        @else 
+                            {{
+                                strtoupper(
+                                    substr($host_user->first_name ?? '', 0, 1) .
+                                    substr($host_user->last_name ?? '', 0, 1)
+                                )
+                            }} 
 
-                        $classMap = [
-                            1 => 'role-student',
-                            2 => 'role-phd-applicant',
-                            3 => 'role-phd-student',
-                            4 => 'role-postdoc',
-                            5 => 'role-faculty',
-                            6 => 'role-research',
-                        ]; 
-                        
-                    @endphp
-                    <span class="light-text">
-                        @if($host_user->current_level)
-                            {{ in_array($host_user->current_level, array_keys($levelMap)) ? $levelMap[$host_user->current_level] : '' }}
                         @endif
-                        &bull;
-                        2502-1008-02
-                    </span>
+                    </div>
+                    <div>
+                        <div class="bold-line mb-0">{{$host_user->first_name }} {{$host_user->last_name }}</div>
+                        @php
+                            $levelMap = [
+                                1 => 'Student',
+                                2 => 'PhD Applicant',
+                                3 => 'PhD Student',
+                                4 => 'Postdoctoral Researcher',
+                                5 => 'Academic Faculty',
+                                6 => 'Research Professional',
+                            ];
+
+                            $classMap = [
+                                1 => 'role-student',
+                                2 => 'role-phd-applicant',
+                                3 => 'role-phd-student',
+                                4 => 'role-postdoc',
+                                5 => 'role-faculty',
+                                6 => 'role-research',
+                            ]; 
+                            
+                        @endphp
+                        <span class="light-text">
+                            @if($host_user->current_level)
+                                {{ in_array($host_user->current_level, array_keys($levelMap)) ? $levelMap[$host_user->current_level] : '' }}
+                            @endif 
+                            @if($host_user->current_level && $host_user->membership_number)
+                                &bull;
+                                {{$host_user->membership_number}}
+                            @endif
+                        </span>
+                    </div>
                 </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">Email Address</div>
-                    <div class="text-value">hana.suzuki@kyoto-u.ac.jp</div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">Designation</div>
-                    <div class="text-value">Academic Faculty</div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">University / Institution</div>
-                    <div class="text-value">Kyoto University</div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">Field of Research</div>
-                    <div class="text-value">Linguistics & Cognitive Science</div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">Academic Profile</div>
-                    <div class="text-value">
-                        <div class="d-flex social">
-                            <a href="javascript:void" class="act-link">LinkedIn ↗</a>
-                            <a href="javascript:void" class="act-link">Google Scholar ↗</a>
-                            <a href="javascript:void" class="act-link">ORCID ↗</a>
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="text-label">Email Address</div>
+                        <div class="text-value">{{ $host_user->email }}</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="text-label">Designation</div>
+                        <div class="text-value">{{ $host_user->designation }}</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="text-label">University / Institution</div>
+                        <div class="text-value">{{ $host_user->university }}</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="text-label">Field of Research</div>
+                        <div class="text-value">{{ $host_user->field_of_research }}</div>
+                    </div>
+                    @if($host_user->academic_profile_linkedin || $host_user->academic_profile_google_schlar || $host_user->academic_profile_orcid)
+                        <div class="col-md-6 mb-3">
+                            <div class="text-label">Academic Profile</div>
+                            <div class="text-value">
+                                <div class="d-flex social">
+                                    @if($host_user->academic_profile_linkedin)
+                                        <a href="{{ $host_user->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>   
+                                    @endif
+                                    @if($host_user->academic_profile_google_schlar)
+                                        <a href="{{ $host_user->academic_profile_google_schlar }}" class="act-link">Google Scholar ↗</a>
+                                    @endif
+                                    @if($host_user->academic_profile_orcid)
+                                        <a href="{{ $host_user->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
+                                    @endif 
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if($host_user->host_submitted_at)
+                        <div class="col-md-6 mb-3">
+                            <div class="text-label">Submitted On</div>
+                            <div class="text-value"> 
+                                {{ date('d M Y, g:i A', strtotime($host_user->host_submitted_at)) }} 
+                            </div>
+                        </div>
+                    @endif
+                    @if($host_user->like_to_host_workshop == 1 || $host_user->like_to_host_course == 1)
+                        <div class="col-md-6 mb-3">
+                            <div class="text-label">Wants to Host</div>
+                            <div class="d-flex">
+                                @if($host_user->like_to_host_course == 1)
+                                    <span class="gen-badge me-2">Courses</span>
+                                @endif
+                                @if($host_user->like_to_host_workshop == 1)
+                                    <span class="gen-badge me-2">Webinars / Talks</span>
+                                @endif
+                            </div>
+                        </div>
+                    @endif
+                    <div class="col-md-12 mb-3">
+                        <div class="text-label">Bio / Areas of Expertise</div>
+                        <div class="gray-box">
+                            <div class="text-value">{{ $host_user->about_yourself }}</div>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">Submitted On</div>
-                    <div class="text-value">14 Jun 2026, 1:11 AM</div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">Wants to Host</div>
-                    <div class="d-flex">
-                        <span class="gen-badge me-2">Courses</span>
-                        <span class="gen-badge me-2">Webinars / Talks</span>
+                    <div class="col-md-6 mb-3">
+                        <div class="text-label">Current Status</div>
+                        @if($host_user->host_dashboard_access == 1)
+                            <span class="gen-badge orange">Pending</span>
+                        @elseif($host_user->host_dashboard_access == 2) 
+                            <span class="gen-badge green">Approved</span>
+                        @elseif($host_user->host_dashboard_access == 3)
+                            <span class="gen-badge red">Rejected</span>
+                        @endif
                     </div>
-                </div>
-                <div class="col-md-12 mb-3">
-                    <div class="text-label">Bio / Areas of Expertise</div>
-                    <div class="gray-box">
-                        <div class="text-value">Professor of cognitive linguistics interested in offering an introductory course on psycholinguistics for graduate students worldwide, alongside occasional public talks.</div>
+                    <div class="col-md-12 mb-3">
+                        <div class="text-label">Admin Notes (internal only)</div>
+                        <textarea class="form-control" name="host_notes" placeholder="Add verification notes, reasons for decision, or follow-up items…">{{ $host_user->host_notes }}</textarea>
                     </div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="text-label">Current Status</div>
-                    <span class="gen-badge orange">Pending</span>
-                </div>
-                <div class="col-md-12 mb-3">
-                    <div class="text-label">Admin Notes (internal only)</div>
-                    <textarea class="form-control" placeholder="Add verification notes, reasons for decision, or follow-up items…"></textarea>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<div class="modal-footer-rc">
-    <div class="modal-footer-actions">
-        <button class="btn-rc-light"><i class="fi fi-rr-cross"></i>Reject</button>
+    <div class="modal-footer-rc">
+        <div class="modal-footer-actions">
+            <button type="submit" class="btn-rc-light verified_btn" data-status="3"><i class="fi fi-rr-cross"></i>Reject</button>
+        </div>
+        <button type="submit" class="btn-modal-rc verified_btn"  data-status="2"><i class="fi fi-rr-check"></i>Approve Host</button>
     </div>
-    <button class="btn-modal-rc"><i class="fi fi-rr-check"></i>Approve Host</button>
-</div>
+</form>
 @endsection
+<script>
+    $(function(){
+        $('.verified_btn').on('click', function(){
+            var self = $(this);  
+            var host_status = self.attr('data-status');
+            $('#host_type_value').find('input[name="host_type"]').val(host_status);
+        });
+
+        $('.verification_form').on('submit', function(event){ 
+            event.preventDefault(); 
+            var self = $(this); 
+            ajax_form(self, function(self){ 
+               window.location.reload();
+            });
+         });
+    });
+</script>
