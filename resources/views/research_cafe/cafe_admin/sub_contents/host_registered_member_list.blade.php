@@ -27,7 +27,7 @@
                                         <img
                                             src="{{ tmp_aws_media($row->profile_photo) }}"
                                             class="img-fluid"
-                                            alt="Profile">
+                                            alt="Profile" width="20px" height="20px">
                                     @else
                                     <span class="avatar1">
                                         {{
@@ -39,7 +39,7 @@
                                     </span>
 
                                     @endif
-                                     
+
                                     <div class="d-flex flex-column">
                                         <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
                                         <div class="icon-text">
@@ -95,13 +95,13 @@
                                     //     $roles[] = 'Consultant';
                                     // }
 
-                                    
+
                                 @endphp
                                 {{-- @if(count($roles))
                                     <div class="mb-1">{{ implode(', ', $roles) }}</div>
                                 @endif --}}
                                 <div class="mb-1">{{ $row->designation }}</div>
-                                
+
                                 @if($row->current_level)
                                     <span class="gen-badge role {{ $classMap[$row->current_level] }}">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</span>
                                 @endif
@@ -112,8 +112,8 @@
                                         <div class="avatar">
                                             <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
                                         </div>
-                                    @endif 
-                                    <div class="d-flex flex-column"> 
+                                    @endif
+                                    <div class="d-flex flex-column">
                                         @if($row->university)
                                             <span class="uni-name">{{$row->university}}</span>
                                         @endif
@@ -129,11 +129,11 @@
                                 @endif
                             </td>
                             <td>
-                                @if($row->host_dashboard_access == 0)
+                                @if($row->host_dashboard_access == 1)
                                     <span class="gen-badge orange">Pending</span>
-                                @elseif($row->host_dashboard_access == 1)
-                                    <span class="gen-badge green">Approved</span>
                                 @elseif($row->host_dashboard_access == 2)
+                                    <span class="gen-badge green">Approved</span>
+                                @elseif($row->host_dashboard_access == 3)
                                     <span class="gen-badge red">Rejected</span>
                                 @endif
                             </td>
