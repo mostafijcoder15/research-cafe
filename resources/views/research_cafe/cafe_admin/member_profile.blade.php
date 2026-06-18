@@ -1365,8 +1365,8 @@
                                 <div class="toggle-row">
                                     <span class="toggle-label">Host Dashboard Access?</span>
                                     <div class="toggle-group">
-                                    <button class="tog {{ $registeredMember->host_dashboard_access == 1 ? 'active-yes' : '' }}" onclick="host_toggle(this,'yes')" data-id="{{ $registeredMember->id }}"  data-group="g2">Yes</button>
-                                    <button class="tog {{ $registeredMember->host_dashboard_access == 0 ? 'active-no' : '' }}" onclick="host_toggle(this,'no')" data-id="{{ $registeredMember->id }}"  data-group="g2" >No</button>
+                                    <button class="tog {{ $registeredMember->host_dashboard_access == 2 ? 'active-yes' : '' }}" onclick="host_toggle(this,'yes')" data-id="{{ $registeredMember->id }}"  data-group="g2">Yes</button>
+                                    <button class="tog {{ $registeredMember->host_dashboard_access == 3 ? 'active-no' : '' }}" onclick="host_toggle(this,'no')" data-id="{{ $registeredMember->id }}"  data-group="g2" >No</button>
                                     </div>
                                 </div>
                                 <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
@@ -1952,7 +1952,7 @@ $(function(){
         }
 
         var id = $(clicked).data("id");
-        var status = isYes ? 1 : 0;
+        var status = isYes ? 2 : 3;
 
         var form_data = {
             _token: "{{ csrf_token() }}",
