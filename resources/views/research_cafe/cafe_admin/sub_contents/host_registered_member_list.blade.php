@@ -26,8 +26,8 @@
                                     @if($hasPhoto)
                                         <img
                                             src="{{ tmp_aws_media($row->profile_photo) }}"
-                                            class="img-fluid"
-                                            alt="Profile">
+                                            class=""
+                                            alt="Profile" width="40px" height="40px">
                                     @else
                                     <span class="avatar1">
                                         {{
@@ -39,7 +39,7 @@
                                     </span>
 
                                     @endif
-                                     
+
                                     <div class="d-flex flex-column">
                                         <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
                                         <div class="icon-text">
@@ -76,32 +76,32 @@
                                         6 => 'role-research',
                                     ];
 
-                                    $roles = [];
+                                    // $roles = [];
 
-                                    if ($row->has_moderator_portal_access) {
-                                        $roles[] = 'Moderator';
-                                    }
+                                    // if ($row->has_moderator_portal_access) {
+                                    //     $roles[] = 'Moderator';
+                                    // }
 
-                                    if ($row->has_ambassador_portal_access) {
-                                        $roles[] = 'Ambassador';
-                                    }
+                                    // if ($row->has_ambassador_portal_access) {
+                                    //     $roles[] = 'Ambassador';
+                                    // }
 
-                                    if ($row->has_host_portal_access) {
-                                        $roles[] = 'Host';
-                                    }
+                                    // if ($row->has_host_portal_access) {
+                                    //     $roles[] = 'Host';
+                                    // }
 
-                                     // Default Host
-                                    if (empty($roles)) {
-                                        $roles[] = 'Consultant';
-                                    }
+                                    //  // Default Host
+                                    // if (empty($roles)) {
+                                    //     $roles[] = 'Consultant';
+                                    // }
 
-                                    
+
                                 @endphp
-                                @if(count($roles))
+                                {{-- @if(count($roles))
                                     <div class="mb-1">{{ implode(', ', $roles) }}</div>
-                                @endif
-                                {{-- <div class="mb-1">Consultant</div> --}}
-                                
+                                @endif --}}
+                                <div class="mb-1">{{ $row->designation }}</div>
+
                                 @if($row->current_level)
                                     <span class="gen-badge role {{ $classMap[$row->current_level] }}">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</span>
                                 @endif
@@ -112,13 +112,13 @@
                                         <div class="avatar">
                                             <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
                                         </div>
-                                    @endif 
-                                    <div class="d-flex flex-column"> 
+                                    @endif
+                                    <div class="d-flex flex-column">
                                         @if($row->university)
                                             <span class="uni-name">{{$row->university}}</span>
                                         @endif
-                                        @if($row->study_field)
-                                            <span class="light-text d-block mt-1">{{$row->study_field}}</span>
+                                        @if($row->field_of_research)
+                                            <span class="light-text d-block mt-1">{{$row->field_of_research}}</span>
                                         @endif
                                     </div>
                                 </div>

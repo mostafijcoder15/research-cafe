@@ -148,6 +148,13 @@
                         </li> --}}
 
                         <li class="list-inline-item mb-0">
+                            <a href="{{ url('admin/host-verification') }}" class="{{ request()->is(['admin/host-verification']) ? 'current' : '' }}">
+                                <i class="fi fi-rr-member-list"></i>
+                                Host Members
+                            </a>
+                        </li>
+
+                        <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community', 'admin/community-create']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Manage Community

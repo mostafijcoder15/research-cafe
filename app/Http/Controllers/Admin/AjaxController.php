@@ -118,7 +118,7 @@ class AjaxController extends Controller
             ]);
 
 
-        }elseif($name=="store_content"){ 
+        }elseif($name=="store_content"){
             $rules = [
                 'title'       => 'required|string|max:255',
                 'summary'     => 'required|string',
@@ -205,7 +205,7 @@ class AjaxController extends Controller
             if($validator->fails()){
                 $errors=$validator->errors()->all();
                 return response(['msg'=>$errors[0]], 422);
-            }  
+            }
 
             $user = Auth::guard('admin')->user();
 
@@ -361,14 +361,14 @@ class AjaxController extends Controller
                         'tag' => $tag,
                     ]);
                 }
-            } 
-                
+            }
+
 
             return response([
                 'msg'=>'Saved as draft successfully.',
                 'content_id' => $eventId
-            ]); 
- 
+            ]);
+
         }elseif($name=="update_content"){
 
             $rules = [
@@ -396,7 +396,7 @@ class AjaxController extends Controller
                 $rules['start_date_ip'] = 'required|date';
                 $rules['start_time_ip'] = 'required';
                 $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
-                $rules['end_time_ip']   = 'required'; 
+                $rules['end_time_ip']   = 'required';
             }
 
             if($req->admission_type == 'paid'){
@@ -432,7 +432,7 @@ class AjaxController extends Controller
 
                 // Venue
                 'venue_session_link.required' => 'Session link is required for online event.',
-                'venue_session_link.url'      => 'Please enter a valid URL.', 
+                'venue_session_link.url'      => 'Please enter a valid URL.',
 
                 'admission_type.required' => 'Admission type is required.',
                 'admission_amount.required' => 'Ticket price field is required.',
@@ -488,7 +488,7 @@ class AjaxController extends Controller
 
                 $time_zone = $req->time_zone_online;
 
-            } else { 
+            } else {
                 $start_datetime = ($req->start_date_ip && $req->start_time_ip)
                     ? Carbon::parse($req->start_date_ip . ' ' . $req->start_time_ip)
                         ->format('Y-m-d H:i:s')
@@ -503,10 +503,10 @@ class AjaxController extends Controller
                 $reg_datetime = ($req->registration_deadline_ip && $req->registration_deadline_time_ip)
                             ? Carbon::parse($req->registration_deadline_ip . ' ' . $req->registration_deadline_time_ip)
                                 ->format('Y-m-d H:i:s')
-                            : null;  
+                            : null;
 
                 $time_zone = $req->time_zone_ip;
-            } 
+            }
 
             if($req->featured_status == 'on'){
                 $featured_status = 1;
@@ -854,8 +854,8 @@ class AjaxController extends Controller
                             ]);
 
                             $keepIds[] = $speaker->id;
-                        } 
-                        
+                        }
+
 
                     } else {
 
@@ -898,7 +898,7 @@ class AjaxController extends Controller
                     'msg' => $message,
                     'action_type' => $req->action_type
                 ]);
-            } 
+            }
 
         }elseif($name=="delete_content"){
 
@@ -1074,7 +1074,7 @@ class AjaxController extends Controller
                 ], 404);
             }
 
-            $host->host_dashboard_access = $req->status; 
+            $host->host_dashboard_access = $req->status;
             $host->save();
 
             return response()->json([
@@ -1329,12 +1329,12 @@ class AjaxController extends Controller
         }elseif($name=="community_event_store"){
             $rules = [
                 'title'              => 'required|string|max:255',
-                'summary'            => 'required|string', 
-                'description'        => 'required|string', 
+                'summary'            => 'required|string',
+                'description'        => 'required|string',
                 'start_date_online'  => 'required|date',
                 'start_time_online'  => 'required',
                 'end_date_online'    => 'required|date|after_or_equal:start_date_online',
-                'end_time_online'    => 'required',  
+                'end_time_online'    => 'required',
                 'session_format'     => 'required|in:online,in_person',
                 'admission_type'     => 'required|in:free,paid',
             ];
@@ -1344,32 +1344,32 @@ class AjaxController extends Controller
                 $rules['admission_currency'] = 'required';
             }
 
-            if ($req->session_format == 'online') {  
-                $rules['venue_session_link'] = 'required|url'; 
-            } else { 
-                $rules['venue_name']    = 'required'; 
+            if ($req->session_format == 'online') {
+                $rules['venue_session_link'] = 'required|url';
+            } else {
+                $rules['venue_name']    = 'required';
             }
 
-            $validator = \Validator::make($req->all(), $rules,[ 
+            $validator = \Validator::make($req->all(), $rules,[
                 'title.required' => 'Event title is required.',
                 'title.max'      => 'Event title must not exceed 255 characters.',
-                'summary.required' => 'Event summary is required.', 
-                'description.required' => 'Event description is required.', 
-                
+                'summary.required' => 'Event summary is required.',
+                'description.required' => 'Event description is required.',
+
                 'start_date_online.required' => 'Start date is required.',
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
-                'end_date_online.after_or_equal' => 'End date cannot be before start date.', 
-                
+                'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+
                 'session_format.required' => 'Please select a session format.',
-                'session_format.in'       => 'Invalid session format selected.', 
+                'session_format.in'       => 'Invalid session format selected.',
                 // Venue
                 'venue_session_link.required' => 'Session link is required for online event.',
-                'venue_session_link.url'      => 'Please enter a valid URL.', 
-                'venue_name.required'    => 'Venue name is required.', 
+                'venue_session_link.url'      => 'Please enter a valid URL.',
+                'venue_name.required'    => 'Venue name is required.',
                 'admission_type.required' => 'Admission type is required.',
                 'admission_amount.required' => 'Ticket price field is required.',
-                'admission_currency.required' => 'Currency field is required.', 
+                'admission_currency.required' => 'Currency field is required.',
 
             ]);
 
@@ -1391,7 +1391,7 @@ class AjaxController extends Controller
             $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
                         ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
                             ->format('Y-m-d H:i:s')
-                        : null; 
+                        : null;
 
             $user = Auth::guard('admin')->user();
 
@@ -1400,20 +1400,20 @@ class AjaxController extends Controller
                 'community_id'  => $req->community_id,
                 //'generate_code'=> $generateCode['code'],
                // 'content_serial'=> $generateCode['serial'],
-                'action_type'  => 'publish', 
+                'action_type'  => 'publish',
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
                 'session_format' => $req->session_format,
                 'venue_session_link'=> $req->venue_session_link,
-                'venue_name'    => $req->venue_name, 
-                'start_date'    => $start_datetime, 
-                'end_date'      => $end_datetime, 
-                'registration_deadline' => $reg_datetime,  
-                'capacity' => $req->capacity, 
+                'venue_name'    => $req->venue_name,
+                'start_date'    => $start_datetime,
+                'end_date'      => $end_datetime,
+                'registration_deadline' => $reg_datetime,
+                'capacity' => $req->capacity,
                 'admission_type' => $req->admission_type,
                 'admission_currency' => $req->admission_currency,
-                'admission_amount' => $req->admission_amount, 
+                'admission_amount' => $req->admission_amount,
                 'created_by'=> $user->id,
             ]);
 
@@ -1430,19 +1430,19 @@ class AjaxController extends Controller
             }
 
             return response([
-                'msg'=>'Community event saved successfully.', 
-            ]); 
-            
-        }elseif($name=="community_event_update"){ 
+                'msg'=>'Community event saved successfully.',
+            ]);
+
+        }elseif($name=="community_event_update"){
 
             $rules = [
                 'title'              => 'required|string|max:255',
-                'summary'            => 'required|string', 
-                'description'        => 'required|string', 
+                'summary'            => 'required|string',
+                'description'        => 'required|string',
                 'start_date_online'  => 'required|date',
                 'start_time_online'  => 'required',
                 'end_date_online'    => 'required|date|after_or_equal:start_date_online',
-                'end_time_online'    => 'required',  
+                'end_time_online'    => 'required',
                 'session_format'     => 'required|in:online,in_person',
                 'admission_type'     => 'required|in:free,paid',
             ];
@@ -1452,32 +1452,32 @@ class AjaxController extends Controller
                 $rules['admission_currency'] = 'required';
             }
 
-            if ($req->session_format == 'online') {  
-                $rules['venue_session_link'] = 'required|url'; 
-            } else { 
-                $rules['venue_name']    = 'required'; 
+            if ($req->session_format == 'online') {
+                $rules['venue_session_link'] = 'required|url';
+            } else {
+                $rules['venue_name']    = 'required';
             }
 
-            $validator = \Validator::make($req->all(), $rules,[ 
+            $validator = \Validator::make($req->all(), $rules,[
                 'title.required' => 'Event title is required.',
                 'title.max'      => 'Event title must not exceed 255 characters.',
-                'summary.required' => 'Event summary is required.', 
-                'description.required' => 'Event description is required.', 
-                
+                'summary.required' => 'Event summary is required.',
+                'description.required' => 'Event description is required.',
+
                 'start_date_online.required' => 'Start date is required.',
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
-                'end_date_online.after_or_equal' => 'End date cannot be before start date.', 
-                
+                'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+
                 'session_format.required' => 'Please select a session format.',
-                'session_format.in'       => 'Invalid session format selected.', 
+                'session_format.in'       => 'Invalid session format selected.',
                 // Venue
                 'venue_session_link.required' => 'Session link is required for online event.',
-                'venue_session_link.url'      => 'Please enter a valid URL.', 
-                'venue_name.required'    => 'Venue name is required.', 
+                'venue_session_link.url'      => 'Please enter a valid URL.',
+                'venue_name.required'    => 'Venue name is required.',
                 'admission_type.required' => 'Admission type is required.',
                 'admission_amount.required' => 'Ticket price field is required.',
-                'admission_currency.required' => 'Currency field is required.', 
+                'admission_currency.required' => 'Currency field is required.',
 
             ]);
 
@@ -1499,30 +1499,30 @@ class AjaxController extends Controller
             $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
                         ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
                             ->format('Y-m-d H:i:s')
-                        : null; 
+                        : null;
 
             $user = Auth::guard('admin')->user();
 
-            $editEvent = Event::findOrFail($req->id); 
+            $editEvent = Event::findOrFail($req->id);
 
-            $editEvent->update([ 
+            $editEvent->update([
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
                 'session_format' => $req->session_format,
                 'venue_session_link'=> $req->venue_session_link,
-                'venue_name'    => $req->venue_name, 
-                'start_date'    => $start_datetime, 
-                'end_date'      => $end_datetime, 
-                'registration_deadline' => $reg_datetime,  
-                'capacity' => $req->capacity, 
+                'venue_name'    => $req->venue_name,
+                'start_date'    => $start_datetime,
+                'end_date'      => $end_datetime,
+                'registration_deadline' => $reg_datetime,
+                'capacity' => $req->capacity,
                 'admission_type' => $req->admission_type,
                 'admission_currency' => $req->admission_currency,
-                'admission_amount' => $req->admission_amount, 
-                'updated_by'=> $user->id, 
+                'admission_amount' => $req->admission_amount,
+                'updated_by'=> $user->id,
             ]);
 
-            $eventId = $editEvent->id; 
+            $eventId = $editEvent->id;
 
             // Audience
             $newAudience = collect($req->audience)
@@ -1551,18 +1551,35 @@ class AjaxController extends Controller
 
 
             return response([
-                'msg'=>'Community event updated successfully.', 
-            ]); 
-            
+                'msg'=>'Community event updated successfully.',
+            ]);
+
         }elseif($name=="delete_community_event"){
 
-            $event = Event::findOrFail($req->delete_id); 
-            $event->audiences()->delete();  
+            $event = Event::findOrFail($req->delete_id);
+            $event->audiences()->delete();
             $event->delete();
 
             return response(
                 ['msg'=>'Deleted successfully.']
             );
+        }elseif($name=="host_dashboard_approved"){
+
+            //info($req->all());
+
+            $host_user = ResearchCafe::find($req->id);
+            $host_user->host_approved_at = now();
+            $host_user->host_dashboard_access = $req->host_type; // 2 for approved, 3  for rejected
+            $host_user->host_notes = $req->host_notes; // 2 for approved, 3  for rejected
+            $host_user->save();
+
+            // Send approval email to the host user
+            // Mail::send('emails.host_approval', ['user' => $host_user], function ($message) use ($host_user) {
+            //     $message->to($host_user->email)
+            //         ->subject('Your Host Application has been Approved');
+            // });
+
+            return response(['msg'=>'Host member approved successfully.']);
         }
     }
 }
