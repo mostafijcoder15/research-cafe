@@ -1407,7 +1407,7 @@
                                 <div class="card-icon">
                                     <i class="fi fi-rr-user"></i>
                                 </div>
-                                <span class="card-title-rc">Applicant Information</span>
+                                <span class="card-title-rc">Host Profile</span>
                                 <div class="card-header-right">
                                     <button class="btn-edit edit-host" id="edit_host_form" data-id="">
                                         <i class="fi fi-rr-pencil"></i> Edit
