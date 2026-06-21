@@ -29,17 +29,32 @@
     padding: 3px 0;
 }
 .hero .hero-content .gen-badge.role-phd-applicant {
-    background: rgba(45, 43, 85, 0.09) !important;
-    color: #3a3870;
+	background: rgba(45, 43, 85, 0.09) !important;
+	color: #3a3870;
 }
-.hero .hero-content .gen-badge.role-faculty {
-    background: var(--warning-soft);
-    color: var(--warning);
+.hero .hero-content .gen-badge.role-phd-student {
+	background: rgba(42, 158, 138, 0.10) !important;
+	color: #1e7a6a;
 }
 .hero .hero-content .gen-badge.role-research {
-    background: rgba(212, 71, 42, 0.10) !important;
-    color: var(--accent);
+	background: rgba(212, 71, 42, 0.10) !important;
+	color: var(--accent);
 }
+.hero .hero-content .gen-badge.role-faculty {
+	background: var(--warning-soft);
+    color: var(--warning);
+}
+.hero .hero-content .gen-badge.role-postdoc {
+	background: rgba(48, 96, 160, 0.10) !important;
+	color: #305898;
+}
+.hero .hero-content .gen-badge.role-student {
+	background: rgba(64, 112, 64, 0.10) !important;
+	color: #3a6e3a;
+}
+
+
+
 .form-control[readonly] {
     background-color: #ede8ec;
 }
@@ -255,7 +270,7 @@
                                             $levelType = [
                                                 1 => [
                                                     'label' => 'Student',
-                                                    'class' => 'role-faculty'
+                                                    'class' => 'role-student'
                                                 ],
                                                 2 => [
                                                     'label' => 'PhD Applicant',
@@ -263,11 +278,11 @@
                                                 ],
                                                 3 => [
                                                     'label' => 'PhD Student',
-                                                    'class' => 'role-phd-applicant'
+                                                    'class' => 'role-phd-student'
                                                 ],
                                                 4 => [
                                                     'label' => 'Postdoctoral Researcher',
-                                                    'class' => 'role-research'
+                                                    'class' => 'role-postdoc'
                                                 ],
                                                 5 => [
                                                     'label' => 'Academic Faculty',
@@ -374,9 +389,12 @@
                                             </label>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
-                                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                            <div class="d-flex align-items-center flex-wrap gap-3">
                                                 <div class="rc-free-note">Free to register — no payment required</div>
-                                                <button class="btn gen_btn">Submit Application</button>
+                                                <div class="ms-auto">
+                                                    <a href="{{ url('dashboard') }}" type="button" class="btn gen_btn_cl">Cancel</a>
+                                                    <button class="btn gen_btn">Submit Application</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

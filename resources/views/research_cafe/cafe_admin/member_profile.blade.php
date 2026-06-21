@@ -1409,7 +1409,7 @@
                                 </div>
                                 <span class="card-title-rc">Host Profile</span>
                                 <div class="card-header-right">
-                                    <button class="btn-edit edit-host" id="edit_host_form" data-id="">
+                                    <button class="btn-edit open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_profile_edit'])}}" data-title="HOST PROFILE EDIT">
                                         <i class="fi fi-rr-pencil"></i> Edit
                                     </button>
                                 </div>

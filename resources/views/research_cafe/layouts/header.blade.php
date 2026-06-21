@@ -190,6 +190,24 @@
     body:has(.host-banner.submitted) section {
         padding-top: 255px;
     }
+    .role-badge{
+        float: right;
+        margin-top: 2.5rem;
+        margin-right: .25rem;
+        gap: 10px;
+        display: flex;
+    }
+    .role-badge .gen-badge{
+        position: relative;
+        overflow: hidden;
+        padding: 3px 12px;
+        font-weight: 600;
+        background: #6a658f;
+        color: #fff;
+    }
+    .role-badge .gen-badge.consultant{
+        background: #b76b34bf;
+    }
 
 </style>
 
@@ -838,23 +856,6 @@
                 Your Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
             </div>
         @endif --}}
-        <style>
-            .role-badge{
-                float: right;
-                margin-top: 2.5rem;
-                margin-right: .25rem;
-                gap: 10px;
-                display: flex;
-            }
-            .role-badge .gen-badge{
-                position: relative;
-                overflow: hidden;
-                padding: 3px 12px;
-                font-weight: 600;
-                background: #6a658f;
-                color: #fff;
-            }
-        </style>
         <div class="role-badge">
             <span class="gen-badge"><i class="fi fi-rr-user"></i>Member</span>
             {{-- <span class="gen-badge"><i class="fi fi-rr-users-alt"></i>Community Ambassador</span> --}}
@@ -862,7 +863,7 @@
             {{-- <span class="gen-badge"><i class="fi fi-rr-briefcase"></i>Advisor</span> --}}
             {{-- <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span> --}}
             @if($cafeProfile->host_dashboard_access == 2)
-                <span class="gen-badge"><i class="fi fi-rr-tie"></i>Consultant</span>
+                <span class="gen-badge consultant"><i class="fi fi-rr-tie"></i>Consultant</span>
             @endif
             {{-- <span class="gen-badge"><i class="fi fi-rr-memo-circle-check"></i>Community Secretary</span> --}}
         </div>

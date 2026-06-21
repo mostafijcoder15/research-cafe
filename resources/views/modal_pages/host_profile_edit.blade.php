@@ -1,0 +1,111 @@
+@extends('modal_pages.base')
+<style>
+/* ── Check Grid ── */
+#hostInterestGrid .rc-check-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--navy);
+	background: var(--surface-alt);
+	border: 1.5px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 10px 12px;
+	cursor: pointer;
+	transition: all 0.15s;
+	margin-bottom: 0;
+	height: 100%;
+}
+#hostInterestGrid .rc-check-item.workshop:hover {
+	border-color: #a8ddd5;
+}
+#hostInterestGrid .rc-check-item.course:hover {
+	border-color: #f5b89a;
+}
+#hostInterestGrid .rc-check-item input {
+	width: 15px;
+	height: 15px;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+#hostInterestGrid .rc-check-item.workshop input {
+	accent-color: var(--success);
+}
+#hostInterestGrid .rc-check-item.course input {
+	accent-color: var(--accent-c);
+}
+#hostInterestGrid .rc-check-item.workshop.checked {
+	border-color: var(--success);
+    background: var(--success-soft);
+}
+#hostInterestGrid .rc-check-item.course.checked {
+	border-color: var(--accent-c);
+    background: var(--accent-soft);
+}
+.rc-hint {
+    font-size: 10.5px; 
+    font-weight: 500; 
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+</style>
+@section('main')
+<form class="" action="" method="POST" enctype="multipart/form-data">
+    <div class="body-inner">
+        <div class="row">
+            <div class="col-12 col-sm-12 form-group mb-3">
+                <label class="form-label">Field of Research / Discipline <span class="req">*</span></label>
+                <input class="form-control" type="text" name="field_of_research" value="" placeholder="e.g. Computational Biology">
+            </div>
+            <div class="col-12 col-sm-12 form-group mb-3">
+                <label class="form-label">Academic Profile Link</label>
+                <input class="form-control" type="url" name="academic_profile_linkedin" value="" placeholder="LinkedIn">
+            </div>
+            <div class="col-12 col-sm-12 form-group mb-3">
+                <input class="form-control" type="url" name="academic_profile_orcid" value="" placeholder="ORCID">
+            </div>
+            <div class="col-12 col-sm-12 form-group mb-3">
+                <input class="form-control" type="url" name="academic_profile_google_scholar" value="" placeholder="Google Scholar">
+            </div>
+            <div class="col-12 col-sm-12 form-group mb-3">
+                <label class="form-label">What would you like to host? <span class="req">*</span></label>
+                <div class="row" id="hostInterestGrid">
+                    <div class="col-6">
+                        <label class="rc-check-item w-100 workshop">
+                            <input type="checkbox" name="like_to_host_workshop" value="1" onchange="toggleCheckItem(this)"> Workshops
+                        </label>
+                    </div>
+                    <div class="col-6">
+                        <label class="rc-check-item w-100 course">
+                            <input type="checkbox" name="like_to_host_course" value="1" onchange="toggleCheckItem(this)"> Courses
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 form-group mb-3">
+                <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
+                <textarea class="form-control" name="about_yourself" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…"></textarea>
+                <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
+            </div>
+            <div class="col-12 col-sm-12 form-group">
+                <label class="form-label">Admin Notes (internal only)</label>
+                <textarea class="form-control" name="admin_notes" placeholder="Add verification notes, reasons for decision, or follow-up items…"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer-rc">
+        <div class="modal-footer-actions">
+
+        </div>
+        <button  class="btn-modal-rc"><i class="fi fi-rr-disk"></i>Update</button>
+    </div>
+</form>
+@endsection
+
+<script>
+    function toggleCheckItem(input) {
+        input.closest('.rc-check-item').classList.toggle('checked', input.checked);
+    }
+</script>
+
