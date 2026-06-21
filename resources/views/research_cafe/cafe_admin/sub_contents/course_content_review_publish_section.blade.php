@@ -517,7 +517,7 @@
                         @if($hours > 0 || $minutes > 0)
                             <span class="snapshot-va">
                                 @if($hours > 0)
-                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                    {{ $hours }} {{ \Str::plural('hour', $hours) }}
                                 @endif
                                 @if($minutes > 0)
                                     {{ $minutes }} {{ \Str::plural('min', $minutes) }}
@@ -537,8 +537,12 @@
                     <span class="snapshot-val snapshot-val-success">{{ $editCourse->admission_type == "free" ? "Free" : "Paid"}}</span>
                 </div>
                 <div class="review-divider"></div>
-                <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">{{ $editCourse->capacity }}</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">{{$editCourse->max_reservation}}</span></div>
+                @if($editCourse->capacity)
+                    <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">{{ $editCourse->capacity }}</span></div>
+                @endif
+                @if($editCourse->max_reservation)
+                    <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">{{$editCourse->max_reservation}}</span></div>
+                @endif
                 <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">{{ $editCourse->speakers()->count() }}</span></div>
                 <div class="snapshot-row"><span class="snapshot-label">Certificates</span>
                     @php

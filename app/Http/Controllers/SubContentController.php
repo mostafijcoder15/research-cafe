@@ -160,7 +160,14 @@ class SubContentController extends Controller
                     ->where('end_date', '>', now());
                 })
 
-                ->orderByDesc('created_at')
+                ->orderByRaw("
+                    CASE
+                        WHEN start_date <= NOW() AND end_date >= NOW() THEN 0
+                        WHEN start_date > NOW() THEN 1
+                        ELSE 2
+                    END
+                ")
+                ->orderBy('start_date', 'asc')
                 ->get();
 
             $data['hostEvents'] = $hostEvents;

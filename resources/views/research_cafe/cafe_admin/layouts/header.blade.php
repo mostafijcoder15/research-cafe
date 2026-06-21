@@ -150,20 +150,20 @@
                         <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/host-verification') }}" class="{{ request()->is(['admin/host-verification']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
-                                Host Members
+                                Host
                             </a>
                         </li>
 
                         <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community', 'admin/community-create']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
-                                Manage Community
+                                Community
                             </a>
                         </li>
                         <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/registered-member-list') }}" class="{{ request()->is(['admin/registered-member-list']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
-                                Manage Members
+                                Members
                             </a>
                         </li>
                         <li class="list-inline-item mb-0">

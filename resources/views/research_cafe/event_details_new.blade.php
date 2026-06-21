@@ -822,7 +822,7 @@ course-page
                                     </div>
                                 </div>
                             </div>
-                            @php
+                            {{-- @php
                                $totalSpeakers = $eventDetails->speakers->count();
                             @endphp
                             @if( $totalSpeakers > 0 )
@@ -833,6 +833,21 @@ course-page
                                     <div>
                                         <div class="stat-label">Speakers</div>
                                         <div class="hero-stat-val">{{ $totalSpeakers }}</div>
+                                    </div>
+                                </div>
+                            @endif --}}
+
+                            
+                           @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-users"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Audience</div>
+                                        <div class="hero-stat-val">
+                                            {{ $eventDetails->audience_country == 1000 ? 'Global' : optional($eventDetails->audienceCountry)->name }}
+                                        </div>
                                     </div>
                                 </div>
                             @endif
@@ -1309,7 +1324,9 @@ course-page
                                             'all_levels'=> 'All Levels'
                                         ];
 
-                                        $levelString = $levelMaping[$eventDetails->level] ? $levelMaping[$eventDetails->level] : null;
+                                        $levelString = $levelMaping[$eventDetails->level] ?? null;
+
+                                        // $levelString = $levelMaping[$eventDetails->level] ? $levelMaping[$eventDetails->level] : null;
                                     @endphp
                                     <div class="info-row">
                                         <div class="info-icon"><i class="fi fi-rr-box-open"></i></div>

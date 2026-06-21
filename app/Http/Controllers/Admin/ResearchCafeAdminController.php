@@ -1188,8 +1188,36 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.community_group', $data);
     }
 
-    public function researchHostVerification(){
-        return view('research_cafe.cafe_admin.host_verfication');
+    public function researchHostVerification(){ 
+
+        $baseQuery = ResearchCafe::where('status', 1)
+            ->where('member_type', 1)
+            ->where('host_dashboard_access', '!=', 0);
+
+        $totalCount = (clone $baseQuery)
+                ->whereIn('host_dashboard_access', [1,2])
+                ->count();
+
+        $pendingCount = (clone $baseQuery)
+            ->where('host_dashboard_access', 1)
+            ->count();
+
+        $approvedCount = (clone $baseQuery)
+            ->where('host_dashboard_access', 2)
+            ->count();
+
+        $rejectedCount = (clone $baseQuery)
+            ->where('host_dashboard_access', 3)
+            ->count();
+
+        $data = [
+            'totalCount'=> $totalCount,
+            'pendingCount'=> $pendingCount,
+            'approvedCount'=> $approvedCount,
+            'rejectedCount'=> $rejectedCount,
+        ];
+
+        return view('research_cafe.cafe_admin.host_verfication', $data);
     }
 
 

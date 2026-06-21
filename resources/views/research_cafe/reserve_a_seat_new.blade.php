@@ -837,7 +837,9 @@ course-page
                                     </div>
                                     Reserve Your Seat
                                 </div>
-                                <h1>{{ $featuredEvent->title }}</h1>
+                                <a href="{{ url('/event/details/'. $featuredEvent->id) }}">
+                                    <h1>{{ $featuredEvent->title }}</h1>
+                                </a>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
                                     @php
@@ -1328,25 +1330,35 @@ course-page
                                         $hostUni = null;
                                         $hostDes = null;
                                         $hostCoun = null;
+                                        $hostPhoto = null;
 
                                         if ($featuredEvent->host_type === 'member' && !empty($featuredEvent->host_member_id)) {
-                                            $hostName = trim(($featuredEvent->hostMember->first_name ?? '') . ' ' . ($featuredEvent->hostMember->last_name ?? ''));
+
+                                            $hostMember = $featuredEvent->hostMember;
+
+                                            $hostName = trim(
+                                                ($hostMember?->first_name ?? '') . ' ' .
+                                                ($hostMember?->last_name ?? '')
+                                            );
+
                                             $hostType = 'Member';
-                                            $hostUni = $featuredEvent->hostMember->university;
-                                            $hostDes = $featuredEvent->hostMember->designation;
-                                            $hostCoun = $featuredEvent->hostMember->country->name;
+                                            $hostUni = $hostMember?->university;
+                                            $hostDes = $hostMember?->designation;
+                                            $hostCoun = $hostMember?->country?->name;
+                                            $hostPhoto = $hostMember?->profile_photo;
+
                                         } elseif ($featuredEvent->host_type === 'company' && !empty($featuredEvent->host_company_id)) {
-                                            $hostName = $featuredEvent->hostCompany->name ?? '';
+
+                                            $hostCompany = $featuredEvent->hostCompany;
+
+                                            $hostName = $hostCompany?->name;
                                             $hostType = 'Organisation';
-                                            $hostUni = '';
-                                            $hostDes = '';
-                                            $hostCoun = '';
                                         }
                                     @endphp
-                                    @if($hostName != null)
+                                   @if(!empty($hostName))
                                         <div class="user-info-item mb-3">
                                             <div class="left">
-                                                @if (!empty($featuredEvent->host_member_id))
+                                                @if($featuredEvent->host_type === 'member')
                                                     @php
                                                         $host_photo = optional($featuredEvent->hostMember)->profile_photo ?? '';
                                                     @endphp
@@ -1362,10 +1374,24 @@ course-page
                                             <div class="right">
                                                 <div class="light-text">Host</div>
                                                 <div class="bold-line-sm">{{ $hostName }}</div>
-                                                <div class="light-text">{{ $hostDes }}</div>
-                                                @if($featuredEvent->host_member_id)
-                                                    <div class="light-text">{{ $hostUni ?? '' }}, {{ $hostCoun ?? '' }}</div>
+                                                @if(!empty($hostDes))
+                                                    <div class="light-text">
+                                                        {{ $hostDes }}
+                                                    </div>
                                                 @endif
+                                                @if($featuredEvent->host_type === 'member')
+                                                    @php
+                                                        $locationInfo = collect([$hostUni, $hostCoun])
+                                                            ->filter()
+                                                            ->implode(', ');
+                                                    @endphp
+
+                                                    @if($locationInfo)
+                                                        <div class="light-text">
+                                                            {{ $locationInfo }}
+                                                        </div>
+                                                    @endif
+                                                @endif 
                                             </div>
                                         </div>
                                     @endif

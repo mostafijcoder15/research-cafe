@@ -41,7 +41,11 @@
                                     @endif
 
                                     <div class="d-flex flex-column">
-                                        <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                        <a href="{{ route('admin.cafe-member-profile', $row->id) }}">
+                                            <span class="theme-bold"> 
+                                                {{$row->first_name }} {{$row->last_name }} 
+                                            </span>
+                                        </a>
                                         <div class="icon-text">
                                             <span class="item">
                                                 @if($row->membership_number)
@@ -134,7 +138,7 @@
                                 @elseif($row->host_dashboard_access == 2)
                                     <span class="gen-badge green">Approved</span>
                                 @elseif($row->host_dashboard_access == 3)
-                                    <span class="gen-badge red">Rejected</span>
+                                    <span class="gen-badge red">Rejected</span> 
                                 @endif
                             </td>
                             <td>

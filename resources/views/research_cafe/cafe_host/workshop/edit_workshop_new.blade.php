@@ -2426,10 +2426,10 @@ textarea {
                 <div id="pub-modal" class="pub-modal-overlay">
                     <div class="pub-modal">
                         <div class="pub-modal-icon"><i class="fi fi-rr-check-circle d-flex" style="font-size:28px;color:var(--success);"></i></div>
-                        <div class="pub-modal-title">Workshop Published!</div>
-                        <div class="pub-modal-desc">Your workshop <strong>"{{ $editEvent->title }}"</strong> is now live and visible to your selected audience.</div>
+                        <div class="pub-modal-title">Workshop submited for review!</div>
+                        <div class="pub-modal-desc">Your workshop <strong>"{{ $editEvent->title }}"</strong> submited for review.</div>
                         <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
-                        <a href="{{ url('/host-dashboard') }}">View Workshop →</a>
+                        {{-- <a href="{{ url('/host-dashboard') }}">View Workshop →</a> --}}
                         </button>
                     </div>
                 </div>
