@@ -183,12 +183,14 @@
             </div>
         </div>
     </div>
-    <div class="modal-footer-rc">
-        <div class="modal-footer-actions">
-            <button  class="btn-rc-light verified_btn" data-status="3"><i class="fi fi-rr-cross"></i>Reject</button>
+    @if($host_user->host_dashboard_access != 2)
+        <div class="modal-footer-rc">
+            <div class="modal-footer-actions">
+                <button  class="btn-rc-light verified_btn" data-status="3"><i class="fi fi-rr-cross"></i>Reject</button>
+            </div>
+            <button  class="btn-modal-rc verified_btn"  data-status="2"><i class="fi fi-rr-check"></i>Approve Host</button>
         </div>
-        <button  class="btn-modal-rc verified_btn"  data-status="2"><i class="fi fi-rr-check"></i>Approve Host</button>
-    </div>
+    @endif
 </form>
 <script>
     $(function(){

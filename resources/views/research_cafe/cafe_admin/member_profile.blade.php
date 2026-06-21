@@ -1376,7 +1376,7 @@
                                     <span class="toggle-label">Host Dashboard Access?</span>
                                     <div class="toggle-group">
                                     <button class="tog {{ $registeredMember->host_dashboard_access == 2 ? 'active-yes' : '' }}" onclick="host_toggle(this,'yes')" data-id="{{ $registeredMember->id }}"  data-group="g2">Yes</button>
-                                    <button class="tog {{ $registeredMember->host_dashboard_access == 3 ? 'active-no' : '' }}" onclick="host_toggle(this,'no')" data-id="{{ $registeredMember->id }}"  data-group="g2" >No</button>
+                                    <button class="tog {{ in_array($registeredMember->host_dashboard_access,[0,1]) ? 'active-no' : '' }}" onclick="host_toggle(this,'no')" data-id="{{ $registeredMember->id }}"  data-group="g2" >No</button>
                                     </div>
                                 </div>
                                 <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
@@ -1399,89 +1399,111 @@
                         </div>
                     </div>
                 </div>
-                <div class="row g-3 mb-3">
-                    <!-- Applicant Details -->
-                    <div class="col-12">
-                        <div class="rc-card h-100 host-box">
-                            <div class="card-header-rc">
-                                <div class="card-icon">
-                                    <i class="fi fi-rr-user"></i>
-                                </div>
-                                <span class="card-title-rc">Host Profile</span>
-                                <div class="card-header-right">
-                                    <button class="btn-edit edit-host" id="edit_host_form" data-id="">
-                                        <i class="fi fi-rr-pencil"></i> Edit
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="rc-card-body">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="info-row">
-                                            <span class="info-key">Field of Research</span>
-                                            <span class="info-val">Linguistics & Cognitive Science</span>
-                                        </div>
-                                        <div class="info-row">
-                                            <span class="info-key">Academic Profile</span>
-                                            <span class="info-val">
-                                                <div class="d-flex social">
-                                                    <a href="javascript:void" class="act-link">LinkedIn ↗</a>
-                                                    <a href="javascript:void" class="act-link">Google Scholar ↗</a>
-                                                    <a href="javascript:void" class="act-link">ORCID ↗</a>
-                                                </div>
-                                            </span>
-                                        </div>
-                                        <div class="info-row">
-                                            <span class="info-key">Submitted On</span>
-                                            <span class="info-val">14 Jun 2026, 1:11 AM</span>
-                                        </div>
-                                        <div class="info-row">
-                                            <span class="info-key">Approved On</span>
-                                            <span class="info-val">22 Jun 2026, 2:00 PM</span>
-                                        </div>
+                @if(in_array($registeredMember->host_dashboard_access,[1,2]))
+                    <div class="row g-3 mb-3">
+                        <!-- Applicant Details -->
+                        <div class="col-12">
+                            <div class="rc-card h-100 host-box">
+                                <div class="card-header-rc">
+                                    <div class="card-icon">
+                                        <i class="fi fi-rr-user"></i>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="info-row">
-                                            <span class="info-key">Wants to Host</span>
-                                            <span class="info-val">
-                                                <span class="gen-badge me-1">Courses</span>
-                                                <span class="gen-badge">Webinars / Talks</span>
-                                            </span>
-                                        </div>
-                                        <div class="info-row d-inline-block">
-                                            <span class="info-key d-block mb-2">Bio / Areas of Expertise</span>
-                                            <span class="info-val">
-                                                Professor of cognitive linguistics interested in offering an introductory course on psycholinguistics for graduate students worldwide, alongside occasional public talks.
-                                            </span>
-                                        </div>
+                                    <span class="card-title-rc">Host Profile</span>
+                                    <div class="card-header-right">
+                                        <button class="btn-edit edit-host" id="edit_host_form" data-id="">
+                                            <i class="fi fi-rr-pencil"></i> Edit
+                                        </button>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="info-row">
-                                            <span class="info-key">Current Status</span>
-                                            <span class="info-val">
-                                                <span class="gen-badge orange">Pending</span>
-                                            </span>
+                                </div>
+                                <div class="rc-card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="info-row">
+                                                <span class="info-key">Field of Research</span>
+                                                <span class="info-val">{{ $registeredMember->field_of_research }}</span>
+                                            </div>
+                                            @if($registeredMember->academic_profile_linkedin || $registeredMember->academic_profile_google_schlar || $registeredMember->academic_profile_orcid)
+                                            <div class="info-row">
+                                                <span class="info-key">Academic Profile</span>
+                                                <span class="info-val">
+                                                    <div class="d-flex social">
+                                                        @if($registeredMember->academic_profile_linkedin)
+                                                            <a href="{{ $registeredMember->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
+                                                        @endif
+                                                        @if($registeredMember->academic_profile_google_schlar)
+                                                            <a href="{{ $registeredMember->academic_profile_google_schlar }}" class="act-link">Google Scholar ↗</a>
+                                                        @endif
+                                                        @if($registeredMember->academic_profile_orcid)
+                                                            <a href="{{ $registeredMember->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
+                                                        @endif
+                                                    </div>
+                                                </span>
+                                            </div>
+                                            @endif
+                                            <div class="info-row">
+                                                <span class="info-key">Submitted On</span>
+                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($registeredMember->host_submitted_at)) }}</span>
+                                            </div>
+                                            @if($registeredMember->host_approved_at)
+                                            <div class="info-row">
+                                                <span class="info-key">Approved On</span>
+                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($registeredMember->host_approved_at)) }}</span>
+                                            </div>
+                                            @endif
                                         </div>
-                                        <div class="info-row d-inline-block">
-                                            <span class="info-key d-block mb-2">Admin Notes (internal only)</span>
-                                            <span class="info-val">
-                                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, nulla sit veritatis nam consectetur aspernatur?
-                                            </span>
+                                        <div class="col-md-4">
+                                            <div class="info-row">
+                                                <span class="info-key">Wants to Host</span>
+                                                <span class="info-val">
+                                                    @if($registeredMember->like_to_host_course == 1)
+                                                        <span class="gen-badge me-1">Courses</span>
+                                                    @endif
+                                                    @if($registeredMember->like_to_host_workshop == 1)
+                                                        <span class="gen-badge">Webinars / Talks</span>
+                                                    @endif
+                                                </span>
+                                            </div>
+                                            <div class="info-row d-inline-block">
+                                                <span class="info-key d-block mb-2">Bio / Areas of Expertise</span>
+                                                <span class="info-val">
+                                                    {{ $registeredMember->about_yourself }}
+                                                </span>
+                                            </div>
                                         </div>
-                                        <div class="info-row">
-                                            <span class="info-key">Delete this Host</span>
-                                            <span class="info-val">
-                                                <button class="btn-delete-status delete_member">
-                                                    <i class="fi fi-rr-trash"></i> Delete
-                                                </button>
-                                            </span>
+                                        <div class="col-md-4">
+                                            <div class="info-row">
+                                                <span class="info-key">Current Status</span>
+                                                <span class="info-val"> 
+                                                    @if($registeredMember->host_dashboard_access == 1)
+                                                        <span class="gen-badge orange">Pending</span>
+                                                    @elseif($registeredMember->host_dashboard_access == 2)
+                                                        <span class="gen-badge green">Approved</span>
+                                                    @elseif($registeredMember->host_dashboard_access == 3)
+                                                        <span class="gen-badge red">Rejected</span>
+                                                    @endif
+                                                </span>
+                                            </div>
+                                            <div class="info-row d-inline-block">
+                                                <span class="info-key d-block mb-2">Admin Notes (internal only)</span>
+                                                <span class="info-val">
+                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, nulla sit veritatis nam consectetur aspernatur?
+                                                </span>
+                                            </div>
+                                            <div class="info-row">
+                                                <span class="info-key">Delete this Host</span>
+                                                <span class="info-val">
+                                                    <button class="btn-delete-status delete_member">
+                                                        <i class="fi fi-rr-trash"></i> Delete
+                                                    </button>
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                @endif
                 <!-- ── ROW 3 ── -->
                 <div class="row g-3 mb-3 d-none">
                     <!-- Recent Activity -->
@@ -2045,7 +2067,7 @@ $(function(){
         }
 
         var id = $(clicked).data("id");
-        var status = isYes ? 2 : 3;
+        var status = isYes ? 2 : 0;
 
         var form_data = {
             _token: "{{ csrf_token() }}",

@@ -586,42 +586,38 @@ class SubContentController extends Controller
 
             $adminUser = Auth::guard('admin')->user();
 
-            $query = ResearchCafe::where('status',1)->where('member_type', 1);
+            $registeredHostMember = ResearchCafe::where('status', 1)
+                ->where('member_type', 1)
+                ->where('host_dashboard_access', '!=', 0)
+                ->when($req->filled('search'), function ($q) use ($req) {
+                    $search = $req->search;
 
-            if($req->search){
-                $search = $req->search;
-                $query->where(function($q) use ($search){
-
-                    $q->where('first_name','like','%'.$search.'%')
-                    ->orWhere('last_name','like','%'.$search.'%')
-                    ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ['%'.$search.'%'])
-                    ->orWhere('email','like','%'.$search.'%')
-                    ->orWhere('membership_number','like','%'.$search.'%')
-                    ->orWhere('university','like','%'.$search.'%');
-
-                });
-            }
-
-            if($req->sort == 'name'){
-                $query->orderBy('first_name','ASC');
-            }
-            elseif($req->sort == 'role'){
-                $query->orderBy('current_level','ASC');
-            }
-            elseif($req->sort == 'university'){
-                $query->orderBy('university','ASC');
-            }
-            else{
-                $query->orderBy('created_at','DESC'); // default
-            }
-            $registeredHostMember = $query->paginate(50);
+                    $q->where(function ($query) use ($search) {
+                        $query->where('title', 'like', "%{$search}%")
+                            ->orWhere('last_name', 'like', "%{$search}%")
+                            ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ["%{$search}%"])
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('university', 'like', "%{$search}%");
+                    });
+                })
+                ->when($req->filter_status === 'pending', function ($q) {
+                    $q->where('host_dashboard_access', 1);
+                })
+                ->when($req->filter_status === 'approved', function ($q) {
+                    $q->where('host_dashboard_access', 2);
+                })
+                ->when($req->filter_status === 'rejected', function ($q) {
+                    $q->where('host_dashboard_access', 3);
+                })
+                ->orderByDesc('created_at')
+                ->paginate(50);
 
             $page_sl = new PageSL($registeredHostMember);
 
             $data = [
                 'adminUser' => $adminUser,
                 'registeredHostMember' => $registeredHostMember,
-                'page_sl' => $page_sl
+                'page_sl' => $page_sl,
             ];
         }
 

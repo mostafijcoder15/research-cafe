@@ -139,22 +139,22 @@
                             <div class="col-auto">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">8</div>
+                                        <div class="stat-value">{{ $totalCount ?? 0}}</div>
                                         <div class="stat-label">Total Applications</div>
                                         <div class="stat-delta">All-time submissions</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">4</div>
+                                        <div class="stat-value">{{ $pendingCount ?? 0}}</div>
                                         <div class="stat-label">Pending Review</div>
                                         <div class="stat-delta text-warning">Awaiting verification</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">2</div>
+                                        <div class="stat-value">{{ $approvedCount ?? 0}}</div>
                                         <div class="stat-label">Approved Hosts</div>
                                         <div class="stat-delta text-success">Active on platform</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">2</div>
+                                        <div class="stat-value stat-value-warn">{{ $rejectedCount ?? 0}}</div>
                                         <div class="stat-label">Rejected</div>
                                         <div class="stat-delta text-danger">Did not meet criteria</div>
                                     </div>
@@ -167,10 +167,10 @@
                 <!-- CONTROLS -->
                 <div class="controls-bar">
                     <div class="tab-group" id="tabGroup">
-                        <button class="tab-btn active" data-status="all" onclick="setFilter('all')">All <span class="count" id="count-all">0</span></button>
-                        <button class="tab-btn" data-status="pending" onclick="setFilter('pending')">Pending <span class="count" id="count-pending">0</span></button>
-                        <button class="tab-btn" data-status="approved" onclick="setFilter('approved')">Approved <span class="count" id="count-approved">0</span></button>
-                        <button class="tab-btn" data-status="rejected" onclick="setFilter('rejected')">Rejected <span class="count" id="count-rejected">0</span></button>
+                        <button class="tab-btn active filter_section" data-status="all">All <span class="count" id="count-all">{{ $totalCount ?? 0}}</span></button>
+                        <button class="tab-btn filter_section" data-status="pending">Pending <span class="count" id="count-pending">{{ $pendingCount ?? 0}}</span></button>
+                        <button class="tab-btn filter_section" data-status="approved">Approved <span class="count" id="count-approved">{{ $approvedCount ?? 0}}</span></button>
+                        <button class="tab-btn filter_section" data-status="rejected">Rejected <span class="count" id="count-rejected">{{ $rejectedCount ?? 0}}</span></button>
                     </div>
                     <div class="search-wrap">
                         <i class="fi fi-rr-search"></i>
@@ -189,10 +189,69 @@
 @push('js')
 <script>
     $(function(){
-       fetch_sub_content(
+
+        document.querySelectorAll('.tab-btn').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        fetch_sub_content(
             '#hostMemberTable',
             "{!! route('admin.sub-content', ['name'=>'host_registered_member_list']) !!}"
         );
+
+        let current_filter_status = '';
+        let current_search_value = ''; 
+
+        // TAB CLICK
+        $(".filter_section").on("click", function () {
+
+            current_filter_status = $(this).attr("data-status");
+
+            loadData();
+        });
+
+
+        // SEARCH INPUT
+        $(".search-input").on("keyup", function () {
+
+            current_search_value = $(this).val();
+
+            loadData();
+        }); 
+
+
+        // COMMON FUNCTION
+        function loadData() {
+
+            var obj = {
+                filter_status: current_filter_status,
+                search: current_search_value, 
+            };
+
+            var form_data = $.param(obj);
+
+           let url = "{{ route('admin.sub-content', ['name'=>'host_registered_member_list']) }}?" + form_data;
+
+            fetch_sub_content('#hostMemberTable', url);
+        }
+
+        let typingTimer;
+
+        $(".search-input").on("keyup", function () {
+
+            clearTimeout(typingTimer);
+
+            current_search_value = $(this).val();
+
+            typingTimer = setTimeout(() => {
+                loadData();
+            }, 300);
+        });
+
+         
     });
 // ── SAMPLE DATA ──
 // let applications = [

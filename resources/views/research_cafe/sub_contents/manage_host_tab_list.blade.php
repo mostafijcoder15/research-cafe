@@ -136,7 +136,7 @@
                                     <span class="item-stat-lbl">Closed</span>
                                 @endif
                             </div>
-                            <div class="item-stat"><span class="item-stat-val">£0</span><span class="item-stat-lbl">Earnings</span></div>
+                            <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Earnings</span></div>
                         </div>
                         @php
                             $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);

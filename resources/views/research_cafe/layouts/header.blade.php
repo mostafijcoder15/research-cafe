@@ -773,22 +773,35 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <hr>
-                        <div class="row">
-                            <div class="col-md-10">
-                                Are you consultant of Research Admission?
+                        @if($cafeProfile->host_dashboard_access == 2)
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-10">
+                                    Are you a consultant of Research Café ?
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <span class="simpl_bdg green_bdg">Yes</span>
+                                </div>
                             </div>
-                            <div class="col-md-2 text-end">
-                                <span class="simpl_bdg red_bdg">No</span>
+                         @endif
+                        {{-- <hr>
+                        @if($cafeProfile->host_dashboard_access == 2)
+                            <div class="row">
+                                <div class="col-md-10">
+                                   Host dashboard access?
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <span class="simpl_bdg green_bdg">Yes</span>
+                                </div>
                             </div>
-                        </div>
-                        <hr>
-                        <div class="row mb-2">
+                        @endif --}}
+                        {{-- <hr> --}}
+                        {{-- <div class="row mb-2">
                             <div class="col-md-10">
                                 Are you member of Research Admission?
                             </div>
                             <div class="col-md-2 text-end">
-                                {{-- <div class="radio_box">
+                                 <div class="radio_box">
                                     <label>
                                         <input type="radio" name="radio" checked/>
                                         <span>Yes</span>
@@ -797,11 +810,11 @@
                                         <input type="radio" name="radio"/>
                                         <span>No</span>
                                     </label>
-                                </div> --}}
+                                </div> 
                                 <span class="simpl_bdg red_bdg">No</span>
-                                {{-- <span class="simpl_bdg green_bdg">No</span> --}}
+                               <span class="simpl_bdg green_bdg">No</span> 
                             </div>
-                        </div>
+                        </div> --}}
                         {{-- <div>
                             <div class="light_text">Research Admission Role</div>
                             <span class="simpl_bdg consultant_bdg">Consultant</span>
