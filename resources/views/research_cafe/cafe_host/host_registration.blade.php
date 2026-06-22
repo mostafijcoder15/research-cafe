@@ -20,6 +20,10 @@
     border-radius: 20px; */
     width: 10rem;
 }
+.hero .hero-content .right-box .join-consult{
+    font-weight: 700;
+    background: #a0c8c1;
+}
 .hero .hero-content .right-box .role-type{
     display: table-caption;
 }
@@ -254,52 +258,56 @@
                                 <h1>Share your expertise <span class="mx-1 light-text">&bull;</span> Earn for your session</h1>
                                 <p class="hero-sub">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
                             </div>
-                            <div class="col-auto">
+                            <div class="col-md-3">
                                 <div class="right-box">
-                                    <div class="gen-badge green">
+                                    <div class="gen-badge green mb-2 join-consult">
                                         <i class="fi fi-rr-free me-2"></i>
-                                        Free to Register
+                                        Join as a Consultant 
                                     </div>
-                                    <div class="role-type mt-3">
-                                         
-                                        {{-- <span class="gen-badge user-type role-phd-applicant">PhD Applicant</span>
-                                        <span class="gen-badge role-faculty">Academic Faculty</span>
-                                        <span class="gen-badge role-research">Research Professional</span> --}}
-
-                                        @php
-                                            $levelType = [
-                                                1 => [
-                                                    'label' => 'Student',
-                                                    'class' => 'role-student'
-                                                ],
-                                                2 => [
-                                                    'label' => 'PhD Applicant',
-                                                    'class' => 'role-phd-applicant'
-                                                ],
-                                                3 => [
-                                                    'label' => 'PhD Student',
-                                                    'class' => 'role-phd-student'
-                                                ],
-                                                4 => [
-                                                    'label' => 'Postdoctoral Researcher',
-                                                    'class' => 'role-postdoc'
-                                                ],
-                                                5 => [
-                                                    'label' => 'Academic Faculty',
-                                                    'class' => 'role-faculty'
-                                                ],
-                                                6 => [
-                                                    'label' => 'Research Professional',
-                                                    'class' => 'role-research'
-                                                ]
-                                            ];
-                                        @endphp
-
-                                        @if(isset($levelType[$hostUser->current_level]))
-                                            <span class="gen-badge user-type {{ $levelType[$hostUser->current_level]['class'] }}">
-                                                {{ $levelType[$hostUser->current_level]['label'] }}
-                                            </span>
-                                        @endif
+                                    <div class="gen-badge green">
+                                        <i class="fi fi-rr-user me-2"></i>
+                                        You qualify under
+                                        <span class="role-type ms-1">
+                                             
+                                            {{-- <span class="gen-badge user-type role-phd-applicant">PhD Applicant</span>
+                                            <span class="gen-badge role-faculty">Academic Faculty</span>
+                                            <span class="gen-badge role-research">Research Professional</span> --}}
+    
+                                            @php
+                                                $levelType = [
+                                                    1 => [
+                                                        'label' => 'Student',
+                                                        'class' => 'role-student'
+                                                    ],
+                                                    2 => [
+                                                        'label' => 'PhD Applicant',
+                                                        'class' => 'role-phd-applicant'
+                                                    ],
+                                                    3 => [
+                                                        'label' => 'PhD Student',
+                                                        'class' => 'role-phd-student'
+                                                    ],
+                                                    4 => [
+                                                        'label' => 'Postdoctoral Researcher',
+                                                        'class' => 'role-postdoc'
+                                                    ],
+                                                    5 => [
+                                                        'label' => 'Academic Faculty',
+                                                        'class' => 'role-faculty'
+                                                    ],
+                                                    6 => [
+                                                        'label' => 'Research Professional',
+                                                        'class' => 'role-research'
+                                                    ]
+                                                ];
+                                            @endphp
+    
+                                            @if(isset($levelType[$hostUser->current_level]))
+                                                <span class="gen-badge user-type {{ $levelType[$hostUser->current_level]['class'] }}">
+                                                    {{ $levelType[$hostUser->current_level]['label'] }}
+                                                </span>
+                                            @endif
+                                        </span>
                                     </div>
                                 </div>
                             </div>
