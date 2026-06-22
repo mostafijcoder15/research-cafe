@@ -1158,6 +1158,9 @@ class AjaxController extends Controller
             $hostUser->about_yourself = $req->about_yourself;
             $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
             $hostUser->like_to_host_course = $req->like_to_host_course;
+            $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
+            $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
+            $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
             $hostUser->terms_condition = 1;  
             $hostUser->host_submitted_at = now();
             $hostUser->status = 0; // pending

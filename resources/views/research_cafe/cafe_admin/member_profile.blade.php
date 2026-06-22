@@ -1413,7 +1413,7 @@
                                     </div>
                                     <span class="card-title-rc">Host Profile</span>
                                     <div class="card-header-right">
-                                        <button class="btn-edit open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_profile_edit'])}}" data-title="HOST PROFILE EDIT">
+                                        <button class="btn-edit open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_profile_edit','id'=>$hostUser->id])}}" data-title="HOST PROFILE EDIT">
                                             <i class="fi fi-rr-pencil"></i> Edit
                                         </button>
                                     </div>
@@ -1495,7 +1495,7 @@
                                             <div class="info-row">
                                                 <span class="info-key">Delete this Host</span>
                                                 <span class="info-val">
-                                                    <button class="btn-delete-status delete_member">
+                                                    <button class="btn-delete-status delete_host_member" data-id="{{ $hostUser->id }}">
                                                         <i class="fi fi-rr-trash"></i> Delete
                                                     </button>
                                                 </span>
@@ -1687,6 +1687,34 @@ $(function(){
             window.location.reload();
         });
     });
+
+     $('.delete_host_member').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "This data will be permanently deleted!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_host_member']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
 
 });
 </script>

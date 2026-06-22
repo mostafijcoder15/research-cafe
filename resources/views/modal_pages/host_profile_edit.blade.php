@@ -51,46 +51,48 @@
 }
 </style>
 @section('main')
-<form class="" action="" method="POST" enctype="multipart/form-data">
+<form class="host_profile_form" action="{{route('admin.ajax-post', ['name'=>'host_profile_update']) }}" method="POST">
+    {{ csrf_field() }}
+    <input type="hidden" name="id" value="{{ $hostUser->id }}">
     <div class="body-inner">
         <div class="row">
             <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">Field of Research / Discipline <span class="req">*</span></label>
-                <input class="form-control" type="text" name="field_of_research" value="" placeholder="e.g. Computational Biology">
+                <input class="form-control" type="text" name="field_of_research" value="{{ $hostUser->field_of_research }}" placeholder="e.g. Computational Biology">
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">Academic Profile Link</label>
-                <input class="form-control" type="url" name="academic_profile_linkedin" value="" placeholder="LinkedIn">
+                <input class="form-control" type="url" name="academic_profile_linkedin" value="{{ $hostUser->academic_profile_linkedin }}" placeholder="LinkedIn">
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
-                <input class="form-control" type="url" name="academic_profile_orcid" value="" placeholder="ORCID">
+                <input class="form-control" type="url" name="academic_profile_orcid" value="{{ $hostUser->academic_profile_orcid }}" placeholder="ORCID">
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
-                <input class="form-control" type="url" name="academic_profile_google_scholar" value="" placeholder="Google Scholar">
+                <input class="form-control" type="url" name="academic_profile_google_scholar" value="{{ $hostUser->academic_profile_google_scholar }}" placeholder="Google Scholar">
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">What would you like to host? <span class="req">*</span></label>
                 <div class="row" id="hostInterestGrid">
                     <div class="col-6">
                         <label class="rc-check-item w-100 workshop">
-                            <input type="checkbox" name="like_to_host_workshop" value="1" onchange="toggleCheckItem(this)"> Workshops
+                            <input type="checkbox" name="like_to_host_workshop" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_workshop == 1 ? 'checked' : '' }}> Workshops
                         </label>
                     </div>
                     <div class="col-6">
                         <label class="rc-check-item w-100 course">
-                            <input type="checkbox" name="like_to_host_course" value="1" onchange="toggleCheckItem(this)"> Courses
+                            <input type="checkbox" name="like_to_host_course" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_course == 1 ? 'checked' : '' }}> Courses
                         </label>
                     </div>
                 </div>
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
-                <textarea class="form-control" name="about_yourself" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…"></textarea>
+                <textarea class="form-control" name="about_yourself" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…">{{ $hostUser->about_yourself }}</textarea>
                 <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
             </div>
             <div class="col-12 col-sm-12 form-group">
                 <label class="form-label">Admin Notes (internal only)</label>
-                <textarea class="form-control" name="admin_notes" placeholder="Add verification notes, reasons for decision, or follow-up items…"></textarea>
+                <textarea class="form-control" name="host_notes" placeholder="Add verification notes, reasons for decision, or follow-up items…">{{ $hostUser->host_notes }}</textarea>
             </div>
         </div>
     </div>
@@ -107,5 +109,16 @@
     function toggleCheckItem(input) {
         input.closest('.rc-check-item').classList.toggle('checked', input.checked);
     }
+
+    $(function(){
+        $('.host_profile_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(res){
+               // pop_up_msg(res.msg);
+                window.location.reload();
+            });
+         });
+    });
 </script>
 

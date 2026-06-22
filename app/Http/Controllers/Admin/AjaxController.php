@@ -1598,6 +1598,52 @@ class AjaxController extends Controller
                     ? 'Host application approved successfully.'
                     : 'Host application rejected successfully.'
             ]);
+        }elseif($name=="host_profile_update"){
+            $validator = \Validator::make($req->all(), [
+                'field_of_research' => 'required|string',
+                'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
+                'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop', 
+                'about_yourself' => 'required|string',
+            ],[
+                'field_of_research.required'=>'Field of research field is required.', 
+                'like_to_host_workshop.required_without' => 'Please select either workshop or course.',
+                'like_to_host_course.required_without'   => 'Please select either workshop or course.', 
+                'about_yourself.required'=>'Bio field is required.',
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+             }
+
+            $user = Auth::guard('researchcafe')->user(); 
+
+            $hostUser = HostManagement::find($req->id); 
+            $hostUser->field_of_research = $req->field_of_research; 
+            $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
+            $hostUser->like_to_host_course = $req->like_to_host_course;
+            $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
+            $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
+            $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;  
+            $hostUser->save();  
+              
+            return response([
+                'msg' => 'Host application updated successfully.', 
+            ]);
+        }elseif($name=="delete_host_member"){
+
+            $host = HostManagement::find($req->delete_id);
+
+            ResearchCafe::where('id', $host->user_id)->update([
+                'host_dashboard_access' => 0,  
+                'member_type'           => 0, 
+            ]);
+
+            $host->delete();
+
+            return response(
+                ['msg'=>'Host member permanently deleted successfully.']
+            );
         }
     }
 }

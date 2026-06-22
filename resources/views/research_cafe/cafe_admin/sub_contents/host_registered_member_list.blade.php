@@ -6,12 +6,12 @@
         <table class="table mb-0">
             <thead>
                 <tr>
-                <th style="width: 25%;">Applicant</th>
-                <th>Role</th>
-                <th>Institution</th>
-                <th>Submitted</th>
-                <th>Status</th>
-                <th></th>
+                    <th style="width: 25%;">Applicant</th>
+                    <th>Role</th>
+                    <th>Institution</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -149,6 +149,10 @@
                             </td>
                         </tr>
                     @endforeach
+                @else
+                 <tr>
+                    <td colspan="6" class="text-danger text-center">No data found.</td>
+                 </tr>
                 @endif
                 {{-- <tr data-id="5" data-status="pending" data-search="dr. priya raghavan p.raghavan@nus.edu.sg national university of singapore">
                     <td>
