@@ -8,6 +8,7 @@ use App\Country;
 use App\Models\ReferUser; 
 use App\Models\ResearchCafe; 
 use App\Models\Event; 
+use App\Models\HostManagement; 
 use Hash;
 use DB;
 use Session;
@@ -40,7 +41,8 @@ class ModalController extends Controller{
         }elseif($name=="manage_community_view"){
 
         }elseif($name=="host_management"){
-            $data['host_user'] = ResearchCafe::find($req->id);
+            $data['host_user'] = HostManagement::with('user')->find($req->id);
+            
         }elseif($name=="host_profile_edit"){
             
         }elseif($name=="community_evant_details"){

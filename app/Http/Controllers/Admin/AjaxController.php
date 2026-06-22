@@ -41,6 +41,7 @@ use App\Models\EventMembership;
 use App\Models\EventTag;
 use App\Models\Community;
 use App\Models\CommunityAudience;
+use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
 use Session;
@@ -1563,15 +1564,28 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Deleted successfully.']
             );
-        }elseif($name=="host_dashboard_approved"){
+        }elseif($name=="host_dashboard_approved"){ 
 
-            //info($req->all());
+            $user = Auth::guard('admin')->user();
 
-            $host_user = ResearchCafe::find($req->id);
-            $host_user->host_approved_at = now();
-            $host_user->host_dashboard_access = $req->host_type; // 2 for approved, 3  for rejected
-            $host_user->host_notes = $req->host_notes; // 2 for approved, 3  for rejected
-            $host_user->save();
+            $host = HostManagement::find($req->id);
+            $host->status      = $req->host_type; // 1 for approved ; 2 for reject
+            $host->host_notes  = $req->host_notes;
+            $host->approved_at = now();
+            $host->approved_by = $user->id;
+            $host->save();
+
+            if($req->host_type == 1){
+                $status = 2; // approved
+            }else{
+                $status = 3; // rejected
+            } 
+
+            ResearchCafe::where('id', $host->user_id)->update([
+                'host_dashboard_access' => $status,
+                'host_approved_at'      => now(),
+            ]);
+            
 
             // Send approval email to the host user
             // Mail::send('emails.host_approval', ['user' => $host_user], function ($message) use ($host_user) {
@@ -1579,7 +1593,11 @@ class AjaxController extends Controller
             //         ->subject('Your Host Application has been Approved');
             // });
 
-            return response(['msg'=>'Host member approved successfully.']);
+            return response([
+                'msg' => $req->host_type == 1
+                    ? 'Host application approved successfully.'
+                    : 'Host application rejected successfully.'
+            ]);
         }
     }
 }

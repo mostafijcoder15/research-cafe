@@ -38,6 +38,7 @@ use App\Models\EventSkill;
 use App\Models\EventSpeaker;
 use App\Models\EventMembership;
 use App\Models\EventTag;
+use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
 use Session;
@@ -1119,12 +1120,12 @@ class AjaxController extends Controller
 
              $user = Auth::guard('researchcafe')->user();
 
-             ResearchCafe::where('id', $user->id)->update([
+             HostManagement::where('user_id', $user->id)->update([
                  'about_yourself' => $req->about_yourself,
              ]);
 
              return response([
-                 'msg' => 'About yourself updated successfully.',
+                 'msg' => 'Updated successfully.',
                  'about_yourself' => $req->about_yourself,
              ]);
 
@@ -1149,18 +1150,23 @@ class AjaxController extends Controller
                 return response(['msg'=>$errors[0]], 422);
              }
 
-            $user = Auth::guard('researchcafe')->user();
+            $user = Auth::guard('researchcafe')->user(); 
 
-            $researchcafe = ResearchCafe::find($user->id);
-            $researchcafe->field_of_research = $req->field_of_research;
-            $researchcafe->about_yourself = $req->about_yourself;
-            $researchcafe->like_to_host_workshop = $req->like_to_host_workshop;
-            $researchcafe->like_to_host_course = $req->like_to_host_course;
-            $researchcafe->terms_condition = 1;
-            $researchcafe->host_dashboard_access = 1; // pending for admin approval
-            $researchcafe->member_type = 1; // 1 for host ; 0 for normal
-            $researchcafe->host_submitted_at = now();
-            $researchcafe->save(); 
+            $hostUser = new HostManagement;
+            $hostUser->user_id = $user->id;
+            $hostUser->field_of_research = $req->field_of_research;
+            $hostUser->about_yourself = $req->about_yourself;
+            $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
+            $hostUser->like_to_host_course = $req->like_to_host_course;
+            $hostUser->terms_condition = 1;  
+            $hostUser->host_submitted_at = now();
+            $hostUser->status = 0; // pending
+            $hostUser->save();
+            
+            ResearchCafe::where('id', $user->id)->update([
+                'host_dashboard_access' => 1, // 1 = pending
+                'member_type'           => 1, // 1 = Host User
+            ]);
               
              return response([
                 'msg' => 'Application saved successfully.Your Application is Under Review', 

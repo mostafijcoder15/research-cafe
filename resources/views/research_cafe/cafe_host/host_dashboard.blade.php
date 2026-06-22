@@ -538,7 +538,7 @@
                                 <h1>
                                     {{ $greeting }}
                                     <br>
-                                    <span>{{ $hostUser->first_name }} {{ $hostUser->last_name }}</span>
+                                    <span>{{ $hostUser->user->first_name }} {{ $hostUser->user->last_name }}</span>
                                 </h1>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar-day"></i>

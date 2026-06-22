@@ -528,3 +528,44 @@ ENGINE=InnoDB
 
 
 
+CREATE TABLE host_managements (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL,
+
+    field_of_research VARCHAR(255) NOT NULL,
+    about_yourself TEXT NOT NULL,
+
+    like_to_host_workshop VARCHAR(255) NULL,
+    like_to_host_course VARCHAR(255) NULL,
+
+    terms_condition TINYINT(1) DEFAULT 1,
+
+    host_submitted_at TIMESTAMP NULL,
+
+    status TINYINT DEFAULT 0 COMMENT '0=Pending,1=Approved,2=Rejected',
+    approved_by BIGINT UNSIGNED NULL,
+    approved_at TIMESTAMP NULL,
+
+    reject_reason TEXT NULL,
+
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL
+);
+
+ALTER TABLE `research_cafes`
+	DROP COLUMN `host_notes`,
+	DROP COLUMN `field_of_research`,
+	DROP COLUMN `academic_profile_linkedin`,
+	DROP COLUMN `academic_profile_orcid`,
+	DROP COLUMN `academic_profile_google_schlar`,
+	DROP COLUMN `like_to_host_workshop`,
+	DROP COLUMN `like_to_host_course`,
+	DROP COLUMN `host_submitted_at`,
+	DROP COLUMN `terms_condition`;
+
+
+ALTER TABLE `host_managements`
+	ADD COLUMN `host_notes` TEXT(16383) NULL DEFAULT NULL AFTER `about_yourself`;
+
+
+

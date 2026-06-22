@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
 use App\Models\Event;
+use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -89,86 +90,79 @@ class SubContentController extends Controller
             
         }elseif($name=="manage_host_tab_list"){
             
-            $hostUser = Auth::guard('researchcafe')->user();
+            $user = Auth::guard('researchcafe')->user();
 
-            $hostEvents = Event::where('host_member_id', $hostUser->id) 
+            $hostUserId = HostManagement::where('user_id', $user->id)->value('id');
 
-                ->when($req->filled('search_value'), function ($q) use ($req) {
-                    $q->where('title', 'like', '%' . $req->search_value . '%');
-                })
+            $hostEvents = collect();
 
-                ->when($req->status_value ==='upcoming', function ($q) use ($req) {
-                    $q->where('start_date', '>', now())
-                      ->where('end_date', '>=', now());
-                }) 
+            $hostEvents = Event::when($hostUserId, function ($q) use ($hostUserId) {
+                $q->where('host_member_id', $hostUserId);
+            })
 
-                ->when($req->status_value ==='ongoing', function ($q) use ($req) {
-                    $q->where('start_date', '<=', now())
-                      ->where('end_date', '>=', now());
-                })
+            ->when($req->filled('search_value'), function ($q) use ($req) {
+                $q->where('title', 'like', '%' . $req->search_value . '%');
+            })
 
-                ->when($req->status_value ==='completed', function ($q) use ($req) {
-                    $q->where('start_date', '<=', now())
-                      ->where('end_date', '>=', now());
-                })
+            ->when($req->status_value === 'upcoming', function ($q) {
+                $q->where('start_date', '>', now())
+                ->where('end_date', '>=', now());
+            })
 
-                ->when($req->status_value ==='draft', function ($q) use ($req) {
-                    $q->where('action_type', 'draft');
-                })
+            ->when($req->status_value === 'ongoing', function ($q) {
+                $q->where('start_date', '<=', now())
+                ->where('end_date', '>=', now());
+            })
 
-                ->when($req->status_value ==='cancelled', function ($q) use ($req) {
-                    $q->where('action_type', 'publish')
-                      ->where('end_date', '<', now());
-                })
-                
-                // Default: only publish for all tabs except draft
-                // ->when($req->filter_status !== 'draft' && $req->filter_status !== 'archive' && $req->filter_status !== 'approval_awaiting', function ($q) {
-                //     $q->where('action_type', 'publish')
-                //       ->where('end_date', '>', now());
-                // })
+            ->when($req->status_value === 'completed', function ($q) {
+                $q->where('end_date', '<', now());
+            })
 
-                // Event filter
-                ->when(in_array($req->filter_status, ['event', 'course', 'workshop']), function ($q) use ($req) {
-                    $q->where('create_type', $req->filter_status);
-                })
+            ->when($req->status_value === 'draft', function ($q) {
+                $q->where('action_type', 'draft');
+            })
 
-                // ARCHIVE = publish + expired
-                ->when($req->filter_status === 'archive', function ($q) {
-                    $q->where('action_type', 'publish')
-                      ->where('end_date', '<', now());
-                })
+            ->when($req->status_value === 'cancelled', function ($q) {
+                $q->where('action_type', 'publish')
+                ->where('end_date', '<', now());
+            })
 
-                // DRAFT = only draft
-                ->when($req->filter_status === 'draft', function ($q) {
-                    $q->where('action_type', 'draft');
-                })
+            ->when(in_array($req->filter_status, ['event','course','workshop']), function ($q) use ($req) {
+                $q->where('create_type', $req->filter_status);
+            })
 
-                // PAID = publish + paid
-                ->when($req->filter_status === 'paid', function ($q) {
-                    $q->where('admission_type', 'paid')
-                      ->where('action_type', 'publish');
-                })
+            ->when($req->filter_status === 'archive', function ($q) {
+                $q->where('action_type', 'publish')
+                ->where('end_date', '<', now());
+            })
 
-                // APPROVAL WAITING = pending + expired
-                ->when($req->filter_status === 'approval_awaiting', function ($q) {
-                    $q->where('action_type', 'pending'); 
-                }) 
-                
-                // Applies ONLY if we are NOT viewing drafts, archives, or pending items
-                ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting']), function ($q) {
-                    $q->where('action_type', 'publish')
-                    ->where('end_date', '>', now());
-                })
+            ->when($req->filter_status === 'draft', function ($q) {
+                $q->where('action_type', 'draft');
+            })
 
-                ->orderByRaw("
-                    CASE
-                        WHEN start_date <= NOW() AND end_date >= NOW() THEN 0
-                        WHEN start_date > NOW() THEN 1
-                        ELSE 2
-                    END
-                ")
-                ->orderBy('start_date', 'asc')
-                ->get();
+            ->when($req->filter_status === 'paid', function ($q) {
+                $q->where('admission_type', 'paid')
+                ->where('action_type', 'publish');
+            })
+
+            ->when($req->filter_status === 'approval_awaiting', function ($q) {
+                $q->where('action_type', 'pending');
+            })
+
+            ->when(!in_array($req->filter_status, ['draft','archive','approval_awaiting']), function ($q) {
+                $q->where('action_type', 'publish')
+                ->where('end_date', '>', now());
+            })
+
+            ->orderByRaw("
+                CASE
+                    WHEN start_date <= NOW() AND end_date >= NOW() THEN 0
+                    WHEN start_date > NOW() THEN 1
+                    ELSE 2
+                END
+            ")
+            ->orderBy('start_date', 'asc')
+            ->get();
 
             $data['hostEvents'] = $hostEvents;
 

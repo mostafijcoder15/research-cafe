@@ -1400,6 +1400,9 @@
                     </div>
                 </div>
                 @if(in_array($registeredMember->host_dashboard_access,[1,2]))
+                    @php
+                        $hostUser = $registeredMember->hostMember;
+                    @endphp
                     <div class="row g-3 mb-3">
                         <!-- Applicant Details -->
                         <div class="col-12">
@@ -1420,21 +1423,21 @@
                                         <div class="col-md-4">
                                             <div class="info-row">
                                                 <span class="info-key">Field of Research</span>
-                                                <span class="info-val">{{ $registeredMember->field_of_research }}</span>
+                                                <span class="info-val">{{ $hostUser->field_of_research }}</span>
                                             </div>
-                                            @if($registeredMember->academic_profile_linkedin || $registeredMember->academic_profile_google_schlar || $registeredMember->academic_profile_orcid)
+                                            @if($hostUser->academic_profile_linkedin || $hostUser->academic_profile_google_schlar || $hostUser->academic_profile_orcid)
                                             <div class="info-row">
                                                 <span class="info-key">Academic Profile</span>
                                                 <span class="info-val">
                                                     <div class="d-flex social">
-                                                        @if($registeredMember->academic_profile_linkedin)
-                                                            <a href="{{ $registeredMember->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
+                                                        @if($hostUser->academic_profile_linkedin)
+                                                            <a href="{{ $hostUser->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
                                                         @endif
-                                                        @if($registeredMember->academic_profile_google_schlar)
-                                                            <a href="{{ $registeredMember->academic_profile_google_schlar }}" class="act-link">Google Scholar ↗</a>
+                                                        @if($hostUser->academic_profile_google_schlar)
+                                                            <a href="{{ $hostUser->academic_profile_google_schlar }}" class="act-link">Google Scholar ↗</a>
                                                         @endif
-                                                        @if($registeredMember->academic_profile_orcid)
-                                                            <a href="{{ $registeredMember->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
+                                                        @if($hostUser->academic_profile_orcid)
+                                                            <a href="{{ $hostUser->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
                                                         @endif
                                                     </div>
                                                 </span>
@@ -1442,12 +1445,12 @@
                                             @endif
                                             <div class="info-row">
                                                 <span class="info-key">Submitted On</span>
-                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($registeredMember->host_submitted_at)) }}</span>
+                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($hostUser->host_submitted_at)) }}</span>
                                             </div>
-                                            @if($registeredMember->host_approved_at)
+                                            @if($hostUser->approved_at)
                                             <div class="info-row">
                                                 <span class="info-key">Approved On</span>
-                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($registeredMember->host_approved_at)) }}</span>
+                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($hostUser->approved_at)) }}</span>
                                             </div>
                                             @endif
                                         </div>
@@ -1455,10 +1458,10 @@
                                             <div class="info-row">
                                                 <span class="info-key">Wants to Host</span>
                                                 <span class="info-val">
-                                                    @if($registeredMember->like_to_host_course == 1)
+                                                    @if($hostUser->like_to_host_course == 1)
                                                         <span class="gen-badge me-1">Courses</span>
                                                     @endif
-                                                    @if($registeredMember->like_to_host_workshop == 1)
+                                                    @if($hostUser->like_to_host_workshop == 1)
                                                         <span class="gen-badge">Webinars / Talks</span>
                                                     @endif
                                                 </span>
@@ -1466,7 +1469,7 @@
                                             <div class="info-row d-inline-block">
                                                 <span class="info-key d-block mb-2">Bio / Areas of Expertise</span>
                                                 <span class="info-val">
-                                                    {{ $registeredMember->about_yourself }}
+                                                    {{ $hostUser->about_yourself }}
                                                 </span>
                                             </div>
                                         </div>
@@ -1474,11 +1477,11 @@
                                             <div class="info-row">
                                                 <span class="info-key">Current Status</span>
                                                 <span class="info-val"> 
-                                                    @if($registeredMember->host_dashboard_access == 1)
+                                                    @if($hostUser->status == 0)
                                                         <span class="gen-badge orange">Pending</span>
-                                                    @elseif($registeredMember->host_dashboard_access == 2)
+                                                    @elseif($hostUser->status == 1)
                                                         <span class="gen-badge green">Approved</span>
-                                                    @elseif($registeredMember->host_dashboard_access == 3)
+                                                    @elseif($hostUser->status == 2)
                                                         <span class="gen-badge red">Rejected</span>
                                                     @endif
                                                 </span>

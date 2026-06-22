@@ -9,6 +9,7 @@ use App\Models\ResearchCafe;
 use App\Models\Event;
 use App\Models\EventMembership;
 use App\Models\Community;
+use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -586,38 +587,45 @@ class SubContentController extends Controller
 
             $adminUser = Auth::guard('admin')->user();
 
-            $registeredHostMember = ResearchCafe::where('status', 1)
-                ->where('member_type', 1)
-                ->where('host_dashboard_access', '!=', 0)
+            $registeredHostMember = HostManagement::with('user') // relation to ResearchCafe
+
                 ->when($req->filled('search'), function ($q) use ($req) {
+
                     $search = $req->search;
 
                     $q->where(function ($query) use ($search) {
-                        $query->where('title', 'like', "%{$search}%")
-                            ->orWhere('last_name', 'like', "%{$search}%")
-                            ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ["%{$search}%"])
-                            ->orWhere('email', 'like', "%{$search}%")
-                            ->orWhere('university', 'like', "%{$search}%");
+
+                        $query->where('field_of_research', 'like', "%{$search}%")
+                            ->orWhere('about_yourself', 'like', "%{$search}%")
+                            ->orWhereHas('user', function ($userQ) use ($search) {
+
+                                $userQ->where('first_name', 'like', "%{$search}%")
+                                    ->orWhere('last_name', 'like', "%{$search}%")
+                                    ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ["%{$search}%"])
+                                    ->orWhere('email', 'like', "%{$search}%")
+                                    ->orWhere('university', 'like', "%{$search}%");
+                            });
                     });
                 })
+
                 ->when($req->filter_status === 'pending', function ($q) {
-                    $q->where('host_dashboard_access', 1);
+                    $q->where('status', 0);
                 })
+
                 ->when($req->filter_status === 'approved', function ($q) {
-                    $q->where('host_dashboard_access', 2);
+                    $q->where('status', 1);
                 })
+
                 ->when($req->filter_status === 'rejected', function ($q) {
-                    $q->where('host_dashboard_access', 3);
+                    $q->where('status', 2);
                 })
-                ->orderByDesc('created_at')
+
+                ->orderByDesc('host_submitted_at')
                 ->paginate(50);
 
-            $page_sl = new PageSL($registeredHostMember);
-
-            $data = [
-                'adminUser' => $adminUser,
-                'registeredHostMember' => $registeredHostMember,
-                'page_sl' => $page_sl,
+            $data =[
+                'adminUser'=> $adminUser,
+                'registeredHostMember'=> $registeredHostMember
             ];
         }
 

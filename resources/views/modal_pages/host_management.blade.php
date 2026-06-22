@@ -51,26 +51,27 @@
             <div class="col-md-12">
                 <div class="host-row">
                     <div class="host-ava mt-1">
-                    @php
-                            $hasPhoto = !empty($host_user->profile_photo);
+                        @php
+                            $hostUser = $host_user->user;
+                            $hasPhoto = !empty($hostUser->profile_photo);
                         @endphp
                         @if($hasPhoto)
                             <img
-                                src="{{ tmp_aws_media($host_user->profile_photo) }}"
+                                src="{{ tmp_aws_media($hostUser->profile_photo) }}"
                                 class="img-fluid"
                                 alt="Profile">
                         @else
                             {{
                                 strtoupper(
-                                    substr($host_user->first_name ?? '', 0, 1) .
-                                    substr($host_user->last_name ?? '', 0, 1)
+                                    substr($hostUser->first_name ?? '', 0, 1) .
+                                    substr($hostUser->last_name ?? '', 0, 1)
                                 )
                             }}
 
                         @endif
                     </div>
                     <div>
-                        <div class="bold-line mb-0">{{$host_user->first_name }} {{$host_user->last_name }}</div>
+                        <div class="bold-line mb-0">{{$hostUser->first_name }} {{$hostUser->last_name }}</div>
                         @php
                             $levelMap = [
                                 1 => 'Student',
@@ -92,12 +93,12 @@
 
                         @endphp
                         <span class="light-text">
-                            @if($host_user->current_level)
-                                {{ in_array($host_user->current_level, array_keys($levelMap)) ? $levelMap[$host_user->current_level] : '' }}
+                            @if($hostUser->current_level)
+                                {{ in_array($hostUser->current_level, array_keys($levelMap)) ? $levelMap[$hostUser->current_level] : '' }}
                             @endif
-                            @if($host_user->current_level && $host_user->membership_number)
+                            @if($hostUser->current_level && $hostUser->membership_number)
                                 &bull;
-                                {{$host_user->membership_number}}
+                                {{$hostUser->membership_number}}
                             @endif
                         </span>
                     </div>
@@ -105,15 +106,15 @@
                 <div class="row mt-4">
                     <div class="col-md-6 mb-3">
                         <div class="text-label">Email Address</div>
-                        <div class="text-value">{{ $host_user->email }}</div>
+                        <div class="text-value">{{ $hostUser->email }}</div>
                     </div>
                     <div class="col-md-6 mb-3">
                         <div class="text-label">Designation</div>
-                        <div class="text-value">{{ $host_user->designation }}</div>
+                        <div class="text-value">{{ $hostUser->designation }}</div>
                     </div>
                     <div class="col-md-6 mb-3">
                         <div class="text-label">University / Institution</div>
-                        <div class="text-value">{{ $host_user->university }}</div>
+                        <div class="text-value">{{ $hostUser->university }}</div>
                     </div>
                     <div class="col-md-6 mb-3">
                         <div class="text-label">Field of Research</div>
@@ -167,11 +168,11 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <div class="text-label">Current Status</div>
-                        @if($host_user->host_dashboard_access == 1)
+                        @if($host_user->status == 0)
                             <span class="gen-badge orange">Pending</span>
-                        @elseif($host_user->host_dashboard_access == 2)
+                        @elseif($host_user->status == 1)
                             <span class="gen-badge green">Approved</span>
-                        @elseif($host_user->host_dashboard_access == 3)
+                        @elseif($host_user->status == 2)
                             <span class="gen-badge red">Rejected</span>
                         @endif
                     </div>
@@ -183,12 +184,12 @@
             </div>
         </div>
     </div>
-    @if($host_user->host_dashboard_access != 2)
+    @if($hostUser->host_dashboard_access != 2)
         <div class="modal-footer-rc">
             <div class="modal-footer-actions">
-                <button  class="btn-rc-light verified_btn" data-status="3"><i class="fi fi-rr-cross"></i>Reject</button>
+                <button  class="btn-rc-light verified_btn" data-status="2"><i class="fi fi-rr-cross"></i>Reject</button>
             </div>
-            <button  class="btn-modal-rc verified_btn"  data-status="2"><i class="fi fi-rr-check"></i>Approve Host</button>
+            <button  class="btn-modal-rc verified_btn"  data-status="1"><i class="fi fi-rr-check"></i>Approve Host</button>
         </div>
     @endif
 </form>
