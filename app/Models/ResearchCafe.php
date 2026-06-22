@@ -19,8 +19,7 @@ class ResearchCafe extends Authenticatable
         'current_level',
         'first_name',
         'last_name',
-        'phone',
-        'about_yourself',
+        'phone', 
         'study_field',
         'email',
         'membership_number',
@@ -54,16 +53,8 @@ class ResearchCafe extends Authenticatable
         'last_logged_at',
         'last_session_id',
         'profile_photo',
-        'designation',
-        'field_of_research',
-        'academic_profile_linkedin',
-        'academic_profile_orcid',
-        'academic_profile_google_schlar',
-        'like_to_host_workshop',
-        'like_to_host_course',
-        'host_submitted_at',
-        'member_type', // 1 for host ; 0 for normal
-        'host_notes'
+        'designation',  
+        'member_type', // 1 for host ; 0 for normal 
     ];
 
     public $timestamps = true;
@@ -86,6 +77,10 @@ class ResearchCafe extends Authenticatable
 
     public function targetCountry(){
         return $this->belongsTo('App\Country', 'target_phd_country');
+    }
+
+    public function hostMember(){
+        return $this->hasOne(HostManagement::class, 'user_id');
     }
 
 }

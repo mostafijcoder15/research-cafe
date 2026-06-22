@@ -6,34 +6,37 @@
         <table class="table mb-0">
             <thead>
                 <tr>
-                <th style="width: 25%;">Applicant</th>
-                <th>Role</th>
-                <th>Institution</th>
-                <th>Submitted</th>
-                <th>Status</th>
-                <th></th>
+                    <th style="width: 25%;">Applicant</th>
+                    <th>Role</th>
+                    <th>Institution</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
-                @if(count($registeredHostMember) > 0)
+                @if($registeredHostMember->count() > 0)
                     @foreach($registeredHostMember as $key=>$row)
+                        @php
+                            $user = $row->user; 
+                        @endphp
                         <tr>
                             <td>
                                 <div class="d-flex gap-3 name-section">
                                     @php
-                                        $hasPhoto = !empty($row->profile_photo);
+                                        $hasPhoto = !empty($user->profile_photo);
                                     @endphp
                                     @if($hasPhoto)
                                         <img
-                                            src="{{ tmp_aws_media($row->profile_photo) }}"
+                                            src="{{ tmp_aws_media($user->profile_photo) }}"
                                             class=""
                                             alt="Profile" width="40px" height="40px">
                                     @else
                                     <span class="avatar1">
                                         {{
                                             strtoupper(
-                                                substr($row->first_name ?? '', 0, 1) .
-                                                substr($row->last_name ?? '', 0, 1)
+                                                substr($user->first_name ?? '', 0, 1) .
+                                                substr($user->last_name ?? '', 0, 1)
                                             )
                                         }}
                                     </span>
@@ -41,19 +44,19 @@
                                     @endif
 
                                     <div class="d-flex flex-column">
-                                        <a href="{{ route('admin.cafe-member-profile', $row->id) }}">
+                                        <a href="{{ route('admin.cafe-member-profile', $user->id) }}">
                                             <span class="theme-bold"> 
-                                                {{$row->first_name }} {{$row->last_name }} 
+                                                {{$user->first_name }} {{$user->last_name }} 
                                             </span>
                                         </a>
                                         <div class="icon-text">
                                             <span class="item">
-                                                @if($row->membership_number)
-                                                    {{$row->membership_number}}
+                                                @if($row->host_code)
+                                                    {{$row->host_code}}
                                                 @endif
-                                                @if($row->membership_number && cn($row,'country.name',''))
+                                                @if($row->host_code && cn($user,'country.name',''))
                                                     <span class="mx-1">&bull;</span>
-                                                    {{ cn($row,'country.name','')}}
+                                                    {{ cn($user,'country.name','')}}
                                                 @endif
                                             </span>
                                         </div>
@@ -104,22 +107,22 @@
                                 {{-- @if(count($roles))
                                     <div class="mb-1">{{ implode(', ', $roles) }}</div>
                                 @endif --}}
-                                <div class="mb-1">{{ $row->designation }}</div>
+                                <div class="mb-1">{{ $user->designation }}</div>
 
-                                @if($row->current_level)
-                                    <span class="gen-badge role {{ $classMap[$row->current_level] }}">{{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}</span>
+                                @if($user->current_level)
+                                    <span class="gen-badge role {{ $classMap[$user->current_level] }}">{{ in_array($user->current_level, array_keys($levelMap)) ? $levelMap[$user->current_level] : '' }}</span>
                                 @endif
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                                    @if(cn($row,'instituteCountry'))
+                                    @if(cn($user,'instituteCountry'))
                                         <div class="avatar">
-                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
+                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($user,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($user,'instituteCountry.name','')}}" onerror="this.style.display='none';">
                                         </div>
                                     @endif
                                     <div class="d-flex flex-column">
-                                        @if($row->university)
-                                            <span class="uni-name">{{$row->university}}</span>
+                                        @if($user->university)
+                                            <span class="uni-name">{{$user->university}}</span>
                                         @endif
                                         @if($row->field_of_research)
                                             <span class="light-text d-block mt-1">{{$row->field_of_research}}</span>
@@ -133,19 +136,24 @@
                                 @endif
                             </td>
                             <td>
-                                @if($row->host_dashboard_access == 1)
+                                @if($row->status == 0)
                                     <span class="gen-badge orange">Pending</span>
-                                @elseif($row->host_dashboard_access == 2)
+                                @elseif($row->status == 1)
                                     <span class="gen-badge green">Approved</span>
-                                @elseif($row->host_dashboard_access == 3)
+                                @elseif($row->status == 2)
                                     <span class="gen-badge red">Rejected</span> 
                                 @endif
                             </td>
-                            <td>
+                            <td> 
+                                <button class="act-btn danger delete_host_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                 <button class="btn-rc-light-sm open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_management','id'=>$row->id])}}" data-title="HOST APPLICATION">Review →</button>
                             </td>
                         </tr>
                     @endforeach
+                @else
+                 <tr>
+                    <td colspan="6" class="text-danger text-center">No data found.</td>
+                 </tr>
                 @endif
                 {{-- <tr data-id="5" data-status="pending" data-search="dr. priya raghavan p.raghavan@nus.edu.sg national university of singapore">
                     <td>
@@ -419,6 +427,34 @@
         $('.page-link').on('click',function(ev) {
             ev.preventDefault();
             $('#hostMemberTable').load($(this).attr('href'));
+        });
+
+        $('.delete_host_member').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "This data will be permanently deleted!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_host_member']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
         });
     });
 
