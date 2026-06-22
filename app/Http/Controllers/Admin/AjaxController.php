@@ -41,6 +41,7 @@ use App\Models\EventMembership;
 use App\Models\EventTag;
 use App\Models\Community;
 use App\Models\CommunityAudience;
+use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
 use Session;
@@ -1563,23 +1564,111 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Deleted successfully.']
             );
-        }elseif($name=="host_dashboard_approved"){
+        }elseif($name=="host_dashboard_approved"){ 
 
-            //info($req->all());
+            $user = Auth::guard('admin')->user();
 
-            $host_user = ResearchCafe::find($req->id);
-            $host_user->host_approved_at = now();
-            $host_user->host_dashboard_access = $req->host_type; // 2 for approved, 3  for rejected
-            $host_user->host_notes = $req->host_notes; // 2 for approved, 3  for rejected
-            $host_user->save();
+            $host = HostManagement::find($req->id);
+            $host->status      = $req->host_type; // 1 for approved ; 2 for reject
+            $host->host_notes  = $req->host_notes;
+            $host->approved_at = now();
+            $host->approved_by = $user->id;
+            $host->save();
 
-            // Send approval email to the host user
-            // Mail::send('emails.host_approval', ['user' => $host_user], function ($message) use ($host_user) {
-            //     $message->to($host_user->email)
-            //         ->subject('Your Host Application has been Approved');
-            // });
+            $hostUser = ResearchCafe::find($host->user_id);
 
-            return response(['msg'=>'Host member approved successfully.']);
+            if($req->host_type == 1){
+
+                $status = 2; // approved
+                ResearchCafe::where('id', $host->user_id)->update([
+                    'host_dashboard_access' => $status,
+                    'host_approved_at'      => now(),
+                ]); 
+                 
+                $data['name'] = $hostUser->first_name.' '.$hostUser->last_name;
+                $data['receive_email'] = $hostUser->email;
+                $data['university'] = $hostUser->university;
+                $user_mail = $hostUser->email;
+                $from = 'notification@researchadmission.com';
+
+                Mail::send('email.host_approved_email',$data, function ($message) use ($user_mail,$from) {
+                    $message->from($from);
+                    $message->to($user_mail)->subject('You\'ve been approved as a Research Café consultant');
+                });
+
+            }else{
+
+                $status = 0; // rejected
+                ResearchCafe::where('id', $host->user_id)->update([
+                    'host_dashboard_access' => $status, 
+                ]);
+
+                $data['name'] = $hostUser->first_name.' '.$hostUser->last_name;
+                $data['receive_email'] = $hostUser->email;
+                $data['university'] = $hostUser->university;
+                $user_mail = $hostUser->email;
+                $from = 'notification@researchadmission.com';
+
+                Mail::send('email.host_rejected_email',$data, function ($message) use ($user_mail,$from) {
+                    $message->from($from);
+                    $message->to($user_mail)->subject('Update on your Research Café consultant application');
+                });
+            }   
+             
+
+            return response([
+                'msg' => $req->host_type == 1
+                    ? 'Host application approved successfully.'
+                    : 'Host application rejected successfully.'
+            ]);
+        }elseif($name=="host_profile_update"){
+            $validator = \Validator::make($req->all(), [
+                'field_of_research' => 'required|string',
+                'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
+                'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop', 
+                'about_yourself' => 'required|string',
+            ],[
+                'field_of_research.required'=>'Field of research field is required.', 
+                'like_to_host_workshop.required_without' => 'Please select either workshop or course.',
+                'like_to_host_course.required_without'   => 'Please select either workshop or course.', 
+                'about_yourself.required'=>'Bio field is required.',
+            ]);
+
+            if($validator->fails()){
+                $errors=$validator->errors()->all();
+                return response(['msg'=>$errors[0]], 422);
+             }
+
+            $user = Auth::guard('researchcafe')->user(); 
+
+            $hostUser = HostManagement::find($req->id); 
+            $hostUser->field_of_research = $req->field_of_research; 
+            $hostUser->about_yourself = $req->about_yourself; 
+            $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
+            $hostUser->like_to_host_course = $req->like_to_host_course;
+            $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
+            $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
+            $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;  
+            $hostUser->host_notes = $req->host_notes; 
+            $hostUser->save();  
+              
+            return response([
+                'msg' => 'Host application updated successfully.', 
+            ]);
+        }elseif($name=="delete_host_member"){
+
+            $host = HostManagement::find($req->delete_id);
+
+            ResearchCafe::where('id', $host->user_id)->update([
+                'host_dashboard_access' => 0,  
+                'member_type'           => 0, 
+            ]);
+
+            $host->delete();
+
+            return response(
+                ['msg'=>'Host member permanently deleted successfully.']
+            );
         }
     }
 }

@@ -147,10 +147,23 @@
                             </a>
                         </li> --}}
 
-                        <li class="list-inline-item mb-0">
+                        {{-- <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/host-verification') }}" class="{{ request()->is(['admin/host-verification']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Host
+                            </a>
+                        </li> --}}
+
+                        <li class="list-inline-item mb-0 position-relative">
+                            <a href="{{ url('admin/host-verification') }}"
+                            class="{{ request()->is('admin/host-verification') ? 'current' : '' }}">
+                                <i class="fi fi-rr-member-list"></i>
+                                Host 
+                                @if($hostCount > 0)
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        {{ $hostCount }}
+                                    </span>
+                                @endif
                             </a>
                         </li>
 

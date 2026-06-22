@@ -16,6 +16,7 @@ use App\Models\EventSpeaker;
 use App\Models\EventMembership;
 use App\Models\EventTag;
 use App\Models\SeatReservation;
+use App\Models\HostManagement;
 use App\Country;
 use Auth;
 use DB;
@@ -582,14 +583,41 @@ class ResearchCafeController extends Controller
 
     public function researchHostDashboard(){
 
-        if(Auth::guard('researchcafe')->user()->host_dashboard_access != 2){
+        $user = Auth::guard('researchcafe')->user();
+
+        if($user->host_dashboard_access != 2){
             return redirect()->route('cafe-dashboard');
+        } 
+
+        $hostUser = HostManagement::with('user')->where('user_id', $user->id)->first();
+
+        $hostUserId = $hostUser->id;
+
+        if (!$hostUserId) {
+
+            $data = [
+                'hostUser' => null,
+                'greeting' => 'Good Day',
+
+                'totalSession' => 0,
+                'allCount' => 0,
+                'eventCount' => 0,
+                'workshopCount' => 0,
+                'courseCount' => 0,
+                'approvalAwaitingCount' => 0,
+                'archiveCount' => 0,
+                'draftCount' => 0,
+
+                'totalUpcoming' => 0,
+                'totalUpcomingCurrentMonth' => 0,
+                'nextUpcomingDate' => null,
+            ];
+
+            return view('research_cafe.cafe_host.host_dashboard', $data);
         }
 
-        $hostUser = Auth::guard('researchcafe')->user();
-
         $counts = Event::query()
-            ->where('host_member_id', $hostUser->id)
+            ->where('host_member_id', $hostUserId)
             ->where('status', 1)
             ->selectRaw("
                 SUM(CASE
@@ -648,7 +676,7 @@ class ResearchCafeController extends Controller
             ")
             ->first();
 
-        $baseQuery = Event::where('host_member_id', $hostUser->id)
+        $baseQuery = Event::where('host_member_id', $hostUserId)
             ->where('action_type', 'publish')
             ->where('status', 1);
 
@@ -684,17 +712,21 @@ class ResearchCafeController extends Controller
             $greeting = 'Good Night';
         }
 
-        $data = [
-            'hostUser'      => $hostUser,
-            'greeting'      => $greeting,
-            'totalSession'  => $totalSession,
-            'allCount'      => $counts->allCount,
-            'eventCount'    => $counts->eventCount,
-            'workshopCount' => $counts->workshopCount,
-            'courseCount'   => $counts->courseCount,
-            'approvalAwaitingCount'   => $counts->approvalAwaitingCount,
-            'archiveCount'  => $counts->archiveCount,
-            'draftCount'    => $counts->draftCount,
+        $data = [ 
+
+            'hostUser' => $hostUser,
+            'greeting' => $greeting,
+
+            'totalSession' => $totalSession,
+
+            'allCount' => $counts->allCount ?? 0,
+            'eventCount' => $counts->eventCount ?? 0,
+            'workshopCount' => $counts->workshopCount ?? 0,
+            'courseCount' => $counts->courseCount ?? 0,
+            'approvalAwaitingCount' => $counts->approvalAwaitingCount ?? 0,
+            'archiveCount' => $counts->archiveCount ?? 0,
+            'draftCount' => $counts->draftCount ?? 0,
+
             'totalUpcoming' => $totalUpcoming,
             'totalUpcomingCurrentMonth' => $totalUpcomingCurrentMonth,
             'nextUpcomingDate' => $nextUpcomingDate,

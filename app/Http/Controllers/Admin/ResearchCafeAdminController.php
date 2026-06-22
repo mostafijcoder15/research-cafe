@@ -20,6 +20,7 @@ use App\Models\EventMembership;
 use App\Models\Company;
 use App\Models\Community;
 use App\Models\CommunityAudience;
+use App\Models\HostManagement;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -122,7 +123,8 @@ class ResearchCafeAdminController extends Controller
 
     public function researchMemberProfileAdmin($id){
         $data['adminUser'] = Auth::guard('admin')->user();
-        $data['registeredMember'] = ResearchCafe::find($id);
+        $data['registeredMember'] = ResearchCafe::with('hostMember')->find($id);
+        
         return view('research_cafe.cafe_admin.member_profile', $data);
     }
 
@@ -1190,24 +1192,20 @@ class ResearchCafeAdminController extends Controller
 
     public function researchHostVerification(){ 
 
-        $baseQuery = ResearchCafe::where('status', 1)
-            ->where('member_type', 1)
-            ->where('host_dashboard_access', '!=', 0);
+        $baseQuery = HostManagement::query(); 
 
-        $totalCount = (clone $baseQuery)
-                ->whereIn('host_dashboard_access', [1,2])
-                ->count();
+        $totalCount = (clone $baseQuery)->count(); 
 
         $pendingCount = (clone $baseQuery)
-            ->where('host_dashboard_access', 1)
+            ->where('status', 0) // pending
             ->count();
 
         $approvedCount = (clone $baseQuery)
-            ->where('host_dashboard_access', 2)
+            ->where('status', 1) // approved
             ->count();
 
         $rejectedCount = (clone $baseQuery)
-            ->where('host_dashboard_access', 3)
+            ->where('status', 2) // rejected
             ->count();
 
         $data = [
