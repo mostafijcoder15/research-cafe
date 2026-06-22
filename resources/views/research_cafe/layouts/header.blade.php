@@ -983,6 +983,7 @@
     </div><!--end container-->
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
+                                               
         @if(in_array($cafeProfile->current_level, [3,4,5,6]))
             @if($cafeProfile->host_dashboard_access === 0)
                 <div class="host-banner" id="hostBanner">
