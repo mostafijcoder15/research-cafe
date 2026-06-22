@@ -353,8 +353,8 @@
 	font-size: 15px;
 	font-weight: 800;
 	flex-shrink: 0;
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+    color: #fff;
 }
 .spk-row .spk-ava img {
 	border-radius: 6px;
@@ -368,6 +368,7 @@
 .spk-row .spk-role {
 	font-size: 12px;
 	color: var(--text-muted);
+    line-height: 1;
 }
 .spk-row .spk-bio {
 	font-size: 13px;
@@ -581,6 +582,17 @@
 }
 
 /* Host card */
+.workshop-page .session-user{
+    background: var(--success-soft);
+    border: 1px solid var(--border);
+}
+.course-page .session-user{
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+}
+.session-user .spk-row{
+    border-right: 1px solid #e0dcf2;
+}
 .host-sec-title{
     font-size: 12px;
     font-weight: 800;
@@ -591,17 +603,67 @@
     padding: 8px 16px;
     border-radius: 8px;
 }
+.session-user .host-sec-title{
+    margin: -26px -28px 14px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
 .event-page .host-sec-title{
     background: var(--primary-soft);
     color: var(--primary);
 }
 .workshop-page .host-sec-title{
-    background: var(--success-soft);
-    color: var(--success);
+    color: #fff;
+    background: linear-gradient(135deg, #40a670 0%, #d6e6de 40%, #cce9da 100%);
+    position: relative;
+    overflow: hidden;
+}
+.workshop-page .host-sec-title::before {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 28px solid rgb(116 201 155 / 21%);
+    right: -10px;
+    top: -20px;
+}
+.workshop-page .host-sec-title::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 16px solid rgb(129 212 168 / 20%);
+    right: 68px;
+    top: 10px;
 }
 .course-page .host-sec-title{
-    background: var(--accent-soft);
-    color: var(--accent-c);
+    background: var(--accent-c);
+    color: #fff;
+    background: linear-gradient(135deg, #c54315cc 0%, #edaa9269 40%, #bc857299 100%);
+    position: relative;
+    overflow: hidden;
+}
+.course-page .host-sec-title::before {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 28px solid rgb(255 210 210 / 24%);
+    right: -10px;
+    top: -20px;
+}
+.course-page .host-sec-title::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 16px solid rgb(255 236 236 / 14%);
+    right: 68px;
+    top: 10px;
 }
 .host-row {
 	display: flex;
@@ -1242,69 +1304,70 @@ course-page
                         @endif
                         @if($eventDetails->host_member_id || $eventDetails->host_company_id)
                             @if($eventDetails->create_type=="workshop" || $eventDetails->create_type=="course")
-                                <div class="rc-card pb mb-3">
+                                <div class="rc-card pb mb-3 session-user">
                                     <div class="host-sec-title">
                                         @if($eventDetails->create_type=="workshop")
-                                            Session Tutor
+                                            Tutor's Profile
                                         @elseif($eventDetails->create_type=="course")
-                                            Session Instructor
+                                            Instructor's Profile
                                         @endif
                                     </div>
-                                    @php
-                                        $member = $eventDetails->hostMember;
-                                        $company = $eventDetails->hostCompany;
-
-                                        $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
-                                        $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
-                                    @endphp
-                                    <div class="spk-row">
-                                        <div class="spk-ava">
-                                            @if($eventDetails->host_member_id && $member)
-                                                @php
-                                                    $host_photo = optional($eventDetails->hostMember)->profile_photo;
-                                                @endphp
-                                                @if($eventDetails->host_type === 'member')
-                                                    @if($host_photo)
-                                                        <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
-                                                    @else
-                                                        {{ $firstInitial }}{{ $lastInitial }}
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            @php
+                                                $member = $eventDetails->hostMember;
+                                                $company = $eventDetails->hostCompany;
+        
+                                                $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
+                                                $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
+                                            @endphp
+                                            <div class="spk-row">
+                                                <div class="spk-ava">
+                                                    @if($eventDetails->host_member_id && $member)
+                                                        @php
+                                                            $host_photo = optional($eventDetails->hostMember)->profile_photo;
+                                                        @endphp
+                                                        @if($eventDetails->host_type === 'member')
+                                                            @if($host_photo)
+                                                                <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                            @else
+                                                                {{ $firstInitial }}{{ $lastInitial }}
+                                                            @endif
+                                                        @endif
+                                                    @elseif($eventDetails->host_company_id && $company && $company->logo)
+                                                        <img src="{{ tmp_aws_media($company->logo) }}" alt="Host Avatar" class="img-fluid">
                                                     @endif
-                                                @endif
-                                            @elseif($eventDetails->host_company_id && $company && $company->logo)
-                                                <img src="{{ tmp_aws_media($company->logo) }}" alt="Host Avatar" class="img-fluid">
-                                            @endif
-                                        </div>
-                                        <div>
-                                            <div class="spk-name">
-                                                @if($eventDetails->host_member_id && $member)
-                                                    {{ $member->first_name }}
-                                                    {{ $member->last_name }}
-                                                @elseif($eventDetails->host_company_id && $company)
-                                                    {{ $company->name }}
-                                                @endif
-                                            </div>
-
-                                            @if($eventDetails->host_member_id && $member)
-                                                <div class="spk-role">{{ $member->designation ?? '' }}</div>
-                                                <div class="spk-role">{{ $member->university ?? '' }}</div>
-                                                <div class="spk-role">{{ $member->country->name ?? '' }}</div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="info-row d-block">
-                                        <div class="info-key">Academic Profile</div>
-                                        <div class="info-val">
-                                            <div class="d-flex social">
-                                                <a href="javascript:void()" class="act-link">LinkedIn ↗</a>
-                                                <a href="javascript:void()" class="act-link">Google Scholar ↗</a>
-                                                <a href="javascript:void()" class="act-link">ORCID ↗</a>
+                                                </div>
+                                                <div>
+                                                    <div class="spk-name">
+                                                        @if($eventDetails->host_member_id && $member)
+                                                            {{ $member->first_name }}
+                                                            {{ $member->last_name }}
+                                                        @elseif($eventDetails->host_company_id && $company)
+                                                            {{ $company->name }}
+                                                        @endif
+                                                    </div>
+        
+                                                    @if($eventDetails->host_member_id && $member)
+                                                        <div class="spk-role">{{ $member->designation ?? '' }}</div>
+                                                        <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
+                                                        <span class="spk-role">{{ $member->country->name ?? '' }}</span>
+                                                    @endif
+                                                    <div class="d-flex social">
+                                                        <a href="javascript:void()" class="act-link">LinkedIn ↗</a>
+                                                        <a href="javascript:void()" class="act-link">Google Scholar ↗</a>
+                                                        <a href="javascript:void()" class="act-link">ORCID ↗</a>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="info-row d-block">
-                                        <div class="info-key">Bio / Areas of Expertise</div>
-                                        <div class="info-val">
-                                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis consequuntur est atque a deleniti doloremque.
+                                        <div class="col-md-7">
+                                            <div class="info-row d-block">
+                                                <div class="info-key">Bio / Areas of Expertise</div>
+                                                <div class="info-val">
+                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis consequuntur est atque a deleniti doloremque.
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

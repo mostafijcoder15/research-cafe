@@ -1030,19 +1030,17 @@
     @endif
 </header><!--end header-->
 <!-- Navbar End -->
-<script>
-    let lastScrollTop = 0;
 
+<script>
     $(window).on('scroll', function () {
         let scrollTop = $(this).scrollTop();
 
-        if (scrollTop > lastScrollTop && scrollTop > 100) {
-            $('#hostBanner').addClass('hide');
-        } else {
+        if (scrollTop <= 0) {
+            // Top of page
             $('#hostBanner').removeClass('hide');
+        } else if (scrollTop > 100) {
+            // Hide once user scrolls down
+            $('#hostBanner').addClass('hide');
         }
-
-        lastScrollTop = scrollTop;
     });
 </script>
-
