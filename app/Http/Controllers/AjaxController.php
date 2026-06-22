@@ -1152,8 +1152,21 @@ class AjaxController extends Controller
 
             $user = Auth::guard('researchcafe')->user(); 
 
+            $lastHost = HostManagement::latest('id')->first();
+
+            if ($lastHost && $lastHost->host_code) {
+                // Extract the numeric part (assuming format is always RCH-XXX)
+                $number = (int) str_replace('RCH-', '', $lastHost->host_code);
+                // Increment and pad with leading zeros (e.g., 002)
+                $nextCode = 'RCH-' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+            } else {
+                // Default if no records exist yet
+                $nextCode = 'RCH-001';
+            }
+
             $hostUser = new HostManagement;
             $hostUser->user_id = $user->id;
+            $hostUser->host_code = $nextCode;
             $hostUser->field_of_research = $req->field_of_research;
             $hostUser->about_yourself = $req->about_yourself;
             $hostUser->like_to_host_workshop = $req->like_to_host_workshop;

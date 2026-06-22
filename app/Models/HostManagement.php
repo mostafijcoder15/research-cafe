@@ -10,6 +10,7 @@ class HostManagement extends Model
 
     protected $fillable = [
         'user_id',
+        'host_code',
         'field_of_research',
         'about_yourself',
         'host_notes',

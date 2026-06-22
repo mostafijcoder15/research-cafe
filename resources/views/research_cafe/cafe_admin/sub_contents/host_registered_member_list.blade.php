@@ -51,10 +51,10 @@
                                         </a>
                                         <div class="icon-text">
                                             <span class="item">
-                                                @if($user->membership_number)
-                                                    {{$user->membership_number}}
+                                                @if($row->host_code)
+                                                    {{$row->host_code}}
                                                 @endif
-                                                @if($user->membership_number && cn($user,'country.name',''))
+                                                @if($row->host_code && cn($user,'country.name',''))
                                                     <span class="mx-1">&bull;</span>
                                                     {{ cn($user,'country.name','')}}
                                                 @endif

@@ -96,9 +96,9 @@
                             @if($hostUser->current_level)
                                 {{ in_array($hostUser->current_level, array_keys($levelMap)) ? $levelMap[$hostUser->current_level] : '' }}
                             @endif
-                            @if($hostUser->current_level && $hostUser->membership_number)
+                            @if($hostUser->current_level && $host_user->host_code)
                                 &bull;
-                                {{$hostUser->membership_number}}
+                                {{$host_user->host_code}}
                             @endif
                         </span>
                     </div>
