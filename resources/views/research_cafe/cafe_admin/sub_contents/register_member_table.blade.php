@@ -137,7 +137,7 @@
 
                                         $hostDashboardAccess = $dashboardAccess[$row->host_dashboard_access] ?? null; 
                                     @endphp --}}
-                                    @if($row->host_dashboard_access == 1)
+                                    @if($row->host_dashboard_access == 2)
                                         <div class="gen-badge green">
                                            Host
                                         </div>
