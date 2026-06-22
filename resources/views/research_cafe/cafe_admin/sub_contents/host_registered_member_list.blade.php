@@ -144,7 +144,8 @@
                                     <span class="gen-badge red">Rejected</span> 
                                 @endif
                             </td>
-                            <td>
+                            <td> 
+                                <button class="act-btn danger delete_host_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                 <button class="btn-rc-light-sm open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_management','id'=>$row->id])}}" data-title="HOST APPLICATION">Review →</button>
                             </td>
                         </tr>
@@ -426,6 +427,34 @@
         $('.page-link').on('click',function(ev) {
             ev.preventDefault();
             $('#hostMemberTable').load($(this).attr('href'));
+        });
+
+        $('.delete_host_member').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "This data will be permanently deleted!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_host_member']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
         });
     });
 

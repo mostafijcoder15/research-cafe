@@ -1688,33 +1688,33 @@ $(function(){
         });
     });
 
-     $('.delete_host_member').on('click', function(){
-            var id = $(this).attr("data-id");
-            var form_data={
-                _token: "{{ csrf_token() }}",
-                delete_id: id,
+    $('.delete_host_member').on('click', function(){
+        var id = $(this).attr("data-id");
+        var form_data={
+            _token: "{{ csrf_token() }}",
+            delete_id: id,
+        }
+        swal({
+            title: "Are you sure?",
+            text: "This data will be permanently deleted!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes, delete!",
+            cancelButtonText: "No, cancel!",
+        }, function(isConfirm){
+            if(isConfirm){
+                $.post("{{ route('admin.ajax-post', ['name'=>'delete_host_member']) }}",form_data
+                ).done(function(res){
+                    pop_up_msg(res.msg);
+                    window.location.reload();
+                }).fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
             }
-            swal({
-                title: "Are you sure?",
-                text: "This data will be permanently deleted!",
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonClass: "btn-danger",
-                cancelButtonClass: "btn-info",
-                confirmButtonText: "Yes, delete!",
-                cancelButtonText: "No, cancel!",
-            }, function(isConfirm){
-                if(isConfirm){
-                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_host_member']) }}",form_data
-                    ).done(function(res){
-                        pop_up_msg(res.msg);
-                        window.location.reload();
-                    }).fail(function(err){
-                        pop_up_msg(err_msg(err), 'error');
-                    });
-                }
-            });
         });
+    });
 
 });
 </script>

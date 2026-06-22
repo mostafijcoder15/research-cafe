@@ -207,7 +207,7 @@
             event.preventDefault();
             var self = $(this);
             ajax_form(self, function(res){
-                pop_up_msg(res.msg);
+                //pop_up_msg(res.msg);
                window.location.reload();
             });
          });

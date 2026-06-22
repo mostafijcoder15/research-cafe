@@ -1575,28 +1575,46 @@ class AjaxController extends Controller
             $host->approved_by = $user->id;
             $host->save();
 
+            $hostUser = ResearchCafe::find($host->user_id);
+
             if($req->host_type == 1){
 
                 $status = 2; // approved
                 ResearchCafe::where('id', $host->user_id)->update([
                     'host_dashboard_access' => $status,
                     'host_approved_at'      => now(),
-                ]);
+                ]); 
+                 
+                $data['name'] = $hostUser->first_name.' '.$hostUser->last_name;
+                $data['receive_email'] = $hostUser->email;
+                $data['university'] = $hostUser->university;
+                $user_mail = $hostUser->email;
+                $from = 'notification@researchadmission.com';
+
+                Mail::send('email.host_approved_email',$data, function ($message) use ($user_mail,$from) {
+                    $message->from($from);
+                    $message->to($user_mail)->subject('You\'ve been approved as a Research Café consultant');
+                });
 
             }else{
-                
-                $status = 3; // rejected
-                 ResearchCafe::where('id', $host->user_id)->update([
+
+                $status = 0; // rejected
+                ResearchCafe::where('id', $host->user_id)->update([
                     'host_dashboard_access' => $status, 
                 ]);
-            }  
-            
 
-            // Send approval email to the host user
-            // Mail::send('emails.host_approval', ['user' => $host_user], function ($message) use ($host_user) {
-            //     $message->to($host_user->email)
-            //         ->subject('Your Host Application has been Approved');
-            // });
+                $data['name'] = $hostUser->first_name.' '.$hostUser->last_name;
+                $data['receive_email'] = $hostUser->email;
+                $data['university'] = $hostUser->university;
+                $user_mail = $hostUser->email;
+                $from = 'notification@researchadmission.com';
+
+                Mail::send('email.host_rejected_email',$data, function ($message) use ($user_mail,$from) {
+                    $message->from($from);
+                    $message->to($user_mail)->subject('Update on your Research Café consultant application');
+                });
+            }   
+             
 
             return response([
                 'msg' => $req->host_type == 1
@@ -1625,11 +1643,13 @@ class AjaxController extends Controller
 
             $hostUser = HostManagement::find($req->id); 
             $hostUser->field_of_research = $req->field_of_research; 
+            $hostUser->about_yourself = $req->about_yourself; 
             $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
             $hostUser->like_to_host_course = $req->like_to_host_course;
             $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
             $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
             $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;  
+            $hostUser->host_notes = $req->host_notes; 
             $hostUser->save();  
               
             return response([
