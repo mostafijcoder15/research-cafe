@@ -1576,15 +1576,20 @@ class AjaxController extends Controller
             $host->save();
 
             if($req->host_type == 1){
-                $status = 2; // approved
-            }else{
-                $status = 3; // rejected
-            } 
 
-            ResearchCafe::where('id', $host->user_id)->update([
-                'host_dashboard_access' => $status,
-                'host_approved_at'      => now(),
-            ]);
+                $status = 2; // approved
+                ResearchCafe::where('id', $host->user_id)->update([
+                    'host_dashboard_access' => $status,
+                    'host_approved_at'      => now(),
+                ]);
+
+            }else{
+                
+                $status = 3; // rejected
+                 ResearchCafe::where('id', $host->user_id)->update([
+                    'host_dashboard_access' => $status, 
+                ]);
+            }  
             
 
             // Send approval email to the host user

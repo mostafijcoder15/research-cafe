@@ -128,8 +128,8 @@
                                     @if($host_user->academic_profile_linkedin)
                                         <a href="{{ $host_user->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
                                     @endif
-                                    @if($host_user->academic_profile_google_schlar)
-                                        <a href="{{ $host_user->academic_profile_google_schlar }}" class="act-link">Google Scholar ↗</a>
+                                    @if($host_user->academic_profile_google_scholar)
+                                        <a href="{{ $host_user->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
                                     @endif
                                     @if($host_user->academic_profile_orcid)
                                         <a href="{{ $host_user->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
