@@ -1489,7 +1489,7 @@
                                             <div class="info-row d-inline-block">
                                                 <span class="info-key d-block mb-2">Admin Notes (internal only)</span>
                                                 <span class="info-val">
-                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, nulla sit veritatis nam consectetur aspernatur?
+                                                    {{  $hostUser->host_notes }}
                                                 </span>
                                             </div>
                                             <div class="info-row">
