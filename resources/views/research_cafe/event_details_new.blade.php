@@ -880,17 +880,25 @@ course-page
                             <span class="gen-badge audience-badge ms-2">
                                 @if($eventDetails->audience_country == 1000)
                                     <i class="fi fi-rr-globe"></i>
-                                    <span>Global</span>
+                                    <span>Open To All</span>
                                 @else
                                     <i class="fi fi-rr-marker"></i>
                                     <span>{{ optional($eventDetails->audienceCountry)->name }}</span>
                                 @endif
-                                {{-- <span>{{ $eventDetails->audience_country == 1000 ? 'Global' : optional($eventDetails->audienceCountry)->name }}</span> --}}
-                                <span>Event</span>
+                                @php
+                                    $session_type = [
+                                        'event' => 'Event',
+                                        'workshop' => 'Work',
+                                        'course' => 'Course',
+                                    ];
+
+                                    $sessionType = $cresession_typeate_type[$eventDetails->create_type] ?? 'Event';
+                                @endphp
+                                <span>{{ $sessionType }}</span>
                             </span>
                         @endif
                         <div class="sec-eyebrow">
-                            {{$contentType}} Details
+                            {{$contentType}} Details 
                             <span class="gen-badge green">
                                 <span class="pulse-dot"></span>
                                 Registration Open
@@ -1505,67 +1513,12 @@ course-page
                                 @endif
                             </div>
                             <!-- Host -->
-                            <div class="rc-card pb mb-3">
-                                @if($eventDetails->host_member_id || $eventDetails->host_company_id)
-                                @if($eventDetails->create_type=="event")
-                                    <div class="host-sec-title">
-                                        @if($eventDetails->create_type=="event")
-                                            Session Host
-                                        @elseif($eventDetails->create_type=="workshop")
-                                            Session Tutor
-                                        @elseif($eventDetails->create_type=="course")
-                                            Session Instructor
-                                        @endif
-                                    </div>
-                                    @php
-                                        $member = $eventDetails->hostMember;
-                                        $company = $eventDetails->hostCompany;
-
-                                        $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
-                                        $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
-                                    @endphp
-                                    <div class="host-row">
-                                        <div class="host-ava mt-1">
-                                            @if($eventDetails->host_member_id && $member)
-                                                @php
-                                                    $host_photo = optional($eventDetails->hostMember)->profile_photo;
-                                                @endphp
-                                                @if($eventDetails->host_type === 'member')
-                                                    @if($host_photo)
-                                                        <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
-                                                    @else
-                                                        {{ $firstInitial }}{{ $lastInitial }}
-                                                    @endif
-                                                @endif
-                                            @elseif($eventDetails->host_company_id && $company && $company->logo)
-                                                <img src="{{ tmp_aws_media($company->logo) }}" alt="Host Avatar" class="img-fluid">
-                                            @endif
-                                        </div>
-                                        <div>
-                                            <div class="host-name">
-                                                @if($eventDetails->host_member_id && $member)
-                                                    {{ $member->first_name }}
-                                                    {{ $member->last_name }}
-                                                @elseif($eventDetails->host_company_id && $company)
-                                                    {{ $company->name }}
-                                                @endif
-                                            </div>
-                                            @if($eventDetails->host_member_id && $member)
-                                                <div class="host-role">{{ $member->designation ?? '' }}</div>
-                                                <div class="host-role">{{ $member->university ?? '' }}</div>
-                                                <div class="host-role">{{ $member->country->name ?? '' }}</div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                @endif
-                                @endif
-                                @php
-                                    $isCompletion = $eventDetails->certificate_completion;
-                                    $isParticipation = $eventDetails->certificate_participation;
-                                @endphp
-
-                                @if(!is_null($isCompletion) || !is_null($isParticipation))
-
+                            @php
+                                $isCompletion = $eventDetails->certificate_completion;
+                                $isParticipation = $eventDetails->certificate_participation;
+                            @endphp
+                            @if($isCompletion || $isParticipation)
+                                <div class="rc-card pb mb-3">    
                                     @if(!is_null($isCompletion) && $isCompletion == 1)
                                         <div class="host-row">
                                             <div class="host-ava">
@@ -1591,30 +1544,9 @@ course-page
                                                 </div>
                                             </div>
                                         </div>
-                                    @endif
-                                    {{-- <div class="row g-2">
-                                        @if(!is_null($isCompletion) && $isCompletion == 1)
-                                            <div class="col-6">
-                                                <div class="cert-box">
-                                                    <i class="fi fi-rr-diploma"></i>
-                                                    <span class="cert-box-lbl d-block">Completion</span>
-                                                    <div class="host-role">✓ Available</div>
-                                                </div>
-                                            </div>
-                                        @endif
-
-                                        @if(!is_null($isParticipation) && $isParticipation == 1)
-                                            <div class="col-6">
-                                                <div class="cert-box">
-                                                    <i class="fi fi-rr-document"></i>
-                                                    <span class="cert-box-lbl">Participation</span>
-                                                    <span class="cert-box-val text-success">✓ Available</span>
-                                                </div>
-                                            </div>
-                                        @endif
-                                    </div> --}}
-                                @endif
-                            </div>
+                                    @endif  
+                                </div>
+                            @endif
 
                             <!-- Tags -->
                             @if($eventDetails->tags && $eventDetails->tags != '')
