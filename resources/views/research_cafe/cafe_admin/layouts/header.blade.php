@@ -160,7 +160,7 @@
                                 <i class="fi fi-rr-member-list"></i>
                                 Host 
                                 @if($hostCount > 0)
-                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    <span class="counter">
                                         {{ $hostCount }}
                                     </span>
                                 @endif
@@ -177,6 +177,7 @@
                             <a href="{{ url('admin/registered-member-list') }}" class="{{ request()->is(['admin/registered-member-list']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Members
+                                <span class="counter">7</span>
                             </a>
                         </li>
                         <li class="list-inline-item mb-0">

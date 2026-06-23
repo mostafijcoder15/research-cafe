@@ -92,6 +92,21 @@
             border-right: 1px solid #bab9bd;
             margin-right: -4px;
         }
+        .tagline .list-inline-item a .counter{
+            padding: 0 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            background: #eaeaf9;
+        }
+        .tagline .list-inline-item a.current .counter{
+            background: #ddd2db;
+            color: #e56e26;
+        }
+        .tagline .list-inline-item a:hover .counter{
+            background: #ddd2db;
+        }
         .tagline .dropdown .dropdown-menu {
             opacity: 0;
             visibility: hidden;
