@@ -92,7 +92,7 @@ class SubContentController extends Controller
             
             $user = Auth::guard('researchcafe')->user();
 
-            $hostUserId = HostManagement::where('user_id', $user->id)->value('id');
+            $hostUserId = HostManagement::where('user_id', $user->id)->value('user_id'); 
 
             $hostEvents = collect();
 
@@ -165,6 +165,8 @@ class SubContentController extends Controller
             ->get();
 
             $data['hostEvents'] = $hostEvents;
+
+           // dd($data['hostEvents']);
 
         }elseif($name=="course_content_review_publish_section"){
 

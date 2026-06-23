@@ -591,7 +591,7 @@ class ResearchCafeController extends Controller
 
         $hostUser = HostManagement::with('user')->where('user_id', $user->id)->first();
 
-        $hostUserId = $hostUser->id;
+        $hostUserId = $hostUser->user_id;
 
         if (!$hostUserId) {
 
