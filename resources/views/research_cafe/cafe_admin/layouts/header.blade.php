@@ -177,7 +177,9 @@
                             <a href="{{ url('admin/registered-member-list') }}" class="{{ request()->is(['admin/registered-member-list']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Members
-                                <span class="counter">7</span>
+                                @if($memberCount > 0)
+                                    <span class="counter"> {{ $memberCount }}</span>
+                                @endif
                             </a>
                         </li>
                         <li class="list-inline-item mb-0">
