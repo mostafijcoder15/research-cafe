@@ -355,10 +355,10 @@
 	flex-shrink: 0;
     background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
     color: #fff;
+    margin-top: 4px;
 }
 .spk-row .spk-ava img {
 	border-radius: 6px;
-    margin-top: 4px;
 }
 .spk-row .spk-name {
 	font-size: 14px;
