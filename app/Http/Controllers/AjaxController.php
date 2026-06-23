@@ -778,21 +778,13 @@ class AjaxController extends Controller
                             : null;  
 
                 $time_zone = $req->time_zone_ip;
-            }  
-            
+            }   
 
-            // if($req->action_type == 'pending'){
-            //     $published_at = Carbon::now();
-            // }
-
-
-            $editEvent = Event::findOrFail($req->id);
-
+            $editEvent = Event::findOrFail($req->id);  
 
             $editEvent->update([
                 'action_type'  => $req->action_type,
-                'event_by'     => $req->event_by ?? 'Research Café',
-                //'published_at' => $published_at ?? null,
+                'event_by'     => $req->event_by ?? 'Research Café', 
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
@@ -810,18 +802,18 @@ class AjaxController extends Controller
                 'level' => $req->level,
                 'capacity' => $req->capacity,
                 'max_reservation' => $req->max_reservation,
-                'admission_type' => $req->admission_type,
+                'admission_type'  => $req->admission_type,
                 'admission_currency' => $req->admission_currency,
-                'admission_amount' => $req->admission_amount,
-                'certificate_completion' => $req->certificate_completion,
+                'admission_amount'   => $req->admission_amount,
+                'certificate_completion'    => $req->certificate_completion,
                 'certificate_participation' => $req->certificate_participation,
-                'host_type'       => 'member',
-                'host_member_id'  => $user->id, 
-                'event_category' => $req->event_category,
-                'featured_status' => 0,
+                'host_type'        => 'member',
+                'host_member_id'   => $user->id, 
+                'event_category'   => $req->event_category,
+                'featured_status'  => 0,
                 'audience_country' => $req->audience_country,
-                'updated_by'=> $user->id,
-                'host_status'=> 1,
+                'updated_by'   => $user->id,
+               // 'host_status'=> 1,
 
             ]);
 
@@ -1075,10 +1067,15 @@ class AjaxController extends Controller
                 return response(['msg' => 'Please review and publish it.']);
             }
 
-            if (in_array($req->action_type, ['draft', 'pending'])) {
-                $message = $req->action_type === 'draft'
-                    ? 'Saved as draft successfully.'
-                    : 'Updated successfully.';
+            if (in_array($req->action_type, ['draft', 'pending', 'publish'])) {
+
+                if ($req->action_type === 'draft') {
+                    $message = 'Saved as draft successfully.';
+                } elseif ($req->action_type === 'publish') {
+                    $message = 'Updated successfully.';
+                } else {
+                    $message = 'Updated successfully.';
+                } 
 
                 return response([
                     'msg' => $message,

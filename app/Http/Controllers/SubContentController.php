@@ -92,13 +92,23 @@ class SubContentController extends Controller
             
             $user = Auth::guard('researchcafe')->user();
 
-            $hostUserId = HostManagement::where('user_id', $user->id)->value('user_id'); 
+            $hostUserIds = HostManagement::where('user_id', $user->id)
+                ->pluck('user_id')
+                ->toArray();
+
+            $adminHostIds = Event::where('host_member_id', $user->id)
+                ->pluck('host_member_id')
+                ->toArray();
+
+            $userIds = array_unique(array_merge($hostUserIds, $adminHostIds));
 
             $hostEvents = collect();
 
-            $hostEvents = Event::when($hostUserId, function ($q) use ($hostUserId) {
-                $q->where('host_member_id', $hostUserId);
-            })
+            $hostEvents = Event::query()
+
+            ->when(!empty($userIds), function ($q) use ($userIds) {
+                $q->whereIn('host_member_id', $userIds);
+            }) 
 
             ->when($req->filled('search_value'), function ($q) use ($req) {
                 $q->where('title', 'like', '%' . $req->search_value . '%');
@@ -149,9 +159,15 @@ class SubContentController extends Controller
                 $q->where('action_type', 'pending');
             })
 
-            ->when(!in_array($req->filter_status, ['draft','archive','approval_awaiting']), function ($q) {
+            // ->when(!in_array($req->filter_status, ['draft','archive','approval_awaiting']), function ($q) {
+            //     $q->where('action_type', 'publish')
+            //     ->where('end_date', '>', now());
+            // })
+
+            ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting']) && !in_array($req->status_value, ['draft']), function ($q) {
+                 
                 $q->where('action_type', 'publish')
-                ->where('end_date', '>', now());
+                 ->where('end_date', '>', now()); 
             })
 
             ->orderByRaw("
