@@ -251,6 +251,88 @@
 	background: var(--accent);
 	border-radius: 2px;
 }
+.data-card .card-header .card-header-right .table-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.data-card .card-header .card-header-right .table-toolbar .t-filter-sel {
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 16px 8px 12px;
+    background: var(--surface-alt);
+    color: var(--navy);
+    outline: none;
+    cursor: pointer;
+}
+/* ── EMPTY / NOTICE BANNERS ── */
+.data-card .notice-banner {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 16px 20px;
+}
+.data-card .notice-banner.warn {
+    background: var(--warning-soft);
+    border-left: 3px solid var(--warning);
+}
+.data-card .notice-banner.info {
+    background: var(--primary-soft);
+    border-left: 3px solid var(--primary);
+}
+.data-card .notice-banner.success {
+    background: var(--success-soft);
+    border-left: 3px solid var(--success);
+}
+.data-card .notice-banner--no-bottom {
+    margin-bottom: 0;
+}
+.data-card .notice-banner .notice-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+.data-card .notice-banner.warn .notice-icon {
+    color: var(--warning);
+}
+.data-card .notice-banner.info .notice-icon {
+    color: var(--primary);
+}
+.data-card .notice-banner.success .notice-icon {
+    color: var(--success);
+}
+.data-card .notice-banner .notice-text {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.5;
+}
+.data-card .notice-banner .notice-text strong {
+    font-weight: 700;
+}
+.data-card .notice-banner .notice-text a {
+    color: var(--warning);
+    font-weight: 700;
+    text-decoration: underline;
+}
+.data-card .table-card .gen-badge.event {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.data-card .table-card .gen-badge.workshop {
+    background: var(--success-soft);
+    color: var(--success);
+}
+.data-card .table-card .gen-badge.course {
+    background: var(--accent-soft);
+    color: var(--accent-c);
+}
 
 </style>
 @endpush
@@ -383,6 +465,503 @@
                             </div>
                             <div class="chart-wrap">
                                 <canvas id="earningsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="data-card mt-4">
+                            <div class="card-header card-header-events">
+                                <div class="sec-label">Session Earnings Breakdown</div>
+                                <div class="card-header-right">
+                                    <div class="table-toolbar">
+                                        <select class="t-filter-sel" onchange="filterTable(this.value)">
+                                            <option value="all">All Types</option>
+                                            <option value="event">Events</option>
+                                            <option value="course">Courses</option>
+                                            <option value="workshop">Workshops</option>
+                                        </select>
+                                        <select class="t-filter-sel">
+                                            <option>All Statuses</option>
+                                            <option>Paid</option>
+                                            <option>Pending</option>
+                                            <option>Processing</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notice-banner warn">
+                                <i class="fi fi-rr-triangle-warning notice-icon"></i>
+                                <div class="notice-text">
+                                    <strong>2 sessions have pending payouts.</strong> 
+                                    Attendance must be marked before payouts can be processed. <a href="#">Mark attendance →</a>
+                                </div>
+                            </div>
+                            <div class="table-card">
+                                <div class="table-responsive">
+                                    <table class="table mb-0" id="earningsTable">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 35%;">Session</th>
+                                                <th style="width: 19%;">Date</th>
+                                                <th class="text-center">Members</th>
+                                                <th class="text-end">Gross</th>
+                                                <th class="text-end">Platform (30%)</th>
+                                                <th class="text-end">Your Share (70%)</th>
+                                                <th class="text-center">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr data-type="event">
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">3rd Research Café Session</a>
+                                                    <span class="gen-badge event mt-1">Event</span>
+                                                </td>
+                                                <td>10 Mar 2026</td>
+                                                <td class="text-center">12</td>
+                                                <td class="text-end">£252</td>
+                                                <td class="text-end">− £75.60</td>
+                                                <td class="text-end">£176.40</td>
+                                                <td class="text-center">
+                                                    <span class="gen-badge green">Paid</span>
+                                                </td>
+                                            </tr>
+                                            <tr data-type="course">
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">Academic Writing Fundamentals</a>
+                                                    <span class="gen-badge course mt-1">Course</span>
+                                                </td>
+                                                <td>15 Feb 2026</td>
+                                                <td class="text-center">18</td>
+                                                <td class="text-end">£540</td>
+                                                <td class="text-end">− £162.00</td>
+                                                <td class="text-end">£378.00</td>
+                                                <td class="text-center">
+                                                    <span class="gen-badge green">Paid</span>
+                                                </td>
+                                            </tr>
+                                            <tr data-type="workshop">
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">Academic CV &amp; Cover Letter</a>
+                                                    <span class="gen-badge workshop mt-1">Workshop</span>
+                                                </td>
+                                                <td>28 Jan 2026</td>
+                                                <td class="text-center">11</td>
+                                                <td class="text-end">£275</td>
+                                                <td class="text-end">− £82.50</td>
+                                                <td class="text-end">£192.50</td>
+                                                <td class="text-center">
+                                                    <span class="gen-badge green">Paid</span>
+                                                </td>
+                                            </tr>
+                                            <tr data-type="event">
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">2nd Research Café Session</a>
+                                                    <span class="gen-badge event mt-1">Event</span>
+                                                </td>
+                                                <td>10 Jan 2026</td>
+                                                <td class="text-center">9</td>
+                                                <td class="text-end">£189</td>
+                                                <td class="text-end">− £56.70</td>
+                                                <td class="text-end">£132.30</td>
+                                                <td class="text-center">
+                                                    <span class="gen-badge green">Paid</span>
+                                                </td>
+                                            </tr>
+                                            <tr data-type="course">
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">Qualitative Research Methods</a>
+                                                    <span class="gen-badge course mt-1">Course</span>
+                                                </td>
+                                                <td>20 Dec 2025</td>
+                                                <td class="text-center">14</td>
+                                                <td class="text-end">£420</td>
+                                                <td class="text-end">− £126.00</td>
+                                                <td class="text-end">£294.00</td>
+                                                <td class="text-center">
+                                                    <span class="gen-badge green">Paid</span>
+                                                </td>
+                                            </tr>
+                                            <tr data-type="event">
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">Intro to Academic Writing</a>
+                                                    <span class="gen-badge course mt-1">Course</span>
+                                                </td>
+                                                <td>22 Mar 2026</td>
+                                                <td class="text-center">10</td>
+                                                <td class="text-end">£300</td>
+                                                <td class="text-end">− £90.00</td>
+                                                <td class="text-end">£210.00</td>
+                                                <td class="text-center">
+                                                    <span class="gen-badge dark-blue">Processing</span>
+                                                </td>
+                                            </tr>
+                                            <tr data-type="event">
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">Open Research Night</a>
+                                                    <span class="gen-badge event mt-1">Event</span>
+                                                </td>
+                                                <td>28 Apr 2026</td>
+                                                <td class="text-center">3</td>
+                                                <td class="text-end">—</td>
+                                                <td class="text-end">—</td>
+                                                <td class="text-end">—</td>
+                                                <td class="text-center">
+                                                    <span class="gen-badge orange">Pending</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="pagination-bar">
+                                        <span class="pagination-info">
+                                            <span>Showing 7 sessions &nbsp;·&nbsp; Total gross: <span class="bold_text">£1,976</span> &nbsp;·&nbsp; Your share: <span class="bold_text text-success">£1,383.20</span></span>
+                                        </span>
+
+                                        <div class="pagination-controls">
+                                            <button type="button" class="btn-rc-light">
+                                                <i class="fi fi-rr-download me-2"></i>
+                                                Export Table
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rc-card mt-4">
+                            <div class="sec-label">
+                                Payout History & Schedule
+                            </div>
+                            <style>
+                                /* ── PAYOUT TIMELINE ── */
+                                .payout-list {
+                                    padding: 4px 0;
+                                }
+
+                                .payout-item {
+                                    display: flex;
+                                    gap: 14px;
+                                    padding: 12px 0;
+                                    border-bottom: 1px solid var(--border);
+                                    align-items: flex-start;
+                                }
+
+                                .payout-item:last-child {
+                                    border-bottom: none;
+                                }
+
+                                .payout-status-col {
+                                    display: flex;
+                                    flex-direction: column;
+                                    align-items: center;
+                                    gap: 4px;
+                                    flex-shrink: 0;
+                                    padding-top: 2px;
+                                }
+
+                                .payout-dot {
+                                    width: 10px;
+                                    height: 10px;
+                                    border-radius: 50%;
+                                    flex-shrink: 0;
+                                    margin-top: 3px;
+                                }
+
+                                .payout-dot.paid {
+                                    background: var(--success);
+                                    box-shadow: 0 0 0 3px rgba(46, 158, 97, .2);
+                                }
+
+                                .payout-dot.processing {
+                                    background: var(--primary);
+                                    box-shadow: 0 0 0 3px rgba(91, 91, 214, .2);
+                                    animation: pulse 2s infinite;
+                                }
+
+                                .payout-dot.scheduled {
+                                    background: var(--warning);
+                                    box-shadow: 0 0 0 3px rgba(201, 122, 16, .2);
+                                }
+
+                                .payout-dot.pending {
+                                    background: var(--border);
+                                }
+
+                                .payout-line {
+                                    width: 2px;
+                                    flex: 1;
+                                    border-radius: 2px;
+                                    min-height: 24px;
+                                }
+
+                                .payout-line.paid {
+                                    background: var(--success-soft);
+                                }
+
+                                .payout-line.active {
+                                    background: linear-gradient(180deg, var(--primary-soft), transparent);
+                                }
+
+                                .payout-line.dashed {
+                                    background: repeating-linear-gradient(180deg, var(--border) 0, var(--border) 4px, transparent 4px, transparent 8px);
+                                }
+
+                                .payout-body {
+                                    flex: 1;
+                                }
+
+                                .payout-title {
+                                    font-size: 13px;
+                                    font-weight: 700;
+                                    color: var(--navy);
+                                }
+
+                                .payout-desc {
+                                    font-size: 11px;
+                                    font-weight: 500;
+                                    color: var(--text-muted);
+                                    margin-top: 2px;
+                                    line-height: 1.45;
+                                }
+
+                                .payout-meta {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+                                    margin-top: 6px;
+                                    flex-wrap: wrap;
+                                }
+
+                                .payout-date-chip {
+                                    font-size: 10px;
+                                    font-weight: 600;
+                                    color: var(--text-muted);
+                                    background: var(--surface-alt);
+                                    padding: 2px 8px;
+                                    border-radius: 20px;
+                                    display: inline-flex;
+                                    align-items: center;
+                                    gap: 4px;
+                                }
+
+                                .payout-date-icon {
+                                    font-size: 9px;
+                                }
+
+                                .payout-date-icon--green {
+                                    color: var(--success);
+                                }
+
+                                .payout-amount-col {
+                                    text-align: right;
+                                    flex-shrink: 0;
+                                }
+
+                                .payout-amount {
+                                    font-size: 15px;
+                                    font-weight: 800;
+                                    color: var(--navy);
+                                }
+
+                                .payout-amount.gold {
+                                    color: var(--host-gold);
+                                }
+
+                                .payout-amount.green {
+                                    color: var(--success);
+                                }
+
+                                .payout-amount.blue {
+                                    color: var(--primary);
+                                }
+
+                                .payout-amount.muted {
+                                    color: var(--text-muted);
+                                }
+
+                                .payout-amount-sub {
+                                    font-size: 10px;
+                                    color: var(--text-muted);
+                                    margin-top: 2px;
+                                }
+
+                                .payout-badge {
+                                    font-size: 10px;
+                                    font-weight: 700;
+                                    padding: 2px 8px;
+                                    border-radius: 20px;
+                                }
+
+                                .payout-badge.paid {
+                                    background: var(--success-soft);
+                                    color: var(--success);
+                                }
+
+                                .payout-badge.processing {
+                                    background: var(--primary-soft);
+                                    color: var(--primary);
+                                }
+
+                                .payout-badge.scheduled {
+                                    background: var(--warning-soft);
+                                    color: var(--warning);
+                                }
+
+                                .payout-badge.pending {
+                                    background: var(--bg);
+                                    color: var(--text-muted);
+                                }
+                            </style>
+                            <div class="payout-list">
+                                <!-- Scheduled -->
+                                <div class="payout-item">
+                                    <div class="payout-status-col">
+                                        <div class="payout-dot scheduled"></div>
+                                        <div class="payout-line dashed"></div>
+                                    </div>
+                                    <div class="payout-body">
+                                        <div class="bold-line-sm">Next payout — scheduled</div>
+                                        <div class="light-text">Bank transfer to account ···4521. Includes earnings from 2 completed sessions after platform fee deduction.</div>
+                                        <div class="icon-text d-inline-block me-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                1 Apr 2026
+                                            </span>
+                                        </div>
+                                        <span class="gen-badge orange">Scheduled</span>
+                                    </div>
+                                    <div class="payout-amount-col">
+                                        <div class="bold-line">£238.00</div>
+                                        <div class="light-text">Your share</div>
+                                    </div>
+                                </div>
+                                <!-- Processing -->
+                                <div class="payout-item">
+                                    <div class="payout-status-col">
+                                        <div class="payout-dot processing"></div>
+                                        <div class="payout-line active"></div>
+                                    </div>
+                                    <div class="payout-body">
+                                        <div class="bold-line-sm">Payout in processing</div>
+                                        <div class="light-text">Intro to Academic Writing earnings being verified. Expected to reach your account within 2–3 working days.</div>
+                                        <div class="icon-text d-inline-block me-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-clock"></i>
+                                                Est. 28 Mar 2026
+                                            </span>
+                                        </div>
+                                        <span class="gen-badge dark-blue">Processing</span>
+                                    </div>
+                                    <div class="payout-amount-col">
+                                        <div class="bold-line">£210.00</div>
+                                        <div class="light-text">Your share</div>
+                                    </div>
+                                </div>
+                                <!-- Sent #1 -->
+                                <div class="payout-item">
+                                    <div class="payout-status-col">
+                                        <div class="payout-dot paid"></div>
+                                        <div class="payout-line paid"></div>
+                                    </div>
+                                    <div class="payout-body">
+                                        <div class="bold-line-sm">Payout sent — 3rd Research Café</div>
+                                        <div class="light-text">Payment cleared. Reference: RC-2026-0310.</div>
+                                        <div class="icon-text d-inline-block me-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-check"></i>
+                                                14 Mar 2026
+                                            </span>
+                                        </div>
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
+                                    <div class="payout-amount-col">
+                                        <div class="bold-line">£176.40</div>
+                                        <div class="light-text">Your share</div>
+                                    </div>
+                                </div>
+                                <!-- Sent #2 -->
+                                <div class="payout-item">
+                                    <div class="payout-status-col">
+                                        <div class="payout-dot paid"></div>
+                                        <div class="payout-line paid"></div>
+                                    </div>
+                                    <div class="payout-body">
+                                        <div class="bold-line-sm">Payout sent — Academic Writing Fundamentals</div>
+                                        <div class="light-text">Course earnings transferred. Reference: RC-2026-0215.</div>
+                                        <div class="icon-text d-inline-block me-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-check"></i>
+                                                19 Feb 2026
+                                            </span>
+                                        </div>
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
+                                    <div class="payout-amount-col">
+                                        <div class="bold-line">£378.00</div>
+                                        <div class="light-text">Your share</div>
+                                    </div>
+                                </div>
+                                <!-- Sent #3 -->
+                                <div class="payout-item">
+                                    <div class="payout-status-col">
+                                        <div class="payout-dot paid"></div>
+                                        <div class="payout-line paid"></div>
+                                    </div>
+                                    <div class="payout-body">
+                                        <div class="bold-line-sm">Payout sent — Academic CV &amp; Cover Letter</div>
+                                        <div class="light-text">Workshop earnings transferred. Reference: RC-2026-0128.</div>
+                                        <div class="icon-text d-inline-block me-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-check"></i>
+                                                1 Feb 2026
+                                            </span>
+                                        </div>
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
+                                    <div class="payout-amount-col">
+                                        <div class="bold-line">£192.50</div>
+                                        <div class="light-text">Your share</div>
+                                    </div>
+                                </div>
+                                <!-- Sent #4 -->
+                                <div class="payout-item">
+                                    <div class="payout-status-col">
+                                        <div class="payout-dot paid"></div>
+                                        <div class="payout-line paid"></div>
+                                    </div>
+                                    <div class="payout-body">
+                                        <div class="bold-line-sm">Payout sent — 2nd Research Café Session</div>
+                                        <div class="light-text">Event earnings cleared. Reference: RC-2026-0110.</div>
+                                        <div class="icon-text d-inline-block me-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-check"></i>
+                                                14 Jan 2026
+                                            </span>
+                                        </div>
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
+                                    <div class="payout-amount-col">
+                                        <div class="bold-line">£132.30</div>
+                                        <div class="light-text">Your share</div>
+                                    </div>
+                                </div>
+                                <!-- Sent #5 -->
+                                <div class="payout-item">
+                                    <div class="payout-status-col">
+                                        <div class="payout-dot paid"></div>
+                                    </div>
+                                    <div class="payout-body">
+                                        <div class="bold-line-sm">Payout sent — Qualitative Research Methods</div>
+                                        <div class="light-text">Course earnings transferred. Reference: RC-2025-1220.</div>
+                                        <div class="icon-text d-inline-block me-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-check"></i>
+                                                26 Dec 2025
+                                            </span>
+                                        </div>
+                                        <span class="gen-badge green">Paid</span>
+                                    </div>
+                                    <div class="payout-amount-col">
+                                        <div class="bold-line">£294.00</div>
+                                        <div class="light-text">Your share</div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -539,6 +539,7 @@ body{
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	background: #fff;
 }
 .data-card .card-header .card-header-title {
     font-size: 13px;
