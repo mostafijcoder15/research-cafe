@@ -1401,7 +1401,7 @@
                 </div>
                 @if(in_array($registeredMember->host_dashboard_access,[1,2]))
                     @php
-                        $hostUser = $registeredMember->hostMember;
+                        $hostUser = $registeredMember->host_member;
                     @endphp
                     <div class="row g-3 mb-3">
                         <!-- Applicant Details -->

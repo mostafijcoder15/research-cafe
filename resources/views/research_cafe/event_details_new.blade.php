@@ -1028,17 +1028,11 @@ course-page
                         <div class="event-by big">
                             <img src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
                             <div class="flex-info">
-                                <div class="flex-label">
-                                    @if($eventDetails->create_type=="event")
-                                    Event By
-                                    @elseif($eventDetails->create_type=="workshop")
-                                    Workshop By
-                                    @elseif($eventDetails->create_type=="course")
-                                    Course By
-                                    @endif
+                                <div class="flex-label"> 
+                                    {{ $contentType }} By
                                 </div>
                                 <div class="bold-line-sm">
-                                    Research Café
+                                   {{  $eventDetails->event_by }}
                                 </div>
                             </div>
                         </div>
@@ -1046,12 +1040,10 @@ course-page
                             @php
                                 $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
                             @endphp
-                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span>
-                                @if($eventDetails->action_type =='publish')
-                                    Published
-                                @else
-                                    Draft
-                                @endif
+                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span> 
+                                
+                                {{ $eventDetails->action_type =='publish' ? 'Published' : 'Draft'}}
+                                
                             </div>
                             @if($eventDetails->action_type == 'publish')
                             <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
@@ -1277,38 +1269,16 @@ course-page
                                             <div class="spk-bio">{{ $spk->bio }}</div>
                                         </div>
                                     </div>
-                                @endforeach
-                                {{-- <div class="spk-row">
-                                    <div class="spk-ava">
-                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
-                                    </div>
-                                    <div>
-                                    <div class="spk-name">Marcus Reynolds</div>
-                                    <div class="spk-role">VP Engineering · Nexora Inc.</div>
-                                    <div class="spk-role mb-2">National University of Singapore, Singapore</div>
-                                    <div class="spk-bio">Marcus leads a 200-person engineering organisation focused on ML infrastructure and platform reliability. Previously built AI systems for two unicorn startups.</div>
-                                    </div>
-                                </div>
-                                <div class="spk-row">
-                                    <div class="spk-ava">
-                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
-                                    </div>
-                                    <div>
-                                    <div class="spk-name">Shreya Patel</div>
-                                    <div class="spk-role">Research Lead · DeepMind</div>
-                                    <div class="spk-role mb-2">Imperial College London, United Kingdom</div>
-                                    <div class="spk-bio">Shreya's research focuses on safe AI deployment in high-stakes enterprise environments. She holds a PhD in Machine Learning from Cambridge University.</div>
-                                    </div>
-                                </div> --}}
+                                @endforeach 
                             </div>
                         @endif
                         @if($eventDetails->host_member_id || $eventDetails->host_company_id)
-                            @if($eventDetails->create_type=="workshop" || $eventDetails->create_type=="course")
+                            @if($eventDetails->create_type == "workshop" || $eventDetails->create_type == "course")
                                 <div class="rc-card pb mb-3 session-user">
                                     <div class="host-sec-title">
-                                        @if($eventDetails->create_type=="workshop")
+                                        @if($eventDetails->create_type == "workshop")
                                             Tutor's Profile
-                                        @elseif($eventDetails->create_type=="course")
+                                        @elseif($eventDetails->create_type == "course")
                                             Instructor's Profile
                                         @endif
                                     </div>
@@ -1317,6 +1287,7 @@ course-page
                                             @php
                                                 $member = $eventDetails->hostMember;
                                                 $company = $eventDetails->hostCompany;
+                                                $host = $eventDetails->hostMember?->host_member;
         
                                                 $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
                                                 $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
@@ -1353,22 +1324,32 @@ course-page
                                                         <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
                                                         <span class="spk-role">{{ $member->country->name ?? '' }}</span>
                                                     @endif
-                                                    <div class="d-flex social">
-                                                        <a href="javascript:void()" class="act-link">LinkedIn ↗</a>
-                                                        <a href="javascript:void()" class="act-link">Google Scholar ↗</a>
-                                                        <a href="javascript:void()" class="act-link">ORCID ↗</a>
+                                                    @if($eventDetails->host_member_id && $member && $host)
+                                                        <div class="d-flex social">
+                                                            @if($host->academic_profile_linkedin)
+                                                                <a href="{{ $host->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
+                                                            @endif
+                                                            @if($host->academic_profile_google_scholar)
+                                                                <a href="{{ $host->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
+                                                            @endif
+                                                            @if($host->academic_profile_orcid)
+                                                                <a href="{{ $host->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
+                                                            @endif
+                                                        </div> 
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @if($eventDetails->host_member_id && $member && $host)
+                                            <div class="col-md-7">
+                                                <div class="info-row d-block">
+                                                    <div class="info-key">Bio / Areas of Expertise</div>
+                                                    <div class="info-val">
+                                                        {{ $host->about_yourself }}
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="col-md-7">
-                                            <div class="info-row d-block">
-                                                <div class="info-key">Bio / Areas of Expertise</div>
-                                                <div class="info-val">
-                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis consequuntur est atque a deleniti doloremque.
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @endif
                                     </div>
                                 </div>
                             @endif
