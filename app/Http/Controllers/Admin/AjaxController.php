@@ -1078,6 +1078,10 @@ class AjaxController extends Controller
             $host->host_dashboard_access = $req->status;
             $host->save();
 
+            $hostUser = HostManagement::where('user_id', $host->id)->update([
+                'status', 2
+            ]);
+
             return response()->json([
                 'msg' => 'Host updated successfully.'
             ]);
