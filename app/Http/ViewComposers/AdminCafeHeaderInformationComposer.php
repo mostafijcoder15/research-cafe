@@ -21,6 +21,7 @@ class AdminCafeHeaderInformationComposer{
         
         $view->with('adminUser', $adminUser);
         $view->with('hostCount', HostManagement::count());
+        $view->with('memberCount', ResearchCafe::where('status', 1)->count());
         
        
     }

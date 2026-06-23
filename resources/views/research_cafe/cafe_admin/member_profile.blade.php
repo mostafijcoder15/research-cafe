@@ -1038,10 +1038,10 @@
                                         Make Moderator
                                     </button> --}}
                                     {{-- @if($registeredMember->moderator_status == 1) --}}
-                                        <button class="btn-rc btn-rc-primary moderator_btn_2222" data-id="{{ $registeredMember->id }}" data-val="2" id="heroModBtn">
+                                        {{-- <button class="btn-rc btn-rc-primary moderator_btn_2222" data-id="{{ $registeredMember->id }}" data-val="2" id="heroModBtn">
                                             <i class="fi fi-rr-shield-check"></i>
                                              Moderator
-                                        </button>
+                                        </button> --}}
                                     {{-- @else
                                         <button class="btn-rc btn-rc-primary moderator_btn" data-id="{{ $registeredMember->id }}" data-val="1" style="background: #166634;">
                                         <i class="fi fi-rr-shield-exclamation"></i> Remove Moderator
