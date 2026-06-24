@@ -143,82 +143,91 @@
         }); 
     });
 
-    document.addEventListener('DOMContentLoaded', function () {
+    const host = document.getElementById('host_share');
+    const research = document.getElementById('research_share');
 
-        const host = document.getElementById('host_share');
-        const research = document.getElementById('research_share');
+    const hostPercent = document.getElementById('host_percent');
+    const researchPercent = document.getElementById('research_percent');
 
-        const hostPercent = document.getElementById('host_percent');
-        const researchPercent = document.getElementById('research_percent');
+    function updatePercentLabels() {
+        hostPercent.textContent = (host.value || 0) + '%';
+        researchPercent.textContent = (research.value || 0) + '%';
+    }
 
-        let syncing = false;
+    // Prevent mutual-update loops
+    let syncing = false;
 
-        function clamp(value) {
-            value = parseFloat(value);
+    function clamp(n) {
+        if (Number.isNaN(n)) return null;
+        return Math.max(0, Math.min(100, n));
+    }
 
-            if (isNaN(value)) {
-                return 0;
-            }
+    function format(n) {
+        // use integer or two decimals; change to Math.round(n) if you want integers
+        return Math.round(n * 100) / 100;
+    }
 
-            return Math.max(0, Math.min(100, value));
+    function onHostInput() {
+        if (syncing) return;
+        syncing = true;
+        const v = parseFloat(host.value);
+        const n = clamp(v);
+        if (n === null) {
+        // empty input -> clear other or set to 100
+        research.value = '';
+        } else {
+        research.value = format(100 - n);
         }
-
-        function format(value) {
-            return parseFloat(value.toFixed(2));
-        }
-
-        function updatePercentLabels() {
-            hostPercent.textContent = (host.value || 0) + '%';
-            researchPercent.textContent = (research.value || 0) + '%';
-        }
-
-        function onHostInput() {
-            if (syncing) return;
-
-            syncing = true;
-
-            let hostValue = clamp(host.value);
-
-            host.value = format(hostValue);
-            research.value = format(100 - hostValue);
-
-            updatePercentLabels();
-
-            syncing = false;
-        }
-
-        function onResearchInput() {
-            if (syncing) return;
-
-            syncing = true;
-
-            let researchValue = clamp(research.value);
-
-            research.value = format(researchValue);
-            host.value = format(100 - researchValue);
-
-            updatePercentLabels();
-
-            syncing = false;
-        }
-
-        host.addEventListener('input', onHostInput);
-        research.addEventListener('input', onResearchInput);
-
-        host.addEventListener('blur', function () {
-            host.value = format(clamp(host.value));
-            research.value = format(100 - host.value);
-            updatePercentLabels();
-        });
-
-        research.addEventListener('blur', function () {
-            research.value = format(clamp(research.value));
-            host.value = format(100 - research.value);
-            updatePercentLabels();
-        });
-
-        // Edit page-এর existing value 그대로 show করবে
         updatePercentLabels();
-    });
+        syncing = false;
+    }
+
+    function onResearchInput() {
+        if (syncing) return;
+        syncing = true;
+        const v = parseFloat(research.value);
+        const n = clamp(v);
+        if (n === null) {
+        host.value = '';
+        } else {
+        host.value = format(100 - n);
+        }
+        updatePercentLabels();
+        syncing = false;
+    }
+
+    function onBlurClamp(e) {
+        const el = e.target;
+        const v = parseFloat(el.value);
+        const n = clamp(v);
+        if (n === null) {
+        // If empty, treat as 0 and other = 100 (or keep as-is)
+        el.value = '';
+        } else {
+        el.value = format(n);
+        // ensure other is exact complement
+        if (el === host) research.value = format(100 - n);
+        else host.value = format(100 - n);
+        }
+
+        updatePercentLabels();
+    }
+
+    host.addEventListener('input', onHostInput);
+    research.addEventListener('input', onResearchInput);
+
+    host.addEventListener('blur', onBlurClamp);
+    research.addEventListener('blur', onBlurClamp);
+
+    // Optional: enforce initial complement on page load
+    (function init() {
+        const hv = parseFloat(host.value);
+        if (!Number.isNaN(hv)) {
+        research.value = format(100 - clamp(hv));
+        } else {
+        const rv = parseFloat(research.value);
+        if (!Number.isNaN(rv)) host.value = format(100 - clamp(rv));
+        }
+    })();
 </script>
 
