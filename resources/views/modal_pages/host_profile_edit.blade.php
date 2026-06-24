@@ -99,8 +99,8 @@
                     <div class="col-md-6">
                         <div class="text-label">Host Share</div>
                         <div class="input-group">
-                            <input type="number" name="host_share" id="hostShare" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Host Share" value="{{ $hostUser->host_share ?? 70 }}">
-                            <span class="input-group-text fw-bold text-success" id="researchPercent">
+                            <input type="number" name="host_share" id="host_share" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Host Share" value="{{ $hostUser->host_share ?? 70 }}">
+                            <span class="input-group-text fw-bold text-success" id="research_percent">
                                 {{ $hostUser->host_share ?? 70 }}%
                             </span>
                         </div>
@@ -108,8 +108,8 @@
                     <div class="col-md-6">
                         <div class="text-label">Research Café Share</div>
                         <div class="input-group">
-                            <input type="number" name="research_share" id="researchShare" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Research Café Share" value="{{ $hostUser->research_share ?? 30 }}">
-                            <span class="input-group-text fw-bold text-success" id="researchPercent">
+                            <input type="number" name="research_share" id="research_share" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Research Café Share" value="{{ $hostUser->research_share ?? 30 }}">
+                            <span class="input-group-text fw-bold text-success" id="research_percent">
                                 {{ $hostUser->research_share ?? 30 }}%
                             </span>
                         </div>
@@ -142,11 +142,11 @@
             });
         });
 
-        const host = document.getElementById('hostShare');
-        const research = document.getElementById('researchShare');
+        const host = document.getElementById('host_share');
+        const research = document.getElementById('research_share');
 
-        const hostPercent = document.getElementById('hostPercent');
-        const researchPercent = document.getElementById('researchPercent');
+        const hostPercent = document.getElementById('host_percent');
+        const researchPercent = document.getElementById('research_percent');
 
         function updatePercentLabels() {
             hostPercent.textContent = (host.value || 0) + '%';
