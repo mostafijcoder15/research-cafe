@@ -880,17 +880,25 @@ course-page
                             <span class="gen-badge audience-badge ms-2">
                                 @if($eventDetails->audience_country == 1000)
                                     <i class="fi fi-rr-globe"></i>
-                                    <span>Global</span>
+                                    <span>Open To All</span>
                                 @else
                                     <i class="fi fi-rr-marker"></i>
                                     <span>{{ optional($eventDetails->audienceCountry)->name }}</span>
                                 @endif
-                                {{-- <span>{{ $eventDetails->audience_country == 1000 ? 'Global' : optional($eventDetails->audienceCountry)->name }}</span> --}}
-                                <span>Event</span>
+                                @php
+                                    $session_type = [
+                                        'event' => 'Event',
+                                        'workshop' => 'Work',
+                                        'course' => 'Course',
+                                    ];
+
+                                    $sessionType = $cresession_typeate_type[$eventDetails->create_type] ?? 'Event';
+                                @endphp
+                                <span>{{ $sessionType }}</span>
                             </span>
                         @endif
                         <div class="sec-eyebrow">
-                            {{$contentType}} Details
+                            {{$contentType}} Details 
                             <span class="gen-badge green">
                                 <span class="pulse-dot"></span>
                                 Registration Open
@@ -1028,17 +1036,11 @@ course-page
                         <div class="event-by big">
                             <img src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
                             <div class="flex-info">
-                                <div class="flex-label">
-                                    @if($eventDetails->create_type=="event")
-                                    Event By
-                                    @elseif($eventDetails->create_type=="workshop")
-                                    Workshop By
-                                    @elseif($eventDetails->create_type=="course")
-                                    Course By
-                                    @endif
+                                <div class="flex-label"> 
+                                    {{ $contentType }} By
                                 </div>
                                 <div class="bold-line-sm">
-                                    Research Café
+                                   {{  $eventDetails->event_by }}
                                 </div>
                             </div>
                         </div>
@@ -1046,12 +1048,10 @@ course-page
                             @php
                                 $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
                             @endphp
-                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span>
-                                @if($eventDetails->action_type =='publish')
-                                    Published
-                                @else
-                                    Draft
-                                @endif
+                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span> 
+                                
+                                {{ $eventDetails->action_type =='publish' ? 'Published' : 'Draft'}}
+                                
                             </div>
                             @if($eventDetails->action_type == 'publish')
                             <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
@@ -1277,38 +1277,16 @@ course-page
                                             <div class="spk-bio">{{ $spk->bio }}</div>
                                         </div>
                                     </div>
-                                @endforeach
-                                {{-- <div class="spk-row">
-                                    <div class="spk-ava">
-                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
-                                    </div>
-                                    <div>
-                                    <div class="spk-name">Marcus Reynolds</div>
-                                    <div class="spk-role">VP Engineering · Nexora Inc.</div>
-                                    <div class="spk-role mb-2">National University of Singapore, Singapore</div>
-                                    <div class="spk-bio">Marcus leads a 200-person engineering organisation focused on ML infrastructure and platform reliability. Previously built AI systems for two unicorn startups.</div>
-                                    </div>
-                                </div>
-                                <div class="spk-row">
-                                    <div class="spk-ava">
-                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker">
-                                    </div>
-                                    <div>
-                                    <div class="spk-name">Shreya Patel</div>
-                                    <div class="spk-role">Research Lead · DeepMind</div>
-                                    <div class="spk-role mb-2">Imperial College London, United Kingdom</div>
-                                    <div class="spk-bio">Shreya's research focuses on safe AI deployment in high-stakes enterprise environments. She holds a PhD in Machine Learning from Cambridge University.</div>
-                                    </div>
-                                </div> --}}
+                                @endforeach 
                             </div>
                         @endif
                         @if($eventDetails->host_member_id || $eventDetails->host_company_id)
-                            @if($eventDetails->create_type=="workshop" || $eventDetails->create_type=="course")
+                            @if($eventDetails->create_type == "workshop" || $eventDetails->create_type == "course")
                                 <div class="rc-card pb mb-3 session-user">
                                     <div class="host-sec-title">
-                                        @if($eventDetails->create_type=="workshop")
+                                        @if($eventDetails->create_type == "workshop")
                                             Tutor's Profile
-                                        @elseif($eventDetails->create_type=="course")
+                                        @elseif($eventDetails->create_type == "course")
                                             Instructor's Profile
                                         @endif
                                     </div>
@@ -1317,6 +1295,7 @@ course-page
                                             @php
                                                 $member = $eventDetails->hostMember;
                                                 $company = $eventDetails->hostCompany;
+                                                $host = $eventDetails->hostMember?->host_member;
         
                                                 $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
                                                 $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
@@ -1353,22 +1332,32 @@ course-page
                                                         <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
                                                         <span class="spk-role">{{ $member->country->name ?? '' }}</span>
                                                     @endif
-                                                    <div class="d-flex social">
-                                                        <a href="javascript:void()" class="act-link">LinkedIn ↗</a>
-                                                        <a href="javascript:void()" class="act-link">Google Scholar ↗</a>
-                                                        <a href="javascript:void()" class="act-link">ORCID ↗</a>
+                                                    @if($eventDetails->host_member_id && $member && $host)
+                                                        <div class="d-flex social">
+                                                            @if($host->academic_profile_linkedin)
+                                                                <a href="{{ $host->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
+                                                            @endif
+                                                            @if($host->academic_profile_google_scholar)
+                                                                <a href="{{ $host->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
+                                                            @endif
+                                                            @if($host->academic_profile_orcid)
+                                                                <a href="{{ $host->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
+                                                            @endif
+                                                        </div> 
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @if($eventDetails->host_member_id && $member && $host)
+                                            <div class="col-md-7">
+                                                <div class="info-row d-block">
+                                                    <div class="info-key">Bio / Areas of Expertise</div>
+                                                    <div class="info-val">
+                                                        {{ $host->about_yourself }}
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="col-md-7">
-                                            <div class="info-row d-block">
-                                                <div class="info-key">Bio / Areas of Expertise</div>
-                                                <div class="info-val">
-                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis consequuntur est atque a deleniti doloremque.
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @endif
                                     </div>
                                 </div>
                             @endif
@@ -1524,67 +1513,12 @@ course-page
                                 @endif
                             </div>
                             <!-- Host -->
-                            <div class="rc-card pb mb-3">
-                                @if($eventDetails->host_member_id || $eventDetails->host_company_id)
-                                @if($eventDetails->create_type=="event")
-                                    <div class="host-sec-title">
-                                        @if($eventDetails->create_type=="event")
-                                            Session Host
-                                        @elseif($eventDetails->create_type=="workshop")
-                                            Session Tutor
-                                        @elseif($eventDetails->create_type=="course")
-                                            Session Instructor
-                                        @endif
-                                    </div>
-                                    @php
-                                        $member = $eventDetails->hostMember;
-                                        $company = $eventDetails->hostCompany;
-
-                                        $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
-                                        $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
-                                    @endphp
-                                    <div class="host-row">
-                                        <div class="host-ava mt-1">
-                                            @if($eventDetails->host_member_id && $member)
-                                                @php
-                                                    $host_photo = optional($eventDetails->hostMember)->profile_photo;
-                                                @endphp
-                                                @if($eventDetails->host_type === 'member')
-                                                    @if($host_photo)
-                                                        <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
-                                                    @else
-                                                        {{ $firstInitial }}{{ $lastInitial }}
-                                                    @endif
-                                                @endif
-                                            @elseif($eventDetails->host_company_id && $company && $company->logo)
-                                                <img src="{{ tmp_aws_media($company->logo) }}" alt="Host Avatar" class="img-fluid">
-                                            @endif
-                                        </div>
-                                        <div>
-                                            <div class="host-name">
-                                                @if($eventDetails->host_member_id && $member)
-                                                    {{ $member->first_name }}
-                                                    {{ $member->last_name }}
-                                                @elseif($eventDetails->host_company_id && $company)
-                                                    {{ $company->name }}
-                                                @endif
-                                            </div>
-                                            @if($eventDetails->host_member_id && $member)
-                                                <div class="host-role">{{ $member->designation ?? '' }}</div>
-                                                <div class="host-role">{{ $member->university ?? '' }}</div>
-                                                <div class="host-role">{{ $member->country->name ?? '' }}</div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                @endif
-                                @endif
-                                @php
-                                    $isCompletion = $eventDetails->certificate_completion;
-                                    $isParticipation = $eventDetails->certificate_participation;
-                                @endphp
-
-                                @if(!is_null($isCompletion) || !is_null($isParticipation))
-
+                            @php
+                                $isCompletion = $eventDetails->certificate_completion;
+                                $isParticipation = $eventDetails->certificate_participation;
+                            @endphp
+                            @if($isCompletion || $isParticipation)
+                                <div class="rc-card pb mb-3">    
                                     @if(!is_null($isCompletion) && $isCompletion == 1)
                                         <div class="host-row">
                                             <div class="host-ava">
@@ -1610,30 +1544,9 @@ course-page
                                                 </div>
                                             </div>
                                         </div>
-                                    @endif
-                                    {{-- <div class="row g-2">
-                                        @if(!is_null($isCompletion) && $isCompletion == 1)
-                                            <div class="col-6">
-                                                <div class="cert-box">
-                                                    <i class="fi fi-rr-diploma"></i>
-                                                    <span class="cert-box-lbl d-block">Completion</span>
-                                                    <div class="host-role">✓ Available</div>
-                                                </div>
-                                            </div>
-                                        @endif
-
-                                        @if(!is_null($isParticipation) && $isParticipation == 1)
-                                            <div class="col-6">
-                                                <div class="cert-box">
-                                                    <i class="fi fi-rr-document"></i>
-                                                    <span class="cert-box-lbl">Participation</span>
-                                                    <span class="cert-box-val text-success">✓ Available</span>
-                                                </div>
-                                            </div>
-                                        @endif
-                                    </div> --}}
-                                @endif
-                            </div>
+                                    @endif  
+                                </div>
+                            @endif
 
                             <!-- Tags -->
                             @if($eventDetails->tags && $eventDetails->tags != '')

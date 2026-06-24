@@ -1639,7 +1639,7 @@
                                         <span class="icon-text me-3">
                                             <span class="item">
                                                 <i class="fi fi-rr-marker"></i>
-                                                Global
+                                                Open To All
                                                 {{-- {{ optional($latestEvent->venueCountry)->name }} --}}
                                             </span>
                                         </span>
@@ -2413,7 +2413,7 @@
                                             @if($latestWorkshop->audience_country == 1000)
                                                 <div class="item">
                                                     <i class="fi fi-rr-marker"></i>
-                                                    Global
+                                                    Open To All
                                                 </div>
                                             @elseif($aud_country)
                                                 <div class="item">
@@ -2987,7 +2987,7 @@
                                             @if($latestCourse->audience_country == 1000)
                                                 <div class="item">
                                                     <i class="fi fi-rr-marker"></i>
-                                                    Global
+                                                    Open To All
                                                 </div>
                                             @elseif($aud_country_course)
                                                 <div class="item">

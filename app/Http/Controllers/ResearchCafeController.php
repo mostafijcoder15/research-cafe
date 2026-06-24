@@ -346,7 +346,7 @@ class ResearchCafeController extends Controller
             'languages',
             'audiences',
             'audienceCountry',
-            'hostMember',
+            'hostMember.host_member',
             'hostCompany',
             'learnings',
             'skills',
@@ -354,6 +354,8 @@ class ResearchCafeController extends Controller
             'sessions',
             'speakers',
         ])->findOrFail($id);
+
+       
 
         $data =[
             'cafeUser'=> $cafeUser,

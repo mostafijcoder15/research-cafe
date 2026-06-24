@@ -79,7 +79,7 @@ class ResearchCafe extends Authenticatable
         return $this->belongsTo('App\Country', 'target_phd_country');
     }
 
-    public function hostMember(){
+    public function host_member(){
         return $this->hasOne(HostManagement::class, 'user_id');
     }
 

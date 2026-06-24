@@ -123,7 +123,7 @@ class ResearchCafeAdminController extends Controller
 
     public function researchMemberProfileAdmin($id){
         $data['adminUser'] = Auth::guard('admin')->user();
-        $data['registeredMember'] = ResearchCafe::with('hostMember')->find($id);
+        $data['registeredMember'] = ResearchCafe::with('host_member')->find($id);
         
         return view('research_cafe.cafe_admin.member_profile', $data);
     }
