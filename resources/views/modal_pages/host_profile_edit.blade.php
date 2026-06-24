@@ -98,11 +98,21 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="text-label">Host Share</div>
-                        <input type="text" class="form-control" placeholder="Host Share" value="70">
+                        <div class="input-group">
+                            <input type="number" name="host_share" id="hostShare" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Host Share" value="{{ $hostUser->host_share ?? 70 }}">
+                            <span class="input-group-text fw-bold text-success" id="researchPercent">
+                                {{ $host_user->host_share ?? 70 }}%
+                            </span>
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <div class="text-label">Research Café Share</div>
-                        <input type="text" class="form-control" placeholder="Research Café Share" value="30">
+                        <div class="input-group">
+                            <input type="number" name="research_share" id="researchShare" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Research Café Share" value="{{ $hostUser->research_share ?? 30 }}">
+                            <span class="input-group-text fw-bold text-success" id="researchPercent">
+                                {{ $host_user->research_share ?? 30 }}%
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -130,7 +140,94 @@
                // pop_up_msg(res.msg);
                 window.location.reload();
             });
-         });
+        });
+
+        const host = document.getElementById('hostShare');
+        const research = document.getElementById('researchShare');
+
+        const hostPercent = document.getElementById('hostPercent');
+        const researchPercent = document.getElementById('researchPercent');
+
+        function updatePercentLabels() {
+            hostPercent.textContent = (host.value || 0) + '%';
+            researchPercent.textContent = (research.value || 0) + '%';
+        }
+
+        // Prevent mutual-update loops
+        let syncing = false;
+
+        function clamp(n) {
+            if (Number.isNaN(n)) return null;
+            return Math.max(0, Math.min(100, n));
+        }
+
+        function format(n) {
+            // use integer or two decimals; change to Math.round(n) if you want integers
+            return Math.round(n * 100) / 100;
+        }
+
+        function onHostInput() {
+            if (syncing) return;
+            syncing = true;
+            const v = parseFloat(host.value);
+            const n = clamp(v);
+            if (n === null) {
+            // empty input -> clear other or set to 100
+            research.value = '';
+            } else {
+            research.value = format(100 - n);
+            }
+            updatePercentLabels();
+            syncing = false;
+        }
+
+        function onResearchInput() {
+            if (syncing) return;
+            syncing = true;
+            const v = parseFloat(research.value);
+            const n = clamp(v);
+            if (n === null) {
+            host.value = '';
+            } else {
+            host.value = format(100 - n);
+            }
+            updatePercentLabels();
+            syncing = false;
+        }
+
+        function onBlurClamp(e) {
+            const el = e.target;
+            const v = parseFloat(el.value);
+            const n = clamp(v);
+            if (n === null) {
+            // If empty, treat as 0 and other = 100 (or keep as-is)
+            el.value = '';
+            } else {
+            el.value = format(n);
+            // ensure other is exact complement
+            if (el === host) research.value = format(100 - n);
+            else host.value = format(100 - n);
+            }
+
+            updatePercentLabels();
+        }
+
+        host.addEventListener('input', onHostInput);
+        research.addEventListener('input', onResearchInput);
+
+        host.addEventListener('blur', onBlurClamp);
+        research.addEventListener('blur', onBlurClamp);
+
+        // Optional: enforce initial complement on page load
+        (function init() {
+            const hv = parseFloat(host.value);
+            if (!Number.isNaN(hv)) {
+            research.value = format(100 - clamp(hv));
+            } else {
+            const rv = parseFloat(research.value);
+            if (!Number.isNaN(rv)) host.value = format(100 - clamp(rv));
+            }
+        })();
     });
 </script>
 
