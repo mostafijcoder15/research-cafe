@@ -1455,9 +1455,9 @@
                                             @endif
                                             <div class="info-row">
                                                 <span class="info-key">Host Share</span>
-                                                <span class="info-val"><span class="gen-badge">{{ $hostUser->host_share ?? 70 }}</span></span>
+                                                <span class="info-val"><span class="gen-badge">{{ $hostUser->host_share ?? 70 }}%</span></span>
                                                 <span class="info-key">Research Café Share</span>
-                                                <span class="info-val"><span class="gen-badge">{{ $hostUser->research_share ?? 30 }}</span></span>
+                                                <span class="info-val"><span class="gen-badge">{{ $hostUser->research_share ?? 30 }}%</span></span>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
