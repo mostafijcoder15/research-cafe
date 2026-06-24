@@ -904,6 +904,23 @@ course-page
                                 Registration Open
                             </span>
                         </div>
+                         
+                        @php 
+                            $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
+                            $daysLeft = now()->diffInDays($deadlineDate, false);
+                        @endphp
+                        
+                        <div class="sec-eyebrow" style="--accent: transparent; --success: transparent;"> 
+                            <span class="gen-badge green"> 
+                                @if($daysLeft > 0)
+                                    ({{ $daysLeft }} days left)
+                                @elseif($daysLeft == 0)
+                                    (Last day)
+                                @else
+                                    (Closed)
+                                @endif
+                            </span>
+                        </div>
                         <h1>
                             {{ $eventDetails->title }}
                             {{-- : <em>Strategies for 2025</em> --}}

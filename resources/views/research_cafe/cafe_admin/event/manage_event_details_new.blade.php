@@ -1667,9 +1667,9 @@
                     </div>
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
-                            <div class="stat-num stat-num--primary">£ 250</div>
+                            <div class="stat-num stat-num--primary">0</div>
                             <div class="stat-lbl">Revenue Collected</div>
-                            <div class="stat-sub">5 × £50 paid</div>
+                            <div class="stat-sub"> Paid</div>
                         </div>
                     </div>
                     <div class="col-6 col-lg-3">
