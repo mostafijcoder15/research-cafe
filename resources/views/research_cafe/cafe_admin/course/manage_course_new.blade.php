@@ -275,7 +275,7 @@
                                     <div class="stat-card">
                                         <div class="stat-value">{{$allEventCount}}</div>
                                         <div class="stat-label">Total Courses</div>
-                                        <div class="stat-delta"> {{ $thisWeekEventCount ?? 0 }} this month</div>
+                                        <div class="stat-delta"> {{ $thisWeekEventCount ?? 0 }} this week</div>
                                     </div>
                                     <div class="stat-card">
                                         <div class="stat-value">{{$activeEventCount ?? 0}}</div>
