@@ -101,7 +101,7 @@
                         <div class="input-group">
                             <input type="number" name="host_share" id="hostShare" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Host Share" value="{{ $hostUser->host_share ?? 70 }}">
                             <span class="input-group-text fw-bold text-success" id="researchPercent">
-                                {{ $host_user->host_share ?? 70 }}%
+                                {{ $hostUser->host_share ?? 70 }}%
                             </span>
                         </div>
                     </div>
@@ -110,7 +110,7 @@
                         <div class="input-group">
                             <input type="number" name="research_share" id="researchShare" inputmode="decimal" step="0.01" min="0" max="100" class="form-control" placeholder="Research Café Share" value="{{ $hostUser->research_share ?? 30 }}">
                             <span class="input-group-text fw-bold text-success" id="researchPercent">
-                                {{ $host_user->research_share ?? 30 }}%
+                                {{ $hostUser->research_share ?? 30 }}%
                             </span>
                         </div>
                     </div>
