@@ -180,6 +180,18 @@
                         <div class="text-label">Admin Notes (internal only)</div>
                         <textarea class="form-control" name="host_notes" placeholder="Add verification notes, reasons for decision, or follow-up items…">{{ $host_user->host_notes }}</textarea>
                     </div>
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="text-label">Host Share</div>
+                                <input type="text" class="form-control" placeholder="Host Share" value="70">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-label">Research Café Share</div>
+                                <input type="text" class="form-control" placeholder="Research Café Share" value="30">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

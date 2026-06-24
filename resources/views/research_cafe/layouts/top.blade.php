@@ -206,11 +206,14 @@
                 background-position: -200% center;
             }
         }
-        #topnav {
+        #topnav .head {
             background: #ddd2db;
             background-size: cover !important;
             background-position: bottom !important;
             /* top: 33px !important; */
+            top: 0 !important;
+        }
+        .tagline-height {
             top: 0 !important;
         }
         #topnav.nav-sticky {

@@ -1453,6 +1453,12 @@
                                                 <span class="info-val">{{ date('d M Y, g:i A', strtotime($hostUser->approved_at)) }}</span>
                                             </div>
                                             @endif
+                                            <div class="info-row">
+                                                <span class="info-key">Host Share</span>
+                                                <span class="info-val"><span class="gen-badge">70</span></span>
+                                                <span class="info-key">Research Café Share</span>
+                                                <span class="info-val"><span class="gen-badge">30</span></span>
+                                            </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="info-row">

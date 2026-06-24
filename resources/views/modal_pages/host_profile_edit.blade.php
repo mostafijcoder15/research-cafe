@@ -90,9 +90,21 @@
                 <textarea class="form-control" name="about_yourself" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…">{{ $hostUser->about_yourself }}</textarea>
                 <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
             </div>
-            <div class="col-12 col-sm-12 form-group">
+            <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">Admin Notes (internal only)</label>
                 <textarea class="form-control" name="host_notes" placeholder="Add verification notes, reasons for decision, or follow-up items…">{{ $hostUser->host_notes }}</textarea>
+            </div>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="text-label">Host Share</div>
+                        <input type="text" class="form-control" placeholder="Host Share" value="70">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-label">Research Café Share</div>
+                        <input type="text" class="form-control" placeholder="Research Café Share" value="30">
+                    </div>
+                </div>
             </div>
         </div>
     </div>

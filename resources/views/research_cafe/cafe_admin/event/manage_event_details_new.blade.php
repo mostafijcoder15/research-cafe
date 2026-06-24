@@ -469,6 +469,42 @@
 }
 
 /* ── CERT ── */
+.host-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+    align-items: start;
+}
+.host-row .host-ava {
+	width: 42px;
+	height: 42px;
+	border-radius: 10px;
+	background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 800;
+	flex-shrink: 0;
+}
+.host-row .host-ava img {
+	border-radius: 10px;
+}
+.host-row .host-name {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--text);
+}
+.host-row .host-role {
+	font-size: 11px;
+	color: var(--text-muted);
+}
+.host-row:nth-last-child(-n+2) .host-ava{
+    background: var(--primary-soft);
+    color: var(--primary);
+}
 .cert-box {
 	background: var(--surface-alt);
 	border-radius: var(--radius-sm);
@@ -540,8 +576,12 @@
 	justify-content: center;
 	font-size: 13px;
 	font-weight: 800;
-	background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+	background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
 	color: #fff;
+    margin-top: 4px;
+}
+.org-avatar img {
+	border-radius: 10px;
 }
 .org-name {
 	font-size: 14px;
@@ -1489,7 +1529,33 @@
                         @endphp
                         @if(!is_null($isCompletion) || !is_null($isParticipation))
                             <div class="rc-card pb mb-3">
-                                <div class="sec-label sec-label--tight">Certification</div>
+                                @if(!is_null($isCompletion))
+                                <div class="host-row">
+                                    <div class="host-ava">
+                                        <i class="fi fi-rr-diploma"></i>
+                                    </div>
+                                    <div>
+                                        <div class="host-name">
+                                            <div>Completion Certificate</div>
+                                            <span class="cert-box-val text-success">✓ Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endif
+                                @if(!is_null($isParticipation))
+                                <div class="host-row mb-0">
+                                    <div class="host-ava">
+                                        <i class="fi fi-rr-document"></i>
+                                    </div>
+                                    <div>
+                                        <div class="host-name">
+                                            <div>Participation Certificate</div>
+                                            <span class="cert-box-val text-success">✓ Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endif
+                                {{-- <div class="sec-label sec-label--tight">Certification</div>
                                 <div class="cert-box">
                                     @if(!is_null($isCompletion))
                                         <div class="cert-icon">
@@ -1509,8 +1575,7 @@
                                             <div class="cert-desc">{{ $isParticipation == 1 ? 'Yes' : 'No'}}</div>
                                         </div>
                                     @endif
-
-                                </div>
+                                </div> --}}
                             </div>
                         @endif
                         <!-- Share -->
@@ -1541,7 +1606,7 @@
                                                 @if($eventDetails->host_company_id && $company && $company->logo)
                                                     <img src="{{ tmp_aws_media($company->logo) }}" alt="Company" class="img-fluid">
                                                 @else
-                                                  <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Company"></i>
+                                                  <i class="fi fi-rr-user" data-tooltip="Company"></i>
                                                 @endif
                                             </div>
                                             <div>
@@ -1554,27 +1619,28 @@
                                 @endif
                                 <!-- Host -->
                                 @if(!empty($eventDetails->host_member_id) && $member)
-                                    <div class="rc-card pb mb-3">
-                                        <div class="sec-label sec-label--tight">Host</div>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="org-avatar">
-                                                @php
-                                                    $host_photo = optional($eventDetails->hostMember)->profile_photo;
-                                                @endphp
-                                                @if($eventDetails->host_type === 'member')
-                                                    @if($host_photo)
-                                                        <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
-                                                    @else
-                                                        {{ $firstInitial }}{{ $lastInitial }}
-                                                    @endif
-                                                @endif 
-                                            </div>
-                                            <div>
-                                            <div class="org-name">
-                                                <a href="{{ url('admin/member-profile')}}/{{$member->id}}">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>
-                                            </div>
-                                            <div class="org-role">{{ $member->membership_number ?? '' }}</div>
-                                            </div>
+                                    <div class="sec-label sec-label--tight">Host</div>
+                                    <div class="d-flex gap-3">
+                                        <div class="org-avatar">
+                                            @php
+                                                $host_photo = optional($eventDetails->hostMember)->profile_photo;
+                                            @endphp
+                                            @if($eventDetails->host_type === 'member')
+                                                @if($host_photo)
+                                                    <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                @else
+                                                    {{ $firstInitial }}{{ $lastInitial }}
+                                                @endif
+                                            @endif 
+                                        </div>
+                                        <div>
+                                        <div class="org-name">
+                                            <a href="{{ url('admin/member-profile')}}/{{$member->id}}" class="bold-line hov_clr">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>
+                                        </div>
+                                        <div class="org-role">{{ $member->membership_number ?? '' }}</div>
+                                        <div class="org-role">{{ $member->designation ?? '' }}</div>
+                                        <div class="org-role">{{ $member->university ?? '' }}</div>
+                                        <div class="org-role">{{ $member->country->name ?? '' }}</div>
                                         </div>
                                     </div>
                                 @endif
