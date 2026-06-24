@@ -1639,8 +1639,7 @@
                                         <span class="icon-text me-3">
                                             <span class="item">
                                                 <i class="fi fi-rr-marker"></i>
-                                                Open To All
-                                                {{-- {{ optional($latestEvent->venueCountry)->name }} --}}
+                                                Open To All 
                                             </span>
                                         </span>
                                     @elseif($aud_country)
@@ -1672,10 +1671,7 @@
                                         @endif
 
                                         <span>Event</span>
-                                    </span>
-                                    {{-- @if($latestEvent->admission_currency && $latestEvent->admission_amount)
-                                    <span class="gen-badge price-badge ms-2">{{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}</span>
-                                    @endif --}}
+                                    </span> 
                                 </div>
                             </div>
                         </div>
