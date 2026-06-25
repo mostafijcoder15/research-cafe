@@ -87,6 +87,11 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.admin_dashboard', $data);
     }
 
+    public function researchCafeDashboardAdminNew(){
+
+        return view('research_cafe.cafe_admin.admin_dashboard_new');
+    }
+
     public function researchRegisteredMemberListAdmin(Request $request){
 
         $adminUser = Auth::guard('admin')->user();

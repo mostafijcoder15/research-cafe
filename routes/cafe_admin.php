@@ -25,6 +25,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCafeDashboardAdmin'])
                 ->name('cafe-admin-dashboard');
 
+        Route::get('/dashboard-new',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCafeDashboardAdminNew'])
+                ->name('cafe-admin-dashboard-new');
+
         Route::get('event/details/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchEventDetailsNewAdmin'])
                 ->name('admin.cafe-event-details-new');
