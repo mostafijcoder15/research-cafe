@@ -1575,6 +1575,8 @@ class AjaxController extends Controller
             $host = HostManagement::find($req->id);
             $host->status      = $req->host_type; // 1 for approved ; 2 for reject
             $host->host_notes  = $req->host_notes;
+            $host->host_share  = $req->host_share;
+            $host->research_share  = $req->research_share;
             $host->approved_at = now();
             $host->approved_by = $user->id;
             $host->save();
@@ -1654,6 +1656,8 @@ class AjaxController extends Controller
             $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
             $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;  
             $hostUser->host_notes = $req->host_notes; 
+            $hostUser->host_share  = $req->host_share;
+            $hostUser->research_share  = $req->research_share;
             $hostUser->save();  
               
             return response([

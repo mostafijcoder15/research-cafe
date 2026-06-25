@@ -25,6 +25,8 @@ class HostManagement extends Model
         'approved_by',
         'approved_at',
         'reject_reason',
+        'host_share',
+        'research_share',
     ];
 
     public function user()
