@@ -378,33 +378,33 @@
 	display: flex;
 	flex-direction: column;
 }
-.info-list .info-row {
+.info-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 	padding: 10px 0;
 	border-bottom: 1px solid var(--border);
 }
-.info-list .info-row:last-child {
+.info-row:last-child {
 	border-bottom: none;
 }
-.info-list .info-row--block {
+.info-row--block {
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 4px;
 }
-.info-list .info-row--block-sm {
+.info-row--block-sm {
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 2px;
 }
-.info-list .info-icon {
+.info-row .info-icon {
 	color: var(--primary);
 	flex-shrink: 0;
 	font-size: 15px;
 	line-height: 1;
 }
-.info-list .info-key {
+.info-row .info-key {
 	font-size: 10px;
 	font-weight: 700;
 	letter-spacing: 1px;
@@ -412,35 +412,35 @@
 	color: #5a5780;
 	min-width: 72px;
 }
-.info-list .info-val {
+.info-row .info-val {
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--navy);
 	margin-left: auto;
 	text-align: right;
 }
-.info-list .info-val--accent {
+.info-row .info-val--accent {
 	color: var(--accent);
 }
-.info-list .info-val--primary {
+.info-row .info-val--primary {
 	color: var(--primary);
 }
-.info-list .info-val--warning {
+.info-row .info-val--warning {
 	color: var(--warning);
 }
-.info-list .info-row-inner {
+.info-row .info-row-inner {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	width: 100%;
 }
-.info-list .info-hint {
+.info-row .info-hint {
 	font-size: 11px;
 	font-weight: 500;
 	color: var(--text-muted);
 	padding-left: 23px;
 }
-.info-list .info-hint--warning {
+.info-row .info-hint--warning {
 	font-size: 11px;
 	font-weight: 600;
 	color: var(--warning);
@@ -996,6 +996,105 @@
         background: var(--success) !important;
     }
 
+    /* Host card */
+    .session-user{
+        background: var(--success-soft);
+        border: 1px solid var(--border);
+    }
+    .session-user .spk-row{
+        border-right: 1px solid #e0dcf2;
+    }
+    .session-user .host-sec-title{
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--navy);
+        padding: 8px 16px;
+        border-radius: 8px;
+        margin: -26px -28px 14px;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        color: #fff;
+        background: linear-gradient(135deg, #40a670 0%, #d6e6de 40%, #cce9da 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    .session-user .host-sec-title::before {
+        content: '';
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        border: 28px solid rgb(116 201 155 / 21%);
+        right: -10px;
+        top: -20px;
+    }
+    .session-user .host-sec-title::after {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 16px solid rgb(129 212 168 / 20%);
+        right: 68px;
+        top: 10px;
+    }
+    /* Speakers */
+    .spk-row {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .spk-row:first-of-type {
+        padding-top: 0;
+    }
+    .spk-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .spk-row .spk-ava {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 800;
+        flex-shrink: 0;
+        background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+        color: #fff;
+        margin-top: 4px;
+    }
+    .spk-row .spk-ava img {
+        border-radius: 6px;
+    }
+    .spk-row .spk-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+    }
+    .spk-row .spk-role {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1;
+    }
+    .spk-row .spk-bio {
+        font-size: 13px;
+        color: var(--text-body);
+        line-height: 1.7;
+        font-weight: 500;
+    }
+    .social{
+        gap: 0.5rem;
+    }
+    .social a:hover{
+        opacity: .5;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1199,7 +1298,7 @@
                     <!-- ── LEFT COLUMN ── -->
                     <div class="col-lg-8">
                         <!-- About -->
-                        <div class="rc-card pb mb-3">
+                        <div class="rc-card pb mb-4">
                             <div class="sec-label">Workshop Details</div>
                                 @if(!empty($workshopDetails->banner))
                                     <div class="review-banner-placeholder"> 
@@ -1247,7 +1346,7 @@
                         </div>
                         <!-- Agenda -->
                         @if($workshopDetails->sessions && count($workshopDetails->sessions) > 0)
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 <div class="sec-label">Session Agenda</div>
                                 @foreach($workshopDetails->sessions as $sns)
                                     <div class="agenda-item">
@@ -1288,8 +1387,8 @@
                         @endif
                         <!-- Speakers -->
                         @if($workshopDetails->speakers && count($workshopDetails->speakers) > 0)
-                            <div class="rc-card pb mb-3">
-                                <div class="sec-label">Speakers</div>
+                            <div class="rc-card pb mb-4">
+                                <div class="sec-label">Session Speakers</div>
                                 <div class="row g-3">
                                     @foreach($workshopDetails->speakers as $spk)
                                         <div class="col-md-6">
@@ -1348,12 +1447,89 @@
                                 </div>
                             </div>
                         @endif
+
+                        @if(!empty($workshopDetails->host_company_id) || !empty($workshopDetails->host_member_id))
+                            <div class="rc-card pb mb-4 session-user">
+                                @php
+                                    $member = $workshopDetails->hostMember;
+                                    $company = $workshopDetails->hostCompany;
+
+                                    $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
+                                    $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
+                                @endphp
+                                @if(!empty($workshopDetails->host_company_id) && $company)
+                                    <div class="host-sec-title">
+                                        Organizer
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="spk-row">
+                                                <div class="spk-ava">
+                                                    @if($workshopDetails->host_company_id && $company && $company->logo)
+                                                        <img src="{{ tmp_aws_media($company->logo) }}" alt="Company" class="img-fluid">
+                                                    @else
+                                                        <i class="fi fi-rr-user" data-tooltip="Company"></i>
+                                                    @endif
+                                                </div>
+                                                <div>
+                                                    <div class="spk-name">
+                                                        {{ $company->name ?? '' }}
+                                                    </div>
+                                                    <div class="spk-role">{{ $company->email ?? '' }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if(!empty($workshopDetails->host_member_id) && $member)
+                                    <div class="host-sec-title">
+                                        Tutor's Profile
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="spk-row">
+                                                <div class="spk-ava">
+                                                    {{ $firstInitial }}{{ $lastInitial }}
+                                                </div>
+                                                <div>
+                                                    <div class="spk-name">
+                                                        <a href="{{ url('admin/member-profile')}}/{{$member->id}}" class="bold-line hov_clr">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>
+                                                    </div>
+
+                                                    <div class="spk-role my-1">{{ $member->membership_number ?? '' }}</div>
+                                                    <div class="spk-role">{{ $member->designation ?? '' }}</div>
+                                                    <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
+                                                    <span class="spk-role">{{ $member->country->name ?? '' }}</span>
+                                                    <div class="d-flex social">
+                                                        <a href="javascript:void()" class="act-link">LinkedIn ↗</a>
+                                                        <a href="javascript:void()" class="act-link">Google Scholar ↗</a>
+                                                        <a href="javascript:void()" class="act-link">ORCID ↗</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <div class="info-row d-block">
+                                                <div class="info-key">Bio / Areas of Expertise</div>
+                                                <div class="info-val text-start">
+                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, maiores.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
+                        @endif
                     </div>
                     <!-- /col-lg-8 -->
                     <!-- ── SIDEBAR ── -->
                     <div class="col-lg-4">
                         <!-- Event Info -->
-                        <div class="rc-card pb mb-3">
+                        <div class="rc-card pb mb-4">
                             <div class="sec-label sec-label--tight">Workshop Info</div>
                             <div class="info-list">
                                 <div class="info-row">
@@ -1522,7 +1698,7 @@
                             $isParticipation = $workshopDetails->certificate_participation;
                         @endphp 
                         @if(!is_null($isCompletion) || !is_null($isParticipation))
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 @if(!is_null($isCompletion))
                                 <div class="host-row">
                                     <div class="host-ava">
@@ -1584,7 +1760,7 @@
                             </div>
                         </div> --}}
                         <!-- Organizer -->
-                        @if(!empty($workshopDetails->host_company_id) || !empty($workshopDetails->host_member_id))
+                        {{-- @if(!empty($workshopDetails->host_company_id) || !empty($workshopDetails->host_member_id))
                             <div class="rc-card pb mb-3">
                                 @php
                                     $member = $workshopDetails->hostMember;
@@ -1605,13 +1781,11 @@
                                             </div>
                                             <div>
                                             <div class="org-name">{{ $company->name ?? '' }}</div>
-                                            {{-- <div class="org-role">Primary Organizer</div> --}}
                                             <div class="org-email">{{ $company->email ?? '' }}</div>
                                             </div>
                                         </div>
                                     </div>
                                 @endif
-                                <!-- Host -->
                                 @if(!empty($workshopDetails->host_member_id) && $member)
                                     <div class="sec-label sec-label--tight">Host</div>
                                     <div class="d-flex gap-3">
@@ -1630,119 +1804,122 @@
                                     </div>
                                 @endif 
                             </div>
-                        @endif
+                        @endif --}}
                     <!-- /col-lg-4 -->
                 </div>
                 <!-- /row -->
                 <!-- ── STATS STRIP ── -->
-                <div class="row g-3 mb-4">
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num">{{ $workshopDetails->event_reg_members()->count()  }}</div>
-                            <div class="stat-lbl">Registered Members</div>
-                            <div class="stat-sub">of {{ $workshopDetails->capacity  }} capacity</div>
+                <div class="col-md-12 mb-4 mt-0">
+                    <div class="row">
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num">{{ $workshopDetails->event_reg_members()->count()  }}</div>
+                                <div class="stat-lbl">Registered Members</div>
+                                <div class="stat-sub">of {{ $workshopDetails->capacity  }} capacity</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num stat-num--success">0</div>
-                            <div class="stat-lbl">Attendance</div>
-                            <div class="stat-sub">Total</div>
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num stat-num--success">0</div>
+                                <div class="stat-lbl">Attendance</div>
+                                <div class="stat-sub">Total</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num stat-num--primary">0</div>
-                            <div class="stat-lbl">Revenue Collected</div>
-                            <div class="stat-sub">Paid</div>
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num stat-num--primary">0</div>
+                                <div class="stat-lbl">Revenue Collected</div>
+                                <div class="stat-sub">Paid</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
-                            <div class="stat-lbl">Days to Workshop</div>
-                            <div class="stat-sub"> 
-                                {{ $startDate->format('d M Y')}},
-                                {{ $startDate->format('g:i A')}}
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
+                                <div class="stat-lbl">Days to Workshop</div>
+                                <div class="stat-sub"> 
+                                    {{ $startDate->format('d M Y')}},
+                                    {{ $startDate->format('g:i A')}}
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ── MAIN ── -->
-                <div class="rc-card pb">
-                    <!-- Table header -->
-                    <div class="row align-items-center g-2 mb-3">
-                        <div class="col-auto">
-                            <div class="tbl-title">
-                                <i class="fi fi-rr-users"></i>
-                                Registered Members List
-                               @if($workshopDetails->event_reg_members()->count() > 0) <span class="cnt-badge"> ({{ $workshopDetails->event_reg_members()->count() }})</span> @endif
+                <div class="col-md-12 mt-0">
+                    <div class="rc-card pb">
+                        <!-- Table header -->
+                        <div class="row align-items-center g-2 mb-4">
+                            <div class="col-auto">
+                                <div class="tbl-title">
+                                    <i class="fi fi-rr-users"></i>
+                                    Registered Members List
+                                   @if($workshopDetails->event_reg_members()->count() > 0) <span class="cnt-badge"> ({{ $workshopDetails->event_reg_members()->count() }})</span> @endif
+                                </div>
+                            </div>
+                            <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">
+                                <div class="search-wrap">
+                                    <i class="fi fi-rr-search"></i>
+                                    <input type="text" class="search-input" id="search_input" placeholder="Search members…"/>
+                                </div>
+                                <select class="filter-select" id="type_filtering">
+                                    <option value="">All Types</option>
+                                    <option value="1">Student</option>
+                                    <option value="2">PhD Applicant</option>
+                                    <option value="5">Faculty</option>
+                                    <option value="4">PhD Candidate</option>
+                                </select>
+                                <button class="btn-rc btn-rc-primary add-btn" onclick="toggleAddForm()">
+                                <i class="fi fi-rr-plus"></i> Add New
+                                </button>
                             </div>
                         </div>
-                        <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">
-                            <div class="search-wrap">
-                                <i class="fi fi-rr-search"></i>
-                                <input type="text" class="search-input" id="search_input" placeholder="Search members…"/>
+                        <!-- Inline Add Form -->
+                        <div id="inlineAddForm" class="inline-form" style="display:none;">
+                            <div class="inline-form__header">
+                                <span class="inline-form__title">Add New Member</span>
+                                <button onclick="toggleAddForm()" class="inline-form__close">×</button>
                             </div>
-                            <select class="filter-select" id="type_filtering">
-                                <option value="">All Types</option>
-                                <option value="1">Student</option>
-                                <option value="2">PhD Applicant</option>
-                                <option value="5">Faculty</option>
-                                <option value="4">PhD Candidate</option>
-                            </select>
-                            <button class="btn-rc btn-rc-primary add-btn" onclick="toggleAddForm()">
-                            <i class="fi fi-rr-plus"></i> Add New
-                            </button>
-                        </div>
-                    </div>
-                    <!-- Inline Add Form -->
-                    <div id="inlineAddForm" class="inline-form" style="display:none;">
-                        <div class="inline-form__header">
-                            <span class="inline-form__title">Add New Member</span>
-                            <button onclick="toggleAddForm()" class="inline-form__close">×</button>
-                        </div>
-                        <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
-                            <div class="row g-2 align-items-end"> 
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                                <input type="hidden" name="event_id" value="{{ $workshopDetails->id }}" />
-                                <div class="col-md-3 form-group">
-                                    <label class="form-label">Membership No. <span class="req">*</span></label>
-                                    <div class="inline-input-wrap">
-                                    <input id="typeahead" type="text" class="form-control inline-input" placeholder="e.g. MEM-00512" autocomplete="off"/>
-                                    <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id') }}">
-                                    <div id="inlineSpinner" class="inline-spinner">
-                                        <i class="fi fi-rr-rotate-right"></i>
+                            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
+                                <div class="row g-2 align-items-end"> 
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                                    <input type="hidden" name="event_id" value="{{ $workshopDetails->id }}" />
+                                    <div class="col-md-3 form-group">
+                                        <label class="form-label">Membership No. <span class="req">*</span></label>
+                                        <div class="inline-input-wrap">
+                                        <input id="typeahead" type="text" class="form-control inline-input" placeholder="e.g. MEM-00512" autocomplete="off"/>
+                                        <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id') }}">
+                                        <div id="inlineSpinner" class="inline-spinner">
+                                            <i class="fi fi-rr-rotate-right"></i>
+                                        </div>
+                                        </div>
+                                        <div id="inlineHint" class="inline-hint">Enter membership number to lookup</div>
                                     </div>
+                                    <div class="col-md-3 form-group">
+                                        <label class="form-label">Member Name</label>
+                                        <input id="inlineNameInput" type="text" class="form-control inline-input inline-input--ro member_name" placeholder="Auto-filled" disabled/>
                                     </div>
-                                    <div id="inlineHint" class="inline-hint">Enter membership number to lookup</div>
+                                    <div class="col-md-3 form-group">
+                                        <label class="form-label">Payment <span class="req">*</span></label>
+                                        <select name="inline_payment" id="inlinePayment" class="form-control inline-input">
+                                            <option selected disabled>— Select —</option>
+                                            <option value="paid">Paid</option>
+                                            <option value="waived">Waived</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Note</label>
+                                        <input id="inlineNote" type="text" name="comments" class="form-control inline-input" placeholder="Optional note…"/>
+                                    </div> 
                                 </div>
-                                <div class="col-md-3 form-group">
-                                    <label class="form-label">Member Name</label>
-                                    <input id="inlineNameInput" type="text" class="form-control inline-input inline-input--ro member_name" placeholder="Auto-filled" disabled/>
+                                <div class="d-flex justify-content-end mt-3">
+                                    <button class="btn-rc btn-rc-primary submit-btn">Add Member</button>
                                 </div>
-                                <div class="col-md-3 form-group">
-                                    <label class="form-label">Payment <span class="req">*</span></label>
-                                    <select name="inline_payment" id="inlinePayment" class="form-control inline-input">
-                                        <option selected disabled>— Select —</option>
-                                        <option value="paid">Paid</option>
-                                        <option value="waived">Waived</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-3">
-                                    <label class="form-label">Note</label>
-                                    <input id="inlineNote" type="text" name="comments" class="form-control inline-input" placeholder="Optional note…"/>
-                                </div> 
-                            </div>
-                            <div class="d-flex justify-content-end mt-3">
-                                <button class="btn-rc btn-rc-primary submit-btn">Add Member</button>
-                            </div>
-                        </form> 
-                        <div id="inlineError" class="inline-error" style="display:none;"></div>
+                            </form> 
+                            <div id="inlineError" class="inline-error" style="display:none;"></div>
+                        </div>
+                        <div id="workshop_member_list"></div>
                     </div>
-
-                    <div id="workshop_member_list"></div>
                 </div>
 
             </div>

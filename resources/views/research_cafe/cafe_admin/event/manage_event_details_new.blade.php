@@ -1295,7 +1295,7 @@
                         <!-- Speakers -->
                         @if($eventDetails->speakers && count($eventDetails->speakers) > 0)
                             <div class="rc-card pb mb-3">
-                                <div class="sec-label">Speakers</div>
+                                <div class="sec-label">Session Speakers</div>
                                 <div class="row g-3">
                                     @foreach($eventDetails->speakers as $spk)
                                         <div class="col-md-6">
