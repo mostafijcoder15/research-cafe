@@ -1136,11 +1136,11 @@
                                                         <label class="form-label">Visibility</label>
                                                         <select class="form-control" name="visibility" id="fVisibility">
                                                             <option value="public" {{ $community->visibility == 'public' ? 'selected' : '' }}>
-                                                                Public (visible to all)
+                                                                Open to all members
                                                             </option>
 
                                                             <option value="unlisted" {{ $community->visibility == 'unlisted' ? 'selected' : '' }}>
-                                                                Unlisted (link only)
+                                                                Restricted to specific members
                                                             </option>
                                                         </select>
                                                     </div>
@@ -1648,11 +1648,11 @@
                                                         <label class="form-label">Visibility</label>
                                                         <select class="form-control" name="visibility" id="fVisibility2">
                                                             <option value="public" {{ $community->visibility == 'public' ? 'selected' : '' }}>
-                                                                Public (visible to all)
+                                                               Open to all members
                                                             </option>
 
                                                             <option value="unlisted" {{ $community->visibility == 'unlisted' ? 'selected' : '' }}>
-                                                                Unlisted (link only)
+                                                                Restricted to specific members
                                                             </option>
                                                         </select>
                                                     </div>
