@@ -1205,7 +1205,7 @@
                                 </div>
                                 <div>
                                     <div class="bold-line-sm">Welcome to the UK Community, Sara!</div>
-                                    <div class="welcome-text-sub">Stay updated with posts from your advisors and ambassadors, and RSVP to upcoming events.</div>
+                                    <div class="welcome-text-sub">{{ $community->welcome_msg }}</div>
                                 </div>
                                 <button class="welcome-close" onclick="document.getElementById('welcomeBanner').remove()">×</button>
                             </div>
@@ -2449,7 +2449,7 @@
                                         </select>
                                     </div>
                                     <div class="col-md-12 text-end">
-                                        <button type="button" class="btn gen_btn_cl me-2">Close</button>
+                                        <button type="button" class="btn gen_btn_cl me-2 cancel-event-btn">Close</button>
                                         <button class="btn gen_btn">Save</button>
                                     </div>
                                 </div>
@@ -2813,6 +2813,11 @@
     $(".create-event-form").hide();
     $(".create-event-btn").click(function(){
         $(".create-event-form").slideToggle(200);
+    });
+
+    $(".cancel-event-btn").click(function () {
+        $(this).closest("form")[0].reset();
+        $(".create-event-form").slideUp(200);
     });
 
     /* ── SESSION FORMAT ── */

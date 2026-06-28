@@ -1107,8 +1107,8 @@
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Visibility</label>
                                                         <select class="form-control" name="visibility">
-                                                            <option value="public">Public (visible to all)</option>
-                                                            <option value="unlisted">Unlisted (link only)</option>
+                                                            <option value="public">Open to all members</option>
+                                                            <option value="unlisted">Restricted to specific members</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-12 form-group">
@@ -1556,8 +1556,8 @@
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Visibility</label>
                                                         <select class="form-control" name="visibility" id="fVisibility2">
-                                                            <option value="public">Public (visible to all)</option>
-                                                            <option value="unlisted">Unlisted</option>
+                                                            <option value="public">Open to all members</option>
+                                                            <option value="unlisted">Restricted to specific members</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-12 form-group">
