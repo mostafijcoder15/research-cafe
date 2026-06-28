@@ -352,6 +352,13 @@
     ════════════════════════════════════════════ */
     .post{
         margin-bottom: 1.5rem;
+        position: relative;
+    }
+    .post .btns{
+        position: absolute;
+        right: 16px;
+        display: flex;
+        top: 16px;
     }
     .post .flex-item .left{
         width: 36px;
@@ -390,6 +397,7 @@
         display: flex;
         gap: 9px;
         margin-bottom: 9px;
+        position: relative;
     }
     .post .comment-thread .comment-row .comment-av {
         width: 28px;
@@ -402,6 +410,9 @@
         font-weight: 700;
         flex-shrink: 0;
         background: var(--surface);
+    }
+    .post .comment-thread .comment-row .comment-av img{
+        border-radius: 50%;
     }
     .post .comment-thread .comment-row .comment-bubble {
         background: var(--surface);
@@ -419,9 +430,20 @@
         font-size: 9px;
         margin-left: 4px;
     }
+    .post .comment-thread .comment-row .comment-bubble .comment-author .light-text {
+        font-weight: 400;
+        font-size: 11px;
+        margin-left: 4px;
+    }
     .post .comment-thread .comment-row .comment-bubble .comment-text {
         font-size: 12.5px;
         line-height: 1.55;
+    }
+    .post .comment-thread .comment-row .btns {
+        position: absolute;
+        right: 8px;
+        display: flex;
+        top: 8px;
     }
     .post .comment-thread .comment-input-row {
         display: flex;
@@ -1227,7 +1249,8 @@
                                             <input type="text" class="form-control" placeholder="Enter link here">
                                         </button>
                                         {{-- <button class="compose-tool"><i class="fi fi-rr-tags"></i> Tag</button> --}}
-                                        <button class="btn gen_btn compose-submit ms-auto" onclick="submitPost()"><i class="fi fi-rr-paper-plane me-1"></i> Post</button>
+                                        <button type="button" class="btn gen_btn_cl ms-auto"><i class="fi fi-rr-cross"></i></button>
+                                        <button class="btn gen_btn compose-submit" onclick="submitPost()"><i class="fi fi-rr-paper-plane me-1"></i> Post</button>
                                     </div>
                                 </div>
                             </div>
@@ -1242,6 +1265,18 @@
                             </div>
                             <!-- POST: Pinned announcement -->
                             <div class="rc-card post" data-type="announcements">
+                                <div class="btns">
+                                    <div class="action_btn" data-tooltip="Edit">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </a>
+                                    </div>
+                                    <div class="action_btn" data-tooltip="Delete">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
                                 <div class="flex-item">
                                     <div class="left">
                                         RM
@@ -1271,6 +1306,7 @@
                                 <div class="post-actions">
                                     <div class="inner">
                                         <button class="post-act-btn" onclick="toggleLike(this)"><i class="fi fi-rr-heart"></i> 42</button>
+                                        <button class="post-act-btn open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'community_post_liked'])}}" data-title="LIKED BY"><i class="fi fi-rr-heart"></i> 42</button>
                                         <div class="post-act-sep"></div>
                                         <button class="post-act-btn" onclick="toggleComments('c1')"><i class="fi fi-rr-comment"></i> 2</button>
                                         {{-- <div class="post-act-sep"></div>
@@ -1279,17 +1315,52 @@
                                     </div>
                                     <div class="comment-thread" id="c1" style="display:none;">
                                         <div class="comment-row">
-                                            <div class="comment-av">TN</div>
+                                            <div class="comment-av">
+                                                {{-- TN --}}
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                            </div>
                                             <div class="comment-bubble">
-                                            <div class="comment-author">Tom Nguyen <span class="role-member">Member</span></div>
-                                            <div class="comment-text">So excited about this! Looking forward to connecting with more UK researchers 🎉</div>
+                                                <div class="comment-author">
+                                                    Tom Nguyen 
+                                                    <span class="role-member">Member</span>
+                                                    <span class="light-text">30 Dec 2024, 1:11 AM</span>
+                                                </div>
+                                                <div class="comment-text">So excited about this! Looking forward to connecting with more UK researchers 🎉</div>
+                                            </div>
+                                            <div class="btns">
+                                                <div class="action_btn" data-tooltip="Edit">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-pencil"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="action_btn" data-tooltip="Delete">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="comment-row">
                                             <div class="comment-av">KL</div>
                                             <div class="comment-bubble">
-                                            <div class="comment-author">Kezia Lim <span class="role-member">Member</span></div>
-                                            <div class="comment-text">This is wonderful! Will there be interdisciplinary events too?</div>
+                                                <div class="comment-author">
+                                                    Kezia Lim 
+                                                    <span class="role-member">Member</span>
+                                                    <span class="light-text">30 Dec 2024, 1:11 AM</span>
+                                                </div>
+                                                <div class="comment-text">This is wonderful! Will there be interdisciplinary events too?</div>
+                                            </div>
+                                            <div class="btns">
+                                                <div class="action_btn" data-tooltip="Edit">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-pencil"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="action_btn" data-tooltip="Delete">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="comment-input-row">
@@ -1302,6 +1373,18 @@
                             </div>
                             <!-- EVENT PREVIEW POST -->
                             <div class="rc-card post event" data-type="events">
+                                <div class="btns">
+                                    <div class="action_btn" data-tooltip="Edit">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </a>
+                                    </div>
+                                    <div class="action_btn" data-tooltip="Delete">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
                                 <div class="flex-item">
                                     <div class="left">
                                         SR
@@ -1358,6 +1441,18 @@
                             </div>
                             <!-- RESOURCE POST -->
                             <div class="rc-card post" data-type="resources">
+                                <div class="btns">
+                                    <div class="action_btn" data-tooltip="Edit">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </a>
+                                    </div>
+                                    <div class="action_btn" data-tooltip="Delete">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
                                 <div class="flex-item">
                                     <div class="left">
                                         JM
@@ -1401,8 +1496,24 @@
                                         <div class="comment-row">
                                             <div class="comment-av">TN</div>
                                             <div class="comment-bubble">
-                                            <div class="comment-author">Tom Nguyen <span class="role-member">Member</span></div>
-                                            <div class="comment-text">So excited about this! Looking forward to connecting with more UK researchers 🎉</div>
+                                                <div class="comment-author">
+                                                    Tom Nguyen 
+                                                    <span class="role-member">Member</span>
+                                                    <span class="light-text">30 Dec 2024, 1:11 AM</span>
+                                                </div>
+                                                <div class="comment-text">So excited about this! Looking forward to connecting with more UK researchers 🎉</div>
+                                            </div>
+                                            <div class="btns">
+                                                <div class="action_btn" data-tooltip="Edit">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-pencil"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="action_btn" data-tooltip="Delete">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="comment-input-row">
@@ -1415,6 +1526,18 @@
                             </div>
                             <!-- DISCUSSION POST -->
                             <div class="rc-card post" data-type="discussions">
+                                <div class="btns">
+                                    <div class="action_btn" data-tooltip="Edit">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </a>
+                                    </div>
+                                    <div class="action_btn" data-tooltip="Delete">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
                                 <div class="flex-item">
                                     <div class="left">
                                         SR
@@ -1451,17 +1574,51 @@
                                     </div>
                                     <div class="comment-thread" id="c3" style="display:none;">
                                         <div class="comment-row">
-                                            <div class="comment-av">TN</div>
+                                            <div class="comment-av">
+                                                {{-- TN --}}
+                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                            </div>
                                             <div class="comment-bubble">
-                                            <div class="comment-author">Tom Nguyen <span class="role-member">Member</span></div>
-                                            <div class="comment-text">So excited about this! Looking forward to connecting with more UK researchers 🎉</div>
+                                                <div class="comment-author">
+                                                    Tom Nguyen <span class="role-member">Member</span>
+                                                    <span class="light-text">30 Dec 2024, 1:11 AM</span>
+                                                </div>
+                                                <div class="comment-text">So excited about this! Looking forward to connecting with more UK researchers 🎉</div>
+                                            </div>
+                                            <div class="btns">
+                                                <div class="action_btn" data-tooltip="Edit">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-pencil"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="action_btn" data-tooltip="Delete">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="comment-row">
                                             <div class="comment-av">KL</div>
                                             <div class="comment-bubble">
-                                            <div class="comment-author">Kezia Lim <span class="role-member">Member</span></div>
-                                            <div class="comment-text">This is wonderful! Will there be interdisciplinary events too?</div>
+                                                <div class="comment-author">
+                                                    Kezia Lim 
+                                                    <span class="role-member">Member</span>
+                                                    <span class="light-text">30 Dec 2024, 1:11 AM</span>
+                                                </div>
+                                                <div class="comment-text">This is wonderful! Will there be interdisciplinary events too?</div>
+                                            </div>
+                                            <div class="btns">
+                                                <div class="action_btn" data-tooltip="Edit">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-pencil"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="action_btn" data-tooltip="Delete">
+                                                    <a href="javascript:void()">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="comment-input-row">
@@ -1474,6 +1631,18 @@
                             </div>
                             <!-- ANNOUNCEMENT POST -->
                             <div class="rc-card post" data-type="announcements">
+                                <div class="btns">
+                                    <div class="action_btn" data-tooltip="Edit">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </a>
+                                    </div>
+                                    <div class="action_btn" data-tooltip="Delete">
+                                        <a href="javascript:void()">
+                                            <i class="fi fi-rr-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
                                 <div class="flex-item">
                                     <div class="left">
                                         AK
@@ -2450,7 +2619,7 @@
         const html = btn.innerHTML;
         const num = parseInt(html.replace(/<[^>]*>/g, '').trim());
         const liked = btn.classList.contains('liked');
-        const icon = liked ? '<i class="fi fi-sr-heart"></i>' : '<i class="fi fi-rr-heart"></i>';
+        const icon = liked ? '<i class="fi fi-rr-heart"></i>' : '<i class="fi fi-rr-heart"></i>';
         btn.innerHTML = icon + ' ' + (liked ? num + 1 : num - 1);
     }
 

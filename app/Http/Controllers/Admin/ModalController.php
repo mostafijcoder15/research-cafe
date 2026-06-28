@@ -45,6 +45,8 @@ class ModalController extends Controller{
 
         }elseif($name=="host_profile_edit"){
             $data['hostUser'] = HostManagement::with('user')->find($req->id);
+        }elseif($name=="community_post_liked"){
+            
         }elseif($name=="community_evant_details"){
 
             $data['community_events'] = Event::find($req->id); 

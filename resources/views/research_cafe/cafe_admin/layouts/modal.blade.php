@@ -4,6 +4,9 @@
   } */
   .modal.show .modal-dialog {
       max-width: 540px;
+      display: flex;
+      align-items: center;
+      min-height: calc(100% - 3.5rem);
   }
   .modal-content {
       background-color: transparent;

@@ -237,7 +237,7 @@
     
                             @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 2) <!--2 for approved-->
                                 <li class="list-inline-item mb-0">
-                                    <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard']) ? 'current' : '' }}">
+                                    <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']) ? 'current' : '' }}">
                                         <i class="fi fi-rr-house-user"></i>
                                         Host Dashboard
                                     </a>
@@ -907,6 +907,10 @@
                             <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                             <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
                         @else --}}
+                        @if (Request::is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']))
+                            <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
+                            <li><a href="{{ url('/host-earnings') }}" class="sub-menu-item">Host Earnings</a></li>
+                        @else
                             <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                             {{-- <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}
                             <li><a href="{{ url('/my-booking') }}" class="sub-menu-item">My Booking</a></li>
@@ -979,6 +983,7 @@
                                     <li><a href="javascript:void(0)" class="sub-menu-item">Become a Consultant</a></li>
                                 @endif
                             @endif --}}
+                        @endif
                 </ul><!--end navigation menu-->
             </div><!--end navigation-->
         </div><!--end container-->
