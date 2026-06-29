@@ -61,6 +61,50 @@
 	align-items: center;
 	gap: 4px;
 }
+/* ============================================================
+   OTHER CARDS
+   ============================================================ */
+.list-rows .list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+.list-rows .list-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.list-rows .list-row:first-child {
+    padding-top: 0;
+}
+.list-rows .list-row .list-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.list-rows .list-row .list-val {
+    color: var(--navy);
+    font-weight: 700;
+    margin-left: auto;
+}
+.amount-box .amount-line {
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+}
+.amount-box .sub-line {
+    font-size: 12px;
+    font-weight: 600;
+}
+.amount-box .sub-line .fi {
+    top: 2px;
+    position: relative;
+}
 </style>
 @endpush
 @section('content')
@@ -166,6 +210,45 @@
                                 <div class="summary-count">5</div>
                                 <div class="summary-title">Consultant Joined</div>
                                 <div class="summary-meta summary-meta-up">This month</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sec-label">
+                    Revenue & Payments
+                </div>
+                <div class="row mb-4 g-3">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card mb-4">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Monthly Revenue</span>
+                                <span class="light-text">June 2026</span>
+                            </div>
+                            <div class="rc-card-body p-0">
+                                <div class="amount-box mb-3">
+                                    <div class="amount-line">£48,240</div>
+                                    <div class="sub-line text-success">
+                                        <i class="fi fi-rr-arrow-small-up"></i>
+                                        +£8,120 vs last month
+                                    </div>
+                                </div>
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">Events</span>
+                                        <span class="list-val">£32,800</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Workshops</span>
+                                        <span class="list-val">£9,440</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Courses</span>
+                                        <span class="list-val">£6,000</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
