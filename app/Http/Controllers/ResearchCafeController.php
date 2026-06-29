@@ -439,7 +439,7 @@ class ResearchCafeController extends Controller
 
         $stats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->selectRaw("
                 COUNT(*) as total_bookings,
@@ -481,7 +481,7 @@ class ResearchCafeController extends Controller
 
         $nextBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->where('e.start_date', '>', now())
             ->orderBy('e.start_date', 'asc')
@@ -510,7 +510,7 @@ class ResearchCafeController extends Controller
 
         $tabBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->when($nextBooking, function ($query) use ($nextBooking) {
                 $query->where('sr.id', '!=', $nextBooking->id);
@@ -534,7 +534,7 @@ class ResearchCafeController extends Controller
 
         $bookingDates = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
             ->groupBy('date')
