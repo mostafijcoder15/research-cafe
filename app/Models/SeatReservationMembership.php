@@ -5,7 +5,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class SeatReservationMembership extends Model
 { 
-     protected $fillable = [
+    protected $table = 'seat_reservation_memberships';
+
+    protected $fillable = [
         'event_id',
         'member_id', 
         'ref_no', 
