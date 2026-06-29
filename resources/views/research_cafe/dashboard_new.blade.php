@@ -2936,7 +2936,7 @@
                             <div class="featured-banner">
                                 <div class="inner">
                                     <div class="bold-line">
-                                        <a href="{{ url('/event/details/'.$latestCourse->id) }}" class="title hov_clr">{{ $latestCourse->title }}</a>
+                                        <a href="{{ url('/event/details/'. $latestCourse->id) }}" class="title hov_clr">{{ $latestCourse->title }}</a>
                                     </div>
                                     <p class="mb-4">{{ $latestCourse->summary }}</p>
                                 </div>
@@ -3273,7 +3273,7 @@
                                         </div>
                                         <div class="card-body">
                                             <div class="gen-badge course mb-2">Course</div>
-                                            <a href="{{ url('/event/details/'. $course->id) }})" class="title hov_clr d-block">{{ $course->title }}</a>
+                                            <a href="{{ url('/event/details/'. $course->id) }}" class="title hov_clr d-block">{{ $course->title }}</a>
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-stats"></i>
                                                     Duration

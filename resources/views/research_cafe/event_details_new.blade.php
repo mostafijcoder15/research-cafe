@@ -885,16 +885,8 @@ course-page
                                     <i class="fi fi-rr-marker"></i>
                                     <span>{{ optional($eventDetails->audienceCountry)->name }}</span>
                                 @endif
-                                @php
-                                    $session_type = [
-                                        'event' => 'Event',
-                                        'workshop' => 'Work',
-                                        'course' => 'Course',
-                                    ];
-
-                                    $sessionType = $cresession_typeate_type[$eventDetails->create_type] ?? 'Event';
-                                @endphp
-                                <span>{{ $sessionType }}</span>
+                                
+                                <span>{{ $contentType }}</span>
                             </span>
                         @endif
                         <div class="sec-eyebrow">
@@ -1386,48 +1378,87 @@ course-page
                         <div class="sidebar-col">
                             <!-- Registration Card -->
                             <div class="reg-card">
+                                @php
+                                    $capacity = (int) ($eventDetails->capacity ?? 0);
+                                    $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);
+                                    $filledPercent = $capacity > 0 ? ($totalRegMembers / $capacity) * 100 : 0;
+                                    $remaining = max($capacity - $totalRegMembers, 0);
+                                    $isFull = $remaining === 0;
+                                    $is_booked = false;
+                                    $reserved = null;
+
+                                    if (!empty($cafeUser?->id)) {
+                                        $is_booked = \DB::table('seat_reservations')
+                                            ->where('event_id', $eventDetails->id)
+                                            ->where('user_id', $cafeUser->id)
+                                            ->exists();
+
+                                        if ($is_booked) {
+                                            $reserved = \DB::table('seat_reservations')
+                                                ->where('event_id', $eventDetails->id)
+                                                ->where('user_id', $cafeUser->id)
+                                                ->first();
+                                        }
+                                    }
+                                @endphp
                                 <div class="reg-card-hero">
-                                    <div class="reg-fee-pill">
-                                        Admission Fee:
-                                        @if(!$isFree && !empty($amount))
-                                            {{ $eventDetails->admission_currency}}
-                                            {{ $formattedAmount }}
+                                    @if(!$is_booked)
+                                        <div class="reg-fee-pill">
+                                            Admission Fee:
+                                            @if(!$isFree && !empty($amount))
+                                                {{ $eventDetails->admission_currency}}
+                                                {{ $formattedAmount }}
+                                            @else
+                                                Free
+                                            @endif
+                                        </div>
+                                    @endif
+
+                                    <div class="reg-heading">
+                                        @if(!$is_booked)
+                                            Reserve Your Spot
                                         @else
-                                            Free
+                                            Registration Confirmed
                                         @endif
                                     </div>
-
-                                    <div class="reg-heading">Reserve Your Spot</div>
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
                                 </div>
-                                @if(!empty($eventDetails->registration_deadline))
+                                @if(!empty($eventDetails->registration_deadline) && !$is_booked)
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
                                         Registration closes {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
                                     </div>
+                                @elseif($reserved)
+                                    <div class="reg-deadline">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Booked on: {{ \Carbon\Carbon::parse($reserved->reserved_at,'UTC')->format('d M Y, h:i A')  }}
+                                    </div> 
                                 @endif
                                 <div class="reg-body">
-                                    @php
-                                        $capacity = (int) ($eventDetails->capacity ?? 0);
-                                        $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);
-                                        $filledPercent = $capacity > 0 ? ($totalRegMembers / $capacity) * 100 : 0;
-                                        $remaining = max($capacity - $totalRegMembers, 0);
-                                        $isFull = $remaining === 0;
-                                    @endphp
-                                    <div class="cap-row">
+                                    
+                                    {{-- <div class="cap-row">
                                         <span class="cap-label">Seats filled</span>
                                         <span class="cap-count">{{ $totalRegMembers }} / {{ $capacity }}</span>
-                                    </div>
-                                    <div class="cap-track">
+                                    </div> --}}
+                                    {{-- <div class="cap-track">
                                         <div class="cap-fill" style="width: {{ min(100, $filledPercent) }}%;" ></div>
-                                    </div>
-                                    <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
+                                    </div> --}}
+                                    {{-- <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
                                         <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
                                             <i class="fi fi-rr-check-circle"></i>
                                             Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}}
                                             {{ $formattedAmount }} @else Free @endif
                                         </button>
-                                    </a>
+                                    </a> --}}
+                                    @if(!$is_booked)
+                                        <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
+                                            <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                                <i class="fi fi-rr-check-circle"></i>
+                                                Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}}
+                                                {{ $formattedAmount }} @else Free @endif
+                                            </button>
+                                        </a>
+                                    @endif
                                     <div class="reg-note">You can cancel your registration any time before the event.</div>
 
                                 </div>
