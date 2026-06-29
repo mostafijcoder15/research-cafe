@@ -1413,7 +1413,9 @@ course-page
                                             @endif
                                         </div>
                                     @else
-                                        
+                                        <div class="reg-fee-pill">
+                                            Status  
+                                        </div>
                                     @endif
 
                                     <div class="reg-heading">
