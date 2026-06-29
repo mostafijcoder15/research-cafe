@@ -37,7 +37,7 @@ use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker;
-use App\Models\EventMembership;
+use App\Models\SeatReservationMembership;
 use App\Models\EventTag;
 use App\Models\Community;
 use App\Models\CommunityAudience;
@@ -937,7 +937,7 @@ class AjaxController extends Controller
 
             $adminUser = Auth::guard('admin')->user();
 
-            EventMembership::create([
+            SeatReservationMembership::create([
                 'event_id'=> $req->event_id,
                 'member_id'=> $req->member_id,
                 'inline_payment'=> $req->inline_payment,
@@ -950,7 +950,7 @@ class AjaxController extends Controller
             );
         }elseif($name=="delete_event_membership"){
 
-            $eventMembership = EventMembership::find($req->delete_id);
+            $eventMembership = SeatReservationMembership::find($req->delete_id);
 
             $eventMembership->delete();
             return response(

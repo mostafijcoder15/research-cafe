@@ -36,7 +36,7 @@ use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker;
-use App\Models\EventMembership;
+use App\Models\SeatReservationMembership;
 use App\Country;
 use Carbon\Carbon;
 use Session;

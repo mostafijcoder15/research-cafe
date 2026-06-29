@@ -16,7 +16,7 @@ use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker;
-use App\Models\EventMembership;
+use App\Models\SeatReservationMembership;
 use App\Models\Company;
 use App\Models\Community;
 use App\Models\CommunityAudience;
@@ -164,9 +164,9 @@ class ResearchCafeAdminController extends Controller
         // ---------------------------
         // Registered Members
         // ---------------------------
-        $registeredMemberCount = EventMembership::count();
+        $registeredMemberCount = SeatReservationMembership::count();
 
-        $todayRegisteredMemberCount = EventMembership::whereBetween('created_at', [
+        $todayRegisteredMemberCount = SeatReservationMembership::whereBetween('created_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay()
             ])
@@ -191,7 +191,7 @@ class ResearchCafeAdminController extends Controller
         })->pluck('id');
 
         $liveEventCount = $liveEventIds->count();
-        $liveEventMemberCount = EventMembership::whereIn('event_id', $liveEventIds)->count();
+        $liveEventMemberCount = SeatReservationMembership::whereIn('event_id', $liveEventIds)->count();
 
         // ---------------------------
         // Prepare Data for View
@@ -483,8 +483,8 @@ class ResearchCafeAdminController extends Controller
             ->get();
 
 
-        $totalRegistrations = EventMembership::count();
-        $todayRegistrations = EventMembership::whereDate('created_at', Carbon::today())
+        $totalRegistrations = SeatReservationMembership::count();
+        $todayRegistrations = SeatReservationMembership::whereDate('created_at', Carbon::today())
             ->count();
 
         $baseQuery = Event::withCount('event_reg_members')
@@ -805,9 +805,9 @@ class ResearchCafeAdminController extends Controller
         // ---------------------------
         // Registered Members
         // ---------------------------
-        $registeredMemberCount = EventMembership::count();
+        $registeredMemberCount = SeatReservationMembership::count();
 
-        $todayRegisteredMemberCount = EventMembership::whereBetween('created_at', [
+        $todayRegisteredMemberCount = SeatReservationMembership::whereBetween('created_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay()
             ])
@@ -832,7 +832,7 @@ class ResearchCafeAdminController extends Controller
         })->pluck('id');
 
         $liveEventCount = $liveEventIds->count();
-        $liveEventMemberCount = EventMembership::whereIn('event_id', $liveEventIds)->count();
+        $liveEventMemberCount = SeatReservationMembership::whereIn('event_id', $liveEventIds)->count();
 
         // ---------------------------
         // Prepare Data for View
@@ -914,9 +914,9 @@ class ResearchCafeAdminController extends Controller
         // ---------------------------
         // Registered Members
         // ---------------------------
-        $registeredMemberCount = EventMembership::count();
+        $registeredMemberCount = SeatReservationMembership::count();
 
-        $todayRegisteredMemberCount = EventMembership::whereBetween('created_at', [
+        $todayRegisteredMemberCount = SeatReservationMembership::whereBetween('created_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay()
             ])
@@ -941,7 +941,7 @@ class ResearchCafeAdminController extends Controller
         })->pluck('id');
 
         $liveEventCount = $liveEventIds->count();
-        $liveEventMemberCount = EventMembership::whereIn('event_id', $liveEventIds)->count();
+        $liveEventMemberCount = SeatReservationMembership::whereIn('event_id', $liveEventIds)->count();
 
         // ---------------------------
         // Prepare Data for View

@@ -12,10 +12,9 @@ use App\Models\EventLearning;
 use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
-use App\Models\EventSpeaker;
-use App\Models\EventMembership;
+use App\Models\EventSpeaker; 
 use App\Models\EventTag;
-use App\Models\SeatReservation;
+use App\Models\SeatReservationMembership;
 use App\Models\HostManagement;
 use App\Country;
 use Auth;
@@ -25,6 +24,7 @@ use \App\Helpers\PageSL;
 
 class ResearchCafeController extends Controller
 {
+
     public function __construct()
     {
        $this->middleware('cafe.auth');
@@ -121,7 +121,7 @@ class ResearchCafeController extends Controller
             ->first();
 
         $hasEventBooked = $latestEvent?->id
-                ? SeatReservation::where('user_id', $cafeUser->id)
+                ? SeatReservationMembership::where('member_id', $cafeUser->id)
                     ->where('event_id', $latestEvent->id)
                     ->exists()
                 : false;
@@ -159,7 +159,7 @@ class ResearchCafeController extends Controller
             ->first();
 
         $hastWorkshopBooked =  $latestWorkshop?->id
-            ? SeatReservation::where('user_id', $cafeUser->id)
+            ? SeatReservationMembership::where('member_id', $cafeUser->id)
                 ->where('event_id', $latestWorkshop->id)
                 ->exists()
             : false;

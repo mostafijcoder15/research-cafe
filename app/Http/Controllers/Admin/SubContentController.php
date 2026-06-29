@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
 use App\Models\Event;
-use App\Models\EventMembership;
+use App\Models\SeatReservationMembership;
 use App\Models\Community;
 use App\Models\HostManagement;
 use App\Country;
@@ -153,7 +153,7 @@ class SubContentController extends Controller
             ];
         }elseif($name=="event_member_list"){
 
-            $data['eventMemberList'] = EventMembership::with('member')
+            $data['eventMemberList'] = SeatReservationMembership::with('member')
                 ->where('event_id', $req->event_id)
                 // Filter by dropdown value
                 ->when($req->has('value') && $req->value, function ($query) use ($req) {
@@ -336,7 +336,7 @@ class SubContentController extends Controller
 
         }elseif($name=="workshop_member_list"){
 
-            $data['workshopMemberList'] = EventMembership::with('member')
+            $data['workshopMemberList'] = SeatReservationMembership::with('member')
                 ->where('event_id', $req->event_id)
                 // Filter by dropdown value
                 ->when($req->has('value') && $req->value, function ($query) use ($req) {
@@ -431,7 +431,7 @@ class SubContentController extends Controller
 
         }elseif($name=="course_member_list"){
 
-            $data['courseMemberList'] = EventMembership::with('member')
+            $data['courseMemberList'] = SeatReservationMembership::with('member')
                 ->where('event_id', $req->event_id)
                 // Filter by dropdown value
                 ->when($req->has('value') && $req->value, function ($query) use ($req) {

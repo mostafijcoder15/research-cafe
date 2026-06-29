@@ -1388,15 +1388,15 @@ course-page
                                     $reserved = null;
 
                                     if (!empty($cafeUser?->id)) {
-                                        $is_booked = \DB::table('seat_reservations')
+                                        $is_booked = \DB::table('seat_reservation_memberships')
                                             ->where('event_id', $eventDetails->id)
-                                            ->where('user_id', $cafeUser->id)
+                                            ->where('member_id', $cafeUser->id)
                                             ->exists();
 
                                         if ($is_booked) {
-                                            $reserved = \DB::table('seat_reservations')
+                                            $reserved = \DB::table('seat_reservation_memberships')
                                                 ->where('event_id', $eventDetails->id)
-                                                ->where('user_id', $cafeUser->id)
+                                                ->where('member_id', $cafeUser->id)
                                                 ->first();
                                         }
                                     }
