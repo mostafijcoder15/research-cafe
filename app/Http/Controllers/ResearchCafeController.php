@@ -544,7 +544,7 @@ class ResearchCafeController extends Controller
         //dd($bookingDates);
 
         $data = [
-            'totalBookings'   => $stats->total_bookings,
+            'totalBookings'   => $stats->,
             'totalSeats'      => $stats->total_seats,
             'formattedPaid'       => $formattedPaid,
 
