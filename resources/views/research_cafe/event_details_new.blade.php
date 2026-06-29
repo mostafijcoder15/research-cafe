@@ -885,16 +885,8 @@ course-page
                                     <i class="fi fi-rr-marker"></i>
                                     <span>{{ optional($eventDetails->audienceCountry)->name }}</span>
                                 @endif
-                                @php
-                                    $session_type = [
-                                        'event' => 'Event',
-                                        'workshop' => 'Work',
-                                        'course' => 'Course',
-                                    ];
-
-                                    $sessionType = $cresession_typeate_type[$eventDetails->create_type] ?? 'Event';
-                                @endphp
-                                <span>{{ $sessionType }}</span>
+                                
+                                <span>{{ $contentType }}</span>
                             </span>
                         @endif
                         <div class="sec-eyebrow">

@@ -914,22 +914,8 @@ course-page
 
                 <div class="reserve_a_seat">
                     <div class="row">
-                        <div class="col-md-8">
-
-                            {{-- <div class="form-steps mb-4">
-                                <div class="step active">
-                                    <div class="circle">1</div>
-                                    <span>Your Details</span>
-                                </div>
-                                <div class="step">
-                                    <div class="circle">2</div>
-                                    <span>Payment</span>
-                                </div>
-                                <div class="step">
-                                    <div class="circle">3</div>
-                                    <span>Confirmation</span>
-                                </div>
-                            </div> --}}
+                        <div class="col-md-8"> 
+                            
                             <form action="{{ route('stripe.post') }}" method="post"  id="checkout-form">
                                 @csrf
                                 <input type='hidden' name='stripeToken' id='stripe-token-id'>
@@ -1260,69 +1246,7 @@ course-page
 
                         <div class="col-md-4">
                             <div class="right_box">
-                                <div class="event_box">
-                                    {{-- <span class="simpl_bdg featured_bdg">
-                                        <span class="dot">&nbsp;</span>
-                                        @php
-                                            $type = [
-                                                'event'=>'Event',
-                                                'workshop'=>'Workshop',
-                                                'course'=>'Course',
-                                            ];
-                                        @endphp
-                                        {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }}
-                                    </span>
-                                    <div class="item">
-                                        <i class="fi fi-rr-calendar"></i>
-                                        @php
-                                            $tz = 'UTC';
-                                            $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
-                                            $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
-                                            //$now = \Carbon\Carbon::now($tz);
-                                            //$isEnded = $now->greaterThan($eventEndDate);
-
-                                            $duration = $eventStartDate->diff($eventEndDate);
-
-                                            $parts = [];
-
-                                            if ($duration->d > 0) {
-                                                $parts[] = $duration->d . ' day' . ($duration->d > 1 ? 's' : '');
-                                            }
-
-                                            if ($duration->h > 0) {
-                                                $parts[] = $duration->h . ' hour' . ($duration->h > 1 ? 's' : '');
-                                            }
-
-                                            if ($duration->i > 0) {
-                                                $parts[] = $duration->i . ' minute' . ($duration->i > 1 ? 's' : '');
-                                            }
-
-                                            $isOnline = $featuredEvent->session_format == 'online';
-                                            $isInPerson = $featuredEvent->session_format == 'in_person';
-
-                                        @endphp
-                                        <span class="bold">
-                                            {{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}
-                                        </span>
-                                    </div>
-                                    <div class="item">
-                                        <i class="fi fi-rr-clock"></i>
-                                        <span class="bold">
-                                            {{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }}
-                                            ( {{ implode(' ', $parts) }} )
-                                        </span>
-                                    </div>
-                                    @if($isOnline || $isInPerson)
-                                        <div class="item">
-                                            @if($isOnline)
-                                                <i class="fi fi-rr-live-alt"></i>
-                                            @elseif($isInPerson)
-                                                <i class="fi fi-rr-marker"></i>
-                                            @endif
-
-                                            <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }}</span>
-                                        </div>
-                                    @endif --}}
+                                <div class="event_box"> 
 
                                     @php
                                         $hostName = null;
@@ -1416,10 +1340,7 @@ course-page
                                                 <div class="right">Free</div>
                                             @endif
                                         </div>
-                                        {{-- <div class="item">
-                                            <div class="left">Booking Fee</div>
-                                            <div class="right text-success">Free</div>
-                                        </div> --}}
+                                         
                                         @if($featuredEvent->admission_type === 'paid')
                                             <div class="item">
                                                 <div class="left">Total Due</div>
@@ -1427,58 +1348,7 @@ course-page
                                             </div>
                                         @endif
                                     </div>
-                                    {{-- <div class="light_text mb-3 light_title mt-4">What's Included</div>
-                                    <ul class="tick_list">
-                                        <li>
-                                            <i class="fi fi-rr-check me-2"></i>
-                                            Live 90-minute expert session
-                                        </li>
-                                        <li>
-                                            <i class="fi fi-rr-check me-2"></i>
-                                            Handout & resources
-                                        </li>
-                                        <li>
-                                            <i class="fi fi-rr-check me-2"></i>
-                                            Live Q&A with all three speakers
-                                        </li>
-                                        <li>
-                                            <i class="fi fi-rr-check me-2"></i>
-                                            Certificate of completion
-                                        </li>
-                                    </ul>
-                                    <div class="light_text mb-3 light_title mt-4">Speakers</div>
-                                    <div class="speaker_box">
-                                        <div class="flex_item">
-                                            <div class="left">
-                                                DR
-                                            </div>
-                                            <div class="right">
-                                                <div class="bold_text">Dr. Arif Rahman</div>
-                                                <div class="light_text">Senior Admissions Consultant</div>
-                                                <div class="uni_name">Oxform Futures Institute</div>
-                                            </div>
-                                        </div>
-                                        <div class="flex_item">
-                                            <div class="left">
-                                                SP
-                                            </div>
-                                            <div class="right">
-                                                <div class="bold_text">Sunita Patel</div>
-                                                <div class="light_text">PhD Advisor & Career Coach</div>
-                                                <div class="uni_name">ABC Consultation</div>
-                                            </div>
-                                        </div>
-                                        <div class="flex_item">
-                                            <div class="left">
-                                                MK
-                                            </div>
-                                            <div class="right">
-                                                <div class="bold_text">Mohammed Khan</div>
-                                                <div class="light_text">Research Grants Specialist</div>
-                                                <div class="uni_name">UK Research Council</div>
-                                            </div>
-                                        </div>
-                                    </div> --}}
+                                     
                                 </div>
                             </div>
 
