@@ -168,7 +168,7 @@
                         </li>
 
                         <li class="list-inline-item mb-0">
-                            <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community', 'admin/community-create']) ? 'current' : '' }}">
+                            <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community', 'admin/community-group/*', 'admin/community-create']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Community
                             </a>

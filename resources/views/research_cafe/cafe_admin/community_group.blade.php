@@ -770,6 +770,9 @@
         font-size: 14px;
         color: var(--primary);
     }
+    .flex-item .left img {
+        border-radius: 8px;
+    }
     .flex-item  .right {
         flex: 1;
         min-width: 0;
