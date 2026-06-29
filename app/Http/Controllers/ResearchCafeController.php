@@ -437,7 +437,7 @@ class ResearchCafeController extends Controller
 
         $userId = Auth::guard('researchcafe')->user()->id;
 
-        $stats = DB::table('seat_reservations as sr')
+        $stats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.user_id', $userId)
             ->where('e.action_type', 'publish')
@@ -479,7 +479,7 @@ class ResearchCafeController extends Controller
             ? ($currency . ' ' . rtrim(rtrim(number_format($totalPaid, 2), '0'), '.'))
             : '0';
 
-        $nextBooking = DB::table('seat_reservations as sr')
+        $nextBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.user_id', $userId)
             ->where('e.action_type', 'publish')
@@ -508,7 +508,7 @@ class ResearchCafeController extends Controller
             )
             ->first();
 
-        $tabBooking = DB::table('seat_reservations as sr')
+        $tabBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.user_id', $userId)
             ->where('e.action_type', 'publish')
@@ -532,7 +532,7 @@ class ResearchCafeController extends Controller
             ->first();
 
 
-        $bookingDates = DB::table('seat_reservations as sr')
+        $bookingDates = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.user_id', $userId)
             ->where('e.action_type', 'publish')

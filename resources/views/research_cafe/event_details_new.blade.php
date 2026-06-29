@@ -1412,6 +1412,8 @@ course-page
                                                 Free
                                             @endif
                                         </div>
+                                    @else
+                                        
                                     @endif
 
                                     <div class="reg-heading">
