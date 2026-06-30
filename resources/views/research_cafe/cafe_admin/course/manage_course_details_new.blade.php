@@ -1457,6 +1457,7 @@
                                 @php
                                     $member = $courseDetails->hostMember;
                                     $company = $courseDetails->hostCompany;
+                                    $host = $courseDetails->hostMember?->host_member;
 
                                     $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
                                     $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
@@ -1508,22 +1509,32 @@
                                                     <div class="spk-role">{{ $member->designation ?? '' }}</div>
                                                     <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
                                                     <span class="spk-role">{{ $member->country->name ?? '' }}</span>
-                                                    <div class="d-flex social">
-                                                        <a href="javascript:void()" class="act-link">LinkedIn ↗</a>
-                                                        <a href="javascript:void()" class="act-link">Google Scholar ↗</a>
-                                                        <a href="javascript:void()" class="act-link">ORCID ↗</a>
+                                                    @if($host)
+                                                        <div class="d-flex social"> 
+                                                            @if($host->academic_profile_linkedin)
+                                                                <a href="{{ $host->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
+                                                            @endif
+                                                            @if($host->academic_profile_google_scholar)
+                                                                <a href="{{ $host->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
+                                                            @endif
+                                                            @if($host->academic_profile_orcid)
+                                                                <a href="{{ $host->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
+                                                            @endif
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @if($host)
+                                            <div class="col-md-7">
+                                                <div class="info-row d-block">
+                                                    <div class="info-key">Bio / Areas of Expertise</div>
+                                                    <div class="info-val text-start">
+                                                        {{ $host->about_yourself }}text-start
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="col-md-7">
-                                            <div class="info-row d-block">
-                                                <div class="info-key">Bio / Areas of Expertise</div>
-                                                <div class="info-val text-start">
-                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, maiores.
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @endif
                                     </div>
                                 @endif
                             </div>
@@ -1578,6 +1589,16 @@
                                         {{-- <div class="info-hint">TBA — confirmed on registration</div> --}}
                                     </div>
                                 @endif
+                                 
+                                <div class="info-row">  
+                                    <i class="fi fi-rr-marker info-icon"></i> 
+                                    <span class="info-key">Country</span>
+                                    <span class="info-val">
+                                        {{ $courseDetails->audience_country == 1000 || empty(optional($courseDetails->audienceCountry)->name)
+                                        ? 'Open To All'
+                                        : optional($courseDetails->audienceCountry)->name }}
+                                    </span>
+                                </div>
                                 @if($isPaid && !empty($amount))
                                     <div class="info-row">
                                         <i class="fi fi-rr-money-bill-wave info-icon"></i>
@@ -1620,6 +1641,13 @@
                                         @endif
                                     @endif
                                      
+                                </div>
+                                <div class="info-row">  
+                                    <i class="fi fi-rr-ticket info-icon"></i> 
+                                    <span class="info-key">Registration Max Limit</span>
+                                    <span class="info-val">
+                                        {{ $courseDetails->max_reservation }}
+                                    </span>
                                 </div>
                                 @php 
 

@@ -2178,7 +2178,7 @@
                                                     {{ $deadlineDate->format('d M Y')}}
                                                 </div>
                                             @elseif($reserved)
-                                                <div class="item"><i class="fi fi-rr-check"></i><strong class="text-danger">Registration Confirmed</strong></div> 
+                                                <div class="item"><i class="fi fi-rr-check"></i><strong style="    color: var(--primary); font-weight: 500;">Registration Confirmed</strong></div> 
                                             @endif
                                         </div>
                                         <div class="card-footer">
@@ -2668,7 +2668,7 @@
                                                 @if(!empty($regDeadline) && !$is_booked)
                                                     <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->format('d M Y') }}</div>
                                                 @elseif($reserved)
-                                                   <div class="item"><i class="fi fi-rr-check"></i><strong class="text-danger">Registration Confirmed</strong></div>
+                                                   <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--success); font-weight: 500">Registration Confirmed</strong></div>
                                                 @endif
                                             </div>
                                             <div class="card-footer">
@@ -3186,7 +3186,7 @@
                                                     @elseif($reserved)
                                                       <div class="col-auto">
                                                             <div class="icon-text reg-close">
-                                                                <div class="item"><i class="fi fi-rr-check"></i><strong class="text-danger">Enrolment Confirmed</strong></div>
+                                                                <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--accent-c); font-weight: 500">Enrolment Confirmed</strong></div>
                                                             </div>
                                                         </div>
                                                     @endif
