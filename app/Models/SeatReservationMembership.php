@@ -3,11 +3,13 @@
 namespace App\Models; 
 use Illuminate\Database\Eloquent\Model;
 
-class SeatReservation extends Model
+class SeatReservationMembership extends Model
 { 
-     protected $fillable = [
+    protected $table = 'seat_reservation_memberships';
+
+    protected $fillable = [
         'event_id',
-        'user_id', 
+        'member_id', 
         'ref_no', 
         'card_holder_name',
         'quantity',
@@ -16,19 +18,27 @@ class SeatReservation extends Model
         'paid_amount',
         'payment_status',
         'status',
+        'inline_payment',
+        'comments',
         'payment_method',
         'transaction_id',
         'reserved_at',
+        'created_by',
     ];
 
     //  Relationships
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+    // public function user()
+    // {
+    //     return $this->belongsTo(User::class);
+    // }
 
     public function event()
     {
         return $this->belongsTo(Event::class);
+    }
+
+    public function member()
+    {
+        return $this->belongsTo(ResearchCafe::class, 'member_id');
     }
 }

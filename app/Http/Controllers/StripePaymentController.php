@@ -44,8 +44,8 @@ class StripePaymentController extends Controller
         
         $event = Event::find($request->event_id);
 
-        $paymentDetails = new SeatReservation();
-        $paymentDetails->user_id = $user->id;
+        $paymentDetails = new SeatReservationMembership();
+        $paymentDetails->member_id = $user->id;
         $paymentDetails->event_id = $request->event_id;
         $paymentDetails->ref_no = bookingRefNumber($event->create_type, $user->current_level, $event->admission_type);
         $paymentDetails->card_holder_name = $request->cardholder_name ?? null;

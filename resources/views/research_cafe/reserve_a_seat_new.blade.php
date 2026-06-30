@@ -1459,7 +1459,8 @@ course-page
         });
     });
 
-    var stripe = Stripe('{{ env('STRIPE_KEY') }}')
+    // var stripe = Stripe('{{ env('STRIPE_KEY') }}')
+    var stripe = Stripe('{{ config("services.stripe.key") }}');
     var elements = stripe.elements();
     var cardElement = elements.create('card');
     cardElement.mount('#card-element');

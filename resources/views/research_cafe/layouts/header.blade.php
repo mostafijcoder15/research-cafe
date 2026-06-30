@@ -235,9 +235,38 @@
                                 </a>
                             </li> --}} 
     
-                            @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 2) <!--2 for approved-->
+                            {{-- @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 2) <!--2 for approved-->
                                 <li class="list-inline-item mb-0">
                                     <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']) ? 'current' : '' }}">
+                                        <i class="fi fi-rr-house-user"></i>
+                                        Host Dashboard
+                                    </a>
+                                </li>
+                            @endif --}}
+
+                            @php
+                                $showHostDashboard = Auth::guard('researchcafe')->user()->host_dashboard_access == 2;
+                                $hostDashboardActive = request()->is([
+                                    'host-dashboard',
+                                    'manage-session-details/*',
+                                    'host-earnings'
+                                ]);
+
+                                if (Request::is('event/details/*')) {
+                                    $id = request()->route('id');
+                                    $host_event = \App\Models\Event::find($id);
+
+                                    if ($host_event && $host_event->host_status == 1) {
+                                        $showHostDashboard = true;
+                                        $hostDashboardActive = true;
+                                    }
+                                }
+                            @endphp
+
+                            @if($showHostDashboard)
+                                <li class="list-inline-item mb-0">
+                                    <a href="{{ url('/host-dashboard') }}"
+                                    class="{{ $hostDashboardActive ? 'current' : '' }}">
                                         <i class="fi fi-rr-house-user"></i>
                                         Host Dashboard
                                     </a>
@@ -907,9 +936,35 @@
                             <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                             <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
                         @else --}}
-                        @if (Request::is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']))
+                        {{-- @if (Request::is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']))
                             <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
-                            <li><a href="{{ url('/host-earnings') }}" class="sub-menu-item">Host Earnings</a></li>
+                            <li><a href="{{ url('/host-earnings') }}" class="sub-menu-item">Host Earnings</a></li> --}}
+                        @php
+                            $event = null;
+
+                            if (Request::is('event/details/*')) {
+                                $id = request()->route('id'); // যদি route parameter এর নাম id হয়
+                                $event = \App\Models\Event::find($id);
+                            }
+                        @endphp
+
+                        @if (
+                            Request::is('host-dashboard') ||
+                            Request::is('manage-session-details/*') ||
+                            Request::is('host-earnings') ||
+                            (Request::is('event/details/*') && $event && $event->host_status == 1)
+                        )
+                            <li>
+                                <a href="{{ url('/dashboard') }}" class="sub-menu-item">
+                                    Back to Dashboard
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ url('/host-earnings') }}" class="sub-menu-item">
+                                    Host Earnings
+                                </a>
+                            </li>
                         @else
                             <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                             {{-- <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}

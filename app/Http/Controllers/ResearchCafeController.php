@@ -12,10 +12,9 @@ use App\Models\EventLearning;
 use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
-use App\Models\EventSpeaker;
-use App\Models\EventMembership;
+use App\Models\EventSpeaker; 
 use App\Models\EventTag;
-use App\Models\SeatReservation;
+use App\Models\SeatReservationMembership;
 use App\Models\HostManagement;
 use App\Country;
 use Auth;
@@ -25,6 +24,7 @@ use \App\Helpers\PageSL;
 
 class ResearchCafeController extends Controller
 {
+
     public function __construct()
     {
        $this->middleware('cafe.auth');
@@ -121,7 +121,7 @@ class ResearchCafeController extends Controller
             ->first();
 
         $hasEventBooked = $latestEvent?->id
-                ? SeatReservation::where('user_id', $cafeUser->id)
+                ? SeatReservationMembership::where('member_id', $cafeUser->id)
                     ->where('event_id', $latestEvent->id)
                     ->exists()
                 : false;
@@ -159,7 +159,7 @@ class ResearchCafeController extends Controller
             ->first();
 
         $hastWorkshopBooked =  $latestWorkshop?->id
-            ? SeatReservation::where('user_id', $cafeUser->id)
+            ? SeatReservationMembership::where('member_id', $cafeUser->id)
                 ->where('event_id', $latestWorkshop->id)
                 ->exists()
             : false;
@@ -437,9 +437,9 @@ class ResearchCafeController extends Controller
 
         $userId = Auth::guard('researchcafe')->user()->id;
 
-        $stats = DB::table('seat_reservations as sr')
+        $stats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->selectRaw("
                 COUNT(*) as total_bookings,
@@ -479,9 +479,9 @@ class ResearchCafeController extends Controller
             ? ($currency . ' ' . rtrim(rtrim(number_format($totalPaid, 2), '0'), '.'))
             : '0';
 
-        $nextBooking = DB::table('seat_reservations as sr')
+        $nextBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->where('e.start_date', '>', now())
             ->orderBy('e.start_date', 'asc')
@@ -508,9 +508,9 @@ class ResearchCafeController extends Controller
             )
             ->first();
 
-        $tabBooking = DB::table('seat_reservations as sr')
+        $tabBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->when($nextBooking, function ($query) use ($nextBooking) {
                 $query->where('sr.id', '!=', $nextBooking->id);
@@ -532,9 +532,9 @@ class ResearchCafeController extends Controller
             ->first();
 
 
-        $bookingDates = DB::table('seat_reservations as sr')
+        $bookingDates = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
-            ->where('sr.user_id', $userId)
+            ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
             ->groupBy('date')

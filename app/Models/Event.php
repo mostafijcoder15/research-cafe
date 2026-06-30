@@ -142,7 +142,7 @@ class Event extends Model
 
     public function event_reg_members()
     {
-        return $this->hasMany(EventMembership::class);
+        return $this->hasMany(SeatReservationMembership::class);
     }
 
     public function added_by(){
