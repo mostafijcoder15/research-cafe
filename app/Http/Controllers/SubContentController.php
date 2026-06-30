@@ -30,18 +30,18 @@ class SubContentController extends Controller
              
             $userId = Auth::guard('researchcafe')->user()->id;
 
-            $nextBooking = DB::table('seat_reservations as sr')
+            $nextBooking = DB::table('seat_reservation_memberships as sr')
                 ->join('events as e', 'e.id', '=', 'sr.event_id')
-                ->where('sr.user_id', $userId)
+                ->where('sr.member_id', $userId)
                 ->where('e.action_type', 'publish')
                 ->where('e.start_date', '>', now())
                 ->orderBy('e.start_date', 'asc')
                 ->select('sr.id')
                 ->first();
 
-            $allBookingList = DB::table('seat_reservations as sr')
+            $allBookingList = DB::table('seat_reservation_memberships as sr')
                 ->join('events as e', 'e.id', '=', 'sr.event_id')
-                ->where('sr.user_id', $userId)
+                ->where('sr.member_id', $userId)
                 ->where('e.action_type', 'publish')
                 ->when($nextBooking, function ($query) use ($nextBooking) {
                     $query->where('sr.id', '!=', $nextBooking->id);

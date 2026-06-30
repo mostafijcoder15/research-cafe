@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\SeatReservation;
+use App\Models\SeatReservationMembership;
 use App\Models\Event;
 use Session;
 use Stripe;
@@ -44,7 +44,7 @@ class StripePaymentController extends Controller
         
         $event = Event::find($request->event_id);
 
-        $paymentDetails = new SeatReservationMembership();
+        $paymentDetails = new SeatReservationMembership;
         $paymentDetails->member_id = $user->id;
         $paymentDetails->event_id = $request->event_id;
         $paymentDetails->ref_no = bookingRefNumber($event->create_type, $user->current_level, $event->admission_type);
