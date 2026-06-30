@@ -1463,8 +1463,15 @@ course-page
                                             </button>
                                         </a>
                                     @endif
-                                    <div class="reg-note">You can cancel your registration any time before the event.</div>
-
+                                    @php
+                                        $sessionType = [
+                                            'event' => 'event',
+                                            'workshop' => 'session',
+                                            'course' => 'session',
+                                        ];
+                                        $session_type = $sessionType[$eventDetails->create_type];
+                                    @endphp
+                                    <div class="reg-note">You can cancel your registration any time before the {{ $session_type }}.</div> 
                                 </div>
                             </div>
                             <!-- Event Details -->

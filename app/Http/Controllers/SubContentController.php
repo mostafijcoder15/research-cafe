@@ -27,28 +27,38 @@ class SubContentController extends Controller
 
 		if($name=="booking_list"){
 
+            info($req->filter_status);
+
              
             $userId = Auth::guard('researchcafe')->user()->id;
 
-            $nextBooking = DB::table('seat_reservation_memberships as sr')
-                ->join('events as e', 'e.id', '=', 'sr.event_id')
-                ->where('sr.member_id', $userId)
-                ->where('e.action_type', 'publish')
-                ->where('e.start_date', '>', now())
-                ->orderBy('e.start_date', 'asc')
-                ->select('sr.id')
-                ->first();
+            // $nextBooking = DB::table('seat_reservation_memberships as sr')
+            //     ->join('events as e', 'e.id', '=', 'sr.event_id')
+            //     ->where('sr.member_id', $userId)
+            //     ->where('e.action_type', 'publish')
+            //     ->where('e.start_date', '>', now())
+            //     ->where('e.start_date', '<=', now()->addHours(48))
+            //     ->orderBy('e.start_date', 'asc')
+            //     ->select('sr.id')
+            //     ->first(); 
+
 
             $allBookingList = DB::table('seat_reservation_memberships as sr')
                 ->join('events as e', 'e.id', '=', 'sr.event_id')
                 ->where('sr.member_id', $userId)
                 ->where('e.action_type', 'publish')
-                ->when($nextBooking, function ($query) use ($nextBooking) {
-                    $query->where('sr.id', '!=', $nextBooking->id);
-                })->when($req->filled('search_value'), function ($q) use ($req) {
+                // Default tab: expired events hide
+                ->when(empty($req->filter_status), function ($q) {
+                    $q->where('e.end_date', '>=', now());
+                })
+                // ->when($nextBooking, function ($query) use ($nextBooking) {
+                //     $query->where('sr.id', '!=', $nextBooking->id);
+                // })
+                ->when($req->filled('search_value'), function ($q) use ($req) {
                     $q->where('e.title', 'like', '%' . $req->search_value . '%');
                 })->when($req->filter_status === 'upcoming', function ($q) {
                     $q->where('e.start_date', '>', now());
+                        //->where('e.start_date', '<=', now()->addHours(48));
                 })->when($req->filter_status === 'past', function ($q) {
                     $q->where('e.start_date', '<', now())
                         ->where('e.end_date', '<', now());
