@@ -67,6 +67,7 @@ class ResearchCafe extends Authenticatable
         return $this->belongsTo('App\Country', 'nationality');
     }
 
+
     public function presentLocation(){
         return $this->belongsTo('App\Country', 'present_location');
     }

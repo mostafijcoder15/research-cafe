@@ -878,7 +878,7 @@ course-page
                     <div class="px-4 hero-content">
                         @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
                             <span class="gen-badge audience-badge ms-2">
-                                @if($eventDetails->audience_country == 1000)
+                                @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
                                     <i class="fi fi-rr-globe"></i>
                                     <span>Open To All</span>
                                 @else
