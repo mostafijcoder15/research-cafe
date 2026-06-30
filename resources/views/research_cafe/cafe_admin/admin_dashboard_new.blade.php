@@ -64,7 +64,10 @@
 /* ============================================================
    OTHER CARDS
    ============================================================ */
-.list-rows .list-row {
+.rc-card .rc-card-body {
+    height: 13.5rem;
+}
+.rc-card .rc-card-body .list-rows .list-row {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -72,23 +75,23 @@
     border-bottom: 1px solid var(--border);
     font-size: 13px;
 }
-.list-rows .list-row:last-child {
+.rc-card .rc-card-body .list-rows .list-row:last-child {
     border-bottom: none;
     padding-bottom: 0;
 }
-.list-rows .list-row:first-child {
+.rc-card .rc-card-body .list-rows .list-row:first-child {
     padding-top: 0;
 }
-.list-rows .list-row .list-label {
+.rc-card .rc-card-body .list-rows .list-row .list-label {
     color: var(--text-muted);
     font-weight: 500;
 }
-.list-rows .list-row .list-val {
+.rc-card .rc-card-body .list-rows .list-row .list-val {
     color: var(--navy);
     font-weight: 700;
     margin-left: auto;
 }
-.amount-box .amount-line {
+.rc-card .rc-card-body .amount-box .amount-line {
     font-family: var(--mono);
     font-size: 30px;
     font-weight: 500;
@@ -97,13 +100,51 @@
     letter-spacing: -1px;
     margin-bottom: 4px;
 }
-.amount-box .sub-line {
+.rc-card .rc-card-body .amount-box .sub-line {
     font-size: 12px;
     font-weight: 600;
 }
-.amount-box .sub-line .fi {
+.rc-card .rc-card-body .amount-box .sub-line .fi {
     top: 2px;
     position: relative;
+}
+.rc-card .rc-card-body .view-btn-block{
+    width: 100%;
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item:last-child {
+    border-bottom: none;
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .date {
+    width: 38px;
+    text-align: center;
+    background: var(--primary-soft);
+    border-radius: 6px;
+    padding: 5px 4px;
+    flex-shrink: 0;
+    border: 1px solid rgb(91 91 214 / 13%);
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .date .month {
+    font-size: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--primary);
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .date .day {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .info {
+    flex: 1;
+    min-width: 0;
 }
 </style>
 @endpush
@@ -172,7 +213,7 @@
                 <div class="sec-label">
                     Key Metrics
                 </div>
-                <div class="row mb-4 g-3">
+                <div class="row mb-4">
                     <div class="col-lg-3 col-md-6">
                         <div class="summary-card">
                             <div class="summary-icon"><i class="fi fi-rr-users-alt d-flex"></i></div>
@@ -217,7 +258,7 @@
                 <div class="sec-label">
                     Revenue & Payments
                 </div>
-                <div class="row mb-4 g-3">
+                <div class="row mb-4">
                     <div class="col-lg-4 col-md-6">
                         <div class="rc-card mb-4">
                             <div class="card-header-rc with-sub mb-3">
@@ -227,7 +268,7 @@
                                 <span class="card-title-rc">Monthly Revenue</span>
                                 <span class="light-text">June 2026</span>
                             </div>
-                            <div class="rc-card-body p-0">
+                            <div class="rc-card-body p-0 scroll_bar">
                                 <div class="amount-box mb-3">
                                     <div class="amount-line">£48,240</div>
                                     <div class="sub-line text-success">
@@ -247,6 +288,171 @@
                                     <div class="list-row">
                                         <span class="list-label">Courses</span>
                                         <span class="list-val">£6,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card mb-4">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Pending Payouts</span>
+                                <span class="light-text">Awaiting transfer</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="amount-box mb-3">
+                                    <div class="amount-line text-warning">£6,340</div>
+                                    <div class="sub-line text-warning">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Oldest: 4 days ago
+                                    </div>
+                                </div>
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">Dr. Leila Hassan</span>
+                                        <span class="list-val">£3,480</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Prof. Osei-Bonsu</span>
+                                        <span class="list-val">£2,200</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Dr. Priya Nair</span>
+                                        <span class="list-val">£660</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card mb-4">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Registration Fill Rate</span>
+                                <span class="light-text">Active events</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Research Methods Symposium
+                                            <span class="d-block">184/200</span>
+                                        </span>
+                                        <span class="list-val">92%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            PhD Supervisor Forum
+                                            <span class="d-block">78/100</span>
+                                        </span>
+                                        <span class="list-val">78%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Qualitative Methods Workshop
+                                            <span class="d-block">52/80</span>
+                                        </span>
+                                        <span class="list-val">65%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Research Methods Symposium
+                                            <span class="d-block">184/200</span>
+                                        </span>
+                                        <span class="list-val">92%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            PhD Supervisor Forum
+                                            <span class="d-block">78/100</span>
+                                        </span>
+                                        <span class="list-val">78%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Qualitative Methods Workshop
+                                            <span class="d-block">52/80</span>
+                                        </span>
+                                        <span class="list-val">65%</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-6">
+                        <div class="rc-card mb-4">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Upcoming Events / Wokshops / Courses</span>
+                                <span class="light-text">Next 7 days</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row d-block">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="event-item">
+                                                    <div class="date">
+                                                        <div class="month">May</div>
+                                                        <div class="day">17</div>
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="bold-line-sm">Research Methods Workshop</div>
+                                                        <div class="light-text">14:00 BST · Online</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                hgf
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-row d-block">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="event-item">
+                                                    <div class="date">
+                                                        <div class="month">Jun</div>
+                                                        <div class="day">3</div>
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="bold-line-sm">UK Community Networking Night</div>
+                                                        <div class="light-text">18:00 BST · London</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                hgf
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-row d-block">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="event-item">
+                                                    <div class="date">
+                                                        <div class="month">Jun</div>
+                                                        <div class="day">18</div>
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="bold-line-sm">AI in Research: Ethics &amp; Tools</div>
+                                                        <div class="light-text">13:00 BST · Hybrid</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                hgf
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

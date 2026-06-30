@@ -746,7 +746,7 @@
         .scroll_bar{
             overflow-y: auto;
             overflow-x: hidden;
-            padding-right: 10px;
+            padding-right: 10px !important;
         }
         .scroll_bar::-webkit-scrollbar-track
         {
