@@ -123,7 +123,6 @@
 .rc-card .rc-card-body .list-rows .list-row .event-item .date {
     width: 38px;
     text-align: center;
-    background: var(--primary-soft);
     border-radius: 6px;
     padding: 5px 4px;
     flex-shrink: 0;
@@ -134,18 +133,56 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: .8px;
-    color: var(--primary);
 }
 .rc-card .rc-card-body .list-rows .list-row .event-item .date .day {
     font-size: 16px;
     font-weight: 800;
-    color: var(--primary);
     line-height: 1;
 }
 .rc-card .rc-card-body .list-rows .list-row .event-item .info {
     flex: 1;
     min-width: 0;
 }
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .date {
+    background: var(--primary-soft);
+    border-color: #c8c8f0;
+}
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .date * {
+    color: var(--primary);
+}
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .info .icon-text .item i {
+    color: var(--primary);
+}
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .info a {
+    color: var(--primary);
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .date {
+    background: var(--success-soft);
+    border-color: #a8ddd5;
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .date * {
+    color: var(--success);
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .info .icon-text .item i {
+    color: var(--success);
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .info a {
+    color: var(--success);
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .date {
+    background: var(--accent-soft);
+    border-color: #f5b89a;
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .date * {
+    color: var(--accent-c);
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .info .icon-text .item i {
+    color: var(--accent-c);
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .info a {
+    color: var(--accent-c);
+}
+
 </style>
 @endpush
 @section('content')
@@ -397,7 +434,7 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
-                                    <div class="list-row d-block">
+                                    <div class="list-row d-block event">
                                         <div class="row">
                                             <div class="col-md-10">
                                                 <div class="event-item">
@@ -407,16 +444,29 @@
                                                     </div>
                                                     <div class="info">
                                                         <div class="bold-line-sm">Research Methods Workshop</div>
-                                                        <div class="light-text">14:00 BST · Online</div>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                London, UK
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-users"></i>
+                                                                184 registered
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pound"></i>
+                                                                £45 · £90
+                                                            </span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
-                                                hgf
+                                            <div class="col-md-2 text-end">
+                                                <span class="gen-badge red">Live</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="list-row d-block">
+                                    <div class="list-row d-block workshop">
                                         <div class="row">
                                             <div class="col-md-10">
                                                 <div class="event-item">
@@ -426,16 +476,32 @@
                                                     </div>
                                                     <div class="info">
                                                         <div class="bold-line-sm">UK Community Networking Night</div>
-                                                        <div class="light-text">18:00 BST · London</div>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-computer"></i>
+                                                                Online
+                                                                <a href="https://www.lipsum.com/" class="ms-2" target="_blank">
+                                                                    https://www.lipsum.com/
+                                                                </a> 
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-users"></i>
+                                                                78 registered
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pound"></i>
+                                                                £25
+                                                            </span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
-                                                hgf
+                                            <div class="col-md-2 text-end">
+                                                <span class="gen-badge dark-blue">Upcoming</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="list-row d-block">
+                                    <div class="list-row d-block course">
                                         <div class="row">
                                             <div class="col-md-10">
                                                 <div class="event-item">
@@ -445,16 +511,87 @@
                                                     </div>
                                                     <div class="info">
                                                         <div class="bold-line-sm">AI in Research: Ethics &amp; Tools</div>
-                                                        <div class="light-text">13:00 BST · Hybrid</div>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                Mancherter
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-users"></i>
+                                                                52 registered
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pound"></i>
+                                                                £60
+                                                            </span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
-                                                hgf
+                                            <div class="col-md-2 text-end">
+                                                <span class="gen-badge orange">Draft</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card mb-4">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Course / Workshop - Approval Awaiting</span>
+                                <span class="light-text">Lorem, ipsum dolor</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Research Methods Symposium
+                                            <span class="d-block">184/200</span>
+                                        </span>
+                                        <span class="list-val">92%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            PhD Supervisor Forum
+                                            <span class="d-block">78/100</span>
+                                        </span>
+                                        <span class="list-val">78%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Qualitative Methods Workshop
+                                            <span class="d-block">52/80</span>
+                                        </span>
+                                        <span class="list-val">65%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Research Methods Symposium
+                                            <span class="d-block">184/200</span>
+                                        </span>
+                                        <span class="list-val">92%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            PhD Supervisor Forum
+                                            <span class="d-block">78/100</span>
+                                        </span>
+                                        <span class="list-val">78%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Qualitative Methods Workshop
+                                            <span class="d-block">52/80</span>
+                                        </span>
+                                        <span class="list-val">65%</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
                             </div>
                         </div>
                     </div>
