@@ -8,6 +8,7 @@ use \App\Helpers\PageSL;
 use App\Models\ResearchCafe;
 use App\Models\Event;
 use App\Models\HostManagement;
+use App\Models\SeatReservationMembership;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -25,10 +26,7 @@ class SubContentController extends Controller
 			'name'=>$name
 		];
 
-		if($name=="booking_list"){
-
-            info($req->filter_status);
-
+		if($name=="booking_list"){ 
              
             $userId = Auth::guard('researchcafe')->user()->id;
 
@@ -43,57 +41,103 @@ class SubContentController extends Controller
             //     ->first(); 
 
 
+            // $allBookingList = DB::table('seat_reservation_memberships as sr')
+            //     ->join('events as e', 'e.id', '=', 'sr.event_id')
+            //     ->where('sr.member_id', $userId)
+            //     ->where('e.action_type', 'publish')
+            //     // Default tab: expired events hide
+            //     ->when(empty($req->filter_status), function ($q) {
+            //         $q->where('e.end_date', '>=', now());
+            //     })
+            //     // ->when($nextBooking, function ($query) use ($nextBooking) {
+            //     //     $query->where('sr.id', '!=', $nextBooking->id);
+            //     // })
+            //     ->when($req->filled('search_value'), function ($q) use ($req) {
+            //         $q->where('e.title', 'like', '%' . $req->search_value . '%');
+            //     })->when($req->filter_status === 'upcoming', function ($q) {
+            //         $q->where('e.start_date', '>', now());
+            //             //->where('e.start_date', '<=', now()->addHours(48));
+            //     })->when($req->filter_status === 'past', function ($q) {
+            //         $q->where('e.start_date', '<', now())
+            //             ->where('e.end_date', '<', now());
+            //     })->when($req->type === 'event', function ($q) {
+            //         $q->where('e.create_type', 'event');
+            //     })->when($req->type === 'course', function ($q) {
+            //         $q->where('e.create_type', 'course'); 
+            //     })->when($req->type === 'workshop', function ($q) {
+            //         $q->where('e.create_type', 'workshop');
+            //     })->when($req->format === 'online', function ($q) {
+            //         $q->where('e.session_format', 'online');
+            //     })->when($req->format === 'in_person', function ($q) {
+            //         $q->where('e.session_format', 'in_person');
+            //     })->orderBy('e.start_date', 'desc')
+            //         ->select(
+            //             'sr.event_id',
+            //             'sr.paid_amount',
+            //             'sr.currency',
+            //             'sr.ref_no',
+            //             'e.id', 
+            //             'e.start_date', 
+            //             'e.end_date', 
+            //             'e.title',
+            //             'e.create_type',
+            //             'e.session_format',
+            //             'e.host_type',
+            //             'e.host_member_id',
+            //             'e.host_company_id',
+            //             'e.venue_session_link',
+            //             'e.venue_name',
+            //             'e.venue_address',
+            //             'e.venue_city',
+            //             'e.venue_country', 
+            //             'e.level', 
+            //             'e.admission_type',  
+            //         )->get();
+
             $allBookingList = DB::table('seat_reservation_memberships as sr')
-                ->join('events as e', 'e.id', '=', 'sr.event_id')
-                ->where('sr.member_id', $userId)
-                ->where('e.action_type', 'publish')
-                // Default tab: expired events hide
-                ->when(empty($req->filter_status), function ($q) {
-                    $q->where('e.end_date', '>=', now());
-                })
-                // ->when($nextBooking, function ($query) use ($nextBooking) {
-                //     $query->where('sr.id', '!=', $nextBooking->id);
-                // })
-                ->when($req->filled('search_value'), function ($q) use ($req) {
-                    $q->where('e.title', 'like', '%' . $req->search_value . '%');
-                })->when($req->filter_status === 'upcoming', function ($q) {
-                    $q->where('e.start_date', '>', now());
-                        //->where('e.start_date', '<=', now()->addHours(48));
-                })->when($req->filter_status === 'past', function ($q) {
-                    $q->where('e.start_date', '<', now())
-                        ->where('e.end_date', '<', now());
-                })->when($req->type === 'event', function ($q) {
-                    $q->where('e.create_type', 'event');
-                })->when($req->type === 'course', function ($q) {
-                    $q->where('e.create_type', 'course'); 
-                })->when($req->type === 'workshop', function ($q) {
-                    $q->where('e.create_type', 'workshop');
-                })->when($req->format === 'online', function ($q) {
-                    $q->where('e.session_format', 'online');
-                })->when($req->format === 'in_person', function ($q) {
-                    $q->where('e.session_format', 'in_person');
-                })->orderBy('e.start_date', 'desc')
+                    ->join('events as e', 'e.id', '=', 'sr.event_id')
+                    // Join research_cafes table for host names
+                    ->leftJoin('research_cafes as m', 'm.id', '=', 'e.host_member_id')
+                    // Join companies table for company names
+                    ->leftJoin('companies as c', 'c.id', '=', 'e.host_company_id')
+                    ->where('sr.member_id', $userId)
+                    ->where('e.action_type', 'publish')
+                    // ->when(empty($req->filter_status) || $req->filter_status === 'all', function ($q) {
+                    //     $q->where('e.end_date', '>=', now());
+                    // })
+                    ->when($req->filled('search_value'), function ($q) use ($req) {
+                        $q->where('e.title', 'like', '%' . $req->search_value . '%');
+                    })
+                    ->when($req->filter_status === 'upcoming', function ($q) {
+                        $q->where('e.start_date', '>', now());
+                            //->where('e.start_date', '<=', now()->addHours(48));
+                    })->when($req->filter_status === 'past', function ($q) {
+                        $q->where('e.start_date', '<', now())
+                            ->where('e.end_date', '<', now());
+                    })->when($req->type === 'event', function ($q) {
+                        $q->where('e.create_type', 'event');
+                    })->when($req->type === 'course', function ($q) {
+                        $q->where('e.create_type', 'course'); 
+                    })->when($req->type === 'workshop', function ($q) {
+                        $q->where('e.create_type', 'workshop');
+                    })->when($req->format === 'online', function ($q) {
+                        $q->where('e.session_format', 'online');
+                    })->when($req->format === 'in_person', function ($q) {
+                        $q->where('e.session_format', 'in_person');
+                    })
+                    ->orderBy('e.start_date', 'desc')
                     ->select(
-                        'sr.event_id',
-                        'sr.paid_amount',
-                        'sr.currency',
-                        'sr.ref_no',
-                        'e.id', 
-                        'e.start_date', 
-                        'e.end_date', 
-                        'e.title',
-                        'e.create_type',
-                        'e.session_format',
-                        'e.host_type',
-                        'e.host_member_id',
-                        'e.host_company_id',
-                        'e.venue_session_link',
+                        'sr.event_id', 'sr.paid_amount', 'sr.currency', 'sr.ref_no',
+                        'e.id', 'e.start_date', 'e.end_date', 'e.title', 'e.create_type',
+                        'e.session_format', 'e.host_type', 'e.host_member_id', 'e.host_company_id','e.admission_type',
+                        'e.level','e.venue_session_link',
                         'e.venue_name',
                         'e.venue_address',
                         'e.venue_city',
-                        'e.venue_country', 
-                        'e.level', 
-                        'e.admission_type',  
+                        'e.venue_country',  
+                        'm.first_name as member_first_name', 
+                        'm.last_name as member_last_name',
+                        'c.name as company_name'
                     )->get();
 
             $data['allBookingList'] = $allBookingList; 
