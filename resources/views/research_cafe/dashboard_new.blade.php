@@ -2081,6 +2081,23 @@
                                                 $formattedAmount = fmod($amount, 1) == 0
                                                     ? number_format($amount, 0)
                                                     : number_format($amount, 2);
+
+                                                $is_booked = false;
+                                                $reserved = null;
+
+                                                if (!empty($cafeUser?->id)) {
+                                                    $is_booked = \DB::table('seat_reservation_memberships')
+                                                        ->where('event_id', $event->id)
+                                                        ->where('member_id', $cafeUser->id)
+                                                        ->exists();
+
+                                                    if ($is_booked) {
+                                                        $reserved = \DB::table('seat_reservation_memberships')
+                                                            ->where('event_id', $event->id)
+                                                            ->where('member_id', $cafeUser->id)
+                                                            ->first();
+                                                    }
+                                                }
                                             @endphp
                                             <div class="date-badge">
                                                 {{ $startDateTime->format('d M Y') }}
@@ -2151,7 +2168,7 @@
                                                     @endif --}}
                                                 @endif
                                             </div>
-                                            @if(!empty($event->registration_deadline))
+                                            @if(!empty($event->registration_deadline) && !$is_booked)
                                                 @php
                                                     $deadlineStr = $event->registration_deadline;
                                                     $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
@@ -2160,6 +2177,8 @@
                                                     <i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes
                                                     {{ $deadlineDate->format('d M Y')}}
                                                 </div>
+                                            @elseif($reserved)
+                                                <div class="item"><i class="fi fi-rr-check"></i><strong style="    color: var(--primary); font-weight: 500;">Registration Confirmed</strong></div> 
                                             @endif
                                         </div>
                                         <div class="card-footer">
@@ -2246,96 +2265,7 @@
                                 </div>
                             </div>
                         @endforeach
-                        <!-- Card 2 -->
-                        {{-- <div class="col-lg-4 col-md-6">
-                            <div class="card h-100">
-                                <div class="card-thumb">
-                                    <div class="thumb-bg">
-                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="thumb-overlay"></div>
-                                    <div class="thumb-badges">
-                                        <div class="date-badge">
-                                            18 Mar 2026
-                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
-                                        </div>
-                                        <span class="gen-badge price">£ 50</span>
-                                    </div>
-                                    <div class="thumb-format">
-                                        <i class="fi fi-rr-marker"></i> In Person · London, UK
-                                    </div>
-                                </div>
-                                <div class="card-body">
-                                    <div class="gen-badge event mb-2">Event</div>
-                                    <div class="title">Academic Writing & Publication Strategies</div>
-                                    <div class="icon-text mb-2">
-                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
-                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
-                                    </div>
-                                    <div class="card-footer">
-                                        <div class="icon-text">
-                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
-                                        </div>
-                                        <div class="speakers">
-                                            <div class="speaker">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                            </div>
-                                            <div class="speaker">
-                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
-                                            </div>
-                                            <div class="speaker">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Card 3 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card h-100">
-                                <div class="card-thumb">
-                                    <div class="thumb-bg">
-                                        <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="thumb-overlay"></div>
-                                    <div class="thumb-badges">
-                                        <div class="date-badge">
-                                            18 Mar 2026
-                                            <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
-                                        </div>
-                                        <span class="gen-badge price">Free</span>
-                                    </div>
-                                    <div class="thumb-format">
-                                        <i class="fi fi-rr-computer"></i> Online
-                                    </div>
-                                </div>
-                                <div class="card-body">
-                                    <div class="gen-badge event mb-2">Event</div>
-                                    <div class="title">Open Data & Reproducible Science Symposium</div>
-                                    <div class="icon-text mb-2">
-                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
-                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
-                                    </div>
-                                    <div class="card-footer">
-                                        <div class="icon-text">
-                                            <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
-                                        </div>
-                                        <div class="speakers">
-                                            <div class="speaker">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                            </div>
-                                            <div class="speaker">
-                                                <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
-                                            </div>
-                                            <div class="speaker">
-                                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> --}}
+                        
                     </div>
                 </div>
                 @endif
@@ -2654,6 +2584,23 @@
                                                     : number_format($amount, 2);
 
                                                 $regDeadline  = \Carbon\Carbon::parse($workshop->registration_deadline, 'UTC');
+
+                                                $is_booked = false;
+                                                $reserved = null;
+
+                                                if (!empty($cafeUser?->id)) {
+                                                    $is_booked = \DB::table('seat_reservation_memberships')
+                                                        ->where('event_id', $workshop->id)
+                                                        ->where('member_id', $cafeUser->id)
+                                                        ->exists();
+
+                                                    if ($is_booked) {
+                                                        $reserved = \DB::table('seat_reservation_memberships')
+                                                            ->where('event_id', $workshop->id)
+                                                            ->where('member_id', $cafeUser->id)
+                                                            ->first();
+                                                    }
+                                                }
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
@@ -2718,8 +2665,10 @@
                                                     @endif --}}
                                                 @endif
                                                 </div>
-                                                @if(!empty($regDeadline))
+                                                @if(!empty($regDeadline) && !$is_booked)
                                                     <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                @elseif($reserved)
+                                                   <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--success); font-weight: 500">Registration Confirmed</strong></div>
                                                 @endif
                                             </div>
                                             <div class="card-footer">
@@ -2790,97 +2739,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
-                            <!-- Card 2 -->
-                            {{-- <div class="col-lg-4 col-md-6">
-                                <div class="card h-100">
-                                    <div class="card-thumb">
-                                        <div class="thumb-bg">
-                                            <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
-                                        </div>
-                                        <div class="thumb-overlay"></div>
-                                        <div class="thumb-badges">
-                                            <div class="date-badge">
-                                                18 Mar 2026
-                                                <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
-                                            </div>
-                                            <span class="gen-badge price">£ 50</span>
-                                        </div>
-                                        <div class="thumb-format">
-                                            <i class="fi fi-rr-marker"></i> In Person · London, UK
-                                        </div>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="gen-badge workshop mb-2">Workshop</div>
-                                        <div class="title">Academic Writing & Publication Strategies</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
-                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 16 Mar 2026</div>
-                                        </div>
-                                        <div class="card-footer">
-                                            <div class="icon-text">
-                                                <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
-                                            </div>
-                                            <div class="speakers">
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                                <div class="speaker">
-                                                    <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
-                                                </div>
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 3 -->
-                            <div class="col-lg-4 col-md-6">
-                                <div class="card h-100">
-                                    <div class="card-thumb">
-                                        <div class="thumb-bg">
-                                            <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
-                                        </div>
-                                        <div class="thumb-overlay"></div>
-                                        <div class="thumb-badges">
-                                            <div class="date-badge">
-                                                18 Mar 2026
-                                                <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
-                                            </div>
-                                            <span class="gen-badge price">Free</span>
-                                        </div>
-                                        <div class="thumb-format">
-                                            <i class="fi fi-rr-computer"></i> Online
-                                        </div>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="gen-badge workshop mb-2">Workshop</div>
-                                        <div class="title">Open Data & Reproducible Science Symposium</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong> 2 hours</div>
-                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes 24 Mar 2026</div>
-                                        </div>
-                                        <div class="card-footer">
-                                            <div class="icon-text">
-                                                <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
-                                            </div>
-                                            <div class="speakers">
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                                <div class="speaker">
-                                                    <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
-                                                </div>
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> --}}
+                            @endforeach 
                         </div>
                      @endif
                     <!-- Internship Strip -->
@@ -3071,28 +2930,28 @@
                                                 $deadlineDateTime = $latestCourse->registration_deadline;
 
                                                 $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
-                                                $courseDaysLeft = now()->diffInDays($deadline, false);
+                                                $courseDaysLeft = now()->diffInDays($deadline, false); 
                                             @endphp
 
                                             @if(!empty($deadline))
-                                            <div class="flex-box">
-                                                <div class="flex-icon">
-                                                    <i class="fi fi-rr-clock"></i>
+                                                <div class="flex-box">
+                                                    <div class="flex-icon">
+                                                        <i class="fi fi-rr-clock"></i>
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Enrolment Closes </div>
+                                                        <span class="bold-line-sm">
+                                                            {{ $deadline->format('d M Y , g:i A') }}
+                                                            @if($courseDaysLeft > 0)
+                                                                <span class="text-success">({{ $courseDaysLeft }} days left)</span>
+                                                            @elseif($courseDaysLeft == 0)
+                                                                <span class="text-warning">(Last day)</span>
+                                                            @else
+                                                                <span class="text-danger">(Closed)</span>
+                                                            @endif
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="flex-info">
-                                                    <div class="flex-label">Enrolment Closes </div>
-                                                    <span class="bold-line-sm">
-                                                        {{ $deadline->format('d M Y , g:i A') }}
-                                                        @if($courseDaysLeft > 0)
-                                                            <span class="text-success">({{ $courseDaysLeft }} days left)</span>
-                                                        @elseif($courseDaysLeft == 0)
-                                                            <span class="text-warning">(Last day)</span>
-                                                        @else
-                                                            <span class="text-danger">(Closed)</span>
-                                                        @endif
-                                                    </span>
-                                                </div>
-                                            </div>
                                             @endif
                                         </div>
                                     </div>
@@ -3245,6 +3104,23 @@
                                                     : number_format($amount, 2);
 
                                                 $regDeadline  = \Carbon\Carbon::parse($course->registration_deadline, 'UTC');
+
+                                                $is_booked = false;
+                                                $reserved = null;
+
+                                                if (!empty($cafeUser?->id)) {
+                                                    $is_booked = \DB::table('seat_reservation_memberships')
+                                                        ->where('event_id', $course->id)
+                                                        ->where('member_id', $cafeUser->id)
+                                                        ->exists();
+
+                                                    if ($is_booked) {
+                                                        $reserved = \DB::table('seat_reservation_memberships')
+                                                            ->where('event_id', $course->id)
+                                                            ->where('member_id', $cafeUser->id)
+                                                            ->first();
+                                                    }
+                                                }
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
@@ -3301,12 +3177,18 @@
                                                             @endif
                                                         @endif --}}
                                                     </strong>
-                                                    @if(!empty($regDeadline))
-                                                    <div class="col-auto">
-                                                        <div class="icon-text reg-close">
-                                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                    @if(!empty($regDeadline) && !$is_booked)
+                                                        <div class="col-auto">
+                                                            <div class="icon-text reg-close">
+                                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                    @elseif($reserved)
+                                                      <div class="col-auto">
+                                                            <div class="icon-text reg-close">
+                                                                <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--accent-c); font-weight: 500">Enrolment Confirmed</strong></div>
+                                                            </div>
+                                                        </div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -3379,95 +3261,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
-                            <!-- Card 2 -->
-                            {{-- <div class="col-lg-4 col-md-6">
-                                <div class="card h-100">
-                                    <div class="card-thumb">
-                                        <div class="thumb-bg">
-                                            <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
-                                        </div>
-                                        <div class="thumb-overlay"></div>
-                                        <div class="thumb-badges">
-                                            <div class="date-badge">
-                                                18 Mar 2026
-                                                <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
-                                            </div>
-                                            <span class="gen-badge price">£ 50</span>
-                                        </div>
-                                        <div class="thumb-format">
-                                            <i class="fi fi-rr-marker"></i> In Person · London, UK
-                                        </div>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="gen-badge course mb-2">Course</div>
-                                        <div class="title">Academic Writing & Publication Strategies</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>6 weeks</strong> Enrolment Closes 28 Mar 2026</div>
-                                        </div>
-                                        <div class="card-footer">
-                                            <div class="icon-text">
-                                                <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Prof. R. Nash</strong></div>
-                                            </div>
-                                            <div class="speakers">
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                                <div class="speaker">
-                                                    <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
-                                                </div>
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 3 -->
-                            <div class="col-lg-4 col-md-6">
-                                <div class="card h-100">
-                                    <div class="card-thumb">
-                                        <div class="thumb-bg">
-                                            <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
-                                        </div>
-                                        <div class="thumb-overlay"></div>
-                                        <div class="thumb-badges">
-                                            <div class="date-badge">
-                                                18 Mar 2026
-                                                <span class="date-badge-sub">Wed · 9:00 – 9:30 PM</span>
-                                            </div>
-                                            <span class="gen-badge price">Free</span>
-                                        </div>
-                                        <div class="thumb-format">
-                                            <i class="fi fi-rr-computer"></i> Online
-                                        </div>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="gen-badge course mb-2">Course</div>
-                                        <div class="title">Introduction to Open Research & Data Management</div>
-                                        <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>4 weeks</strong> Enrolment Closes 07 Apr 2026</div>
-                                        </div>
-                                        <div class="card-footer">
-                                            <div class="icon-text">
-                                                <div class="item"><i class="fi fi-rr-user"></i>By &nbsp;<strong>Research Café</strong></div>
-                                            </div>
-                                            <div class="speakers">
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                                <div class="speaker">
-                                                    <i class="fi fi-rr-user" data-tooltip="Speaker name"></i>
-                                                </div>
-                                                <div class="speaker">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker name">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> --}}
+                            @endforeach 
                         </div>
                     @endif
                     <!-- Freelance Strip -->

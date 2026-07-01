@@ -1000,10 +1000,17 @@ course-page
                                             </div>
                                         </div>
                                         <!-- Form Fields -->
-                                        <div class="row g-3">
+                                        {{-- <div class="row g-3">
                                             <div class="col-md-12 form-group">
                                                 <label for="phone" class="form-label">Phone Number<span class="text-danger">*</span></label>
                                                 <input type="text" name="phone" class="form-control" placeholder="Provide Phone Number" required="">
+                                            </div>
+                                        </div> --}}
+                                        <!-- Form Fields -->
+                                        <div class="row g-3" style="{{ $isOnline ? 'display: none;' : '' }}">
+                                            <div class="col-md-12 form-group">
+                                                <label for="phone" class="form-label">Phone Number<span class="text-danger">*</span></label>
+                                                <input type="text" name="phone" class="form-control" placeholder="Provide Phone Number" {{ $isOnline ? '' : 'required' }}>
                                             </div>
                                         </div>
                                     </div>
@@ -1381,7 +1388,7 @@ course-page
 @push('js')
 <script src="https://js.stripe.com/v3/"></script>
 
-<script>
+<script> 
 
     const PRICE_PER_SEAT = {{ $amount}};
 
@@ -1478,6 +1485,8 @@ course-page
     Create Token Code
     --------------------------------------------
     --------------------------------------------*/
+    const IS_ONLINE = {{ $isOnline ? 'true' : 'false' }};
+
     function createToken() {
         // Validate Cardholder Name
         let cardHolderName = document.querySelector("input[name='cardholder_name']").value.trim();
@@ -1485,7 +1494,12 @@ course-page
         let studyField = document.querySelector("input[name='study_field']").value.trim();
 
         // Phone validation
-        if (phone === "") {
+        // if (phone === "") {
+        //     pop_up_error_msg("Please enter your phone number.");
+        //     return;
+        // }
+
+        if (!IS_ONLINE && phone === "") {
             pop_up_error_msg("Please enter your phone number.");
             return;
         }
@@ -1499,20 +1513,30 @@ course-page
         if (cardHolderName === "") {
             pop_up_error_msg("Please enter the cardholder name.");
             return;
-        }
+        } 
 
-        let agreeCheckbox = document.querySelector("input[type='checkbox'][required]");
-        if (!agreeCheckbox.checked) {
-            pop_up_error_msg("You must agree to the Terms & Conditions.");
-            return;
-        }
+        // let agreeCheckbox = document.querySelector("input[type='checkbox'][required]");
+        // if (!agreeCheckbox.checked) {
+        //     pop_up_error_msg("You must agree to the Terms & Conditions.");
+        //     return;
+        // }
+        
 
         document.getElementById("pay-btn").disabled = true;
+        
         stripe.createToken(cardElement).then(function(result) {
 
             if(typeof result.error != 'undefined') {
                 document.getElementById("pay-btn").disabled = false;
                 pop_up_error_msg(result.error.message);
+                return; // Stop execution here
+            }
+
+            let agreeCheckbox = document.querySelector("input[type='checkbox'][required]");
+            if (!agreeCheckbox.checked) {
+                document.getElementById("pay-btn").disabled = false; // Re-enable button
+                pop_up_error_msg("You must agree to the Terms & Conditions.");
+                return; // Stop execution here
             }
 
             /* creating token success */
@@ -1520,7 +1544,8 @@ course-page
                 document.getElementById("stripe-token-id").value = result.token.id;
                 document.getElementById('checkout-form').submit();
             }
-        });
+        }); 
+        
     }
 
     function createFreeBooking() {
@@ -1528,8 +1553,8 @@ course-page
         let phone = document.querySelector("input[name='phone']").value.trim();
         let studyField = document.querySelector("input[name='study_field']").value.trim();
 
-        // Phone validation
-        if (phone === "") {
+        // Phone validation (Only check if NOT online)
+        if (!IS_ONLINE && phone === "") {
             pop_up_error_msg("Please enter your phone number.");
             return;
         }

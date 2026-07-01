@@ -371,16 +371,16 @@
                                             <input class="form-control" type="url" name="academic_profile_google_scholar" value="{{ $hostUser->academic_profile_google_scholar }}" placeholder="Google Scholar">
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
-                                            <label class="form-label">What would you like to host? <span class="req">*</span></label>
+                                            <label class="form-label">What would you like to offer? <span class="req">*</span></label>
                                             <div class="row" id="hostInterestGrid">
                                                 <div class="col-6">
                                                     <label class="rc-check-item w-100 workshop">
-                                                        <input type="checkbox" name="like_to_host_workshop" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_workshop == 1 ? 'checked' : '' }}> Workshops
+                                                        <input type="checkbox" name="like_to_host_workshop" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_workshop == 1 ? 'checked' : '' }}> Workshop
                                                     </label>
                                                 </div>
                                                 <div class="col-6">
                                                     <label class="rc-check-item w-100 course">
-                                                        <input type="checkbox" name="like_to_host_course" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_course == 1 ? 'checked' : '' }}> Courses
+                                                        <input type="checkbox" name="like_to_host_course" value="1" onchange="toggleCheckItem(this)" {{ $hostUser->like_to_host_course == 1 ? 'checked' : '' }}> Course
                                                     </label>
                                                 </div>
                                             </div>

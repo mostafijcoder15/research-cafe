@@ -440,7 +440,7 @@ function bookingRefNumber($eventType, $selectedLevel, $isFree)
     $freePrefix = $isFree === 'free' ? 'A' : '';
 
     // Total Booking Count
-    $totalBooking = DB::table('seat_reservations')
+    $totalBooking = DB::table('seat_reservation_memberships')
         ->whereNotNull('ref_no')
         ->count();
 

@@ -24,9 +24,9 @@
                                 <td><span class="sl-num">{{ $key + 1 }}</span></td>
                                 <td>
                                     <div class="d-flex gap-3">
-                                        @if(cn($member,'natinality'))
+                                        @if(cn($member,'presentLocation'))
                                             <div class="avatar">
-                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'country.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="">
+                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'presentLocation.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="">
                                             </div>
                                         @endif
                                         <div class="d-flex flex-column gap-1">
@@ -36,16 +36,18 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="uni-cell">
-                                        <div class="d-flex align-items-center gap-2 uni-country">
-                                            <div class="avatar"> 
-                                                <img src="{{ asset('assets/img/flags/4x3/tr.svg') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <span class="light-text">Turkey</span>
+                                    @if(cn($member,'instituteCountry'))
+                                        <div class="uni-cell">
+                                            <div class="d-flex align-items-center gap-2 uni-country">
+                                                <div class="avatar"> 
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="">
+                                                </div>
+                                                <div class="d-flex flex-column gap-1">
+                                                    <span class="light-text">{{ cn($member,'instituteCountry.name','')}}</span>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    @endif
                                 </td>
                                 <td>
                                      @php
@@ -70,16 +72,18 @@
                                 </td>
                                 <td>
                                     @if($eventMember->inline_payment =='paid')
-                                    <div class="gen-badge green">Paid</div>
+                                        <div class="gen-badge green">Paid</div>
                                     @elseif($eventMember->inline_payment =='waived')
-                                    <div class="gen-badge dark_blue">Waived</div>
+                                        <div class="gen-badge dark_blue">Waived</div>
+                                    @else
+                                        <div class="gen-badge orange">Free</div>
                                     @endif
                                 </td>
                                 <td>
                                     <div class="gen-badge green">Confirmed</div>
                                 </td>
                                 <td>
-                                    {{ !empty($eventMember->created_at) ? date('d M Y', strtotime($eventMember->created_at)) : '' }}
+                                    {{ !empty($eventMember->created_at) ? date('d M Y, h:i A', strtotime($eventMember->created_at)) : '' }}
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">

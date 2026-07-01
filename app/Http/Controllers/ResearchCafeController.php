@@ -484,6 +484,7 @@ class ResearchCafeController extends Controller
             ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
             ->where('e.start_date', '>', now())
+            ->where('e.start_date', '<=', now()->addHours(48))
             ->orderBy('e.start_date', 'asc')
             ->select(
                 'sr.id',

@@ -1404,6 +1404,15 @@
                                         {{-- <div class="info-hint">TBA — confirmed on registration</div> --}}
                                     </div>
                                 @endif
+                                <div class="info-row">  
+                                    <i class="fi fi-rr-marker info-icon"></i> 
+                                    <span class="info-key">Country</span>
+                                    <span class="info-val">
+                                        {{ $eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name)
+                                        ? 'Open To All'
+                                        : optional($eventDetails->audienceCountry)->name }}
+                                    </span>
+                                </div> 
                                 @if($isPaid && !empty($amount))
                                     <div class="info-row">
                                         <i class="fi fi-rr-money-bill-wave info-icon"></i>
@@ -1438,6 +1447,13 @@
                                         @endif
                                     @endif
 
+                                </div>
+                                <div class="info-row">  
+                                    <i class="fi fi-rr-ticket info-icon"></i> 
+                                    <span class="info-key">Registration Max Limit</span>
+                                    <span class="info-val">
+                                        {{ $eventDetails->max_reservation }}
+                                    </span>
                                 </div>
                                 @php
                                     $totalReg = $eventDetails->event_reg_members_count ?? 0;

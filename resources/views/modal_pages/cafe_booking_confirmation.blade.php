@@ -114,7 +114,7 @@
                     </div>
                 </div>
                 @php
-                    $amount = \DB::table('seat_reservations')
+                    $amount = \DB::table('seat_reservation_memberships')
                         ->select('paid_amount','currency')
                         ->where('event_id', $bookingConfirmation->id)
                         ->first();

@@ -878,7 +878,7 @@ course-page
                     <div class="px-4 hero-content">
                         @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
                             <span class="gen-badge audience-badge ms-2">
-                                @if($eventDetails->audience_country == 1000)
+                                @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
                                     <i class="fi fi-rr-globe"></i>
                                     <span>Open To All</span>
                                 @else
@@ -1463,8 +1463,15 @@ course-page
                                             </button>
                                         </a>
                                     @endif
-                                    <div class="reg-note">You can cancel your registration any time before the event.</div>
-
+                                    @php
+                                        $sessionType = [
+                                            'event' => 'event',
+                                            'workshop' => 'session',
+                                            'course' => 'session',
+                                        ];
+                                        $session_type = $sessionType[$eventDetails->create_type];
+                                    @endphp
+                                    <div class="reg-note">You can cancel your registration any time before the {{ $session_type }}.</div> 
                                 </div>
                             </div>
                             <!-- Event Details -->
