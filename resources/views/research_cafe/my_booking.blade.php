@@ -741,7 +741,7 @@
                                 <small>{{ $isOnline ? 'Online' : 'In Person' }}</small>
                             </div>
                             <div class="next-info">
-                                <a href="{{ url('/event/details/'.$nextBooking->id) }}">
+                                <a href="{{ url('/event/details/'.$nextBooking->e_id) }}">
                                     <div class="bold-line">{{ $nextBooking->title }}  </div>
                                 </a>
 
