@@ -2,660 +2,253 @@
 @push('title') Dashboard @endpush
 @push('css')
 <style>
-    .white_box.top_flex_menu_box{
-        padding: .95rem 1.15rem;
-    }
-    /* .white_box.top_flex_menu_box .col-md-3{
-        padding: 0 0.15rem;
-    } */
-    .top_flex_menu {
-        display: flex;
-        width: 100%;
-        gap: .35rem;
-        padding: .5rem;
-        border: 1px solid #afaad62e;
-    }
-    .top_flex_menu .left {
-        width: 2.05rem;
-    }
-    .top_flex_menu .right {
-        width: calc(100% - 2.05rem);
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #50519e;
-    }
-    .top_flex_menu .left .fi {
-        background: #ddd2db;
-        width: 2.05rem;
-        height: 2.05rem;
-        justify-content: center;
-        align-items: center;
-        display: flex;
-        color: #50519e;
-    }
-    .top_flex_menu .right .sub_line {
-        display: block;
-        font-size: .825rem;
-        font-weight: 300;
-        color: #5e6266;
-    }
-    .top_flex_menu:hover{
-        background: #ddd2db;
-    }
-    .top_flex_menu:hover .right{
-        color: #f57629;
-    }
-    .top_flex_menu:hover .left .fi {
-        background: #f57629;
-        color: #fff;
-    }
-    .event_box .event_top .title{
-        font-size: .95rem;
-        font-weight: 600;
-        color: #50519e;
-        margin-bottom: .5rem;
-        line-height: 1.25;
-    }
-    .event_box .event_top .title a{
-        color: #50519e;
-    }
-    .event_box .event_top .title:hover a{
-        color: #f57629;
-    }
-    .event_box .description, .event_box .bottom{
-        border-top: 1px solid #d5cece82;
-        padding-top: .5rem;
-        margin-top: .75rem;
-    }
-    .event_box .bottom{
-        border-top: 1px solid #c1b8b882;
-    }
-    .event_box .description .col_right_div{
-        float: right;
-        margin-right: 1rem;
-    }
-    .event_box .description .icon_line span {
-        font-weight: 400;
-    }
-    .event_box .description .icon_line .fi{
-        top: .125rem;
-        position: relative;
-    }
-    .event_box .bottom .bottom_items, .event_box .event_top .top_items{
-        display: flex;
-    }
-    .event_box .item{
-        display: flex;
-        width: 100%;
-        gap: .5rem;
-    }
-    .event_box .item .left{
-        width: 2rem;
-    }
-    .event_box .item .right{
-        width: calc(100% - 2rem);
-    }
-    .event_box .item .left .fi{
-        background: #e7e0e7;
-        font-size: .85rem;
-        width: 1.75rem;
-        height: 1.75rem;
-        border-radius: .375rem;
-        text-align: center;
-        line-height: 30px;
-        color: #50519e;
-        display: block;
-        margin-top: 0.25rem;
-    }
-    .event_box .bold_text{
-        font-size: .825rem;
-    }
-    .event_box .event_top .left .host_logo{
-        width: 1.75rem;
-        height: 1.75rem;
-        background: #fff;
-        padding: .1rem;
-        border: 1px solid #afaad62e;
-        border-radius: .375rem;
-        align-content: center;
-        margin-top: 0.25rem;
-    }
-    .event_box .event_top .left .host_logo img{
-        border-radius: .375rem;
-    }
-    .event_box .event_top .left .fi{
-        background: #fff;
-        border: 1px solid #afaad62e;
-    }
-    .event_box .bottom .join_link{
-        top: .1rem;
-        position: relative;
-        margin-left: .25rem;
-        font-size: .75rem;
-    }
-    .event_box .bottom .col-md-4{
-        text-align: right;
-    }
-    .event_box{
-        position: relative;
-        background: linear-gradient(180deg, #fafafe 30%, #ddd2db 70%);
-    }
-    .event_box .type_bdg{
-        position: absolute;
-        top: 1.25rem;
-        padding: 0.25rem 1rem;
-        font-size: .85rem;
-        font-weight: 500;
-        background: #ddd2db;
-        right: 1.5rem;
-    }
-    .event_list{
-        height: 12.75rem;
-    }
-    .event_list .flex_item {
-        border: none;
-        border-bottom: 1px solid #afaad62e;
-        padding: .75rem 0;
-    }
-    .event_list .flex_item:first-child{
-        padding-top: 0;
-    }
-    .event_list .flex_item:last-child{
-        padding-bottom: 0;
-        border-bottom: none;
-    }
-    .event_list .flex_item:hover {
-        background: none;
-    }
-    .event_list .flex_item .light_text {
-        font-size: .9rem;
-        font-weight: 300;
-    }
-    .event_list .flex_item .online_icon, .event_list .flex_item .in_person_icon{
-        position: relative;
-        top: .1rem;
-        font-size: .85rem;
-        margin-right: .25rem;
-    }
-    .event_list .flex_item .right{
-        width: 100%;
-    }
-    .event_list .flex_item .right .fi-rr-calendar-clock{
-        top: 0.05rem;
-        position: relative;
-        font-size: .75rem;
-        margin-right: .25rem;
-    }
-    .research_course .card_box{
-        padding: .75rem;
-        border: 1px solid #afaad62e;
-        border-radius: .375rem;
-        color: #161c2d;
-        min-height: 17.5rem;
-    }
-    .research_course.workshop .card_box{
-        min-height: 17rem;
-    }
-    .research_course .card_box:hover{
-        background: #afaad626;
-    }
-    .research_course .card_box .img_box img{
-        border-radius: .375rem;
-        width: 100%;
-        aspect-ratio: 12/5;
-        object-fit: cover;
-    }
-    .research_course .card_box .img_box .fees_bdg{
-        position: absolute;
-        top: 1.5rem;
-        right: 2.25rem;
-        font-weight: 600;
-        background: #ddd2db85;
-        color: #fff;
-    }
-    .research_course .card_box .university_box{
-        display: flex;
-        width: 100%;
-        gap: .5rem;
-        margin-bottom: .75rem;
-    }
-    .research_course .card_box .university_box .left {
-        width: 2rem;
-        height: 2rem;
-        background: #fff;
-        padding: .25rem;
-        border: 1px solid #afaad65e;
-        border-radius: .375rem;
-        z-index: 1;
-        align-content: center;
-        line-height: 1rem;
-    }
-    .research_course .card_box .university_box .left img {
-        border-radius: .375rem;
-    }
-    .research_course .card_box .university_box .right{
-        width: calc(100% - 2rem);
-        align-self: center;
-        font-weight: 500;
-        line-height: 1.2;
-    }
-    .research_course .card_box .university_box .right .light_text{
-        font-weight: 300;
-    }
-    .research_course .card_box .title{
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #585757;
-        margin-bottom: .5rem;
-    }
-    .research_course .card_box .learn_line{
-        font-size: .85rem;
-    }
-    .research_course .card_box .bottom{
-        line-height: 1.25;
-    }
-    .research_course .card_box .bottom .online_icon, .research_course .card_box .bottom .in_person_icon{
-        position: relative;
-        top: .2rem;
-        font-size: .85rem;
-    }
-    .research_course .card_box .date_time .fi{
-        color: #737578;
-        top: 0.05rem;
-        position: relative;
-        font-size: .75rem;
-        margin-right: .25rem;
-    }
-    .research_course .card_box .bottom .review_line .star{
-        font-weight: 400;
-    }
-    .research_course .card_box .bottom .review_line .star .fi{
-        top: .1rem;
-        position: relative;
-    }
-    .research_course .card_box .bottom .workshop_by {
-        display: flex;
-        width: 100%;
-        gap: .5rem;
-    }
-    .research_course .card_box .bottom .workshop_by .left {
-        width: 2rem;
-        height: 2rem;
-        background: #fff;
-        padding: .25rem;
-        border: 1px solid #afaad65e;
-        border-radius: .375rem;
-        z-index: 1;
-        align-content: center;
-        line-height: 1rem;
-        margin-top: .15rem;
-    }
-    .research_course .card_box .bottom .workshop_by .left.icon {
-        text-align: center;
-        line-height: 1.65;
-    }
-    .research_course .card_box .bottom .workshop_by .left img {
-        border-radius: .375rem;
-    }
-    .research_course .card_box .bottom .workshop_by .right{
-        width: calc(100% - 2rem);
-        align-self: center;
-        font-weight: 500;
-        line-height: 1.2;
-    }
-    .research_course .card_box .bottom .workshop_by .right .light_text {
-        font-weight: 300;
-    }
-    .flex_item {
-        display: flex;
-        width: 100%;
-        gap: .5rem;
-        padding: .75rem;
-        border: 1px solid #afaad62e;
-        border-radius: .375rem;
-    }
-    .flex_item .left {
-        width: 2.05rem;
-    }
-    .flex_item .right {
-        width: calc(100% - 2.05rem);
-        align-self: center;
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #585757;
-    }
-    .flex_item .left .fi {
-        background: #afaad626;
-        width: 2.05rem;
-        height: 2.05rem;
-        justify-content: center;
-        align-items: center;
-        display: flex;
-        color: #585757;
-        border-radius: .375rem;
-    }
-    .flex_item:hover{
-        background: #afaad626;
-    }
-    .no_info_box {
-        color: #e43f52;
-        border: 1px solid #afaad62e;
-        padding: .5rem 1rem;
-        border-radius: 0.375rem;
-        font-size: .85rem;
-        background: #fff;
-    }
-    .white_box_title_sub{
-        margin-left: 1.175rem;
-    }
+.hero .hero-stats {
+    width: 33rem;
+    flex-flow: wrap;
+}
+.hero .stat-card {
+    min-width: 120px;
+}
+.hero .hero-sub .fi {
+    font-size: .75rem;
+    margin-right: 4px;
+    top: 1px;
+    position: relative;
+}
+.hero .hero-sub .bold {
+    font-weight: 700;
+}
+/* ============================================================
+   SUMMARY CARDS
+   ============================================================ */
+.summary-card {
+	background: #ffffff;
+	border-radius: 12px;
+	padding: 18px 20px;
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+}
+.summary-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.summary-count {
+	font-size: 22px;
+	font-weight: 800;
+	color: #1e1b3a;
+	line-height: 1;
+}
+.summary-title {
+	font-size: 12px;
+	font-weight: 600;
+	color: #7a779a;
+	margin-top: 4px;
+}
+.summary-meta {
+	font-size: 11px;
+	font-weight: 600;
+	margin-top: 5px;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+/* ============================================================
+   OTHER CARDS
+   ============================================================ */
+.rc-card .rc-card-body {
+    height: 13.5rem;
+}
+.rc-card .rc-card-body .list-rows .list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+.rc-card .rc-card-body .list-rows .list-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.rc-card .rc-card-body .list-rows .list-row:first-child {
+    padding-top: 0;
+}
+.rc-card .rc-card-body .list-rows .list-row .list-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.rc-card .rc-card-body .list-rows .list-row .list-val {
+    color: var(--navy);
+    font-weight: 700;
+    margin-left: auto;
+}
+.rc-card .rc-card-body .amount-box .amount-line {
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+}
+.rc-card .rc-card-body .amount-box .sub-line {
+    font-size: 12px;
+    font-weight: 600;
+}
+.rc-card .rc-card-body .amount-box .sub-line .fi {
+    top: 2px;
+    position: relative;
+}
+.rc-card .rc-card-body .view-btn-block{
+    width: 100%;
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item:last-child {
+    border-bottom: none;
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .date {
+    width: 38px;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 4px;
+    flex-shrink: 0;
+    border: 1px solid rgb(91 91 214 / 13%);
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .date .month {
+    font-size: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .date .day {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+}
+.rc-card .rc-card-body .list-rows .list-row .event-item .info {
+    flex: 1;
+    min-width: 0;
+}
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .date {
+    background: var(--primary-soft);
+    border-color: #c8c8f0;
+}
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .date * {
+    color: var(--primary);
+}
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .info .icon-text .item i {
+    color: var(--primary);
+}
+.rc-card .rc-card-body .list-rows .list-row.event .event-item .info a {
+    color: var(--primary);
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .date {
+    background: var(--success-soft);
+    border-color: #a8ddd5;
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .date * {
+    color: var(--success);
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .info .icon-text .item i {
+    color: var(--success);
+}
+.rc-card .rc-card-body .list-rows .list-row.workshop .event-item .info a {
+    color: var(--success);
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .date {
+    background: var(--accent-soft);
+    border-color: #f5b89a;
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .date * {
+    color: var(--accent-c);
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .info .icon-text .item i {
+    color: var(--accent-c);
+}
+.rc-card .rc-card-body .list-rows .list-row.course .event-item .info a {
+    color: var(--accent-c);
+}
+.community-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+.community-card .community-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.community-card .community-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7a779a;
+    margin-top: 4px;
+}
+.table-card td .gen-badge.role-phd-applicant {
+	background: rgba(45, 43, 85, 0.09) !important;
+	color: #3a3870;
+}
+.table-card td .gen-badge.role-phd-student {
+	background: rgba(42, 158, 138, 0.10) !important;
+	color: #1e7a6a;
+}
+.table-card td .gen-badge.role-research {
+	background: rgba(212, 71, 42, 0.10) !important;
+	color: var(--accent);
+}
+.table-card td .gen-badge.role-faculty {
+	background: var(--warning-soft);
+    color: var(--warning);
+}
+.table-card td .gen-badge.role-postdoc {
+	background: rgba(48, 96, 160, 0.10) !important;
+	color: #305898;
+}
+.table-card td .gen-badge.role-student {
+	background: rgba(64, 112, 64, 0.10) !important;
+	color: #3a6e3a;
+}
+.table-card td .uni-country .avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+}
+.table-card td .uni-country .avatar img {
+    border-radius: 4px;
+    top: 2px;
+    position: relative;
+}
+.rc-card .rc-card-body .country-flex img{
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+}
 
-    /* .split_part .white_box {
-        background: #17a2b81a;
-    } */
-    .split_part .part_inner {
-        height: 17rem;
-        margin-top: 1.5rem;
-    }
-    .split_part .part_inner .flex_item {
-        background: #fff;
-        margin-bottom: .5rem;
-    }
-    .split_part .part_inner .flex_item .light_text {
-        font-size: .9rem;
-        font-weight: 300;
-    }
-    .split_part .part_inner .flex_item .light_text .fi {
-        color: #737578;
-        top: 0.05rem;
-        position: relative;
-        font-size: .75rem;
-        margin-right: .25rem;
-    }
-    .split_part .part_inner .flex_item .left img {
-        width: 2rem;
-        border-radius: .375rem;
-        margin-top: .15rem;
-    }
-    .split_part .last_coll .part_inner{
-        height: 5.075rem;
-    }
-    .split_part .admission_fair .part_inner .flex_item{
-        border: none;
-        border-bottom: 1px solid #afaad62e;
-        border-radius: 0;
-        padding: .75rem 0;
-    }
-    .split_part .admission_fair .part_inner .flex_item:first-child{
-        padding-top: 0;
-    }
-    .split_part .admission_fair .part_inner .flex_item:last-child{
-        padding-bottom: 0;
-        border-bottom: none;
-    }
-    .cafe_premium .row .col-md-4 .cafe_box {
-        /* padding: 1rem;
-        border-radius: 0.375rem;
-        min-height: 11.6rem;
-        border: 1px solid #afaad62e; */
-    }
-    .cafe_premium .row .col-md-4 .cafe_box img {
-        width: 100%;
-        aspect-ratio: 10 / 6;
-        object-fit: cover;
-        border-radius: 0.375rem
-    }
-    .cafe_premium .cafe_box .cafe_title {
-        display: flex;
-        width: 100%;
-        gap: 10px;
-        align-items: center;
-    }
-    .cafe_premium .cafe_box .cafe_title .left {
-        width: 2.05rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .left .fi {
-        background: #afaad626;
-        width: 2.05rem;
-        height: 2.05rem;
-        border-radius: .375rem;
-        color: #585757;
-        border: 1px solid #afaad62e;
-        justify-content: center;
-        align-items: center;
-        display: flex;
-        margin-top: -.9rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .right {
-        width: calc(100% - 2.05rem);
-        align-self: center;
-    }
-    .cafe_premium .cafe_box .cafe_title .right .main_line {
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: #585757;
-        margin-bottom: -.3rem;
-    }
-    .cafe_premium .cafe_box .cafe_title .right .light_text {
-        font-size: .8rem;
-    }
-    .cafe_premium .row .col-md-4 .cafe_box .cafe_text {
-        min-height: 4rem;
-        margin-bottom: .5rem;
-    }
-    .cafe_premium .cafe_box .gen_btn_sm {
-        position: absolute;
-        bottom: 1rem;
-    }
-    .gen_btn_sm {
-        background: #372580;
-        color: #fff;
-        border: 1px solid #372580;
-        border-radius: 0.25rem;
-        padding: .05rem .5rem;
-        font-size: .7rem;
-    }
-    .gen_btn_sm:hover {
-        background: #fff;
-        color: #372580;
-    }
-    .ask_question_answer_box .box_inner {
-        padding: .5rem 1rem;
-        border-radius: 0.375rem;
-        font-size: .8rem;
-        background: #afaad659;
-        display: flex;
-        margin-top: 1rem;
-    }
-    .ask_question_answer_box .box_inner .left {
-        width: 1.5rem;
-        padding-top: .175rem;
-    }
-    .ask_question_answer_box .box_inner .right {
-        width: calc(100% - 1.5rem);
-        align-self: center;
-        line-height: 1.3;
-        font-weight: 400;
-    }
-    .ask_question_answer_box .box_inner .right .bold_text.text-info {
-        margin-top: .15rem;
-    }
-    .ask_question_answer_box .box_inner .right .bold_text{
-        font-weight: 700;
-        color: #737578;
-    }
-    .ask_question_answer_box .box_inner .right .see_reply{
-        text-decoration: underline;
-        cursor: pointer;
-    }
-    .ask_question_answer_box .box_inner .right .bold_text.text-info .light_text {
-        font-weight: 300;
-    }
-    .ask_question_form .inner{
-        display: flex;
-        width: 100%;
-        margin-top: 1rem;
-        background: #f3f2f9;
-        padding: 1rem;
-        border-radius: .375rem;
-    }
-    .ask_question_form .inner .left{
-        width: calc(100% - 9rem);
-        padding-right: 1.5rem;
-    }
-    .ask_question_form .inner .right{
-        width: 9rem;
-        align-self: center;
-    }
-    .ask_question_form .icon_line .fi{
-        top: .125rem;
-        position: relative;
-        color: #737578ab;
-    }
-    .text_btn{
-        font-weight: 600;
-        color: #50519e;
-    }
-    .text_btn:hover{
-        color: #f57629;
-    }
-    .text_btn .fi{
-        position: relative;
-        top: .2rem;
-    }
-
-    .custom_popup {
-        position: fixed;
-        inset: 0;
-        background-color: rgba(0, 0, 0, 0.9); /* Full-screen dark background */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        display: none;
-    }
-    .custom_popup.show {
-        display: flex;
-    }
-    .custom_popup .inner {
-        width: 100%;
-        max-width: 750px;
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        animation: fadeIn 0.3s ease;
-        background: #fff;
-        overflow: visible !important;
-    }
-    .custom_popup .inner{
-        position: relative;
-        min-height: 31rem;
-    }
-    .custom_popup .inner .cancel_btn{
-        position: absolute;
-        right: 0.25rem;
-        top: .75rem;
-        border-radius: 50%;
-        padding: 0;
-        font-size: .7rem;
-        background: #372580;
-        color: #fff;
-        border-color: transparent;
-        width: 1.75rem;
-        height: 1.75rem;
-        padding: 0;
-        line-height: 1.75rem;
-    }
-    .custom_popup .inner .cancel_btn:hover{
-        border-color: #372580;
-        color: #372580;
-        background: #fff;
-    }
-    .msg_box{
-        background: #afaad659;
-        border-radius: .375rem;
-        padding: .75rem 1rem;
-        display: flex;
-        width: 100%;
-        margin-bottom: 1.5rem;
-        gap: 0.85rem;
-        margin-top: -1.5rem;
-    }
-    .msg_box .left .fi-rr-hand-wave {
-        display: inline-block;
-        transform-origin: 70% 70%;
-        animation: wave-hand 1.6s infinite;
-        font-size: 1.5rem;
-        color: #50519e;
-        top: .35rem;
-        position: relative;
-    }
-    @keyframes wave-hand {
-        0% { transform: rotate(0deg); }
-        10% { transform: rotate(14deg); }
-        20% { transform: rotate(-8deg); }
-        30% { transform: rotate(14deg); }
-        40% { transform: rotate(-4deg); }
-        50% { transform: rotate(10deg); }
-        60% { transform: rotate(0deg); }
-        100% { transform: rotate(0deg); }
-    }
-    .msg_box .right .main_line {
-        font-weight: 500;
-        color: #50519e;
-    }
-    .ask_question_answer .inner{
-        margin-top: 1rem;
-        background: #f3f2f9;
-        padding: 1rem;
-        border-radius: .375rem;
-    }
-    .ask_question_answer .inner .item{
-        display: flex;
-        width: 100%;
-        gap: .75rem;
-    }
-    .ask_question_answer .inner .item .left{
-        width: 2rem;
-        height: 2rem;
-        background: #fff;
-        padding: .25rem;
-        border: 1px solid #afaad65e;
-        border-radius: .375rem;
-        z-index: 1;
-        align-content: center;
-        margin-top: .15rem;
-        text-align: center;
-        line-height: 1.8;
-    }
-    .ask_question_answer .inner .item .right{
-        width: calc(100% - 2rem);
-        align-self: center;
-    }
-    .ask_question_answer .inner .item.question .right .question_line{
-        line-height: 1.25;
-        font-size: .9rem;
-        letter-spacing: .25px;
-        font-weight: 600;
-        color: #585757;
-    }
-    .ask_question_answer .inner .item.answer .left{
-        visibility: hidden;
-    }
-    .ask_question_answer .inner .item.answer .right{
-        border-top: 1px solid #dbdbdb;
-        padding-top: .25rem;
-    }
-    .ask_question_answer .inner .item .right .light_text .fi{
-        position: relative;
-        top: .125rem;
-        margin-right: .25rem;
-    }
 </style>
 @endpush
 @section('content')
@@ -663,973 +256,680 @@
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12 mb-4">
-                {{-- <div class="msg_box">
-                    <div class="left">
-                        <i class="fi fi-rr-hand-wave"></i>
+                <!-- ── Hero Banner ── -->
+                <div class="hero mb-4">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dots"></div>
+                    <div class="hero-stripes"></div>
+                    <div class="hero-blob-purple"></div>
+                    <div class="hero-blob-crimson"></div>
+                    <div class="px-4 hero-content">
+                        <div class="row align-items-center hero-inner">
+                            <div class="col">
+                                <h1>Admin Dashboard</h1>
+                                <span class="hero-sub">
+                                    <i class="fi fi-rr-calendar"></i>
+                                    <span class="bold">Saturday, June 2026</span>
+                                </span>
+                                <span class="hero-sub ms-2">
+                                    <i class="fi fi-rr-check-circle"></i>
+                                    <span class="bold">All systems operational</span>
+                                </span>                                
+                            </div>
+                            <div class="col-auto">
+                                <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <div class="stat-value">2,847</div>
+                                        <div class="stat-label">Members</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">38</div>
+                                        <div class="stat-label">Communities</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">13</div>
+                                        <div class="stat-label">Consultants</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">6</div>
+                                        <div class="stat-label">Peers</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">15</div>
+                                        <div class="stat-label">Events</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">4</div>
+                                        <div class="stat-label">Workshops</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">9</div>
+                                        <div class="stat-label">Courses</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="right">
-                        <span class="main_line">Welcome to your Research Café community,
-                            {{ Auth::guard('admin')->user()->name }}
-                            !
-                        </span>
-                        <span class="d-block">We’re on a mission to learn, practice, and share research skills together around the world. Thank you for being part of our community.</span>
+                    <div class="hero-rule"></div>
+                </div>
+                <!-- Summary Cards -->
+                <div class="sec-label">
+                    Key Metrics
+                </div>
+                <div class="row mb-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="summary-card">
+                            <div class="summary-icon"><i class="fi fi-rr-users-alt d-flex"></i></div>
+                            <div>
+                                <div class="summary-count">1250</div>
+                                <div class="summary-title">Member Joined</div>
+                                <div class="summary-meta">This month</div>
+                            </div>
+                        </div>
                     </div>
-                </div> --}}
-               <!-- <div class="white_box top_flex_menu_box">
-                    <div class="row">
-                        <div class="col-md-3">
-                            <a href="javacript:void()" class="ask_question">
-                                <div class="top_flex_menu">
-                                    <div class="left">
-                                        <i class="fi fi-rr-message-question"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="sub_line">Have a query on Research?</span>
-                                        Ask a Question
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="top_flex_menu">
-                                    <div class="left">
-                                        <i class="fi fi-rr-time-twenty-four"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="sub_line">Need professional support?</span>
-                                        Book a Service
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="top_flex_menu">
-                                    <div class="left">
-                                        <i class="fi fi-rr-people-network-partner"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="sub_line">Need guidance from faculty?</span>
-                                        Consult a Mentor
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="javacript:void()">
-                                <div class="top_flex_menu">
-                                    <div class="left">
-                                        <i class="fi fi-rr-meeting"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="sub_line">Get support from a PhD student</span>
-                                        Consult a Peer
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-12 ask_question_answer_box">
-                            <div class="box_inner">
-                                <div class="left">
-                                    <i class="fi fi-rr-message-question"></i>
-                                </div>
-                                <div class="right">
-                                    <span class="bold_text mb-2 d-block text-info">You asked the following question <span class="light_text">on 13 Dec 2025, 4:45 PM</span></span>
-                                    <p class="mb-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?</p>
-                                    {{-- <p class="mb-0 light_text">Your question is awaiting an answer</p>
-                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> has answered your question. <span class="see_reply">See the reply.</span></p> --}}
-                                    <p class="mb-0 light_text"><span class="bold_text">John Doe</span> from <span class="bold_text">Aston University</span> and 2 others have answered your question. <span class="see_reply">See all replies.</span></p>
-                                </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="summary-card">
+                            <div class="summary-icon"><i class="fi fi-rr-apps-add d-flex"></i></div>
+                            <div>
+                                <div class="summary-count">43</div>
+                                <div class="summary-title">Event, Course, Workshop</div>
+                                <div class="summary-meta">This month</div>
                             </div>
                         </div>
-                        {{-- <div class="col-md-12 ask_question_answer">
-                            <div class="inner">
-                                <div class="item question mb-2">
-                                    <div class="left">
-                                        <i class="fi fi-rr-message-question"></i>
-                                    </div>
-                                    <div class="right">
-                                        <div class="question_line mb-1">
-                                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur earum sequi quam tempore explicabo harum?
-                                        </div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Dec 2025, 4:45 PM
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="item answer">
-                                    <div class="left">
-                                        <i class="fi fi-rr-answer-alt"></i>
-                                    </div>
-                                    <div class="right">
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptates asperiores beatae repellat hic minima, vero illum aliquam nihil. Laboriosam quas in maiores repellendus quia ex?
-                                        <span class="light_text d-block mt-1">
-                                            <span data-tooltip="Comments by">
-                                                <i class="fi fi-rr-user"></i>
-                                                John Doe, Aston University, United Kingdom
-                                            </span>
-                                            <span class="ms-3">
-                                                <i class="fi fi-rr-calendar-clock"></i>
-                                                13 Dec 2025, 4:45 PM
-                                            </span>
-                                        </span>
-                                    </div>
-                                </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="summary-card">
+                            <div class="summary-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                            <div>
+                                <div class="summary-count">9</div>
+                                <div class="summary-title">Community Reached</div>
+                                <div class="summary-meta summary-meta-up">Country</div>
                             </div>
-                        </div> --}}
-                        <div class="col-md-12 ask_question_form">
-                            <div class="inner">
-                                <div class="left">
-                                    <div class="row">
-                                        <div class="col-md-9">
-                                            <input type="text" class="form-control" placeholder="If you have any research related questions, please submit them. An expert will review and responed">
-                                        </div>
-                                        <div class="col-md-3">
-                                            <select name="" class="form-control" id="">
-                                                <option value="" selected disabled>Select one</option>
-                                                <option value="">Opt one</option>
-                                                <option value="">Opt two</option>
-                                                <option value="">Opt three</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="right">
-                                    <button type="button" class="btn gen_btn_cl ask_question_form_close">Cancel</button>
-                                    <button type="button" class="btn gen_btn">Submit</button>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="summary-card">
+                            <div class="summary-icon"><i class="fi fi-rr-tie d-flex"></i></div>
+                            <div>
+                                <div class="summary-count">5</div>
+                                <div class="summary-title">Consultant Joined</div>
+                                <div class="summary-meta summary-meta-up">This month</div>
                             </div>
-                            <span class="icon_line d-block mt-2 light_text">
-                                <i class="fi fi-rr-square-info me-1"></i>
-                                Limit 1 Question's monthly
-                            </span>
                         </div>
                     </div>
                 </div>
-            </div>-->
-            @if($latestEvent && !empty($latestEvent))
-                <div class="col-md-8">
-                    <div class="white_box event_box">
-                        <span class="simpl_bdg type_bdg">Event</span>
-                        <div class="event_top">
-                            <div class="title"><a href="{{ url('/admin/event/details/'. $latestEvent->id) }}">{{ $latestEvent->title }}</a></div>
-                            {{-- <div class="left">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <span class="bold_text me-1">
-                                            <i class="fi fi-rr-clock me-1"></i>
-                                            13 Dec 2025, 4:45 PM
-                                        </span>
-                                        <span class="text-warning">(14 days left)</span>
-                                        <br>
-                                        <span>Format: Online / Face-to-Face</span>
+                <div class="sec-label">
+                    Revenue & Payments
+                </div>
+                <div class="row mb-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Monthly Revenue</span>
+                                <span class="light-text">June 2026</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="amount-box mb-3">
+                                    <div class="amount-line">£48,240</div>
+                                    <div class="sub-line text-success">
+                                        <i class="fi fi-rr-arrow-small-up"></i>
+                                        +£8,120 vs last month
                                     </div>
-                                    <div class="col-md-6 text-end">
-                                        <i>Registration Deadline: 10 Dec 2025</i>
+                                </div>
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">Events</span>
+                                        <span class="list-val">£32,800</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Workshops</span>
+                                        <span class="list-val">£9,440</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Courses</span>
+                                        <span class="list-val">£6,000</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="right">
-                                <div class="host_logo">
-                                    <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
                                 </div>
-                            </div> --}}
-                            <div class="top_items">
-                                @if($latestEvent->host_member_id || $latestEvent->host_company_id)
-                                    <div class="item">
-                                        <div class="left">
-                                            <div class="host_logo">
-                                                <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                            </div>
-                                        </div>
-
-                                        <div class="right">
-                                            <span class="light_text">Hosted By </span>
-                                            <span class="bold_text d-block">
-                                                @if($latestEvent->host_member_id)
-                                                    {{ optional($latestEvent->hostMember)->first_name }}
-                                                    {{ optional($latestEvent->hostMember)->last_name }}
-
-                                                @elseif($latestEvent->host_company_id)
-                                                    {{ optional($latestEvent->hostCompany)->name }} 
-                                                @endif
-                                            </span>
-                                        </div>
-                                    </div>
-                                @endif
-                                <div class="item">
-                                    <div class="left">
-                                        <i class="fi fi-rr-calendar"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="light_text">Date </span>
-                                        <span class="bold_text d-block">
-                                            <span class="light_text">
-                                                {{ $latestEvent->start_date ?  date('d M Y', strtotime($latestEvent->start_date)) : ''}}
-                                            </span>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="item">
-                                    <div class="left">
+                                <span class="card-title-rc">Pending Payouts</span>
+                                <span class="light-text">Awaiting transfer</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="amount-box mb-3">
+                                    <div class="amount-line text-warning">£6,340</div>
+                                    <div class="sub-line text-warning">
                                         <i class="fi fi-rr-clock"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="light_text">Time </span>
-                                        <span class="bold_text d-block">
-                                            <span class="light_text">
-                                                {{ utc_to_ltz($latestEvent->start_date, 'g:i A', local_tz($adminUser)) }} - {{ utc_to_ltz($latestEvent->end_date, 'g:i A', local_tz($adminUser)) }}
-                                            </span>
-                                        </span>
+                                        Oldest: 4 days ago
                                     </div>
                                 </div>
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">Dr. Leila Hassan</span>
+                                        <span class="list-val">£3,480</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Prof. Osei-Bonsu</span>
+                                        <span class="list-val">£2,200</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Dr. Priya Nair</span>
+                                        <span class="list-val">£660</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
                             </div>
                         </div>
-                        <div class="description">
-                            <span>{{ $latestEvent->summary }}</span>
-                            {{-- <div class="row my-2">
-                                <div class="col-md-12">
-                                    <span class="light_text">Seassion Speakers: </span>
-                                    <span class="bold_text">John Doe, Mark Royel, Jemi Anderson</span>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
                                 </div>
-                            </div> --}}
-                            <div class="row my-3">
-                                <div class="col-md-6">
-                                    @if($latestEvent->languages && $latestEvent->languages->isNotEmpty())
-                                        <span class="icon_line d-block mb-1">
-                                            <i class="fi fi-rr-shield-trust me-1"></i>
-                                            <span>Taught in:</span> {{ $latestEvent->languages->pluck('language')->implode(', ') ?? ''}}
-                                        </span>
-                                    @endif
-                                    @if($latestEvent->audiences && $latestEvent->audiences->isNotEmpty())
-                                        <span class="icon_line d-block">
-                                            <i class="fi fi-rr-shield-trust me-1"></i>
-                                            <span>Suitable for:</span>
-                                            @php
-                                            $audienceList = [
-                                                1 => 'Student',
-                                                2 => 'PhD Applicant',
-                                                3 => 'PhD Candidate',
-                                                4 => 'Post Doctoral Researcher',
-                                                5 => 'Academic Faculty',
-                                                6 => 'Research Professional',
-                                            ];
-                                        @endphp
-
-                                        {{
-                                            $latestEvent->audiences
-                                                ->pluck('audience')
-                                                ->map(fn ($id) => $audienceList[$id] ?? '')
-                                                ->implode(', ')
-                                        }}
-                                        </span>
-                                    @endif
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="col_right_div">
-                                        @php
-                                            $isCompletion = $latestEvent->certificate_completion == 1;
-                                            $isParticipation = $latestEvent->certificate_participation == 1;
-                                        @endphp
-                                        @if($isCompletion || $isParticipation)
-                                            <span class="icon_line d-block mb-1">
-                                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                                @if($isCompletion)
-                                                    {{ 'Certificate of Completion' }}
-                                                @elseif($isParticipation)
-                                                    {{ 'Certificate of Participation' }}
-                                                @endif
-                                            </span>
-                                        @endif
-                                        @if($latestEvent->level)
-                                            <span class="icon_line d-block">
-                                                <i class="fi fi-rr-shield-trust me-1"></i>
-                                                <span>Level:</span>
-                                                @if($latestEvent->level == 'beginner')
-                                                    Beginner
-                                                @elseif($latestEvent->level == 'intermediate')
-                                                    Intermediate
-                                                @elseif($latestEvent->level == 'advanced')
-                                                    Advanced
-                                                @endif
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
+                                <span class="card-title-rc">Registration Fill Rate</span>
+                                <span class="light-text">Active events</span>
                             </div>
-                            {{-- <div class="row my-2">
-                                <div class="col-md-9">
-                                    <span class="icon_line d-block mb-1">
-                                        <i class="fi fi-rr-square-info me-1"></i>
-                                        Available for Bangladeshi members only
-                                    </span>
-                                    <span class="icon_line d-block">
-                                        <i class="fi fi-rr-calendar me-1"></i>
-                                        <i>Registration Deadline: 10 Dec 2025</i>
-                                    </span>
-                                </div>
-                                <div class="col-md-3 text-end">
-                                    <span class="light_text">Taught in: </span>
-                                    Bangla
-                                </div>
-                            </div> --}}
-                        </div>
-                        <div class="bottom">
-                            <div class="row">
-                                <div class="col-md-8">
-                                    <div class="bottom_items">
-                                        <div class="item">
-                                            <div class="left">
-                                                @if($latestEvent->session_format == 'online')
-                                                    <i class="fi fi-rr-video-camera-alt"></i>
-                                                @endif
-                                                @if($latestEvent->session_format == 'in_person')
-                                                    <i class="fi fi-rr-marker in_person_icon"></i>
-                                                @endif
-                                            </div>
-
-                                            @if($latestEvent->session_format)
-                                                <div class="right">
-                                                    <span class="light_text">Session Format </span>
-                                                    <span class="bold_text d-block">
-                                                        @if($latestEvent->session_format == 'online')
-                                                            <span class="light_text">Online</span>
-                                                        @endif
-                                                        @if($latestEvent->session_format == 'in_person')
-                                                            <span class="light_text">In Person</span>
-                                                        @endif
-                                                    </span>
-                                                </div>
-                                            @endif
-                                        </div>
-                                        {{-- <div class="item">
-                                            <div class="left">
-                                                <i class="fi fi-rr-video-camera-alt"></i>
-                                            </div>
-                                            <div class="right">
-                                                <span class="light_text">Online </span>
-                                                <span class="bold_text d-block">
-                                                    Join Now
-                                                    <a href="javascript:void()" class="join_link" target="__blank">
-                                                        <i class="fi fi-rr-link-alt"></i>
-                                                    </a>
-                                                </span>
-                                            </div>
-                                        </div> --}}
-                                        {{-- <div class="item">
-                                            <div class="left">
-                                                <i class="fi fi-rr-street-view"></i>
-                                            </div>
-                                            <div class="right">
-                                                <span class="light_text">Face-to-Face </span>
-                                                <span class="bold_text d-block">Aston University</span>
-                                            </div>
-                                        </div> --}}
-                                        @if($latestEvent->admission_currency && $latestEvent->admission_amount)
-                                            <div class="item ms-1">
-                                                <div class="left">
-                                                    <i class="fi fi-rr-fee-receipt"></i>
-                                                </div>
-                                                <div class="right">
-                                                    <span class="light_text">Admission Fees </span>
-                                                    <span class="bold_text d-block">
-                                                        {{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        @endif
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Research Methods Symposium
+                                            <span class="d-block">184/200</span>
+                                        </span>
+                                        <span class="list-val">92%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            PhD Supervisor Forum
+                                            <span class="d-block">78/100</span>
+                                        </span>
+                                        <span class="list-val">78%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Qualitative Methods Workshop
+                                            <span class="d-block">52/80</span>
+                                        </span>
+                                        <span class="list-val">65%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Research Methods Symposium
+                                            <span class="d-block">184/200</span>
+                                        </span>
+                                        <span class="list-val">92%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            PhD Supervisor Forum
+                                            <span class="d-block">78/100</span>
+                                        </span>
+                                        <span class="list-val">78%</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            Qualitative Methods Workshop
+                                            <span class="d-block">52/80</span>
+                                        </span>
+                                        <span class="list-val">65%</span>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <a href="{{ url('admin/reserve-a-seat') }}" type="button" class="btn gen_btn mt-3">Reserve a Seat</a>
-                                </div>
+                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
                             </div>
                         </div>
                     </div>
                 </div>
-            @endif
-            @if($upcomingEvents->count() > 0)
-                <div class="col-md-4">
-                    <div class="white_box">
-                        <h6 class="white_box_title">
-                            <i class="fi fi-rr-calendar-image"></i>
-                            Upcoming Event
-                        </h6>
-                        <div class="event_list scroll_bar">
-                            @forelse($upcomingEvents as $event)
-                                <div class="flex_item">
-                                    {{-- <div class="left">
-                                        <i class="fi fi-rr-calendar-image"></i>
-                                    </div> --}}
-                                    <div class="right">
-                                        <div class="bold_text mb-1">
-                                           <a href="{{ url('/admin/event/details/'. $event->id) }}">{{ $event->title }}</a>
-                                        </div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            {{ $event->start_date ?  date('d M Y', strtotime($event->start_date)) : ''}}
-                                        </span> <br>
-                                        <span class="light_text">
-                                           @if($event->session_format == 'online')
-                                                <i class="fi fi-rr-video-camera-alt online_icon"></i>
-                                                Online
-                                            @endif
-                                            @if($event->session_format == 'in_person')
-                                                <i class="fi fi-rr-marker in_person_icon"></i>
-                                                In Person
-                                            @endif
-                                        </span>
-                                    </div>
+                <div class="row mb-4">
+                    <div class="col-lg-8 col-md-6">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
                                 </div>
-                            @endforeach
-                        </div>
-                        <div class="text-end mt-1">
-                            @if($upcomingEvents->count() > 3)
-                                <a href="{{ url('admin/all-event') }}" type="button" class="text_btn">
-                                    View More
-                                    <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                                </a>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-            @if($courseContent->count() > 0)
-                <div class="col-md-12 mt-4 research_course">
-                    <div class="white_box">
-                        <div class="row">
-                            <div class="col-md-8">
-                                <h6 class="white_box_title mb-0">
-                                    <i class="fi fi-rr-department"></i>
-                                    Research Skill Development Courses
-                                </h6>
-                                <span class="light_text d-block mb-3 white_box_title_sub">Offered by academics and expert</span>
+                                <span class="card-title-rc">Upcoming Events / Wokshops / Courses</span>
+                                <span class="light-text">Next 7 days</span>
                             </div>
-                            <div class="col-md-4 text-end">
-                                @if($courseContent->count() > 4)
-                                    <a href="{{ url('admin/all-course') }}" type="button" class="text_btn mb-3">
-                                        View More
-                                        <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                        <div class="row">
-                            @foreach($courseContent->take(4) as $course)
-                                <div class="col-md-3">
-                                    <a href="{{ url('/admin/event/details/'. $course->id) }}">
-                                        <div class="card_box">
-                                            <div class="img_box mb-3">
-                                                <span class="simpl_bdg fees_bdg">
-                                                    @if($course->admission_currency && $course->admission_amount)
-                                                        {{ $course->admission_currency }} {{ $course->admission_amount }}
-                                                    @else
-                                                        Free
-                                                    @endif
-                                                </span>
-                                                <img src="{{ asset('web/images/ra-course.png') }}" class="img-fluid" alt="">
-                                            </div>
-                                            @if($course->host_member_id || $course->host_company_id)
-                                                <div class="university_box">
-                                                    <div class="left">
-                                                        @if(!empty($course->host_member_id))
-                                                            <div class="icon">
-                                                                <i class="fi fi-rr-user"></i>
-                                                            </div>
-                                                        @elseif(!empty($course->host_company_id))
-                                                            <img
-                                                                src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}"
-                                                                class="img-fluid"
-                                                                alt="Company Logo"
-                                                            >
-                                                        @endif
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row d-block event">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="event-item">
+                                                    <div class="date">
+                                                        <div class="month">May</div>
+                                                        <div class="day">17</div>
                                                     </div>
-                                                    <div class="right light_text">
-                                                        <div class="light_text">Offered By</div>
-                                                        {{-- Member Name --}}
-                                                        @if(!empty($course->host_member_id))
-                                                            {{ optional($course->hostMember)->first_name }}
-                                                            {{ optional($course->hostMember)->last_name }}
-
-                                                        {{-- Company Name --}}
-                                                        @elseif(!empty($course->host_company_id))
-                                                            {{ optional($course->hostCompany)->name }}
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            @endif
-                                            <div class="title mb-3 mt-3">{{ $course->title }}</div>
-                                            @if($course->learnings && $course->learnings->isNotEmpty())
-                                                <span class="bold_text learn_line">What you will learn: </span>
-                                                <span>{{ $course->learnings->pluck('learning')->implode(', ') }}</span>
-                                            @endif
-                                            <div class="bottom mt-2">
-                                                <div class="my-3 date_time">
-                                                    <div>
-                                                        <i class="fi fi-rr-calendar-clock"></i>
-                                                        {{ $course->start_date ?  date('d M Y', strtotime($course->start_date)) : ''}},
-                                                        {{ utc_to_ltz($course->start_date, 'g:i A', local_tz($adminUser)) }}
-                                                    </div>
-                                                    @if($course->venue_city || $course->venue_country)
-                                                    <div>
-                                                        <i class="fi fi-rr-land-layer-location"></i>
-                                                        {{ $course->venue_city }}, {{ $course->venue_country }}
-                                                    </div>
-                                                    @endif
-                                                </div>
-                                                    @php
-                                                        $start = \Carbon\Carbon::parse($course->start_date);
-                                                        $end = \Carbon\Carbon::parse($course->end_date);
-                                                        $now = \Carbon\Carbon::now();
-
-                                                        $isOnline = $course->session_format == 'online';
-                                                        $isInPerson = $course->session_format == 'in_person';
-                                                        $isEnded = $now->greaterThan($end);
-                                                    @endphp
-                                                <div class="bold_text">
-                                                    {{-- Duration or Ended --}}
-                                                    @if($isEnded)
-                                                        <span class="mx-1">&bull;</span>
-                                                        Expired
-                                                    @else
-                                                        @php
-                                                            $totalMinutes = $start->diffInMinutes($end);
-                                                            $hours = intdiv($totalMinutes, 60);
-                                                            $minutes = $totalMinutes % 60;
-                                                        @endphp
-
-                                                        @if($hours > 0 || $minutes > 0)
-                                                            {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
-                                                        @endif
-                                                    @endif
-
-                                                    @if($isOnline || $isInPerson)
-                                                        <span class="mx-1">&bull;</span>
-                                                        @if($isOnline)
-                                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                                        @elseif($isInPerson)
-                                                            <i class="fi fi-rr-marker online_icon" data-tooltip="In Person"></i>
-                                                        @endif
-                                                    @endif
-
-                                                    @php
-                                                        $daysRemaining = null;
-                                                    @endphp
-
-                                                    @if(!empty($course->registration_deadline))
-                                                        @php
-                                                            $deadlineDateTime = $course->registration_deadline;
-
-                                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                                            $now = \Carbon\Carbon::now();
-
-                                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
-                                                        @endphp
-
-                                                        @if($deadline->isPast())
-                                                            <span class="mx-1">&bull;</span>
-                                                            Registration closed
-                                                        @elseif($daysRemaining == 0)
-                                                            <span class="mx-1">&bull;</span>
-                                                            Deadline is today
-                                                        @else
-                                                            <span class="mx-1">&bull;</span>
-                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                        @endif
-
-                                                    @endif
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            @endif
-            @if($workshopContent->count() > 0)
-                <div class="col-md-12 mt-4 research_course workshop">
-                    <div class="white_box">
-                        <div class="row">
-                            <div class="col-md-8">
-                                <h6 class="white_box_title mb-0">
-                                    <i class="fi fi-rr-calendar-image"></i>
-                                    Workshop
-                                </h6>
-                            </div>
-                            <div class="col-md-4 text-end">
-                                @if($workshopContent->count() > 4)
-                                    <a href="{{ url('admin/all-workshop') }}" type="button" class="text_btn mb-3">
-                                        View More
-                                        <i class="fi fi-rr-arrow-small-right ms-1"></i>
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                        <div class="row">
-                            @foreach($workshopContent->take(4) as $workshop)
-                                <div class="col-md-3">
-                                    <a href="{{ url('/admin/event/details/'. $workshop->id) }})">
-                                        {{-- <div class="card_box">
-                                            <div class="university_box mt-0">
-                                                <div class="left">
-                                                    <img src="{{ asset('uni_logo_test/Boston-University-Logo.png') }}" class="img-fluid" alt="Logo">
-                                                </div>
-                                                <div class="right light_text">
-                                                    <span class="bold_text d-block">Host</span>
-                                                    Boston University
-                                                </div>
-                                            </div>
-                                            <div class="title">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-                                            <p class="mb-2">Lorem ipsum dolor amet consectetur adipisicing elit. Nisi, necessitatibus.</p>
-                                            <div class="bottom">
-                                                <div class="bold_text">
-                                                    Beginner
-                                                    <span class="mx-1">&bull;</span>
-                                                    <span class="simpl_bdg">Online</span>
-                                                    <span class="mx-1">&bull;</span>
-                                                    2 Hours
-                                                </div>
-                                                <div class="light_text mt-3">Session Speaker</div>
-                                                <div class="speaker">John Doe</div>
-                                                <div>Consultant</div>
-                                                <div>Nutinghum University</div>
-                                            </div>
-                                        </div> --}}
-                                        <div class="card_box">
-                                            <div class="img_box mb-3">
-                                                <span class="simpl_bdg fees_bdg">
-                                                    @if($workshop->admission_currency && $workshop->admission_amount)
-                                                        {{ $workshop->admission_currency }} {{ $workshop->admission_amount }}
-                                                    @else
-                                                        Free
-                                                    @endif
-                                                </span>
-                                                <img src="{{ asset('web/images/workshop.png') }}" class="img-fluid" alt="">
-                                            </div>
-                                            <div class="title">{{ $workshop->title }}</div>
-                                            <div class="mb-3 date_time">
-                                                <div>
-                                                    <i class="fi fi-rr-calendar-clock"></i>
-                                                    {{ $workshop->start_date ?  date('d M Y', strtotime($workshop->start_date)) : ''}},
-                                                    {{ utc_to_ltz($workshop->start_date, 'g:i A', local_tz($adminUser)) }}
-                                                </div>
-                                                @if($workshop->venue_city || $workshop->venue_country)
-                                                    <div>
-                                                        <i class="fi fi-rr-land-layer-location"></i>
-                                                        {{ $workshop->venue_city }}, {{ $workshop->venue_country }}
-                                                    </div>
-                                                @endif
-                                            </div>
-                                                @if($workshop->learnings && $workshop->learnings->isNotEmpty())
-                                                    <span class="bold_text learn_line">What you will learn: </span>
-                                                    <span>{{ $workshop->learnings->pluck('learning')->implode(', ') }}</span>
-                                                @endif
-                                                <div class="bold_text">
-                                                    @if($workshop->level == 'beginner')
-                                                        Beginner
-                                                    @elseif($workshop->level == 'intermediate')
-                                                        Intermediate
-                                                    @elseif($workshop->level == 'advanced')
-                                                        Advanced
-                                                    @endif
-                                                    @php
-                                                        $start = \Carbon\Carbon::parse($workshop->start_date);
-                                                        $end = \Carbon\Carbon::parse($workshop->end_date);
-                                                        $now = \Carbon\Carbon::now();
-
-                                                        $isOnline = $workshop->session_format == 'online';
-                                                        $isInPerson = $workshop->session_format == 'in_person';
-                                                        $isEnded = $now->greaterThan($end);
-                                                    @endphp
-
-                                                    {{-- Duration or Ended --}}
-                                                    @if($isEnded)
-                                                        <span class="mx-1">&bull;</span>
-                                                        Expired
-                                                    @else
-                                                        @php
-                                                            $totalMinutes = $start->diffInMinutes($end);
-                                                            $hours = intdiv($totalMinutes, 60);
-                                                            $minutes = $totalMinutes % 60;
-                                                        @endphp
-
-                                                        @if($hours > 0 || $minutes > 0)
-                                                            <span class="mx-1">&bull;</span>
-                                                            {{ $hours }} Hours @if($minutes > 0) {{ $minutes }} mins @endif
-                                                        @endif
-                                                    @endif
-
-                                                    {{-- Session Format --}}
-                                                    @if($isOnline || $isInPerson)
-                                                        <span class="mx-1">&bull;</span>
-
-                                                        @if($isOnline)
-                                                            <i class="fi fi-rr-video-camera-alt online_icon" data-tooltip="Online"></i>
-                                                        @elseif($isInPerson)
-                                                            <i class="fi fi-rr-marker online_icon" data-tooltip="In Person"></i>
-                                                        @endif
-                                                    @endif
-
-                                                    @php
-                                                        $daysRemaining = null;
-                                                    @endphp
-
-                                                    @if(!empty($workshop->registration_deadline))
-                                                        @php
-                                                            $deadlineDateTime = $workshop->registration_deadline;
-
-                                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                                            $now = \Carbon\Carbon::now();
-
-                                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
-                                                        @endphp
-
-                                                        @if($deadline->isPast())
-                                                            <span class="mx-1">&bull;</span>
-                                                            Registration closed
-                                                        @elseif($daysRemaining == 0)
-                                                            <span class="mx-1">&bull;</span>
-                                                            Deadline is today
-                                                        @else
-                                                            <span class="mx-1">&bull;</span>
-                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                        @endif
-
-                                                    @endif
-
-                                                </div>
-                                                @if($workshop->host_member_id || $workshop->host_company_id)
-                                                    <div class="workshop_by mt-3">
-                                                        <div class="left">
-                                                            @if(!empty($workshop->host_member_id))
-                                                                <div class="icon">
-                                                                    <i class="fi fi-rr-user"></i>
-                                                                </div>
-                                                            @elseif(!empty($workshop->host_company_id))
-                                                                <img
-                                                                    src="{{ asset('web/images/ra-square-logo-blue.png') }}"
-                                                                    class="img-fluid"
-                                                                    alt="Company Logo"
-                                                                >
-                                                            @endif
-                                                        </div>
-                                                        <div class="right light_text">
-                                                            <div class="light_text">Workshop by</div>
-                                                            <div class="speaker">
-                                                                {{-- Member Name --}}
-                                                                @if(!empty($workshop->host_member_id))
-                                                                    {{ optional($workshop->hostMember)->first_name }}
-                                                                    {{ optional($workshop->hostMember)->last_name }}
-
-                                                                {{-- Company Name --}}
-                                                                @elseif(!empty($workshop->host_company_id))
-                                                                    {{ optional($workshop->hostCompany)->name }}
-                                                                @endif
-                                                            </div>
+                                                    <div class="info">
+                                                        <div class="bold-line-sm">Research Methods Workshop</div>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                London, UK
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-users"></i>
+                                                                184 registered
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pound"></i>
+                                                                £45 · £90
+                                                            </span>
                                                         </div>
                                                     </div>
-                                                @endif
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end">
+                                                <span class="gen-badge red">Live</span>
                                             </div>
                                         </div>
-                                    </a>
+                                    </div>
+                                    <div class="list-row d-block workshop">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="event-item">
+                                                    <div class="date">
+                                                        <div class="month">Jun</div>
+                                                        <div class="day">3</div>
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="bold-line-sm">UK Community Networking Night</div>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-computer"></i>
+                                                                Online
+                                                                <a href="https://www.lipsum.com/" class="ms-2" target="_blank">
+                                                                    https://www.lipsum.com/
+                                                                </a> 
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-users"></i>
+                                                                78 registered
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pound"></i>
+                                                                £25
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end">
+                                                <span class="gen-badge dark-blue">Upcoming</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-row d-block course">
+                                        <div class="row">
+                                            <div class="col-md-10">
+                                                <div class="event-item">
+                                                    <div class="date">
+                                                        <div class="month">Jun</div>
+                                                        <div class="day">18</div>
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="bold-line-sm">AI in Research: Ethics &amp; Tools</div>
+                                                        <div class="icon-text">
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-marker"></i>
+                                                                Mancherter
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-users"></i>
+                                                                52 registered
+                                                            </span>
+                                                            <span class="item">
+                                                                <i class="fi fi-rr-pound"></i>
+                                                                £60
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end">
+                                                <span class="gen-badge orange">Draft</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            @endforeach
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Course / Workshop - Approval Awaiting</span>
+                                <span class="light-text">Lorem, ipsum dolor</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row d-block">
+                                        <div class="bold-line-sm">New community request</div>
+                                        <span class="light-text mt-0">Lorem, ipsum dolor</span>
+                                    </div>
+                                    <div class="list-row d-block">
+                                        <div class="bold-line-sm">Event flagged for review</div>
+                                        <span class="light-text mt-0">Lorem, ipsum dolor</span>
+                                    </div>
+                                    <div class="list-row d-block">
+                                        <div class="bold-line-sm">Moderator promotion</div>
+                                        <span class="light-text mt-0">Lorem, ipsum dolor</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            @endif
-            {{-- <div class="col-md-12 mt-4 split_part">
-                <div class="row">
-                    <div class="col-md-4 admission_fair">
-                        <div class="white_box">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-calendar-image"></i>
-                                Admission Fair
-                            </h6>
-                            <div class="part_inner scroll_bar">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="right">
-                                        <div class="bold_text">Admission Fair 2025</div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Dhaka, Bangladesh
-                                        </span> <br>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Feb 2025 - 10.00am to 5.00pm
-                                        </span>
+                <!-- COmmunity Cards -->
+                <div class="sec-label">
+                    Communities
+                </div>
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <div class="row g-3">
+                            <div class="col-lg-6 col-md-6">
+                                <div class="community-card">
+                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                                    <div>
+                                        <div class="bold-line-sm">Biomedical Research</div>
+                                        <div class="community-sub">Life Sciences · Global</div>
                                     </div>
                                 </div>
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div class="right">
-                                        <div class="bold_text">Admission Fair 2025</div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Dhaka, Bangladesh
-                                        </span> <br>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Feb 2025 - 10.00am to 5.00pm
-                                        </span>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="community-card">
+                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                                    <div>
+                                        <div class="bold-line-sm">Computational Science</div>
+                                        <div class="community-sub">Computer Science · Global</div>
                                     </div>
                                 </div>
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="community-card">
+                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                                    <div>
+                                        <div class="bold-line-sm">African Academia</div>
+                                        <div class="community-sub">Regional · 22 countries</div>
                                     </div>
-                                    <div class="right">
-                                        <div class="bold_text">Admission Fair 2025</div>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-land-layer-location"></i>
-                                            Dhaka, Bangladesh
-                                        </span> <br>
-                                        <span class="light_text">
-                                            <i class="fi fi-rr-calendar-clock"></i>
-                                            13 Feb 2025 - 10.00am to 5.00pm
-                                        </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="community-card">
+                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                                    <div>
+                                        <div class="bold-line-sm">STEM Education</div>
+                                        <div class="community-sub">Education Research</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="community-card">
+                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                                    <div>
+                                        <div class="bold-line-sm">Genomics & Bioinformatics</div>
+                                        <div class="community-sub">Biosciences · UK-led</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="white_box">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-calendar-image"></i>
-                                ResearchCon Student
-                            </h6>
-                            <div class="part_inner scroll_bar">
-                                <div class="no_info_box">
-                                    No Event available
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
                                 </div>
+                                <span class="card-title-rc">Platform Status</span>
+                                <span class="light-text">Lorem, ipsum dolor</span>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 last_coll">
-                        <div class="white_box">
-                            <h6 class="white_box_title mb-0">
-                                <i class="fi fi-rr-population-globe"></i>
-                                Join our Community in your country
-                            </h6>
-                            <div class="part_inner scroll_bar">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">Total Member</span>
+                                        <span class="list-val">112</span>
                                     </div>
-                                    <div class="right">
-                                        <div class="bold_text">United Kingdom</div>
-                                        <span class="light_text">150 Members</span>
+                                    <div class="list-row">
+                                        <span class="list-label">Member this month</span>
+                                        <span class="list-val">33</span>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="white_box mt-3">
-                            <h6 class="white_box_title">
-                                <i class="fi fi-rr-users-medical"></i>
-                                We're already on your campus - Join us!
-                            </h6>
-                            <div class="part_inner scroll_bar">
-                                <div class="flex_item">
-                                    <div class="left">
-                                        <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="">
+                                    <div class="list-row">
+                                        <span class="list-label">Member this week</span>
+                                        <span class="list-val">13</span>
                                     </div>
-                                    <div class="right">
-                                        <div class="bold_text">Dhaka University</div>
-                                        <span class="light_text">10 Members</span>
+                                    <div class="list-row">
+                                        <span class="list-label">Member Today</span>
+                                        <span class="list-val">2</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div> --}}
-            <!--<div class="col-md-12 mt-4">
-                <div class="white_box cafe_premium">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-supervisor-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-mug-hot-alt"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Channel</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">Recent Members</span>
+                                <span class="light-text">Newest registrations</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="data-card">
+                                    <div class="table-card">
+                                        <div class="table-responsive">
+                                            <table class="table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>SL</th>
+                                                        <th>Member</th>
+                                                        <th class="text-center">Type</th>
+                                                        <th>University / Institution</th>
+                                                        <th class="text-center">Joined</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>
+                                                            <div class="d-flex gap-3">
+                                                                <div class="avatar">
+                                                                    <span style="color: #272727;">
+                                                                    AD
+                                                                    </span>
+                                                                </div>
+                                                                <div class="d-flex flex-column gap-1">
+                                                                    <span class="theme-bold">Dr. Amara Diallo</span>
+                                                                    <span class="light-text mt-0">
+                                                                    2502-1008-02
+                                                                    <span class="mx-1">•</span>
+                                                                    Senegal
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <div class="gen-badge role-student">Student</div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="uni-cell">
+                                                                <span class="uni-name">GGa</span>
+                                                                <div class="d-flex align-items-center gap-2 uni-country">
+                                                                    <div class="avatar">
+                                                                        <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                                    </div>
+                                                                    <div class="d-flex flex-column gap-1">
+                                                                        <span class="light-text">Austria </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            02 Jul 2026
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>2</td>
+                                                        <td>
+                                                            <div class="d-flex gap-3">
+                                                                <div class="avatar">
+                                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
+                                                                </div>
+                                                                <div class="d-flex flex-column gap-1">
+                                                                    <span class="theme-bold">Prof. Tanaka Kenji</span>
+                                                                    <span class="light-text mt-0">
+                                                                    2502-1008-02
+                                                                    <span class="mx-1">•</span>
+                                                                    India
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="gen-badge role-faculty">Academic Faculty</span>
+                                                        </td>
+                                                        <td>
+                                                            <div class="uni-cell">
+                                                                <span class="uni-name">Aston University</span>
+                                                                <div class="d-flex align-items-center gap-2 uni-country">
+                                                                    <div class="avatar">
+                                                                        <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                                    </div>
+                                                                    <div class="d-flex flex-column gap-1">
+                                                                        <span class="light-text">Austria </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            02 Jul 2026
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>3</td>
+                                                        <td>
+                                                            <div class="d-flex gap-3">
+                                                                <div class="avatar">
+                                                                    <span style="color: #272727;">
+                                                                    AD
+                                                                    </span>
+                                                                </div>
+                                                                <div class="d-flex flex-column gap-1">
+                                                                    <span class="theme-bold">Marcus Bergström</span>
+                                                                    <span class="light-text mt-0">
+                                                                    2502-1008-02
+                                                                    <span class="mx-1">•</span>
+                                                                    United Kingdom
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="gen-badge role-postdoc">Postdoctoral Researcher</span>
+                                                        </td>
+                                                        <td>
+                                                            <div class="uni-cell">
+                                                                <span class="uni-name">Aston University</span>
+                                                                <div class="d-flex align-items-center gap-2 uni-country">
+                                                                    <div class="avatar">
+                                                                        <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                                    </div>
+                                                                    <div class="d-flex flex-column gap-1">
+                                                                        <span class="light-text">Austria </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            02 Jul 2026
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="cafe_text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe voluptate reprehenderit placeat, tempora cum hic.
-                                </div>
-                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-intern-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-user"></i>
-                                    </div>
-                                    <div class="right">
-                                        <span class="main_line">Internship</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
-                                    </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
                                 </div>
-                                <div class="cafe_text">
-                                    3-Month Internships with PhD Mentors — For Research Café Members Only.
-                                </div>
-                                <a href="javascript:void()" class="btn gen_btn_sm" target="__blank">Learn More</a> --}}
+                                <span class="card-title-rc">Global Reach</span>
+                                <span class="light-text">Top member countries</span>
                             </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="cafe_box">
-                                <img src="{{ asset('web/images/cafe-freelance-banner.png') }}" class="img-fluid" alt="">
-                                {{-- <div class="cafe_title">
-                                    <div class="left">
-                                        <i class="fi fi-rr-calendar-day"></i>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            <div class="d-flex gap-2 country-flex">
+                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                <div class="d-flex flex-column gap-1">
+                                                    United Kingdom
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="list-val">847</span>
                                     </div>
-                                    <div class="right">
-                                        <span class="main_line">Freelancing</span>
-                                        <span class="light_text d-block mb-3">Lorem ipsum dolor sit amet.</span>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            <div class="d-flex gap-2 country-flex">
+                                                <img src="{{ asset('assets/img/flags/4x3/in.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                <div class="d-flex flex-column gap-1">
+                                                    India
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="list-val">492</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            <div class="d-flex gap-2 country-flex">
+                                                <img src="{{ asset('assets/img/flags/4x3/ng.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                <div class="d-flex flex-column gap-1">
+                                                    Nigeria
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="list-val">288</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            <div class="d-flex gap-2 country-flex">
+                                                <img src="{{ asset('assets/img/flags/4x3/us.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                <div class="d-flex flex-column gap-1">
+                                                    United States
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="list-val">237</span>
                                     </div>
                                 </div>
-                                <div class="cafe_text">
-                                    We are launching freelance opportunities for qualified professionals seeking part-time or full-time research assignments, available exclusively to Research Café Members.
-                                </div>
-                                <button class="btn gen_btn_sm" type="button">Coming soon</button> --}}
                             </div>
                         </div>
                     </div>
                 </div>
-            </div> -->
-
-        </div>
-    </div>
-</div>
-
-<div class="custom_popup" id="reserveSeat">
-    <div class="inner">
-        <div class="row">
-            <div class="col-md-12">
-                <h5>Popup here</h5>
             </div>
         </div>
-        <button type="button" class="btn gen_btn_cl cancel_btn">
-            <i class="fi fi-rr-cross"></i>
-        </button>
     </div>
 </div>
 
@@ -1638,34 +938,5 @@
 @push('js')
 <script>
 
-    $(document).ready(function(){
-
-        $('.call_custom_pop').on('click', function(){
-            $('.custom_popup').addClass('show');
-        });
-
-        // Close modal on cancel button click
-        $(document).on('click', '.cancel_btn', function(){
-            $(this).closest('.custom_popup').removeClass('show');
-        });
-
-        // Optional: Close modal on overlay click
-        $('.custom_popup').on('click', function(e){
-            if(e.target === this){
-                $(this).removeClass('show');
-            }
-        });
-
-    });
-
-    $(document).ready(function () {
-        $(".ask_question_form").hide();
-        $(".ask_question").click(function () {
-            $(".ask_question_form").slideToggle(300);
-        });
-        $(".ask_question_form_close").click(function () {
-            $(".ask_question_form").slideUp(300);
-        });
-    });
 </script>
 @endpush
