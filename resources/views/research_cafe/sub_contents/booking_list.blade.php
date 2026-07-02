@@ -26,21 +26,31 @@
 
                 $eventEnded = $now->greaterThan($endDateTime);
 
-                $hostName = null;
-                $hostType = null;
+                
                 // $hostUni = null;
                 // $presentLocation = null;
 
+                // if ($booking->host_type === 'member' && !empty($booking->host_member_id)) {
+                //     $hostName = trim(($booking->hostMember->first_name ?? '') . ' ' . ($booking->hostMember->last_name ?? ''));
+                //     $hostType = 'Member';
+                //     // $hostUni = $booking->hostMember->university;
+                //     // $presentLocation = $booking->hostMember->presentLocation->name ?? '';
+                // } elseif ($booking->host_type === 'company' && !empty($booking->host_company_id)) {
+                //     $hostName = $booking->hostCompany->name ?? '';
+                //     $hostType = 'Organisation';
+                //     // $hostUni = '';
+                //     // $presentLocation = '';
+                // }
+
+                $hostName = null;
+                $hostType = null;
+
                 if ($booking->host_type === 'member' && !empty($booking->host_member_id)) {
-                    $hostName = trim(($booking->hostMember->first_name ?? '') . ' ' . ($booking->hostMember->last_name ?? ''));
+                    $hostName = trim(($booking->member_first_name ?? '') . ' ' . ($booking->member_last_name ?? ''));
                     $hostType = 'Member';
-                    // $hostUni = $booking->hostMember->university;
-                    // $presentLocation = $booking->hostMember->presentLocation->name ?? '';
                 } elseif ($booking->host_type === 'company' && !empty($booking->host_company_id)) {
-                    $hostName = $booking->hostCompany->name ?? '';
+                    $hostName = $booking->company_name ?? '';
                     $hostType = 'Organisation';
-                    // $hostUni = '';
-                    // $presentLocation = '';
                 }
 
                 $create_type = [
@@ -94,25 +104,25 @@
                 <div class="col card-info">
                     <div class="bk-top-row">
                         <span class="gen-badge {{$typeClassLevel[$booking->create_type] ?? ''}}">{{ $create_type[$booking->create_type] ?? '' }}</span>
-                        <span class="gen-badge green">✓ Confirmed &amp; Paid</span>
-                        <span class="gen-bdg-semi">{{$booking->ref_no ?? 'N/A'}}</span>
+                        <span class="gen-badge green">✓ Confirmed @if(!$isFree) &amp; Paid @endif</span>
+                        <span class="gen-bdg-semi" data-bs-toggle="tooltip" data-bs-placement="top" title="Booking Reference">{{ $booking->ref_no ?? 'N/A'}}</span>
                     </div>
                     <a href="{{ url('/event/details/'.$booking->id) }}">
                         <div class="bold-line-sm">{{ $booking->title }} </div>
                     </a>
                     
-                    @if($hostName)
+                    {{-- @if($hostName && ($booking->create_type === 'course' || $booking->create_type === 'workshop'))
                         <div class="icon-text mb-2">
                             <div class="item"><i class="fi fi-rr-user"></i>Hosted by: 
                                 <strong>
                                     {{ $hostName }}
-                                    {{-- @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif 
-                                    @if($presentLocation) &nbsp;·&nbsp; {{ $presentLocation}} @endif --}}
+                                    @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif 
+                                    @if($presentLocation) &nbsp;·&nbsp; {{ $presentLocation}} @endif
                                 </strong> 
-                                {{-- &nbsp;·&nbsp; Dept. of Social Science Research --}}
+                                
                             </div>
                         </div>
-                    @endif
+                    @endif --}}
                     <div class="icon-text mb-2">
                         <div class="item"><i class="fi fi-rr-clock"></i>
                             @if($hours > 0)
@@ -132,6 +142,12 @@
                         </div>
                         @if($booking->level)
                             <div class="item"><i class="fi fi-rr-book-alt"></i>{{ $expert_level[$booking->level] ?? ''}}</div>
+                        @endif
+                        @if($hostName && ($booking->create_type === 'course' || $booking->create_type === 'workshop'))
+                        <div class="item">
+                            <i class="fi fi-rr-user"></i>
+                            {{ $hostName }}
+                        </div>
                         @endif
                     </div>
                     @if($isOnline)
@@ -235,7 +251,5 @@
         setTimeout(() => {
             button.innerText = oldText;
         }, 2000);
-    }
-
-   
+    } 
 </script>

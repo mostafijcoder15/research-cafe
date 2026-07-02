@@ -440,34 +440,41 @@ class ResearchCafeController extends Controller
         $stats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->where('e.action_type', 'publish')
+            ->where('e.action_type', 'publish')  
             ->selectRaw("
                 COUNT(*) as total_bookings,
-                SUM(sr.quantity) as total_seats,
-
-                SUM(
-                    CASE
-                        WHEN sr.payment_status = 'paid'
-                        THEN sr.paid_amount
-                        ELSE 0
-                    END
+                COALESCE(SUM(sr.quantity), 0) as total_seats,
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN sr.payment_status = 'paid'
+                            THEN sr.paid_amount
+                            ELSE 0
+                        END
+                    ), 0
                 ) as total_paid,
-
-                SUM(e.start_date > NOW()) as upcoming_bookings,
-
-                SUM(
-                    CASE
-                        WHEN e.start_date < NOW()
-                        AND e.end_date < NOW()
-                        THEN 1
-                        ELSE 0
-                    END
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN e.start_date > NOW()
+                            THEN 1
+                            ELSE 0
+                        END
+                    ), 0
+                ) as upcoming_bookings,
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN e.start_date < NOW()
+                            AND e.end_date < NOW()
+                            THEN 1
+                            ELSE 0
+                        END
+                    ), 0
                 ) as past_bookings,
-
-                SUM(e.create_type = 'event') as event_bookings,
-                SUM(e.create_type = 'workshop') as workshop_bookings,
-                SUM(e.create_type = 'course') as course_bookings,
-
+                COALESCE(SUM(CASE WHEN e.create_type = 'event' THEN 1 ELSE 0 END), 0) as event_bookings,
+                COALESCE(SUM(CASE WHEN e.create_type = 'workshop' THEN 1 ELSE 0 END), 0) as workshop_bookings,
+                COALESCE(SUM(CASE WHEN e.create_type = 'course' THEN 1 ELSE 0 END), 0) as course_bookings,
                 MAX(sr.currency) as currency
             ")
             ->first();
@@ -487,12 +494,12 @@ class ResearchCafeController extends Controller
             ->where('e.start_date', '<=', now()->addHours(48))
             ->orderBy('e.start_date', 'asc')
             ->select(
-                'sr.id',
+                'sr.id as reservation_id',
                 'sr.event_id',
                 'sr.paid_amount',
                 'sr.ref_no',
                 'e.start_date',
-                'e.id',
+                'e.id as e_id',
                 'e.end_date',
                 'e.title',
                 'e.create_type',
@@ -513,21 +520,29 @@ class ResearchCafeController extends Controller
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
             ->where('e.action_type', 'publish')
-            ->when($nextBooking, function ($query) use ($nextBooking) {
-                $query->where('sr.id', '!=', $nextBooking->id);
-            })
+            // ->when($nextBooking, function ($query) use ($nextBooking) {
+            //     $query->where('sr.id', '!=', $nextBooking->id);
+            // })
             ->selectRaw("
                 COUNT(*) as all_tab_bookings,
-
-                SUM(e.start_date > NOW()) as upcoming_tab_bookings,
-
-                SUM(
-                    CASE
-                        WHEN e.start_date < NOW()
-                        AND e.end_date < NOW()
-                        THEN 1
-                        ELSE 0
-                    END
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN e.start_date > NOW()
+                            THEN 1
+                            ELSE 0
+                        END
+                    ), 0
+                ) as upcoming_tab_bookings,
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN e.start_date < NOW()
+                            AND e.end_date < NOW()
+                            THEN 1
+                            ELSE 0
+                        END
+                    ), 0
                 ) as past_tab_bookings
             ")
             ->first();
@@ -536,13 +551,11 @@ class ResearchCafeController extends Controller
         $bookingDates = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->where('e.action_type', 'publish')
+            ->where('e.action_type', 'publish') 
             ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
-            ->groupBy('date')
+            ->groupByRaw("DATE(e.start_date)") 
             ->pluck('total', 'date') // key => value
-            ->toArray();
-
-        //dd($bookingDates);
+            ->toArray(); 
 
         $data = [
             'totalBookings'   => $stats->total_bookings,
