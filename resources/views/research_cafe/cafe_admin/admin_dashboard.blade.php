@@ -202,11 +202,16 @@
     background: var(--primary-soft);
     color: var(--primary);
 }
-.community-card .community-sub {
-    font-size: 12px;
-    font-weight: 600;
-    color: #7a779a;
-    margin-top: 4px;
+.community-card .community-icon img {
+    border-radius: 4px;
+}
+.community-card .gen-badge.country {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.community-card .gen-badge.campus {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 .table-card td .gen-badge.role-phd-applicant {
 	background: rgba(45, 43, 85, 0.09) !important;
@@ -646,16 +651,56 @@
                                     <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
                                     <div>
                                         <div class="bold-line-sm">Biomedical Research</div>
-                                        <div class="community-sub">Life Sciences · Global</div>
+                                        <span class="gen-badge campus">
+                                            <i class="fi fi-rr-bank fi-sm"></i>
+                                            Campus
+                                        </span>
+                                        <span class="icon-text d-inline-flex ms-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-users"></i>
+                                                72 members
+                                            </span>
+                                        </span>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                17 events
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-blog-text"></i>
+                                                13 posts
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-6">
                                 <div class="community-card">
-                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                                    <div class="community-icon">
+                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div>
                                         <div class="bold-line-sm">Computational Science</div>
-                                        <div class="community-sub">Computer Science · Global</div>
+                                        <span class="gen-badge country">
+                                            <i class="fi fi-rr-globe fi-sm"></i>
+                                            Country
+                                        </span>
+                                        <span class="icon-text d-inline-flex ms-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-users"></i>
+                                                72 members
+                                            </span>
+                                        </span>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                17 events
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-blog-text"></i>
+                                                13 posts
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -664,7 +709,26 @@
                                     <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
                                     <div>
                                         <div class="bold-line-sm">African Academia</div>
-                                        <div class="community-sub">Regional · 22 countries</div>
+                                        <span class="gen-badge campus">
+                                            <i class="fi fi-rr-bank fi-sm"></i>
+                                            Campus
+                                        </span>
+                                        <span class="icon-text d-inline-flex ms-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-users"></i>
+                                                72 members
+                                            </span>
+                                        </span>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                17 events
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-blog-text"></i>
+                                                13 posts
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -673,16 +737,56 @@
                                     <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
                                     <div>
                                         <div class="bold-line-sm">STEM Education</div>
-                                        <div class="community-sub">Education Research</div>
+                                        <span class="gen-badge campus">
+                                            <i class="fi fi-rr-bank fi-sm"></i>
+                                            Campus
+                                        </span>
+                                        <span class="icon-text d-inline-flex ms-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-users"></i>
+                                                72 members
+                                            </span>
+                                        </span>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                17 events
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-blog-text"></i>
+                                                13 posts
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-6">
                                 <div class="community-card">
-                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
+                                    <div class="community-icon">
+                                        <img src="{{ asset('assets/img/flags/4x3/gr.svg') }}" class="img-fluid" alt="">
+                                    </div>
                                     <div>
                                         <div class="bold-line-sm">Genomics & Bioinformatics</div>
-                                        <div class="community-sub">Biosciences · UK-led</div>
+                                        <span class="gen-badge country">
+                                            <i class="fi fi-rr-globe fi-sm"></i>
+                                            Country
+                                        </span>
+                                        <span class="icon-text d-inline-flex ms-2">
+                                            <span class="item">
+                                                <i class="fi fi-rr-users"></i>
+                                                72 members
+                                            </span>
+                                        </span>
+                                        <div class="icon-text">
+                                            <span class="item">
+                                                <i class="fi fi-rr-calendar"></i>
+                                                17 events
+                                            </span>
+                                            <span class="item">
+                                                <i class="fi fi-rr-blog-text"></i>
+                                                13 posts
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
