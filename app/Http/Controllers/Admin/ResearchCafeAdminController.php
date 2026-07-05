@@ -1113,6 +1113,10 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.manage_community', $data);
     }
 
+    public function researchEventRegisteredMemberAdmin(){
+        return view('research_cafe.cafe_admin.event_registered_member');
+    }
+
     public function researchCommunityCreateAdmin(){
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
