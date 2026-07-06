@@ -100,7 +100,7 @@
                             </td>
                             <td class="text-center">
                                 <div class="d-inline-flex gap-1">
-                                    <a href="{{ url('admin/event-registered-member') }}" class="act-btn" title="Registered Members">
+                                    <a href="{{ url('admin/event-registered-member/' . $event->id) }}" class="act-btn" title="Registered Members">
                                         <i class="fi fi-rr-users"></i>
                                     </a>
                                     <span class="act-btn open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'community_evant_details','id'=>$event->id])}}" data-title="Event Details">
