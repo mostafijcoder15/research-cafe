@@ -1187,10 +1187,18 @@ class ResearchCafeAdminController extends Controller
             $type = 'Campus';
         } 
 
+        $upcommingEvents = Event::where('community_id', $id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', 'community_event')
+            ->whereDate('start_date', '>=', Carbon::today())
+            ->orderBy('start_date', 'asc')
+            ->get(); 
 
         $data = [
             'community'=> $community,
             'type'=> $type,
+            'upcommingEvents'=> $upcommingEvents,
         ];
         return view('research_cafe.cafe_admin.community_group', $data);
     }

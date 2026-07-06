@@ -2218,38 +2218,37 @@
                                 </div>
                                 <span class="card-title-rc">Upcoming Events</span>
                             </div>
-                            <div class="event-list mt-2">
-                                <div class="text-danger">No upcoming events</div>
-                                {{-- <div class="event-item">
-                                    <div class="date">
-                                        <div class="month">May</div>
-                                        <div class="day">17</div>
-                                    </div>
-                                    <div class="info">
-                                        <div class="bold-line-sm">Research Methods Workshop</div>
-                                        <div class="light-text">14:00 BST · Online</div>
-                                    </div>
-                                </div>
-                                <div class="event-item">
-                                    <div class="date">
-                                        <div class="month">Jun</div>
-                                        <div class="day">3</div>
-                                    </div>
-                                    <div class="info">
-                                        <div class="bold-line-sm">UK Community Networking Night</div>
-                                        <div class="light-text">18:00 BST · London</div>
-                                    </div>
-                                </div>
-                                <div class="event-item">
-                                    <div class="date">
-                                        <div class="month">Jun</div>
-                                        <div class="day">18</div>
-                                    </div>
-                                    <div class="info">
-                                        <div class="bold-line-sm">AI in Research: Ethics &amp; Tools</div>
-                                        <div class="light-text">13:00 BST · Hybrid</div>
-                                    </div>
-                                </div> --}}
+                            <div class="event-list mt-2"> 
+                                @if($upcommingEvents->isNotEmpty())
+                                    @foreach($upcommingEvents as $event) 
+                                        @php
+                                            $tz = 'UTC';
+                                            $now = \Carbon\Carbon::now($tz);
+                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
+                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                            $month = $startDateTime->format('M');      // May
+                                            $day = $startDateTime->format('d');        // 17
+                                        @endphp
+                                        <div class="event-item">
+                                            <div class="date">
+                                                <div class="month">{{ $month }}</div>
+                                                <div class="day">{{ $day }}</div>
+                                            </div>
+                                            <div class="info">
+                                                <div class="bold-line-sm">{{ $event->title}} </div>
+                                                <div class="light-text">
+                                                    {{ $startDateTime->format('g:i A') }} · 
+                                                    {{ $event->session_format == 'in_person' ? 'In Person' : 'Online' }}
+                                                    @if($event->venueCountry)
+                                                        . {{ $event->venueCountry->name }}
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                @else
+                                    <div class="text-danger">No upcoming events</div>
+                                @endif 
                             </div>
                         </div>
                         <!-- Leadership -->
