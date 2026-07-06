@@ -183,6 +183,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCommunityGroup'])
                 ->name('admin-cafe-community-group');
 
+        Route::get('event-registered-member/{id}',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchEventRegisteredMemberAdmin'])
+                ->name('admin-cafe-event-registered-member');
+
         Route::get('host-verification',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchHostVerification'])
                 ->name('admin-cafe-host-verification');

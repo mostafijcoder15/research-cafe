@@ -194,7 +194,7 @@
             $(".personal_box").slideToggle(300);
         });
 
-        $(".my_profile_toggle_part").hide();
+        // $(".my_profile_toggle_part").hide();
 
         $(".my_profile_toggle").click(function () {
             const $panel = $(".my_profile_toggle_part");

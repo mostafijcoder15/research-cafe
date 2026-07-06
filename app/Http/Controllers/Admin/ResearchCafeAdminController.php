@@ -1113,6 +1113,29 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.manage_community', $data);
     }
 
+    public function researchEventRegisteredMemberAdmin($id){
+        $adminUser = Auth::guard('admin')->user();
+
+        $eventDetails = Event::with([
+            'languages',
+            'audiences',
+            'audienceCountry',
+            'hostMember',
+            'hostCompany',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'speakers',
+        ])->findOrFail($id);
+
+        $data =[
+            'adminUser'=> $adminUser,
+            'eventDetails' => $eventDetails,
+        ];
+        return view('research_cafe.cafe_admin.event_registered_member', $data);
+    }
+
     public function researchCommunityCreateAdmin(){
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();

@@ -2,6 +2,7 @@
     .my_profile_toggle_part{
         background: #fff;
         position: relative;
+        display: none;
     }
     .my_profile_toggle_part .white_box{
         border: 1px solid #afaad62e;
