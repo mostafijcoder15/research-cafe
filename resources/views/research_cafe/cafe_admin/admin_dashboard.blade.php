@@ -733,7 +733,7 @@
                                         </div> --}}
                                     </div> 
                                 @endif
-                                @if($approvalWaitingSessions->count() > 1  )
+                                @if($approvalWaitingSessions->count() > 3  )
                                     <a href="{{ url('admin/moderator')}}" class="btn-rc-light mt-3" style="padding: 4px 12px; font-size: 13px;">View All</a>
                                 @endif
                             </div>
