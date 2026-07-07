@@ -259,6 +259,24 @@
         font-weight: 700;
         color: #c0392b;
     }
+    .rc-card .rc-card-body .list-rows .list-row .list-label.role-phd-applicant {
+        color: #3a3870;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .list-label.role-phd-student {
+        color: #1e7a6a;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .list-label.role-research {
+        color: var(--accent);
+    }
+    .rc-card .rc-card-body .list-rows .list-row .list-label.role-faculty {
+        color: var(--warning);
+    }
+    .rc-card .rc-card-body .list-rows .list-row .list-label.role-postdoc {
+        color: #305898;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .list-label.role-student {
+        color: #3a6e3a;
+    }
 
 </style>
 @endpush
@@ -926,7 +944,7 @@
                     </div>
                 </div>
                 <div class="row mb-4">
-                    <div class="col-md-8">
+                    <div class="col-md-4">
                         <div class="rc-card">
                             <div class="card-header-rc with-sub mb-3">
                                 <div class="card-icon">
@@ -1068,6 +1086,45 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">User Type</span>
+                                <span class="light-text">Lorem, ipsum dolor</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label role-student">Student</span>
+                                        <span class="list-val">37</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-phd-applicant">PhD Applicant</span>
+                                        <span class="list-val">37</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-phd-student">PhD Student</span>
+                                        <span class="list-val">37</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-faculty">Academic Faculty</span>
+                                        <span class="list-val">492</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-postdoc">Postdoctoral Researcher</span>
+                                        <span class="list-val">288</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-research">Research Professional</span>
+                                        <span class="list-val">237</span>
                                     </div>
                                 </div>
                             </div>
