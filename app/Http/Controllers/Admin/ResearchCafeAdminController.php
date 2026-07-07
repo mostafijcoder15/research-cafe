@@ -35,53 +35,71 @@ class ResearchCafeAdminController extends Controller
 
     public function researchCafeDashboardAdmin(){
 
-        $adminUser = Auth::guard('admin')->user();
+        $adminUser = Auth::guard('admin')->user(); 
 
-        $baseQuery = Event::with([
-            'languages',
-            'audiences',
-            'audienceCountry',
-            'hostMember',
-            'hostCompany',
-            'learnings',
-            'skills',
-            'requirements',
-            'sessions',
-            'speakers',
-        ])
-        ->where('status', 1);
+        // $totalMembers = SeatReservationMembership::count();
+        $totalMembers = ResearchCafe::where('status', 1)->where('member_type', 0)->count();
 
-        $latestEvent = (clone $baseQuery)
-            ->where('create_type', 'event')
-            ->where('featured_status', 1)
-            ->orderBy('created_at', 'desc')
-            ->first();
+        // Host Memberes
+        $totalConsultants = ResearchCafe::where('status', 1)->where('member_type', 1)->count(); 
 
-        $upcomingEvents = (clone $baseQuery)
-            ->where('create_type', 'event')
-            ->whereDate('start_date', '>=', Carbon::today())
-            ->when($latestEvent, fn($q) => $q->where('id', '!=', $latestEvent->id))
-            ->orderBy('start_date', 'asc')
+        $totalConsultantsThisMonth = ResearchCafe::where('status', 1)
+            ->where('member_type', 1)
+            ->whereBetween('host_approved_at', [
+                now()->startOfMonth(),
+                now()->endOfMonth(),
+            ])
+            ->count(); 
+
+        $totalMembersThisMonth = ResearchCafe::where('status', 1)
+            ->whereBetween('created_at', [
+                now()->startOfMonth(),
+                now()->endOfMonth(),
+            ])->count();
+
+        
+
+        $totalEvents = Event::where('create_type', Event::TYPE_EVENT)->count();
+        $totalCourses = Event::where('create_type', Event::TYPE_COURSE)->count();
+        $totalWorkshops = Event::where('create_type', Event::TYPE_WORKSHOP)->count();
+        $totalCommunities = Community::count();
+        $totalCommunityCountries = Community::where('community_type','country')->where('status','published')->count();
+        $totalEventsThisMonth = Event::where('create_type', '!=','community_event')
+        ->whereBetween('start_date', [
+            now()->startOfMonth(),
+            now()->endOfMonth(),
+        ])->count();
+
+
+        $upcomingSessions = Event::withCount('event_reg_members')
+            ->where('create_type', '!=','community_event')
+            ->whereBetween('start_date', [
+                now()->startOfDay(),
+                now()->copy()->addDays(7)->endOfDay(),
+            ])
+            ->orderBy('start_date', 'asc') 
             ->get();
 
-        $courseQuery = (clone $baseQuery)
-            ->where('create_type', 'course')
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-
-        $workshopQuery = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_WORKSHOP)
-            ->orderBy('created_at', 'desc')
-            ->get();
+        // $approvalWaitingHostMembers = Event::where('host_status', 1)
+        //     ->where('action_type','pending')
+        //     ->orderBy('start_date', 'asc') 
+        //     ->get();
 
 
         $data = [
-            'adminUser' => $adminUser,
-            'latestEvent' => $latestEvent,
-            'upcomingEvents' => $upcomingEvents,
-            'courseContent' => $courseQuery,
-            'workshopContent' => $workshopQuery,
+            'adminUser' => $adminUser, 
+            'totalMembers' => $totalMembers,
+            'totalMembersThisMonth' => $totalMembersThisMonth,
+            'totalEvents' => $totalEvents,
+            'totalCourses' => $totalCourses,
+            'totalWorkshops' => $totalWorkshops,
+            'totalCommunities' => $totalCommunities,
+            'totalCommunityCountries' => $totalCommunityCountries,
+            'totalEventsThisMonth' => $totalEventsThisMonth,
+            'upcomingSessions' => $upcomingSessions,
+            'totalConsultants' => $totalConsultants,
+            'totalConsultantsThisMonth'=>$totalConsultantsThisMonth
+
         ];
 
         return view('research_cafe.cafe_admin.admin_dashboard', $data);

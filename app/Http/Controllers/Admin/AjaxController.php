@@ -1607,6 +1607,7 @@ class AjaxController extends Controller
                 $status = 0; // rejected
                 ResearchCafe::where('id', $host->user_id)->update([
                     'host_dashboard_access' => $status, 
+                    'host_approved_at'=> null,
                 ]);
 
                 $data['name'] = $hostUser->first_name.' '.$hostUser->last_name;
