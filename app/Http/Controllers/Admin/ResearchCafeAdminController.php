@@ -80,10 +80,10 @@ class ResearchCafeAdminController extends Controller
             ->orderBy('start_date', 'asc') 
             ->get();
 
-        // $approvalWaitingHostMembers = Event::where('host_status', 1)
-        //     ->where('action_type','pending')
-        //     ->orderBy('start_date', 'asc') 
-        //     ->get();
+        $approvalWaitingSessions = Event::where('host_status', 1)
+            ->where('action_type','pending')
+            ->orderBy('start_date', 'asc') 
+            ->get();
 
 
         $data = [
@@ -98,7 +98,8 @@ class ResearchCafeAdminController extends Controller
             'totalEventsThisMonth' => $totalEventsThisMonth,
             'upcomingSessions' => $upcomingSessions,
             'totalConsultants' => $totalConsultants,
-            'totalConsultantsThisMonth'=>$totalConsultantsThisMonth
+            'totalConsultantsThisMonth'=>$totalConsultantsThisMonth,
+            'approvalWaitingSessions' => $approvalWaitingSessions
 
         ];
 

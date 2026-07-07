@@ -606,6 +606,8 @@
                                                 </div>
                                             </div>
                                         @endforeach
+                                    @else
+                                        <span class="text-danger">No upcoming sessions</span>
                                     @endif
                                     {{-- <div class="list-row d-block workshop">
                                         <div class="row">
@@ -688,21 +690,52 @@
                                 <span class="light-text">Lorem, ipsum dolor</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
-                                <div class="list-rows">
-                                    <div class="list-row d-block">
-                                        <div class="bold-line-sm">New community request</div>
-                                        <span class="light-text mt-0">Lorem, ipsum dolor</span>
-                                    </div>
-                                    <div class="list-row d-block">
-                                        <div class="bold-line-sm">Event flagged for review</div>
-                                        <span class="light-text mt-0">Lorem, ipsum dolor</span>
-                                    </div>
-                                    <div class="list-row d-block">
-                                        <div class="bold-line-sm">Moderator promotion</div>
-                                        <span class="light-text mt-0">Lorem, ipsum dolor</span>
-                                    </div>
-                                </div>
-                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
+                                @if($approvalWaitingSessions->count() > 0  ) 
+                                    <div class="list-rows">
+                                        @foreach($approvalWaitingSessions as $session)
+                                            <div class="list-row d-block">
+                                                <a href="{{ url('/admin/event/details/'. $session->id) }}">
+                                                    <div class="bold-line-sm">{{ $session->title }}</div>
+                                                </a>
+                                                @php
+                                                   $level = [
+                                                        'event'=>'Event',
+                                                        'workshop'=>'Workshop',
+                                                        'course'=>'Course',
+                                                    ];
+
+                                                    $levelType = $level[$session->create_type] ?? '';
+
+                                                    $classLevel = [
+                                                        'event'=>'blue',
+                                                        'workshop'=>'green',
+                                                        'course'=>'orange', 
+                                                    ];
+
+                                                    $classType = $classLevel[$session->create_type] ?? '';
+                                                @endphp
+                                                
+                                                <span class="light-text mt-0">
+                                                    @if($session->hostMember)
+                                                        {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}    
+                                                    @endif
+                                                </span>
+                                                <span class="gen-badge {{ $classType }}">{{$levelType}}</span>
+                                            </div>
+                                        @endforeach
+                                        {{-- <div class="list-row d-block">
+                                            <div class="bold-line-sm">Event flagged for review</div>
+                                            <span class="light-text mt-0">Lorem, ipsum dolor</span>
+                                        </div>
+                                        <div class="list-row d-block">
+                                            <div class="bold-line-sm">Moderator promotion</div>
+                                            <span class="light-text mt-0">Lorem, ipsum dolor</span>
+                                        </div> --}}
+                                    </div> 
+                                @endif
+                                @if($approvalWaitingSessions->count() > 1  )
+                                    <a href="{{ url('admin/moderator')}}" class="btn-rc-light mt-3" style="padding: 4px 12px; font-size: 13px;">View All</a>
+                                @endif
                             </div>
                         </div>
                     </div>
