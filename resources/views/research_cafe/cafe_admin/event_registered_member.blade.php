@@ -41,7 +41,7 @@
         font-size: 12px;
         font-weight: 600;
         color: var(--text-muted);
-        margin-bottom: 18px;
+        /* margin-bottom: 18px; */
         display: flex;
         align-items: center;
         gap: 8px;
@@ -73,6 +73,13 @@
     .hero .hero-sub .bold {
         font-weight: 700;
     }
+    .hero .hero-content .right-box .hero-sub{
+        display: table-footer-group;
+    }
+    .hero .hero-sub.community{
+        color: var(--primary);
+        font-weight: 400;
+    }
 
     /* ── COUNTDOWN ── */
     .countdown-badge {
@@ -87,7 +94,6 @@
         min-width: 238px;
         overflow: hidden;
     }
-
     .countdown-badge::before {
         content: '';
         position: absolute;
@@ -96,7 +102,6 @@
         border-radius: 20px;
         background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(91, 91, 214, .07) 0%, transparent 70%);
     }
-
     .cd-header {
         position: relative;
         display: flex;
@@ -105,7 +110,6 @@
         gap: 7px;
         margin-bottom: 18px;
     }
-
     .cd-dot {
         width: 7px;
         height: 7px;
@@ -115,7 +119,6 @@
         animation: pulse 2s infinite;
         flex-shrink: 0;
     }
-
     .cd-label {
         font-size: 10px;
         font-weight: 800;
@@ -123,19 +126,16 @@
         text-transform: uppercase;
         color: var(--text-muted);
     }
-
     .cd-units {
         display: flex;
         gap: 8px;
         justify-content: center;
         align-items: stretch;
     }
-
     .cd-unit {
         text-align: center;
         flex: 1;
     }
-
     .cd-num {
         display: block;
         font-size: 32px;
@@ -150,7 +150,6 @@
         transition: color .15s;
         position: relative;
     }
-
     .cd-num::after {
         content: '';
         position: absolute;
@@ -161,7 +160,6 @@
         background: var(--border);
         opacity: .6;
     }
-
     .cd-unit-lbl {
         display: block;
         font-size: 8px;
@@ -171,7 +169,6 @@
         color: var(--text-muted);
         margin-top: 8px;
     }
-
     .cd-sep {
         font-size: 22px;
         font-weight: 800;
@@ -181,7 +178,6 @@
         flex-shrink: 0;
         opacity: .35;
     }
-
     .cd-footer {
         position: relative;
         margin-top: 16px;
@@ -195,19 +191,16 @@
         font-weight: 600;
         color: var(--text-muted);
     }
-
     .cd-footer-dot {
         width: 3px;
         height: 3px;
         border-radius: 50%;
         background: var(--border);
     }
-
     .cd-footer strong {
         color: var(--navy);
         font-weight: 700;
     }
-
     .cd-started {
         font-size: 13px;
         font-weight: 700;
@@ -224,6 +217,11 @@
         border-radius: 4px;
         top: 2px;
         position: relative;
+    }
+    .table-card td .member_ref {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary);
     }
     .table-card td .gen-badge.role-phd-applicant {
         background: rgba(45, 43, 85, 0.09) !important;
@@ -280,8 +278,9 @@
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('admin/dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="javascript:void()">UK Community</a></li>
                         <li class="breadcrumb-item"><a href="{{ url('admin/manage-event') }}">Manage Events</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Event Registered Members</li>
+                        <li class="breadcrumb-item active" aria-current="page">Registered Members</li>
                     </ul>
                 </nav>
             </div>
@@ -298,191 +297,111 @@
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-center g-4">
-                            <div class="col-lg-8">
+                            <div class="col-lg-9">
                                 <h1>{{ $eventDetails->title }}</h1>
                                 <p class="hero-sub">{{ Str::words($eventDetails->summary, 25, '...') }}</p>
-                                <div class="hero-id">
+                                <span class="hero-sub community">
+                                    UK Community
+                                </span>
+                                <span class="hero-sub ms-2">
+                                    <i class="fi fi-rr-calendar"></i>
+                                    Registered : 
+                                    <span class="bold">
+                                        25
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="col-lg-3 col-xl-3 d-flex justify-content-lg-center">
+                                <div class="right-box">
+                                    <span class="hero-sub">
+                                        <i class="fi fi-rr-calendar"></i>
+                                        Date : 
+                                        <span class="bold">
+                                            {{ $eventDetails->start_date  ? \Carbon\Carbon::parse($eventDetails->start_date)->format('d M') : '' }}
+                                        </span>
+                                    </span>
                                     @php
                                         $tz = 'UTC';
-                                        $now = \Carbon\Carbon::now($tz);
-
-                                        $startDateTime =  \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s');
-
-
-                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s');
-
-                                        $startDate = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
-
-                                        $endDate = \Carbon\Carbon::parse($eventDetails->end_date, $tz);
-
-                                        $isEnded = $now->greaterThan($startDate);
-
-                                        $isPublished = $eventDetails->action_type == 'publish';
-
-                                        $reg_deadline = null;
-
-                                        if (!empty($eventDetails->registration_deadline)) {
-                                            $reg_deadline = \Carbon\Carbon::parse(
-                                                $eventDetails->registration_deadline
-                                            );
+    
+                                        $start = $eventDetails->start_date
+                                            ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)
+                                            : null;
+    
+                                        $end = $eventDetails->end_date
+                                            ? \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz)
+                                            : null;
+                                        if ($start && $end && $end->lessThan($start)) {
+                                            $end->addDay(); // handle overnight event
                                         }
-
-                                        $isRegEnded = $reg_deadline ? $now->greaterThan($reg_deadline) : false;
-
-                                        $eventEndDateTime = null;
-
-                                        if (!empty($eventDetails->end_date)) {
-                                            $eventEndDateTime = \Carbon\Carbon::parse(
-                                                $eventDetails->end_date
-                                            );
-                                        }
-
-                                        $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
-
-
+                                    @endphp
+                                    <span class="hero-sub ms-2">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Time : 
+                                        <span class="bold">
+                                            {{ $start && $end
+                                                ? $start->format('g') . '–' . $end->format('g A')
+                                                : ($start ? $start->format('g A') : '') }}
+                                        </span>
+                                    </span>
+                                    <span class="hero-sub ms-2">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Duration : 
+                                        <span class="bold">
+                                            @if($start && $end)
+                                                @php
+                                                    $diff = $start->diff($end);
+                                                    $hours = $diff->h;
+                                                    $minutes = $diff->i;
+                                                @endphp
+    
+                                                {{
+                                                    ($hours ? $hours . ' hrs ' : '') .
+                                                    ($minutes ? $minutes . ' min' : '')
+                                                }}
+                                            @endif
+                                        </span>
+                                    </span>
+                                    @php
+                                        $isPaid = $eventDetails->admission_type == 'paid';
+                                        $amount = $eventDetails->admission_amount;
+                                        $formattedAmount = fmod($amount, 1) == 0
+                                            ? number_format($amount, 0)
+                                            : number_format($amount, 2);
+                                    @endphp
+                                    @if($isPaid && !empty($amount))
+                                    <span class="hero-sub ms-2">
+                                        <i class="fi fi-rr-pound"></i>
+                                        Fee : 
+                                        <span class="bold">
+                                            {{ $eventDetails->admission_currency ?? ''}} {{ $formattedAmount}}
+                                        </span>
+                                    </span>
+                                    @endif
+                                    @if($eventDetails->venue_city)
+                                    <span class="hero-sub ms-2">
+                                        <i class="fi fi-rr-marker"></i>
+                                        Location : 
+                                        <span class="bold">
+                                            {{ $eventDetails->venue_city }}
+                                        </span>
+                                    </span>
+                                    @endif
+                                    @php
                                         $isOnline = $eventDetails->session_format == 'online';
                                         $isInPerson = $eventDetails->session_format == 'in_person';
-
                                     @endphp
-
-                                    @if($isPublished && !$isRegEnded)
-                                        <span class="gen-badge green">
-                                            <div class="hero-pill-dot"></div>
-                                            Registration Open
+                                    @if($isOnline || $isInPerson)
+                                    <span class="hero-sub ms-2">
+                                        @if($isOnline)
+                                            <i class="fi fi-rr-computer"></i>
+                                        @else
+                                            <i class="fi fi-rr-marker"></i>
+                                        @endif
+                                        Format : 
+                                        <span class="bold">
+                                            {{ $isOnline ? 'Online' : 'In Person'}}
                                         </span>
-                                    @endif
-                                    @if($eventDetails->generate_code)
-                                      <span class="hero-id__evtnum"># {{ $eventDetails->generate_code }}</span>
-                                      <span class="hero-id__sep">·</span>
-                                    @endif
-                                    <span>Created {{ date('d M Y', strtotime($eventDetails->created_at)) }}</span>
-                                    <span class="hero-id__sep">·</span>
-                                    <span class="hero-id__status">
-                                        @if($isPublished && !$isEventEnded)
-                                            Published
-                                        @elseif(!$isPublished && !$isEventEnded)
-                                            Draft
-                                        @endif
                                     </span>
-                                </div>
-
-                                <span class="hero-sub">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    Date : 
-                                    <span class="bold">
-                                        {{ $eventDetails->start_date  ? \Carbon\Carbon::parse($eventDetails->start_date)->format('d M') : '' }}
-                                    </span>
-                                </span>
-                                @php
-                                    $tz = 'UTC';
-
-                                    $start = $eventDetails->start_date
-                                        ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)
-                                        : null;
-
-                                    $end = $eventDetails->end_date
-                                        ? \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz)
-                                        : null;
-                                    if ($start && $end && $end->lessThan($start)) {
-                                        $end->addDay(); // handle overnight event
-                                    }
-                                @endphp
-                                <span class="hero-sub ms-2">
-                                    <i class="fi fi-rr-clock"></i>
-                                    Time : 
-                                    <span class="bold">
-                                        {{ $start && $end
-                                            ? $start->format('g') . '–' . $end->format('g A')
-                                            : ($start ? $start->format('g A') : '') }}
-                                    </span>
-                                </span>
-                                <span class="hero-sub ms-2">
-                                    <i class="fi fi-rr-clock"></i>
-                                    Duration : 
-                                    <span class="bold">
-                                        @if($start && $end)
-                                            @php
-                                                $diff = $start->diff($end);
-                                                $hours = $diff->h;
-                                                $minutes = $diff->i;
-                                            @endphp
-
-                                            {{
-                                                ($hours ? $hours . ' hrs ' : '') .
-                                                ($minutes ? $minutes . ' min' : '')
-                                            }}
-                                        @endif
-                                    </span>
-                                </span>
-                                @php
-                                    $isPaid = $eventDetails->admission_type == 'paid';
-                                    $amount = $eventDetails->admission_amount;
-                                    $formattedAmount = fmod($amount, 1) == 0
-                                        ? number_format($amount, 0)
-                                        : number_format($amount, 2);
-                                @endphp
-                                @if($isPaid && !empty($amount))
-                                <span class="hero-sub ms-2">
-                                    <i class="fi fi-rr-pound"></i>
-                                    Fee : 
-                                    <span class="bold">
-                                        {{ $eventDetails->admission_currency ?? ''}} {{ $formattedAmount}}
-                                    </span>
-                                </span>
-                                @endif
-                                @if($eventDetails->venue_city)
-                                <span class="hero-sub ms-2">
-                                    <i class="fi fi-rr-marker"></i>
-                                    Location : 
-                                    <span class="bold">
-                                        {{ $eventDetails->venue_city }}
-                                    </span>
-                                </span>
-                                @endif
-                                @if($isOnline || $isInPerson)
-                                <span class="hero-sub ms-2">
-                                    @if($isOnline)
-                                        <i class="fi fi-rr-computer"></i>
-                                    @else
-                                        <i class="fi fi-rr-marker"></i>
-                                    @endif
-                                    Format : 
-                                    <span class="bold">
-                                        {{ $isOnline ? 'Online' : 'In Person'}}
-                                    </span>
-                                </span>
-                                @endif
-                            </div>
-                            <div class="col-lg-4 col-xl-4 d-flex justify-content-lg-end">
-                                <div class="countdown-badge">
-                                    <div class="cd-header">
-                                        <div class="cd-dot"></div>
-                                        <div class="cd-label"> <span id="event_duration_time">Event Starts In </span></div>
-                                    </div>
-
-                                    <div class="cd-units" id="countdown-units">
-                                        <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div>
-                                        <div class="cd-sep">:</div>
-                                        <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit-lbl">Hours</span></div>
-                                        <div class="cd-sep">:</div>
-                                        <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit-lbl">Mins</span></div>
-                                        <div class="cd-sep">:</div>
-                                        <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit-lbl">Secs</span></div>
-                                    </div>
-                                    @if($eventDetails->start_date)
-                                        <div class="cd-footer">
-                                            <strong>{{ $eventDetails->start_date  ? \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : '' }}</strong>
-                                            <div class="cd-footer-dot"></div>
-                                            <span>{{ $eventDetails->start_date
-                                                ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
-                                                : null }}</span>
-                                            <div class="cd-footer-dot"></div>
-                                            <span> {{ $eventDetails->venue_city }}</span>
-                                        </div>
                                     @endif
                                 </div>
                             </div>
@@ -498,10 +417,11 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Member</th>
-                                        <th>University / Institution</th>
-                                        <th>User Type</th>
-                                        <th>Email</th>
+                                        <th>Institution</th>
                                         <th>Role</th>
+                                        <th>Payment</th>
+                                        <th>Attendance</th>
+                                        <th>Register Date</th>
                                         <th class="text-center">Actions</th>
                                     </tr>
                                 </thead>
@@ -517,48 +437,38 @@
                                                 </div>
                                                 <div class="d-flex flex-column gap-1">
                                                     <span class="theme-bold">Hello Cafe</span>
-                                                    <span class="light-text mt-0">
-                                                        2502-1008-02
-                                                        <span class="mx-1">&bull;</span>
-                                                        Bangladesh 
-                                                    </span>
+                                                    <span class="light-text mt-0">2502-1008-02</span>
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="uni-cell">
-                                                <span class="uni-name">Aston University</span>
-                                                <div class="d-flex align-items-center gap-2 uni-country">
-                                                    <div class="avatar">
-                                                        <img src="{{ asset('/assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                                    </div>
-                                                    <div class="d-flex flex-column gap-1">
-                                                        <span class="light-text">United Kingdom </span>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            University of Cambridge
+                                            <div class="light-text">Consultant</div>
                                         </td>
                                         <td>
                                             <div class="gen-badge role-student">Student</div>
-                                            <div class="light-text">Joined 20 Jan 2025</div>
                                         </td>
                                         <td>
-                                            <div>helc@gmail.com</div>
-                                            <div class="light-text">
-                                                <span class="online-dot offline"></span>
-                                                 30 Dec 2024 1:11 AM
+                                            <div class="gen-badge green">Paid</div>
+                                        </td>
+                                        <td>
+                                            <div class="dropdown badge-drop">
+                                                <div class="gen-badge dropdown-toggle red" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Declined <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item">Pending</a></li>
+                                                    <li><a class="dropdown-item">Attended</a></li>
+                                                    <li><a class="dropdown-item">Withdrawn</a></li>
+                                                    <li><a class="dropdown-item">No Show</a></li>
+                                                </ul>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="gen-badge green">
-                                                Host
-                                            </div>
+                                            07 Jul 2026, 06:04 AM
                                         </td>
                                         <td class="text-center">
                                             <div class="d-inline-flex gap-1">
-                                                <a href="hjavascript:void()" class="act-btn" title="View Profile">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
                                                 <button class="act-btn danger delete_member" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                             </div>
                                         </td>
@@ -572,48 +482,38 @@
                                                 </div>
                                                 <div class="d-flex flex-column gap-1">
                                                     <span class="theme-bold">Test Cafe Account</span>
-                                                    <span class="light-text mt-0">
-                                                        2502-1008-02
-                                                        <span class="mx-1">&bull;</span>
-                                                        Bangladesh 
-                                                    </span>
+                                                    <span class="light-text mt-0">2502-1008-03</span>
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="uni-cell">
-                                                <span class="uni-name">Sydney University</span>
-                                                <div class="d-flex align-items-center gap-2 uni-country">
-                                                    <div class="avatar">
-                                                        <img src="{{ asset('/assets/img/flags/4x3/au.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                                    </div>
-                                                    <div class="d-flex flex-column gap-1">
-                                                        <span class="light-text">Australia </span>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            The University of Sydney
+                                            <div class="light-text">Professor</div>
                                         </td>
                                         <td>
                                             <div class="gen-badge role-postdoc">Postdoctoral Researcher</div>
-                                            <div class="light-text">Joined 20 Jan 2025</div>
                                         </td>
                                         <td>
-                                            <div>tca@gmail.com</div>
-                                            <div class="light-text">
-                                                <span class="online-dot online"></span>
-                                                 30 Dec 2024 1:11 AM
+                                            <div class="gen-badge orange">Free</div>
+                                        </td>
+                                        <td>
+                                            <div class="dropdown badge-drop">
+                                                <div class="gen-badge dropdown-toggle green" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Attended <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item">Pending</a></li>
+                                                    <li><a class="dropdown-item">Withdrawn</a></li>
+                                                    <li><a class="dropdown-item">No Show</a></li>
+                                                    <li><a class="dropdown-item">Declined</a></li>
+                                                </ul>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="gen-badge green">
-                                                Host
-                                            </div>
+                                            07 Jul 2026, 06:04 AM
                                         </td>
                                         <td class="text-center">
                                             <div class="d-inline-flex gap-1">
-                                                <a href="hjavascript:void()" class="act-btn" title="View Profile">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
                                                 <button class="act-btn danger delete_member" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                             </div>
                                         </td>
@@ -629,48 +529,38 @@
                                                 </div>
                                                 <div class="d-flex flex-column gap-1">
                                                     <span class="theme-bold">Md Abdur Rahman</span>
-                                                    <span class="light-text mt-0">
-                                                        2502-1008-02
-                                                        <span class="mx-1">&bull;</span>
-                                                        Bangladesh 
-                                                    </span>
+                                                    <span class="light-text mt-0">2502-1008-04</span>
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="uni-cell">
-                                                <span class="uni-name">Montreal University</span>
-                                                <div class="d-flex align-items-center gap-2 uni-country">
-                                                    <div class="avatar">
-                                                        <img src="{{ asset('/assets/img/flags/4x3/ca.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                                    </div>
-                                                    <div class="d-flex flex-column gap-1">
-                                                        <span class="light-text">Canada </span>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            University of Toronto
+                                            <div class="light-text">Consultant</div>
                                         </td>
                                         <td>
                                             <div class="gen-badge role-faculty">Academic Faculty</div>
-                                            <div class="light-text">Joined 20 Jan 2025</div>
                                         </td>
                                         <td>
-                                            <div>arahman@gmail.com</div>
-                                            <div class="light-text">
-                                                <span class="online-dot offline"></span>
-                                                 30 Dec 2024 1:11 AM
+                                            <div class="gen-badge dark-blue">Waived</div>
+                                        </td>
+                                        <td>
+                                            <div class="dropdown badge-drop">
+                                                <div class="gen-badge dropdown-toggle orange" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Pending <i class="fi fi-rr-angle-small-down"></i>
+                                                </div>
+                                                <ul class="dropdown-menu att-drop-menu">
+                                                    <li><a class="dropdown-item">Attended</a></li>
+                                                    <li><a class="dropdown-item">Withdrawn</a></li>
+                                                    <li><a class="dropdown-item">No Show</a></li>
+                                                    <li><a class="dropdown-item">Declined</a></li>
+                                                </ul>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="gen-badge green">
-                                                Host
-                                            </div>
+                                            07 Jul 2026, 06:04 AM
                                         </td>
                                         <td class="text-center">
                                             <div class="d-inline-flex gap-1">
-                                                <a href="hjavascript:void()" class="act-btn" title="View Profile">
-                                                    <i class="fi fi-rr-eye"></i>
-                                                </a>
                                                 <button class="act-btn danger delete_member" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
                                             </div>
                                         </td>
@@ -695,87 +585,5 @@
 @endsection
 
 @push('js')
-<script>
-    const eventStartStr = "{{ $startDateTime }}";
-    const eventEndStr   = "{{ $endDateTime }}";
 
-    const eventStart = eventStartStr ? new Date(eventStartStr).getTime() : null;
-    const eventEnd   = eventEndStr ? new Date(eventEndStr).getTime() : null;
-
-    function updateCountdown() {
-        const now = new Date().getTime();
-
-        // ❗ Event Ended (CHECK FIRST)
-        if (eventEnd && now >= eventEnd) {
-            document.getElementById("countdown-units").innerHTML = "📅";
-            document.getElementById("event_duration_time").innerHTML = "Expired";
-            return;
-        }
-
-        // 🔴 Live Event
-        if (eventStart && now >= eventStart && (!eventEnd || now < eventEnd)) {
-            document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
-            return;
-        }
-
-        // ⏳ Countdown
-        if (eventStart) {
-            const diff = eventStart - now;
-
-            if (diff <= 0) return;
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / (1000 * 60)) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-
-            document.getElementById("cd-days").innerText = days;
-            document.getElementById("cd-hours").innerText = hours;
-            document.getElementById("cd-mins").innerText = mins;
-            document.getElementById("cd-secs").innerText = secs;
-        }
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const eventStartAuto = eventStartStr ? new Date(eventStartStr.replace(' ', 'T')) : null;
-    const eventEndAuto   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null;
-
-    function autoDayCountdown() {
-        var now = new Date().getTime();
-        var countdownEl = document.getElementById('countdown');
-
-        // Normalize today (remove time)
-        var today = new Date();
-        today.setHours(0,0,0,0);
-
-        var startDay = new Date(eventStartAuto);
-        startDay.setHours(0,0,0,0);
-
-        var diffDays = Math.ceil((startDay - today) / (1000 * 60 * 60 * 24));
-
-        if (now > eventEndAuto) {
-            countdownEl.innerText = "Expired";
-        }
-        else if (now >= eventStart && now <= eventEndAuto) {
-            countdownEl.innerText = "Live";
-        }
-        else if (diffDays > 1) {
-            countdownEl.innerText = diffDays; // 5,4,3...
-        }
-        else if (diffDays === 1) {
-            countdownEl.innerText = "1";
-        }
-        else if (diffDays === 0) {
-            countdownEl.innerText = "Today";
-        }
-        else {
-            countdownEl.innerText = "Expired";
-        }
-    }
-
-    autoDayCountdown();
-    setInterval(autoDayCountdown, 60 * 60 * 1000);
-</script>
 @endpush
