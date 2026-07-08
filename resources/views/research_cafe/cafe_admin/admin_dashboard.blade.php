@@ -270,12 +270,12 @@
                                 <h1>Admin Dashboard</h1>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
-                                    <span class="bold">{{ now()->format('l, F Y') }}</span>
+                                    <span class="bold">Today, {{ now()->format('d F Y') }}</span>
                                 </span>
-                                <span class="hero-sub ms-2">
+                                {{-- <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-check-circle"></i>
                                     <span class="bold">All systems operational</span>
-                                </span>
+                                </span> --}}
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
@@ -540,16 +540,25 @@
                                                                 <div class="day">{{ $day }}</div>
                                                             </div>
                                                             <div class="info">
-                                                                <div class="bold-line-sm">{{ $upcomingSession->title }}</div>
+                                                                @php
+                                                                    $routeMap = [
+                                                                        'event'    => 'admin/manage-event/details/',
+                                                                        'workshop' => 'admin/manage-workshop/details/',
+                                                                        'course'   => 'admin/manage-course/details/',
+                                                                    ];
+                                                                @endphp
+
+                                                                @if(isset($routeMap[$upcomingSession->create_type]))
+                                                                    <a href="{{ url($routeMap[$upcomingSession->create_type] . $upcomingSession->id) }}">
+                                                                        <div class="bold-line-sm">{{ $upcomingSession->title }}</div>
+                                                                    </a>
+                                                                @endif 
+                                                               
                                                                 <div class="icon-text">
                                                                     <span class="item">
                                                                         <i class="{{ $format['icon'] }}"></i>
                                                                         {{ $format['label'] }}
-                                                                        @if($upcomingSession->session_format === 'online' && $upcomingSession->venue_session_link)
-                                                                            <a href="{{ $upcomingSession->venue_session_link }}" class="ms-2" target="_blank">
-                                                                                {{ $upcomingSession->venue_session_link }}
-                                                                            </a>
-                                                                        @else
+                                                                        @if($upcomingSession->session_format === 'in_person') 
                                                                             <i class="fi fi-rr-globe fi-sm"></i>
                                                                             {{ $upcomingSession->venue_city ? ' ' . $upcomingSession->venue_city  : '' }}
 
@@ -680,51 +689,47 @@
                                 <span class="light-text">Lorem, ipsum dolor</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
+                                @php
+                                    $routeMap = [
+                                        'event'    => 'admin/manage-event/details/',
+                                        'workshop' => 'admin/manage-workshop/details/',
+                                        'course'   => 'admin/manage-course/details/',
+                                    ];
+                                    $levelLabels = [
+                                        'event'    => 'Event',
+                                        'workshop' => 'Workshop',
+                                        'course'   => 'Course',
+                                    ];
+                                    $levelClasses = [
+                                        'event'    => 'blue',
+                                        'workshop' => 'green',
+                                        'course'   => 'orange',
+                                    ];
+                                @endphp
                                 @if($approvalWaitingSessions->count() > 0  )
                                     <div class="list-rows">
-                                        @foreach($approvalWaitingSessions as $session)
-                                            <div class="list-row d-block">
-                                                <a href="{{ url('/admin/event/details/'. $session->id) }}">
+                                        @foreach($approvalWaitingSessions->take(3) as $session)
+                                            <div class="list-row d-block"> 
+                                                @if(isset($routeMap[$session->create_type]))
+                                                    <a href="{{ url($routeMap[$session->create_type] . $session->id) }}">
                                                     <div class="bold-line-sm">{{ $session->title }}</div>
-                                                </a>
-                                                @php
-                                                   $level = [
-                                                        'event'=>'Event',
-                                                        'workshop'=>'Workshop',
-                                                        'course'=>'Course',
-                                                    ];
-
-                                                    $levelType = $level[$session->create_type] ?? '';
-
-                                                    $classLevel = [
-                                                        'event'=>'blue',
-                                                        'workshop'=>'green',
-                                                        'course'=>'orange',
-                                                    ];
-
-                                                    $classType = $classLevel[$session->create_type] ?? '';
-                                                @endphp
+                                                    </a>
+                                                @endif 
 
                                                 <span class="light-text mt-0">
                                                     @if($session->hostMember)
                                                         {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}
                                                     @endif
                                                 </span>
-                                                <span class="gen-badge {{ $classType }}">{{$levelType}}</span>
+                                                <span class="gen-badge {{ $levelClasses[$session->create_type] ?? '' }}">{{ $levelLabels[$session->create_type] ?? '' }}</span>
                                             </div>
-                                        @endforeach
-                                        {{-- <div class="list-row d-block">
-                                            <div class="bold-line-sm">Event flagged for review</div>
-                                            <span class="light-text mt-0">Lorem, ipsum dolor</span>
-                                        </div>
-                                        <div class="list-row d-block">
-                                            <div class="bold-line-sm">Moderator promotion</div>
-                                            <span class="light-text mt-0">Lorem, ipsum dolor</span>
-                                        </div> --}}
+                                        @endforeach 
                                     </div>
+                                @else
+                                    <span class="text-danger">No sessions awaiting approval</span>
                                 @endif
                                 @if($approvalWaitingSessions->count() > 3  )
-                                    <a href="{{ url('admin/moderator')}}" class="btn-rc-light mt-3" style="padding: 4px 12px; font-size: 13px;">View All</a>
+                                    <a href="{{ url('admin/moderator')}}" class="btn-rc-light mt-3 d-block text-center">View All</a>
                                 @endif
                             </div>
                         </div>
