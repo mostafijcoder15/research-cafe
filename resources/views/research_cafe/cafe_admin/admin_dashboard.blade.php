@@ -223,13 +223,18 @@
         font-weight: 700;
         color: #c0392b;
     }
-    .rc-card .rc-card-body .list-rows.member-list .list-row .avatar {
+    /* .rc-card .rc-card-body .list-rows.member-list .list-row .avatar {
         width: 30px;
         height: 30px;
-    }
+    } */
     .rc-card .rc-card-body .list-rows.member-list .list-row .avatar img {
-        border-radius: 8px;
         margin-top: 4px;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+    }
+    .rc-card .rc-card-body .list-rows.member-list .list-row .list-val .light-text {
+        font-weight: 400;
     }
     .role-phd-applicant {
         color: #3a3870 !important;
@@ -936,7 +941,7 @@
                                         <span class="list-label">
                                             <div class="d-flex gap-2">
                                                 <div class="avatar">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
+                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Member">
                                                 </div>
                                                 <div class="d-flex flex-column">
                                                     <span class="theme-bold">Dr. Amara Diallo</span>
@@ -944,13 +949,16 @@
                                                 </div>
                                             </div>
                                         </span>
-                                        <span class="list-val">02 Jul 2026</span>
+                                        <span class="list-val">
+                                            02 Jul 2026
+                                            <span class="light-text d-block mt-0">12:00 AM</span>
+                                        </span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">
                                             <div class="d-flex gap-2">
                                                 <div class="avatar">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
+                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Member">
                                                 </div>
                                                 <div class="d-flex flex-column">
                                                     <span class="theme-bold">Prof. Tanaka Kenji</span>
@@ -958,13 +966,16 @@
                                                 </div>
                                             </div>
                                         </span>
-                                        <span class="list-val">02 Jul 2026</span>
+                                        <span class="list-val">
+                                            02 Jul 2026
+                                            <span class="light-text d-block mt-0">12:00 AM</span>
+                                        </span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">
                                             <div class="d-flex gap-2">
                                                 <div class="avatar">
-                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
+                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Member">
                                                 </div>
                                                 <div class="d-flex flex-column">
                                                     <span class="theme-bold">Marcus Bergström</span>
@@ -972,7 +983,10 @@
                                                 </div>
                                             </div>
                                         </span>
-                                        <span class="list-val">02 Jul 2026</span>
+                                        <span class="list-val">
+                                            02 Jul 2026
+                                            <span class="light-text d-block mt-0">12:00 AM</span>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
