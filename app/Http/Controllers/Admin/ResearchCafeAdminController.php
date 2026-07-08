@@ -65,10 +65,10 @@ class ResearchCafeAdminController extends Controller
         $totalCommunities = Community::count();
         $totalCommunityCountries = Community::where('community_type','country')->where('status','published')->count();
         $totalEventsThisMonth = Event::where('create_type', '!=','community_event')
-        ->whereBetween('start_date', [
-            now()->startOfMonth(),
-            now()->endOfMonth(),
-        ])->count();
+            ->whereBetween('start_date', [
+                now()->startOfMonth(),
+                now()->endOfMonth(),
+            ])->count();
 
 
         $upcomingSessions = Event::withCount('event_reg_members')
@@ -85,6 +85,78 @@ class ResearchCafeAdminController extends Controller
             ->orderBy('start_date', 'asc') 
             ->get();
 
+        $upcomingEvents = Event::withCount('event_reg_members')
+            ->where('create_type', '!=', 'community_event')
+            ->where('action_type', 'publish')
+            ->whereBetween('start_date', [
+                now()->startOfDay(),
+                now()->addDays(30)->endOfDay(),
+            ])
+            ->orderBy('start_date', 'asc')
+            ->get();
+
+        $communities = Community::withCount('events')
+            ->with([
+                'advisor:id,first_name,last_name',
+                'secretary:id,first_name,last_name',
+                'ambassador:id,first_name,last_name',
+                'country:id,name,iso_3166_2',
+            ])->orderByDesc('created_at')
+            ->get();
+
+        $levelMap = [
+            1 => 'Student',
+            2 => 'PhD Applicant',
+            3 => 'PhD Student',
+            4 => 'Postdoctoral Researcher',
+            5 => 'Academic Faculty',
+            6 => 'Research Professional',
+        ];
+
+        $levelClasses = [
+            1 => 'role-student',
+            2 => 'role-phd-applicant',
+            3 => 'role-phd-student',
+            4 => 'role-postdoc',
+            5 => 'role-faculty',
+            6 => 'role-research',
+        ];
+
+        $recentMembers = ResearchCafe::where('status', 1)
+            ->where('member_type', 0)  
+            ->latest('created_at')      
+            ->limit(5)
+            ->get(); 
+        
+        $levelCounts = ResearchCafe::where('status', 1)
+            ->where('member_type', 0)
+            ->groupBy('current_level')
+            ->selectRaw('current_level, COUNT(*) as total')
+            ->pluck('total', 'current_level');
+
+        $topCountries = ResearchCafe::where('status', 1)
+            ->where('member_type', 0)
+            ->whereNotNull('present_location')
+            ->with('presentLocation:id,name,iso_3166_2') // adjust relation name
+            ->groupBy('present_location')
+            ->selectRaw('present_location, COUNT(*) as total')
+            ->orderByDesc('total')
+            ->limit(10)
+            ->get();
+
+            $memberQuery = ResearchCafe::where('status', 1)->where('member_type', 0);
+
+            $memberStats = [
+                'total' => (clone $memberQuery)->count(),
+                'thisMonth'=> (clone $memberQuery)->whereBetween('created_at', [
+                                now()->startOfMonth(), now()->endOfMonth(),
+                            ])->count(),
+                'thisWeek' => (clone $memberQuery)->whereBetween('created_at', [
+                                now()->startOfWeek(), now()->endOfWeek(),
+                            ])->count(),
+                'today' => (clone $memberQuery)->whereDate('created_at', today())->count(),
+            ]; 
+         
 
          return view('research_cafe.cafe_admin.admin_dashboard', compact(
             'adminUser',
@@ -99,7 +171,14 @@ class ResearchCafeAdminController extends Controller
             'upcomingSessions',
             'totalConsultants',
             'totalConsultantsThisMonth',
-            'approvalWaitingSessions'
+            'approvalWaitingSessions',
+            'communities',
+            'recentMembers',
+            'levelClasses',
+            'levelCounts',
+            'topCountries',
+            'memberStats',
+            'upcomingEvents',
         ));
     }
 

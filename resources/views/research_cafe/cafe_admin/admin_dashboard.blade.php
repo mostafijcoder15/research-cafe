@@ -272,10 +272,10 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <h1>Admin Dashboard</h1>
+                                <h1>Hello, {{ $adminUser->name }}</h1>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
-                                    <span class="bold">Today, {{ now()->format('d F Y') }}</span>
+                                    <span class="bold"> {{ now()->format('l, d F Y') }}</span>
                                 </span>
                                 {{-- <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-check-circle"></i>
@@ -448,7 +448,37 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
-                                    <div class="list-row">
+                                    @php
+                                        $adminRouteMap = [
+                                            'event'    => 'admin/manage-event/details/',
+                                            'workshop' => 'admin/manage-workshop/details/',
+                                            'course'   => 'admin/manage-course/details/',
+                                        ]; 
+                                    @endphp
+                                    @forelse($upcomingEvents as $event)
+                                        @php
+                                            $totalReg    = $event->event_reg_members_count ?? 0;
+                                            $maxCapacity = (int) ($event->capacity ?? 0);
+                                            $percentage  = $maxCapacity > 0
+                                                ? min(100, ($totalReg / $maxCapacity) * 100)
+                                                : 0;
+                                            $filledPercent = round($percentage);
+                                        @endphp
+                                        <div class="list-row">
+                                            <a href="{{ url($adminRouteMap[$event->create_type] . $event->id) }}">
+                                                <span class="list-label">
+                                                    {{ $event->title }}
+                                                    <span class="d-block">{{ $totalReg }}/{{ $maxCapacity }}</span>
+                                                </span>
+                                            </a>
+                                            <span class="list-val">{{ $filledPercent }}%</span>
+                                        </div>
+                                    @empty
+                                        <div class="list-row">
+                                            <span class="list-label">No upcoming events</span>
+                                        </div>
+                                    @endforelse
+                                    {{-- <div class="list-row">
                                         <span class="list-label">
                                             Research Methods Symposium
                                             <span class="d-block">184/200</span>
@@ -489,9 +519,12 @@
                                             <span class="d-block">52/80</span>
                                         </span>
                                         <span class="list-val">65%</span>
-                                    </div>
+                                    </div> --}}
                                 </div>
-                                <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
+                                
+                                @if($upcomingEvents->count() > 5)
+                                    <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -747,35 +780,68 @@
                 <div class="row mb-4">
                     <div class="col-md-8">
                         <div class="row g-3">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="community-card">
-                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
-                                    <div>
-                                        <div class="bold-line-sm">Biomedical Research</div>
-                                        <span class="gen-badge campus">
-                                            <i class="fi fi-rr-bank fi-sm"></i>
-                                            Campus
-                                        </span>
-                                        <span class="icon-text d-inline-flex ms-2">
-                                            <span class="item">
-                                                <i class="fi fi-rr-users"></i>
-                                                72 members
-                                            </span>
-                                        </span>
-                                        <div class="icon-text">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                17 events
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-blog-text"></i>
-                                                13 posts
-                                            </span>
+                            @php
+                                $communityTypes = [
+                                    'country' => [
+                                        'icon'       => 'fi fi-rr-globe',
+                                        'badgeClass' => 'country',
+                                        'label'      => 'Country',
+                                    ],
+                                    'campus' => [
+                                        'icon'       => 'fi fi-rr-bank',
+                                        'badgeClass' => 'campus',
+                                        'label'      => 'Campus',
+                                    ],
+                                ];
+                            @endphp
+                            @if($communities->count() > 0)
+                                @foreach($communities as $community)
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="community-card">
+                                            <div class="community-icon"> 
+                                                @if($community->community_type === 'country')
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($community,'country.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ optional($community->country)->name ?? ''}}" onerror="this.style.display='none';">
+                                                @else
+                                                    <i class="fi fi-rr-network-user d-flex"></i>
+                                                @endif
+                                            </div>
+                                            <div>
+                                                <a href="{{ url('/admin/community-group/' .$community->id)}}">
+                                                    <div class="bold-line-sm">{{ $community->community_name }}</div>
+                                                </a>          
+                                                @php 
+                                                    $format = $communityType[$community->community_type] ?? null;
+                                                @endphp
+                                                @if($format)
+                                                    <span class="gen-badge {{ $format['badgeClass'] }}">
+                                                        <i class="{{ $format['icon'] }} fi-sm"></i>
+                                                        {{ $format['label'] }}
+                                                    </span>
+                                                @endif
+                                                <span class="icon-text d-inline-flex ms-2">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-users"></i>
+                                                        0 members
+                                                    </span>
+                                                </span>
+                                                <div class="icon-text">
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-calendar"></i>
+                                                        {{ $community->events_count  }} events
+                                                    </span>
+                                                    <span class="item">
+                                                        <i class="fi fi-rr-blog-text"></i>
+                                                        0 posts
+                                                    </span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
+                                @endforeach
+                            @else
+                                <span class="text-danger"> No communities data found.</span>
+                            @endif
+                            {{-- <div class="col-lg-6 col-md-6">
                                 <div class="community-card">
                                     <div class="community-icon">
                                         <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
@@ -890,7 +956,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -906,19 +972,19 @@
                                 <div class="list-rows">
                                     <div class="list-row">
                                         <span class="list-label">Total Member</span>
-                                        <span class="list-val">112</span>
+                                        <span class="list-val">{{ $memberStats['total'] }}</span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">Member this month</span>
-                                        <span class="list-val">33</span>
+                                        <span class="list-val">{{ $memberStats['thisMonth'] }}</span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">Member this week</span>
-                                        <span class="list-val">13</span>
+                                        <span class="list-val">{{ $memberStats['thisWeek'] }}</span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">Member Today</span>
-                                        <span class="list-val">2</span>
+                                        <span class="list-val">{{ $memberStats['today'] }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -937,24 +1003,69 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows member-list">
-                                    <div class="list-row">
-                                        <span class="list-label">
-                                            <div class="d-flex gap-2">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Member">
-                                                </div>
-                                                <div class="d-flex flex-column">
-                                                    <span class="theme-bold">Dr. Amara Diallo</span>
-                                                    <div class="role-student">Student</div>
-                                                </div>
+                                    @php
+                                        $levelMap = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant',
+                                            3 => 'PhD Student',
+                                            4 => 'Postdoctoral Researcher',
+                                            5 => 'Academic Faculty',
+                                            6 => 'Research Professional',
+                                        ];
+
+                                        $classMap = [
+                                            1 => 'role-student',
+                                            2 => 'role-phd-applicant',
+                                            3 => 'role-phd-student',
+                                            4 => 'role-postdoc',
+                                            5 => 'role-faculty',
+                                            6 => 'role-research',
+                                        ];
+                                    @endphp
+                                    @if($recentMembers->count() > 0 )
+                                        @foreach($recentMembers as $row)
+                                            <div class="list-row">
+                                                <span class="list-label">
+                                                    <div class="d-flex gap-2">
+                                                        @php
+                                                            $hasPhoto = !empty($row->profile_photo);
+                                                        @endphp
+                                                         
+                                                        @if($hasPhoto)
+                                                            <div class="avatar">
+                                                                <img
+                                                                    src="{{ tmp_aws_media($row->profile_photo) }}"
+                                                                    class="img-fluid"
+                                                                    alt="Member">
+                                                            </div>
+                                                        @else
+                                                            <div class="avatar">
+                                                                <span style="color: #272727;">
+                                                                    {{
+                                                                        strtoupper(
+                                                                            substr($row->first_name ?? '', 0, 1) .
+                                                                            substr($row->last_name ?? '', 0, 1)
+                                                                        )
+                                                                    }}
+                                                                </span>
+                                                            </div> 
+                                                        @endif
+                                                        <div class="d-flex flex-column">
+                                                            <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                                            <div class="{{ $classMap[$row->current_level] }}">
+                                                                {{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </span>
+                                                <span class="list-val">
+                                                    {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y')}}
+                                                    <span class="light-text d-block mt-0"> {{ \Carbon\Carbon::parse($row->created_at)->format('h:i A')}}</span>
+                                                </span>
                                             </div>
-                                        </span>
-                                        <span class="list-val">
-                                            02 Jul 2026
-                                            <span class="light-text d-block mt-0">12:00 AM</span>
-                                        </span>
-                                    </div>
-                                    <div class="list-row">
+                                        @endforeach
+                                    @endif
+                                    {{-- <div class="list-row">
                                         <span class="list-label">
                                             <div class="d-flex gap-2">
                                                 <div class="avatar">
@@ -987,7 +1098,7 @@
                                             02 Jul 2026
                                             <span class="light-text d-block mt-0">12:00 AM</span>
                                         </span>
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
                         </div>
@@ -1003,7 +1114,13 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
-                                    <div class="list-row">
+                                    @foreach($levelMap as $level => $label)
+                                        <div class="list-row">
+                                            <span class="list-label {{ $levelClasses[$level] ?? '' }}">{{ $label }}</span>
+                                            <span class="list-val">{{ $levelCounts[$level] ?? 0 }}</span>
+                                        </div>
+                                    @endforeach
+                                    {{-- <div class="list-row">
                                         <span class="list-label role-student">Student</span>
                                         <span class="list-val">37</span>
                                     </div>
@@ -1026,7 +1143,7 @@
                                     <div class="list-row">
                                         <span class="list-label role-research">Research Professional</span>
                                         <span class="list-val">54</span>
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
                         </div>
@@ -1042,7 +1159,25 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
-                                    <div class="list-row">
+                                    <div class="list-rows">
+                                        @forelse($topCountries as $row)
+                                            <div class="list-row">
+                                                <span class="list-label">
+                                                    <div class="d-flex gap-2 country-flex">
+                                                        <img src="{{ asset('assets/img/flags/4x3/' . strtolower(optional($row->presentLocation)->iso_3166_2 ?? '') . '.svg') }}"
+                                                            class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                        <div class="d-flex flex-column gap-1">
+                                                         {{ optional($row->presentLocation)->name ?? 'Unknown' }}
+                                                        </div>
+                                                    </div>
+                                                </span>
+                                                <span class="list-val">{{ $row->total }}</span>
+                                            </div>
+                                        @empty
+                                            <div class="list-row"><span class="list-label">No data</span></div>
+                                        @endforelse
+                                    </div>
+                                    {{-- <div class="list-row">
                                         <span class="list-label">
                                             <div class="d-flex gap-2 country-flex">
                                                 <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
@@ -1085,7 +1220,7 @@
                                             </div>
                                         </span>
                                         <span class="list-val">237</span>
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
                         </div>
