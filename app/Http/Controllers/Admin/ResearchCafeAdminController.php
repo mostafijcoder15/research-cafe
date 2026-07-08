@@ -75,7 +75,7 @@ class ResearchCafeAdminController extends Controller
             ->where('create_type', '!=','community_event')
             ->whereBetween('start_date', [
                 now()->startOfDay(),
-                now()->copy()->addDays(7)->endOfDay(),
+                now()->addDays(7)->endOfDay(),
             ])
             ->orderBy('start_date', 'asc') 
             ->get();
@@ -86,24 +86,21 @@ class ResearchCafeAdminController extends Controller
             ->get();
 
 
-        $data = [
-            'adminUser' => $adminUser, 
-            'totalMembers' => $totalMembers,
-            'totalMembersThisMonth' => $totalMembersThisMonth,
-            'totalEvents' => $totalEvents,
-            'totalCourses' => $totalCourses,
-            'totalWorkshops' => $totalWorkshops,
-            'totalCommunities' => $totalCommunities,
-            'totalCommunityCountries' => $totalCommunityCountries,
-            'totalEventsThisMonth' => $totalEventsThisMonth,
-            'upcomingSessions' => $upcomingSessions,
-            'totalConsultants' => $totalConsultants,
-            'totalConsultantsThisMonth'=>$totalConsultantsThisMonth,
-            'approvalWaitingSessions' => $approvalWaitingSessions
-
-        ];
-
-        return view('research_cafe.cafe_admin.admin_dashboard', $data);
+         return view('research_cafe.cafe_admin.admin_dashboard', compact(
+            'adminUser',
+            'totalMembers',
+            'totalMembersThisMonth',
+            'totalEvents',
+            'totalCourses',
+            'totalWorkshops',
+            'totalCommunities',
+            'totalCommunityCountries',
+            'totalEventsThisMonth',
+            'upcomingSessions',
+            'totalConsultants',
+            'totalConsultantsThisMonth',
+            'approvalWaitingSessions'
+        ));
     }
 
     public function researchCafeDashboardAdminNew(){
