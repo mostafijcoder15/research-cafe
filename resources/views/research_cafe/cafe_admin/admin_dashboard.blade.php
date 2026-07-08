@@ -996,6 +996,14 @@
                                         <span class="list-label">Member Today</span>
                                         <span class="list-val">{{ $memberStats['today'] }}</span>
                                     </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Total Consultant</span>
+                                        <span class="list-val">{{ $consultantStats['total'] }}</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">Consultant Last 30 Days</span>
+                                        <span class="list-val">{{ $consultantStats['last30Days'] }}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1125,7 +1133,7 @@
                                     <i class="fi fi-rr-info"></i>
                                 </div>
                                 <span class="card-title-rc">User Type</span>
-                                <span class="light-text">Lorem, ipsum dolor</span>
+                                <span class="light-text">Based on all members</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
