@@ -55,8 +55,8 @@
     }
     .summary-meta {
         font-size: 11px;
-        font-weight: 600;
-        margin-top: 5px;
+        font-weight: 500;
+        color: #8886aa;
         display: flex;
         align-items: center;
         gap: 4px;
@@ -110,6 +110,11 @@
     }
     .rc-card .rc-card-body .view-btn-block{
         width: 100%;
+    }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label{
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: var(--navy) !important;
     }
     .rc-card .rc-card-body .list-rows .list-row .event-item {
         display: flex;
@@ -447,7 +452,7 @@
                                 <span class="light-text">Upcomming 30 days events</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
-                                <div class="list-rows">
+                                <div class="list-rows fill-rate">
                                     @php
                                         $adminRouteMap = [
                                             'event'    => 'admin/manage-event/details/',
@@ -1062,8 +1067,8 @@
                                                         
                                                         <div class="d-flex flex-column">
                                                             <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
-                                                            <div class="{{ $classMap[$row->current_level] }}">
-                                                                {{ in_array($row->current_level, array_keys($levelMap)) ? $levelMap[$row->current_level] : '' }}
+                                                            <div class="{{ $classMap[$row->current_level] ?? '' }}">
+                                                                {{ $levelMap[$row->current_level] ?? '' }}
                                                             </div>
                                                         </div>
                                                     </div>
