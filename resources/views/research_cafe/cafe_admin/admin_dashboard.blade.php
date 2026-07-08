@@ -303,7 +303,7 @@
                                 <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-check-circle"></i>
                                     <span class="bold">All systems operational</span>
-                                </span>                                
+                                </span>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
@@ -553,16 +553,16 @@
                                                     'in_person' => ['icon' => 'fi fi-rr-users', 'label' => 'In Person'],
                                                 ];
 
-                                                $format = $formats[$upcomingSession->session_format] ?? null; 
-                                                $now   = now($tz); 
-                                                
+                                                $format = $formats[$upcomingSession->session_format] ?? null;
+                                                $now   = now($tz);
+
 
                                             @endphp
                                             <div class="list-row d-block {{ $levelType }}">
                                                 <div class="row">
                                                     <div class="col-md-10">
                                                         <div class="event-item">
-                                                            
+
                                                             <div class="date">
                                                                 <div class="month">{{ $month }}</div>
                                                                 <div class="day">{{ $day }}</div>
@@ -572,19 +572,19 @@
                                                                 <div class="icon-text">
                                                                     <span class="item">
                                                                         <i class="{{ $format['icon'] }}"></i>
-                                                                        {{ $format['label'] }} 
-                                                                        @if($upcomingSession->session_format === 'online' && $event->venue_session_link)
+                                                                        {{ $format['label'] }}
+                                                                        @if($upcomingSession->session_format === 'online' && $upcomingSession->venue_session_link)
                                                                             <a href="{{ $upcomingSession->venue_session_link }}" class="ms-2" target="_blank">
                                                                                 {{ $upcomingSession->venue_session_link }}
-                                                                            </a> 
-                                                                        @else   
+                                                                            </a>
+                                                                        @else
                                                                             <i class="fi fi-rr-globe fi-sm"></i>
-                                                                            {{ $upcomingSession->venue_city ? ' ' . $upcomingSession->venue_city  : '' }} 
+                                                                            {{ $upcomingSession->venue_city ? ' ' . $upcomingSession->venue_city  : '' }}
 
                                                                             @if($upcomingSession->venueCountry && $upcomingSession->venue_city)
                                                                                 {{ ', ' . $upcomingSession->venueCountry->name }}
-                                                                            @endif 
-                                                                        @endif 
+                                                                            @endif
+                                                                        @endif
                                                                     </span>
                                                                     <span class="item">
                                                                         <i class="fi fi-rr-users"></i>
@@ -598,11 +598,11 @@
                                                                             : number_format($amount, 2);
                                                                     @endphp
                                                                     <span class="item">
-                                                                        @if(!$isFree && !empty($amount)) 
-                                                                          <span class="admission-price">  
+                                                                        @if(!$isFree && !empty($amount))
+                                                                          <span class="admission-price">
                                                                             {{ $upcomingSession->admission_currency }}
                                                                             {{ $formattedAmount }}
-                                                                          </span> 
+                                                                          </span>
                                                                         @else
                                                                             <span class="gen-badge orange">Free</span>
                                                                         @endif
@@ -619,7 +619,7 @@
                                                         @else
                                                             <span class="gen-badge dark-blue">Upcoming</span>
                                                         @endif
-                                                        
+
                                                     </div>
                                                 </div>
                                             </div>
@@ -643,7 +643,7 @@
                                                                 Online
                                                                 <a href="https://www.lipsum.com/" class="ms-2" target="_blank">
                                                                     https://www.lipsum.com/
-                                                                </a> 
+                                                                </a>
                                                             </span>
                                                             <span class="item">
                                                                 <i class="fi fi-rr-users"></i>
@@ -708,7 +708,7 @@
                                 <span class="light-text">Lorem, ipsum dolor</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
-                                @if($approvalWaitingSessions->count() > 0  ) 
+                                @if($approvalWaitingSessions->count() > 0  )
                                     <div class="list-rows">
                                         @foreach($approvalWaitingSessions as $session)
                                             <div class="list-row d-block">
@@ -727,15 +727,15 @@
                                                     $classLevel = [
                                                         'event'=>'blue',
                                                         'workshop'=>'green',
-                                                        'course'=>'orange', 
+                                                        'course'=>'orange',
                                                     ];
 
                                                     $classType = $classLevel[$session->create_type] ?? '';
                                                 @endphp
-                                                
+
                                                 <span class="light-text mt-0">
                                                     @if($session->hostMember)
-                                                        {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}    
+                                                        {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}
                                                     @endif
                                                 </span>
                                                 <span class="gen-badge {{ $classType }}">{{$levelType}}</span>
@@ -749,7 +749,7 @@
                                             <div class="bold-line-sm">Moderator promotion</div>
                                             <span class="light-text mt-0">Lorem, ipsum dolor</span>
                                         </div> --}}
-                                    </div> 
+                                    </div>
                                 @endif
                                 @if($approvalWaitingSessions->count() > 3  )
                                     <a href="{{ url('admin/moderator')}}" class="btn-rc-light mt-3" style="padding: 4px 12px; font-size: 13px;">View All</a>
