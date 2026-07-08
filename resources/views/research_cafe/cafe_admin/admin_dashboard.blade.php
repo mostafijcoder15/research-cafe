@@ -213,51 +213,41 @@
         background: var(--accent-soft);
         color: var(--accent);
     }
-    .table-card td .gen-badge.role-phd-applicant {
-        background: rgba(45, 43, 85, 0.09) !important;
-        color: #3a3870;
-    }
-    .table-card td .gen-badge.role-phd-student {
-        background: rgba(42, 158, 138, 0.10) !important;
-        color: #1e7a6a;
-    }
-    .table-card td .gen-badge.role-research {
-        background: rgba(212, 71, 42, 0.10) !important;
-        color: var(--accent);
-    }
-    .table-card td .gen-badge.role-faculty {
-        background: var(--warning-soft);
-        color: var(--warning);
-    }
-    .table-card td .gen-badge.role-postdoc {
-        background: rgba(48, 96, 160, 0.10) !important;
-        color: #305898;
-    }
-    .table-card td .gen-badge.role-student {
-        background: rgba(64, 112, 64, 0.10) !important;
-        color: #3a6e3a;
-    }
-    .table-card td .uni-country .avatar {
-        width: 22px;
-        height: 22px;
-        border-radius: 4px;
-        display: flex;
-    }
-    .table-card td .uni-country .avatar img {
-        border-radius: 4px;
-        top: 2px;
-        position: relative;
-    }
     .rc-card .rc-card-body .country-flex img{
         width: 22px;
         height: 22px;
         border-radius: 4px;
     }
-
     .admission-price {
         font-size: 12px;
         font-weight: 700;
         color: #c0392b;
+    }
+    .rc-card .rc-card-body .list-rows.member-list .list-row .avatar {
+        width: 30px;
+        height: 30px;
+    }
+    .rc-card .rc-card-body .list-rows.member-list .list-row .avatar img {
+        border-radius: 8px;
+        margin-top: 4px;
+    }
+    .role-phd-applicant {
+        color: #3a3870 !important;
+    }
+    .role-phd-student {
+        color: #1e7a6a !important;
+    }
+    .role-research {
+        color: var(--accent) !important;
+    }
+    .role-faculty {
+        color: var(--warning) !important;
+    }
+    .role-postdoc {
+        color: #305898 !important;
+    }
+    .role-student {
+        color: #3a6e3a !important;
     }
 
 </style>
@@ -926,7 +916,7 @@
                     </div>
                 </div>
                 <div class="row mb-4">
-                    <div class="col-md-8">
+                    <div class="col-md-4">
                         <div class="rc-card">
                             <div class="card-header-rc with-sub mb-3">
                                 <div class="card-icon">
@@ -936,138 +926,87 @@
                                 <span class="light-text">Newest registrations</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
-                                <div class="data-card">
-                                    <div class="table-card">
-                                        <div class="table-responsive">
-                                            <table class="table mb-0">
-                                                <thead>
-                                                    <tr>
-                                                        <th>SL</th>
-                                                        <th>Member</th>
-                                                        <th class="text-center">Type</th>
-                                                        <th>University / Institution</th>
-                                                        <th class="text-center">Joined</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>1</td>
-                                                        <td>
-                                                            <div class="d-flex gap-3">
-                                                                <div class="avatar">
-                                                                    <span style="color: #272727;">
-                                                                    AD
-                                                                    </span>
-                                                                </div>
-                                                                <div class="d-flex flex-column gap-1">
-                                                                    <span class="theme-bold">Dr. Amara Diallo</span>
-                                                                    <span class="light-text mt-0">
-                                                                    2502-1008-02
-                                                                    <span class="mx-1">•</span>
-                                                                    Senegal
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <div class="gen-badge role-student">Student</div>
-                                                        </td>
-                                                        <td>
-                                                            <div class="uni-cell">
-                                                                <span class="uni-name">GGa</span>
-                                                                <div class="d-flex align-items-center gap-2 uni-country">
-                                                                    <div class="avatar">
-                                                                        <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                                                    </div>
-                                                                    <div class="d-flex flex-column gap-1">
-                                                                        <span class="light-text">Austria </span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            02 Jul 2026
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>2</td>
-                                                        <td>
-                                                            <div class="d-flex gap-3">
-                                                                <div class="avatar">
-                                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
-                                                                </div>
-                                                                <div class="d-flex flex-column gap-1">
-                                                                    <span class="theme-bold">Prof. Tanaka Kenji</span>
-                                                                    <span class="light-text mt-0">
-                                                                    2502-1008-02
-                                                                    <span class="mx-1">•</span>
-                                                                    India
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <span class="gen-badge role-faculty">Academic Faculty</span>
-                                                        </td>
-                                                        <td>
-                                                            <div class="uni-cell">
-                                                                <span class="uni-name">Aston University</span>
-                                                                <div class="d-flex align-items-center gap-2 uni-country">
-                                                                    <div class="avatar">
-                                                                        <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                                                    </div>
-                                                                    <div class="d-flex flex-column gap-1">
-                                                                        <span class="light-text">Austria </span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            02 Jul 2026
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>3</td>
-                                                        <td>
-                                                            <div class="d-flex gap-3">
-                                                                <div class="avatar">
-                                                                    <span style="color: #272727;">
-                                                                    AD
-                                                                    </span>
-                                                                </div>
-                                                                <div class="d-flex flex-column gap-1">
-                                                                    <span class="theme-bold">Marcus Bergström</span>
-                                                                    <span class="light-text mt-0">
-                                                                    2502-1008-02
-                                                                    <span class="mx-1">•</span>
-                                                                    United Kingdom
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <span class="gen-badge role-postdoc">Postdoctoral Researcher</span>
-                                                        </td>
-                                                        <td>
-                                                            <div class="uni-cell">
-                                                                <span class="uni-name">Aston University</span>
-                                                                <div class="d-flex align-items-center gap-2 uni-country">
-                                                                    <div class="avatar">
-                                                                        <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                                                    </div>
-                                                                    <div class="d-flex flex-column gap-1">
-                                                                        <span class="light-text">Austria </span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            02 Jul 2026
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                <div class="list-rows member-list">
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            <div class="d-flex gap-2">
+                                                <div class="avatar">
+                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
+                                                </div>
+                                                <div class="d-flex flex-column">
+                                                    <span class="theme-bold">Dr. Amara Diallo</span>
+                                                    <div class="role-student">Student</div>
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="list-val">02 Jul 2026</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            <div class="d-flex gap-2">
+                                                <div class="avatar">
+                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
+                                                </div>
+                                                <div class="d-flex flex-column">
+                                                    <span class="theme-bold">Prof. Tanaka Kenji</span>
+                                                    <span class="role-faculty">Academic Faculty</span>
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="list-val">02 Jul 2026</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label">
+                                            <div class="d-flex gap-2">
+                                                <div class="avatar">
+                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Member">
+                                                </div>
+                                                <div class="d-flex flex-column">
+                                                    <span class="theme-bold">Marcus Bergström</span>
+                                                    <span class="role-postdoc">Postdoctoral Researcher</span>
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="list-val">02 Jul 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rc-card">
+                            <div class="card-header-rc with-sub mb-3">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-info"></i>
+                                </div>
+                                <span class="card-title-rc">User Type</span>
+                                <span class="light-text">Lorem, ipsum dolor</span>
+                            </div>
+                            <div class="rc-card-body p-0 scroll_bar">
+                                <div class="list-rows">
+                                    <div class="list-row">
+                                        <span class="list-label role-student">Student</span>
+                                        <span class="list-val">37</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-phd-applicant">PhD Applicant</span>
+                                        <span class="list-val">37</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-phd-student">PhD Student</span>
+                                        <span class="list-val">37</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-faculty">Academic Faculty</span>
+                                        <span class="list-val">12</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-postdoc">Postdoctoral Researcher</span>
+                                        <span class="list-val">26</span>
+                                    </div>
+                                    <div class="list-row">
+                                        <span class="list-label role-research">Research Professional</span>
+                                        <span class="list-val">54</span>
                                     </div>
                                 </div>
                             </div>
