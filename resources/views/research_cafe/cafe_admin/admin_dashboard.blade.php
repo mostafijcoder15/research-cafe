@@ -600,6 +600,7 @@
                                                                     <span class="item">
                                                                         <i class="{{ $format['icon'] }}"></i>
                                                                         {{ $format['label'] }}
+                                                                        &nbsp;
                                                                         @if($upcomingSession->session_format === 'in_person') 
                                                                             <i class="fi fi-rr-globe fi-sm"></i>
                                                                             {{ $upcomingSession->venue_city ? ' ' . $upcomingSession->venue_city  : '' }}
@@ -814,7 +815,7 @@
                                                     <div class="bold-line-sm">{{ $community->community_name }}</div>
                                                 </a>          
                                                 @php 
-                                                    $format = $communityType[$community->community_type] ?? null;
+                                                    $format = $communityTypes[$community->community_type] ?? null;
                                                 @endphp
                                                 @if($format)
                                                     <span class="gen-badge {{ $format['badgeClass'] }}">
@@ -1031,7 +1032,7 @@
                                             <div class="list-row">
                                                 <span class="list-label">
                                                     <div class="d-flex gap-2">
-                                                        @php
+                                                        {{-- @php
                                                             $hasPhoto = !empty($row->profile_photo);
                                                         @endphp
                                                          
@@ -1053,7 +1054,12 @@
                                                                     }}
                                                                 </span>
                                                             </div> 
-                                                        @endif
+                                                        @endif --}}
+                                                        <div class="avatar">
+                                                            <img src="{{ asset('assets/img/flags/4x3/' . strtolower(optional($row->presentLocation)->iso_3166_2 ?? '') . '.svg') }}"
+                                                            class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                        </div>
+                                                        
                                                         <div class="d-flex flex-column">
                                                             <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
                                                             <div class="{{ $classMap[$row->current_level] }}">
