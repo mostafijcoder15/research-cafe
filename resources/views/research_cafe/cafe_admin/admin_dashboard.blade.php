@@ -379,7 +379,7 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="amount-box mb-3">
-                                    <div class="amount-line">£48,240</div>
+                                    <div class="amount-line">0</div>
                                     <div class="sub-line text-success">
                                         <i class="fi fi-rr-arrow-small-up"></i>
                                         +£8,120 vs last month
@@ -388,15 +388,15 @@
                                 <div class="list-rows">
                                     <div class="list-row">
                                         <span class="list-label">Events</span>
-                                        <span class="list-val">£32,800</span>
+                                        <span class="list-val">0</span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">Workshops</span>
-                                        <span class="list-val">£9,440</span>
+                                        <span class="list-val">0</span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">Courses</span>
-                                        <span class="list-val">£6,000</span>
+                                        <span class="list-val">0</span>
                                     </div>
                                 </div>
                             </div>
@@ -413,7 +413,7 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="amount-box mb-3">
-                                    <div class="amount-line text-warning">£6,340</div>
+                                    <div class="amount-line text-warning">0</div>
                                     <div class="sub-line text-warning">
                                         <i class="fi fi-rr-clock"></i>
                                         Oldest: 4 days ago
@@ -422,15 +422,15 @@
                                 <div class="list-rows">
                                     <div class="list-row">
                                         <span class="list-label">Dr. Leila Hassan</span>
-                                        <span class="list-val">£3,480</span>
+                                        <span class="list-val">0</span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">Prof. Osei-Bonsu</span>
-                                        <span class="list-val">£2,200</span>
+                                        <span class="list-val">0</span>
                                     </div>
                                     <div class="list-row">
                                         <span class="list-label">Dr. Priya Nair</span>
-                                        <span class="list-val">£660</span>
+                                        <span class="list-val">0</span>
                                     </div>
                                 </div>
                                 <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
@@ -459,19 +459,23 @@
                                         @php
                                             $totalReg    = $event->event_reg_members_count ?? 0;
                                             $maxCapacity = (int) ($event->capacity ?? 0);
-                                            $percentage  = $maxCapacity > 0
-                                                ? min(100, ($totalReg / $maxCapacity) * 100)
-                                                : 0;
-                                            $filledPercent = round($percentage);
+                                            // $percentage  = $maxCapacity > 0
+                                            //     ? min(100, ($totalReg / $maxCapacity) * 100)
+                                            //     : 0;
+                                            // $filledPercent = round($percentage);
                                         @endphp
                                         <div class="list-row">
                                             <a href="{{ url($adminRouteMap[$event->create_type] . $event->id) }}">
                                                 <span class="list-label">
                                                     {{ $event->title }}
-                                                    <span class="d-block">{{ $totalReg }}/{{ $maxCapacity }}</span>
+                                                    <span class="d-block">
+                                                        @if($event->hostMember)
+                                                            {{ $event->hostMember->first_name }} {{ $event->hostMember->last_name }}
+                                                        @endif
+                                                    </span>
                                                 </span>
                                             </a>
-                                            <span class="list-val">{{ $filledPercent }}%</span>
+                                            <span class="list-val">{{ $totalReg }}/{{ $maxCapacity }}</span>
                                         </div>
                                     @empty
                                         <div class="list-row">
@@ -1114,9 +1118,28 @@
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
-                                    @foreach($levelMap as $level => $label)
+                                    @php
+                                        $levelMaps = [
+                                            1 => 'Student',
+                                            2 => 'PhD Applicant',
+                                            3 => 'PhD Student',
+                                            4 => 'Postdoctoral Researcher',
+                                            5 => 'Academic Faculty',
+                                            6 => 'Research Professional',
+                                        ];
+
+                                        $levelMapClasses = [
+                                            1 => 'role-student',
+                                            2 => 'role-phd-applicant',
+                                            3 => 'role-phd-student',
+                                            4 => 'role-postdoc',
+                                            5 => 'role-faculty',
+                                            6 => 'role-research',
+                                        ];
+                                    @endphp
+                                    @foreach($levelMaps as $level => $label)
                                         <div class="list-row">
-                                            <span class="list-label {{ $levelClasses[$level] ?? '' }}">{{ $label }}</span>
+                                            <span class="list-label {{ $levelMapClasses[$level] ?? '' }}">{{ $label }}</span>
                                             <span class="list-val">{{ $levelCounts[$level] ?? 0 }}</span>
                                         </div>
                                     @endforeach

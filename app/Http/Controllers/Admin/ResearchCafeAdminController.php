@@ -104,23 +104,7 @@ class ResearchCafeAdminController extends Controller
             ])->orderByDesc('created_at')
             ->get();
 
-        $levelMap = [
-            1 => 'Student',
-            2 => 'PhD Applicant',
-            3 => 'PhD Student',
-            4 => 'Postdoctoral Researcher',
-            5 => 'Academic Faculty',
-            6 => 'Research Professional',
-        ];
-
-        $levelClasses = [
-            1 => 'role-student',
-            2 => 'role-phd-applicant',
-            3 => 'role-phd-student',
-            4 => 'role-postdoc',
-            5 => 'role-faculty',
-            6 => 'role-research',
-        ];
+        
 
         $recentMembers = ResearchCafe::where('status', 1)
             ->where('member_type', 0)  
@@ -144,18 +128,18 @@ class ResearchCafeAdminController extends Controller
             ->limit(10)
             ->get();
 
-            $memberQuery = ResearchCafe::where('status', 1)->where('member_type', 0);
+        $memberQuery = ResearchCafe::where('status', 1)->where('member_type', 0);
 
-            $memberStats = [
-                'total' => (clone $memberQuery)->count(),
-                'thisMonth'=> (clone $memberQuery)->whereBetween('created_at', [
-                                now()->startOfMonth(), now()->endOfMonth(),
-                            ])->count(),
-                'thisWeek' => (clone $memberQuery)->whereBetween('created_at', [
-                                now()->startOfWeek(), now()->endOfWeek(),
-                            ])->count(),
-                'today' => (clone $memberQuery)->whereDate('created_at', today())->count(),
-            ]; 
+        $memberStats = [
+            'total' => (clone $memberQuery)->count(),
+            'thisMonth'=> (clone $memberQuery)->whereBetween('created_at', [
+                            now()->startOfMonth(), now()->endOfMonth(),
+                        ])->count(),
+            'thisWeek' => (clone $memberQuery)->whereBetween('created_at', [
+                            now()->startOfWeek(), now()->endOfWeek(),
+                        ])->count(),
+            'today' => (clone $memberQuery)->whereDate('created_at', today())->count(),
+        ]; 
          
 
          return view('research_cafe.cafe_admin.admin_dashboard', compact(
@@ -173,9 +157,7 @@ class ResearchCafeAdminController extends Controller
             'totalConsultantsThisMonth',
             'approvalWaitingSessions',
             'communities',
-            'recentMembers',
-            'levelClasses',
-            'levelCounts',
+            'recentMembers', 
             'topCountries',
             'memberStats',
             'upcomingEvents',
