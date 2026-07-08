@@ -75,7 +75,7 @@ class ResearchCafeAdminController extends Controller
             ->where('create_type', '!=','community_event')
             ->whereBetween('start_date', [
                 now()->startOfDay(),
-                now()->addDays(7)->endOfDay(),
+                now()->addDays(14)->endOfDay(),
             ])
             ->orderBy('start_date', 'asc') 
             ->get();

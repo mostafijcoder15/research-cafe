@@ -297,7 +297,7 @@
                                         <div class="stat-label">Consultants</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">6</div>
+                                        <div class="stat-value">-</div>
                                         <div class="stat-label">Peers</div>
                                     </div>
                                     <div class="stat-card">
@@ -523,7 +523,7 @@
                                 </div>
                                 
                                 @if($upcomingEvents->count() > 5)
-                                    <button type="button" class="btn-rc-light mt-3 view-btn-block">View All</button>
+                                    <a href="{{ url('admin/moderator')}}" class="btn-rc-light mt-3 d-block text-center">View All</a>
                                 @endif
                             </div>
                         </div>
@@ -537,7 +537,7 @@
                                     <i class="fi fi-rr-info"></i>
                                 </div>
                                 <span class="card-title-rc">Upcoming Events / Wokshops / Courses</span>
-                                <span class="light-text">Next 7 days</span>
+                                <span class="light-text">Next 14 days</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
