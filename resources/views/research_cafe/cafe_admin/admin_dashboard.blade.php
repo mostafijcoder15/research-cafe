@@ -380,10 +380,10 @@
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="amount-box mb-3">
                                     <div class="amount-line">0</div>
-                                    <div class="sub-line text-success">
+                                    {{-- <div class="sub-line text-success">
                                         <i class="fi fi-rr-arrow-small-up"></i>
                                         +£8,120 vs last month
-                                    </div>
+                                    </div> --}}
                                 </div>
                                 <div class="list-rows">
                                     <div class="list-row">
@@ -728,8 +728,8 @@
                                 <div class="card-icon">
                                     <i class="fi fi-rr-info"></i>
                                 </div>
-                                <span class="card-title-rc">Course / Workshop - Approval Awaiting</span>
-                                <span class="light-text">Lorem, ipsum dolor</span>
+                                <span class="card-title-rc">Course / Workshop - </span>
+                                <span class="light-text">Approval Awaiting</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 @php
@@ -971,7 +971,7 @@
                                     <i class="fi fi-rr-info"></i>
                                 </div>
                                 <span class="card-title-rc">Platform Status</span>
-                                <span class="light-text">Lorem, ipsum dolor</span>
+                                <span class="light-text">Based on all members</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
@@ -1004,7 +1004,7 @@
                                     <i class="fi fi-rr-info"></i>
                                 </div>
                                 <span class="card-title-rc">Recent Members</span>
-                                <span class="light-text">Newest registrations</span>
+                                <span class="light-text">Recent 10 members</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows member-list">

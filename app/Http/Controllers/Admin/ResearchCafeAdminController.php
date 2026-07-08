@@ -38,7 +38,7 @@ class ResearchCafeAdminController extends Controller
         $adminUser = Auth::guard('admin')->user(); 
 
         // $totalMembers = SeatReservationMembership::count();
-        $totalMembers = ResearchCafe::where('status', 1)->where('member_type', 0)->count();
+        $totalMembers = ResearchCafe::where('status', 1)->count();
 
         // Host Memberes
         $totalConsultants = ResearchCafe::where('status', 1)->where('member_type', 1)->count(); 
@@ -107,19 +107,24 @@ class ResearchCafeAdminController extends Controller
         
 
         $recentMembers = ResearchCafe::where('status', 1)
-            ->where('member_type', 0)  
+            //->where('member_type', 0)  
             ->latest('created_at')      
-            ->limit(5)
+            ->limit(10)
             ->get(); 
         
         $levelCounts = ResearchCafe::where('status', 1)
-            ->where('member_type', 0)
+            //->where('member_type', 0)
+            ->whereNotNull('current_level')
             ->groupBy('current_level')
             ->selectRaw('current_level, COUNT(*) as total')
-            ->pluck('total', 'current_level');
+            ->pluck('total', 'current_level')
+            ->mapWithKeys(fn ($total, $level) => [(int) $level => (int) $total])
+            ->toArray();
+
+         
 
         $topCountries = ResearchCafe::where('status', 1)
-            ->where('member_type', 0)
+            //->where('member_type', 0)
             ->whereNotNull('present_location')
             ->with('presentLocation:id,name,iso_3166_2') // adjust relation name
             ->groupBy('present_location')
@@ -128,7 +133,7 @@ class ResearchCafeAdminController extends Controller
             ->limit(10)
             ->get();
 
-        $memberQuery = ResearchCafe::where('status', 1)->where('member_type', 0);
+        $memberQuery = ResearchCafe::where('status', 1);
 
         $memberStats = [
             'total' => (clone $memberQuery)->count(),
@@ -139,6 +144,13 @@ class ResearchCafeAdminController extends Controller
                             now()->startOfWeek(), now()->endOfWeek(),
                         ])->count(),
             'today' => (clone $memberQuery)->whereDate('created_at', today())->count(),
+        ];
+
+        $consultantQuery = ResearchCafe::where('status', 1)->where('member_type', 1);
+
+        $consultantStats = [
+            'total'      => (clone $consultantQuery)->count(),
+            'last30Days' => (clone $consultantQuery)->where('created_at', '>=', now()->subDays(30))->count(),
         ]; 
          
 
@@ -161,6 +173,8 @@ class ResearchCafeAdminController extends Controller
             'topCountries',
             'memberStats',
             'upcomingEvents',
+            'levelCounts',
+            'consultantStats',
         ));
     }
 
