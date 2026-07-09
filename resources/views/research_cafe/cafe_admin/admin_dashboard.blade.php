@@ -116,6 +116,22 @@
         font-weight: 700 !important;
         color: var(--navy) !important;
     }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .light-text{
+        font-weight: 400;
+    }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .gen-badge.workshop{
+        background: var(--success-soft);
+        color: var(--success);
+    }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .gen-badge.course{
+        background: var(--accent-soft);
+        color: var(--accent-c);
+    }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-val{
+        font-size: 12.5px;
+        color: #8886aa;
+        font-weight: 400;
+    }
     .rc-card .rc-card-body .list-rows .list-row .event-item {
         display: flex;
         gap: 10px;
@@ -473,11 +489,18 @@
                                             <a href="{{ url($adminRouteMap[$event->create_type] . $event->id) }}">
                                                 <span class="list-label">
                                                     {{ $event->title }}
-                                                    <span class="d-block">
-                                                        @if($event->hostMember)
-                                                            {{ $event->hostMember->first_name }} {{ $event->hostMember->last_name }}
+                                                    <div class="mt-1">
+                                                        @if($event->create_type=="workshop")
+                                                        <span class="gen-badge workshop me-1">Workshop</span>
+                                                        @elseif($event->create_type=="course")
+                                                        <span class="gen-badge course me-1">Course</span>
                                                         @endif
-                                                    </span>
+                                                        <span class="light-text mt-0">
+                                                            @if($event->hostMember)
+                                                                {{ $event->hostMember->first_name }} {{ $event->hostMember->last_name }}
+                                                            @endif
+                                                        </span>
+                                                    </div>
                                                 </span>
                                             </a>
                                             <span class="list-val">{{ $totalReg }}/{{ $maxCapacity }}</span>
@@ -633,7 +656,7 @@
                                                                             {{ $formattedAmount }}
                                                                           </span>
                                                                         @else
-                                                                            <span class="gen-badge orange">Free</span>
+                                                                            <span class="bold_text text-success">Free</span>
                                                                         @endif
                                                                     </span>
                                                                 </div>
