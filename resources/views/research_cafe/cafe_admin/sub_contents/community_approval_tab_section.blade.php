@@ -21,7 +21,18 @@
                 <div class="bold-line-sm">Dr. Rachel Moore</div>
                 <div class="light-text mt-0">Senior Research Fellow · University of Birmingham</div>
             </div>
-            <span class="gen-badge dark-blue">Advisor</span>
+            <!-- <span class="gen-badge dark-blue">Advisor</span> -->
+            <div class="dropdown badge-drop">
+                <div class="gen-badge dropdown-toggle red" data-bs-toggle="dropdown" aria-expanded="false">
+                    Declined <i class="fi fi-rr-angle-small-down"></i>
+                </div>
+                <ul class="dropdown-menu att-drop-menu">
+                    <li><a class="dropdown-item">Pending</a></li>
+                    <li><a class="dropdown-item">Attended</a></li>
+                    <li><a class="dropdown-item">Withdrawn</a></li>
+                    <li><a class="dropdown-item">No Show</a></li>
+                </ul>
+            </div>
         </div>
         <div class="flex-item">
             <div class="left">
