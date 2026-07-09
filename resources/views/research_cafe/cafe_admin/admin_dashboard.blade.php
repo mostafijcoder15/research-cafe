@@ -1074,7 +1074,9 @@
                                                         </div>
                                                         
                                                         <div class="d-flex flex-column">
+                                                            <a href="{{ url('/admin/member-profile/' .$row->id)}}">
                                                             <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                                            </a>
                                                             <div class="{{ $classMap[$row->current_level] ?? '' }}">
                                                                 {{ $levelMap[$row->current_level] ?? '' }}
                                                             </div>
