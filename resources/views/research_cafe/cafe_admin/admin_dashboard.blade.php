@@ -858,14 +858,16 @@
                                                     </span>
                                                 </span>
                                                 <div class="icon-text">
-                                                    <span class="item">
-                                                        <i class="fi fi-rr-calendar"></i>
-                                                        {{ $community->events_count  }} events
-                                                    </span>
-                                                    <span class="item">
+                                                    @if($community->events_count > 0)
+                                                        <span class="item">
+                                                            <i class="fi fi-rr-calendar"></i>
+                                                            {{ $community->events_count  }} events
+                                                        </span>
+                                                    @endif
+                                                    <!-- <span class="item">
                                                         <i class="fi fi-rr-blog-text"></i>
                                                         0 posts
-                                                    </span>
+                                                    </span> -->
                                                 </div>
                                             </div>
                                         </div>
