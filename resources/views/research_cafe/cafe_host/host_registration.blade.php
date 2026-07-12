@@ -409,7 +409,7 @@
                                                     <label class="rc-check-item w-100 consultant">
                                                         <input type="checkbox" name="like_to_host_course" value="" disabled> <div class="content">
                                                             <div>Freelance Consultant</div>
-                                                            <span class="light-text">Provide consultation services to members, supporting their research projects and offering guidance throughout their PhD journey.</span>
+                                                            <span class="light-text">Provide consultation services to members, support their research projects and offer guidance throughout their PhD journey.</span>
                                                         </div>
                                                         <span class="gen-badge green">Coming soon</span>
                                                     </label>

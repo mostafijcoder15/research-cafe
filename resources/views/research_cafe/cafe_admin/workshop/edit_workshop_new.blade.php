@@ -2602,6 +2602,7 @@ textarea {
 
         // 👉 Clear previous validation
         endInput.setCustomValidity('');
+        endInputIp.setCustomValidity('');
 
         const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
         const fmtTime = t => {

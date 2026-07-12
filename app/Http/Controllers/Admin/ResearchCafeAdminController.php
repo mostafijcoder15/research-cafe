@@ -38,7 +38,7 @@ class ResearchCafeAdminController extends Controller
         $adminUser = Auth::guard('admin')->user(); 
 
         // $totalMembers = SeatReservationMembership::count();
-        $totalMembers = ResearchCafe::where('status', 1)->where('member_type', 0)->count();
+        $totalMembers = ResearchCafe::where('status', 1)->count();
 
         // Host Memberes
         $totalConsultants = ResearchCafe::where('status', 1)->where('member_type', 1)->count(); 
@@ -65,17 +65,17 @@ class ResearchCafeAdminController extends Controller
         $totalCommunities = Community::count();
         $totalCommunityCountries = Community::where('community_type','country')->where('status','published')->count();
         $totalEventsThisMonth = Event::where('create_type', '!=','community_event')
-        ->whereBetween('start_date', [
-            now()->startOfMonth(),
-            now()->endOfMonth(),
-        ])->count();
+            ->whereBetween('start_date', [
+                now()->startOfMonth(),
+                now()->endOfMonth(),
+            ])->count();
 
 
         $upcomingSessions = Event::withCount('event_reg_members')
             ->where('create_type', '!=','community_event')
             ->whereBetween('start_date', [
                 now()->startOfDay(),
-                now()->copy()->addDays(7)->endOfDay(),
+                now()->addDays(14)->endOfDay(),
             ])
             ->orderBy('start_date', 'asc') 
             ->get();
@@ -85,25 +85,97 @@ class ResearchCafeAdminController extends Controller
             ->orderBy('start_date', 'asc') 
             ->get();
 
+        $upcomingEvents = Event::withCount('event_reg_members')
+            ->where('create_type', '!=', 'community_event')
+            ->where('action_type', 'publish')
+            ->whereBetween('start_date', [
+                now()->startOfDay(),
+                now()->addDays(30)->endOfDay(),
+            ])
+            ->orderBy('start_date', 'asc')
+            ->get();
 
-        $data = [
-            'adminUser' => $adminUser, 
-            'totalMembers' => $totalMembers,
-            'totalMembersThisMonth' => $totalMembersThisMonth,
-            'totalEvents' => $totalEvents,
-            'totalCourses' => $totalCourses,
-            'totalWorkshops' => $totalWorkshops,
-            'totalCommunities' => $totalCommunities,
-            'totalCommunityCountries' => $totalCommunityCountries,
-            'totalEventsThisMonth' => $totalEventsThisMonth,
-            'upcomingSessions' => $upcomingSessions,
-            'totalConsultants' => $totalConsultants,
-            'totalConsultantsThisMonth'=>$totalConsultantsThisMonth,
-            'approvalWaitingSessions' => $approvalWaitingSessions
+        $communities = Community::withCount('events')
+            ->with([
+                'advisor:id,first_name,last_name',
+                'secretary:id,first_name,last_name',
+                'ambassador:id,first_name,last_name',
+                'country:id,name,iso_3166_2',
+            ])->orderByDesc('created_at')
+            ->get();
 
+        
+
+        $recentMembers = ResearchCafe::where('status', 1)
+            //->where('member_type', 0)  
+            ->latest('created_at')      
+            ->limit(10)
+            ->get(); 
+        
+        $levelCounts = ResearchCafe::where('status', 1)
+            //->where('member_type', 0)
+            ->whereNotNull('current_level')
+            ->groupBy('current_level')
+            ->selectRaw('current_level, COUNT(*) as total')
+            ->pluck('total', 'current_level')
+            ->mapWithKeys(fn ($total, $level) => [(int) $level => (int) $total])
+            ->toArray();
+
+         
+
+        $topCountries = ResearchCafe::where('status', 1)
+            //->where('member_type', 0)
+            ->whereNotNull('present_location')
+            ->with('presentLocation:id,name,iso_3166_2') // adjust relation name
+            ->groupBy('present_location')
+            ->selectRaw('present_location, COUNT(*) as total')
+            ->orderByDesc('total')
+            ->limit(10)
+            ->get();
+
+        $memberQuery = ResearchCafe::where('status', 1);
+
+        $memberStats = [
+            'total' => (clone $memberQuery)->count(),
+            'thisMonth'=> (clone $memberQuery)->whereBetween('created_at', [
+                            now()->startOfMonth(), now()->endOfMonth(),
+                        ])->count(),
+            'thisWeek' => (clone $memberQuery)->whereBetween('created_at', [
+                            now()->startOfWeek(), now()->endOfWeek(),
+                        ])->count(),
+            'today' => (clone $memberQuery)->whereDate('created_at', today())->count(),
         ];
 
-        return view('research_cafe.cafe_admin.admin_dashboard', $data);
+        $consultantQuery = ResearchCafe::where('status', 1)->where('member_type', 1);
+
+        $consultantStats = [
+            'total'      => (clone $consultantQuery)->count(),
+            'last30Days' => (clone $consultantQuery)->where('created_at', '>=', now()->subDays(30))->count(),
+        ]; 
+         
+
+         return view('research_cafe.cafe_admin.admin_dashboard', compact(
+            'adminUser',
+            'totalMembers',
+            'totalMembersThisMonth',
+            'totalEvents',
+            'totalCourses',
+            'totalWorkshops',
+            'totalCommunities',
+            'totalCommunityCountries',
+            'totalEventsThisMonth',
+            'upcomingSessions',
+            'totalConsultants',
+            'totalConsultantsThisMonth',
+            'approvalWaitingSessions',
+            'communities',
+            'recentMembers', 
+            'topCountries',
+            'memberStats',
+            'upcomingEvents',
+            'levelCounts',
+            'consultantStats',
+        ));
     }
 
     public function researchCafeDashboardAdminNew(){

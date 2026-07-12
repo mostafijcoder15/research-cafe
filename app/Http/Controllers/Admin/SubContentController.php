@@ -627,6 +627,36 @@ class SubContentController extends Controller
                 'adminUser'=> $adminUser,
                 'registeredHostMember'=> $registeredHostMember
             ];
+        }elseif($name=="community_feed_tab_section"){
+            $community = Community::findOrFail($req->community_id);
+            $data = [
+                'community' => $community,
+            ];
+        }elseif($name=="community_event_tab_section"){
+            $community = Community::findOrFail($req->community_id);
+            $data = [
+                'community' => $community,
+            ];
+        }elseif($name=="community_member_tab_section"){
+            $community = Community::findOrFail($req->community_id);
+            $data = [
+                'community' => $community,
+            ];
+        }elseif($name=="community_admin_tab_section"){
+            $community = Community::findOrFail($req->community_id);
+            $data = [
+                'community' => $community,
+            ];
+        }elseif($name=="community_about_tab_section"){
+            $community = Community::findOrFail($req->community_id);
+            $data = [
+                'community' => $community,
+            ];
+        }elseif($name=="community_approval_tab_section"){
+            $community = Community::findOrFail($req->community_id);
+            $data = [
+                'community' => $community,
+            ];
         }
 
 		else $name='default';
