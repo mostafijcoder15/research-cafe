@@ -5,10 +5,10 @@
     /* ─── FEATURED SECTION ─── */
 .featured-section {
 	position: relative;
-	/* overflow: hidden; */
+	overflow: hidden;
 	border-radius: var(--radius);
 	background: #433e6b;
-    overflow: inherit;
+    /* overflow: inherit; */
 }
 .featured-section .event-banner{
     position: absolute;
@@ -536,6 +536,13 @@ font-size: .9rem;
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info {
     line-height: 1.25;
 }
+
+.speaker-box .item.drop-pop:first-child .drop-popup{
+    left: 145%;
+}
+.speaker-box .item.drop-pop:first-child .drop-popup::after {
+    left: 33%;
+}
 </style>
 @endpush
 @section('content')
@@ -566,6 +573,48 @@ font-size: .9rem;
                                 @if($hasSpeakersContent)
                                     <div class="speaker-text">Speakers</div>
                                     <div class="speaker-box">
+                                        @foreach($latestEvent->speakers as $speaker)
+                                        <div class="item drop-pop">
+                                            @if($speaker->photo)
+                                                <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker">
+                                            @else
+                                                <div class="name-text">
+                                                    {{
+                                                        collect(explode(' ', $speaker->name))
+                                                            ->map(fn($word) => strtoupper(substr($word, 0, 1)))
+                                                            ->take(2)
+                                                            ->implode('')
+                                                    }}
+                                                </div>
+                                            @endif
+                                            <div class="drop-popup">
+                                                <div class="bold-line-sm">{{ $speaker->name }}</div>
+                                                <div class="light-text">{{ $speaker->designation }}</div>
+                                                <div class="light-text">{{ $speaker->university }}</div>
+                                            </div>
+                                        </div>
+                                        @endforeach
+                                        @foreach($latestEvent->speakers as $speaker)
+                                        <div class="item drop-pop">
+                                            @if($speaker->photo)
+                                                <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker">
+                                            @else
+                                                <div class="name-text">
+                                                    {{
+                                                        collect(explode(' ', $speaker->name))
+                                                            ->map(fn($word) => strtoupper(substr($word, 0, 1)))
+                                                            ->take(2)
+                                                            ->implode('')
+                                                    }}
+                                                </div>
+                                            @endif
+                                            <div class="drop-popup">
+                                                <div class="bold-line-sm">{{ $speaker->name }}</div>
+                                                <div class="light-text">{{ $speaker->designation }}</div>
+                                                <div class="light-text">{{ $speaker->university }}</div>
+                                            </div>
+                                        </div>
+                                        @endforeach
                                         @foreach($latestEvent->speakers as $speaker)
                                         <div class="item drop-pop">
                                             @if($speaker->photo)
