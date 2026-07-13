@@ -19,7 +19,7 @@ class ResearchCafe extends Authenticatable
         'current_level',
         'first_name',
         'last_name',
-        'phone', 
+        'phone',
         'study_field',
         'email',
         'membership_number',
@@ -53,8 +53,9 @@ class ResearchCafe extends Authenticatable
         'last_logged_at',
         'last_session_id',
         'profile_photo',
-        'designation',  
-        'member_type', // 1 for host ; 0 for normal 
+        'designation',
+        'member_type', // 1 for host ; 0 for normal
+        'community_status'
     ];
 
     public $timestamps = true;
@@ -62,6 +63,16 @@ class ResearchCafe extends Authenticatable
     protected $hidden = [
         'password', 'remember_token',
     ];
+
+    public function getFullNameAttribute()
+    {
+        return trim("{$this->first_name} {$this->last_name}");
+    }
+
+    public function getInitialsAttribute()
+    {
+        return strtoupper(substr($this->first_name, 0, 1) . substr($this->last_name, 0, 1));
+    }
 
     public function country(){
         return $this->belongsTo('App\Country', 'nationality');

@@ -537,10 +537,10 @@ class SubContentController extends Controller
                 'page_sl'      => $page_sl,
                 'adminUser'    => $adminUser,
             ];
-            
+
         }elseif($name=="manage_community_event_list"){
 
-            $adminUser = Auth::guard('admin')->user(); 
+            $adminUser = Auth::guard('admin')->user();
 
             $community_events = Event::where('community_id', $req->community_id)
                 ->where('status', 1)
@@ -639,8 +639,11 @@ class SubContentController extends Controller
             ];
         }elseif($name=="community_member_tab_section"){
             $community = Community::findOrFail($req->community_id);
+            $members = ResearchCafe::where('community_status', 'approve')->get();
+
             $data = [
-                'community' => $community,
+                'community'=> $community,
+                'members'  => $members,
             ];
         }elseif($name=="community_admin_tab_section"){
             $community = Community::findOrFail($req->community_id);
@@ -653,9 +656,26 @@ class SubContentController extends Controller
                 'community' => $community,
             ];
         }elseif($name=="community_approval_tab_section"){
+
             $community = Community::findOrFail($req->community_id);
+
+            $leaderIds = collect([
+                $community->advisor_id,
+                $community->ambassador_id,
+                $community->secretary_id,
+            ])
+            ->filter()
+            ->unique()
+            ->values()
+            ->toArray();
+
+            $waitingMembers = ResearchCafe::whereNotIn('id', $leaderIds)
+                ->where('community_status', 'pending')
+                ->get();
+
             $data = [
-                'community' => $community,
+                'community'      => $community,
+                'waitingMembers' => $waitingMembers,
             ];
         }
 
