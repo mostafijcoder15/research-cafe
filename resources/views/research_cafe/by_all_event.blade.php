@@ -927,88 +927,6 @@ font-size: .9rem;
                                 </div>
                             </div>
                         </div>
-                        <!-- Footer bar -->
-                        <div class="feat-footer">
-                            <div class="row align-items-center g-2">
-                                <div class="col-auto">
-                                    <div class="flex-box big">
-                                        {{-- <div class="flex-icon"> --}}
-                                            {{-- <i class="fi fi-rr-home"></i> --}}
-                                            <img src="{{ asset('/web/images/ra-square-logo-blue.png') }}" height="32" alt="">
-                                        {{-- </div> --}}
-                                        <div class="flex-info">
-                                            <div class="flex-label">Event By</div>
-                                            <div class="bold-line-sm">
-                                                {{ $latestEvent->event_by ?: 'Research Café' }}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                @if(!$hasEventBooked)
-                                    @php
-                                        $totalReg = $latestEvent->event_reg_members_count ?? 0;
-                                        $maxCapacity = (int) ($latestEvent->capacity ?? 0);
-                                        $remaining = max($maxCapacity - $totalReg, 0); // never negative
-                                        $isFull = $remaining === 0;
-
-                                        // percentage booked
-                                        $percentBooked = $maxCapacity > 0 ? ($totalReg / $maxCapacity) * 100 : 0;
-
-                                        // show warning when 80%+ booked (20% left)
-                                        $showLimited = $percentBooked >= 80;
-
-                                        // Registration deadline check
-                                        $registrationClosed = false;
-
-                                        if (!empty($latestEvent->registration_deadline)) {
-                                            $deadline = \Carbon\Carbon::parse($latestEvent->registration_deadline);
-
-                                            // Deadline date passed
-                                            $registrationClosed = now()->gt($deadline);
-                                        }
-
-                                        // Disable registration if full OR deadline passed
-                                        // $isClosed = $isFull || $registrationClosed;
-                                        $isClosed = $registrationClosed;
-
-
-                                    @endphp
-
-                                    <div class="col d-flex justify-content-end align-items-center gap-3">
-                                        <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
-                                            <i class="fi fi-rr-user"></i>
-                                            @if($isFull)
-                                                Full · Participant limit to {{ $maxCapacity }}
-                                            @else
-                                            @if($showLimited)
-                                                Only {{ $remaining }} seats left ·
-                                            @endif
-                                                Participant limit to {{ $maxCapacity }}
-                                            @endif
-                                        </span>
-                                        <span class="gen-badge">Live Q&amp;A</span>
-
-                                        {{-- <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
-                                            <button class="btn-rc btn-rc-primary {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
-                                                {{ $isFull ? 'Reserve Closed' : 'Reserve a Seat' }}
-                                            </button>
-                                        </a> --}}
-
-                                        <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
-                                            <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
-                                                {{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
-                                            </button>
-                                        </a>
-                                    </div>
-                                @else
-                                    <div class="col d-flex justify-content-end align-items-center gap-3">
-                                        <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
-                                            <span class="gen-badge gray"> You have already reserved </span>
-                                        </a>
-                                    </div>
-                                @endif
-                            </div>
-                        </div>
                         <div class="featured-bottomline"></div>
                     </div>
                 @endif
@@ -1058,14 +976,6 @@ font-size: .9rem;
                 </div>
                 <!-- Upcoming Events -->
                 <div class="upcoming-section event mb-4">
-                    <div class="row">
-                        <div class="col-md-10 pe-0">
-                            <div class="sec-label">Upcoming Events</div>
-                        </div>
-                        <div class="col-md-2">
-
-                        </div>
-                    </div>
                     <div class="row g-3">
                         <!-- Card 1 -->
                         @if($events->count() > 0)

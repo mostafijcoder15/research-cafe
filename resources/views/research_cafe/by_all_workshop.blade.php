@@ -489,18 +489,14 @@ font-size: .9rem;
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-icon img {
     border-radius: 8px;
 }
-
 .flex-box {
     display: flex;
-
     gap: 11px;
     transition: background 0.15s;
 }
-
 .flex-box:last-child {
     border-bottom: none;
 }
-
 .flex-box .flex-icon {
     width: 30px;
     height: 30px;
@@ -511,17 +507,14 @@ font-size: .9rem;
     text-align: center;
     margin-top: 1px;
 }
-
 .flex-box .flex-info .flex-label {
     font-size: 12px;
     font-weight: 500;
     color: var(--text-muted);
 }
-
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info .bold-line-sm {
     font-size: 12px !important;
 }
-
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info {
     line-height: 1.25;
 }
@@ -855,14 +848,6 @@ font-size: .9rem;
                 </div>
                 <!-- Upcoming Workshop -->
                 <div class="upcoming-section workshop mb-4">
-                    <div class="row">
-                        <div class="col-md-10 pe-0">
-                            <div class="sec-label">Research Skill Development — Workshops</div>
-                        </div>
-                        <div class="col-md-2">
-
-                        </div>
-                    </div>
                     <div class="row g-3 mb-4">
                         <!-- Card 1 -->
                         @if($events->count() > 0)

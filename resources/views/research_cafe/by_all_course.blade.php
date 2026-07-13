@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') All Workshop @endpush
+@push('title') All Course @endpush
 @push('css')
 <style>
 .featured-work-course {
@@ -467,40 +467,36 @@ font-size: .9rem;
 .upcoming-section .card .card-body .card-footer .speakers .speaker img {
 	border-radius: 50%;
 }
-/* ─── Workshop ─── */
-.upcoming-section.workshop .card .card-thumb .thumb-badges .date-badge {
-	background: rgba(2, 44, 34, 0.70);
+/* ─── Course ─── */
+.upcoming-section.course .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(80, 20, 5, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.16);
 }
-.upcoming-section.workshop .card .card-thumb .thumb-badges .price {
-	background: var(--success);
+.upcoming-section.course .card .card-thumb .thumb-badges .price {
+	background: var(--accent-c);
 }
-.upcoming-section.workshop .card .card-thumb .thumb-format {
-	background: var(--success);
+.upcoming-section.course .card .card-thumb .thumb-format {
+	background: var(--accent-c);
 }
-.upcoming-section.workshop .card .card-body .gen-badge.workshop {
-    background: var(--success-soft);
-    color: var(--success);
+.upcoming-section.course .card .card-body .gen-badge.course {
+    background: var(--accent-soft);
+    color: var(--accent-c);
     width: fit-content;
 }
-.upcoming-section.workshop .card .card-body .icon-text .fi {
-	color: var(--success);
+.upcoming-section.course .card .card-body .icon-text .fi {
+	color: var(--accent-c);
 }
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-icon img {
     border-radius: 8px;
 }
-
 .flex-box {
     display: flex;
-
     gap: 11px;
     transition: background 0.15s;
 }
-
 .flex-box:last-child {
     border-bottom: none;
 }
-
 .flex-box .flex-icon {
     width: 30px;
     height: 30px;
@@ -511,17 +507,14 @@ font-size: .9rem;
     text-align: center;
     margin-top: 1px;
 }
-
 .flex-box .flex-info .flex-label {
     font-size: 12px;
     font-weight: 500;
     color: var(--text-muted);
 }
-
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info .bold-line-sm {
     font-size: 12px !important;
 }
-
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info {
     line-height: 1.25;
 }
@@ -535,78 +528,79 @@ font-size: .9rem;
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">All Workshop</li>
+                        <li class="breadcrumb-item active" aria-current="page">All Course</li>
                     </ul>
                 </nav>
             </div>
             <div class="col-md-12">
-                <!-- Workshop Strip -->
-                @if($latestWorkshop)
-                    <div class="featured-work-course mb-4 workshop">
+                <!-- Course Strip -->
+                @if($latestCourse)
+                    <div class="featured-work-course mb-4 course">
                         <div class="featured-banner">
                             <div class="inner">
                                 <div class="bold-line">
-                                    <a href="{{ url('/event/details/'.$latestWorkshop->id) }}" class="title hov_clr">{{ $latestWorkshop->title }}</a>
+                                    <a href="{{ url('/event/details/'. $latestCourse->id) }}" class="title hov_clr">{{ $latestCourse->title }}</a>
                                 </div>
-                                <p class="mb-4">{{ $latestWorkshop->summary }}</p>
+                                <p class="mb-4">{{ $latestCourse->summary }}</p>
                             </div>
                         </div>
                         @php
                             $tz = 'UTC';
                             $now = \Carbon\Carbon::now($tz);
-                            $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
-                            $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
+                            $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date, $tz);
+                            $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz);
+
+                            // $diffInDays = $startDateTime->diffInDays($endDateTime);
 
                             // $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
                             $duration = $startDateTime->diff($endDateTime);
 
-                            //$hours = floor($totalMinutes / 60);
+                            // $hours = floor($totalMinutes / 60);
                             //$minutes = $totalMinutes % 60;
 
+                            // round weeks
+                            // $weeks = max(1, round($diffInDays / 7));
+
+                            // $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
 
                             $formats = [
                                 'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
                                 'in_person' => ['icon' => 'fi fi-rr-user', 'label' => 'In Person'],
                             ];
 
-                            $format = $formats[$latestWorkshop->session_format] ?? null;
+                            $format = $formats[$latestCourse->session_format] ?? null;
+                            $aud_country_course = optional($latestCourse->audienceCountry)->name;
 
-                            $city = $latestWorkshop->venue_city;
-                            $country = optional($latestWorkshop->venueCountry)->name;
+                            $isFree = $latestCourse->admission_type === 'free';
 
-                            $aud_country = optional($latestWorkshop->audienceCountry)->name;
-
-                            $isFree = $latestWorkshop->admission_type === 'free';
-
-                            $amount = $latestWorkshop->admission_amount;
+                            $amount = $latestCourse->admission_amount;
                             $formattedAmount = fmod($amount, 1) == 0
                                 ? number_format($amount, 0)
                                 : number_format($amount, 2);
-
 
                         @endphp
                         <div class="featured-header">
                             <div class="row align-items-center g-2">
                                 <div class="col">
                                     <span class="icon-text me-3">
-                                        @if($latestWorkshop->audience_country == 1000)
+                                        @if($latestCourse->audience_country == 1000)
                                             <div class="item">
                                                 <i class="fi fi-rr-marker"></i>
                                                 Open To All
                                             </div>
-                                        @elseif($aud_country)
+                                        @elseif($aud_country_course)
                                             <div class="item">
                                                 <i class="fi fi-rr-marker"></i>
-                                                {{ $aud_country }}
+                                                {{ $aud_country_course }}
                                             </div>
                                         @endif
                                     </span>
                                 </div>
                                 <div class="col-auto">
-                                    {{-- <span class="gen-badge feat-badge">Featured Workshop</span> --}}
+                                    {{-- <span class="gen-badge feat-badge">Featured Course</span> --}}
                                     <span class="gen-badge price-badge ms-2">
-                                        <span>@if(!$isFree && !empty($amount)) {{ $latestWorkshop->admission_currency }} {{ $formattedAmount  }}@else Free @endif</span>
-                                        <span>Workshop</span>
+                                        <span>@if(!$isFree && !empty($amount)) {{ $latestCourse->admission_currency }} {{ $formattedAmount }} @else Free @endif</span>
+                                        <span>Course</span>
                                     </span>
                                 </div>
                             </div>
@@ -622,7 +616,7 @@ font-size: .9rem;
                                             <div class="flex-info">
                                                 <div class="flex-label">Date </div>
                                                 <span class="bold-line-sm">
-                                                    {{ $startDateTime->format('d M Y') }}
+                                                    {{ $startDateTime->format('d M Y')}}
                                                 </span>
                                             </div>
                                         </div>
@@ -677,30 +671,31 @@ font-size: .9rem;
                                             </div>
                                         </div>
                                         @php
-                                            $deadlineDateTime = $latestWorkshop->registration_deadline;
+                                            $deadlineDateTime = $latestCourse->registration_deadline;
 
                                             $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
-                                            $workDaysLeft = now()->diffInDays($deadline, false);
+                                            $courseDaysLeft = now()->diffInDays($deadline, false); 
                                         @endphp
-                                        @if($deadline)
-                                        <div class="flex-box">
-                                            <div class="flex-icon">
-                                                <i class="fi fi-rr-clock"></i>
+
+                                        @if(!empty($deadline))
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-clock"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Enrolment Closes </div>
+                                                    <span class="bold-line-sm">
+                                                        {{ $deadline->format('d M Y , g:i A') }}
+                                                        @if($courseDaysLeft > 0)
+                                                            <span class="text-success">({{ $courseDaysLeft }} days left)</span>
+                                                        @elseif($courseDaysLeft == 0)
+                                                            <span class="text-warning">(Last day)</span>
+                                                        @else
+                                                            <span class="text-danger">(Closed)</span>
+                                                        @endif
+                                                    </span>
+                                                </div>
                                             </div>
-                                            <div class="flex-info">
-                                                <div class="flex-label">Registration Closes </div>
-                                                <span class="bold-line-sm">
-                                                    {{$deadline->format('d M Y')}}, {{ $deadline->format('g:i A') }}
-                                                    @if($workDaysLeft > 0)
-                                                        <span class="text-success">({{ $workDaysLeft }} days left)</span>
-                                                    @elseif($workDaysLeft == 0)
-                                                        <span class="text-warning">(Last day)</span>
-                                                    @else
-                                                        <span class="text-danger">(Closed)</span>
-                                                    @endif
-                                                </span>
-                                            </div>
-                                        </div>
                                         @endif
                                     </div>
                                 </div>
@@ -710,41 +705,43 @@ font-size: .9rem;
                                             $hostName = null;
                                             $hostType = null;
                                             $hostUni = null;
+                                            $hostCountry = null;
 
-                                            if ($latestWorkshop->host_type === 'member' && !empty($latestWorkshop->host_member_id)) {
-                                                $hostName = trim(($latestWorkshop->hostMember->first_name ?? '') . ' ' . ($latestWorkshop->hostMember->last_name ?? ''));
+                                            if ($latestCourse->host_type === 'member' && !empty($latestCourse->host_member_id)) {
+                                                $hostName = trim(($latestCourse->hostMember->first_name ?? '') . ' ' . ($latestCourse->hostMember->last_name ?? ''));
                                                 $hostType = 'Member';
-                                                $hostUni = $latestWorkshop->hostMember->university;
-                                            } elseif ($latestWorkshop->host_type === 'company' && !empty($latestWorkshop->host_company_id)) {
-                                                $hostName = $latestWorkshop->hostCompany->name ?? '';
+                                                $hostUni = $latestCourse->hostMember->university;
+                                                $hostCountry = $latestCourse->hostMember->instituteCountry->name ?? '';
+                                            } elseif ($latestCourse->host_type === 'company' && !empty($latestCourse->host_company_id)) {
+                                                $hostName = $latestCourse->hostCompany->name ?? '';
                                                 $hostType = 'Organisation';
                                                 $hostUni = '';
+                                                $hostCountry = '';
                                             }
                                         @endphp
-
                                         @if($hostName != null)
                                         <div class="flex-box">
-                                            @php
-                                                $host_photo = optional($latestWorkshop->hostMember)->profile_photo ?? '';
-                                            @endphp
                                             <div class="flex-icon">
-                                                @if($latestWorkshop->host_type === 'member')
+                                                @php
+                                                    $host_photo = optional($latestCourse->hostMember)->profile_photo;
+                                                @endphp
+                                                @if($latestCourse->host_type === 'member')
                                                     @if($host_photo)
                                                         <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
                                                     @else
                                                         <i class="fi fi-rr-user"></i>
                                                     @endif
                                                 @endif
-                                                @if($latestWorkshop->host_type === 'company')
+                                                @if($latestCourse->host_type === 'company')
                                                     <i class="fi fi-rr-user"></i>
                                                 @endif
                                             </div>
                                             <div class="flex-info">
-                                                <div class="flex-label">Trainer </div>
+                                                <div class="flex-label">Instructor </div>
                                                 <div class="bold-line-sm">{{ $hostName }}</div>
-                                                @if(!empty($latestWorkshop->host_member_id))
-                                                    <div class="flex-label">{{ optional($latestWorkshop->hostMember)->designation }}</div>
-                                                    <div class="flex-label">{{ $hostUni }}, {{ optional(optional($latestWorkshop->hostMember)->instituteCountry)->name }}</div>
+                                                @if(!empty($latestCourse->host_member_id))
+                                                    <div class="flex-label">{{  optional($latestCourse->hostMember)->designation }}</div>
+                                                    <div class="flex-label">{{ $hostUni }} , {{ optional(optional($latestCourse->hostMember)->instituteCountry)->name ?? '' }}</div>
                                                 @endif
                                             </div>
                                         </div>
@@ -754,25 +751,34 @@ font-size: .9rem;
                                 <div class="col-lg-3 feat-col">
                                     <div class="col-last text-end">
                                         @php
-                                            $capacity = (int) ($latestWorkshop->capacity ?? 0);
-                                            $totalRegMembers = (int) ($latestWorkshop->event_reg_members_count ?? 0);
+                                            $capacity = (int) ($latestCourse->capacity ?? 0);
+                                            $totalRegMembers = (int) ($latestCourse->event_reg_members_count ?? 0);
                                             $seatsLeft = max($capacity - $totalRegMembers, 0);
                                             $remainingPercentage = $capacity > 0
-                                                    ? ($seatsLeft / $capacity) * 100
-                                                    : 0;
+                                                        ? ($seatsLeft / $capacity) * 100
+                                                        : 0;
+                                            $isFree = $latestCourse->admission_type === 'free';
+
+                                            $amount = $latestCourse->admission_amount;
+                                            $formattedAmount = fmod($amount, 1) == 0
+                                                ? number_format($amount, 0)
+                                                : number_format($amount, 2);
+
                                             // Registration deadline check
                                             $registrationClosed = false;
 
-                                            if (!empty($latestWorkshop->registration_deadline)) {
-                                                $deadline = \Carbon\Carbon::parse($latestWorkshop->registration_deadline);
+                                            if (!empty($latestCourse->registration_deadline)) {
+                                                $deadline = \Carbon\Carbon::parse($latestCourse->registration_deadline);
 
                                                 // Deadline date passed
                                                 $registrationClosed = now()->gt($deadline);
                                             }
 
                                             // Disable registration if full OR deadline passed
+                                            // $isClosed = (!$isFree && !empty($amount)) || $registrationClosed;
                                             $isClosed = $registrationClosed;
                                         @endphp
+
                                         <div class="d-flex mb-2">
                                             @if($seatsLeft == 0)
                                                 <span class="gen-badge text-success">Full</span>
@@ -786,23 +792,15 @@ font-size: .9rem;
                                                 Maximum Participant {{ $capacity }}
                                             </span>
                                         </div>
-                                        @if(!$hastWorkshopBooked)
-                                        <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id) }}">
-                                            <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
-                                                @if(!$isFree && !empty($amount))
-                                                    —
-                                                    {{ $latestWorkshop->admission_currency }}
-                                                    {{ $formattedAmount }}
-                                                @endif
+                                        {{-- @if($isClosed) --}}
+                                            {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
+                                            <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
+                                            <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
+                                                {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
                                             </button>
                                         </a>
-                                        @else
-                                            <div class="col d-flex justify-content-end align-items-center gap-3">
-                                                <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
-                                                    <span class="gen-badge gray"> You have already reserved </span>
-                                                </a>
-                                            </div>
-                                        @endif
+                                            {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ $latestCourse->admission_currency }} {{ $formattedAmount }}</button> --}}
+                                        {{-- @endif --}}
                                     </div>
                                 </div>
                             </div>
@@ -815,7 +813,7 @@ font-size: .9rem;
                             <div class="col-md-12">
                                 <div class="float_item mt-2 no_logo">
                                     <input type="text" id="search_text" placeholder="" name="search_text" required="" autocomplete="off">
-                                    <label for="search_text">Search by workshop name or keywords</label>
+                                    <label for="search_text">Search by course name or keywords</label>
                                 </div>
                             </div>
                         </div>
@@ -854,15 +852,7 @@ font-size: .9rem;
                     </div>
                 </div>
                 <!-- Upcoming Workshop -->
-                <div class="upcoming-section workshop mb-4">
-                    <div class="row">
-                        <div class="col-md-10 pe-0">
-                            <div class="sec-label">Research Skill Development — Workshops</div>
-                        </div>
-                        <div class="col-md-2">
-
-                        </div>
-                    </div>
+                <div class="upcoming-section course mb-4">
                     <div class="row g-3 mb-4">
                         <!-- Card 1 -->
                         @if($events->count() > 0)
@@ -871,7 +861,7 @@ font-size: .9rem;
                                     <div class="card h-100">
                                         <div class="card-thumb">
                                             <div class="thumb-bg">
-                                                <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                                <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
@@ -879,7 +869,11 @@ font-size: .9rem;
                                                 $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
-                                                $isEnded = $now->greaterThan($endDateTime);
+
+                                                $diffInDays = $startDateTime->diffInDays($endDateTime);
+                                                // round weeks
+                                                $weeks = max(1, round($diffInDays / 7));
+                                                $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
@@ -894,6 +888,7 @@ font-size: .9rem;
                                                     {{ $startDateTime->format('d M Y') }}
                                                     <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
                                                 </div>
+
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
                                                         {{ $event->admission_currency }}
@@ -920,32 +915,15 @@ font-size: .9rem;
                                             </div>
                                         </div>
                                         <div class="card-body">
-                                            <div class="gen-badge workshop mb-2">Workshop</div>
+                                            <div class="gen-badge course mb-2">Course</div>
                                             <a href="{{ url('/event/details/'. $event->id) }}" >
                                                 <div class="title">{{ $event->title }}</div>
                                             </a>
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
-                                                    @if($isEnded)
-                                                        Expired
-                                                    @else
-                                                        @php
-                                                            $duration = $startDateTime->diff($endDateTime);
-                                                            $hours = $duration->h;
-                                                            $minutes = $duration->i;
-                                                        @endphp
-
-                                                        @if($hours > 0 || $minutes > 0)
-                                                            @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                            @endif
-                                                            @if($minutes > 0)
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                            @endif
-                                                        @endif
-                                                    @endif
+                                                    {{$duration}}
                                                 </div>
-                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>
                                                     @if(!empty($regDeadline))
                                                         Closes {{ $regDeadline->format('d M Y') }}
                                                     @endif
@@ -1044,8 +1022,8 @@ font-size: .9rem;
                                 <div class="d-flex justify-content-center align-items-center" style="min-height: 250px;">
                                     <div class="text-center">
                                         <div style="font-size: 60px;">📅</div>
-                                        <h4 class="text-danger fw-bold mt-3">No Upcoming Workshops</h4>
-                                        <p class="text-muted">Stay tuned! New workshops will be added soon.</p>
+                                        <h4 class="text-danger fw-bold mt-3">No Upcoming Courses</h4>
+                                        <p class="text-muted">Stay tuned! New courses will be added soon.</p>
                                     </div>
                                 </div>
                             </div>

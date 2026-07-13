@@ -555,18 +555,12 @@ class ResearchCafeController extends Controller
         ->where('action_type', 'publish')
         ->where('status', 1);
 
-        $latestWorkshop = (clone $baseQuery)
-            ->where('create_type', Event::TYPE_WORKSHOP)
+        $latestCourse = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_COURSE)
             ->where('featured_status', 1)
             ->where('end_date', '>=', now())
             ->orderBy('start_date', 'desc')
             ->first();
-
-        $hastWorkshopBooked =  $latestWorkshop?->id
-            ? SeatReservationMembership::where('member_id', $cafeUser->id)
-                ->where('event_id', $latestWorkshop->id)
-                ->exists()
-            : false;
 
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
@@ -579,7 +573,7 @@ class ResearchCafeController extends Controller
                 'hostCompany',
                 'speakers',
             ])
-            ->where('create_type', Event::TYPE_WORKSHOP)
+            ->where('create_type', Event::TYPE_COURSE)
             ->where('action_type', 'publish')
             ->where('status', 1)
             //->where('start_date', '>=', $now);
@@ -610,8 +604,7 @@ class ResearchCafeController extends Controller
             'totalUpcoming' => $totalUpcoming,
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
-            'latestWorkshop' => $latestWorkshop,
-            'hastWorkshopBooked' => $hastWorkshopBooked,
+            'latestCourse' => $latestCourse,
         ];
 
         return view('research_cafe.by_all_course', $data);
