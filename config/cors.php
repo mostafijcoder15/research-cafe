@@ -19,7 +19,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['', 'http://rs-applicant.test'],
+    'allowed_origins' => ['', 'http://research_applicant.test'],
 
     'allowed_origins_patterns' => [],
 

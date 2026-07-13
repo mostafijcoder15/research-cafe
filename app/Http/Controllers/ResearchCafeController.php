@@ -392,6 +392,224 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_service');
     }
 
+    public function researchByAllEvent(){
+
+        $cafeUser = Auth::guard('researchcafe')->user();
+        $baseQuery = Event::with([
+            'languages',
+            'audiences',
+            'hostMember',
+            'hostCompany',
+            'speakers',
+        ])
+        ->where('action_type', 'publish')
+        ->where('status', 1);
+
+        $latestEvent = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_EVENT)
+            ->where('featured_status', 1)
+            ->where('end_date', '>=', now()) // check full date & time
+            ->orderBy('start_date', 'desc')
+            ->first();
+
+        $hasEventBooked = $latestEvent?->id
+                ? SeatReservationMembership::where('member_id', $cafeUser->id)
+                    ->where('event_id', $latestEvent->id)
+                    ->exists()
+                : false;
+
+        $now = Carbon::now();
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $endOfWeek = Carbon::now()->endOfWeek();
+
+        $baseQuery = Event::with([
+                'languages',
+                'audiences',
+                'hostMember',
+                'hostCompany',
+                'speakers',
+            ])
+            ->where('create_type', Event::TYPE_EVENT)
+            ->where('action_type', 'publish')
+            ->where('status', 1)
+            //->where('start_date', '>=', $now)
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now());
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        $events = (clone $baseQuery)
+                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
+                ->orderBy('start_date', 'asc')
+                ->paginate(10);
+
+        $totalUpcoming = (clone $baseQuery)->count();
+
+        $todayUpcoming = (clone $baseQuery)
+            ->whereDate('start_date', Carbon::today())
+            ->count();
+
+        $thisWeekUpcoming = (clone $baseQuery)
+            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
+            ->count();
+
+        $page_sl = new PageSL($events);
+
+        $data = [
+            'events'=> $events,
+            'page_sl' => $page_sl,
+            'totalUpcoming' => $totalUpcoming,
+            'todayUpcoming' => $todayUpcoming,
+            'thisWeekUpcoming' => $thisWeekUpcoming,
+            'latestEvent' => $latestEvent,
+            'hasEventBooked' => $hasEventBooked,
+        ];
+
+        return view('research_cafe.by_all_event', $data);
+    }
+
+    public function researchByAllWorkshop(){
+
+        $cafeUser = Auth::guard('researchcafe')->user();
+        $baseQuery = Event::with([
+            'languages',
+            'audiences',
+            'hostMember',
+            'hostCompany',
+            'speakers',
+        ])
+        ->where('action_type', 'publish')
+        ->where('status', 1);
+
+        $latestWorkshop = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_WORKSHOP)
+            ->where('featured_status', 1)
+            ->where('end_date', '>=', now())
+            ->orderBy('start_date', 'desc')
+            ->first();
+
+        $hastWorkshopBooked =  $latestWorkshop?->id
+            ? SeatReservationMembership::where('member_id', $cafeUser->id)
+                ->where('event_id', $latestWorkshop->id)
+                ->exists()
+            : false;
+
+        $now = Carbon::now();
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $endOfWeek = Carbon::now()->endOfWeek();
+
+        $baseQuery = Event::with([
+                'languages',
+                'audiences',
+                'hostMember',
+                'hostCompany',
+                'speakers',
+            ])
+            ->where('create_type', Event::TYPE_WORKSHOP)
+            ->where('action_type', 'publish')
+            ->where('status', 1)
+            //->where('start_date', '>=', $now);
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now());
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        $events = (clone $baseQuery)
+                ->orderBy('start_date', 'asc')
+                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
+                ->paginate(10);
+
+        $totalUpcoming = (clone $baseQuery)->count();
+
+        $todayUpcoming = (clone $baseQuery)
+            ->whereDate('start_date', Carbon::today())
+            ->count();
+
+        $thisWeekUpcoming = (clone $baseQuery)
+            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
+            ->count();
+
+        $page_sl = new PageSL($events);
+
+        $data = [
+            'events'=> $events,
+            'page_sl' => $page_sl,
+            'totalUpcoming' => $totalUpcoming,
+            'todayUpcoming' => $todayUpcoming,
+            'thisWeekUpcoming' => $thisWeekUpcoming,
+            'latestWorkshop' => $latestWorkshop,
+            'hastWorkshopBooked' => $hastWorkshopBooked,
+        ];
+
+        return view('research_cafe.by_all_workshop', $data);
+    }
+
+    public function researchByAllCourse(){
+
+        $cafeUser = Auth::guard('researchcafe')->user();
+        $baseQuery = Event::with([
+            'languages',
+            'audiences',
+            'hostMember',
+            'hostCompany',
+            'speakers',
+        ])
+        ->where('action_type', 'publish')
+        ->where('status', 1);
+
+        $latestCourse = (clone $baseQuery)
+            ->where('create_type', Event::TYPE_COURSE)
+            ->where('featured_status', 1)
+            ->where('end_date', '>=', now())
+            ->orderBy('start_date', 'desc')
+            ->first();
+
+        $now = Carbon::now();
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $endOfWeek = Carbon::now()->endOfWeek();
+
+        $baseQuery = Event::with([
+                'languages',
+                'audiences',
+                'hostMember',
+                'hostCompany',
+                'speakers',
+            ])
+            ->where('create_type', Event::TYPE_COURSE)
+            ->where('action_type', 'publish')
+            ->where('status', 1)
+            //->where('start_date', '>=', $now);
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now());
+            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        $events = (clone $baseQuery)
+                ->orderBy('start_date', 'asc')
+                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
+                ->paginate(10);
+
+        $totalUpcoming = (clone $baseQuery)->count();
+
+        $todayUpcoming = (clone $baseQuery)
+            ->whereDate('start_date', Carbon::today())
+            ->count();
+
+        $thisWeekUpcoming = (clone $baseQuery)
+            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
+            ->count();
+
+        $page_sl = new PageSL($events);
+
+        $data = [
+            'events'=> $events,
+            'page_sl' => $page_sl,
+            'totalUpcoming' => $totalUpcoming,
+            'todayUpcoming' => $todayUpcoming,
+            'thisWeekUpcoming' => $thisWeekUpcoming,
+            'latestCourse' => $latestCourse,
+        ];
+
+        return view('research_cafe.by_all_course', $data);
+    }
+
     public function researchManageEvent(){
         return view('research_cafe.manage_event');
     }

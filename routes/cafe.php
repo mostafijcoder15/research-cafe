@@ -63,6 +63,19 @@ Route::middleware(['cafe.auth'])->group(function () {
         Route::get('my-service',
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyService'])
                 ->name('cafe-my-service');
+
+        Route::get('by-all-event',
+                [App\Http\Controllers\ResearchCafeController::class,'researchByAllEvent'])
+                ->name('cafe-by-all-event');
+
+        Route::get('by-all-workshop',
+                [App\Http\Controllers\ResearchCafeController::class,'researchByAllWorkshop'])
+                ->name('cafe-by-all-workshop');
+
+        Route::get('by-all-course',
+                [App\Http\Controllers\ResearchCafeController::class,'researchByAllCourse'])
+                ->name('cafe-by-all-course');
+
         // Route::get('manage-event',
         //         [App\Http\Controllers\ResearchCafeController::class,'researchManageEvent'])
         //         ->name('cafe-manage-event');
