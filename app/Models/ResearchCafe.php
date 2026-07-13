@@ -55,7 +55,9 @@ class ResearchCafe extends Authenticatable
         'profile_photo',
         'designation',
         'member_type', // 1 for host ; 0 for normal
-        'community_status'
+        'community_approve_status', // 0 = Delete; 1 = Pendign; 2 = Approved; 3 = Deny
+        'community_approve_at',
+        'community_joining_at',
     ];
 
     public $timestamps = true;

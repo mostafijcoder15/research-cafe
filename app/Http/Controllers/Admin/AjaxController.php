@@ -17,6 +17,7 @@ use App\Models\Supervisor;
 use App\Models\RequirementComment;
 use App\Models\MyProjectDocumentRequirement;
 use App\Models\ResearchCafe;
+use App\Models\CommunityGroupMember;
 use App\Models\MyProject;
 use App\Models\EmailVerificationOtp;
 use App\Models\ResearchProjectKeyword;
@@ -1679,18 +1680,22 @@ class AjaxController extends Controller
                 ['msg'=>'Host member permanently deleted successfully.']
             );
         }elseif($name=="community_member_approve"){
-            $member = ResearchCafe::findOrFail($req->id);
-            $member->community_status = $req->status; // approved -deny
-            $member->save();
+            // status: 0 = Pending; 1 = Approved; 2 = Denied
+            $groupMember = CommunityGroupMember::findOrFail($req->id);
+            $groupMember->status = $req->status;
+            if ((int) $req->status === 1) {
+                $groupMember->approved_at = now();
+                $groupMember->joined_at = $groupMember->joined_at ?? now();
+            }
+            $groupMember->save();
 
-            $status = $req->status === 'approve' ? 'approved' : 'denied';
+            $statusLabel = (int) $req->status === 1 ? 'approved' : 'denied';
             return response([
-                'msg' => "Member {$status} successfully.",
+                'msg' => "Member {$statusLabel} successfully.",
             ]);
         }elseif($name=="community_member_delete"){
-            $member = ResearchCafe::findOrFail($req->id);
-            $member->community_status = 'pending';
-            $member->save();
+            $groupMember = CommunityGroupMember::findOrFail($req->id);
+            $groupMember->delete();
 
             return response(
                 ['msg'=>'Member permanently deleted successfully.']

@@ -18,7 +18,7 @@
 <div class="tab-header">
     <div>
         <div class="bold-line">Approval Waiting Members</div>
-        <div class="light-text">{{ $waitingMembers->count() }} members across the United Kingdom</div>
+        <div class="light-text">{{ $community->groupMembers->count() }} members waiting for approval</div>
     </div>
     <input class="members-search" placeholder="Search members…"/>
 </div>
@@ -30,7 +30,11 @@
         <span class="card-title-rc">Community Leadership</span>
     </div>
     <div class="flex-item-list mt-4">
-        @forelse($waitingMembers as $member)
+        @forelse($community->groupMembers as $groupMember)
+            @php
+                $member = $groupMember->member;
+            @endphp
+            @continue(!$member)
             <div class="flex-item">
                 @php
                     $hasPhoto = !empty($member->profile_photo);
@@ -50,88 +54,14 @@
                     <div class="bold-line-sm">{{ $member->full_name }}</div>
                     <div class="light-text mt-0">{{ $member->designation }} · {{ $member->university }}</div>
                 </div>
-                <div class="action-area" data-id="{{ $member->id }}">
-                    <button class="gen-badge approve-btn approve-deny-btn" data-id="{{ $member->id }}" data-val="approve">Approve</button>
-                    <button class="gen-badge deny-btn approve-deny-btn" data-id="{{ $member->id }}" data-val="deny">Deny</button>
+                <div class="action-area" data-id="{{ $groupMember->id }}"> 
+                    <button class="gen-badge approve-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="1">Approve</button>
+                    <button class="gen-badge deny-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="2">Deny</button>
                 </div>
-                 
             </div>
         @empty
-            <p class="light-text">No members waiting for approval.</p>
+            <p class="light-text text-danger">No members waiting for approval.</p>
         @endforelse
-        {{-- <div class="flex-item">
-            <div class="left">
-                RM
-            </div>
-            <div class="right">
-                <div class="bold-line-sm">Dr. Rachel Moore</div>
-                <div class="light-text mt-0">Senior Research Fellow · University of Birmingham</div>
-            </div>
-            <!-- <span class="gen-badge dark-blue">Advisor</span> -->
-            <div class="dropdown badge-drop">
-                <div class="gen-badge dropdown-toggle red" data-bs-toggle="dropdown" aria-expanded="false">
-                    Approve <i class="fi fi-rr-angle-small-down"></i>
-                </div>
-                <ul class="dropdown-menu att-drop-menu">
-                    <li><a class="dropdown-item">Approve</a></li>
-                    <li><a class="dropdown-item">Deny</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="flex-item">
-            <div class="left">
-                JM
-            </div>
-            <div class="right">
-                <div class="bold-line-sm">Prof. James Miller</div>
-                <div class="light-text mt-0">Academic Advisor · University of Oxford</div>
-            </div>
-            <div class="dropdown badge-drop">
-                <div class="gen-badge dropdown-toggle red" data-bs-toggle="dropdown" aria-expanded="false">
-                    Approve <i class="fi fi-rr-angle-small-down"></i>
-                </div>
-                <ul class="dropdown-menu att-drop-menu">
-                    <li><a class="dropdown-item">Approve</a></li>
-                    <li><a class="dropdown-item">Deny</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="flex-item">
-            <div class="left">
-                SR
-            </div>
-            <div class="right">
-                <div class="bold-line-sm">Sara Reynolds</div>
-                <div class="light-text mt-0">PhD Computational Biology, Year 1</div>
-            </div>
-            <div class="dropdown badge-drop">
-                <div class="gen-badge dropdown-toggle red" data-bs-toggle="dropdown" aria-expanded="false">
-                    Approve <i class="fi fi-rr-angle-small-down"></i>
-                </div>
-                <ul class="dropdown-menu att-drop-menu">
-                    <li><a class="dropdown-item">Approve</a></li>
-                    <li><a class="dropdown-item">Deny</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="flex-item">
-            <div class="left">
-                AK
-            </div>
-            <div class="right">
-                <div class="bold-line-sm">Dr. Aisha Khan</div>
-                <div class="light-text mt-0">Senior Lecturer · Aston University</div>
-            </div>
-            <div class="dropdown badge-drop">
-                <div class="gen-badge dropdown-toggle red" data-bs-toggle="dropdown" aria-expanded="false">
-                    Approve <i class="fi fi-rr-angle-small-down"></i>
-                </div>
-                <ul class="dropdown-menu att-drop-menu">
-                    <li><a class="dropdown-item">Approve</a></li>
-                    <li><a class="dropdown-item">Deny</a></li>
-                </ul>
-            </div>
-        </div> --}}
     </div>
 </div>
 

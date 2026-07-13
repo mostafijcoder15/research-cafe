@@ -568,4 +568,22 @@ ALTER TABLE `host_managements`
 	ADD COLUMN `host_notes` TEXT(16383) NULL DEFAULT NULL AFTER `about_yourself`;
 
 
+CREATE TABLE `community_group_members` (
+	`id` INT(10) NOT NULL AUTO_INCREMENT,
+	`community_id` INT(10) NOT NULL,
+	`member_id` INT(10) NOT NULL,
+	`joined_at` DATETIME NULL DEFAULT NULL,
+	`approved_at` DATETIME NULL DEFAULT NULL,
+	`status` TINYINT(3) NOT NULL DEFAULT '0',
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf32_general_ci'
+ENGINE=InnoDB 
+;
+
+ALTER TABLE `events`
+	ADD COLUMN `session_status` TINYINT(3) NULL DEFAULT '1' AFTER `host_status`; // 1 = Active; 2 = Completed; 3 = Cancelled
+
+ 
+
 

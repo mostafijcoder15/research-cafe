@@ -57,4 +57,9 @@ class Community extends Model
         return $this->hasMany(Event::class);
     }
 
+    public function groupMembers()
+    {
+        return $this->hasMany(CommunityGroupMember::class, 'community_id');
+    }
+
 }

@@ -1,7 +1,7 @@
 <div class="tab-header">
     <div>
         <div class="bold-line">Community Members</div>
-        <div class="light-text">1,247 members across the United Kingdom</div>
+        <div class="light-text">{{ $community->groupMembers->count() }} members across the United Kingdom</div>
     </div>
     <input class="members-search" placeholder="Search members…"/>
 </div>
@@ -93,7 +93,11 @@
     </div>
     <div class="row mt-3 member-list">
 
-        @forelse($members as $member)
+        @forelse($community->groupMembers as $groupMember)
+            @php
+                $member = $groupMember->member;
+            @endphp
+            @continue(!$member)
             <div class="col-md-6 mb-3">
                 <div class="flex-item">
                     @php $hasPhoto = !empty($member->profile_photo); @endphp
@@ -114,14 +118,14 @@
                                 6 => 'Research Professional',
                             ];
                         @endphp
-                        <div class="light-text mt-0">{{ $levelMap[$member->current_level] }}</div>
+                        <div class="light-text mt-0">{{ $levelMap[$member->current_level] ?? '' }}</div>
                         <div class="icon-text mt-0">
                             <span class="item">
-                                Joined: {{ $member->created_at->format('d M Y') }}
+                                Joined: {{ optional($groupMember->joined_at ?? $groupMember->approved_at)->format('d M Y') ?? '—' }}
                             </span>
                         </div>
                     </div>
-                    <div class="action_btn delete-member-btn" data-tooltip="Delete" data-id="{{ $member->id }}">
+                    <div class="action_btn delete-member-btn" data-tooltip="Delete" data-id="{{ $groupMember->id }}">
                         <a href="javascript:void(0)">
                             <i class="fi fi-rr-trash"></i>
                         </a>
@@ -130,75 +134,10 @@
             </div>
         @empty
             <div class="col-12">
-                <p class="light-text">No approved members yet.</p>
+                <p class="light-text text-danger">No approved members yet.</p>
             </div>
         @endforelse
-        {{-- <div class="col-md-6 mb-3">
-            <div class="flex-item">
-                <div class="left">
-                    AM
-                </div>
-                <div class="right">
-                    <div class="bold-line-sm">Alex Murphy</div>
-                    <div class="light-text mt-0">BSc Psychology</div>
-                    <div class="icon-text mt-0">
-                        <span class="item">
-                            Joined:
-                            13 Dec 2025
-                        </span>
-                    </div>
-                </div>
-                <div class="action_btn" data-tooltip="Delete">
-                    <a href="javascript:void()">
-                        <i class="fi fi-rr-trash"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="flex-item">
-                <div class="left">
-                    DW
-                </div>
-                <div class="right">
-                    <div class="bold-line-sm">Daniel Wright</div>
-                    <div class="light-text mt-0">PhD Economics</div>
-                    <div class="icon-text mt-0">
-                        <span class="item">
-                            Joined:
-                            13 Dec 2025
-                        </span>
-                    </div>
-                </div>
-                <div class="action_btn" data-tooltip="Delete">
-                    <a href="javascript:void()">
-                        <i class="fi fi-rr-trash"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="flex-item">
-                <div class="left">
-                    KL
-                </div>
-                <div class="right">
-                    <div class="bold-line-sm">Kezia Lim</div>
-                    <div class="light-text mt-0">MSc Neuroscience</div>
-                    <div class="icon-text mt-0">
-                        <span class="item">
-                            Joined:
-                            13 Dec 2025
-                        </span>
-                    </div>
-                </div>
-                <div class="action_btn" data-tooltip="Delete">
-                    <a href="javascript:void()">
-                        <i class="fi fi-rr-trash"></i>
-                    </a>
-                </div>
-            </div>
-        </div> --}}
+
     </div>
 </div>
 

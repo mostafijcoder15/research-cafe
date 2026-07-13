@@ -117,6 +117,10 @@
         opacity: .55;
         cursor: not-allowed;
     }
+    #statusOptions .status-option.status-auto {
+        cursor: default;
+        opacity: 0.85;
+    }
     /* ══════════════════════════════════════
     FEE BREAKDOWN CARD
     ══════════════════════════════════════ */
@@ -332,24 +336,29 @@
                                         ];
 
                                 $format = $formats[$sessionDetails->session_format] ?? null;
+
+                                $tz = $sessionDetails->time_zone ?: config('app.timezone', 'UTC');
+                                try {
+                                    new \DateTimeZone($tz);
+                                } catch (\Exception $e) {
+                                    $tz = 'UTC';
+                                }
+
                                 
-                                $tz = 'UTC';
-
                                 $now = \Carbon\Carbon::now($tz);
-
                                 $startDateTime = \Carbon\Carbon::parse($sessionDetails->start_date, $tz);
                                 $endDateTime = \Carbon\Carbon::parse($sessionDetails->end_date, $tz);
                                 $regDateTime = \Carbon\Carbon::parse($sessionDetails->registration_deadline, $tz);
 
                                 $duration = $startDateTime->diff($endDateTime);
 
-                                $isEnded = $now->greaterThan($endDateTime);  
-                                
+                                $isEnded = $now->greaterThan($endDateTime);
+
                                 $regDate = \Carbon\Carbon::parse($sessionDetails->registration_deadline, $tz)->endOfDay();
 
-                                $daysLeft = now($tz)->startOfDay()->diffInDays($regDate, false);
+                                $daysLeft = $now->copy()->startOfDay()->diffInDays($regDate, false);
 
-                                $daysLeft = $daysLeft < 0 ? 0 : $daysLeft;  
+                                $daysLeft = $daysLeft < 0 ? 0 : $daysLeft;
 
                                 $totalReg = $sessionDetails->event_reg_members_count ?? 0;
                                 $maxCapacity = (int) ($sessionDetails->capacity ?? 0);
@@ -428,37 +437,66 @@
                         <!-- Session Status -->
                         <div class="rc-card status-card">
                             @php
-                                $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);
-                                $isCompleted = $sessionDetails->action_type === 'publish';
-                                $isApprovalAwaiting = $sessionDetails->action_type === 'pending';
-                                $isDraft = $sessionDetails->action_type === 'draft';
+                                // status: 1 = Active; 2 = Completed; 3 = Cancelled
+                                $storedStatus = (int) $sessionDetails->session_status;
+                                $isCancelled = $storedStatus === 3;
+                                $isCompleted = $storedStatus === 2;
+
+                                $isUpcoming = !$isCancelled && !$isCompleted && $now->lt($startDateTime);
+                                $isOngoing  = !$isCancelled && !$isCompleted
+                                    && $now->gte($startDateTime)
+                                    && $now->lte($endDateTime);
+
+                                if ($isCancelled) {
+                                    $selectedStatus = 'cancelled';
+                                } elseif ($isCompleted) {
+                                    $selectedStatus = 'completed';
+                                } elseif ($isUpcoming) {
+                                    $selectedStatus = 'upcoming';
+                                } elseif ($isOngoing) {
+                                    $selectedStatus = 'ongoing';
+                                } else {
+                                    // Ended but not marked completed yet
+                                    $selectedStatus = '';
+                                }
+
+                                // Already saved completed/cancelled: keep Save disabled until user picks a different status.
+                                // Upcoming/ongoing/ended: disabled until user selects Completed or Cancelled.
+                                $savedSessionStatus = $isCompleted ? 'completed' : ($isCancelled ? 'cancelled' : '');
+                                $canSaveStatus = false;
                             @endphp
-                            <div class="sec-label">Update Session Status</div>
+                            <div class="sec-label">Update Session Status </div>
                             <div class="row">
                                 <div class="col-md-10">
                                     <div id="statusOptions">
-                                        <div class="status-option selected-upcoming" @if($isUpcoming && !$isApprovalAwaiting && !$isDraft) data-val="upcoming" onclick="selectStatus(this)" @endif >
+                                        <div class="status-option {{ $selectedStatus === 'upcoming' ? 'selected-upcoming' : '' }} status-auto"
+                                             data-val="upcoming">
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Upcoming</div>
                                                 <div class="light-text mt-0">Scheduled, not yet started</div>
                                             </div>
                                         </div>
-                                        <div class="status-option"  data-val="ongoing" onclick="selectStatus(this)">
+                                        <div class="status-option {{ $selectedStatus === 'ongoing' ? 'selected-ongoing' : '' }} status-auto"
+                                             data-val="ongoing">
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Ongoing</div>
                                                 <div class="light-text mt-0">Session is currently in progress</div>
                                             </div>
                                         </div>
-                                        <div class="status-option" data-val="completed" onclick="selectStatus(this)">
+                                        <div class="status-option {{ $selectedStatus === 'completed' ? 'selected-completed' : '' }}"
+                                             data-val="completed"
+                                             onclick="selectStatus(this)">
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Completed</div>
                                                 <div class="light-text mt-0">Session ended successfully</div>
                                             </div>
                                         </div>
-                                        <div class="status-option" data-val="cancelled" onclick="selectStatus(this)">
+                                        <div class="status-option {{ $selectedStatus === 'cancelled' ? 'selected-cancelled' : '' }}"
+                                             data-val="cancelled"
+                                             onclick="selectStatus(this)">
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Cancelled</div>
@@ -468,7 +506,8 @@
                                     </div>
                                 </div>
                                 <div class="col-md-2">
-                                    <button class="btn gen_btn status-save-btn" id="statusSaveBtn" onclick="saveStatus()">
+                                    <button class="btn gen_btn status-save-btn" id="statusSaveBtn" onclick="saveStatus()"
+                                        {{ $canSaveStatus ? '' : 'disabled' }}>
                                         <i class="fi fi-rr-check-circle"></i> Save Status
                                     </button>
                                 </div>
@@ -524,9 +563,9 @@
                             <div class="table-toolbar">
                                 <div class="t-search">
                                     <i class="fi fi-rr-search"></i>
-                                    <input type="text" placeholder="Search member name or ID…" oninput="filterMembers(this.value)" id="memberSearch"/>
+                                    <input type="text" placeholder="Search member name or ID…" id="memberSearch"/>
                                 </div>
-                                <select class="t-filter-sel" onchange="filterByType(this.value)">
+                                <select class="t-filter-sel" id="memberTypeFilter">
                                     <option value="">All Types</option>
                                     <option value="Student">Student</option>
                                     <option value="PhD Applicant">PhD Applicant</option>
@@ -535,7 +574,7 @@
                                     <option value="Academic Faculty">Academic Faculty</option>
                                     <option value="Research Professional">Research Professional</option>
                                 </select>
-                                <select class="t-filter-sel" onchange="filterByPayment(this.value)">
+                                <select class="t-filter-sel" id="memberPaymentFilter">
                                     <option value="">All Payments</option>
                                     <option value="paid">Paid</option>
                                     <option value="waived">Waived</option>
@@ -547,351 +586,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="table-card">
-                        <div class="table-responsive">
-                            <table class="table mb-0" id="membersTable">
-                                <thead>
-                                    <tr>
-                                        <th>SL</th>
-                                        <th>Member</th>
-                                        <th class="text-center">Type</th>
-                                        <th class="text-center">Payment</th>
-                                        <th class="text-center">Attendance</th>
-                                        <th class="text-center">Registered</th>
-                                        <th class="text-center">Save</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="membersBody">
-                                    <tr data-payment="paid" data-type="Student">
-                                        <td><span class="sl-num"></span>01</td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Rahim Hossain</span>
-                                                    <span class="light-text mt-0">MEM-00421</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-student">Student</span></td>
-                                        <td class="text-center"><span class="gen-badge green">Paid</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                            {{-- <select class="att-sel att-confirmed" onchange="styleAttSel(this)" aria-label="Attendance status">
-                                                <option value="confirmed" selected>Confirmed</option>
-                                                <option value="attended">Attended</option>
-                                                <option value="absent">Absent</option>
-                                                <option value="pending">Pending</option>
-                                            </select> --}}
-                                        </td>
-                                        <td class="text-center"><span class="light-text">22 Feb 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="paid" data-type="PhD Applicant">
-                                        <td><span class="sl-num">02</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Fatema Akter</span>
-                                                    <span class="light-text mt-0">MEM-00435</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-phd-applicant">PhD Applicant</span></td>
-                                        <td class="text-center"><span class="gen-badge green">Paid</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">23 Feb 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="pending" data-type="Student">
-                                        <td><span class="sl-num">03</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/al.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Mahbub Khan</span>
-                                                    <span class="light-text mt-0">MEM-00448</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-student">Student</span></td>
-                                        <td class="text-center"><span class="gen-badge orange">Pending</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-pending dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Pending <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">25 Feb 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="paid" data-type="PhD Student">
-                                        <td><span class="sl-num">04</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/bb.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Nusrat Islam</span>
-                                                    <span class="light-text mt-0">MEM-00461</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-phd-student">PhD Student</span></td>
-                                        <td class="text-center"><span class="gen-badge green">Paid</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">26 Feb 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="waived" data-type="Academic Faculty">
-                                        <td><span class="sl-num">05</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Sabbir Rahman</span>
-                                                    <span class="light-text mt-0">MEM-00477</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-faculty">Academic Faculty</span></td>
-                                        <td class="text-center"><span class="gen-badge dark-blue">Waived</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">28 Feb 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="paid" data-type="Academic Faculty">
-                                        <td><span class="sl-num">06</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/bt.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Tanvir Ahmed</span>
-                                                    <span class="light-text mt-0">MEM-00489</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-faculty">Academic Faculty</span></td>
-                                        <td class="text-center"><span class="gen-badge green">Paid</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Confirmed <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">01 Mar 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="pending" data-type="PhD Applicant">
-                                        <td><span class="sl-num">07</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/cc.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Priya Sharma</span>
-                                                    <span class="light-text mt-0">MEM-00492</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-phd-applicant">PhD Applicant</span></td>
-                                        <td class="text-center"><span class="gen-badge orange">Pending</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-pending dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Pending <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">02 Mar 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="pending" data-type="PhD Student">
-                                        <td><span class="sl-num">08</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/pk.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Lamia Khanam</span>
-                                                    <span class="light-text mt-0">MEM-00505</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-phd-student">PhD Student</span></td>
-                                        <td class="text-center"><span class="gen-badge orange">Pending</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-absent dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Absent <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">03 Mar 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="pending" data-type="Postdoctoral Researcher">
-                                        <td><span class="sl-num">09</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/es.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Lamia Khanam</span>
-                                                    <span class="light-text mt-0">MEM-00505</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-postdoc">Postdoctoral Researcher</span></td>
-                                        <td class="text-center"><span class="gen-badge orange">Pending</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-absent dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Absent <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">03 Mar 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                    <tr data-payment="pending" data-type="Research Professional">
-                                        <td><span class="sl-num">10</span></td>
-                                        <td>
-                                            <div class="d-flex gap-3">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/gl.svg') }}" class="img-fluid" alt="Profile">
-                                                </div>
-                                                <div class="d-flex flex-column gap-1">
-                                                    <span class="theme-bold">Lamia Khanam</span>
-                                                    <span class="light-text mt-0">MEM-00505</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="gen-badge user-type role-research">Research Professional</span></td>
-                                        <td class="text-center"><span class="gen-badge orange">Pending</span></td>
-                                        <td class="text-center">
-                                            <div class="dropdown badge-drop att-drop">
-                                                <div class="gen-badge att-sel att-absent dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Absent <i class="fi fi-rr-angle-small-down"></i>
-                                                </div>
-                                                <ul class="dropdown-menu att-drop-menu">
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                                    <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                        <td class="text-center"><span class="light-text">03 Mar 2026</span></td>
-                                        <td class="text-center"><button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)">Save</button></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <div class="pagination-bar">
-                                <span class="pagination-info">
-                                    <span id="visibleCount">8</span> members shown &nbsp;·&nbsp;
-                                    <span id="attendedCount" class="table-footer-attended bold_text text-success">0 attended</span>
-                                </span>
-
-                                <div class="pagination-controls">
-                                    
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="membersTableContainer"></div>
+                    
                 </div>
             </div>
         </div>
@@ -932,65 +628,100 @@ function setAttStatus(item, val) {
 }
 
 // ── STATUS SELECTOR ──
-let currentStatus = 'upcoming';
+// upcoming/ongoing = date-based (auto); completed/cancelled = saved via button
+let currentStatus = @json($selectedStatus ?? 'upcoming');
+const sessionId = {{ (int) $sessionDetails->id }};
+const saveableStatuses = ['completed', 'cancelled'];
+// DB-saved terminal status (empty if still active / not yet marked)
+const savedSessionStatus = @json($savedSessionStatus ?? '');
+
 function selectStatus(el) {
-    document.querySelectorAll('.status-option').forEach(o => {
-        o.className = 'status-option';
-    });
     const val = el.dataset.val;
+    if (!saveableStatuses.includes(val)) {
+        return;
+    }
+
+    document.querySelectorAll('#statusOptions .status-option').forEach(o => {
+        o.className = 'status-option' + (o.classList.contains('status-auto') ? ' status-auto' : '');
+    });
     el.classList.add('selected-' + val);
     currentStatus = val;
+
+    const btn = document.getElementById('statusSaveBtn');
+    // Enable only when selecting a status different from what is already saved
+    // e.g. Completed (saved) → Save disabled; click Cancelled → Save enabled
+    if (btn) btn.disabled = (val === savedSessionStatus);
 }
 
 function saveStatus() {
+    if (!saveableStatuses.includes(currentStatus)) {
+        if (typeof showToast === 'function') {
+            showToast('Please select Completed or Cancelled before saving.', 'error');
+        } else {
+            alert('Please select Completed or Cancelled before saving.');
+        }
+        return;
+    }
+
     const btn = document.getElementById('statusSaveBtn');
-    const note = document.getElementById('statusSavedNote');
     btn.disabled = true;
     btn.innerHTML = '<i class="fi fi-rr-rotate-right" style="animation:spin .7s linear infinite;display:inline-block;"></i> Saving…';
-    setTimeout(() => {
+
+    $.post("{{ route('ajax-post', ['name' => 'update_session_status']) }}", {
+        _token: "{{ csrf_token() }}",
+        id: sessionId,
+        status: currentStatus,
+    }).done(function (res) {
+        const labels = { completed: 'Completed', cancelled: 'Cancelled' };
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(res.msg || ('Session marked as ' + labels[currentStatus]));
+        } else if (typeof showToast === 'function') {
+            showToast(res.msg || ('Session status updated to "' + labels[currentStatus] + '"'), 'success');
+        }
+        if (currentStatus === 'completed' && typeof showToast === 'function') {
+            showToast('Earnings will be processed within 3–5 business days.', 'gold');
+        }
+        setTimeout(function () {
+            location.reload();
+        }, 1200);
+    }).fail(function (err) {
         btn.disabled = false;
         btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Save Status';
-        const labels = { upcoming:'Upcoming', ongoing:'Ongoing', completed:'Completed', cancelled:'Cancelled' };
-        const colors  = { upcoming:'var(--primary)', ongoing:'var(--warning)', completed:'var(--success)', cancelled:'var(--accent)' };
-        note.innerHTML = `Status set to <strong style="color:${colors[currentStatus]}">${labels[currentStatus]}</strong>`;
-        showToast(`Session status updated to "${labels[currentStatus]}"`, 'success');
-        if(currentStatus === 'completed') {
-        showToast('🎉 Earnings will be processed within 3–5 business days.', 'gold');
+        const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to update status.';
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(msg, 'error');
+        } else if (typeof showToast === 'function') {
+            showToast(msg, 'error');
+        } else {
+            alert(msg);
         }
-    }, 900);
+    });
 }
 
-// ── FILTER ──
+// ── FILTER (server-side via sub-content) ──
+function buildSessionMemberUrl() {
+    let url = "{{ route('cafe.sub-content', ['name' => 'session_member_list']) }}" + "?event_id=" + sessionId;
+    const search = ($('#memberSearch').val() || '').trim();
+    const type = $('#memberTypeFilter').val() || '';
+    const payment = $('#memberPaymentFilter').val() || '';
+    if (search) url += "&search=" + encodeURIComponent(search);
+    if (type) url += "&type=" + encodeURIComponent(type);
+    if (payment) url += "&payment=" + encodeURIComponent(payment);
+    return url;
+}
+
+function loadSessionMembers() {
+    fetch_sub_content('#membersTableContainer', buildSessionMemberUrl());
+}
+
 function filterMembers(q) {
-    q = q.toLowerCase();
-    let vis = 0;
-    document.querySelectorAll('#membersBody tr').forEach(tr => {
-        const name = tr.cells[1] ? tr.cells[1].textContent.toLowerCase() : '';
-        const show = name.includes(q);
-        tr.style.display = show ? '' : 'none';
-        if(show) vis++;
-    });
-    document.getElementById('visibleCount').textContent = vis;
+    loadSessionMembers();
 }
 function filterByType(type) {
-    let vis = 0;
-    document.querySelectorAll('#membersBody tr').forEach(tr => {
-        const pill = tr.querySelector('.user-type');
-        const show = !type || (pill && pill.textContent.trim() === type);
-        tr.style.display = show ? '' : 'none';
-        if(show) vis++;
-    });
-    document.getElementById('visibleCount').textContent = vis;
+    loadSessionMembers();
 }
 function filterByPayment(val) {
-    let vis = 0;
-    document.querySelectorAll('#membersBody tr').forEach(tr => {
-        const pay = tr.dataset.payment || '';
-        const show = !val || pay === val;
-        tr.style.display = show ? '' : 'none';
-        if(show) vis++;
-    });
-    document.getElementById('visibleCount').textContent = vis;
+    loadSessionMembers();
 }
 
 // ── BULK SAVE ──
@@ -1064,5 +795,22 @@ function printSummary() {
     showToast('Print summary generated.', 'success');
     setTimeout(() => window.print(), 400);
 }
+
+$(function(){
+    loadSessionMembers();
+
+    let searchTimer = null;
+    $('#memberSearch').on('keyup', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(loadSessionMembers, 350);
+    });
+    $('#memberTypeFilter, #memberPaymentFilter').on('change', loadSessionMembers);
+
+    $(document).on('click', '#membersTableContainer .pagination a', function (e) {
+        e.preventDefault();
+        const href = $(this).attr('href');
+        if (href) fetch_sub_content('#membersTableContainer', href);
+    });
+});
 </script>
 @endpush

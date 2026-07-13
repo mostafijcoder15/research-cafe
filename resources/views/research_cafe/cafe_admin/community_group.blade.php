@@ -1164,25 +1164,25 @@
                     <!-- Tabs -->
                     <div class="tab-menu">
                         <div class="comm-tabs">
-                            <button class="ctab act" onclick="switchTab('feed',this)">
+                            <button type="button" class="ctab switch_tab act" data-status="feed" onclick="switchTab('feed', this)">
                                 <i class="fi fi-rr-home"></i>
                                 Feed
                                 <span class="ctab-badge">12</span>
                             </button>
-                            <button class="ctab" onclick="switchTab('events',this)">
+                            <button type="button" class="ctab switch_tab" data-status="events" onclick="switchTab('events', this)">
                                 <i class="fi fi-rr-calendar"></i>
                                 Events
                                 <span class="ctab-badge">5</span>
                             </button>
-                            <button class="ctab" onclick="switchTab('members',this)">
+                            <button type="button" class="ctab switch_tab" data-status="members" onclick="switchTab('members', this)">
                                 <i class="fi fi-rr-users"></i>
                                 Members
                             </button>
-                            <button class="ctab" onclick="switchTab('about',this)">
+                            <button type="button" class="ctab switch_tab" data-status="about" onclick="switchTab('about', this)">
                                 <i class="fi fi-rr-info"></i>
                                 About
                             </button>
-                            <button class="ctab" onclick="switchTab('approval_waiting',this)">
+                            <button type="button" class="ctab switch_tab" data-status="approval_waiting" onclick="switchTab('approval_waiting', this)">
                                 <i class="fi fi-rr-info"></i>
                                 Approval Waiting
                                 <span class="ctab-badge">12</span>
@@ -1581,15 +1581,19 @@
         });
     }
 
-    function switchTab(tab_status) {
+    function switchTab(tab_status, btn) {
         var config = tabConfig[tab_status];
         if (!config) return;
 
-        $(".switch_tab").removeClass("act active");
-        $('.switch_tab[data-status="' + tab_status + '"]').addClass("act active");
+        $(".comm-tabs .ctab").removeClass("act");
+        if (btn) {
+            $(btn).addClass("act");
+        } else {
+            $('.comm-tabs .ctab[data-status="' + tab_status + '"]').addClass("act");
+        }
 
-        $(".tab-container").hide();
-        $(config.container).show();
+        $(".page-tab-content").removeClass("active").hide();
+        $(config.container).addClass("active").show();
 
         loadCommunityTab(tab_status, community_id);
     }

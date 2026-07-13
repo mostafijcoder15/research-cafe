@@ -1102,6 +1102,34 @@ class AjaxController extends Controller
                 ['msg'=>'Deleted successfully.']
             );
 
+        }elseif($name=="update_session_status"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:events,id',
+                'status' => 'required|in:completed,cancelled',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+            $event = Event::where('id', $req->id)
+                ->where('host_member_id', $user->id)
+                ->firstOrFail();
+
+            // status: 1 = Active; 2 = Completed; 3 = Cancelled
+            $event->session_status = $req->status === 'completed' ? 2 : 3;
+            $event->updated_by = $user->id;
+            $event->save();
+
+            $label = $req->status === 'completed' ? 'Completed' : 'Cancelled';
+
+            return response([
+                'msg' => "Session marked as {$label} successfully.",
+                'status' => $req->status,
+            ]);
+
         }elseif($name=="update_about_yourself"){
 
             $validator = \Validator::make($req->all(), [

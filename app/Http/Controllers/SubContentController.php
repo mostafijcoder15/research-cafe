@@ -321,6 +321,73 @@ class SubContentController extends Controller
                 'percentage'=> $percentage,
                 'completion'=> $completion,
             ];
+        }elseif($name=="session_member_list"){
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $event = Event::where('id', $req->event_id)
+                ->where('host_member_id', $user->id)
+                ->firstOrFail();
+
+            $levelNameToId = [
+                'Student' => 1,
+                'PhD Applicant' => 2,
+                'PhD Student' => 3,
+                'Postdoctoral Researcher' => 4,
+                'Academic Faculty' => 5,
+                'Research Professional' => 6,
+            ];
+
+            $sessionMembers = SeatReservationMembership::with(['member.presentLocation'])
+                ->where('event_id', $event->id)
+                ->when($req->filled('search'), function ($query) use ($req) {
+                    $search = $req->search;
+                    $query->whereHas('member', function ($q) use ($search) {
+                        $q->where(function ($q2) use ($search) {
+                            $q2->where('first_name', 'like', "%{$search}%")
+                                ->orWhere('last_name', 'like', "%{$search}%")
+                                ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ["%{$search}%"])
+                                ->orWhere('email', 'like', "%{$search}%")
+                                ->orWhere('membership_number', 'like', "%{$search}%");
+                        });
+                    });
+                })
+                ->when($req->filled('type') && isset($levelNameToId[$req->type]), function ($query) use ($req, $levelNameToId) {
+                    $query->whereHas('member', function ($q) use ($req, $levelNameToId) {
+                        $q->where('current_level', $levelNameToId[$req->type]);
+                    });
+                })
+                ->when($req->filled('payment'), function ($query) use ($req) {
+                    if ($req->payment === 'paid') {
+                        $query->where(function ($q) {
+                            $q->where('payment_status', 'paid')
+                                ->orWhere('inline_payment', 'paid');
+                        });
+                    } elseif ($req->payment === 'waived') {
+                        $query->where('inline_payment', 'waived');
+                    } elseif ($req->payment === 'pending') {
+                        $query->where(function ($q) {
+                            $q->where('payment_status', 'pending')
+                                ->orWhere(function ($q2) {
+                                    $q2->whereNull('payment_status')
+                                        ->where(function ($q3) {
+                                            $q3->whereNull('inline_payment')
+                                                ->orWhere('inline_payment', 'pending');
+                                        });
+                                });
+                        })->where(function ($q) {
+                            $q->whereNull('inline_payment')
+                                ->orWhere('inline_payment', '!=', 'waived');
+                        });
+                    }
+                })
+                ->orderByDesc('created_at')
+                ->paginate(20);
+
+            $data = [
+                'sessionMembers' => $sessionMembers,
+                'event' => $event,
+            ];
         }
 
 		else $name='default';

@@ -638,12 +638,20 @@ class SubContentController extends Controller
                 'community' => $community,
             ];
         }elseif($name=="community_member_tab_section"){
-            $community = Community::findOrFail($req->community_id);
-            $members = ResearchCafe::where('community_status', 'approve')->get();
+
+            // status: 0 = Pending; 1 = Approved; 2 = Denied
+            $community = Community::with([
+                    'advisor',
+                    'ambassador',
+                    'secretary',
+                    'groupMembers' => function ($q) {
+                        $q->where('status', 1)->with('member');
+                    },
+                ])
+                ->findOrFail($req->community_id);
 
             $data = [
-                'community'=> $community,
-                'members'  => $members,
+                'community' => $community,
             ];
         }elseif($name=="community_admin_tab_section"){
             $community = Community::findOrFail($req->community_id);
@@ -657,25 +665,14 @@ class SubContentController extends Controller
             ];
         }elseif($name=="community_approval_tab_section"){
 
-            $community = Community::findOrFail($req->community_id);
-
-            $leaderIds = collect([
-                $community->advisor_id,
-                $community->ambassador_id,
-                $community->secretary_id,
-            ])
-            ->filter()
-            ->unique()
-            ->values()
-            ->toArray();
-
-            $waitingMembers = ResearchCafe::whereNotIn('id', $leaderIds)
-                ->where('community_status', 'pending')
-                ->get();
+            // status: 0 = Pending; 1 = Approved; 2 = Denied
+            $community = Community::with(['groupMembers' => function ($q) {
+                    $q->where('status', 0)->with('member');
+                }])
+                ->findOrFail($req->community_id);
 
             $data = [
-                'community'      => $community,
-                'waitingMembers' => $waitingMembers,
+                'community' => $community,
             ];
         }
 

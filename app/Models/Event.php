@@ -72,6 +72,7 @@ class Event extends Model
         'published_at',
         'created_by',
         'updated_by',
+        'session_status', // 1 = Active; 2 = Completed; 3 = Cancelled
     ];
 
     /* ================= Relationships ================= */
