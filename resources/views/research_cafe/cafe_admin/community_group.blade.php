@@ -1185,7 +1185,7 @@
                             <button type="button" class="ctab switch_tab" data-status="approval_waiting" onclick="switchTab('approval_waiting', this)">
                                 <i class="fi fi-rr-info"></i>
                                 Approval Waiting
-                                <span class="ctab-badge">12</span>
+                                <span class="ctab-badge" id="approvalWaitingCount">{{ $community->approval_waiting_count ?? 0 }}</span>
                             </button>
                         </div>
                         <button class="btn gen_btn manage-btn">

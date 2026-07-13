@@ -1290,6 +1290,11 @@ class ResearchCafeAdminController extends Controller
                     $query->where('session_format', 'in_person');
                     $query->where('status', 1);
                 },
+
+                // status: 0 = Pending; 1 = Approved; 2 = Denied
+                'groupMembers as approval_waiting_count' => function ($query) {
+                    $query->where('status', 0);
+                },
             ])
             ->findOrFail($id);
 
