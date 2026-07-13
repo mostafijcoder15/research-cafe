@@ -81,36 +81,7 @@
             <span class="gen-badge">Secretary</span>
             </div>
         @endif
-        {{-- <div class="flex-item">
-            <div class="left">
-                JM
-            </div>
-            <div class="right">
-                <div class="bold-line-sm">Prof. James Miller</div>
-                <div class="light-text mt-0">Academic Advisor · University of Oxford</div>
-            </div>
-            <span class="gen-badge dark-blue">Advisor</span>
-        </div>
-        <div class="flex-item">
-            <div class="left">
-                SR
-            </div>
-            <div class="right">
-                <div class="bold-line-sm">Sara Reynolds</div>
-                <div class="light-text mt-0">PhD Computational Biology, Year 1</div>
-            </div>
-            <span class="gen-badge red">Ambassador</span>
-        </div>
-        <div class="flex-item">
-            <div class="left">
-                AK
-            </div>
-            <div class="right">
-                <div class="bold-line-sm">Dr. Aisha Khan</div>
-                <div class="light-text mt-0">Senior Lecturer · Aston University</div>
-            </div>
-            <span class="gen-badge">Secretary</span>
-        </div> --}}
+
     </div>
 </div>
 <div class="rc-card mb-4">
@@ -121,30 +92,48 @@
         <span class="card-title-rc">Members</span>
     </div>
     <div class="row mt-3 member-list">
-        <div class="col-md-6 mb-3">
-            <div class="flex-item">
-                <div class="left">
-                    TN
-                </div>
-                <div class="right">
-                    <div class="bold-line-sm">Tom Nguyen</div>
-                    <div class="light-text mt-0">MSc Data Science</div>
-                    <div class="icon-text mt-0">
-                        <span class="item">
-                            {{-- <i class="fi fi-rr-calendar" title="Joined Date"></i> --}}
-                            Joined:
-                            13 Dec 2025
-                        </span>
+
+        @forelse($members as $member)
+            <div class="col-md-6 mb-3">
+                <div class="flex-item">
+                    @php $hasPhoto = !empty($member->profile_photo); @endphp
+                    <div class="left">
+                        <span class="{{ $hasPhoto ? 'd-none' : '' }}">{{ $member->initials }}</span>
+                        <img src="{{ tmp_aws_media($member->profile_photo) }}"
+                            class="img-fluid {{ !$hasPhoto ? 'd-none' : '' }}" alt="Profile">
+                    </div>
+                    <div class="right">
+                        <div class="bold-line-sm">{{ $member->full_name }}</div>
+                        @php
+                            $levelMap = [
+                                1 => 'Student',
+                                2 => 'PhD Applicant',
+                                3 => 'PhD Student',
+                                4 => 'Postdoctoral Researcher',
+                                5 => 'Academic Faculty',
+                                6 => 'Research Professional',
+                            ];
+                        @endphp
+                        <div class="light-text mt-0">{{ $levelMap[$member->current_level] }}</div>
+                        <div class="icon-text mt-0">
+                            <span class="item">
+                                Joined: {{ $member->created_at->format('d M Y') }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="action_btn delete-member-btn" data-tooltip="Delete" data-id="{{ $member->id }}">
+                        <a href="javascript:void(0)">
+                            <i class="fi fi-rr-trash"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="action_btn" data-tooltip="Delete">
-                    <a href="javascript:void()">
-                        <i class="fi fi-rr-trash"></i>
-                    </a>
-                </div>
             </div>
-        </div>
-        <div class="col-md-6 mb-3">
+        @empty
+            <div class="col-12">
+                <p class="light-text">No approved members yet.</p>
+            </div>
+        @endforelse
+        {{-- <div class="col-md-6 mb-3">
             <div class="flex-item">
                 <div class="left">
                     AM
@@ -209,6 +198,47 @@
                     </a>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 </div>
+
+<script>
+    $(function(){
+        var community_id = "{{ $community->id }}";
+
+        $('.delete-member-btn').on('click', function(){
+            var id = $(this).attr("data-id");
+
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You want to delete this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes!",
+                cancelButtonText: "No!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'community_member_delete']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        setTimeout(function(){
+                           fetch_sub_content(
+                            '#memberContainer',
+                                "{!! route('admin.sub-content', ['name'=>'community_member_tab_section']) !!}"+ "?community_id=" + community_id,
+                            );
+                        }, 1500); // 1.5 seconds delay
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+
+    });
+</script>

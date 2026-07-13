@@ -1201,7 +1201,7 @@
                     <div class="col-lg-8">
                         <!-- ════ FEED TAB ════ -->
                         <div id="feedContainer" class="page-tab-content active tab-container">
-                            <!-- Welcome banner --> 
+                            <!-- Welcome banner -->
                         </div>
                         <!-- /tab-feed -->
                         <!-- ════ EVENTS TAB ════ -->
@@ -1261,9 +1261,9 @@
                                 </div>
                                 <span class="card-title-rc">Upcoming Events</span>
                             </div>
-                            <div class="event-list mt-2"> 
+                            <div class="event-list mt-2">
                                 @if($upcommingEvents->isNotEmpty())
-                                    @foreach($upcommingEvents as $event) 
+                                    @foreach($upcommingEvents as $event)
                                         @php
                                             $tz = 'UTC';
                                             $now = \Carbon\Carbon::now($tz);
@@ -1280,7 +1280,7 @@
                                             <div class="info">
                                                 <div class="bold-line-sm">{{ $event->title}} </div>
                                                 <div class="light-text">
-                                                    {{ $startDateTime->format('g:i A') }} · 
+                                                    {{ $startDateTime->format('g:i A') }} ·
                                                     {{ $event->session_format == 'in_person' ? 'In Person' : 'Online' }}
                                                     @if($event->venueCountry)
                                                         . {{ $event->venueCountry->name }}
@@ -1291,7 +1291,7 @@
                                     @endforeach
                                 @else
                                     <div class="text-danger">No upcoming events</div>
-                                @endif 
+                                @endif
                             </div>
                         </div>
                         <!-- Leadership -->
@@ -1357,7 +1357,7 @@
                                     <div class="flex-item">
                                         <div class="left">
                                             <span class="{{ $hasPhoto ? 'd-none' : '' }}">
-                                                {{ strtoupper(substr(optional($community->secretary)->first_name ?? '', 0, 1) . substr(optional($community->secretary)->last_name ?? '', 0, 1)) }}
+                                                {{ $community->initials }}
                                             </span>
                                             <img
                                                 src="{{ tmp_aws_media(optional($community->secretary)->profile_photo)}}"
@@ -1366,13 +1366,13 @@
                                                 alt="Profile">
                                         </div>
                                         <div class="right">
-                                            <div class="bold-line-sm">{{ optional($community->secretary)->first_name ?? ''}} {{ optional($community->secretary)->last_name ?? ''}}</div>
+                                            <div class="bold-line-sm">{{ optional($community->secretary)->full_name ?? ''}} </div>
                                             <div class="light-text mt-0">{{ optional($community->secretary)->designation ?? ''}}</div>
                                         </div>
                                        <span class="gen-badge">Secretary</span>
                                     </div>
                                 @endif
-                                 
+
                             </div>
                         </div>
                     </div>
@@ -1394,8 +1394,8 @@
                         <div class="create-event-form rc-card mb-4">
                             <form method="POST" action="{{route('admin.ajax-post', ['name'=>'community_event_store'])}}"  class="event_form">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                                <input type="hidden" name="create_type" value="community_event"/> 
-                                <input type="hidden" name="community_id" value="{{ $community->id }}"/> 
+                                <input type="hidden" name="create_type" value="community_event"/>
+                                <input type="hidden" name="community_id" value="{{ $community->id }}"/>
                                 <div class="row">
                                     <div class="col-md-12 form-group mb-3">
                                         <label class="form-label">Event Title <span class="req">*</span></label>
@@ -1541,7 +1541,7 @@
         </div>
     </div>
 </div>
- 
+
 @endsection
 
 @push('js')
@@ -1594,19 +1594,19 @@
         loadCommunityTab(tab_status, community_id);
     }
 
-    $(function(){ 
+    $(function(){
         $('.event_form').on('submit', function(event){
             event.preventDefault();
-            var self = $(this); 
-            ajax_form(self, function(form, res){  
+            var self = $(this);
+            ajax_form(self, function(form, res){
                fetch_sub_content(
                 '#manage_event_list',
                     "{!! route('admin.sub-content', ['name'=>'manage_community_event_list']) !!}"+ "?community_id=" + community_id,
                 );
             });
-        }); 
+        });
 
-        loadCommunityTab('feed', community_id); 
+        loadCommunityTab('feed', community_id);
 
         // prefetch tab content on hover so the first click feels instant
         $(document).on("mouseenter", ".switch_tab", function () {
@@ -1646,8 +1646,8 @@
                 '#manage_event_list',url
             );
         });
-        
-    }); 
+
+    });
 
     /* ── COMPOSE ── */
     function openCompose() {

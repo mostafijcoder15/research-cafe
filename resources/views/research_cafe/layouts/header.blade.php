@@ -233,8 +233,8 @@
                                     <i class="fi fi-rr-user"></i>
                                     My Profile
                                 </a>
-                            </li> --}} 
-    
+                            </li> --}}
+
                             {{-- @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 2) <!--2 for approved-->
                                 <li class="list-inline-item mb-0">
                                     <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']) ? 'current' : '' }}">
@@ -311,7 +311,7 @@
                                     </div>
                                 </div>
                             </li> --}}
-    
+
                             <li class="list-inline-item mb-0">
                                 <a href="{{ route('cafe.logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                     <i class="fi fi-rr-sign-out-alt"></i>
@@ -327,7 +327,7 @@
             </div><!--end container-->
         </div><!--end tagline-->
         <!-- TAGLINE END-->
-    
+
         <div class="my_profile_toggle_part">
             <div class="container">
                 <!-- Cafe Portal-->
@@ -517,11 +517,14 @@
                                                 <td>{{ $cafeProfile->university }}</td>
                                             </tr>
                                         @endif
-                                        @if(!empty($cafeProfile->designation))
-                                            <tr>
-                                                <td>Designation</td>
-                                                <td>{{ $cafeProfile->designation }}</td>
-                                            </tr>
+                                        {{-- Not Allow designation for student --}}
+                                        @if(in_array($cafeProfile->current_level, [4,6]))
+                                            @if(!empty($cafeProfile->designation))
+                                                <tr>
+                                                    <td>Designation</td>
+                                                    <td>{{ $cafeProfile->designation }}</td>
+                                                </tr>
+                                            @endif
                                         @endif
                                         @if(!empty($cafeProfile->institute_country))
                                         <tr>
@@ -625,12 +628,13 @@
                                                 <input type="text" class="form-control" name="institute_name" value="{{ $cafeProfile->university }}" autocomplete="off">
                                             </div>
                                         @endif
-                                        {{-- @if(!empty($cafeProfile->designation)) --}}
+
+                                        @if(in_array($cafeProfile->current_level, [4,6]))
                                             <div class="col-md-12 form-group mb-3">
                                                 <label class="form-label" for="designation">Designation</label>
                                                 <input type="text" class="form-control" name="designation" value="{{ $cafeProfile->designation }}" autocomplete="off">
                                             </div>
-                                        {{-- @endif --}}
+                                        @endif
                                         @if(!empty($cafeProfile->institute_country))
                                             <div class="col-md-6 form-group mb-3">
                                                 <label class="form-label" for="location">Location</label>
@@ -648,30 +652,30 @@
                                                 <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>
                                                     Student
                                                 </option>
-    
+
                                                 <option value="2" {{ $cafeProfile->current_level == 2 ? 'selected' : '' }}>
                                                     PhD Applicant
                                                 </option>
-    
+
                                                 <option value="3" {{ $cafeProfile->current_level == 3 ? 'selected' : '' }}>
                                                     PhD Student
                                                 </option>
-    
+
                                                 <option value="4" {{ $cafeProfile->current_level == 4 ? 'selected' : '' }}>
                                                     Postdoctoral Researcher
                                                 </option>
-    
+
                                                 <option value="5" {{ $cafeProfile->current_level == 5 ? 'selected' : '' }}>
                                                     Academic Faculty
                                                 </option>
-    
+
                                                 <option value="6" {{ $cafeProfile->current_level == 6 ? 'selected' : '' }}>
                                                     Research Professional
                                                 </option>
                                             </select>
-    
+
                                             <input type="hidden" name="current_level" value="{{ $cafeProfile->current_level }}">
-    
+
                                         </div>
                                         @php
                                             $academicLevels = [
@@ -688,7 +692,7 @@
                                                 '10' => 'Post Doctoral',
                                             ];
                                         @endphp
-    
+
                                         <div class="col-md-12 form-group mb-3">
                                             <label class="form-label" for="height_academic_level">Highest Academic Level</label>
                                             @if(in_array($cafeProfile->current_level, [1,2,3,5]))
@@ -721,7 +725,7 @@
                                                     @endif
                                                 </select>
                                             @endif
-    
+
                                         </div>
                                         <div class="col-md-12 form-group mb-3">
                                             <label class="form-label" for="joining_purpose">Purpose of Joining</label>
@@ -767,7 +771,7 @@
                                                         <input type="checkbox" name="joining_purpose[]" value="7" {{ in_array(7, $purposes) ? 'checked' : '' }} id="advance_freelancing_work"/>
                                                         <span>To advance my research skills for freelancing work.</span>
                                                     </label>
-    
+
                                                     <label>
                                                         <input type="checkbox" name="joining_purpose[]" value="8" {{ in_array(8, $purposes) ? 'checked' : '' }} id="career_growth"/>
                                                         <span>To gain research skills for my career growth.</span>
@@ -782,7 +786,7 @@
                                                     </label>
                                                 @endif
                                             </div>
-    
+
                                             <input type="text"
                                                 class="form-control mt-2 {{ in_array(9, $purposes) ? '' : 'd-none' }}"
                                                 name="others_joining_purpose_reaseons"
@@ -858,9 +862,9 @@
                                             <input type="radio" name="radio"/>
                                             <span>No</span>
                                         </label>
-                                    </div> 
+                                    </div>
                                     <span class="simpl_bdg red_bdg">No</span>
-                                   <span class="simpl_bdg green_bdg">No</span> 
+                                   <span class="simpl_bdg green_bdg">No</span>
                                 </div>
                             </div> --}}
                             {{-- <div>
@@ -870,7 +874,7 @@
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="row">
                     <div class="col-md-12 text-end mb-3">
                         <button type="button" class="btn gen_btn_cl my_profile_toggle_close me-0">Close</button>
@@ -883,7 +887,7 @@
                 </div>
             </div>
         </div>
-    
+
         <div class="container">
             <!-- Logo container-->
             <a class="logo" href="{{ url('dashboard') }}">
@@ -893,7 +897,7 @@
                 </span>
                 <img src="{{ asset('/web/images/ra-cafe-logo-white.png') }}" height="24" class="logo-dark-mode" alt="">
             </a>
-    
+
             {{-- @if(!empty($cafeProfile->membership_number))
                 <div class="membership_no">
                     Your Membership Number: &nbsp;<strong>{{ $cafeProfile->membership_number }}</strong>
@@ -910,8 +914,8 @@
                 @endif
                 {{-- <span class="gen-badge"><i class="fi fi-rr-memo-circle-check"></i>Community Secretary</span> --}}
             </div>
-    
-    
+
+
             <!-- End Logo container-->
             <div class="menu-extras">
                 <div class="menu-item">
@@ -926,7 +930,7 @@
                     <!-- End mobile menu toggle-->
                 </div>
             </div>
-    
+
             <div id="navigation">
                 <!-- Navigation Menu-->
                 <ul class="navigation-menu nav-light">
@@ -1022,18 +1026,18 @@
                                     </li>
                                 </ul>
                             </li> --}}
-                            <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Café Community</a></li>
+                            {{-- <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Café Community</a></li> --}}
                             {{-- <li><a href="javascript:void()" class="sub-menu-item modal_view" data-link="{{ url('header-resource-modal') }}">Resource</a></li> --}}
                             {{-- @php
                                 $cafeUser = \Auth::guard('researchcafe')->user();
                             @endphp --}}
-    
+
                            {{-- @if($cafeUser)
-    
+
                                  @if(in_array($cafeUser->current_level, [3,4]))
                                     <li><a href="javascript:void(0)" class="sub-menu-item">Become P2P Consultant</a></li>
                                 @endif
-    
+
                                 {{-- @if(in_array($cafeUser->current_level, [5,6]))
                                     <li><a href="javascript:void(0)" class="sub-menu-item">Become a Consultant</a></li>
                                 @endif
@@ -1045,7 +1049,7 @@
     </div>
     @if(Request::is('dashboard'))
     <!-- Welcome banner -->
-                                               
+
         @if(in_array($cafeProfile->current_level, [3,4,5,6]))
             @if($cafeProfile->host_dashboard_access === 0)
                 <div class="host-banner" id="hostBanner">
