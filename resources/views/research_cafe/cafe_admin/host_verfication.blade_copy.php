@@ -522,7 +522,7 @@ let applications = [
         institution: 'University of Oxford',
         field: 'Quantum Information Theory',
         profileUrl: 'https://www.linkedin.com/in/rohanmehta',
-        interests: ['Webinars / Talks', 'Research Internships'],
+        interests: ['Workshop', 'Research Internships'],
         bio: 'Third-year PhD candidate researching error correction in quantum computing. Keen to share accessible introductions to quantum theory and mentor undergraduates interested in the field through short internships.',
         submitted: '2026-06-12',
         status: 'pending',
@@ -550,7 +550,7 @@ let applications = [
         institution: 'Unaffiliated',
         field: 'History of Science',
         profileUrl: '',
-        interests: ['Webinars / Talks'],
+        interests: ['Workshop'],
         bio: 'Independent historian writing about the history of scientific institutions. Interested in hosting public talks on the history of academia.',
         submitted: '2026-06-05',
         status: 'rejected',
@@ -592,7 +592,7 @@ let applications = [
         institution: 'Kyoto University',
         field: 'Linguistics & Cognitive Science',
         profileUrl: 'https://scholar.google.com/citations?user=hsuzuki',
-        interests: ['Courses', 'Webinars / Talks'],
+        interests: ['Courses', 'Workshop'],
         bio: 'Professor of cognitive linguistics interested in offering an introductory course on psycholinguistics for graduate students worldwide, alongside occasional public talks.',
         submitted: '2026-06-14',
         status: 'pending',
@@ -606,7 +606,7 @@ let applications = [
         institution: 'Edinburgh Bioscience Ltd.',
         field: 'Synthetic Biology',
         profileUrl: 'https://www.linkedin.com/in/danielobi',
-        interests: ['Webinars / Talks', 'Mentorship Sessions', 'Freelance Projects'],
+        interests: ['Workshop', 'Mentorship Sessions', 'Freelance Projects'],
         bio: 'R&D lead at a biotech startup with a background in academic synthetic biology research. Interested in mentoring PhDs transitioning to industry and offering freelance consulting.',
         submitted: '2026-06-07',
         status: 'rejected',
@@ -617,7 +617,7 @@ let applications = [
 let activeFilter = 'all';
 let activeAppId = null;
 
-const interestPriority = ['Workshops','Courses','Webinars / Talks','Mentorship Sessions','Research Internships','Freelance Projects'];
+const interestPriority = ['Workshops','Courses','Workshop','Mentorship Sessions','Research Internships','Freelance Projects'];
 
 function initials(name) {
     return name.replace(/^(Dr\.|Prof\.)\s*/i,'').split(' ').map(p => p[0]).slice(0,2).join('').toUpperCase();
