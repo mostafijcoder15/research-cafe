@@ -423,7 +423,7 @@ class AjaxController extends Controller
                 'title'       => 'required|string|max:255',
                 'summary'     => 'required|string',
                 'event_by'    => 'required|string|max:255',
-                'banner'      => 'nullable|image|dimensions:width=1200,height=630',
+                'banner'      => 'nullable|image|dimensions:min_width=1200,min_height=630',
                 'description' => 'required|string',
                 'session_format' => 'required|in:online,in_person',
                 'admission_type' => 'required|in:free,paid',
@@ -465,7 +465,7 @@ class AjaxController extends Controller
                 'summary.required' => 'Event summary is required.',
                 // Banner
                 'banner.image' => 'Banner must be an image file.',
-                'banner.dimensions' => 'Banner size must be 1200x630 pixels.',
+                'banner.dimensions' => 'Banner must be at least 1200x630 pixels.',
 
                 'description.required' => 'Event description is required.',
 
@@ -670,7 +670,7 @@ class AjaxController extends Controller
                 'title'       => 'required|string|max:255',
                 'summary'     => 'required|string',
                 'event_by'    => 'required|string|max:255',
-                'banner'      => 'nullable|image|dimensions:width=1200,height=630',
+                'banner'      => 'nullable|image|dimensions:min_width=1200,min_height=630',
                 'description' => 'required|string',
                 'session_format' => 'required|in:online,in_person',
                 'admission_type' => 'required|in:free,paid', 
@@ -705,7 +705,7 @@ class AjaxController extends Controller
                 'summary.required' => 'Event summary is required.',
                 // Banner
                 'banner.image' => 'Banner must be an image file.',
-                'banner.dimensions' => 'Banner size must be 1200x630 pixels.',
+                'banner.dimensions' => 'Banner must be at least 1200x630 pixels.',
 
                 'description.required' => 'Event description is required.',
 

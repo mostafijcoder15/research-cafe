@@ -370,6 +370,9 @@ textarea {
 .ql-editor b {
     font-weight: 700 !important;
 }
+.ql-editor.ql-blank:focus::before {
+    content: none !important;
+}
 
 /* ═══════════════════════════════════════
    RADIO CARDS
@@ -1823,7 +1826,7 @@ textarea {
                                                 <div id="banner-placeholder" @if($bannerUrl) style="display:none;" @endif>
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                    <div class="upload-sub">PNG, JPG · Min 1200×630</div>
                                                 </div>
 
                                                 <img id="banner-preview" class="upload-preview"
@@ -2663,8 +2666,8 @@ textarea {
             const height = imgCheck.height;
 
             // ✅ DIMENSION CHECK
-            if (width !== 1200 || height !== 630) {
-                pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`, 'error');
+            if (width < 1200 || height < 630) {
+                pop_up_msg(`Image must be at least 1200×630. Got ${width}×${height}`, 'error');
                 input.value = "";
                 return;
             }
@@ -3352,6 +3355,7 @@ textarea {
 
             var quill = new Quill(editor, {
                 theme: 'snow',
+                placeholder: 'Add a Description ...',
                 modules: { toolbar: toolbarOptions }
             });
 

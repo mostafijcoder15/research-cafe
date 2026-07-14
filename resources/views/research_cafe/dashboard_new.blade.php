@@ -2065,7 +2065,8 @@
                                 <div class="card h-100">
                                     <div class="card-thumb">
                                         <div class="thumb-bg">
-                                            <img src="{{ asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
+                                            @php $bannerUrl = !empty($event->banner) ? tmp_aws_media($event->banner) : ''; @endphp
+                                            <img src="{{ $bannerUrl ?: asset('web/images/event_bg.jfif') }}" class="img-fluid" alt="">
                                         </div>
                                         <div class="thumb-overlay"></div>
                                         <div class="thumb-badges">
@@ -2564,7 +2565,8 @@
                                     <div class="card h-100">
                                         <div class="card-thumb">
                                             <div class="thumb-bg">
-                                                <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                                @php $bannerUrl = !empty($workshop->banner) ? tmp_aws_media($workshop->banner) : ''; @endphp
+                                                <img src="{{ $bannerUrl ?: asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
@@ -3071,7 +3073,8 @@
                                     <div class="card h-100">
                                         <div class="card-thumb">
                                             <div class="thumb-bg">
-                                                <img src="{{ asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
+                                                @php $bannerUrl = !empty($course->banner) ? tmp_aws_media($course->banner) : ''; @endphp
+                                                <img src="{{ $bannerUrl ?: asset('web/images/course_bg.jfif') }}" class="img-fluid" alt="">
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php

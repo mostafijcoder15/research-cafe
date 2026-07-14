@@ -370,6 +370,9 @@ textarea {
 .ql-editor b {
     font-weight: 700 !important;
 }
+.ql-editor.ql-blank:focus::before {
+    content: none !important;
+}
 
 /* ═══════════════════════════════════════
    RADIO CARDS
@@ -1857,25 +1860,16 @@ textarea {
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Course Banner</label>
                                             <div class="upload-zone flex-grow-1" id="banner-zone">
-                                                <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;"/>
+                                                <input type="file" name="banner" id="banner-input" class="form-control" accept="image/*" style="display:none;"/>
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                    <div class="upload-sub">PNG, JPG · Min 1200×630</div>
                                                 </div>
                                                 <img id="banner-preview" class="upload-preview" style="display:none;"/>
                                                 <button type="button" id="banner-remove">✕</button>
-                                            </div>
-
-                                            {{-- <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
-                                                <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
-                                                <div id="banner-placeholder">
-                                                    <i class="fi fi-rr-picture d-flex"></i>
-                                                    <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
-                                                </div>
-                                                <img id="banner-preview" class="upload-preview"/>
-                                            </div> --}}
+                                            </div> 
+                                            
                                         </div>
                                     </div>
                                 </div>
@@ -1888,9 +1882,7 @@ textarea {
                                             hidden
                                         ></textarea>
 
-                                        <div class="editor" style="height:250px;">
-                                            <p>Add a Description ...</p>
-                                        </div>
+                                        <div class="editor" style="height:250px;"></div>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -2435,6 +2427,7 @@ textarea {
 
             var quill = new Quill(editor, {
                 theme: 'snow',
+                placeholder: 'Add a Description ...',
                 modules: { toolbar: toolbarOptions }
             });
 
@@ -2579,9 +2572,8 @@ textarea {
             const height = imgCheck.height;
 
             //  dimension check
-            if (width !== 1200 || height !== 630) {
-                // alert(`Image must be 1200×630. Got ${width}×${height}`);
-                    pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`,'error');
+            if (width < 1200 || height < 630) {
+                    pop_up_msg(`Image must be at least 1200×630. Got ${width}×${height}`,'error');
                 input.value = "";
                 return;
             }

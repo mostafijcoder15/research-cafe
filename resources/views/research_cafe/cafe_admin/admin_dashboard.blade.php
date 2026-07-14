@@ -682,6 +682,11 @@
                                                     @endif
                                                 </span>
                                                 <span class="gen-badge {{ $levelClasses[$session->create_type] ?? '' }}">{{ $levelLabels[$session->create_type] ?? '' }}</span>
+                                                @if($session->created_at)
+                                                    <div class="light-text mt-1">
+                                                        Submitted {{ \Carbon\Carbon::parse($session->created_at)->format('d M Y, g:i A') }}
+                                                    </div>
+                                                @endif
                                             </div>
                                         @endforeach 
                                     </div>

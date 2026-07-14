@@ -370,6 +370,9 @@ textarea {
 .ql-editor b {
     font-weight: 700 !important;
 }
+.ql-editor.ql-blank:focus::before {
+    content: none !important;
+}
 
 /* ═══════════════════════════════════════
    RADIO CARDS
@@ -1861,7 +1864,7 @@ textarea {
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                    <div class="upload-sub">PNG, JPG · Min 1200×630</div>
                                                 </div>
 
                                                 <img id="banner-preview" class="upload-preview" style="display:none;" />
@@ -1880,9 +1883,7 @@ textarea {
                                             hidden
                                         ></textarea>
 
-                                        <div class="editor" style="height:250px;">
-                                            <p>Add a Description ...</p>
-                                        </div>
+                                        <div class="editor" style="height:250px;"></div>
                                     </div>
                                 </div>
 
@@ -2427,9 +2428,8 @@ textarea {
                 const height = imgCheck.height;
 
                 //  dimension check
-                if (width !== 1200 || height !== 630) {
-                    // alert(`Image must be 1200×630. Got ${width}×${height}`);
-                     pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`,'error');
+                if (width < 1200 || height < 630) {
+                     pop_up_msg(`Image must be at least 1200×630. Got ${width}×${height}`,'error');
                     input.value = "";
                     return;
                 }
@@ -2771,6 +2771,7 @@ textarea {
 
             var quill = new Quill(editor, {
                 theme: 'snow',
+                placeholder: 'Add a Description ...',
                 modules: { toolbar: toolbarOptions }
             });
 

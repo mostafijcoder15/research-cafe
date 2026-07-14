@@ -370,6 +370,9 @@ textarea {
 .ql-editor b {
     font-weight: 700 !important;
 }
+.ql-editor.ql-blank:focus::before {
+    content: none !important;
+}
 
 /* ═══════════════════════════════════════
    RADIO CARDS
@@ -1896,17 +1899,9 @@ textarea {
                                     <div class="col-md-6 d-flex flex-column">
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Course Banner</label>
-                                            {{-- <div class="upload-zone flex-grow-1" id="banner-zone" onclick="document.getElementById('banner-input').click()">
-                                                <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;" onchange="previewBanner(this)"/>
-                                                <div id="banner-placeholder">
-                                                    <i class="fi fi-rr-picture d-flex"></i>
-                                                    <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
-                                                </div>
-                                                <img id="banner-preview" class="upload-preview"/>
-                                            </div> --}}
+                                            @php $bannerUrl = !empty($editCourse->banner) ? tmp_aws_media($editCourse->banner) : ''; @endphp
                                             <input type="hidden" name="old_banner" id="old-banner"
-                                                value="{{ isset($editCourse->banner) ? tmp_aws_media($editCourse->banner) : '' }}">
+                                                value="{{ $bannerUrl }}">
 
                                             <!-- REMOVE FLAG -->
                                             <input type="hidden" name="remove_banner" id="remove-banner" value="0">
@@ -1915,15 +1910,17 @@ textarea {
                                                 <input type="file" name="banner" id="banner-input"
                                                     accept="image/*" style="display:none;" />
 
-                                                <div id="banner-placeholder">
+                                                <div id="banner-placeholder" @if($bannerUrl) style="display:none;" @endif>
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
+                                                    <div class="upload-sub">PNG, JPG · Min 1200×630</div>
                                                 </div>
 
-                                                <img id="banner-preview" class="upload-preview" style="display:none;" />
+                                                <img id="banner-preview" class="upload-preview"
+                                                    @if($bannerUrl) src="{{ $bannerUrl }}" style="display:block;" @else style="display:none;" @endif />
 
-                                                <button type="button" id="banner-remove">✕</button>
+                                                <button type="button" id="banner-remove"
+                                                    @if($bannerUrl) style="display:block;" @endif>✕</button>
                                             </div>
                                         </div>
                                     </div>
@@ -3106,18 +3103,25 @@ textarea {
     });
 
     // ON LOAD → SHOW OLD IMAGE (EDIT MODE)
-    window.addEventListener('DOMContentLoaded', function () {
-        const oldImage = document.getElementById('old-banner').value;
+    // ON LOAD → SHOW OLD IMAGE (EDIT MODE)
+    function showExistingBanner() {
+        const oldImage = document.getElementById('old-banner')?.value;
+        if (!oldImage) return;
 
-        if (oldImage) {
-            const img = document.getElementById('banner-preview');
-            img.src = oldImage;
-            img.style.display = 'block';
+        const img = document.getElementById('banner-preview');
+        if (!img) return;
 
-            document.getElementById('banner-placeholder').style.display = 'none';
-            document.getElementById('banner-remove').style.display = 'block';
-        }
-    });
+        img.src = oldImage;
+        img.style.display = 'block';
+        document.getElementById('banner-placeholder').style.display = 'none';
+        document.getElementById('banner-remove').style.display = 'block';
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showExistingBanner);
+    } else {
+        showExistingBanner();
+    }
 
     // FILE CHANGE → PREVIEW NEW IMAGE
     document.getElementById('banner-input').addEventListener('change', function () {
@@ -3136,8 +3140,8 @@ textarea {
             const height = imgCheck.height;
 
             // ✅ DIMENSION CHECK
-            if (width !== 1200 || height !== 630) {
-                pop_up_msg(`Image must be 1200×630. Got ${width}×${height}`, 'error');
+            if (width < 1200 || height < 630) {
+                pop_up_msg(`Image must be at least 1200×630. Got ${width}×${height}`, 'error');
                 input.value = "";
                 return;
             }
@@ -3825,6 +3829,7 @@ textarea {
 
             var quill = new Quill(editor, {
                 theme: 'snow',
+                placeholder: 'Add a Description ...',
                 modules: { toolbar: toolbarOptions }
             });
 

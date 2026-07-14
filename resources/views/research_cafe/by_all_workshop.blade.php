@@ -856,7 +856,8 @@ font-size: .9rem;
                                     <div class="card h-100">
                                         <div class="card-thumb">
                                             <div class="thumb-bg">
-                                                <img src="{{ asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                                @php $bannerUrl = !empty($event->banner) ? tmp_aws_media($event->banner) : ''; @endphp
+                                                <img src="{{ $bannerUrl ?: asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
