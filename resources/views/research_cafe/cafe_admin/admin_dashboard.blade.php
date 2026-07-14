@@ -479,11 +479,7 @@
                                     @forelse($upcomingEvents as $event)
                                         @php
                                             $totalReg    = $event->event_reg_members_count ?? 0;
-                                            $maxCapacity = (int) ($event->capacity ?? 0);
-                                            // $percentage  = $maxCapacity > 0
-                                            //     ? min(100, ($totalReg / $maxCapacity) * 100)
-                                            //     : 0;
-                                            // $filledPercent = round($percentage);
+                                            $maxCapacity = (int) ($event->capacity ?? 0); 
                                         @endphp
                                         <div class="list-row">
                                             <a href="{{ url($adminRouteMap[$event->create_type] . $event->id) }}">
@@ -510,48 +506,7 @@
                                             <span class="list-label">No upcoming events</span>
                                         </div>
                                     @endforelse
-                                    {{-- <div class="list-row">
-                                        <span class="list-label">
-                                            Research Methods Symposium
-                                            <span class="d-block">184/200</span>
-                                        </span>
-                                        <span class="list-val">92%</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label">
-                                            PhD Supervisor Forum
-                                            <span class="d-block">78/100</span>
-                                        </span>
-                                        <span class="list-val">78%</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label">
-                                            Qualitative Methods Workshop
-                                            <span class="d-block">52/80</span>
-                                        </span>
-                                        <span class="list-val">65%</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label">
-                                            Research Methods Symposium
-                                            <span class="d-block">184/200</span>
-                                        </span>
-                                        <span class="list-val">92%</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label">
-                                            PhD Supervisor Forum
-                                            <span class="d-block">78/100</span>
-                                        </span>
-                                        <span class="list-val">78%</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label">
-                                            Qualitative Methods Workshop
-                                            <span class="d-block">52/80</span>
-                                        </span>
-                                        <span class="list-val">65%</span>
-                                    </div> --}}
+                                     
                                 </div>
                                 
                                 @if($upcomingEvents->count() > 5)
@@ -679,73 +634,7 @@
                                     @else
                                         <span class="text-danger">No upcoming sessions</span>
                                     @endif
-                                    {{-- <div class="list-row d-block workshop">
-                                        <div class="row">
-                                            <div class="col-md-10">
-                                                <div class="event-item">
-                                                    <div class="date">
-                                                        <div class="month">Jun</div>
-                                                        <div class="day">3</div>
-                                                    </div>
-                                                    <div class="info">
-                                                        <div class="bold-line-sm">UK Community Networking Night</div>
-                                                        <div class="icon-text">
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-computer"></i>
-                                                                Online
-                                                                <a href="https://www.lipsum.com/" class="ms-2" target="_blank">
-                                                                    https://www.lipsum.com/
-                                                                </a>
-                                                            </span>
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-users"></i>
-                                                                78 registered
-                                                            </span>
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-pound"></i>
-                                                                £25
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-2 text-end">
-                                                <span class="gen-badge dark-blue">Upcoming</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="list-row d-block course">
-                                        <div class="row">
-                                            <div class="col-md-10">
-                                                <div class="event-item">
-                                                    <div class="date">
-                                                        <div class="month">Jun</div>
-                                                        <div class="day">18</div>
-                                                    </div>
-                                                    <div class="info">
-                                                        <div class="bold-line-sm">AI in Research: Ethics &amp; Tools</div>
-                                                        <div class="icon-text">
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-marker"></i>
-                                                                Mancherter
-                                                            </span>
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-users"></i>
-                                                                52 registered
-                                                            </span>
-                                                            <span class="item">
-                                                                <i class="fi fi-rr-pound"></i>
-                                                                £60
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-2 text-end">
-                                                <span class="gen-badge orange">Draft</span>
-                                            </div>
-                                        </div>
-                                    </div> --}}
+                                    
                                 </div>
                             </div>
                         </div>
@@ -876,122 +765,7 @@
                             @else
                                 <span class="text-danger"> No communities data found.</span>
                             @endif
-                            {{-- <div class="col-lg-6 col-md-6">
-                                <div class="community-card">
-                                    <div class="community-icon">
-                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">Computational Science</div>
-                                        <span class="gen-badge country">
-                                            <i class="fi fi-rr-globe fi-sm"></i>
-                                            Country
-                                        </span>
-                                        <span class="icon-text d-inline-flex ms-2">
-                                            <span class="item">
-                                                <i class="fi fi-rr-users"></i>
-                                                72 members
-                                            </span>
-                                        </span>
-                                        <div class="icon-text">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                17 events
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-blog-text"></i>
-                                                13 posts
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="community-card">
-                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
-                                    <div>
-                                        <div class="bold-line-sm">African Academia</div>
-                                        <span class="gen-badge campus">
-                                            <i class="fi fi-rr-bank fi-sm"></i>
-                                            Campus
-                                        </span>
-                                        <span class="icon-text d-inline-flex ms-2">
-                                            <span class="item">
-                                                <i class="fi fi-rr-users"></i>
-                                                72 members
-                                            </span>
-                                        </span>
-                                        <div class="icon-text">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                17 events
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-blog-text"></i>
-                                                13 posts
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="community-card">
-                                    <div class="community-icon"><i class="fi fi-rr-network-user d-flex"></i></div>
-                                    <div>
-                                        <div class="bold-line-sm">STEM Education</div>
-                                        <span class="gen-badge campus">
-                                            <i class="fi fi-rr-bank fi-sm"></i>
-                                            Campus
-                                        </span>
-                                        <span class="icon-text d-inline-flex ms-2">
-                                            <span class="item">
-                                                <i class="fi fi-rr-users"></i>
-                                                72 members
-                                            </span>
-                                        </span>
-                                        <div class="icon-text">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                17 events
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-blog-text"></i>
-                                                13 posts
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="community-card">
-                                    <div class="community-icon">
-                                        <img src="{{ asset('assets/img/flags/4x3/gr.svg') }}" class="img-fluid" alt="">
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">Genomics & Bioinformatics</div>
-                                        <span class="gen-badge country">
-                                            <i class="fi fi-rr-globe fi-sm"></i>
-                                            Country
-                                        </span>
-                                        <span class="icon-text d-inline-flex ms-2">
-                                            <span class="item">
-                                                <i class="fi fi-rr-users"></i>
-                                                72 members
-                                            </span>
-                                        </span>
-                                        <div class="icon-text">
-                                            <span class="item">
-                                                <i class="fi fi-rr-calendar"></i>
-                                                17 events
-                                            </span>
-                                            <span class="item">
-                                                <i class="fi fi-rr-blog-text"></i>
-                                                13 posts
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> --}}
+                             
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -1115,40 +889,7 @@
                                             </div>
                                         @endforeach
                                     @endif
-                                    {{-- <div class="list-row">
-                                        <span class="list-label">
-                                            <div class="d-flex gap-2">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Member">
-                                                </div>
-                                                <div class="d-flex flex-column">
-                                                    <span class="theme-bold">Prof. Tanaka Kenji</span>
-                                                    <span class="role-faculty">Academic Faculty</span>
-                                                </div>
-                                            </div>
-                                        </span>
-                                        <span class="list-val">
-                                            02 Jul 2026
-                                            <span class="light-text d-block mt-0">12:00 AM</span>
-                                        </span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label">
-                                            <div class="d-flex gap-2">
-                                                <div class="avatar">
-                                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Member">
-                                                </div>
-                                                <div class="d-flex flex-column">
-                                                    <span class="theme-bold">Marcus Bergström</span>
-                                                    <span class="role-postdoc">Postdoctoral Researcher</span>
-                                                </div>
-                                            </div>
-                                        </span>
-                                        <span class="list-val">
-                                            02 Jul 2026
-                                            <span class="light-text d-block mt-0">12:00 AM</span>
-                                        </span>
-                                    </div> --}}
+                                    
                                 </div>
                             </div>
                         </div>
@@ -1160,7 +901,7 @@
                                     <i class="fi fi-rr-info"></i>
                                 </div>
                                 <span class="card-title-rc">User Type</span>
-                                <span class="light-text">Based on all members</span>
+                                <span class="light-text">{{ $totalMembers }} Members</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">
                                 <div class="list-rows">
@@ -1189,30 +930,7 @@
                                             <span class="list-val">{{ $levelCounts[$level] ?? 0 }}</span>
                                         </div>
                                     @endforeach
-                                    {{-- <div class="list-row">
-                                        <span class="list-label role-student">Student</span>
-                                        <span class="list-val">37</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label role-phd-applicant">PhD Applicant</span>
-                                        <span class="list-val">37</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label role-phd-student">PhD Student</span>
-                                        <span class="list-val">37</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label role-faculty">Academic Faculty</span>
-                                        <span class="list-val">12</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label role-postdoc">Postdoctoral Researcher</span>
-                                        <span class="list-val">26</span>
-                                    </div>
-                                    <div class="list-row">
-                                        <span class="list-label role-research">Research Professional</span>
-                                        <span class="list-val">54</span>
-                                    </div> --}}
+                                    
                                 </div>
                             </div>
                         </div>

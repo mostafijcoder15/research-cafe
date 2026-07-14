@@ -379,10 +379,22 @@
             <div class="review-action-bar">
                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                 <div class="d-flex gap-3">
-                    <button class="btn-rc btn-outline" type="submit" data-action="draft" {{ $editEvent->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
-                    <button class="btn-rc btn-rc-primary" type="submit" @if($editEvent->action_type === 'publish') data-action="publish"  @else data-action="pending" @endif  onclick="document.getElementById('pub-modal').classList.add('active')">
-                    <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
-                    </button>
+                    @if(!in_array($editEvent->action_type, ['pending', 'publish']))
+                        <button class="btn-rc btn-outline" type="submit" data-action="draft">Save as Draft</button>
+                    @endif
+                    @if($editEvent->action_type === 'pending')
+                        <button class="btn-rc btn-rc-primary" type="button" disabled>
+                            <i class="fi fi-rr-check-circle d-flex"></i>In Review
+                        </button>
+                    @elseif($editEvent->action_type === 'publish')
+                        <button class="btn-rc btn-rc-primary" type="button" disabled>
+                            <i class="fi fi-rr-check-circle d-flex"></i>Active
+                        </button>
+                    @else
+                        <button class="btn-rc btn-rc-primary" type="submit" data-action="pending" onclick="document.getElementById('pub-modal').classList.add('active')">
+                            <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
+                        </button>
+                    @endif
                 </div>
             </div>
         </div>
@@ -394,10 +406,22 @@
             <div class="publish-panel">
                 <div class="publish-panel-title">Ready to go live?</div>
                 <div class="publish-panel-desc">Your workshop will be visible to your selected audience immediately after publishing.</div>
-                <button class="btn btn-white w-100 justify-content-center" type="submit" @if($editEvent->action_type === 'publish') data-action="publish"  @else data-action="pending" @endif  onclick="document.getElementById('pub-modal').classList.add('active')">
-                <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
-                </button>
-                <button class="btn-ghost-white w-100" type="submit" data-action="draft" {{ $editEvent->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
+                @if($editEvent->action_type === 'pending')
+                    <button class="btn btn-white w-100 justify-content-center" type="button" disabled>
+                        <i class="fi fi-rr-check-circle d-flex"></i>In Review
+                    </button>
+                @elseif($editEvent->action_type === 'publish')
+                    <button class="btn btn-white w-100 justify-content-center" type="button" disabled>
+                        <i class="fi fi-rr-check-circle d-flex"></i>Active
+                    </button>
+                @else
+                    <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="pending" onclick="document.getElementById('pub-modal').classList.add('active')">
+                        <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
+                    </button>
+                @endif
+                @if(!in_array($editEvent->action_type, ['pending', 'publish']))
+                    <button class="btn-ghost-white w-100" type="submit" data-action="draft">Save as Draft</button>
+                @endif
             </div>
             <!-- Completion -->
             <div class="sidebar-panel">
@@ -507,8 +531,16 @@
                     <span class="snapshot-val snapshot-val-success">{{ $editEvent->admission_type == "free" ? "Free" : "Paid"}}</span>
                 </div>
                 <div class="review-divider"></div>
-                <div class="snapshot-row"><span class="snapshot-label">Capacity</span><span class="snapshot-val">{{ $editEvent->capacity }}</span></div>
-                <div class="snapshot-row"><span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">{{$editEvent->max_reservation}}</span></div>
+                @if($editEvent->capacity)
+                    <div class="snapshot-row">
+                        <span class="snapshot-label">Capacity</span><span class="snapshot-val">{{ $editEvent->capacity }}</span>
+                    </div>
+                @endif
+                @if($editEvent->max_reservation)
+                    <div class="snapshot-row">
+                        <span class="snapshot-label">Reg. Limit</span><span class="snapshot-val">{{$editEvent->max_reservation}}</span>
+                    </div>
+                @endif
                 {{-- <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">{{ $editEvent->speakers()->count() }}</span></div> --}}
                 <div class="snapshot-row"><span class="snapshot-label">Certificates</span>
                     @php

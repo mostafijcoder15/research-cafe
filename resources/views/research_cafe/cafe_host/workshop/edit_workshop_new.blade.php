@@ -1808,9 +1808,10 @@ textarea {
                                     <div class="col-md-6 d-flex flex-column">
                                         <div class="field-group flex-grow-1 {{ $isPublished ? 'disabled-zone' : '' }}">
                                             <label class="form-label">Workshop Banner</label>
+                                            @php $bannerUrl = !empty($editEvent->banner) ? tmp_aws_media($editEvent->banner) : ''; @endphp
                                             <!-- OLD IMAGE -->
                                             <input type="hidden" name="old_banner" id="old-banner"
-                                                value="{{ isset($editEvent->banner) ? tmp_aws_media($editEvent->banner) : '' }}">
+                                                value="{{ $bannerUrl }}">
 
                                             <!-- REMOVE FLAG -->
                                             <input type="hidden" name="remove_banner" id="remove-banner" value="0">
@@ -1819,15 +1820,17 @@ textarea {
                                                 <input type="file" name="banner" id="banner-input"
                                                     accept="image/*" style="display:none;" {{ $isPublished ? 'readonly' : ''}}/>
 
-                                                <div id="banner-placeholder">
+                                                <div id="banner-placeholder" @if($bannerUrl) style="display:none;" @endif>
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
                                                     <div class="upload-sub">PNG, JPG · Recommended 1200×630</div>
                                                 </div>
 
-                                                <img id="banner-preview" class="upload-preview" style="display:none;" />
+                                                <img id="banner-preview" class="upload-preview"
+                                                    @if($bannerUrl) src="{{ $bannerUrl }}" style="display:block;" @else style="display:none;" @endif />
 
-                                                <button type="button" id="banner-remove" {{ $isPublished ? 'disabled' : '' }}>✕</button>
+                                                <button type="button" id="banner-remove" {{ $isPublished ? 'disabled' : '' }}
+                                                    @if($bannerUrl) style="display:block;" @endif>✕</button>
                                             </div>
                                         </div>
                                     </div>
@@ -2235,19 +2238,39 @@ textarea {
                                     </div>
                                 </div> --}}
                                 <div class="row g-3">
+                                    @php
+                                        $certCompletion = old('certificate_completion', $editEvent->certificate_completion);
+                                        $certParticipation = old('certificate_participation', $editEvent->certificate_participation);
+                                    @endphp
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Certificate of Completion</label>
-                                        <div class="check-group">
-                                            <label class="check-item"><input type="radio" name="certificate_completion" value="1"  {{ (old('certificate_completion', $editEvent->certificate_completion) === 1) ? 'checked' : '' }} {{ $isPublished ? 'readonly' : '' }}/><span class="check-box"></span> Yes</label>
-                                            <label class="check-item"><input type="radio" name="certificate_completion" value="0" {{ (old('certificate_completion', $editEvent->certificate_completion) === 0) ? 'checked' : '' }} {{ $isPublished ? 'readonly' : '' }}/><span class="check-box"></span> No</label>
-                                        </div>
+                                        @if($isPublished)
+                                            <input type="hidden" name="certificate_completion" value="{{ $certCompletion }}">
+                                            <div class="check-group">
+                                                <label class="check-item"><input type="radio" value="1" {{ $certCompletion == 1 ? 'checked' : '' }} disabled /><span class="check-box"></span> Yes</label>
+                                                <label class="check-item"><input type="radio" value="0" {{ $certCompletion == 0 ? 'checked' : '' }} disabled /><span class="check-box"></span> No</label>
+                                            </div>
+                                        @else
+                                            <div class="check-group">
+                                                <label class="check-item"><input type="radio" name="certificate_completion" value="1" {{ $certCompletion == 1 ? 'checked' : '' }} /><span class="check-box"></span> Yes</label>
+                                                <label class="check-item"><input type="radio" name="certificate_completion" value="0" {{ $certCompletion == 0 ? 'checked' : '' }} /><span class="check-box"></span> No</label>
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Certificate of Participation</label>
-                                        <div class="check-group">
-                                            <label class="check-item"><input type="radio" name="certificate_participation" value="1" {{ (old('certificate_participation', $editEvent->certificate_participation) === 1) ? 'checked' : '' }} {{ $isPublished ? 'readonly' : '' }}/><span class="check-box"></span> Yes</label>
-                                            <label class="check-item"><input type="checkbox"/><input type="radio" type="radio" name="certificate_participation" value="0" {{ (old('certificate_participation', $editEvent->certificate_participation) === 0) ? 'checked' : '' }} {{ $isPublished ? 'readonly' : '' }}/><span class="check-box"></span> No</label>
-                                        </div>
+                                        @if($isPublished)
+                                            <input type="hidden" name="certificate_participation" value="{{ $certParticipation }}">
+                                            <div class="check-group">
+                                                <label class="check-item"><input type="radio" value="1" {{ $certParticipation == 1 ? 'checked' : '' }} disabled /><span class="check-box"></span> Yes</label>
+                                                <label class="check-item"><input type="radio" value="0" {{ $certParticipation == 0 ? 'checked' : '' }} disabled /><span class="check-box"></span> No</label>
+                                            </div>
+                                        @else
+                                            <div class="check-group">
+                                                <label class="check-item"><input type="radio" name="certificate_participation" value="1" {{ $certParticipation == 1 ? 'checked' : '' }} /><span class="check-box"></span> Yes</label>
+                                                <label class="check-item"><input type="radio" name="certificate_participation" value="0" {{ $certParticipation == 0 ? 'checked' : '' }} /><span class="check-box"></span> No</label>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -2604,18 +2627,24 @@ textarea {
     });
 
     // ON LOAD → SHOW OLD IMAGE (EDIT MODE)
-    window.addEventListener('DOMContentLoaded', function () {
-        const oldImage = document.getElementById('old-banner').value;
+    function showExistingBanner() {
+        const oldImage = document.getElementById('old-banner')?.value;
+        if (!oldImage) return;
 
-        if (oldImage) {
-            const img = document.getElementById('banner-preview');
-            img.src = oldImage;
-            img.style.display = 'block';
+        const img = document.getElementById('banner-preview');
+        if (!img) return;
 
-            document.getElementById('banner-placeholder').style.display = 'none';
-            document.getElementById('banner-remove').style.display = 'block';
-        }
-    });
+        img.src = oldImage;
+        img.style.display = 'block';
+        document.getElementById('banner-placeholder').style.display = 'none';
+        document.getElementById('banner-remove').style.display = 'block';
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showExistingBanner);
+    } else {
+        showExistingBanner();
+    }
 
     // FILE CHANGE → PREVIEW NEW IMAGE
     document.getElementById('banner-input').addEventListener('change', function () {

@@ -536,7 +536,7 @@
                             <div class="col">
                                 <div class="sec-eyebrow">Host Dashboard</div>
                                 <h1>
-                                    {{ $greeting }}
+                                    Hello,
                                     <br>
                                     @php
                                        $hostUserDetails = $hostUser->user; 

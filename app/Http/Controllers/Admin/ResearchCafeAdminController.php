@@ -37,7 +37,7 @@ class ResearchCafeAdminController extends Controller
 
         $adminUser = Auth::guard('admin')->user(); 
 
-        // $totalMembers = SeatReservationMembership::count();
+        
         $totalMembers = ResearchCafe::where('status', 1)->count();
 
         // Host Memberes

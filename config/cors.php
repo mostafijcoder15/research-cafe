@@ -13,13 +13,21 @@ return [
     |
     | To learn more: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
     |
+    | Set CORS_ALLOWED_ORIGINS in .env as a comma-separated list, e.g.:
+    | CORS_ALLOWED_ORIGINS=http://research_applicant.test,https://example.com
+    |
     */
 
     'paths' => ['api/*'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['', 'http://research_applicant.test'],
+    // 'allowed_origins' => ['', 'https://researchadmission.com'],
+
+    'allowed_origins' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', env('CORS_ALLOWED_ORIGINS', ''))
+    ))),
 
     'allowed_origins_patterns' => [],
 

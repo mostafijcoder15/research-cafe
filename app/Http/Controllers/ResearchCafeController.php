@@ -934,23 +934,10 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'asc')
             ->value('start_date');
 
-        $hour = now()->hour;
-
-        if ($hour < 12) {
-            $greeting = 'Good Morning';
-        } elseif ($hour < 17) {
-            $greeting = 'Good Afternoon';
-        } elseif ($hour < 20) {
-            $greeting = 'Good Evening';
-        } else {
-            $greeting = 'Good Night';
-        }
-
+         
         $data = [ 
 
-            'hostUser' => $hostUser,
-            'greeting' => $greeting,
-
+            'hostUser' => $hostUser, 
             'totalSession' => $totalSession,
 
             'allCount' => $counts->allCount ?? 0,

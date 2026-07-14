@@ -1468,7 +1468,7 @@
                                                         <span class="gen-badge me-1">Courses</span>
                                                     @endif
                                                     @if($hostUser->like_to_host_workshop == 1)
-                                                        <span class="gen-badge">Webinars / Talks</span>
+                                                        <span class="gen-badge">Workshop</span>
                                                     @endif
                                                 </span>
                                             </div>

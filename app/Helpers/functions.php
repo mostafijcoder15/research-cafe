@@ -300,8 +300,8 @@ if(!function_exists('tmp_aws_media')){
 
 	function tmp_aws_media($aws_media, $default_url='no_img'){
  
-			if(is_int($aws_media)){
-				$aws_media=\App\Models\AwsMedia::find($aws_media);
+			if(is_numeric($aws_media)){
+				$aws_media=\App\Models\AwsMedia::find((int) $aws_media);
 			}
  
 			if(!$aws_media instanceof \App\Models\AwsMedia){

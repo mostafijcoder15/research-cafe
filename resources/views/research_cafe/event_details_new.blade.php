@@ -891,28 +891,33 @@ course-page
                         @endif
                         <div class="sec-eyebrow">
                             {{$contentType}} Details 
-                            <span class="gen-badge green">
-                                <span class="pulse-dot"></span>
-                                Registration Open
-                            </span>
-                        </div>
-                         
-                        @php 
-                            $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
-                            $daysLeft = now()->diffInDays($deadlineDate, false);
-                        @endphp
+                            @php 
+                                $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
+                                $daysLeft = now()->diffInDays($deadlineDate, false);
+                            @endphp
+                            @if($daysLeft >= 0)
+                                <span class="gen-badge green">
+                                    <span class="pulse-dot"></span>
+                                    Registration Open
+                                </span>
+                            @else
+                                <span class="gen-badge orange">
+                                    Registration Closed
+                                </span>
+                            @endif
+                        </div> 
                         
-                        <div class="sec-eyebrow" style="--accent: transparent; --success: transparent;"> 
-                            <span class="gen-badge green"> 
-                                @if($daysLeft > 0)
-                                    ({{ $daysLeft }} days left)
-                                @elseif($daysLeft == 0)
-                                    (Last day)
-                                @else
-                                    (Closed)
-                                @endif
-                            </span>
-                        </div>
+                        @if($daysLeft >= 0)
+                            <div class="sec-eyebrow" style="--accent: transparent; --success: transparent;"> 
+                                <span class="gen-badge green"> 
+                                    @if($daysLeft > 0)
+                                        ({{ $daysLeft }} days left)
+                                    @else
+                                        (Last day)
+                                    @endif
+                                </span>
+                            </div>
+                        @endif
                         <h1>
                             {{ $eventDetails->title }}
                             {{-- : <em>Strategies for 2025</em> --}}
@@ -1491,9 +1496,24 @@ course-page
                                 <div class="info-icon"><i class="fi fi-rr-clock"></i></div>
                                 <div>
                                     <div class="info-key">Time</div>
-                                    <div class="info-val">{{ $startDateTime->format('g:i A') }}
+                                    @php
+                                        $duration = $startDateTime->diff($endDateTime);
+                                        $durationParts = [];
+                                        if ($duration->h > 0) {
+                                            $durationParts[] = $duration->h . ' ' . \Str::plural('Hour', $duration->h);
+                                        }
+                                        if ($duration->i > 0) {
+                                            $durationParts[] = $duration->i . ' ' . \Str::plural('min', $duration->i);
+                                        }
+                                    @endphp
+                                    <div class="info-val">
+                                        {{ $startDateTime->format('g:i A') }}
                                         -
-                                        {{ $endDateTime->format('g:i A') }}</div>
+                                        {{ $endDateTime->format('g:i A') }}
+                                        @if(!empty($durationParts))
+                                            <div>{{ implode(' ', $durationParts) }}</div>
+                                        @endif
+                                    </div>
                                 </div>
                                 </div>
                                 <div class="info-row">
