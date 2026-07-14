@@ -240,7 +240,7 @@
 /* ── ABOUT ── */
 .review-banner-placeholder {
     width: 100%;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16 / 9;
     border-radius: var(--radius-sm);
     background: linear-gradient(135deg, #e8e8f8, #d4d4f5, #c8c8f0);
     display: flex;
@@ -248,7 +248,13 @@
     justify-content: center;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 16px;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+.review-banner-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 .review-banner-placeholder .text-muted-sm {
 	font-size: 12px;
@@ -259,6 +265,12 @@
 	font-weight: 500;
 	color: #4e4b6e;
 	line-height: 1.65;
+}
+.about-det-body p {
+	margin-bottom: 12px;
+}
+.about-det-body p:last-child {
+	margin-bottom: 0;
 }
 .meta-row {
 	display: flex;
@@ -1207,16 +1219,22 @@
                         <!-- About -->
                         <div class="rc-card pb mb-3">
                             <div class="sec-label">Event Details</div>
+                            <div class="row g-3 align-items-start">
+                                <div class="{{ !empty($eventDetails->banner) ? 'col-md-6' : 'col-md-12' }}">
+                                    <div class="about-det-body">{!! $eventDetails->description !!}</div>
+                                </div>
                                 @if(!empty($eventDetails->banner))
-                                    <div class="review-banner-placeholder">
-                                        <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
-                                        class="img-fluid rounded"
-                                        alt="">
-                                        {{-- <i class="fi fi-rr-picture d-flex"></i>
-                                        <span class="text-muted-sm">Event Banner</span>  --}}
+                                    <div class="col-md-6">
+                                        <div class="review-banner-placeholder">
+                                            <img src="{{ tmp_aws_media($eventDetails->banner) ?: asset('/web/images/1200360.png') }}"
+                                                class="img-fluid rounded"
+                                                alt="Event Banner">
+                                            {{-- <i class="fi fi-rr-picture d-flex"></i>
+                                            <span class="text-muted-sm">Event Banner</span>  --}}
+                                        </div>
                                     </div>
                                 @endif
-                            <p class="about-det-body">{!! $eventDetails->description !!}</p>
+                            </div>
                             <div class="meta-row">
                                 @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
                                     <div class="meta-item">
