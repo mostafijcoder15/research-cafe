@@ -1764,7 +1764,7 @@
                                         <div class="field-group flex-grow-1">
                                             <label class="form-label">Course Banner</label>
                                             <div class="upload-zone flex-grow-1" id="banner-zone">
-                                                <input type="file" id="banner-input" class="form-control" accept="image/*" style="display:none;"/>
+                                                <input type="file" name="banner" id="banner-input" class="form-control" accept="image/*" style="display:none;"/>
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
