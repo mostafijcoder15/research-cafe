@@ -2450,10 +2450,10 @@ textarea {
                                             <span class="breakdown-bar-part-label">Start</span>
                                             <span id="bd-start-val" class="breakdown-bar-part-val">{{ \Carbon\Carbon::parse($editEvent->start_date)->format('h:i A') }}</span>
                                         </div>
-                                        <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow">{{ \Carbon\Carbon::parse($editEvent->end_date)->format('h:i A') }}</i>
+                                        <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow"></i>
                                         <div class="breakdown-bar-part">
                                             <span class="breakdown-bar-part-label">End</span>
-                                            <span id="bd-end-val" class="breakdown-bar-part-val">—</span>
+                                            <span id="bd-end-val" class="breakdown-bar-part-val">{{ \Carbon\Carbon::parse($editEvent->end_date)->format('h:i A') }}</span>
                                         </div>
                                         <span id="bd-duration-pill" class="breakdown-duration-pill"></span>
                                     </div>

@@ -209,7 +209,7 @@
     width: 100%;
     /* height: 60%; */
     height: 22rem;
-    background-image: url('web/images/resized_image_768x512.png');
+    /*background-image: url('web/images/resized_image_768x512.png');*/
     background-size: cover;
     background-position: center;
     z-index: 1;
@@ -1109,7 +1109,7 @@
     width: 100%;
     /* height: 60%; */
     height: 12rem;
-    background-image: url('web/images/resized_image_768x512.png');
+   /* background-image: url('web/images/resized_image_768x512.png'); */
     background-size: cover;
     background-position: center;
     z-index: 1;
@@ -1591,7 +1591,13 @@
                 <!-- Featured Event -->
                 @if($latestEvent && !empty($latestEvent))
                     <div class="featured-section mb-4">
-                        <div class="event-banner">
+                        @php
+                            $featuredBannerUrl = !empty($latestEvent->banner)
+                                ? tmp_aws_media($latestEvent->banner)
+                                : '';
+                            $featuredBannerUrl = $featuredBannerUrl ?: asset('web/images/resized_image_768x512.png');
+                        @endphp
+                        <div class="event-banner" style="background-image: url('{{ $featuredBannerUrl }}')">
                             <div class="inner">
                                 <div class="bold-line">
                                     <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title hov_clr">{{ $latestEvent->title }}</a>
@@ -2223,7 +2229,8 @@
                                                     </div>
                                                     @if($event->host_member_id)
                                                         <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
-                                                        <div class="light-text">{{ optional($event->hostMember)->university }}, {{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
+                                                        <div class="light-text">{{ optional($event->hostMember)->university }}</div>
+                                                        <div class="light-text">{{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -2291,7 +2298,13 @@
                     <!-- Workshop Strip -->
                     @if($latestWorkshop)
                         <div class="featured-work-course mb-4 workshop">
-                            <div class="featured-banner">
+                            @php
+                                $workshopBannerUrl = !empty($latestWorkshop->banner)
+                                    ? tmp_aws_media($latestWorkshop->banner)
+                                    : '';
+                                $workshopBannerUrl = $workshopBannerUrl ?: asset('web/images/resized_image_768x512.png');
+                            @endphp
+                            <div class="featured-banner" style="background-image: url('{{ $workshopBannerUrl }}')">
                                 <div class="inner">
                                     <div class="bold-line">
                                         <a href="{{ url('/event/details/'.$latestWorkshop->id) }}" class="title hov_clr">{{ $latestWorkshop->title }}</a>
@@ -2714,7 +2727,8 @@
                                                         </div>
                                                         @if($workshop->host_member_id)
                                                             <div class="light-text">{{ optional($workshop->hostMember)->designation }}</div>
-                                                            <div class="light-text">{{ optional($workshop->hostMember)->university }}, {{ optional(optional($workshop->hostMember)->instituteCountry)->name }}</div>
+                                                            <div class="light-text">{{ optional($workshop->hostMember)->university }}</div>
+                                                            <div class="light-text">{{ optional(optional($workshop->hostMember)->instituteCountry)->name }}</div>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -2794,7 +2808,13 @@
                     @if($latestCourse)
 
                         <div class="featured-work-course mb-4 course">
-                            <div class="featured-banner">
+                            @php
+                                $courseBannerUrl = !empty($latestCourse->banner)
+                                    ? tmp_aws_media($latestCourse->banner)
+                                    : '';
+                                $courseBannerUrl = $courseBannerUrl ?: asset('web/images/resized_image_768x512.png');
+                            @endphp
+                            <div class="featured-banner" style="background-image: url('{{ $courseBannerUrl }}')">
                                 <div class="inner">
                                     <div class="bold-line">
                                         <a href="{{ url('/event/details/'. $latestCourse->id) }}" class="title hov_clr">{{ $latestCourse->title }}</a>
@@ -3237,7 +3257,8 @@
                                                         </div>
                                                         @if($course->host_member_id)
                                                             <div class="light-text">{{ optional($course->hostMember)->designation }}</div>
-                                                            <div class="light-text">{{ optional($course->hostMember)->university }}, {{ optional(optional($course->hostMember)->instituteCountry)->name }}</div>
+                                                            <div class="light-text">{{ optional($course->hostMember)->university }}</div>
+                                                            <div class="light-text">{{ optional(optional($course->hostMember)->instituteCountry)->name }}</div>
                                                         @endif
                                                     </div>
                                                 </div>

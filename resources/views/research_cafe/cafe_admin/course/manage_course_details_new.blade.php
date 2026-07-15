@@ -1178,7 +1178,9 @@
                                     <span>Created {{ date('d M Y', strtotime($courseDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
                                     <span class="hero-id__status">
-                                        @if($isPublished && !$isEventEnded)
+                                        @if($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
+                                            In Review
+                                        @elseif($isPublished && !$isEventEnded)
                                             Published
                                         @elseif(!$isPublished && !$isEventEnded) 
                                             Draft
@@ -1733,11 +1735,17 @@
                                 </div>
                                 <div class="info-row info-row--block-sm">
                                     @php 
-                                        $classType = $courseDetails->action_type == 'publish' ? 'green' : 'orange';
+                                        $classType = $courseDetails->action_type == 'publish'
+                                            ? 'green'
+                                            : (($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending') ? 'dark-blue' : 'orange');
                                     @endphp
                                     
                                     <div class="info-row-inner">
-                                        @if($isPublished && !$isEventEnded)
+                                        @if($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
+                                            <span class="gen-badge {{ $classType }}">
+                                                In Review
+                                            </span>
+                                        @elseif($isPublished && !$isEventEnded)
                                             <span class="gen-badge {{ $classType }}">
                                                 Published
                                             </span>

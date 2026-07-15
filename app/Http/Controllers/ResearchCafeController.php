@@ -830,9 +830,7 @@ class ResearchCafeController extends Controller
         if (!$hostUserId) {
 
             $data = [
-                'hostUser' => null,
-                'greeting' => 'Good Day',
-
+                'hostUser' => null, 
                 'totalSession' => 0,
                 'allCount' => 0,
                 'eventCount' => 0,
@@ -840,8 +838,7 @@ class ResearchCafeController extends Controller
                 'courseCount' => 0,
                 'approvalAwaitingCount' => 0,
                 'archiveCount' => 0,
-                'draftCount' => 0,
-
+                'draftCount' => 0, 
                 'totalUpcoming' => 0,
                 'totalUpcomingCurrentMonth' => 0,
                 'nextUpcomingDate' => null,

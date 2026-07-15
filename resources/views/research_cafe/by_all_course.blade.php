@@ -971,7 +971,8 @@ font-size: .9rem;
                                                         </div>
                                                         @if($event->host_member_id)
                                                             <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
-                                                            <div class="light-text">{{ optional($event->hostMember)->university }}, {{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
+                                                            <div class="light-text">{{ optional($event->hostMember)->university }}</div>
+                                                            <div class="light-text">{{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
                                                         @endif
                                                     </div>
                                                 </div>

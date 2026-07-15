@@ -1194,7 +1194,9 @@
                                     <span>Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
                                     <span class="hero-id__status">
-                                        @if($isPublished && !$isEventEnded)
+                                        @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
+                                            In Review
+                                        @elseif($isPublished && !$isEventEnded)
                                             Published
                                         @elseif(!$isPublished && !$isEventEnded) 
                                             Draft
@@ -1722,11 +1724,17 @@
                                 </div>
                                 <div class="info-row info-row--block-sm">
                                     @php 
-                                        $classType = $workshopDetails->action_type == 'publish' ? 'green' : 'orange';
+                                        $classType = $workshopDetails->action_type == 'publish'
+                                            ? 'green'
+                                            : (($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending') ? 'dark-blue' : 'orange');
                                     @endphp
                                     
                                     <div class="info-row-inner">
-                                        @if($isPublished && !$isEventEnded)
+                                        @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
+                                            <span class="gen-badge {{ $classType }}">
+                                                In Review
+                                            </span>
+                                        @elseif($isPublished && !$isEventEnded)
                                             <span class="gen-badge {{ $classType }}">
                                                 Published
                                             </span>
@@ -1806,52 +1814,7 @@
                                 </div>
                             </div>
                         </div> --}}
-                        <!-- Organizer -->
-                        {{-- @if(!empty($workshopDetails->host_company_id) || !empty($workshopDetails->host_member_id))
-                            <div class="rc-card pb mb-3">
-                                @php
-                                    $member = $workshopDetails->hostMember;
-                                    $company = $workshopDetails->hostCompany;
-
-                                    $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
-                                    $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
-                                @endphp
-                                @if(!empty($workshopDetails->host_company_id) && $company)
-                                    <div class="sec-label sec-label--tight">Organizer</div>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="org-avatar"> 
-                                                @if($workshopDetails->host_company_id && $company && $company->logo)
-                                                    <img src="{{ tmp_aws_media($company->logo) }}" alt="Company" class="img-fluid">
-                                                @else
-                                                  <i class="fi fi-rr-user" data-tooltip="Company"></i>
-                                                @endif
-                                            </div>
-                                            <div>
-                                            <div class="org-name">{{ $company->name ?? '' }}</div>
-                                            <div class="org-email">{{ $company->email ?? '' }}</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endif
-                                @if(!empty($workshopDetails->host_member_id) && $member)
-                                    <div class="sec-label sec-label--tight">Host</div>
-                                    <div class="d-flex gap-3">
-                                        <div class="org-avatar">
-                                            {{ $firstInitial }}{{ $lastInitial }}
-                                        </div>
-                                        <div>
-                                        <div class="org-name">
-                                            <a href="{{ url('admin/member-profile')}}/{{$member->id}}" class="bold-line hov_clr">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>
-                                        </div>
-                                        <div class="org-role">{{ $member->membership_number ?? '' }}</div>
-                                        <div class="org-role">{{ $member->designation ?? '' }}</div>
-                                        <div class="org-role">{{ $member->university ?? '' }}</div>
-                                        <div class="org-role">{{ $member->country->name ?? '' }}</div>
-                                        </div>
-                                    </div>
-                                @endif 
-                            </div>
-                        @endif --}}
+                       
                     <!-- /col-lg-4 -->
                 </div>
                 <!-- /row -->

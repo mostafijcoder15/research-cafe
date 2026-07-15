@@ -41,10 +41,14 @@ class ResearchCafeAdminController extends Controller
         $totalMembers = ResearchCafe::where('status', 1)->count();
 
         // Host Memberes
-        $totalConsultants = ResearchCafe::where('status', 1)->where('member_type', 1)->count(); 
+        $totalConsultants = ResearchCafe::where('status', 1)
+        ->where('member_type', 1)
+        ->where('host_dashboard_access', 1)
+        ->count(); 
 
         $totalConsultantsThisMonth = ResearchCafe::where('status', 1)
             ->where('member_type', 1)
+            ->where('host_dashboard_access', 1)
             ->whereBetween('host_approved_at', [
                 now()->startOfMonth(),
                 now()->endOfMonth(),
@@ -146,7 +150,9 @@ class ResearchCafeAdminController extends Controller
             'today' => (clone $memberQuery)->whereDate('created_at', today())->count(),
         ];
 
-        $consultantQuery = ResearchCafe::where('status', 1)->where('member_type', 1);
+        $consultantQuery = ResearchCafe::where('status', 1)
+        ->where('member_type', 1)
+        ->where('host_dashboard_access', 1);
 
         $consultantStats = [
             'total'      => (clone $consultantQuery)->count(),

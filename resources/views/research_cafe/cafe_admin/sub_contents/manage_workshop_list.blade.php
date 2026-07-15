@@ -31,7 +31,7 @@
                                     @if($event->audience_country == 1000)
                                         <span class="item">
                                             <i class="fi fi-rr-marker"></i>
-                                            Global
+                                            Open To All
                                         </span>
                                     @elseif($aud_country)
                                         <span class="item">
@@ -103,6 +103,11 @@
                                     <span class="gen-badge orange mt-1"> 
                                         Host
                                     </span>
+                                    @if($event->created_at)
+                                        <span class="light-text mt-1 ms-1">
+                                            Submitted {{ \Carbon\Carbon::parse($event->created_at)->format('d M Y, g:i A') }}
+                                        </span>
+                                    @endif
                                 @endif
                             </td>
                             <td>
@@ -211,7 +216,9 @@
                                     <span class="gen-badge red">Expired</span>
                                 @endif
                                 @if(!$isEnded)
-                                    @if($event->action_type =='publish')
+                                    @if($event->host_status == 1 && $event->action_type == 'pending')
+                                        <span class="gen-badge dark-blue">In Review</span>
+                                    @elseif($event->action_type =='publish')
                                         <span class="gen-badge green">Active</span>
                                     @else
                                         <span class="gen-badge orange">Draft</span>

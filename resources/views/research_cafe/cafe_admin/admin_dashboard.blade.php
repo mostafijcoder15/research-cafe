@@ -127,6 +127,21 @@
         background: var(--accent-soft);
         color: var(--accent-c);
     }
+    .rc-card .rc-card-body .list-rows .list-row .type-event {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .type-workshop {
+        color: var(--success);
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .type-course {
+        color: var(--accent-c);
+        font-size: 12px;
+        font-weight: 700;
+    }
     .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-val{
         font-size: 12.5px;
         color: #8886aa;
@@ -661,9 +676,9 @@
                                         'course'   => 'Course',
                                     ];
                                     $levelClasses = [
-                                        'event'    => 'blue',
-                                        'workshop' => 'green',
-                                        'course'   => 'orange',
+                                        'event'    => 'type-event',
+                                        'workshop' => 'type-workshop',
+                                        'course'   => 'type-course',
                                     ];
                                 @endphp
                                 @if($approvalWaitingSessions->count() > 0  )
@@ -674,14 +689,13 @@
                                                     <a href="{{ url($routeMap[$session->create_type] . $session->id) }}">
                                                     <div class="bold-line-sm">{{ $session->title }}</div>
                                                     </a>
-                                                @endif 
-
+                                                @endif                             
+                                                <span class="{{ $levelClasses[$session->create_type] ?? '' }}">{{ $levelLabels[$session->create_type] ?? '' }}</span>
                                                 <span class="light-text mt-0">
                                                     @if($session->hostMember)
-                                                        {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}
+                                                      &nbsp;  {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}
                                                     @endif
                                                 </span>
-                                                <span class="gen-badge {{ $levelClasses[$session->create_type] ?? '' }}">{{ $levelLabels[$session->create_type] ?? '' }}</span>
                                                 @if($session->created_at)
                                                     <div class="light-text mt-1">
                                                         Submitted {{ \Carbon\Carbon::parse($session->created_at)->format('d M Y, g:i A') }}
