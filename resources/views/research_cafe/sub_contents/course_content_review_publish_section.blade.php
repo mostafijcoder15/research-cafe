@@ -516,7 +516,7 @@
                         @endphp
 
                         @if($hours > 0 || $minutes > 0)
-                            <span class="snapshot-va">
+                            <span class="snapshot-val">
                                 @if($hours > 0)
                                     {{ $hours }} {{ \Str::plural('Hour', $hours) }}
                                 @endif
