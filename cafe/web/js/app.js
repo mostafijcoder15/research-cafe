@@ -145,9 +145,11 @@ function windowScroll() {
 }
 
 window.addEventListener('scroll', (ev) => {
-    ev.preventDefault();
     windowScroll();
 })
+
+// Apply sticky state on first paint (avoids header style flash after load)
+windowScroll();
 
 // back-to-top
 var mybutton = document.getElementById("back-to-top");

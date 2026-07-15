@@ -2,6 +2,7 @@
     .my_profile_toggle_part{
         background: #fff;
         position: relative;
+        display: none; /* hide until "My Profile" is opened — prevents page flash on load */
     }
     .my_profile_toggle_part .white_box{
         border: 1px solid #afaad62e;
@@ -94,6 +95,12 @@
         color: #f57629;
         line-height: 32px;
     } */
+
+    .my_profile_toggle_part .edit_email_box,
+    .my_profile_toggle_part .edit_institute_box,
+    .my_profile_toggle_part .edit_personal_box {
+        display: none;
+    }
 
     .my_profile_toggle_part .edit_email_box .otp_box {
         display: flex;
@@ -1100,14 +1107,15 @@
 
 <script>
     $(window).on('scroll', function () {
-        let scrollTop = $(this).scrollTop();
+        var $banner = $('#hostBanner');
+        if (!$banner.length) return;
+
+        var scrollTop = $(this).scrollTop();
 
         if (scrollTop <= 0) {
-            // Top of page
-            $('#hostBanner').removeClass('hide');
+            $banner.removeClass('hide');
         } else if (scrollTop > 100) {
-            // Hide once user scrolls down
-            $('#hostBanner').addClass('hide');
+            $banner.addClass('hide');
         }
     });
 </script>
