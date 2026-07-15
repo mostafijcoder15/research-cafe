@@ -590,7 +590,7 @@ class ResearchCafeAdminController extends Controller
             ])
             //->where('created_by', $adminUser->id)
             ->where('status', 1)
-            ->where('action_type', 'publish')
+            //->where('action_type', 'publish')
             ->where('end_date', '>=', now()) // hide expired (past end_date)
             ->orderBy('start_date', 'asc');
 
