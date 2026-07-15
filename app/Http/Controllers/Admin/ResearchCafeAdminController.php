@@ -552,8 +552,7 @@ class ResearchCafeAdminController extends Controller
             ])
             ->first();
 
-        $courseCounts = Event::query()
-            //->where('created_by', $adminUser->id)
+        $courseCounts = Event::query() 
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_COURSE)
@@ -592,13 +591,8 @@ class ResearchCafeAdminController extends Controller
             //->where('created_by', $adminUser->id)
             ->where('status', 1)
             ->where('action_type', 'publish')
+            ->where('end_date', '>=', now()) // hide expired (past end_date)
             ->orderBy('start_date', 'asc');
-            //->orderBy('start_date', 'asc');
-            //->whereDate('start_date', '>', today());
-            // ->where(function ($q) {
-            //     $q->whereDate('start_date', '>=', today())
-            //     ->orWhereDate('end_date', '>=', today());
-            // });
 
         return view('research_cafe.cafe_admin.moderator_new', [
             'upcomingEvents'   => (clone $baseQuery)->where('create_type', Event::TYPE_EVENT)->limit(5)->get(),

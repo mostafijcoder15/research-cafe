@@ -252,15 +252,15 @@
                                     'host-earnings'
                                 ]);
 
-                                if (Request::is('event/details/*')) {
-                                    $id = request()->route('id');
-                                    $host_event = \App\Models\Event::find($id);
+                                // if (Request::is('event/details/*')) {
+                                //     $id = request()->route('id');
+                                //     $host_event = \App\Models\Event::find($id);
 
-                                    if ($host_event && $host_event->host_status == 1) {
-                                        $showHostDashboard = true;
-                                        $hostDashboardActive = true;
-                                    }
-                                }
+                                //     if ($host_event && $host_event->host_status == 1) {
+                                //         $showHostDashboard = true;
+                                //         $hostDashboardActive = true;
+                                //     }
+                                // }
                             @endphp
 
                             @if($showHostDashboard)
@@ -943,21 +943,21 @@
                         {{-- @if (Request::is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']))
                             <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
                             <li><a href="{{ url('/host-earnings') }}" class="sub-menu-item">Host Earnings</a></li> --}}
-                        @php
+                        {{-- @php
                             $event = null;
 
                             if (Request::is('event/details/*')) {
                                 $id = request()->route('id'); // যদি route parameter এর নাম id হয়
                                 $event = \App\Models\Event::find($id);
                             }
-                        @endphp
+                        @endphp --}}
 
                         @if (
                             Request::is('host-dashboard') ||
                             Request::is('manage-session-details/*') ||
-                            Request::is('host-earnings') ||
-                            (Request::is('event/details/*') && $event && $event->host_status == 1)
+                            Request::is('host-earnings') 
                         )
+                        {{-- || (Request::is('event/details/*') && $event && $event->host_status == 1) --}}
                             <li>
                                 <a href="{{ url('/dashboard') }}" class="sub-menu-item">
                                     Back to Dashboard
