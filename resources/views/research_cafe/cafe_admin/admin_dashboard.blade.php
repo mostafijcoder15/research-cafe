@@ -130,17 +130,17 @@
     .rc-card .rc-card-body .list-rows .list-row .type-event {
         color: var(--primary);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
     }
     .rc-card .rc-card-body .list-rows .list-row .type-workshop {
         color: var(--success);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
     }
     .rc-card .rc-card-body .list-rows .list-row .type-course {
         color: var(--accent-c);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
     }
     .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-val{
         font-size: 12.5px;
@@ -691,11 +691,12 @@
                                                     </a>
                                                 @endif                             
                                                 <span class="{{ $levelClasses[$session->create_type] ?? '' }}">{{ $levelLabels[$session->create_type] ?? '' }}</span>
-                                                <span class="light-text mt-0">
-                                                    @if($session->hostMember)
-                                                      &nbsp;  {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}
-                                                    @endif
-                                                </span>
+                                                @if($session->hostMember)
+                                                    <span class="light-text mt-0"> · </span>
+                                                    <a href="{{ route('admin.cafe-member-profile', $session->hostMember->id) }}" class="light-text mt-0">
+                                                        {{ $session->hostMember->first_name }} {{ $session->hostMember->last_name }}
+                                                    </a>
+                                                @endif
                                                 @if($session->created_at)
                                                     <div class="light-text mt-1">
                                                         Submitted {{ \Carbon\Carbon::parse($session->created_at)->format('d M Y, g:i A') }}
