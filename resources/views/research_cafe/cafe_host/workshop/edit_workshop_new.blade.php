@@ -2040,33 +2040,68 @@ textarea {
                                 <div class="row g-3">
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Level</label>
-                                        <select class="form-control" name="level" {{ $isPublished ? 'disabled' : ''}}>
-                                            <option selected disabled>Select one</option>
-                                            <option value="beginner" {{$editEvent->level == 'beginner' ? 'selected' : ''}}>Beginner</option>
-                                            <option value="intermediate" {{ $editEvent->level == 'intermediate' ? 'selected' : ''}}>Intermediate</option>
-                                            <option value="advanced" {{ $editEvent->level == 'advanced' ? 'selected' : ''}}>Advanced</option>
-                                            <option value="all_levels" {{ $editEvent->level == 'all_levels' ? 'selected' : ''}}>All Levels</option>
-                                        </select>
+                                        @if($isPublished)
+                                            <input type="hidden" name="level" value="{{ $editEvent->level }}">
+                                            <select class="form-control" disabled>
+                                                <option selected disabled>Select one</option>
+                                                <option value="beginner" {{$editEvent->level == 'beginner' ? 'selected' : ''}}>Beginner</option>
+                                                <option value="intermediate" {{ $editEvent->level == 'intermediate' ? 'selected' : ''}}>Intermediate</option>
+                                                <option value="advanced" {{ $editEvent->level == 'advanced' ? 'selected' : ''}}>Advanced</option>
+                                                <option value="all_levels" {{ $editEvent->level == 'all_levels' ? 'selected' : ''}}>All Levels</option>
+                                            </select>
+                                        @else
+                                            <select class="form-control" name="level">
+                                                <option selected disabled>Select one</option>
+                                                <option value="beginner" {{$editEvent->level == 'beginner' ? 'selected' : ''}}>Beginner</option>
+                                                <option value="intermediate" {{ $editEvent->level == 'intermediate' ? 'selected' : ''}}>Intermediate</option>
+                                                <option value="advanced" {{ $editEvent->level == 'advanced' ? 'selected' : ''}}>Advanced</option>
+                                                <option value="all_levels" {{ $editEvent->level == 'all_levels' ? 'selected' : ''}}>All Levels</option>
+                                            </select>
+                                        @endif
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience</label>
-                                        <select class="form-control select2-multiple" name="audience[]" multiple="multiple" {{ $isPublished ? 'disabled' : ''}}>
-                                            <option value="1" {{ in_array(1, $selectedAudiences) ? 'selected' : '' }}>Student</option>
-                                            <option value="2" {{ in_array(2, $selectedAudiences) ? 'selected' : '' }}>PhD Applicant</option>
-                                            <option value="3" {{ in_array(3, $selectedAudiences) ? 'selected' : '' }}>PhD Candidate</option>
-                                            <option value="4" {{ in_array(4, $selectedAudiences) ? 'selected' : '' }}>Post Doctoral Researcher</option>
-                                            <option value="5" {{ in_array(5, $selectedAudiences) ? 'selected' : '' }}>Academic Faculty</option>
-                                            <option value="6" {{ in_array(6, $selectedAudiences) ? 'selected' : '' }}>Research Professional</option>
-                                        </select>
+                                        @if($isPublished)
+                                            @foreach($selectedAudiences as $audienceId)
+                                                <input type="hidden" name="audience[]" value="{{ $audienceId }}">
+                                            @endforeach
+                                            <select class="form-control select2-multiple" multiple="multiple" disabled>
+                                                <option value="1" {{ in_array(1, $selectedAudiences) ? 'selected' : '' }}>Student</option>
+                                                <option value="2" {{ in_array(2, $selectedAudiences) ? 'selected' : '' }}>PhD Applicant</option>
+                                                <option value="3" {{ in_array(3, $selectedAudiences) ? 'selected' : '' }}>PhD Candidate</option>
+                                                <option value="4" {{ in_array(4, $selectedAudiences) ? 'selected' : '' }}>Post Doctoral Researcher</option>
+                                                <option value="5" {{ in_array(5, $selectedAudiences) ? 'selected' : '' }}>Academic Faculty</option>
+                                                <option value="6" {{ in_array(6, $selectedAudiences) ? 'selected' : '' }}>Research Professional</option>
+                                            </select>
+                                        @else
+                                            <select class="form-control select2-multiple" name="audience[]" multiple="multiple">
+                                                <option value="1" {{ in_array(1, $selectedAudiences) ? 'selected' : '' }}>Student</option>
+                                                <option value="2" {{ in_array(2, $selectedAudiences) ? 'selected' : '' }}>PhD Applicant</option>
+                                                <option value="3" {{ in_array(3, $selectedAudiences) ? 'selected' : '' }}>PhD Candidate</option>
+                                                <option value="4" {{ in_array(4, $selectedAudiences) ? 'selected' : '' }}>Post Doctoral Researcher</option>
+                                                <option value="5" {{ in_array(5, $selectedAudiences) ? 'selected' : '' }}>Academic Faculty</option>
+                                                <option value="6" {{ in_array(6, $selectedAudiences) ? 'selected' : '' }}>Research Professional</option>
+                                            </select>
+                                        @endif
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
-                                        <select class="form-control" name="audience_country" {{ $isPublished ? 'disabled' : ''}}>
-                                            <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
-                                            @foreach($countries as $country)
-                                                <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
-                                            @endforeach
-                                        </select>
+                                        @if($isPublished)
+                                            <input type="hidden" name="audience_country" value="{{ $editEvent->audience_country ?? 1000 }}">
+                                            <select class="form-control" disabled>
+                                                <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        @else
+                                            <select class="form-control" name="audience_country">
+                                                <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="row g-3">
@@ -2079,13 +2114,13 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Participant Capacity</label>
-                                        <input type="number" name="capacity" value="{{ old('capacity', $editEvent->capacity ?? '') }}" class="form-control" placeholder="e.g. 200" {{ $isPublished ? 'disabled' : ''}}/>
+                                        <input type="number" name="capacity" value="{{ old('capacity', $editEvent->capacity ?? '') }}" class="form-control" placeholder="e.g. 200" {{ $isPublished ? 'readonly' : '' }}/>
                                         <div class="capacity-hint">Leave blank for unlimited</div>
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editEvent->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150" {{ $isPublished ? 'disabled' : ''}}/>
-                                        <div class="capacity-hint">Max registrations allowed per member</div>
+                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editEvent->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150" {{ $isPublished ? 'readonly' : '' }}/>
+                                        <div class="capacity-hint">Maximum registrations allowed</div>
                                     </div>
                                 </div>
                                 <div class="row g-3">
