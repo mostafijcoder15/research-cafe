@@ -16,18 +16,19 @@
 </style>
 
 <div class="tab-header">
-    <div>
+    <!-- <div>
         <div class="bold-line">Approval Waiting Members</div>
         <div class="light-text">{{ $community->groupMembers->count() }} members waiting for approval</div>
-    </div>
+    </div> -->
     <input class="members-search" placeholder="Search members…"/>
 </div>
 <div class="rc-card mb-4">
-    <div class="card-header-rc">
+    <div class="card-header-rc with-sub">
         <div class="card-icon">
             <i class="fi fi-rr-star"></i>
         </div>
-        <span class="card-title-rc">Community Leadership</span>
+        <span class="card-title-rc">Approval Waiting Members</span>
+        <span class="light-text">{{ $community->groupMembers->count() }} members waiting for approval</span>
     </div>
     <div class="flex-item-list mt-4">
         @forelse($community->groupMembers as $groupMember)

@@ -1130,6 +1130,69 @@ class AjaxController extends Controller
                 'status' => $req->status,
             ]);
 
+        }elseif($name=="save_session_attendance"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:seat_reservation_memberships,id',
+                'attendance_status' => 'required|in:confirmed,attended,absent,pending',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $reservation = SeatReservationMembership::where('id', $req->id)
+                ->whereHas('event', function ($q) use ($user) {
+                    $q->where('host_member_id', $user->id);
+                })
+                ->firstOrFail();
+
+            $reservation->attendance_status = $req->attendance_status;
+            $reservation->save();
+
+            return response([
+                'msg' => 'Attendance saved successfully.',
+                'id' => $reservation->id,
+                'attendance_status' => $reservation->attendance_status,
+            ]);
+
+        }elseif($name=="save_session_attendance_bulk"){
+
+            $validator = \Validator::make($req->all(), [
+                'event_id' => 'required|integer|exists:events,id',
+                'items' => 'required|array|min:1',
+                'items.*.id' => 'required|integer|exists:seat_reservation_memberships,id',
+                'items.*.attendance_status' => 'required|in:confirmed,attended,absent,pending',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            $event = Event::where('id', $req->event_id)
+                ->where('host_member_id', $user->id)
+                ->firstOrFail();
+
+            $saved = 0;
+            foreach ($req->items as $item) {
+                $updated = SeatReservationMembership::where('id', $item['id'])
+                    ->where('event_id', $event->id)
+                    ->update(['attendance_status' => $item['attendance_status']]);
+
+                if ($updated) {
+                    $saved++;
+                }
+            }
+
+            return response([
+                'msg' => "Attendance saved for {$saved} member" . ($saved !== 1 ? 's' : '') . '.',
+                'saved' => $saved,
+            ]);
+
         }elseif($name=="update_about_yourself"){
 
             $validator = \Validator::make($req->all(), [
@@ -1204,10 +1267,17 @@ class AjaxController extends Controller
             $hostUser->status = 0; // pending
             $hostUser->save();
             
-            ResearchCafe::where('id', $user->id)->update([
+            $userUpdate = [
                 'host_dashboard_access' => 1, // 1 = pending
                 'member_type'           => 1, // 1 = Host User
-            ]);
+            ];
+
+            // Auto-set designation for student levels (same name, different current_level ids)
+            if (in_array((int) $user->current_level, [1, 2, 3], true)) {
+                $userUpdate['designation'] = 'PhD Student';
+            }
+
+            ResearchCafe::where('id', $user->id)->update($userUpdate);
               
              return response([
                 'msg' => 'Application saved successfully.Your Application is Under Review', 

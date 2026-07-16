@@ -355,16 +355,15 @@
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
                                             <label class="form-label">Designation <span class="req">*</span></label>
-                                            <input class="form-control" type="text" name="designation" value="{{ $hostUser->designation }}" readonly>
-                                            {{-- <select class="form-control" name="role" required>
-                                                <option value="" disabled >Select your role</option>
-                                                <option selected>PhD Candidate</option>
-                                                <option>Postdoctoral Researcher</option>
-                                                <option>Academic Faculty</option>
-                                                <option>Independent Researcher</option>
-                                                <option>Industry Researcher</option>
-                                                <option>Other</option>
-                                            </select> --}}
+                                            @php
+                                                $studentDesignations = [
+                                                    1 => 'PhD Student',
+                                                    2 => 'PhD Student',
+                                                    3 => 'PhD Student',
+                                                ];
+                                                $designationValue = $studentDesignations[$hostUser->current_level] ?? $hostUser->designation;
+                                            @endphp
+                                            <input class="form-control" type="text" name="designation" value="{{ $designationValue }}" readonly> 
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
                                             <label class="form-label">Institute currently associated with <span class="req">*</span></label>

@@ -62,6 +62,15 @@
 
                             $flagIso = strtolower(cn($member, 'presentLocation.iso_3166_2', ''));
                             $sl = $sessionMembers->firstItem() ? ($sessionMembers->firstItem() + $key) : ($key + 1);
+                            $attStatus = in_array($reservation->attendance_status, ['confirmed', 'attended', 'absent', 'pending'], true)
+                                ? $reservation->attendance_status
+                                : 'confirmed';
+                            $attLabels = [
+                                'confirmed' => 'Confirmed',
+                                'attended' => 'Attended',
+                                'absent' => 'Absent',
+                                'pending' => 'Pending',
+                            ];
                         @endphp
                         <tr data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}">
                             <td><span class="sl-num">{{ str_pad($sl, 2, '0', STR_PAD_LEFT) }}</span></td>
@@ -86,8 +95,8 @@
                             <td class="text-center"><span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span></td>
                             <td class="text-center">
                                 <div class="dropdown badge-drop att-drop">
-                                    <div class="gen-badge att-sel att-confirmed dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-val="confirmed">
-                                        Confirmed <i class="fi fi-rr-angle-small-down"></i>
+                                    <div class="gen-badge att-sel att-{{ $attStatus }} dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-val="{{ $attStatus }}">
+                                        {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
                                     </div>
                                     <ul class="dropdown-menu att-drop-menu">
                                         <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>

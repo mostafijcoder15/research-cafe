@@ -580,7 +580,7 @@
                                     <option value="waived">Waived</option>
                                     <option value="pending">Pending</option>
                                 </select>
-                                <button class="btn gen_btn" onclick="saveAllAttendance()">
+                                <button id="saveAllAttendanceBtn" class="btn gen_btn" onclick="saveAllAttendance(this)">
                                     <i class="fi fi-rr-check-circle"></i> Save All Changes
                                 </button>
                             </div>
@@ -725,36 +725,100 @@ function filterByPayment(val) {
 }
 
 // ── BULK SAVE ──
-function saveAllAttendance() {
-    const rows = document.querySelectorAll('#membersBody tr');
-    let count = 0;
-    rows.forEach(tr => {
-        if (tr.style.display !== 'none') count++;
+const BULK_SAVE_BTN_HTML = '<i class="fi fi-rr-check-circle"></i> Save All Changes';
+
+function resetBulkSaveButton(btn) {
+    if (!btn) return;
+    btn.disabled = false;
+    btn.innerHTML = BULK_SAVE_BTN_HTML;
+}
+
+function saveAllAttendance(btnEl) {
+    const items = [];
+    document.querySelectorAll('#membersBody tr[data-id]').forEach(tr => {
+        const toggle = tr.querySelector('.att-sel');
+        if (!toggle) return;
+        items.push({
+            id: tr.dataset.id,
+            attendance_status: toggle.dataset.val || 'confirmed',
+        });
     });
 
-    document.querySelectorAll('.save-row-btn').forEach(b => {
-        b.textContent = 'Saved ✓';
-        b.classList.add('saved');
-        setTimeout(() => { b.textContent = 'Save'; b.classList.remove('saved'); }, 2500);
-    });
+    if (!items.length) {
+        showToast('No members to save.', 'error');
+        return;
+    }
 
-    showToast(`Attendance saved for ${count} member${count !== 1 ? 's' : ''}.`, 'success');
-    updateAttendedCount();
-    updateBannerStats();
+    const bulkBtn = btnEl || document.getElementById('saveAllAttendanceBtn');
+    if (bulkBtn) {
+        bulkBtn.disabled = true;
+        bulkBtn.innerHTML = '<i class="fi fi-rr-rotate-right"></i> Saving…';
+    }
+
+    $.post("{{ route('ajax-post', ['name' => 'save_session_attendance_bulk']) }}", {
+        _token: "{{ csrf_token() }}",
+        event_id: sessionId,
+        items: items,
+    }).done(function (res) {
+        resetBulkSaveButton(bulkBtn);
+        document.querySelectorAll('.save-row-btn').forEach(b => {
+            b.textContent = 'Saved ✓';
+            b.classList.add('saved');
+            setTimeout(() => { b.textContent = 'Save'; b.classList.remove('saved'); }, 2500);
+        });
+        showToast(res.msg || ('Attendance saved for ' + items.length + ' members.'), 'success');
+        updateAttendedCount();
+        updateBannerStats();
+    }).fail(function (err) {
+        resetBulkSaveButton(bulkBtn);
+        const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to save attendance.';
+        showToast(msg, 'error');
+    }).always(function () {
+        resetBulkSaveButton(bulkBtn);
+    });
 }
 
 // ── ROW SAVE ──
 function saveRow(btn) {
+    const tr = btn.closest('tr');
+    const toggle = tr ? tr.querySelector('.att-sel') : null;
+    const id = btn.dataset.id || (tr ? tr.dataset.id : null);
+    const attendanceStatus = toggle ? (toggle.dataset.val || 'confirmed') : null;
+
+    if (!id || !attendanceStatus) {
+        showToast('Unable to save this row.', 'error');
+        return;
+    }
+
     btn.textContent = '…';
     btn.disabled = true;
-    setTimeout(() => {
+
+    $.post("{{ route('ajax-post', ['name' => 'save_session_attendance']) }}", {
+        _token: "{{ csrf_token() }}",
+        id: id,
+        attendance_status: attendanceStatus,
+    }).done(function (res) {
         btn.textContent = 'Saved ✓';
-        btn.disabled = false;
         btn.classList.add('saved');
         updateAttendedCount();
         updateBannerStats();
         setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 3000);
-    }, 500);
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(res.msg || 'Attendance saved successfully.');
+        } else {
+            showToast(res.msg || 'Attendance saved successfully.', 'success');
+        }
+    }).fail(function (err) {
+        const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to save attendance.';
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(msg, 'error');
+        } else {
+            showToast(msg, 'error');
+        }
+        btn.textContent = 'Save';
+    }).always(function () {
+        btn.disabled = false;
+    });
 }
 
 // ── COUNTS (fixed to use data-val instead of select.value) ──
