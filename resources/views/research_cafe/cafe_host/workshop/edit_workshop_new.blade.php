@@ -3568,13 +3568,24 @@ textarea {
                     return;
                 }
 
+                // ajax_form already shows success toast — do not call pop_up_msg again
                 if(action === 'pending' || action === 'updated'){
-                    if (typeof pop_up_msg === 'function' && res && res.msg) {
-                        pop_up_msg(res.msg);
-                    }
-                    setTimeout(function () {
+                    const savedStatus = (res && res.action_type) ? res.action_type : action;
+                    $('#btn_action_type').val(savedStatus);
+
+                    // First Submit for Review only → host dashboard
+                    const wasDraft = @json(($editEvent->action_type ?: 'draft') === 'draft');
+                    if (action === 'pending' && wasDraft) {
                         window.location.href = baseUrl + '/host-dashboard';
-                    }, 800);
+                        return;
+                    }
+
+                    // Save Changes: stay on page and refresh review UI
+                    goToPage(3);
+                    fetch_sub_content(
+                        '#workshop_review_publish',
+                        "{!! route('cafe.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id={{ $editEvent->id }}",
+                    );
                     return;
                 }
 
