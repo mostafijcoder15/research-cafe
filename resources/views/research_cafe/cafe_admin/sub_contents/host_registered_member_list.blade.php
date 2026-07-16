@@ -32,7 +32,7 @@
                                             class=""
                                             alt="Profile" width="40px" height="40px">
                                     @else
-                                    <span class="avatar1">
+                                    <span class="avatar">
                                         {{
                                             strtoupper(
                                                 substr($user->first_name ?? '', 0, 1) .
@@ -114,7 +114,7 @@
                                 @endif
                             </td>
                             <td>
-                                <div class="d-flex align-items-center gap-2 uni-country mt-2">
+                                <div class="d-flex align-items-center gap-2 uni-country">
                                     @if(cn($user,'instituteCountry'))
                                         <div class="avatar">
                                             <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($user,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($user,'instituteCountry.name','')}}" onerror="this.style.display='none';">
@@ -146,7 +146,7 @@
                             </td>
                             <td> 
                                 <button class="act-btn danger delete_host_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
-                                <button class="btn-rc-light-sm open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_management','id'=>$row->id])}}" data-title="HOST APPLICATION">Review →</button>
+                                <button class="btn-rc-light-sm open_modal_page review-btn" data-url="{{ route('admin.modal-get',['name'=>'host_management','id'=>$row->id])}}" data-title="HOST APPLICATION">Review →</button>
                             </td>
                         </tr>
                     @endforeach

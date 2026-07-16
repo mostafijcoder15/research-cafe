@@ -212,6 +212,8 @@
             background-position: bottom !important;
             /* top: 33px !important; */
             top: 0 !important;
+            background-attachment: fixed !important;
+            background-position: center 157px !important;
         }
         .tagline-height {
             top: 0 !important;
