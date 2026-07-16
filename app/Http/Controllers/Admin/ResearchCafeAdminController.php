@@ -79,13 +79,13 @@ class ResearchCafeAdminController extends Controller
             ->get();
 
         $approvalWaitingSessions = Event::where('host_status', 1)
-            ->where('action_type','pending')
+            ->whereIn('action_type', ['pending', 'updated'])
             ->orderBy('start_date', 'asc') 
             ->get();
 
         $upcomingEvents = Event::withCount('event_reg_members')
             ->where('create_type', '!=', 'community_event')
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', Event::liveActionTypes())
             ->whereBetween('start_date', [
                 now()->startOfDay(),
                 now()->addDays(30)->endOfDay(),

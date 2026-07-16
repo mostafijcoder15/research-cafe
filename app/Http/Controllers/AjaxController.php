@@ -780,10 +780,31 @@ class AjaxController extends Controller
                 $time_zone = $req->time_zone_ip;
             }   
 
-            $editEvent = Event::findOrFail($req->id);  
+            $editEvent = Event::findOrFail($req->id);
+            $previousAction = $editEvent->action_type;
+            $requestedAction = $req->input('action_type', $previousAction ?: 'draft');
+            $step = (int) $req->current_step;
+
+            // Intermediate step saves must keep the current workflow status
+            if (in_array($step, [2, 3], true)) {
+                $requestedAction = $previousAction ?: 'draft';
+            } else {
+                // Hosts can never publish directly
+                if ($requestedAction === 'publish') {
+                    $requestedAction = in_array($previousAction, ['publish', 'updated'], true)
+                        ? 'updated'
+                        : 'pending';
+                }
+
+                // Any review-panel save on live content requires re-approval
+                if (in_array($previousAction, ['publish', 'updated'], true)
+                    && in_array($requestedAction, ['draft', 'pending', 'updated'], true)) {
+                    $requestedAction = 'updated';
+                }
+            }
 
             $editEvent->update([
-                'action_type'  => $req->action_type,
+                'action_type'  => $requestedAction,
                 'event_by'     => $req->event_by ?? 'Research Café', 
                 'title'        => $req->title,
                 'summary'      => $req->summary,
@@ -1067,21 +1088,25 @@ class AjaxController extends Controller
                 return response(['msg' => 'Please review and publish it.']);
             }
 
-            if (in_array($req->action_type, ['draft', 'pending', 'publish'])) {
+            if (in_array($requestedAction, ['draft', 'pending', 'publish', 'updated'], true)) {
 
-                if ($req->action_type === 'draft') {
+                if ($requestedAction === 'draft') {
                     $message = 'Saved as draft successfully.';
-                } elseif ($req->action_type === 'publish') {
-                    $message = 'Updated successfully.';
+                } elseif ($requestedAction === 'pending') {
+                    $message = $previousAction === 'pending'
+                        ? 'Changes saved. Still in review.'
+                        : 'Submitted for review successfully.';
+                } elseif ($requestedAction === 'updated') {
+                    $message = 'Changes saved. Waiting for Admin approval. The previous published version remains live until approved.';
                 } else {
                     $message = 'Updated successfully.';
-                } 
+                }
 
                 return response([
                     'msg' => $message,
-                    'action_type' => $req->action_type
+                    'action_type' => $requestedAction,
                 ]);
-            } 
+            }
 
         }elseif($name=="delete_host_course_workshop"){
 

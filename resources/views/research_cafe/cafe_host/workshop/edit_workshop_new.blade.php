@@ -2440,10 +2440,10 @@ textarea {
                                             <span class="breakdown-bar-part-label">Start</span>
                                             <span id="bd-start-val" class="breakdown-bar-part-val">{{ \Carbon\Carbon::parse($editEvent->start_date)->format('h:i A') }}</span>
                                         </div>
-                                        <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow">{{ \Carbon\Carbon::parse($editEvent->end_date)->format('h:i A') }}</i>
+                                        <i class="fi fi-rr-arrow-right d-flex breakdown-bar-arrow"></i>
                                         <div class="breakdown-bar-part">
                                             <span class="breakdown-bar-part-label">End</span>
-                                            <span id="bd-end-val" class="breakdown-bar-part-val">—</span>
+                                            <span id="bd-end-val" class="breakdown-bar-part-val">{{ \Carbon\Carbon::parse($editEvent->end_date)->format('h:i A') }}</span>
                                         </div>
                                         <span id="bd-duration-pill" class="breakdown-duration-pill"></span>
                                     </div>
@@ -3519,8 +3519,9 @@ textarea {
             e.preventDefault();
             var event_id = "{{ $editEvent->id }}";
 
-            let step = $(document.activeElement).data('step');
+            let step = $(this).data('step') || 3;
             $("#current_step").val(step);
+            $('#btn_action_type').val(@json($editEvent->action_type ?: 'draft'));
 
             ajax_form($('.update_content_form'), function(form, res){
 
@@ -3546,18 +3547,18 @@ textarea {
 
             // fallback
             if (!action) {
-                action = "{{ $editEvent->action_type }}" || 'draft';
+                action = @json($editEvent->action_type ?: 'draft');
             }
 
             // Continue হলে action change হবে না
             if (clickedBtn.hasClass('btn-continue')) {
-                action = "{{ $editEvent->action_type }}";
+                action = @json($editEvent->action_type ?: 'draft');
             }
 
             $('#btn_action_type').val(action);
 
             let step = clickedBtn.data('step');
-            $("#current_step").val(step);
+            $("#current_step").val(step ? step : '');
 
             ajax_form(self, function(form, res){
 
@@ -3567,14 +3568,22 @@ textarea {
                     return;
                 }
 
-                //  ONLY publish button triggers redirect
-                if(action === 'pending'){
-                    window.location.href = baseUrl + '/host-dashboard';
+                if(action === 'pending' || action === 'updated'){
+                    if (typeof pop_up_msg === 'function' && res && res.msg) {
+                        pop_up_msg(res.msg);
+                    }
+                    setTimeout(function () {
+                        window.location.href = baseUrl + '/host-dashboard';
+                    }, 800);
                     return;
                 }
 
                 //  Draft বা others
                 goToPage(3);
+                fetch_sub_content(
+                    '#workshop_review_publish',
+                    "{!! route('cafe.sub-content', ['name'=>'workshop_content_review_publish_section']) !!}" + "?event_id={{ $editEvent->id }}",
+                );
             });
         }); 
     });

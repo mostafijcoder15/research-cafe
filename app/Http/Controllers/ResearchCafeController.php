@@ -110,7 +110,7 @@ class ResearchCafeController extends Controller
             'hostCompany',
             'speakers',
         ])
-        ->where('action_type', 'publish')
+        ->whereIn('action_type', \App\Models\Event::liveActionTypes())
         ->where('status', 1);
 
         $latestEvent = (clone $baseQuery)
@@ -209,7 +209,7 @@ class ResearchCafeController extends Controller
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_EVENT)
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             //->where('start_date', '>=', $now)
             ->where('start_date', '>', now())
@@ -257,7 +257,7 @@ class ResearchCafeController extends Controller
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_COURSE)
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
@@ -304,7 +304,7 @@ class ResearchCafeController extends Controller
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_WORKSHOP)
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
@@ -402,7 +402,7 @@ class ResearchCafeController extends Controller
             'hostCompany',
             'speakers',
         ])
-        ->where('action_type', 'publish')
+        ->whereIn('action_type', \App\Models\Event::liveActionTypes())
         ->where('status', 1);
 
         $latestEvent = (clone $baseQuery)
@@ -430,7 +430,7 @@ class ResearchCafeController extends Controller
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_EVENT)
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             //->where('start_date', '>=', $now)
             ->where('start_date', '>', now())
@@ -477,7 +477,7 @@ class ResearchCafeController extends Controller
             'hostCompany',
             'speakers',
         ])
-        ->where('action_type', 'publish')
+        ->whereIn('action_type', \App\Models\Event::liveActionTypes())
         ->where('status', 1);
 
         $latestWorkshop = (clone $baseQuery)
@@ -505,7 +505,7 @@ class ResearchCafeController extends Controller
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_WORKSHOP)
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
@@ -552,7 +552,7 @@ class ResearchCafeController extends Controller
             'hostCompany',
             'speakers',
         ])
-        ->where('action_type', 'publish')
+        ->whereIn('action_type', \App\Models\Event::liveActionTypes())
         ->where('status', 1);
 
         $latestCourse = (clone $baseQuery)
@@ -574,7 +574,7 @@ class ResearchCafeController extends Controller
                 'speakers',
             ])
             ->where('create_type', Event::TYPE_COURSE)
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
@@ -658,7 +658,7 @@ class ResearchCafeController extends Controller
         $stats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->where('e.action_type', 'publish')  
+            ->whereIn('e.action_type', ['publish', 'updated'])  
             ->selectRaw("
                 COUNT(*) as total_bookings,
                 COALESCE(SUM(sr.quantity), 0) as total_seats,
@@ -707,7 +707,7 @@ class ResearchCafeController extends Controller
         $nextBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->where('e.action_type', 'publish')
+            ->whereIn('e.action_type', ['publish', 'updated'])
             ->where('e.start_date', '>', now())
             ->where('e.start_date', '<=', now()->addHours(48))
             ->orderBy('e.start_date', 'asc')
@@ -737,7 +737,7 @@ class ResearchCafeController extends Controller
         $tabBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->where('e.action_type', 'publish')
+            ->whereIn('e.action_type', ['publish', 'updated'])
             // ->when($nextBooking, function ($query) use ($nextBooking) {
             //     $query->where('sr.id', '!=', $nextBooking->id);
             // })
@@ -769,7 +769,7 @@ class ResearchCafeController extends Controller
         $bookingDates = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->where('e.action_type', 'publish') 
+            ->whereIn('e.action_type', ['publish', 'updated']) 
             ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
             ->groupByRaw("DATE(e.start_date)") 
             ->pluck('total', 'date') // key => value
@@ -852,7 +852,7 @@ class ResearchCafeController extends Controller
             ->where('status', 1)
             ->selectRaw("
                 SUM(CASE
-                    WHEN action_type = 'publish'
+                    WHEN action_type IN ('publish', 'updated')
                     AND end_date > NOW()
                     THEN 1 ELSE 0
                     END
@@ -861,7 +861,7 @@ class ResearchCafeController extends Controller
                 SUM(
                     CASE
                         WHEN create_type = 'event'
-                        AND action_type = 'publish'
+                        AND action_type IN ('publish', 'updated')
                         AND end_date > NOW()
                         THEN 1 ELSE 0
                     END
@@ -870,7 +870,7 @@ class ResearchCafeController extends Controller
                 SUM(
                     CASE
                         WHEN create_type = 'workshop'
-                        AND action_type = 'publish'
+                        AND action_type IN ('publish', 'updated')
                         AND end_date > NOW()
                         THEN 1 ELSE 0
                     END
@@ -879,14 +879,14 @@ class ResearchCafeController extends Controller
                 SUM(
                     CASE
                         WHEN create_type = 'course'
-                        AND action_type = 'publish'
+                        AND action_type IN ('publish', 'updated')
                         AND end_date > NOW()
                         THEN 1 ELSE 0
                     END
                 ) as courseCount,
 
                 SUM(CASE
-                    WHEN action_type = 'pending'
+                    WHEN action_type IN ('pending', 'updated')
                     THEN 1 ELSE 0 END
                 ) as approvalAwaitingCount,
 
@@ -899,7 +899,7 @@ class ResearchCafeController extends Controller
 
                 SUM(
                     CASE
-                        WHEN action_type = 'publish'
+                        WHEN action_type IN ('publish', 'updated')
                         AND end_date < NOW()
                         THEN 1 ELSE 0
                     END
@@ -908,7 +908,7 @@ class ResearchCafeController extends Controller
             ->first();
 
         $baseQuery = Event::where('host_member_id', $hostUserId)
-            ->where('action_type', 'publish')
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1);
 
         $totalSession = (clone $baseQuery)->count();
@@ -1044,8 +1044,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
-        $isPublished = $editCourse->action_type == 'publish';
-
+        // Published / Updated content stays editable by the owner
+        $isPublished = false;
 
         $data = [
             'editCourse' => $editCourse,
@@ -1118,8 +1118,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
-        $isPublished = $editEvent->action_type == 'publish';
-
+        // Published / Updated content stays editable by the owner
+        $isPublished = false;
 
         $data = [
             'editEvent' => $editEvent,

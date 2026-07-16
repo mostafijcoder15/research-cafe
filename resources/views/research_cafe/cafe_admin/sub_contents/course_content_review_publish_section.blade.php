@@ -409,9 +409,9 @@
             <div class="review-action-bar">
                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                 <div class="d-flex gap-3">
-                    <button class="btn-rc btn-outline" type="submit" data-action="draft" {{ $editCourse->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
+                    <button class="btn-rc btn-outline" type="submit" data-action="draft" {{ in_array($editCourse->action_type, ['publish', 'updated'], true) ? 'disabled' : '' }}>Save as Draft</button>
                     <button class="btn-rc btn-rc-primary" type="submit" data-action="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
-                    <i class="fi fi-rr-check-circle d-flex"></i>Publish Course
+                    <i class="fi fi-rr-check-circle d-flex"></i>{{ $editCourse->action_type === 'updated' ? 'Approve & Publish Update' : 'Publish Course' }}
                     </button>
                 </div>
             </div>
@@ -422,12 +422,20 @@
             <div class="sticky-top" style="top:24px;">
             <!-- Publish panel -->
             <div class="publish-panel">
-                <div class="publish-panel-title">Ready to go live?</div>
-                <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
+                @if($editCourse->action_type === 'updated')
+                    <div class="publish-panel-title">Updated content awaiting approval</div>
+                    <div class="publish-panel-desc">Host submitted changes to a published course. Publish to replace the live version, or save as draft to take it offline.</div>
+                @elseif($editCourse->action_type === 'pending')
+                    <div class="publish-panel-title">Pending review</div>
+                    <div class="publish-panel-desc">Publish to make this course visible to the selected audience.</div>
+                @else
+                    <div class="publish-panel-title">Ready to go live?</div>
+                    <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
+                @endif
                 <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="publish" onclick="document.getElementById('pub-modal').classList.add('active')">
-                <i class="fi fi-rr-check-circle d-flex"></i>Publish Course
+                <i class="fi fi-rr-check-circle d-flex"></i>{{ $editCourse->action_type === 'updated' ? 'Approve & Publish Update' : 'Publish Course' }}
                 </button>
-                <button class="btn-ghost-white w-100" type="submit" data-action="draft" {{ $editCourse->action_type === 'publish' ? 'disabled' : '' }}>Save as Draft</button>
+                <button class="btn-ghost-white w-100" type="submit" data-action="draft" {{ in_array($editCourse->action_type, ['publish', 'updated'], true) ? 'disabled' : '' }}>Save as Draft</button>
             </div>
             <!-- Completion -->
             <div class="sidebar-panel">

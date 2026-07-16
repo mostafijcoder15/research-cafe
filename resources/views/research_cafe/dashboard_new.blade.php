@@ -2524,8 +2524,8 @@
                                                 // Registration deadline check
                                                 $registrationClosed = false;
 
-                                                if (!empty($latestEvent->registration_deadline)) {
-                                                    $deadline = \Carbon\Carbon::parse($latestEvent->registration_deadline);
+                                                if (!empty($latestWorkshop->registration_deadline)) {
+                                                    $deadline = \Carbon\Carbon::parse($latestWorkshop->registration_deadline);
 
                                                     // Deadline date passed
                                                     $registrationClosed = now()->gt($deadline);
@@ -3072,7 +3072,7 @@
                                             </div>
                                             {{-- @if($isClosed) --}}
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
-                                                <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
+                                                <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id) }}">
                                                 <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
                                                     {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
                                                 </button>

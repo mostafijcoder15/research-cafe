@@ -210,7 +210,7 @@ class SubContentController extends Controller
             })
 
             ->when($req->filter_status === 'approval_awaiting', function ($q) {
-                $q->where('action_type', 'pending');
+                $q->whereIn('action_type', ['pending', 'updated']);
             })
 
             // ->when(!in_array($req->filter_status, ['draft','archive','approval_awaiting']), function ($q) {

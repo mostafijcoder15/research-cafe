@@ -378,22 +378,32 @@
           
             <div class="review-action-bar">
                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
-                <div class="d-flex gap-3">
-                    @if(!in_array($editCourse->action_type, ['pending', 'publish']))
-                        <button class="btn-rc btn-outline" type="submit" data-action="draft">Save as Draft</button>
-                    @endif
-                    {{-- <button class="btn-rc btn-rc-primary" type="submit" @if($editCourse->action_type === 'publish') data-action="publish"  @else data-action="pending" @endif onclick="document.getElementById('pub-modal').classList.add('active')">
-                    <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
-                    </button> --}}
-                    @if($editCourse->action_type === 'pending')
+                <div class="d-flex gap-3 align-items-center flex-wrap">
+                    @php $workflowStatus = $editCourse->action_type ?: 'draft'; @endphp
+
+                    @if($workflowStatus === 'pending')
+                        <span class="gen-badge dark-blue">Status: Pending</span>
                         <button class="btn-rc btn-rc-primary" type="button" disabled>
                             <i class="fi fi-rr-check-circle d-flex"></i>In Review
                         </button>
-                    @elseif($editCourse->action_type === 'publish')
+                        <button class="btn-rc btn-outline" type="submit" data-action="pending">
+                            <i class="fi fi-rr-disk d-flex"></i>Save Changes
+                        </button>
+                    @elseif($workflowStatus === 'publish')
+                        <span class="gen-badge green">Status: Published</span>
+                        <button class="btn-rc btn-rc-primary" type="submit" data-action="updated">
+                            <i class="fi fi-rr-disk d-flex"></i>Save Changes
+                        </button>
+                    @elseif($workflowStatus === 'updated')
+                        <span class="gen-badge orange">Status: Updated</span>
                         <button class="btn-rc btn-rc-primary" type="button" disabled>
-                            <i class="fi fi-rr-check-circle d-flex"></i>Active
+                            <i class="fi fi-rr-check-circle d-flex"></i>In Review
+                        </button>
+                        <button class="btn-rc btn-outline" type="submit" data-action="updated">
+                            <i class="fi fi-rr-disk d-flex"></i>Save Changes
                         </button>
                     @else
+                        <button class="btn-rc btn-outline" type="submit" data-action="draft">Save as Draft</button>
                         <button class="btn-rc btn-rc-primary" type="submit" data-action="pending" onclick="document.getElementById('pub-modal').classList.add('active')">
                             <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
                         </button>
@@ -407,26 +417,37 @@
             <div class="sticky-top" style="top:24px;">
             <!-- Publish panel -->
             <div class="publish-panel">
-                <div class="publish-panel-title">Ready to go live?</div>
-                <div class="publish-panel-desc">Your event will be visible to your selected audience immediately after publishing.</div>
-                {{-- <button class="btn btn-white w-100 justify-content-center" type="submit" 
-                @if($editCourse->action_type === 'publish') data-action="publish"  @else data-action="pending" @endif onclick="document.getElementById('pub-modal').classList.add('active')">
-                <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
-                </button> --}}
-                @if($editCourse->action_type === 'pending')
+                @php $workflowStatus = $editCourse->action_type ?: 'draft'; @endphp
+                @if($workflowStatus === 'pending')
+                    <div class="publish-panel-title">Status: Pending</div>
+                    <div class="publish-panel-desc">Your course is with Admin for review. You can still edit and save changes below.</div>
                     <button class="btn btn-white w-100 justify-content-center" type="button" disabled>
                         <i class="fi fi-rr-check-circle d-flex"></i>In Review
                     </button>
-                @elseif($editCourse->action_type === 'publish')
+                    <button class="btn-ghost-white w-100" type="submit" data-action="pending">
+                        <i class="fi fi-rr-disk d-flex"></i>Save Changes
+                    </button>
+                @elseif($workflowStatus === 'publish')
+                    <div class="publish-panel-title">Status: Published</div>
+                    <div class="publish-panel-desc">This course is live. Saving changes will send an update for Admin approval.</div>
+                    <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="updated">
+                        <i class="fi fi-rr-disk d-flex"></i>Save Changes
+                    </button>
+                @elseif($workflowStatus === 'updated')
+                    <div class="publish-panel-title">Status: Updated</div>
+                    <div class="publish-panel-desc">This content has been updated and is waiting for Admin approval. The previous published version remains live until the updated version is approved.</div>
                     <button class="btn btn-white w-100 justify-content-center" type="button" disabled>
-                        <i class="fi fi-rr-check-circle d-flex"></i>Active
+                        <i class="fi fi-rr-check-circle d-flex"></i>In Review
+                    </button>
+                    <button class="btn-ghost-white w-100" type="submit" data-action="updated">
+                        <i class="fi fi-rr-disk d-flex"></i>Save Changes
                     </button>
                 @else
+                    <div class="publish-panel-title">Ready to go live?</div>
+                    <div class="publish-panel-desc">Submit for Admin review. Your course will go live only after Admin publishes it.</div>
                     <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="pending" onclick="document.getElementById('pub-modal').classList.add('active')">
                         <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
                     </button>
-                @endif
-                @if(!in_array($editCourse->action_type, ['pending', 'publish']))
                     <button class="btn-ghost-white w-100" type="submit" data-action="draft">Save as Draft</button>
                 @endif
             </div>

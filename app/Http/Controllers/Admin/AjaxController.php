@@ -514,18 +514,11 @@ class AjaxController extends Controller
                 $featured_status = 1;
             }
 
-            if($req->action_type == 'publish'){
-                $published_at = Carbon::now();
-            }
-
-
             $editEvent = Event::findOrFail($req->id);
 
-
-            $editEvent->update([
+            $updatePayload = [
                 'action_type'  => $req->action_type,
                 'event_by'     => $req->event_by ?? 'Research Café',
-                'published_at' => $published_at ?? null,
                 'title'        => $req->title,
                 'summary'      => $req->summary,
                 'description'  => $req->description,
@@ -558,8 +551,14 @@ class AjaxController extends Controller
                 'featured_status' => $featured_status ?? 0,
                 'audience_country' => $req->audience_country,
                 'updated_by'=> $user->id,
+            ];
 
-            ]);
+            // Only stamp published_at when Admin publishes (pending or updated → publish)
+            if ($req->action_type === 'publish') {
+                $updatePayload['published_at'] = Carbon::now();
+            }
+
+            $editEvent->update($updatePayload);
 
             // CASE 1: New image upload
             if ($req->banner instanceof \Illuminate\Http\UploadedFile) {

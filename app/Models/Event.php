@@ -14,12 +14,35 @@ class Event extends Model
 
     const ACTION_PUBLISH = 'publish';
     const ACTION_DRAFT   = 'draft';
+    const ACTION_PENDING = 'pending';
+    const ACTION_UPDATED = 'updated';
 
     const ADMISSION_PAID = 'paid';
     const ADMISSION_FREE = 'free';
 
     const FORMAT_ONLINE     = 'online';
     const FORMAT_IN_PERSON  = 'in_person';
+
+    /** Publicly visible workflow statuses */
+    public static function liveActionTypes(): array
+    {
+        return [self::ACTION_PUBLISH, self::ACTION_UPDATED];
+    }
+
+    public function scopeLive($query)
+    {
+        return $query->whereIn('action_type', self::liveActionTypes());
+    }
+
+    public function isLive(): bool
+    {
+        return in_array($this->action_type, self::liveActionTypes(), true);
+    }
+
+    public function needsAdminReview(): bool
+    {
+        return in_array($this->action_type, [self::ACTION_PENDING, self::ACTION_UPDATED], true);
+    }
 
     protected $fillable = [
         'create_type',

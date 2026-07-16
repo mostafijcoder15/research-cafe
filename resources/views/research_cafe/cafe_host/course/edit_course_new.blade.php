@@ -3453,8 +3453,10 @@
             e.preventDefault();
             var event_id = "{{ $editCourse->id }}";
 
-            let step = $(document.activeElement).data('step');
+            let step = $(this).data('step') || 3;
             $("#current_step").val(step);
+            // Keep current workflow status while moving between steps
+            $('#btn_action_type').val(@json($editCourse->action_type ?: 'draft'));
 
             ajax_form($('.update_content_form'), function(form, res){
 
@@ -3482,18 +3484,19 @@
 
             // fallback
             if (!action) {
-                action = "{{ $editCourse->action_type }}" || 'draft';
+                action = @json($editCourse->action_type ?: 'draft');
             }
 
             // Continue হলে action change হবে না
             if (clickedBtn.hasClass('btn-continue')) {
-                action = "{{ $editCourse->action_type }}";
+                action = @json($editCourse->action_type ?: 'draft');
             }
 
             $('#btn_action_type').val(action);
 
             let step = clickedBtn.data('step');
-            $("#current_step").val(step);
+            // Clear step for workflow buttons so backend does not treat them as continue
+            $("#current_step").val(step ? step : '');
 
             ajax_form(self, function(form, res){
 
@@ -3503,14 +3506,23 @@
                     return;
                 }
 
-                //  ONLY publish button triggers redirect
-                if(action === 'pending'){
-                    window.location.href = baseUrl + '/host-dashboard';
+                // Pending / Updated → refresh so status UI updates
+                if(action === 'pending' || action === 'updated'){
+                    if (typeof pop_up_msg === 'function' && res && res.msg) {
+                        pop_up_msg(res.msg);
+                    }
+                    setTimeout(function () {
+                        window.location.href = baseUrl + '/host-dashboard';
+                    }, 800);
                     return;
                 }
 
                 //  Draft বা others
                 goToPage(3);
+                fetch_sub_content(
+                    '#course_review_publish',
+                    "{!! route('cafe.sub-content', ['name'=>'course_content_review_publish_section']) !!}" + "?event_id={{ $editCourse->id }}",
+                );
             });
         }); 
     });
