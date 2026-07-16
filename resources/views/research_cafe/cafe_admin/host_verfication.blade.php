@@ -107,13 +107,10 @@
     border-radius: 4px;
     display: flex;
 }
-
-.table-card td .name-section .avatar1 {
-    width: 22px;
-    height: 22px;
-    border-radius: 4px;
-    display: flex;
-    color:#272727;
+.table-card td .review-btn {
+    top: -3px;
+    position: relative;
+    margin-left: 6px;
 }
 </style>
 @endpush
