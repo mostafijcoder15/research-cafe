@@ -1764,6 +1764,28 @@ textarea {
                                     <span class="gen-badge workshop">Workshop</span>
                                      ·
                                     <span class="gen-bdg-bold">{{ $editEvent->generate_code }}</span>
+                                    @php
+                                        $tz = 'UTC';
+                                        $now = \Carbon\Carbon::now($tz);
+                                        $endDateTime = \Carbon\Carbon::parse($editEvent->end_date, $tz);
+                                        $isEnded = $now->greaterThan($endDateTime);
+                                    @endphp
+                                    @if($isEnded)
+                                     ·
+                                        <span class="gen-badge red">Expired</span>
+                                    @endif
+                                    @if(!$isEnded)
+                                     ·
+                                        @if($editEvent->host_status == 1 && $editEvent->action_type == 'pending')
+                                            <span class="gen-badge dark-blue">Pending</span>
+                                        @elseif($editEvent->action_type == 'updated')
+                                            <span class="gen-badge orange">Updated</span>
+                                        @elseif($editEvent->action_type =='publish')
+                                            <span class="gen-badge green">Published</span>
+                                        @else
+                                            <span class="gen-badge orange">Draft</span>
+                                        @endif
+                                    @endif
                                 </div>
                                 <h1>{{ $editEvent->title }}</h1>
                                 <p class="hero-sub">{{ $editEvent->summary }}</p>

@@ -20,6 +20,76 @@
     .hero .hero-sub .bold {
         font-weight: 700;
     }
+
+    .hero .welcome-flex{
+        display: flex;
+        gap: 16px;
+        width: 100%;
+    }
+    .hero .welcome-flex .left{
+        width: 5.5rem;
+        height: 5.5rem;
+        position: relative;
+        /* overflow: hidden; */
+    }
+    .hero .welcome-flex .right{
+        width: calc(100% - 4.5rem);
+        align-items: center;
+    }
+    .hero .welcome-flex .left .user-box{
+        width: 5.5rem;
+        height: 5.5rem;
+        position: relative;
+        display: flex;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+        /* border: 2px solid rgb(217 217 233); */
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 800;
+        color: #fff;
+        flex-shrink: 0;
+        letter-spacing: -0.5px;
+        top: 4px;
+    }
+    .hero .welcome-flex .left .user-box img{
+        height: 100%;
+        border-radius: 8px;
+    }
+    .hero .welcome-flex .left .user-box .upload-btn{
+        position: absolute;
+        right: -5px;
+        bottom: -5px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+        border: 2px solid #fff;
+    }
+    .hero .welcome-flex .right h1 span{
+        font-weight: 400;
+    }
+    .hero .welcome-flex .right .hero-sub .fi{
+        font-size: .75rem;
+        margin-right: 4px;
+        top: 1px;
+        position: relative;
+    }
+    .hero .welcome-flex .right .hero-sub img{
+        width: 1.25rem;
+        border-radius: .25rem;
+        margin-left: .25rem;
+    }
+    .hero .welcome-flex .right .hero-sub .bold{
+        font-weight: 700;
+    }
     /* ── About Section ── */
     .about-section{
         /* background: linear-gradient(135deg, var(--primary-soft), #f0eeff);
@@ -534,8 +604,60 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
+
                                 <div class="sec-eyebrow">Host Dashboard</div>
-                                <h1>
+                                <div class="welcome-flex">
+                                    <div class="left">
+                                        @php
+                                            $hostUserDetails = $hostUser->user; 
+                                            $hasPhoto = !empty($hostUserDetails->profile_photo);
+                                        @endphp
+                                        <form class="photo_form" method="POST" action="{{ route('ajax-post',['name'=>'profile_photo_upload']) }}" enctype="multipart/form-data">
+                                            @csrf
+                                            <div class="user-box {{ $hasPhoto ? 'saved' : '' }}">
+
+                                                    <span id="initials" class="{{ $hasPhoto ? 'd-none' : '' }}">
+                                                        {{ strtoupper(substr($hostUserDetails->first_name ?? '', 0, 1) . substr($hostUserDetails->last_name ?? '', 0, 1)) }}
+                                                    </span>
+
+                                                    <img
+                                                    src="{{ $hasPhoto
+                                                            ? tmp_aws_media($hostUserDetails->profile_photo)
+                                                            : asset('web/images/01.jpg') }}"
+                                                    id="profilePreview"
+                                                    class="img-fluid {{ !$hasPhoto ? 'd-none' : '' }}"
+                                                    alt="Profile">
+
+                                                <div class="image-actions">
+                                                    <label for="profilePhoto" class="upload-btn">
+                                                        <i class="fi fi-rr-camera"></i>
+                                                    </label>
+
+                                                     <button class="upload-btn d-none"
+                                                            id="savePhotoBtn">
+                                                        <i class="fi fi-rr-disk"></i>
+                                                    </button>
+
+                                                </div>
+
+                                                <input type="file"
+                                                    id="profilePhoto"
+                                                    name="profile_photo"
+                                                    accept="image/*"
+                                                    hidden>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="right">
+                                        <h1>Welcome back,<br><span>{{ $hostUserDetails->first_name }} {{ $hostUserDetails->last_name }}</span></h1>
+                                        <span class="hero-sub">
+                                            <i class="fi fi-rr-calendar-day"></i>
+                                            Upcoming sessions this month <span class="bold">{{ $totalUpcomingCurrentMonth }}</span>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                {{-- <h1>
                                     Hello,
                                     <br>
                                     @php
@@ -546,7 +668,7 @@
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar-day"></i>
                                     Upcoming sessions this month <span class="bold">{{ $totalUpcomingCurrentMonth }}</span>
-                                </span>
+                                </span> --}}
                                 {{-- <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-hourglass-start"></i>
                                     Pending payment approvals <span class="bold">2</span>
@@ -1613,6 +1735,49 @@
 
 @push('js')
 <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const profilePhoto = document.getElementById('profilePhoto');
+        const profilePreview = document.getElementById('profilePreview');
+        const initials = document.getElementById('initials');
+        const saveBtn = document.getElementById('savePhotoBtn');
+
+        profilePhoto.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                saveBtn.classList.add('d-none');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                profilePreview.src = e.target.result;
+
+                profilePreview.classList.remove('d-none');
+                initials.classList.add('d-none');
+
+                saveBtn.classList.remove('d-none');
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+    });
+
+    $(function(){
+        $('.photo_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            ajax_form(self, function(res){
+            // window.location.reload();
+            });
+        });
+    });
 
     document.querySelectorAll('.tab-btn').forEach(tab => {
         tab.addEventListener('click', () => {
