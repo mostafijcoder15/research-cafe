@@ -387,32 +387,34 @@
                                 <br>
                                 @php
                                     $roleMeta = [
-                                        'event' => ['label' => 'Host', 'icon' => 'fi fi-rr-calendar'],
-                                        'workshop' => ['label' => 'Tutor', 'icon' => 'fi fi-rr-book-open-cover'],
-                                        'course' => ['label' => 'Instructor', 'icon' => 'fi fi-rr-graduation-cap'],
+                                        'event'    => ['label' => 'Host',       'icon' => 'fi fi-rr-calendar'],
+                                        'workshop' => ['label' => 'Tutor',      'icon' => 'fi fi-rr-book-open-cover'],
+                                        'course'   => ['label' => 'Instructor', 'icon' => 'fi fi-rr-graduation-cap'],
                                     ];
-                                    $role = $roleMeta[$sessionDetails->create_type] ?? $roleMeta['event'];
 
-                                    if ($sessionDetails->host_member_id) {
-                                        $hostName = trim(
-                                            (optional($sessionDetails->hostMember)->first_name ?? '') . ' ' .
-                                            (optional($sessionDetails->hostMember)->last_name ?? '')
-                                        );
-                                    } elseif ($sessionDetails->host_company_id) {
-                                        $hostName = optional($sessionDetails->hostCompany)->name ?? '';
-                                    } else {
-                                        $hostName = $sessionDetails->event_by ?: '';
+                                    $role = $roleMeta[$sessionDetails->create_type] ?? null;
+
+                                    if ($role) {
+                                        if ($sessionDetails->host_member_id) {
+                                            $hostName = trim(
+                                                ($sessionDetails->hostMember->first_name ?? '') . ' ' .
+                                                ($sessionDetails->hostMember->last_name ?? '')
+                                            );
+                                        } elseif ($sessionDetails->host_company_id) {
+                                            $hostName = $sessionDetails->hostCompany->name ?? '';
+                                        } else {
+                                            $hostName = $sessionDetails->event_by ?? '';
+                                        }
                                     }
-                                @endphp
-                                @if($hostName !== '')
-                                    <span class="hero-sub">
-                                        <i class="{{ $role['icon'] }}"></i>
-                                        {{ $role['label'] }}
-                                        <span class="bold">
-                                            {{ $hostName }}
+                                    @endphp
+
+                                    @if(!empty($role) && $hostName !== '')
+                                        <span class="hero-sub">
+                                            <i class="{{ $role['icon'] }}"></i>
+                                            {{ $role['label'] }}
+                                            <span class="bold">{{ $hostName }}</span>
                                         </span>
-                                    </span>
-                                @endif
+                                    @endif
                                
                                 @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
                                 <span class="gen-badge me-1 ms-2">Scheduled</span>
