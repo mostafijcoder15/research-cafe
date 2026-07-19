@@ -218,7 +218,7 @@
                                         <div class="stat-label">Active</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">679</div>
+                                        <div class="stat-value">0</div>
                                         <div class="stat-label">Members</div>
                                     </div>
                                     <div class="stat-card">
@@ -264,7 +264,7 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-indigo"><i class="fi fi-rr-users d-flex"></i></div>
                             <div>
-                                <div class="summary-count">679</div>
+                                <div class="summary-count">0</div>
                                 <div class="summary-title">Total Members</div>
                             </div>
                         </div>
