@@ -532,6 +532,24 @@
 	transform: translateY(-1px);
 	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
 }
+.reg-card .reg-btn.reg-btn-closed {
+	background: #E8EAF0;
+	color: #4A5160;
+	border: 1px solid #D0D5DD;
+	cursor: default;
+	box-shadow: none;
+	transform: none;
+	pointer-events: none;
+}
+.reg-card .reg-btn.reg-btn-closed:hover {
+	background: #E8EAF0;
+	color: #4A5160;
+	box-shadow: none;
+	transform: none;
+}
+.reg-card .reg-btn.reg-btn-closed i {
+	color: #6B7280;
+}
 .reg-card .reg-note {
 	font-size: 11px;
 	color: var(--text-muted);
@@ -1391,6 +1409,11 @@ course-page
                                     $isFull = $remaining === 0;
                                     $is_booked = false;
                                     $reserved = null;
+                                    $registrationClosed = false;
+
+                                    if (!empty($eventDetails->registration_deadline)) {
+                                        $registrationClosed = now()->gt(\Carbon\Carbon::parse($eventDetails->registration_deadline));
+                                    }
 
                                     if (!empty($cafeUser?->id)) {
                                         $is_booked = \DB::table('seat_reservation_memberships')
@@ -1460,13 +1483,20 @@ course-page
                                         </button>
                                     </a> --}}
                                     @if(!$is_booked)
-                                        <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
-                                            <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
-                                                <i class="fi fi-rr-check-circle"></i>
-                                                Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}}
-                                                {{ $formattedAmount }} @else Free @endif
-                                            </button>
-                                        </a>
+                                        @if($registrationClosed)
+                                            <div class="reg-btn reg-btn-closed">
+                                                <i class="fi fi-rr-ban"></i>
+                                                Registration Closed
+                                            </div>
+                                        @else
+                                            <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
+                                                <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                                    <i class="fi fi-rr-check-circle"></i>
+                                                    Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}}
+                                                    {{ $formattedAmount }} @else Free @endif
+                                                </button>
+                                            </a>
+                                        @endif
                                     @endif
                                     @php
                                         $sessionType = [
@@ -1476,7 +1506,9 @@ course-page
                                         ];
                                         $session_type = $sessionType[$eventDetails->create_type];
                                     @endphp
-                                    <div class="reg-note">You can cancel your registration any time before the {{ $session_type }}.</div> 
+                                    @if(!$registrationClosed)
+                                        <div class="reg-note">You can cancel your registration any time before the {{ $session_type }}.</div>
+                                    @endif 
                                 </div>
                             </div>
                             <!-- Event Details -->

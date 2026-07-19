@@ -1032,7 +1032,11 @@
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 <div class="hero-eyebrow">
-                                    <span class="hero-ey-lbl">Upcoming Event</span>
+                                    @php
+                                        $registrationClosed = !empty($eventDetails->registration_deadline)
+                                            && now()->gt(\Carbon\Carbon::parse($eventDetails->registration_deadline));
+                                    @endphp
+                                    <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Event' : 'Upcoming Event' }}</span>
                                     @php
                                         $tz = 'UTC';
                                         $now = \Carbon\Carbon::now($tz);

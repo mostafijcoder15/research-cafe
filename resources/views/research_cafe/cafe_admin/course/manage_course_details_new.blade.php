@@ -1128,8 +1128,6 @@
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 <div class="hero-eyebrow">
-                                    <span class="hero-ey-lbl">Upcoming Course</span>
-                                     
                                     @php
                                         $now = \Carbon\Carbon::now();
 
@@ -1159,6 +1157,8 @@
                                         $isOnline = $courseDetails->session_format == 'online';
                                         $isInPerson = $courseDetails->session_format == 'in_person';
                                     @endphp
+
+                                    <span class="hero-ey-lbl">{{ $isRegEnded ? 'Expired Course' : 'Upcoming Course' }}</span>
 
                                     @if($isPublished && !$isRegEnded)
                                         <div class="hero-ey-div"></div>

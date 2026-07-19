@@ -566,8 +566,8 @@
                                     </div>
                                     <div class="stat-card">
                                         <div class="stat-value text-warning">0</div>
-                                        <div class="stat-label">Total Earnings (70%)</div>
-                                        <div class="stat-delta">£0 vs last month</div>
+                                        <div class="stat-label">Total Earnings (0%)</div>
+                                        <div class="stat-delta"></div>
                                     </div>
                                     <div class="stat-card">
                                         <div class="stat-value text-danger">-</div>

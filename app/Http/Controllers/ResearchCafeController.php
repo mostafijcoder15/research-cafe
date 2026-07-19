@@ -852,7 +852,7 @@ class ResearchCafeController extends Controller
             ->where('status', 1)
             ->selectRaw("
                 SUM(CASE
-                    WHEN action_type IN ('publish', 'updated')
+                    WHEN action_type = 'publish'
                     AND end_date > NOW()
                     THEN 1 ELSE 0
                     END
@@ -861,7 +861,7 @@ class ResearchCafeController extends Controller
                 SUM(
                     CASE
                         WHEN create_type = 'event'
-                        AND action_type IN ('publish', 'updated')
+                        AND action_type = 'publish'
                         AND end_date > NOW()
                         THEN 1 ELSE 0
                     END
@@ -870,7 +870,7 @@ class ResearchCafeController extends Controller
                 SUM(
                     CASE
                         WHEN create_type = 'workshop'
-                        AND action_type IN ('publish', 'updated')
+                        AND action_type = 'publish'
                         AND end_date > NOW()
                         THEN 1 ELSE 0
                     END
@@ -879,7 +879,7 @@ class ResearchCafeController extends Controller
                 SUM(
                     CASE
                         WHEN create_type = 'course'
-                        AND action_type IN ('publish', 'updated')
+                        AND action_type = 'publish'
                         AND end_date > NOW()
                         THEN 1 ELSE 0
                     END
@@ -892,14 +892,13 @@ class ResearchCafeController extends Controller
 
                 SUM(CASE
                     WHEN action_type = 'draft'
-                    AND end_date > NOW()
                     THEN 1 ELSE 0
                     END
                 ) as draftCount,
 
                 SUM(
                     CASE
-                        WHEN action_type IN ('publish', 'updated')
+                        WHEN action_type = 'publish'
                         AND end_date < NOW()
                         THEN 1 ELSE 0
                     END
@@ -907,27 +906,27 @@ class ResearchCafeController extends Controller
             ")
             ->first();
 
-        $baseQuery = Event::where('host_member_id', $hostUserId)
-            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
-            ->where('status', 1);
-
-        $totalSession = (clone $baseQuery)->count();
-
-        $totalUpcoming = (clone $baseQuery)
-            ->where('start_date', '>', now())
-            ->where('end_date', '>=', now())
+        // Total Sessions = all host content (any workflow status)
+        $totalSession = Event::where('host_member_id', $hostUserId)
+            ->where('status', 1)
+            ->whereIn('action_type', ['publish', 'draft', 'pending', 'updated'])
             ->count();
 
-        $totalUpcomingCurrentMonth = (clone $baseQuery)
+        // Upcoming = published & not started/ended yet
+        $upcomingQuery = Event::where('host_member_id', $hostUserId)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
             ->where('start_date', '>', now())
-            ->where('end_date', '>=', now())
+            ->where('end_date', '>', now());
+
+        $totalUpcoming = (clone $upcomingQuery)->count();
+
+        $totalUpcomingCurrentMonth = (clone $upcomingQuery)
             ->whereMonth('start_date', now()->month)
             ->whereYear('start_date', now()->year)
             ->count();
 
-        $nextUpcomingDate = (clone $baseQuery)
-            ->where('start_date', '>', now())
-            ->where('end_date', '>=', now())
+        $nextUpcomingDate = (clone $upcomingQuery)
             ->orderBy('start_date', 'asc')
             ->value('start_date');
 

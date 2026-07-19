@@ -1131,7 +1131,11 @@
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 <div class="hero-eyebrow">
-                                    <span class="hero-ey-lbl">Upcoming Workshop</span> 
+                                    @php
+                                        $registrationClosed = !empty($workshopDetails->registration_deadline)
+                                            && now()->gt(\Carbon\Carbon::parse($workshopDetails->registration_deadline));
+                                    @endphp
+                                    <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Workshop' : 'Upcoming Workshop' }}</span> 
                                     @php 
                                        
                                         $tz = 'UTC';

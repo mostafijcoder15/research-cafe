@@ -213,15 +213,11 @@ class SubContentController extends Controller
                 $q->whereIn('action_type', ['pending', 'updated']);
             })
 
-            // ->when(!in_array($req->filter_status, ['draft','archive','approval_awaiting']), function ($q) {
-            //     $q->where('action_type', 'publish')
-            //     ->where('end_date', '>', now());
-            // })
-
-            ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting']) && !in_array($req->status_value, ['draft']), function ($q) {
-                 
+            // Active tabs (All / Events / Courses / Workshops): published & not ended
+            ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting'], true)
+                && !in_array($req->status_value, ['draft'], true), function ($q) {
                 $q->where('action_type', 'publish')
-                 ->where('end_date', '>', now()); 
+                 ->where('end_date', '>', now());
             })
 
             ->orderByRaw("

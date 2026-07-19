@@ -141,7 +141,7 @@
                         @php
                             $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);
                             $isCompleted = $event->action_type === 'publish';
-                            $isApprovalAwaiting = $event->action_type === 'pending';
+                            $isApprovalAwaiting = in_array($event->action_type, ['pending', 'updated'], true);
                             $isDraft = $event->action_type === 'draft';
                         @endphp
                         @if($isUpcoming && !$isApprovalAwaiting && !$isDraft)
@@ -149,7 +149,9 @@
                         @elseif($isCompleted)
                             <span class="status-badge completed">Completed</span>
                         @elseif($isApprovalAwaiting)
-                            <span class="status-badge approval">Awaiting Approval</span>
+                            <span class="status-badge approval">
+                                {{ $event->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
+                            </span>
                         @elseif($isDraft)
                             <span class="status-badge draft">Draft</span>
                         @endif
@@ -171,11 +173,13 @@
                             @if($isDraft)
                                 <button class="btn-rc-light-sm delete_event" data-id="{{$event->id}}">Delete</button>
                             @endif
-                            <a href="{{ route('cafe-manage-session-details', ['id' => $event->id]) }}">
-                                <button class="btn-rc-light-sm">
-                                    Manage →
-                                </button>
-                            </a>
+                            @if(!$isApprovalAwaiting)
+                                <a href="{{ route('cafe-manage-session-details', ['id' => $event->id]) }}">
+                                    <button class="btn-rc-light-sm">
+                                        Manage →
+                                    </button>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
