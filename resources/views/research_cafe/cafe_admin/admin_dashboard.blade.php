@@ -660,7 +660,7 @@
                                 <div class="card-icon">
                                     <i class="fi fi-rr-info"></i>
                                 </div>
-                                <span class="card-title-rc">Course / Workshop - </span>
+                                <span class="card-title-rc">Course / Workshop - {{ $approvalWaitingSessions->count() }}</span>
                                 <span class="light-text">Approval Awaiting</span>
                             </div>
                             <div class="rc-card-body p-0 scroll_bar">

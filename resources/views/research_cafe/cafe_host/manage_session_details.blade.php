@@ -9,7 +9,7 @@
         background: var(--text-muted);
     }
     .hero .hero-content h1 {
-        font-size: 1.25rem !important;
+        font-size: 1.2rem !important;
         font-weight: 700;
 
     }
@@ -369,10 +369,12 @@
                                 <a href="{{ url('/event/details/'. $sessionDetails->id) }}" class="title hov_clr"><h1>{{ $sessionDetails->title }}</h1></a>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
+                                    Date 
                                     <span class="bold">{{ $startDateTime->format('d M Y') }}</span>
                                 </span>
                                 <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-clock"></i>
+                                    Time
                                     <span class="bold">
                                         {{ $startDateTime->format('g:i A') }}
                                         -
@@ -383,6 +385,28 @@
                                     <span class="gen-badge">{{ $format['label'] }}</span>
                                 </span>
                                 <br>
+                                {{-- <span class="hero-sub">
+                                    <i class="fi fi-rr-calendar"></i>
+                                    Host
+                                    <span class="bold">
+                                        Host Name
+                                    </span>
+                                </span>
+                                <span class="hero-sub">
+                                    <i class="fi fi-rr-book-open-cover"></i>
+                                    Tutor
+                                    <span class="bold">
+                                        Host Name
+                                    </span>
+                                </span>
+                                <span class="hero-sub">
+                                    <i class="fi fi-rr-graduation-cap"></i>
+                                    Instructor
+                                    <span class="bold">
+                                        Host Name
+                                    </span>
+                                </span>
+                                <span class="gen-badge me-1 ms-2">Scheduled</span> --}}
                                 @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
                                     <span class="hero-sub">
                                         <i class="{{ $format['icon'] }}"></i>
