@@ -966,6 +966,8 @@ class ResearchCafeController extends Controller
             'skills',
             'requirements',
             'sessions',
+            'hostMember',
+            'hostCompany',
         ])->findOrFail($id);
 
         $data = [

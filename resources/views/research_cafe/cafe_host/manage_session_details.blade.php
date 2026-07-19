@@ -385,29 +385,37 @@
                                     <span class="gen-badge">{{ $format['label'] }}</span>
                                 </span>
                                 <br>
-                                {{-- <span class="hero-sub">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    Host
-                                    <span class="bold">
-                                        Host Name
+                                @php
+                                    $roleMeta = [
+                                        'event' => ['label' => 'Host', 'icon' => 'fi fi-rr-calendar'],
+                                        'workshop' => ['label' => 'Tutor', 'icon' => 'fi fi-rr-book-open-cover'],
+                                        'course' => ['label' => 'Instructor', 'icon' => 'fi fi-rr-graduation-cap'],
+                                    ];
+                                    $role = $roleMeta[$sessionDetails->create_type] ?? $roleMeta['event'];
+
+                                    if ($sessionDetails->host_member_id) {
+                                        $hostName = trim(
+                                            (optional($sessionDetails->hostMember)->first_name ?? '') . ' ' .
+                                            (optional($sessionDetails->hostMember)->last_name ?? '')
+                                        );
+                                    } elseif ($sessionDetails->host_company_id) {
+                                        $hostName = optional($sessionDetails->hostCompany)->name ?? '';
+                                    } else {
+                                        $hostName = $sessionDetails->event_by ?: '';
+                                    }
+                                @endphp
+                                @if($hostName !== '')
+                                    <span class="hero-sub">
+                                        <i class="{{ $role['icon'] }}"></i>
+                                        {{ $role['label'] }}
+                                        <span class="bold">
+                                            {{ $hostName }}
+                                        </span>
                                     </span>
-                                </span>
-                                <span class="hero-sub">
-                                    <i class="fi fi-rr-book-open-cover"></i>
-                                    Tutor
-                                    <span class="bold">
-                                        Host Name
-                                    </span>
-                                </span>
-                                <span class="hero-sub">
-                                    <i class="fi fi-rr-graduation-cap"></i>
-                                    Instructor
-                                    <span class="bold">
-                                        Host Name
-                                    </span>
-                                </span>
-                                <span class="gen-badge me-1 ms-2">Scheduled</span> --}}
+                                @endif
+                               
                                 @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
+                                <span class="gen-badge me-1 ms-2">Scheduled</span>
                                     <span class="hero-sub">
                                         <i class="{{ $format['icon'] }}"></i>
                                         <a href="{{ $sessionDetails->venue_session_link }}" class="ms-2 hov_clr" target="_blank">
