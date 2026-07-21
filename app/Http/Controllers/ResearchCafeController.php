@@ -734,19 +734,26 @@ class ResearchCafeController extends Controller
             )
             ->first();
 
+        $now = now();
+
         $tabBooking = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
             ->whereIn('e.action_type', ['publish', 'updated'])
-            // ->when($nextBooking, function ($query) use ($nextBooking) {
-            //     $query->where('sr.id', '!=', $nextBooking->id);
-            // })
             ->selectRaw("
-                COUNT(*) as all_tab_bookings,
                 COALESCE(
                     SUM(
                         CASE
-                            WHEN e.start_date > NOW()
+                            WHEN e.end_date >= ?
+                            THEN 1
+                            ELSE 0
+                        END
+                    ), 0
+                ) as all_tab_bookings,
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN e.start_date > ?
                             THEN 1
                             ELSE 0
                         END
@@ -755,14 +762,13 @@ class ResearchCafeController extends Controller
                 COALESCE(
                     SUM(
                         CASE
-                            WHEN e.start_date < NOW()
-                            AND e.end_date < NOW()
+                            WHEN e.end_date < ?
                             THEN 1
                             ELSE 0
                         END
                     ), 0
                 ) as past_tab_bookings
-            ")
+            ", [$now, $now, $now])
             ->first();
 
 

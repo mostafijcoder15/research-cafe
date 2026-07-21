@@ -101,19 +101,18 @@ class SubContentController extends Controller
                     // Join companies table for company names
                     ->leftJoin('companies as c', 'c.id', '=', 'e.host_company_id')
                     ->where('sr.member_id', $userId)
-                    ->where('e.action_type', 'publish')
-                    // ->when(empty($req->filter_status) || $req->filter_status === 'all', function ($q) {
-                    //     $q->where('e.end_date', '>=', now());
-                    // })
+                    ->whereIn('e.action_type', ['publish', 'updated'])
                     ->when($req->filled('search_value'), function ($q) use ($req) {
                         $q->where('e.title', 'like', '%' . $req->search_value . '%');
                     })
+                    // All tab: hide expired
+                    ->when(empty($req->filter_status) || $req->filter_status === 'all', function ($q) {
+                        $q->where('e.end_date', '>=', now());
+                    })
                     ->when($req->filter_status === 'upcoming', function ($q) {
                         $q->where('e.start_date', '>', now());
-                            //->where('e.start_date', '<=', now()->addHours(48));
                     })->when($req->filter_status === 'past', function ($q) {
-                        $q->where('e.start_date', '<', now())
-                            ->where('e.end_date', '<', now());
+                        $q->where('e.end_date', '<', now());
                     })->when($req->type === 'event', function ($q) {
                         $q->where('e.create_type', 'event');
                     })->when($req->type === 'course', function ($q) {

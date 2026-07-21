@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\SeatReservationMembership;
 use App\Models\Event;
+use Carbon\Carbon;
 use Session;
 use Stripe;
 use Auth;
+use Mail;
 
 class StripePaymentController extends Controller
 {
@@ -42,7 +44,7 @@ class StripePaymentController extends Controller
             $payment_method = 'card';
         } 
         
-        $event = Event::find($request->event_id);
+        $event = Event::with(['hostMember', 'hostCompany'])->find($request->event_id);
 
         $paymentDetails = new SeatReservationMembership;
         $paymentDetails->member_id = $user->id;
@@ -61,7 +63,108 @@ class StripePaymentController extends Controller
 
         $user->phone = $request->phone;
         $user->study_field = $request->study_field; 
-        $user->save();  
+        $user->save();
+
+        // Booking confirmation email
+        $typeMap = [
+            'event' => [
+                'label' => 'Event',
+                'bg' => '#eaeaf9',
+                'color' => '#5b5bd6',
+                'role' => 'Host',
+            ],
+            'workshop' => [
+                'label' => 'Workshop',
+                'bg' => '#e4f7ee',
+                'color' => '#2e9e61',
+                'role' => 'Tutor',
+            ],
+            'course' => [
+                'label' => 'Course',
+                'bg' => '#fdecea',
+                'color' => '#c43e0e',
+                'role' => 'Instructor',
+            ],
+        ];
+        $typeMeta = $typeMap[$event->create_type] ?? $typeMap['event'];
+
+        $start = Carbon::parse($event->start_date);
+        $end = Carbon::parse($event->end_date);
+        $totalMinutes = abs($start->diffInMinutes($end));
+        $hours = intdiv($totalMinutes, 60);
+        $mins = $totalMinutes % 60;
+
+        $durationParts = [];
+        if ($hours > 0) {
+            $durationParts[] = $hours . ' ' . ($hours === 1 ? 'hr' : 'hrs');
+        }
+        if ($mins > 0) {
+            $durationParts[] = $mins . ' min';
+        }
+        $durationText = implode(' ', $durationParts);
+
+        $timeText = $start->format('g:i A') . ' – ' . $end->format('g:i A');
+        if ($durationText !== '') {
+            $timeText .= ' (' . $durationText . ')';
+        }
+
+        if ($event->host_member_id && $event->hostMember) {
+            $hostName = trim(($event->hostMember->first_name ?? '') . ' ' . ($event->hostMember->last_name ?? ''));
+            $hostMetaParts = array_filter([
+                $event->hostMember->designation ?? null,
+                $event->hostMember->university ?? null,
+            ]);
+            $hostMeta = implode(', ', $hostMetaParts);
+        } elseif ($event->host_company_id && $event->hostCompany) {
+            $hostName = $event->hostCompany->name ?? '';
+            $hostMeta = '';
+        } else {
+            $hostName = $event->event_by ?: 'Research Café';
+            $hostMeta = '';
+        }
+
+        $qty = max(1, (int) $request->qty);
+        $isFree = $payment_status === 'free' || empty($amount);
+        $amountDisplay = $isFree
+            ? 'Free'
+            : trim(($currency ? strtoupper($currency) . ' ' : '') . number_format((float) $amount, 2));
+
+        $paidVia = $isFree
+            ? 'Free'
+            : ($payment_method === 'card' ? 'Card' : ($payment_method ?: 'N/A'));
+
+        $mailData = [
+            'name' => trim(($user->first_name ?? '') . ' ' . ($user->last_name ?? '')),
+            'booking_ref' => $paymentDetails->ref_no,
+            'type_label' => $typeMeta['label'],
+            'type_bg' => $typeMeta['bg'],
+            'type_color' => $typeMeta['color'],
+            'title' => $event->title,
+            'date' => $start->format('l, d M Y'),
+            'time' => $timeText,
+            'format' => $event->session_format === 'online' ? 'Online' : 'In Person',
+            'role_label' => $typeMeta['role'],
+            'host_name' => $hostName,
+            'host_meta' => $hostMeta,
+            'seat_qty' => $qty,
+            'seat_amount' => $amountDisplay,
+            'booked_on' => Carbon::parse($now)->format('d M Y, g:i A'),
+            'total_paid' => $amountDisplay,
+            'paid_via' => $paidVia,
+            'booking_url' => route('cafe-my-booking'),
+        ];
+
+        $user_mail = $user->email;
+        $from = 'notification@researchadmission.com';
+
+        try {
+            Mail::send('email.booking_confirmation_email', $mailData, function ($message) use ($user_mail, $from, $paymentDetails) {
+                $message->from($from);
+                $message->to($user_mail)->subject('Booking confirmation - ' . $paymentDetails->ref_no);
+            });
+        } catch (\Throwable $e) {
+            \Log::error('Booking confirmation email failed: ' . $e->getMessage());
+        }
 
         return redirect()->route('cafe-my-booking')
             ->with('success', 'Successfully your seat has been reserved.'); 

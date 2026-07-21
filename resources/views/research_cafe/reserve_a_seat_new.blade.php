@@ -1390,15 +1390,20 @@ course-page
 
 <script> 
 
-    const PRICE_PER_SEAT = {{ $amount}};
+    // FIX: define early so free/paid handlers never hit TDZ if later code throws
+    const IS_ONLINE = {{ $isOnline ? 'true' : 'false' }};
+    const IS_PAID = {{ $featuredEvent->admission_type === 'paid' ? 'true' : 'false' }};
 
-    const CURRENCY = "{{ $currency}}";
+    const PRICE_PER_SEAT = {{ (float) ($amount ?? 0) }};
+
+    const CURRENCY = @json($currency ?? '');
 
     let qtyInput = document.getElementById("qty");
 
-    const MAX_QTY = {{ $max_reservation }};
+    const MAX_QTY = {{ (int) ($max_reservation ?? 1) }};
 
     function increaseQty() {
+        if (!qtyInput) return;
         let current = parseInt(qtyInput.value) || 1;
 
         if (current < MAX_QTY) {
@@ -1411,6 +1416,7 @@ course-page
     }
 
     function decreaseQty() {
+        if (!qtyInput) return;
         let current = parseInt(qtyInput.value) || 1;
 
         if (current > 1) {
@@ -1422,31 +1428,30 @@ course-page
         }
     }
 
+    // FIX: null-safe — free bookings have no .per_seat / .confirm_pay etc.
     function updateConfirmBtn() {
+        if (!qtyInput) return;
+
         let qty = parseInt(qtyInput.value) || 1;
-
-        let total =  qty * PRICE_PER_SEAT;
-
+        let total = qty * PRICE_PER_SEAT;
         let currency = CURRENCY;
 
-        document.querySelector('.per_seat').textContent =
-        `${currency}${total}`;
+        const setText = (selector, value) => {
+            const el = document.querySelector(selector);
+            if (el) el.textContent = value;
+        };
+        const setValue = (selector, value) => {
+            const el = document.querySelector(selector);
+            if (el) el.value = value;
+        };
 
-        document.querySelector('.payment_amount').value = `${total}`;
-
-        document.querySelector('.payment_currency').value = `${currency}`;
-
-        document.querySelector('.total_order_seat').textContent =
-        `${currency}${total}`;
-
-        document.querySelector('.total_due').textContent =
-        `${currency}${total}`;
-
-        document.querySelector('.confirm_pay').textContent =
-        `${currency}${total}`;
-
-        document.querySelector('.seat_no').textContent =
-        `${qty}`;
+        setText('.per_seat', `${currency}${total}`);
+        setValue('.payment_amount', `${total}`);
+        setValue('.payment_currency', `${currency}`);
+        setText('.total_order_seat', `${currency}${total}`);
+        setText('.total_due', `${currency}${total}`);
+        setText('.confirm_pay', `${currency}${total}`);
+        setText('.seat_no', `${qty}`);
     }
 
     let activePayTarget = null;
@@ -1460,38 +1465,53 @@ course-page
             activePayTarget = target;
 
             document.querySelectorAll(".payment_details").forEach(f => f.style.display = "none");
-            document.querySelector(target).style.display = "block";
+            const targetEl = document.querySelector(target);
+            if (targetEl) targetEl.style.display = "block";
 
             //if (target === '#wallet_form') refreshWalletUI();
         });
     });
 
-    // var stripe = Stripe('{{ env('STRIPE_KEY') }}')
-    var stripe = Stripe('{{ config("services.stripe.key") }}');
-    var elements = stripe.elements();
-    var cardElement = elements.create('card');
-    cardElement.mount('#card-element');
+    // FIX: only init/mount Stripe when paid flow + #card-element exists
+    var stripe = null;
+    var cardElement = null;
 
+    if (IS_PAID && document.getElementById('card-element')) {
+        // var stripe = Stripe('{{ env('STRIPE_KEY') }}')
+        stripe = Stripe('{{ config("services.stripe.key") }}');
+        var elements = stripe.elements();
+        cardElement = elements.create('card');
+        cardElement.mount('#card-element');
 
-    cardElement.on("focus", function () {
-        document.getElementById("card-element").classList.add("stripe-focus");
-    });
-    cardElement.on("blur", function () {
-        document.getElementById("card-element").classList.remove("stripe-focus");
-    });
+        cardElement.on("focus", function () {
+            const el = document.getElementById("card-element");
+            if (el) el.classList.add("stripe-focus");
+        });
+        cardElement.on("blur", function () {
+            const el = document.getElementById("card-element");
+            if (el) el.classList.remove("stripe-focus");
+        });
+    }
 
     /*------------------------------------------
     --------------------------------------------
     Create Token Code
     --------------------------------------------
     --------------------------------------------*/
-    const IS_ONLINE = {{ $isOnline ? 'true' : 'false' }};
 
     function createToken() {
+        // FIX: paid-only guard
+        if (!IS_PAID || !stripe || !cardElement) {
+            pop_up_error_msg("Payment form is not available.");
+            return;
+        }
+
         // Validate Cardholder Name
         let cardHolderName = document.querySelector("input[name='cardholder_name']").value.trim();
-        let phone = document.querySelector("input[name='phone']").value.trim();
-        let studyField = document.querySelector("input[name='study_field']").value.trim();
+        let phoneEl = document.querySelector("input[name='phone']");
+        let studyFieldEl = document.querySelector("input[name='study_field']");
+        let phone = phoneEl ? phoneEl.value.trim() : "";
+        let studyField = studyFieldEl ? studyFieldEl.value.trim() : "";
 
         // Phone validation
         // if (phone === "") {
@@ -1550,8 +1570,10 @@ course-page
 
     function createFreeBooking() {
         // Validate Cardholder Name
-        let phone = document.querySelector("input[name='phone']").value.trim();
-        let studyField = document.querySelector("input[name='study_field']").value.trim();
+        let phoneEl = document.querySelector("input[name='phone']");
+        let studyFieldEl = document.querySelector("input[name='study_field']");
+        let phone = phoneEl ? phoneEl.value.trim() : "";
+        let studyField = studyFieldEl ? studyFieldEl.value.trim() : "";
 
         // Phone validation (Only check if NOT online)
         if (!IS_ONLINE && phone === "") {
@@ -1571,7 +1593,8 @@ course-page
             return;
         }
 
-        document.getElementById("fee_booking_btn").disabled = true;
+        const freeBtn = document.getElementById("fee_booking_btn");
+        if (freeBtn) freeBtn.disabled = true;
 
         document.getElementById('checkout-form').submit();
 
