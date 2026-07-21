@@ -439,7 +439,7 @@
                         <div class="summary-card">
                             <div class="summary-icon summary-icon-green"><i class="fi fi-rr-graduation-cap d-flex"></i></div>
                             <div>
-                                <div class="summary-count">{{ $activeWorkshopCount }}</div>
+                                <div class="summary-count">{{ $activeCourseCount }}</div>
                                 <div class="summary-title">Active Courses</div>
                                 <div class="summary-meta summary-meta-up">
                                 {{-- <i class="fi fi-rr-angle-up d-flex summary-meta-icon"></i> --}}

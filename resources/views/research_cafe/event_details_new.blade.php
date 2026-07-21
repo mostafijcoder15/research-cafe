@@ -1458,7 +1458,11 @@ course-page
                                 @if(!empty($eventDetails->registration_deadline) && !$is_booked)
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
-                                        Registration closes {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y')  }}
+                                        @if($registrationClosed)
+                                            Registration closed on {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y') }}
+                                        @else
+                                            Registration closes {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y') }}
+                                        @endif
                                     </div>
                                 @elseif($reserved)
                                     <div class="reg-deadline">

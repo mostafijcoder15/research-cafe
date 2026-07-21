@@ -1403,6 +1403,28 @@
                                                 : null }}
                                     </span>
                                 </div>
+                                <div class="info-row">
+                                    <i class="fi fi-rr-hourglass info-icon"></i>
+                                    <span class="info-key">Duration</span>
+                                    @php
+                                        // Full start→end difference (not DateInterval h/i, which ignores days)
+                                        $totalMinutes = abs($startDate->diffInMinutes($endDate));
+                                        $hours = intdiv($totalMinutes, 60);
+                                        $mins = $totalMinutes % 60;
+                                    @endphp
+                                    <span class="info-val">
+                                        @if($totalMinutes <= 0)
+                                            —
+                                        @elseif($hours > 0 && $mins > 0)
+                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
+                                        @elseif($hours > 0)
+                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                                        @else
+                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
+                                        @endif
+                                    </span>
+                                </div>
 
                                 <div class="info-row">
                                     @if($isOnline)
@@ -1446,30 +1468,7 @@
                                     </div>
                                 @endif
 
-                                <div class="info-row">
-                                    <i class="fi fi-rr-hourglass info-icon"></i>
-                                    <span class="info-key">Duration</span>
-                                    @if($isEnded)
-                                       <span class="info-val"> Expired </span>
-                                    @else
-                                        @php
-                                            $duration = $startDate->diff($endDate);
-                                            $hours = $duration->h;
-                                            $minutes = $duration->i;
-                                        @endphp
-                                        @if($hours > 0 || $minutes > 0)
-                                            <span class="info-val">
-                                                @if($hours > 0)
-                                                    {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                @endif
-                                                @if($minutes > 0)
-                                                    {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                @endif
-                                            </span>
-                                        @endif
-                                    @endif
-
-                                </div>
+                                
                                 <div class="info-row">  
                                     <i class="fi fi-rr-ticket info-icon"></i> 
                                     <span class="info-key">Registration Max Limit</span>

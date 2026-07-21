@@ -490,9 +490,13 @@ class ResearchCafeAdminController extends Controller
             ->selectRaw("
                 COUNT(*) as totalEvents,
                 SUM(CASE WHEN action_type = 'draft' THEN 1 ELSE 0 END) as totalDraft,
-                SUM(CASE WHEN action_type = 'publish' THEN 1 ELSE 0 END) as totalPublish,
+                SUM(CASE
+                    WHEN action_type = 'publish'
+                        AND end_date >= ?
+                    THEN 1 ELSE 0
+                END) as totalPublish,
                 SUM(CASE WHEN start_date BETWEEN ? AND ? THEN 1 ELSE 0 END) as thisWeekEventCount
-            ", [$startOfWeek, $endOfWeek])
+            ", [$now, $startOfWeek, $endOfWeek])
             ->first();
 
         $eventCounts = Event::query()
@@ -500,6 +504,7 @@ class ResearchCafeAdminController extends Controller
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_EVENT)
+            ->where('end_date', '>=', $now) // exclude expired
             ->selectRaw("
                 COUNT(*) as activeEventCount,
 
@@ -535,6 +540,7 @@ class ResearchCafeAdminController extends Controller
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_WORKSHOP)
+            ->where('end_date', '>=', $now) // exclude expired
             ->selectRaw("
                 COUNT(*) as activeWorkshopCount,
 
@@ -552,6 +558,7 @@ class ResearchCafeAdminController extends Controller
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_COURSE)
+            ->where('end_date', '>=', $now) // exclude expired
             ->selectRaw("
                 COUNT(*) as activeCourseCount,
 
