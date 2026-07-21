@@ -415,9 +415,11 @@
                                             <span class="bold">{{ $hostName }}</span>
                                         </span>
                                     @endif
-                               
                                 @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
-                                <span class="gen-badge me-1 ms-2">Scheduled</span>
+                                    <span class="gen-badge green me-1 ms-2">Scheduled</span>
+                                @endif
+                                <br>
+                                @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
                                     <span class="hero-sub">
                                         <i class="{{ $format['icon'] }}"></i>
                                         <a href="{{ $sessionDetails->venue_session_link }}" class="ms-2 hov_clr" target="_blank">

@@ -1717,7 +1717,9 @@
                                             $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
                                         @endphp
                                         @if($deadline->isPast())
-                                            <div class="info-hint--warning">Registration closed</div>
+                                            <div class="info-hint--warning">
+                                                <span class="gen-badge red">Registration closed</span>
+                                            </div>
 
                                         @elseif($daysRemaining == 0)
                                             <div class="info-hint--warning">Deadline is today</div> 
