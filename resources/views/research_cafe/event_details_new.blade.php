@@ -919,7 +919,7 @@ course-page
                                     Registration Open
                                 </span>
                             @else
-                                <span class="gen-badge orange">
+                                <span class="gen-badge red">
                                     Registration Closed
                                 </span>
                             @endif
