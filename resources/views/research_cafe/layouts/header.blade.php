@@ -971,11 +971,11 @@
                                 </a>
                             </li>
 
-                            <li>
+                            {{-- <li>
                                 <a href="{{ url('/host-earnings') }}" class="sub-menu-item">
                                     Host Earnings
                                 </a>
-                            </li>
+                            </li> --}}
                         @else
                             <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                             {{-- <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}
