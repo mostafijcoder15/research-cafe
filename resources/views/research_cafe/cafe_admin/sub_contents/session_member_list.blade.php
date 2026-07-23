@@ -4,7 +4,7 @@
         width: fit-content;
     }
     #membersTable .host-fee input{
-        width: 5rem;
+        width: 3.5rem;
         font-size: 11px;
         padding: 3px 8px;
     }
@@ -39,7 +39,7 @@
             <thead>
                 <tr>
                     <th>SL</th>
-                    <th>Member</th>
+                    <th style="width: 22%;">Member</th>
                     <th>Institution</th>
                     <th class="text-center">Type</th>
                     <th class="text-center">Payment</th>
@@ -96,7 +96,14 @@
                             <td>
                                 <div class="d-flex gap-3">
                                     <div class="avatar">
-                                        <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Profile">
+                                        <span style="color: #272727;">
+                                            {{
+                                                strtoupper(
+                                                    substr($member->first_name ?? '', 0, 1) .
+                                                    substr($member->last_name ?? '', 0, 1)
+                                                )
+                                            }}
+                                        </span>
                                     </div>
                                     {{-- @if($flagIso)
                                         <div class="avatar">
@@ -119,13 +126,13 @@
                                 @endif
                             </td>
                             <td class="text-center">
-                                <div class="d-flex gap-2 host-fee">
-                                    <input type="text" class="form-control" placeholder="Set amount">
-                                </div>
+                                <span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span>
+                                @if($paymentLabel == 'Paid') <div class="light-text">£50</div> @endif
                             </td>
                             <td class="text-center">
-                                <span class="gen-badge {{ $paymentClass }} me-1">{{ $paymentLabel }}</span>
-                                @if($paymentLabel == 'Paid') £50 @endif
+                                <div class="d-flex gap-2 host-fee">
+                                    <input type="text" class="form-control" placeholder="Amount">
+                                </div>
                             </td>
                             <td class="text-center">
                                 <div class="dropdown badge-drop att-drop">
@@ -142,7 +149,7 @@
                             </td>
                             <td class="text-center">
                                 <span class="light-text">
-                                    {{ !empty($reservation->created_at) ? \Carbon\Carbon::parse($reservation->created_at)->format('d M Y') : '' }}, 5:44 AM
+                                    {{ !empty($reservation->created_at) ? \Carbon\Carbon::parse($reservation->created_at)->format('d M Y') : '' }} <br> 5:44 AM
                                 </span>
                             </td>
                             <td class="text-center">
