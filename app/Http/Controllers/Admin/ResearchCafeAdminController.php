@@ -1353,6 +1353,163 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.host_verfication', $data);
     }
 
+    public function researchHostTracker(){ 
+
+        $user = Auth::guard('admin')->user();
+
+        // if($user->host_dashboard_access != 2){
+        //     return redirect()->route('cafe-admin-dashboard');
+        // } 
+
+        $hostUser = HostManagement::first();
+
+        $hostUserId = $hostUser->user_id;
+
+        if (!$hostUserId) {
+
+            $data = [
+                'hostUser' => null, 
+                'totalSession' => 0,
+                'allCount' => 0,
+                'eventCount' => 0,
+                'workshopCount' => 0,
+                'courseCount' => 0,
+                'approvalAwaitingCount' => 0,
+                'archiveCount' => 0,
+                'draftCount' => 0, 
+                'totalUpcoming' => 0,
+                'totalUpcomingCurrentMonth' => 0,
+                'nextUpcomingDate' => null,
+            ];
+
+            return view('research_cafe.cafe_admin.host_tracker', $data);
+        }
+
+        $counts = Event::query()
+            ->where('host_member_id', $hostUserId)
+            ->where('status', 1)
+            ->selectRaw("
+                SUM(CASE
+                    WHEN action_type = 'publish'
+                    AND end_date > NOW()
+                    THEN 1 ELSE 0
+                    END
+                ) as allCount,
+
+                SUM(
+                    CASE
+                        WHEN create_type = 'event'
+                        AND action_type = 'publish'
+                        AND end_date > NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as eventCount,
+
+                SUM(
+                    CASE
+                        WHEN create_type = 'workshop'
+                        AND action_type = 'publish'
+                        AND end_date > NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as workshopCount,
+
+                SUM(
+                    CASE
+                        WHEN create_type = 'course'
+                        AND action_type = 'publish'
+                        AND end_date > NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as courseCount,
+
+                SUM(CASE
+                    WHEN action_type IN ('pending', 'updated')
+                    THEN 1 ELSE 0 END
+                ) as approvalAwaitingCount,
+
+                SUM(CASE
+                    WHEN action_type = 'draft'
+                    THEN 1 ELSE 0
+                    END
+                ) as draftCount,
+
+                SUM(
+                    CASE
+                        WHEN action_type = 'publish'
+                        AND end_date < NOW()
+                        THEN 1 ELSE 0
+                    END
+                ) as archiveCount
+            ")
+            ->first();
+
+        // Total Sessions = all host content (any workflow status)
+        $totalSession = Event::where('host_member_id', $hostUserId)
+            ->where('status', 1)
+            ->whereIn('action_type', ['publish', 'draft', 'pending', 'updated'])
+            ->count();
+
+        // Upcoming = published & not started/ended yet
+        $upcomingQuery = Event::where('host_member_id', $hostUserId)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('start_date', '>', now())
+            ->where('end_date', '>', now());
+
+        $totalUpcoming = (clone $upcomingQuery)->count();
+
+        $totalUpcomingCurrentMonth = (clone $upcomingQuery)
+            ->whereMonth('start_date', now()->month)
+            ->whereYear('start_date', now()->year)
+            ->count();
+
+        $nextUpcomingDate = (clone $upcomingQuery)
+            ->orderBy('start_date', 'asc')
+            ->value('start_date');
+
+        
+        $data = [ 
+
+            'hostUser' => $hostUser, 
+            'totalSession' => $totalSession,
+
+            'allCount' => $counts->allCount ?? 0,
+            'eventCount' => $counts->eventCount ?? 0,
+            'workshopCount' => $counts->workshopCount ?? 0,
+            'courseCount' => $counts->courseCount ?? 0,
+            'approvalAwaitingCount' => $counts->approvalAwaitingCount ?? 0,
+            'archiveCount' => $counts->archiveCount ?? 0,
+            'draftCount' => $counts->draftCount ?? 0,
+
+            'totalUpcoming' => $totalUpcoming,
+            'totalUpcomingCurrentMonth' => $totalUpcomingCurrentMonth,
+            'nextUpcomingDate' => $nextUpcomingDate,
+        ];
+
+        return view('research_cafe.cafe_admin.host_tracker', $data);
+    }
+
+    public function researchManageSessionDetails($id){
+
+        $sessionDetails = Event::with([
+            'languages',
+            'audiences',
+            'learnings',
+            'skills',
+            'requirements',
+            'sessions',
+            'hostMember',
+            'hostCompany',
+        ])->findOrFail($id);
+
+        $data = [
+            'sessionDetails' => $sessionDetails,
+        ];
+
+        return view('research_cafe.cafe_admin.manage_session_details', $data);
+    }
+
 
     // public function cafeAdminLogout(Request $request)
     // {

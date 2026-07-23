@@ -191,6 +191,14 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchHostVerification'])
                 ->name('admin-cafe-host-verification');
 
+        Route::get('host-tracker',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchHostTracker'])
+                ->name('admin-cafe-host-tracker');
+
+        Route::get('manage-session-details/{id}',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageSessionDetails'])
+                ->name('admin-cafe-manage-session-details');
+
         Route::get('sub-content/{name}', [
                 App\Http\Controllers\Admin\SubContentController::class, 'get'
         ])->name('admin.sub-content');

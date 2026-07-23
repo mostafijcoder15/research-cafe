@@ -1,0 +1,188 @@
+<style>
+    #membersTable .host-fee{
+        margin: 0 auto;
+        width: fit-content;
+    }
+    #membersTable .host-fee input{
+        width: 3.5rem;
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+    #membersTable .save-row-btn{
+        top: -3px;
+        position: relative;
+        margin-left: 6px;
+    }
+</style>
+
+@php
+    $levelMap = [
+        1 => 'Student',
+        2 => 'PhD Applicant',
+        3 => 'PhD Student',
+        4 => 'Postdoctoral Researcher',
+        5 => 'Academic Faculty',
+        6 => 'Research Professional',
+    ];
+    $classMap = [
+        1 => 'role-student',
+        2 => 'role-phd-applicant',
+        3 => 'role-phd-student',
+        4 => 'role-postdoc',
+        5 => 'role-faculty',
+        6 => 'role-research',
+    ];
+@endphp
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table mb-0" id="membersTable">
+            <thead>
+                <tr>
+                    <th>SL</th>
+                    <th style="width: 22%;">Member</th>
+                    <th>Institution</th>
+                    <th class="text-center">Type</th>
+                    <th class="text-center">Payment</th>
+                    <th class="text-center">Host Fee</th>
+                    <th class="text-center">Attendance</th>
+                    <th class="text-center">Registered</th>
+                    <th class="text-center">Save</th>
+                </tr>
+            </thead>
+            <tbody id="membersBody">
+                @php $hasRows = false; @endphp
+                @foreach($sessionMembers as $key => $reservation)
+                    @php
+                        $member = $reservation->member;
+                    @endphp
+                    @if($member)
+                        @php
+                            $hasRows = true;
+                            $typeLabel = $levelMap[$member->current_level] ?? '';
+                            $typeClass = $classMap[$member->current_level] ?? '';
+
+                            if ($reservation->inline_payment === 'waived') {
+                                $paymentKey = 'waived';
+                                $paymentLabel = 'Waived';
+                                $paymentClass = 'dark-blue';
+                            } elseif ($reservation->payment_status === 'paid' || $reservation->inline_payment === 'paid') {
+                                $paymentKey = 'paid';
+                                $paymentLabel = 'Paid';
+                                $paymentClass = 'green';
+                            } elseif ($reservation->payment_status === 'free') {
+                                $paymentKey = 'free';
+                                $paymentLabel = 'Free';
+                                $paymentClass = 'orange';
+                            } else {
+                                $paymentKey = 'pending';
+                                $paymentLabel = 'Pending';
+                                $paymentClass = 'orange';
+                            }
+
+                            $flagIso = strtolower(cn($member, 'presentLocation.iso_3166_2', ''));
+                            $sl = $sessionMembers->firstItem() ? ($sessionMembers->firstItem() + $key) : ($key + 1);
+                            $attStatus = in_array($reservation->attendance_status, ['confirmed', 'attended', 'absent', 'pending'], true)
+                                ? $reservation->attendance_status
+                                : 'confirmed';
+                            $attLabels = [
+                                'confirmed' => 'Confirmed',
+                                'attended' => 'Attended',
+                                'absent' => 'Absent',
+                                'pending' => 'Pending',
+                            ];
+                        @endphp
+                        <tr data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}">
+                            <td><span class="sl-num">{{ str_pad($sl, 2, '0', STR_PAD_LEFT) }}</span></td>
+                            <td>
+                                <div class="d-flex gap-3">
+                                    <div class="avatar">
+                                        <span style="color: #272727;">
+                                            {{
+                                                strtoupper(
+                                                    substr($member->first_name ?? '', 0, 1) .
+                                                    substr($member->last_name ?? '', 0, 1)
+                                                )
+                                            }}
+                                        </span>
+                                    </div>
+                                    {{-- @if($flagIso)
+                                        <div class="avatar">
+                                            <img src="{{ asset('assets/img/flags/4x3/' . $flagIso . '.svg') }}" class="img-fluid" alt="Profile">
+                                        </div>
+                                    @endif --}}
+                                    <div class="d-flex flex-column gap-1">
+                                        <span class="theme-bold">{{ $member->first_name }} {{ $member->last_name }}</span>
+                                        <span class="light-text mt-0">{{ $member->membership_number }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                University of Tasmania
+                                <div class="light-text">Consultant</div>
+                            </td>
+                            <td class="text-center">
+                                @if($typeLabel)
+                                    <span class="gen-badge user-type {{ $typeClass }}">{{ $typeLabel }}</span>
+                                @endif
+                            </td>
+                            <td class="text-center">
+                                <span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span>
+                                @if($paymentLabel == 'Paid') <div class="light-text">£50</div> @endif
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex gap-2 host-fee">
+                                    <input type="text" class="form-control" placeholder="Amount">
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <div class="dropdown badge-drop att-drop">
+                                    <div class="gen-badge att-sel att-{{ $attStatus }} dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-val="{{ $attStatus }}">
+                                        {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
+                                    </div>
+                                    <ul class="dropdown-menu att-drop-menu">
+                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="light-text">
+                                    {{ !empty($reservation->created_at) ? \Carbon\Carbon::parse($reservation->created_at)->format('d M Y') : '' }} <br> 5:44 AM
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <button class="act-btn danger delete_host_member" data-id="1" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                <button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)" data-id="{{ $reservation->id }}">Save</button>
+                            </td>
+                        </tr>
+                    @endif
+                @endforeach
+                @unless($hasRows)
+                    <tr>
+                        <td colspan="7" class="text-center text-danger">No members registered for this session.</td>
+                    </tr>
+                @endunless
+            </tbody>
+        </table>
+        <div class="pagination-bar">
+            <span class="pagination-info">
+                @if($sessionMembers->count())
+                    <span id="visibleCount">{{ $sessionMembers->total() }}</span> members shown &nbsp;·&nbsp;
+                @else
+                    <span id="visibleCount">0</span> members shown &nbsp;·&nbsp;
+                @endif
+                <span id="attendedCount" class="table-footer-attended bold_text text-success">0 attended</span>
+            </span>
+
+            <div class="pagination-controls">
+                {{ $sessionMembers->appends(request()->all())->links() }}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    if (typeof updateAttendedCount === 'function') updateAttendedCount();
+    if (typeof updateBannerStats === 'function') updateBannerStats();
+</script>

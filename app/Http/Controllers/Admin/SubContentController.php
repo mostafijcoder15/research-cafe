@@ -674,6 +674,165 @@ class SubContentController extends Controller
             $data = [
                 'community' => $community,
             ];
+        }elseif($name=="manage_host_tab_list"){
+            
+            $user = Auth::guard('admin')->user();
+
+            $hostUserIds = HostManagement::where('user_id', $user->id)
+                ->pluck('user_id')
+                ->toArray();
+
+            $adminHostIds = Event::where('host_member_id', $user->id)
+                ->pluck('host_member_id')
+                ->toArray();
+
+            $userIds = array_unique(array_merge($hostUserIds, $adminHostIds));
+
+            $hostEvents = collect();
+
+            $hostEvents = Event::query()
+
+            ->when(!empty($userIds), function ($q) use ($userIds) {
+                $q->whereIn('host_member_id', $userIds);
+            }) 
+
+            ->when($req->filled('search_value'), function ($q) use ($req) {
+                $q->where('title', 'like', '%' . $req->search_value . '%');
+            })
+
+            ->when($req->status_value === 'upcoming', function ($q) {
+                $q->where('start_date', '>', now())
+                ->where('end_date', '>=', now());
+            })
+
+            ->when($req->status_value === 'ongoing', function ($q) {
+                $q->where('start_date', '<=', now())
+                ->where('end_date', '>=', now());
+            })
+
+            ->when($req->status_value === 'completed', function ($q) {
+                $q->where('end_date', '<', now());
+            })
+
+            ->when($req->status_value === 'draft', function ($q) {
+                $q->where('action_type', 'draft');
+            })
+
+            ->when($req->status_value === 'cancelled', function ($q) {
+                $q->where('action_type', 'publish')
+                ->where('end_date', '<', now());
+            })
+
+            ->when(in_array($req->filter_status, ['event','course','workshop']), function ($q) use ($req) {
+                $q->where('create_type', $req->filter_status);
+            })
+
+            ->when($req->filter_status === 'archive', function ($q) {
+                $q->where('action_type', 'publish')
+                ->where('end_date', '<', now());
+            })
+
+            ->when($req->filter_status === 'draft', function ($q) {
+                $q->where('action_type', 'draft');
+            })
+
+            ->when($req->filter_status === 'paid', function ($q) {
+                $q->where('admission_type', 'paid')
+                ->where('action_type', 'publish');
+            })
+
+            ->when($req->filter_status === 'approval_awaiting', function ($q) {
+                $q->whereIn('action_type', ['pending', 'updated']);
+            })
+
+            // Active tabs (All / Events / Courses / Workshops): published & not ended
+            ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting'], true)
+                && !in_array($req->status_value, ['draft'], true), function ($q) {
+                $q->where('action_type', 'publish')
+                 ->where('end_date', '>', now());
+            })
+
+            ->orderByRaw("
+                CASE
+                    WHEN start_date <= NOW() AND end_date >= NOW() THEN 0
+                    WHEN start_date > NOW() THEN 1
+                    ELSE 2
+                END
+            ")
+            ->orderBy('start_date', 'asc')
+            ->get();
+
+            $data['hostEvents'] = $hostEvents;
+
+           // dd($data['hostEvents']);
+
+        }elseif($name=="session_member_list"){
+
+            $user = Auth::guard('admin')->user();
+
+            $event = Event::where('id', $req->event_id)
+                // ->where('host_member_id', $user->id)
+                ->firstOrFail();
+
+            $levelNameToId = [
+                'Student' => 1,
+                'PhD Applicant' => 2,
+                'PhD Student' => 3,
+                'Postdoctoral Researcher' => 4,
+                'Academic Faculty' => 5,
+                'Research Professional' => 6,
+            ];
+
+            $sessionMembers = SeatReservationMembership::with(['member.presentLocation'])
+                ->where('event_id', $event->id)
+                ->when($req->filled('search'), function ($query) use ($req) {
+                    $search = $req->search;
+                    $query->whereHas('member', function ($q) use ($search) {
+                        $q->where(function ($q2) use ($search) {
+                            $q2->where('first_name', 'like', "%{$search}%")
+                                ->orWhere('last_name', 'like', "%{$search}%")
+                                ->orWhereRaw("CONCAT(first_name,' ',last_name) LIKE ?", ["%{$search}%"])
+                                ->orWhere('email', 'like', "%{$search}%")
+                                ->orWhere('membership_number', 'like', "%{$search}%");
+                        });
+                    });
+                })
+                ->when($req->filled('type') && isset($levelNameToId[$req->type]), function ($query) use ($req, $levelNameToId) {
+                    $query->whereHas('member', function ($q) use ($req, $levelNameToId) {
+                        $q->where('current_level', $levelNameToId[$req->type]);
+                    });
+                })
+                ->when($req->filled('payment'), function ($query) use ($req) {
+                    if ($req->payment === 'paid') {
+                        $query->where(function ($q) {
+                            $q->where('payment_status', 'paid')
+                                ->orWhere('inline_payment', 'paid');
+                        });
+                    } elseif ($req->payment === 'waived') {
+                        $query->where('inline_payment', 'waived');
+                    } elseif ($req->payment === 'pending') {
+                        $query->where(function ($q) {
+                            $q->where('payment_status', 'pending')
+                                ->orWhere(function ($q2) {
+                                    $q2->whereNull('payment_status')
+                                        ->where(function ($q3) {
+                                            $q3->whereNull('inline_payment')
+                                                ->orWhere('inline_payment', 'pending');
+                                        });
+                                });
+                        })->where(function ($q) {
+                            $q->whereNull('inline_payment')
+                                ->orWhere('inline_payment', '!=', 'waived');
+                        });
+                    }
+                })
+                ->orderByDesc('created_at')
+                ->paginate(20);
+
+            $data = [
+                'sessionMembers' => $sessionMembers,
+                'event' => $event,
+            ];
         }
 
 		else $name='default';
