@@ -1997,10 +1997,8 @@
                                         $registrationClosed = false;
 
                                         if (!empty($latestEvent->registration_deadline)) {
-                                            $deadline = \Carbon\Carbon::parse($latestEvent->registration_deadline);
-
-                                            // Deadline date passed
-                                            $registrationClosed = now()->gt($deadline);
+                                            $deadline = \Carbon\Carbon::parse($latestEvent->registration_deadline, 'UTC');
+                                            $registrationClosed = now()->diffInDays($deadline, false) < 0;
                                         }
 
                                         // Disable registration if full OR deadline passed
@@ -2525,10 +2523,8 @@
                                                 $registrationClosed = false;
 
                                                 if (!empty($latestWorkshop->registration_deadline)) {
-                                                    $deadline = \Carbon\Carbon::parse($latestWorkshop->registration_deadline);
-
-                                                    // Deadline date passed
-                                                    $registrationClosed = now()->gt($deadline);
+                                                    $deadline = \Carbon\Carbon::parse($latestWorkshop->registration_deadline, 'UTC');
+                                                    $registrationClosed = now()->diffInDays($deadline, false) < 0;
                                                 }
 
                                                 // Disable registration if full OR deadline passed
@@ -3046,10 +3042,8 @@
                                                 $registrationClosed = false;
 
                                                 if (!empty($latestCourse->registration_deadline)) {
-                                                    $deadline = \Carbon\Carbon::parse($latestCourse->registration_deadline);
-
-                                                    // Deadline date passed
-                                                    $registrationClosed = now()->gt($deadline);
+                                                    $deadline = \Carbon\Carbon::parse($latestCourse->registration_deadline, 'UTC');
+                                                    $registrationClosed = now()->diffInDays($deadline, false) < 0;
                                                 }
 
                                                 // Disable registration if full OR deadline passed

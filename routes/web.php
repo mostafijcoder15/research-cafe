@@ -34,9 +34,14 @@ Route::get('/register-cafe-demo',
         [App\Http\Controllers\HomeController::class,'signupFormCafeDemo']
 )->name('register-cafe-demo');
 
+// rs-applicant posts to {RESEARCH_CAFE_URL}/cafe/cafe-signin (prod path).
+// Local Herd (cafe/ as public) also needs /cafe-signin.
 Route::post('/cafe-signin',
-        [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin']
+        [App\Http\Controllers\Auth\ResearchCafLoginController::class, 'cafeLogin']
 )->name('cafe-signin');
+Route::post('/cafe/cafe-signin',
+        [App\Http\Controllers\Auth\ResearchCafLoginController::class, 'cafeLogin']
+);
 
 
 // Research Cafe

@@ -1137,11 +1137,14 @@
 
                                         if (!empty($courseDetails->registration_deadline)) {
                                             $reg_deadline = \Carbon\Carbon::parse(
-                                                $courseDetails->registration_deadline
+                                                $courseDetails->registration_deadline,
+                                                'UTC'
                                             );
                                         }
 
-                                        $isRegEnded = $reg_deadline ? $now->greaterThan($reg_deadline) : false;
+                                        $isRegEnded = $reg_deadline
+                                            ? now()->diffInDays($reg_deadline, false) < 0
+                                            : false;
 
                                         $eventEndDateTime = null;
 

@@ -203,6 +203,9 @@ return [
     |
     */
 
-    'same_site' => 'lax',
+    // Cross-origin form login from rs-applicant → cafe is a top-level navigation,
+    // so "lax" is enough. Use SESSION_SAME_SITE=none (+ HTTPS + SESSION_SECURE_COOKIE=true)
+    // only if you switch to credentialed XHR/fetch across sites.
+    'same_site' => env('SESSION_SAME_SITE', 'lax'),
 
 ];

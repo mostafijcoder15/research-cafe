@@ -1133,7 +1133,7 @@
                                 <div class="hero-eyebrow">
                                     @php
                                         $registrationClosed = !empty($workshopDetails->registration_deadline)
-                                            && now()->gt(\Carbon\Carbon::parse($workshopDetails->registration_deadline));
+                                            && now()->diffInDays(\Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC'), false) < 0;
                                     @endphp
                                     <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Workshop' : 'Upcoming Workshop' }}</span> 
                                     @php 
@@ -1162,10 +1162,12 @@
                                         $reg_deadline = null; 
 
                                         if (!empty($workshopDetails->registration_deadline)) {
-                                            $reg_deadline = \Carbon\Carbon::parse($workshopDetails->registration_deadline);
+                                            $reg_deadline = \Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC');
                                         }
 
-                                        $isRegEnded = $reg_deadline ? $now->greaterThan($reg_deadline) : false;
+                                        $isRegEnded = $reg_deadline
+                                            ? now()->diffInDays($reg_deadline, false) < 0
+                                            : false;
 
                                         $eventEndDateTime = null;
 

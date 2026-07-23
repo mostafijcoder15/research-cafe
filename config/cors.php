@@ -18,9 +18,15 @@ return [
     |
     */
 
-    'paths' => ['api/*'],
+    // Include cafe-signin so cross-origin login from rs-applicant works
+    // (form POST + any XHR). api/* kept for API clients.
+    'paths' => [
+        'api/*',
+        'cafe-signin',
+        'cafe/cafe-signin',
+    ],
 
-    'allowed_methods' => ['*'],  
+    'allowed_methods' => ['*'],
 
     'allowed_origins' => array_values(array_filter(array_map(
         'trim',
@@ -35,7 +41,7 @@ return [
 
     'max_age' => 0,
 
+    // Required when the browser sends cookies / session on cross-origin requests
     'supports_credentials' => true,
-    
 
 ];

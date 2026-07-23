@@ -10,7 +10,9 @@ class CafeAuth
     public function handle($request, Closure $next)
     {
         if (!Auth::guard('researchcafe')->check()) {
-            return redirect('https://researchadmission.com/login');
+            $loginUrl = rtrim(env('APPLICANT_LOGIN_URL', 'https://researchadmission.com/login'), '/');
+
+            return redirect($loginUrl);
         }
 
         return $next($request);

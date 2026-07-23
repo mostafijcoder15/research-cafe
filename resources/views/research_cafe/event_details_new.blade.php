@@ -1412,7 +1412,9 @@ course-page
                                     $registrationClosed = false;
 
                                     if (!empty($eventDetails->registration_deadline)) {
-                                        $registrationClosed = now()->gt(\Carbon\Carbon::parse($eventDetails->registration_deadline));
+                                        $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
+                                        $daysLeftForReg = now()->diffInDays($deadlineDate, false);
+                                        $registrationClosed = $daysLeftForReg < 0;
                                     }
 
                                     if (!empty($cafeUser?->id)) {
