@@ -974,10 +974,46 @@ class ResearchCafeController extends Controller
             'sessions',
             'hostMember',
             'hostCompany',
-        ])->findOrFail($id);
+        ])
+            ->withCount('event_reg_members')
+            ->findOrFail($id);
+
+        $paidCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
+            ->where(function ($q) {
+                $q->where('payment_status', 'paid')
+                    ->orWhere('inline_payment', 'paid');
+            })
+            ->where(function ($q) {
+                $q->whereNull('inline_payment')
+                    ->orWhere('inline_payment', '!=', 'waived');
+            })
+            ->count();
+
+        $waivedCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
+            ->where('inline_payment', 'waived')
+            ->count();
+
+        $feePerMember = (float) ($sessionDetails->admission_amount ?? 0);
+        if (($sessionDetails->admission_type ?? '') !== 'paid') {
+            $feePerMember = 0;
+        }
+
+        $currency = $sessionDetails->admission_currency ?: '£';
+        $gross = $paidCount * $feePerMember;
+        $commission = $gross * 0.30;
+        $hostShare = $gross * 0.70;
 
         $data = [
             'sessionDetails' => $sessionDetails,
+            'earnings' => [
+                'currency' => $currency,
+                'fee_per_member' => $feePerMember,
+                'paid_count' => $paidCount,
+                'waived_count' => $waivedCount,
+                'gross' => $gross,
+                'commission' => $commission,
+                'host_share' => $hostShare,
+            ],
         ];
 
         return view('research_cafe.cafe_host.manage_session_details', $data);

@@ -153,7 +153,14 @@
                                 </span>
                             </td>
                             <td class="text-center">
-                                <button class="act-btn danger delete_host_member" data-id="1" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                <button
+                                    type="button"
+                                    class="act-btn danger delete_session_member"
+                                    data-id="{{ $reservation->id }}"
+                                    title="Remove Member"
+                                >
+                                    <i class="fi fi-rr-trash"></i>
+                                </button>
                                 <button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)" data-id="{{ $reservation->id }}">Save</button>
                             </td>
                         </tr>
@@ -184,5 +191,7 @@
 </div>
 <script>
     if (typeof updateAttendedCount === 'function') updateAttendedCount();
-    if (typeof updateBannerStats === 'function') updateBannerStats();
+    if (typeof updateBannerStats === 'function') {
+        updateBannerStats({{ (int) ($paidCount ?? 0) }}, {{ (int) ($waivedCount ?? 0) }});
+    }
 </script>

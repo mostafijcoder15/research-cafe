@@ -305,6 +305,31 @@
         color: var(--success);
     }
 
+    #toastWrap {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+    }
+    #toastWrap .toast-msg {
+        pointer-events: auto;
+        min-width: 260px;
+        max-width: 420px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: #1f2937;
+        color: #fff;
+        font-size: 14px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    }
+    #toastWrap .toast-msg.success { background: #0f766e; }
+    #toastWrap .toast-msg.error { background: #b91c1c; }
+    #toastWrap .toast-msg.gold { background: #b45309; }
+
     
 </style>
 @endpush
@@ -551,38 +576,54 @@
                                 </div>
                             </div>
                             <div class="fee-card mt-3">
+                                @php
+                                    $currency = $earnings['currency'] ?? '£';
+                                    $feePerMember = (float) ($earnings['fee_per_member'] ?? 0);
+                                    $paidCount = (int) ($earnings['paid_count'] ?? 0);
+                                    $waivedCount = (int) ($earnings['waived_count'] ?? 0);
+                                    $gross = (float) ($earnings['gross'] ?? 0);
+                                    $commission = (float) ($earnings['commission'] ?? 0);
+                                    $hostShare = (float) ($earnings['host_share'] ?? 0);
+                                    $formatMoney = function ($amount) use ($currency) {
+                                        return $currency . number_format((float) $amount, 2);
+                                    };
+                                @endphp
                                 <div class="gen-badge breakdown">Earnings Breakdown</div>
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl">Session fee / per member</span>
-                                            <span class="fee-val">£50</span>
+                                            <span class="fee-val" id="fee-per-member">{{ $formatMoney($feePerMember) }}</span>
                                         </div>
                                         <div class="fee-row">
                                             <span class="fee-lbl">Paid registrations</span>
-                                            <span class="fee-val" id="fee-paid-count">5 members</span>
+                                            <span class="fee-val" id="fee-paid-count">
+                                                {{ $paidCount }} member{{ $paidCount !== 1 ? 's' : '' }}
+                                            </span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl">Gross collected</span>
-                                            <span class="fee-val" id="fee-gross">£250</span>
+                                            <span class="fee-val" id="fee-gross">{{ $formatMoney($gross) }}</span>
                                         </div>
                                         <div class="fee-row">
                                             <span class="fee-lbl muted">Platform commission (30%)</span>
-                                            <span class="fee-val red" id="fee-commission">− £75</span>
+                                            <span class="fee-val red" id="fee-commission">− {{ $formatMoney($commission) }}</span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-row">
-                                            <span class="fee-lbl muted">Waived fees (1 member)</span>
-                                            <span class="fee-val fee-val-muted">£0</span>
+                                            <span class="fee-lbl muted" id="fee-waived-label">
+                                                Waived fees ({{ $waivedCount }} member{{ $waivedCount !== 1 ? 's' : '' }})
+                                            </span>
+                                            <span class="fee-val fee-val-muted" id="fee-waived">{{ $formatMoney(0) }}</span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-total-row">
                                             <span class="fee-total-lbl">Your Share (70%)</span>
-                                            <span class="fee-total-val" id="fee-total">£175</span>
+                                            <span class="fee-total-val" id="fee-total">{{ $formatMoney($hostShare) }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -632,6 +673,8 @@
     </div>
 </div>
 
+<div id="toastWrap" aria-live="polite"></div>
+
 @endsection
 
 @push('js')
@@ -662,13 +705,16 @@ function setAttStatus(item, val) {
     toggle.dataset.val = val;
 
     updateAttendedCount();
-    updateBannerStats();
 }
 
 // ── STATUS SELECTOR ──
 // upcoming/ongoing = date-based (auto); completed/cancelled = saved via button
 let currentStatus = @json($selectedStatus ?? 'upcoming');
 const sessionId = {{ (int) $sessionDetails->id }};
+const SESSION_FEE = {{ (float) ($earnings['fee_per_member'] ?? 0) }};
+const SESSION_CURRENCY = @json($earnings['currency'] ?? '£');
+let earningsPaidCount = {{ (int) ($earnings['paid_count'] ?? 0) }};
+let earningsWaivedCount = {{ (int) ($earnings['waived_count'] ?? 0) }};
 const saveableStatuses = ['completed', 'cancelled'];
 // DB-saved terminal status (empty if still active / not yet marked)
 const savedSessionStatus = @json($savedSessionStatus ?? '');
@@ -705,7 +751,7 @@ function saveStatus() {
     btn.disabled = true;
     btn.innerHTML = '<i class="fi fi-rr-rotate-right" style="animation:spin .7s linear infinite;display:inline-block;"></i> Saving…';
 
-    $.post("{{ route('ajax-post', ['name' => 'update_session_status']) }}", {
+    $.post("{{ route('admin.ajax-post', ['name' => 'update_session_status']) }}", {
         _token: "{{ csrf_token() }}",
         id: sessionId,
         status: currentStatus,
@@ -752,6 +798,59 @@ function loadSessionMembers() {
     fetch_sub_content('#membersTableContainer', buildSessionMemberUrl());
 }
 
+$(document).on('click', '.delete_session_member', function () {
+    const btn = this;
+    const reservationId = $(btn).attr('data-id');
+
+    if (!reservationId) {
+        return;
+    }
+
+    const form_data = {
+        _token: "{{ csrf_token() }}",
+        id: reservationId,
+        event_id: sessionId,
+    };
+
+    swal({
+        title: "Are you sure?",
+        text: "You will not be able to recover this data!",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonClass: "btn-danger",
+        cancelButtonClass: "btn-info",
+        confirmButtonText: "Yes, delete!",
+        cancelButtonText: "No, cancel!",
+    }, function (isConfirm) {
+        if (!isConfirm) {
+            return;
+        }
+
+        btn.disabled = true;
+
+        $.post("{{ route('admin.ajax-post', ['name' => 'delete_session_member']) }}", form_data)
+            .done(function (res) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(res.msg || 'Member removed successfully.');
+                } else {
+                    showToast(res.msg || 'Member removed successfully.', 'success');
+                }
+                loadSessionMembers();
+            })
+            .fail(function (err) {
+                btn.disabled = false;
+                const msg = (typeof err_msg === 'function')
+                    ? err_msg(err)
+                    : 'Failed to remove the member.';
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(msg, 'error');
+                } else {
+                    showToast(msg, 'error');
+                }
+            });
+    });
+});
+
 function filterMembers(q) {
     loadSessionMembers();
 }
@@ -793,7 +892,7 @@ function saveAllAttendance(btnEl) {
         bulkBtn.innerHTML = '<i class="fi fi-rr-rotate-right"></i> Saving…';
     }
 
-    $.post("{{ route('ajax-post', ['name' => 'save_session_attendance_bulk']) }}", {
+    $.post("{{ route('admin.ajax-post', ['name' => 'save_session_attendance_bulk']) }}", {
         _token: "{{ csrf_token() }}",
         event_id: sessionId,
         items: items,
@@ -831,7 +930,7 @@ function saveRow(btn) {
     btn.textContent = '…';
     btn.disabled = true;
 
-    $.post("{{ route('ajax-post', ['name' => 'save_session_attendance']) }}", {
+    $.post("{{ route('admin.ajax-post', ['name' => 'save_session_attendance']) }}", {
         _token: "{{ csrf_token() }}",
         id: id,
         attendance_status: attendanceStatus,
@@ -866,30 +965,68 @@ function updateAttendedCount() {
         const toggle = tr.querySelector('.att-sel');
         if (toggle && toggle.dataset.val === 'attended') att++;
     });
-    document.getElementById('attendedCount').textContent = att + ' attended';
+    const el = document.getElementById('attendedCount');
+    if (el) el.textContent = att + ' attended';
 }
 
-function updateBannerStats() {
-    const rows = document.querySelectorAll('#membersBody tr');
-    let paid = 0;
-    rows.forEach(tr => {
-        if (tr.dataset.payment === 'paid') paid++;
-    });
-    const earnings = paid * 50 * 0.7;
-    document.getElementById('fee-paid-count').textContent = paid + ' member' + (paid !== 1 ? 's' : '');
-    document.getElementById('fee-gross').textContent = '£' + (paid * 50);
-    document.getElementById('fee-commission').textContent = '− £' + Math.round(paid * 50 * 0.3);
-    document.getElementById('fee-total').textContent = '£' + earnings;
+function formatMoney(amount) {
+    return SESSION_CURRENCY + Number(amount || 0).toFixed(2);
+}
+
+function updateBannerStats(paidCount, waivedCount) {
+    if (typeof paidCount === 'number') {
+        earningsPaidCount = paidCount;
+    }
+    if (typeof waivedCount === 'number') {
+        earningsWaivedCount = waivedCount;
+    }
+
+    const paid = earningsPaidCount;
+    const waived = earningsWaivedCount;
+    const gross = paid * SESSION_FEE;
+    const commission = gross * 0.30;
+    const hostShare = gross * 0.70;
+
+    const paidEl = document.getElementById('fee-paid-count');
+    const grossEl = document.getElementById('fee-gross');
+    const commissionEl = document.getElementById('fee-commission');
+    const waivedLabelEl = document.getElementById('fee-waived-label');
+    const waivedEl = document.getElementById('fee-waived');
+    const totalEl = document.getElementById('fee-total');
+    const perMemberEl = document.getElementById('fee-per-member');
+
+    if (perMemberEl) perMemberEl.textContent = formatMoney(SESSION_FEE);
+    if (paidEl) paidEl.textContent = paid + ' member' + (paid !== 1 ? 's' : '');
+    if (grossEl) grossEl.textContent = formatMoney(gross);
+    if (commissionEl) commissionEl.textContent = '− ' + formatMoney(commission);
+    if (waivedLabelEl) {
+        waivedLabelEl.textContent = 'Waived fees (' + waived + ' member' + (waived !== 1 ? 's' : '') + ')';
+    }
+    if (waivedEl) waivedEl.textContent = formatMoney(0);
+    if (totalEl) totalEl.textContent = formatMoney(hostShare);
 }
 
 // ── TOAST ──
 function showToast(msg, type) {
-    const wrap = document.getElementById('toastWrap');
+    let wrap = document.getElementById('toastWrap');
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'toastWrap';
+        wrap.setAttribute('aria-live', 'polite');
+        document.body.appendChild(wrap);
+    }
+
     const t = document.createElement('div');
     t.className = 'toast-msg' + (type ? ' ' + type : '');
-    t.innerHTML = (type === 'success' ? '✓ ' : type === 'gold' ? '💰 ' : 'ℹ ') + msg;
+    const prefix = type === 'success' ? '✓ ' : type === 'gold' ? '💰 ' : type === 'error' ? '✕ ' : 'ℹ ';
+    t.textContent = prefix + msg;
     wrap.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 320); }, 3200);
+
+    setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transition = 'opacity .3s';
+        setTimeout(() => t.remove(), 320);
+    }, 3200);
 }
 
 // ── PRINT ──

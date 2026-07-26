@@ -675,96 +675,96 @@ class SubContentController extends Controller
                 'community' => $community,
             ];
         }elseif($name=="manage_host_tab_list"){
-            
-            $user = Auth::guard('admin')->user();
 
-            $hostUserIds = HostManagement::where('user_id', $user->id)
-                ->pluck('user_id')
-                ->toArray();
+            // Admin host tracker: all sessions (not scoped to a single host member)
+            $filterStatus = $req->input('filter_status');
+            $statusValue  = $req->input('status_value');
 
-            $adminHostIds = Event::where('host_member_id', $user->id)
-                ->pluck('host_member_id')
-                ->toArray();
+            $isArchiveTab   = $filterStatus === 'archive';
+            $isDraftTab     = $filterStatus === 'draft';
+            $isApprovalTab  = $filterStatus === 'approval_awaiting';
+            $isTypeTab      = in_array($filterStatus, ['event', 'course', 'workshop'], true);
 
-            $userIds = array_unique(array_merge($hostUserIds, $adminHostIds));
-
-            $hostEvents = collect();
+            // Ended / draft status dropdown must not fight the default "active published" scope
+            $isEndedStatus  = in_array($statusValue, ['completed', 'cancelled'], true);
+            $isDraftStatus  = $statusValue === 'draft';
 
             $hostEvents = Event::query()
+                ->with(['hostMember'])
+                ->withCount('event_reg_members')
+                ->where('status', 1)
+                ->whereIn('create_type', ['event', 'course', 'workshop'])
 
-            ->when(!empty($userIds), function ($q) use ($userIds) {
-                $q->whereIn('host_member_id', $userIds);
-            }) 
+                ->when($req->filled('search_value'), function ($q) use ($req) {
+                    $q->where('title', 'like', '%' . $req->search_value . '%');
+                })
 
-            ->when($req->filled('search_value'), function ($q) use ($req) {
-                $q->where('title', 'like', '%' . $req->search_value . '%');
-            })
+                // Tabs
+                ->when($isTypeTab, function ($q) use ($filterStatus) {
+                    $q->where('create_type', $filterStatus);
+                })
+                ->when($isArchiveTab, function ($q) {
+                    $q->where('action_type', 'publish')
+                        ->where('end_date', '<', now());
+                })
+                ->when($isDraftTab, function ($q) {
+                    $q->where('action_type', 'draft');
+                })
+                ->when($isApprovalTab, function ($q) {
+                    $q->whereIn('action_type', ['pending', 'updated']);
+                })
+                ->when($filterStatus === 'paid', function ($q) {
+                    $q->where('admission_type', 'paid');
+                })
 
-            ->when($req->status_value === 'upcoming', function ($q) {
-                $q->where('start_date', '>', now())
-                ->where('end_date', '>=', now());
-            })
+                // Status dropdown
+                ->when($statusValue === 'upcoming', function ($q) {
+                    $q->where('action_type', 'publish')
+                        ->where('start_date', '>', now())
+                        ->where('end_date', '>', now());
+                })
+                ->when($statusValue === 'ongoing', function ($q) {
+                    $q->where('action_type', 'publish')
+                        ->where('start_date', '<=', now())
+                        ->where('end_date', '>=', now());
+                })
+                ->when($statusValue === 'completed', function ($q) {
+                    $q->where('action_type', 'publish')
+                        ->where('end_date', '<', now());
+                })
+                ->when($statusValue === 'cancelled', function ($q) {
+                    $q->where('action_type', 'publish')
+                        ->where('end_date', '<', now());
+                })
+                ->when($isDraftStatus, function ($q) {
+                    $q->where('action_type', 'draft');
+                })
 
-            ->when($req->status_value === 'ongoing', function ($q) {
-                $q->where('start_date', '<=', now())
-                ->where('end_date', '>=', now());
-            })
+                // Default for All / Events / Courses / Workshops (+ empty tab):
+                // published & not ended — matches researchHostTracker counts
+                ->when(
+                    ! $isArchiveTab
+                    && ! $isDraftTab
+                    && ! $isApprovalTab
+                    && ! $isEndedStatus
+                    && ! $isDraftStatus,
+                    function ($q) {
+                        $q->where('action_type', 'publish')
+                            ->where('end_date', '>', now());
+                    }
+                )
 
-            ->when($req->status_value === 'completed', function ($q) {
-                $q->where('end_date', '<', now());
-            })
-
-            ->when($req->status_value === 'draft', function ($q) {
-                $q->where('action_type', 'draft');
-            })
-
-            ->when($req->status_value === 'cancelled', function ($q) {
-                $q->where('action_type', 'publish')
-                ->where('end_date', '<', now());
-            })
-
-            ->when(in_array($req->filter_status, ['event','course','workshop']), function ($q) use ($req) {
-                $q->where('create_type', $req->filter_status);
-            })
-
-            ->when($req->filter_status === 'archive', function ($q) {
-                $q->where('action_type', 'publish')
-                ->where('end_date', '<', now());
-            })
-
-            ->when($req->filter_status === 'draft', function ($q) {
-                $q->where('action_type', 'draft');
-            })
-
-            ->when($req->filter_status === 'paid', function ($q) {
-                $q->where('admission_type', 'paid')
-                ->where('action_type', 'publish');
-            })
-
-            ->when($req->filter_status === 'approval_awaiting', function ($q) {
-                $q->whereIn('action_type', ['pending', 'updated']);
-            })
-
-            // Active tabs (All / Events / Courses / Workshops): published & not ended
-            ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting'], true)
-                && !in_array($req->status_value, ['draft'], true), function ($q) {
-                $q->where('action_type', 'publish')
-                 ->where('end_date', '>', now());
-            })
-
-            ->orderByRaw("
-                CASE
-                    WHEN start_date <= NOW() AND end_date >= NOW() THEN 0
-                    WHEN start_date > NOW() THEN 1
-                    ELSE 2
-                END
-            ")
-            ->orderBy('start_date', 'asc')
-            ->get();
+                ->orderByRaw("
+                    CASE
+                        WHEN start_date <= NOW() AND end_date >= NOW() THEN 0
+                        WHEN start_date > NOW() THEN 1
+                        ELSE 2
+                    END
+                ")
+                ->orderBy('start_date', 'asc')
+                ->get();
 
             $data['hostEvents'] = $hostEvents;
-
-           // dd($data['hostEvents']);
 
         }elseif($name=="session_member_list"){
 
@@ -807,6 +807,9 @@ class SubContentController extends Controller
                         $query->where(function ($q) {
                             $q->where('payment_status', 'paid')
                                 ->orWhere('inline_payment', 'paid');
+                        })->where(function ($q) {
+                            $q->whereNull('inline_payment')
+                                ->orWhere('inline_payment', '!=', 'waived');
                         });
                     } elseif ($req->payment === 'waived') {
                         $query->where('inline_payment', 'waived');
@@ -829,9 +832,26 @@ class SubContentController extends Controller
                 ->orderByDesc('created_at')
                 ->paginate(20);
 
+            $paidCount = SeatReservationMembership::where('event_id', $event->id)
+                ->where(function ($q) {
+                    $q->where('payment_status', 'paid')
+                        ->orWhere('inline_payment', 'paid');
+                })
+                ->where(function ($q) {
+                    $q->whereNull('inline_payment')
+                        ->orWhere('inline_payment', '!=', 'waived');
+                })
+                ->count();
+
+            $waivedCount = SeatReservationMembership::where('event_id', $event->id)
+                ->where('inline_payment', 'waived')
+                ->count();
+
             $data = [
                 'sessionMembers' => $sessionMembers,
                 'event' => $event,
+                'paidCount' => $paidCount,
+                'waivedCount' => $waivedCount,
             ];
         }
 

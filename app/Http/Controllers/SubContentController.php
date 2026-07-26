@@ -357,6 +357,9 @@ class SubContentController extends Controller
                         $query->where(function ($q) {
                             $q->where('payment_status', 'paid')
                                 ->orWhere('inline_payment', 'paid');
+                        })->where(function ($q) {
+                            $q->whereNull('inline_payment')
+                                ->orWhere('inline_payment', '!=', 'waived');
                         });
                     } elseif ($req->payment === 'waived') {
                         $query->where('inline_payment', 'waived');
@@ -379,9 +382,26 @@ class SubContentController extends Controller
                 ->orderByDesc('created_at')
                 ->paginate(20);
 
+            $paidCount = SeatReservationMembership::where('event_id', $event->id)
+                ->where(function ($q) {
+                    $q->where('payment_status', 'paid')
+                        ->orWhere('inline_payment', 'paid');
+                })
+                ->where(function ($q) {
+                    $q->whereNull('inline_payment')
+                        ->orWhere('inline_payment', '!=', 'waived');
+                })
+                ->count();
+
+            $waivedCount = SeatReservationMembership::where('event_id', $event->id)
+                ->where('inline_payment', 'waived')
+                ->count();
+
             $data = [
                 'sessionMembers' => $sessionMembers,
                 'event' => $event,
+                'paidCount' => $paidCount,
+                'waivedCount' => $waivedCount,
             ];
         }
 

@@ -142,5 +142,7 @@
 </div>
 <script>
     if (typeof updateAttendedCount === 'function') updateAttendedCount();
-    if (typeof updateBannerStats === 'function') updateBannerStats();
+    if (typeof updateBannerStats === 'function') {
+        updateBannerStats({{ (int) ($paidCount ?? 0) }}, {{ (int) ($waivedCount ?? 0) }});
+    }
 </script>

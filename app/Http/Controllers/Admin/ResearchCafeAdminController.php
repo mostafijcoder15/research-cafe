@@ -1355,39 +1355,11 @@ class ResearchCafeAdminController extends Controller
 
     public function researchHostTracker(){ 
 
-        $user = Auth::guard('admin')->user();
+        $user = Auth::guard('admin')->user();  
 
-        // if($user->host_dashboard_access != 2){
-        //     return redirect()->route('cafe-admin-dashboard');
-        // } 
-
-        $hostUser = HostManagement::first();
-
-        $hostUserId = $hostUser->user_id;
-
-        if (!$hostUserId) {
-
-            $data = [
-                'hostUser' => null, 
-                'totalSession' => 0,
-                'allCount' => 0,
-                'eventCount' => 0,
-                'workshopCount' => 0,
-                'courseCount' => 0,
-                'approvalAwaitingCount' => 0,
-                'archiveCount' => 0,
-                'draftCount' => 0, 
-                'totalUpcoming' => 0,
-                'totalUpcomingCurrentMonth' => 0,
-                'nextUpcomingDate' => null,
-            ];
-
-            return view('research_cafe.cafe_admin.host_tracker', $data);
-        }
-
-        $counts = Event::query()
-            ->where('host_member_id', $hostUserId)
+        $counts = Event::query() 
             ->where('status', 1)
+            ->whereIn('create_type', ['event', 'course', 'workshop'])
             ->selectRaw("
                 SUM(CASE
                     WHEN action_type = 'publish'
@@ -1445,14 +1417,14 @@ class ResearchCafeAdminController extends Controller
             ->first();
 
         // Total Sessions = all host content (any workflow status)
-        $totalSession = Event::where('host_member_id', $hostUserId)
-            ->where('status', 1)
+        $totalSession = Event::where('status', 1)
+            ->whereIn('create_type', ['event', 'course', 'workshop'])
             ->whereIn('action_type', ['publish', 'draft', 'pending', 'updated'])
             ->count();
 
         // Upcoming = published & not started/ended yet
-        $upcomingQuery = Event::where('host_member_id', $hostUserId)
-            ->where('status', 1)
+        $upcomingQuery = Event::where('status', 1)
+            ->whereIn('create_type', ['event', 'course', 'workshop'])
             ->where('action_type', 'publish')
             ->where('start_date', '>', now())
             ->where('end_date', '>', now());
@@ -1469,9 +1441,8 @@ class ResearchCafeAdminController extends Controller
             ->value('start_date');
 
         
-        $data = [ 
-
-            'hostUser' => $hostUser, 
+        $data = [  
+             
             'totalSession' => $totalSession,
 
             'allCount' => $counts->allCount ?? 0,
@@ -1501,10 +1472,46 @@ class ResearchCafeAdminController extends Controller
             'sessions',
             'hostMember',
             'hostCompany',
-        ])->findOrFail($id);
+        ])
+            ->withCount('event_reg_members')
+            ->findOrFail($id);
+
+        $paidCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
+            ->where(function ($q) {
+                $q->where('payment_status', 'paid')
+                    ->orWhere('inline_payment', 'paid');
+            })
+            ->where(function ($q) {
+                $q->whereNull('inline_payment')
+                    ->orWhere('inline_payment', '!=', 'waived');
+            })
+            ->count();
+
+        $waivedCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
+            ->where('inline_payment', 'waived')
+            ->count();
+
+        $feePerMember = (float) ($sessionDetails->admission_amount ?? 0);
+        if (($sessionDetails->admission_type ?? '') !== 'paid') {
+            $feePerMember = 0;
+        }
+
+        $currency = $sessionDetails->admission_currency ?: '£';
+        $gross = $paidCount * $feePerMember;
+        $commission = $gross * 0.30;
+        $hostShare = $gross * 0.70;
 
         $data = [
             'sessionDetails' => $sessionDetails,
+            'earnings' => [
+                'currency' => $currency,
+                'fee_per_member' => $feePerMember,
+                'paid_count' => $paidCount,
+                'waived_count' => $waivedCount,
+                'gross' => $gross,
+                'commission' => $commission,
+                'host_share' => $hostShare,
+            ],
         ];
 
         return view('research_cafe.cafe_admin.manage_session_details', $data);

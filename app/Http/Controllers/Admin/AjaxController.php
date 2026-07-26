@@ -1699,6 +1699,114 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Member permanently deleted successfully.']
             );
+        }elseif($name=="update_session_status"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:events,id',
+                'status' => 'required|in:completed,cancelled',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            $event = Event::where('id', $req->id)->firstOrFail();
+
+            // status: 1 = Active; 2 = Completed; 3 = Cancelled
+            $event->session_status = $req->status === 'completed' ? 2 : 3;
+            $event->updated_by = $user->id;
+            $event->save();
+
+            $label = $req->status === 'completed' ? 'Completed' : 'Cancelled';
+
+            return response([
+                'msg' => "Session marked as {$label} successfully.",
+                'status' => $req->status,
+            ]);
+
+        }elseif($name=="save_session_attendance_bulk"){
+
+            $validator = \Validator::make($req->all(), [
+                'event_id' => 'required|integer|exists:events,id',
+                'items' => 'required|array|min:1',
+                'items.*.id' => 'required|integer|exists:seat_reservation_memberships,id',
+                'items.*.attendance_status' => 'required|in:confirmed,attended,absent,pending',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+
+            $event = Event::where('id', $req->event_id)->firstOrFail();
+
+            $saved = 0;
+            foreach ($req->items as $item) {
+                $updated = SeatReservationMembership::where('id', $item['id'])
+                    ->where('event_id', $event->id)
+                    ->update(['attendance_status' => $item['attendance_status']]);
+
+                if ($updated) {
+                    $saved++;
+                }
+            }
+
+            return response([
+                'msg' => "Attendance saved for {$saved} member" . ($saved !== 1 ? 's' : '') . '.',
+                'saved' => $saved,
+            ]);
+
+        }elseif($name=="save_session_attendance"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:seat_reservation_memberships,id',
+                'attendance_status' => 'required|in:confirmed,attended,absent,pending',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            $reservation = SeatReservationMembership::where('id', $req->id)->firstOrFail();
+
+            $reservation->attendance_status = $req->attendance_status;
+            $reservation->save();
+
+            return response([
+                'msg' => 'Attendance saved successfully.',
+                'id' => $reservation->id,
+                'attendance_status' => $reservation->attendance_status,
+            ]);
+
+        }elseif($name=="delete_session_member"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:seat_reservation_memberships,id',
+                'event_id' => 'required|integer|exists:events,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $reservation = SeatReservationMembership::where('id', $req->id)
+                ->where('event_id', $req->event_id)
+                ->first();
+
+            if (! $reservation) {
+                return response(['msg' => 'Member registration was not found for this session.'], 404);
+            }
+
+            $reservation->delete();
+
+            return response([
+                'msg' => 'Member removed from the session successfully.',
+                'id' => $req->id,
+            ]);
+
         }
     }
 }

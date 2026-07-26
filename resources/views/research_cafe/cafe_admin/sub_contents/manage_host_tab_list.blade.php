@@ -225,7 +225,7 @@
                 cancelButtonText: "No, cancel!",
             }, function(isConfirm){
                 if(isConfirm){
-                    $.post("{{ route('ajax-post', ['name'=>'delete_host_course_workshop']) }}",form_data
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_host_course_workshop']) }}",form_data
                     ).done(function(res){
                         pop_up_msg(res.msg);
                         window.location.reload();
