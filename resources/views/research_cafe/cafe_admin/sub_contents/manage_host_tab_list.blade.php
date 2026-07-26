@@ -40,7 +40,17 @@
 
             $totalReg = $event->event_reg_members_count ?? 0;
             $maxCapacity = (int) ($event->capacity ?? 0);
-            
+
+            if ($event->host_member_id) {
+                $hostName = trim(
+                    ($event->hostMember->first_name ?? '') . ' ' .
+                    ($event->hostMember->last_name ?? '')
+                );
+            } elseif ($event->host_company_id) {
+                $hostName = $event->hostCompany->name ?? '';
+            } else {
+                $hostName = $event->event_by ?? '';
+            }
         @endphp
         <div class="item-col">
             <div class="item-card {{ $event->create_type }}-card">
@@ -96,10 +106,12 @@
 
                                     @endif
                                 </span>
-                                <span class="item">
-                                    <i class="fi fi-rr-user"></i>
-                                    <a href="javascript:void()">Host Name</a>
-                                </span>
+                                @if(!empty($hostName))
+                                    <span class="item">
+                                        <i class="fi fi-rr-user"></i>
+                                        <a href="javascript:void(0);">{{ $hostName }}</a>
+                                    </span>
+                                @endif
                             </div>
                             <div class="icon-text">
                                 <span class="item">
