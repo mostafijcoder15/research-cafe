@@ -46,10 +46,13 @@
                     ($event->hostMember->first_name ?? '') . ' ' .
                     ($event->hostMember->last_name ?? '')
                 );
+                $hostProfileUrl = route('admin.cafe-member-profile', $event->host_member_id);
             } elseif ($event->host_company_id) {
                 $hostName = $event->hostCompany->name ?? '';
+                $hostProfileUrl = null;
             } else {
                 $hostName = $event->event_by ?? '';
+                $hostProfileUrl = null;
             }
         @endphp
         <div class="item-col">
@@ -109,7 +112,11 @@
                                 @if(!empty($hostName))
                                     <span class="item">
                                         <i class="fi fi-rr-user"></i>
-                                        <a href="javascript:void(0);">{{ $hostName }}</a>
+                                        @if(!empty($hostProfileUrl))
+                                            <a href="{{ $hostProfileUrl }}" class="hov_clr">{{ $hostName }}</a>
+                                        @else
+                                            <span>{{ $hostName }}</span>
+                                        @endif
                                     </span>
                                 @endif
                             </div>
