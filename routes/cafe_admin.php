@@ -199,6 +199,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchManageSessionDetails'])
                 ->name('admin-cafe-manage-session-details');
 
+        Route::get('payouts',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchPayouts'])
+                ->name('admin-cafe-payouts');
+
         Route::get('sub-content/{name}', [
                 App\Http\Controllers\Admin\SubContentController::class, 'get'
         ])->name('admin.sub-content');
