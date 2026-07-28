@@ -208,7 +208,7 @@
     left: 0;
     width: 100%;
     /* height: 60%; */
-    height: 22rem;
+    height: 14rem;
     /*background-image: url('web/images/resized_image_768x512.png');*/
     background-size: cover;
     background-position: center;
@@ -218,10 +218,10 @@
     z-index: 2;
     position: inherit;
     align-content: center;
-    text-align: center;
-    padding: 5rem;
-    height: 22rem;
+    padding: 0 2rem;
+    height: 14rem;
     width: 100%;
+    margin-top: 1rem;
 }
 .featured-section .event-banner .inner .title{
     font-size: 20px !important;
@@ -247,7 +247,7 @@
     content: '';
     position: absolute;
     top: -9px;
-    left: 50%;
+    left: 40%;
     transform: translateX(-50%);
     width: 15rem;
     height: 2px;
@@ -257,12 +257,11 @@
 .featured-section .event-banner .inner .speaker-box{
     display: flex;
     gap: 16px;
-    width: fit-content;
-    margin: 0 auto;
 }
 .featured-section .event-banner .inner .speaker-box .item{
     width: 2rem;
     height: 2rem;
+    text-align: center;
 }
 .featured-section .event-banner .inner .speaker-box .item img{
     border-radius: 8px;
@@ -321,14 +320,32 @@
     padding-bottom: 10px;
     border-left: 1px solid #9a95bf;
 }
+.featured-section .feat-header .info-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c4c2d2;
+    margin-left: 4px;
+}
+.featured-section .feat-header .info-box i {
+    font-size: 15px;
+    top: 2px;
+    position: relative;
+}
+.featured-section .feat-header .info-box img {
+    width: 20px;
+    border-radius: 4px;
+}
 /* Feat body */
 .featured-section .feat-body {
 	position: relative;
-	z-index: 2;
+	/* z-index: 2; */
     /* border: 1px solid #433e6b !important;
     border-radius: 20px;
     margin: 180px 16px 16px; */
-    margin: 17.65rem 0 0;
+    margin: 9.65rem 0 0;
 }
 .featured-section .feat-body .feat-col {
 	padding: 14px 24px 0;
@@ -1392,7 +1409,7 @@
                     <div class="ps-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col-lg-8 col-md-7 py-4">
-                                <div class="sec-eyebrow">Member Dashboard</div>
+                                <div class="sec-eyebrow">Member Dashboardujhygfujyf</div>
                                 <div class="welcome-flex">
                                     <div class="left">
                                         @php
@@ -1602,36 +1619,42 @@
                                 <div class="bold-line">
                                     <a href="{{ url('/event/details/'. $latestEvent->id) }}" class="title hov_clr">{{ $latestEvent->title }}</a>
                                 </div>
-                                <p class="mb-4">{{ $latestEvent->summary }}</p>
-                                @php
-                                    $hasSpeakersContent = $latestEvent->speakers && $latestEvent->speakers->isNotEmpty();
-                                @endphp
-                                @if($hasSpeakersContent)
-                                    <div class="speaker-text">Speakers</div>
-                                    <div class="speaker-box">
-                                        @foreach($latestEvent->speakers as $speaker)
-                                        <div class="item drop-pop">
-                                            @if($speaker->photo)
-                                                <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker">
-                                            @else
-                                                <div class="name-text">
-                                                    {{
-                                                        collect(explode(' ', $speaker->name))
-                                                            ->map(fn($word) => strtoupper(substr($word, 0, 1)))
-                                                            ->take(2)
-                                                            ->implode('')
-                                                    }}
-                                                </div>
-                                            @endif
-                                            <div class="drop-popup">
-                                                <div class="bold-line-sm">{{ $speaker->name }}</div>
-                                                <div class="light-text">{{ $speaker->designation }}</div>
-                                                <div class="light-text">{{ $speaker->university }}</div>
-                                            </div>
-                                        </div>
-                                        @endforeach
+                                <div class="row">
+                                    <div class="col-md-8 pe-4">
+                                        <p class="mb-0">{{ $latestEvent->summary }}</p>
                                     </div>
-                                @endif
+                                    <div class="col-md-4 ps-5">
+                                        @php
+                                            $hasSpeakersContent = $latestEvent->speakers && $latestEvent->speakers->isNotEmpty();
+                                        @endphp
+                                        @if($hasSpeakersContent)
+                                            <div class="speaker-text">Speakers</div>
+                                            <div class="speaker-box">
+                                                @foreach($latestEvent->speakers as $speaker)
+                                                <div class="item drop-pop">
+                                                    @if($speaker->photo)
+                                                        <img src="{{ tmp_aws_media($speaker->photo) }}" class="img-fluid" alt="Speaker">
+                                                    @else
+                                                        <div class="name-text">
+                                                            {{
+                                                                collect(explode(' ', $speaker->name))
+                                                                    ->map(fn($word) => strtoupper(substr($word, 0, 1)))
+                                                                    ->take(2)
+                                                                    ->implode('')
+                                                            }}
+                                                        </div>
+                                                    @endif
+                                                    <div class="drop-popup">
+                                                        <div class="bold-line-sm">{{ $speaker->name }}</div>
+                                                        <div class="light-text">{{ $speaker->designation }}</div>
+                                                        <div class="light-text">{{ $speaker->university }}</div>
+                                                    </div>
+                                                </div>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <!-- Featured header -->
@@ -1642,19 +1665,17 @@
                                         $aud_country = optional($latestEvent->audienceCountry)->name;
                                     @endphp
                                     @if($latestEvent->audience_country == 1000)
-                                        <span class="icon-text me-3">
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                Open To All 
-                                            </span>
-                                        </span>
+                                        <div class="info-box">
+                                            <i class="fi fi-rr-square-info"></i>
+                                            Open to all members
+                                        </div>
                                     @elseif($aud_country)
-                                        <span class="icon-text me-3">
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                {{ $aud_country }}
-                                            </span>
-                                        </span>
+                                        <div class="info-box">
+                                            @if(cn($latestEvent,'audienceCountry'))
+                                                <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($latestEvent,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                {{cn($latestEvent,'audienceCountry.name')}} members only
+                                            @endif
+                                        </div>
                                     @endif
                                 </div>
                                 <div class="col-auto">
