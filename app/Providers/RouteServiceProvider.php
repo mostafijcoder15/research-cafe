@@ -68,12 +68,12 @@ class RouteServiceProvider extends ServiceProvider
     }
 
     protected function mapCafeRoutes()
-    { 
-
-        Route::middleware(['web', 'cafe.auth'])
-        ->namespace($this->namespace)
-        ->group(base_path('routes/cafe.php'));
-
+    {
+        // Only "web" here — cafe.php already wraps protected routes in cafe.auth.
+        // Public routes (register-cafe, basic-ajax OTP signup) must stay guest-accessible.
+        Route::middleware(['web'])
+            ->namespace($this->namespace)
+            ->group(base_path('routes/cafe.php'));
     }
 
 
