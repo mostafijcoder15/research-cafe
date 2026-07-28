@@ -97,6 +97,9 @@
         border-color: var(--primary);
         color: #fff;
     }
+    .data-card .table-card .d-inline-flex .btn-rc-light-sm {
+        height: fit-content;
+    }
     /* BULK ACTION BAR ══════════════════════════════════════ */
     .data-card .hidden {
         display: none !important;
@@ -227,7 +230,7 @@
             <div class="bulk-bar hidden" id="bulkBar">
                 <span class="bulk-count"><span id="selectedCount">0</span> approvals selected</span>
                 <button class="btn-rc-light-sm">
-                    <i class="fi fi-rr-wallet"></i> Credit Wallets
+                    <i class="fi fi-rr-file-invoice-dollar"></i> Credit Invoice
                 </button>
                 <button class="btn-rc-light-sm">
                     <i class="fi fi-rr-pause"></i> Hold All
@@ -244,9 +247,10 @@
                         <thead>
                             <tr>
                                 <th class="text-center"></th>
-                                <th style="width: 35%;">Host</th>
-                                <th>Session</th>
-                                <th class="text-end">Wallet Credit</th>
+                                <th style="width: 22%;">Host</th>
+                                <th style="width: 22%;">Session</th>
+                                <th class="text-center">Registered</th>
+                                <th class="text-end">Credit</th>
                                 <th class="text-center">Status</th>
                                 <th class="text-center">Actions</th>
                             </tr>
@@ -262,9 +266,11 @@
                                             <span style="color: #272727">TA</span>
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="theme-bold">Dr. Tanvir Ahmed</span>
+                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Tanvir Ahmed</a>
                                             <span class="light-text mt-0">
                                                 #HOST-0041
+                                                <span class="mx-1">&bull;</span>
+                                                2502-1008-02
                                             </span>
                                         </div>
                                     </div>
@@ -276,10 +282,13 @@
                                         <div class="light-text">Completed 10 Mar 2026</div>
                                     </div>
                                 </td>
+                                <td class="text-center">
+                                    13
+                                </td>
                                 <td class="text-end">
                                     <div class="light-text mt-0 mb-1">Gross: £252</div>
                                     <div class="amount-gen-bold mb-1">£176.40</div>
-                                    <div class="text-danger">Fee: £75.60</div>
+                                    <div>Fee: £75.60</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="gen-badge red">Overdue</div>
@@ -287,6 +296,7 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
+                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
@@ -306,9 +316,11 @@
                                             <span style="color: #272727">LM</span>
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="theme-bold">Dr. Layla Mostafa</span>
+                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Layla Mostafa</a>
                                             <span class="light-text mt-0">
                                                 #HOST-0038
+                                                <span class="mx-1">&bull;</span>
+                                                2502-1008-02
                                             </span>
                                         </div>
                                     </div>
@@ -320,10 +332,13 @@
                                         <div class="light-text">Completed 5 Mar 2026</div>
                                     </div>
                                 </td>
+                                <td class="text-center">
+                                    5
+                                </td>
                                 <td class="text-end">
                                     <div class="light-text mt-0 mb-1">Gross: £1,540</div>
                                     <div class="amount-gen-bold mb-1">£1,078.00</div>
-                                    <div class="text-danger">Fee: £462.00</div>
+                                    <div>Fee: £462.00</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="gen-badge red">Overdue</div>
@@ -331,6 +346,7 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
+                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
@@ -350,9 +366,11 @@
                                             <span style="color: #272727">NA</span>
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="theme-bold">Nour Al-Hassan</span>
+                                            <a href="javascript:void()" class="theme-bold hov_clr">Nour Al-Hassan</a>
                                             <span class="light-text mt-0">
                                                 #HOST-0055
+                                                <span class="mx-1">&bull;</span>
+                                                2502-1008-02
                                             </span>
                                         </div>
                                     </div>
@@ -364,16 +382,20 @@
                                         <div class="light-text">Completed 20 Mar 2026</div>
                                     </div>
                                 </td>
+                                <td class="text-center">
+                                    9
+                                </td>
                                 <td class="text-end">
                                     <div class="light-text mt-0 mb-1">Gross: £330</div>
                                     <div class="amount-gen-bold mb-1">£231.00</div>
-                                    <div class="text-danger">Fee: £99.00</div>
+                                    <div>Fee: £99.00</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="gen-badge orange">Due Today</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
+                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
@@ -393,9 +415,11 @@
                                             <span style="color: #272727">JO</span>
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="theme-bold">Prof. James Osei</span>
+                                            <a href="javascript:void()" class="theme-bold hov_clr">Prof. James Osei</a>
                                             <span class="light-text mt-0">
                                                 #HOST-0029
+                                                <span class="mx-1">&bull;</span>
+                                                2502-1008-02
                                             </span>
                                         </div>
                                     </div>
@@ -407,16 +431,20 @@
                                         <div class="light-text">Completed 18 Mar 2026</div>
                                     </div>
                                 </td>
+                                <td class="text-center">
+                                    20
+                                </td>
                                 <td class="text-end">
                                     <div class="light-text mt-0 mb-1">Gross: £1,260</div>
                                     <div class="amount-gen-bold mb-1">£882.00</div>
-                                    <div class="text-danger">Fee: £378.00</div>
+                                    <div>Fee: £378.00</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="gen-badge orange">Due Today</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
+                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
@@ -436,9 +464,11 @@
                                             <span style="color: #272727">TA</span>
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="theme-bold">Dr. Tanvir Ahmed</span>
+                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Tanvir Ahmed</a>
                                             <span class="light-text mt-0">
                                                 #HOST-0041
+                                                <span class="mx-1">&bull;</span>
+                                                2502-1008-02
                                             </span>
                                         </div>
                                     </div>
@@ -450,16 +480,20 @@
                                         <div class="light-text">Completed 22 Mar 2026</div>
                                     </div>
                                 </td>
+                                <td class="text-center">
+                                    12
+                                </td>
                                 <td class="text-end">
                                     <div class="light-text mt-0 mb-1">Gross: £300</div>
                                     <div class="amount-gen-bold mb-1">£210.00</div>
-                                    <div class="text-danger">Fee: £90.00</div>
+                                    <div>Fee: £90.00</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="gen-badge dark-blue">Processing</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
+                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
@@ -479,9 +513,11 @@
                                             <span style="color: #272727">SR</span>
                                         </div>
                                         <div class="d-flex flex-column gap-1">
-                                            <span class="theme-bold">Sofia Reyes</span>
+                                            <a href="javascript:void()" class="theme-bold hov_clr">Sofia Reyes</a>
                                             <span class="light-text mt-0">
                                                 #HOST-0071
+                                                <span class="mx-1">&bull;</span>
+                                                2502-1008-02
                                             </span>
                                         </div>
                                     </div>
@@ -493,16 +529,20 @@
                                         <div class="light-text">Completed 8 May 2026</div>
                                     </div>
                                 </td>
+                                <td class="text-center">
+                                    3
+                                </td>
                                 <td class="text-end">
                                     <div class="light-text mt-0 mb-1">Gross: £560</div>
                                     <div class="amount-gen-bold mb-1">£392.00</div>
-                                    <div class="text-danger">Fee: £168.00</div>
+                                    <div>Fee: £168.00</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="gen-badge green">Scheduled</div>
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
+                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
