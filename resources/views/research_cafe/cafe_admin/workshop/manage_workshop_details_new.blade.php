@@ -276,9 +276,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 24px;
-	margin-top: 22px;
-	padding-top: 18px;
-	border-top: 1px solid var(--border);
+	margin-top: 16px;
 	align-items: center;
 }
 .meta-item {
@@ -1107,6 +1105,65 @@
         opacity: .5;
     }
 
+    .hero.with-banner{
+        background-image: url('/cafe/web/images/resized_image_768x512.png');
+        background-size: cover;
+        background-position: center;
+    }
+    .hero.with-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+    .hero.with-banner .hero-bg{
+        visibility: hidden;
+    }
+    .hero.with-banner .hero-content h1 {
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-sub {
+        color: #d2cef7;
+    }
+    .hero .hero-content .hero-eyebrow.for-banner {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.default {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner {
+        display: block;
+        color: var(--success);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.red {
+        background: #d4472a;
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.green {
+        background: #1e7a6a;
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-id {
+        width: fit-content;
+    }
+    .hero.with-banner .hero-content .countdown-badge, .hero.with-banner .hero-content .stats-glass {
+        background: #e5e4f2;
+    }
+    .hero .hero-content .hero-id.for-banner {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-id.default {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-id.for-banner {
+        display: block;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1115,13 +1172,13 @@
         <div class="row">
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
-                    <ul class="breadcrumb bg-white rounded p-2 mb-4">
+                    <ul class="breadcrumb rounded p-2 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('/admin/manage-workshop') }}">Manage Workshop</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Details</li>
                     </ul>
                 </nav>
                 <!-- ── HERO ── -->
-                <div class="hero mb-4">
+                <div class="hero mb-4 with-banner">
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
@@ -1130,60 +1187,66 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
-                                <div class="hero-eyebrow">
-                                    @php
-                                        $registrationClosed = !empty($workshopDetails->registration_deadline)
-                                            && now()->diffInDays(\Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC'), false) < 0;
-                                    @endphp
-                                    <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Workshop' : 'Upcoming Workshop' }}</span> 
-                                    @php 
-                                       
-                                        $tz = 'UTC';
-                                        $now = \Carbon\Carbon::now($tz); 
+                                @php
+                                    $registrationClosed = !empty($workshopDetails->registration_deadline)
+                                        && now()->diffInDays(\Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC'), false) < 0;
 
-                                        $startDateTime =  \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s');
-                                            
+                                    $tz = 'UTC';
+                                    $now = \Carbon\Carbon::now($tz); 
+
+                                    $startDateTime =  \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')
+                                            ->setTimezone($tz)
+                                            ->format('Y-m-d H:i:s');
                                         
-                                        $endDateTime = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s'); 
+                                    
+                                    $endDateTime = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')
+                                            ->setTimezone($tz)
+                                            ->format('Y-m-d H:i:s'); 
 
-                                        $startDate = \Carbon\Carbon::parse($workshopDetails->start_date, $tz);
+                                    $startDate = \Carbon\Carbon::parse($workshopDetails->start_date, $tz);
 
-                                        $endDate = \Carbon\Carbon::parse($workshopDetails->end_date, $tz); 
+                                    $endDate = \Carbon\Carbon::parse($workshopDetails->end_date, $tz); 
 
-                                        $isEnded = $now->greaterThan($startDate); 
-                                
+                                    $isEnded = $now->greaterThan($startDate); 
+                            
 
-                                        $isPublished = $workshopDetails->action_type == 'publish';  
+                                    $isPublished = $workshopDetails->action_type == 'publish';  
 
-                                        $reg_deadline = null; 
+                                    $reg_deadline = null; 
 
-                                        if (!empty($workshopDetails->registration_deadline)) {
-                                            $reg_deadline = \Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC');
-                                        }
+                                    if (!empty($workshopDetails->registration_deadline)) {
+                                        $reg_deadline = \Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC');
+                                    }
 
-                                        $isRegEnded = $reg_deadline
-                                            ? now()->diffInDays($reg_deadline, false) < 0
-                                            : false;
+                                    $isRegEnded = $reg_deadline
+                                        ? now()->diffInDays($reg_deadline, false) < 0
+                                        : false;
 
-                                        $eventEndDateTime = null;
+                                    $eventEndDateTime = null;
 
-                                        if (!empty($workshopDetails->end_date)) {
-                                            $eventEndDateTime = \Carbon\Carbon::parse($workshopDetails->end_date);
-                                        } 
-                                         
-                                        $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
-
+                                    if (!empty($workshopDetails->end_date)) {
+                                        $eventEndDateTime = \Carbon\Carbon::parse($workshopDetails->end_date);
+                                    } 
                                         
-                                        $isOnline = $workshopDetails->session_format == 'online';
-                                        $isInPerson = $workshopDetails->session_format == 'in_person';
-                                    @endphp
+                                    $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
 
+                                    
+                                    $isOnline = $workshopDetails->session_format == 'online';
+                                    $isInPerson = $workshopDetails->session_format == 'in_person';
+
+                                @endphp
+                                <div class="hero-eyebrow default">
+                                    <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Workshop' : 'Upcoming Workshop' }}</span>
                                     @if($isPublished && !$isRegEnded)
-                                        <div class="hero-ey-div"></div>
+                                        <span class="gen-badge green">
+                                            <div class="hero-pill-dot"></div>
+                                            Registration Open
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="hero-eyebrow for-banner">
+                                    <span class="gen-badge me-1">{{ $registrationClosed ? 'Expired Workshop' : 'Upcoming Workshop' }}</span>
+                                    @if($isPublished && !$isRegEnded)
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
                                             Registration Open
@@ -1192,7 +1255,24 @@
                                 </div>
                                 <h1>{{ $workshopDetails->title }}</h1>
                                 <p class="hero-sub">{{ $workshopDetails->summary }}</p>
-                                <div class="hero-id"> 
+                                <div class="hero-id default"> 
+                                    @if($workshopDetails->generate_code)
+                                      <span class="hero-id__evtnum"># {{ $workshopDetails->generate_code }}</span>
+                                    @endif
+                                    <span class="hero-id__sep">·</span>
+                                    <span>Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}</span>
+                                    <span class="hero-id__sep">·</span>
+                                    <span class="hero-id__status">
+                                        @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
+                                            In Review
+                                        @elseif($isPublished && !$isEventEnded)
+                                            Published
+                                        @elseif(!$isPublished && !$isEventEnded) 
+                                            Draft
+                                        @endif
+                                    </span>
+                                </div>
+                                <div class="hero-id for-banner gen-badge"> 
                                     @if($workshopDetails->generate_code)
                                       <span class="hero-id__evtnum"># {{ $workshopDetails->generate_code }}</span>
                                     @endif

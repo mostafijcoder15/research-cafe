@@ -171,6 +171,31 @@
 	margin-bottom: 0;
 }
 
+.about-bottom {
+    margin-top: 16px;
+    /* margin-bottom: 8px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border); */
+}
+.about-bottom .info-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: auto;
+    width: fit-content;
+}
+.about-bottom .info-box i {
+    font-size: 14px;
+    top: 2px;
+    position: relative;
+    color: var(--primary);
+}
+.about-bottom .info-box img {
+    width: 20px;
+    border-radius: 4px;
+}
 .audience-flex-box {
     display: flex;
     /* align-items: center; */
@@ -207,9 +232,9 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 24px;
-	margin-top: 22px;
+	/* margin-top: 22px;
 	padding-top: 18px;
-	border-top: 1px solid var(--border);
+	border-top: 1px solid var(--border); */
 	align-items: center;
     width: 100%;
 }
@@ -425,19 +450,18 @@
 	background: rgba(255, 255, 255, 0.15);
 	color: #fff;
 	font-size: 11px;
-	font-weight: 700;
+	font-weight: 500;
 	letter-spacing: 0.4px;
 	padding: 5px 14px;
-	border-radius: 20px;
+	border-radius: 4px;
 	border: 1px solid rgba(255, 255, 255, 0.22);
 	margin-bottom: 12px;
 }
 .reg-card .reg-heading {
-	font-size: 20px;
-	font-weight: 800;
+	font-size: 18px;
+	font-weight: 600;
 	color: #fff;
 	letter-spacing: -0.3px;
-	margin-bottom: 4px;
 	line-height: 1.2;
 }
 .reg-card .reg-sub {
@@ -852,6 +876,52 @@
 .social a:hover{
     opacity: .5;
 }
+
+.hero.with-banner{
+    background-image: url('/cafe/web/images/resized_image_768x512.png');
+    background-size: cover;
+    background-position: center;
+}
+.hero.with-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+.hero.with-banner .hero-bg{
+    visibility: hidden;
+}
+.hero.with-banner .hero-content h1 {
+    color: #fff;
+}
+.hero.with-banner .hero-content .hero-sub {
+    color: #d2cef7;
+}
+.hero.hero .sec-eyebrow .gen-badge .days{
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: none;
+}
+.hero .hero-content .sec-eyebrow.for-banner {
+    display: none;
+}
+.hero.with-banner .hero-content .sec-eyebrow.default {
+    display: none;
+}
+.hero.with-banner .hero-content .sec-eyebrow.for-banner {
+    display: block;
+}
+.hero.with-banner .hero-content .sec-eyebrow.for-banner::before {
+    display: none;
+}
+.hero.with-banner .hero-content .sec-eyebrow.for-banner .gen-badge.red {
+    background: #d4472a;
+    color: #fff;
+}
+.hero.with-banner .hero-content .sec-eyebrow.for-banner .gen-badge.green {
+    background: #1e7a6a;
+    color: #fff;
+}
 </style>
 @endpush
 @section('content')
@@ -885,7 +955,7 @@ course-page
             </div>
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
-                <div class="hero">
+                <div class="hero with-banner">
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
@@ -896,19 +966,19 @@ course-page
                     <div class="px-4 hero-content">
                         @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
                             <span class="gen-badge audience-badge ms-2">
-                                @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
+                                {{-- @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
                                     <i class="fi fi-rr-globe"></i>
                                     <span>Open To All</span>
                                 @else
                                     <i class="fi fi-rr-marker"></i>
                                     <span>{{ optional($eventDetails->audienceCountry)->name }}</span>
-                                @endif
-                                
+                                @endif --}}
+                                Free
                                 <span>{{ $contentType }}</span>
                             </span>
                         @endif
-                        <div class="sec-eyebrow">
-                            {{$contentType}} Details 
+                        <div class="sec-eyebrow default">
+                            {{$contentType}} Details
                             @php 
                                 $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
                                 $daysLeft = now()->diffInDays($deadlineDate, false);
@@ -917,25 +987,43 @@ course-page
                                 <span class="gen-badge green">
                                     <span class="pulse-dot"></span>
                                     Registration Open
+                                    <span class="mx-1">&bull;</span>
+                                    @if($daysLeft > 0)
+                                        <span class="days">{{ $daysLeft }} days left</span>
+                                    @else
+                                        <span class="days">Last day</span>
+                                    @endif
                                 </span>
                             @else
                                 <span class="gen-badge red">
                                     Registration Closed
                                 </span>
                             @endif
-                        </div> 
-                        
-                        @if($daysLeft >= 0)
-                            <div class="sec-eyebrow" style="--accent: transparent; --success: transparent;"> 
-                                <span class="gen-badge green"> 
+                        </div>
+                        <div class="sec-eyebrow for-banner">
+                            <span class="gen-badge me-1">{{$contentType}} Details</span> 
+                            @php 
+                                $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
+                                $daysLeft = now()->diffInDays($deadlineDate, false);
+                            @endphp
+                            @if($daysLeft >= 0)
+                                <span class="gen-badge green">
+                                    <span class="pulse-dot"></span>
+                                    Registration Open
+                                    <span class="mx-1">&bull;</span>
                                     @if($daysLeft > 0)
-                                        ({{ $daysLeft }} days left)
+                                        <span class="days">{{ $daysLeft }} days left</span>
                                     @else
-                                        (Last day)
+                                        <span class="days">Last day</span>
                                     @endif
                                 </span>
-                            </div>
-                        @endif
+                            @else
+                                <span class="gen-badge red">
+                                    Registration Closed
+                                </span>
+                            @endif
+                        </div>
+
                         <h1>
                             {{ $eventDetails->title }}
                             {{-- : <em>Strategies for 2025</em> --}}
@@ -1132,29 +1220,52 @@ course-page
                                     </div>
                                 @endif
                             </div>
-                            @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
-                            <div class="audience-flex-box mt-3">
-                                <div class="meta-row">
-                                    <div class="meta-item">
-                                        <i class="fi fi-rr-users"></i>
-                                        Suitable for:
-                                        @php
-                                            $audienceList = [
-                                                1 => 'Student',
-                                                2 => 'PhD Applicant',
-                                                3 => 'PhD Candidate',
-                                                4 => 'Post Doctoral Researcher',
-                                                5 => 'Academic Faculty',
-                                                6 => 'Research Professional',
-                                            ];
-                                        @endphp
-                                        @foreach ($eventDetails->audiences as $audience)
-                                            <strong>{{ $audienceList[$audience->audience] ?? '' }}@if(!$loop->last), @endif</strong>
-                                        @endforeach
+                            <div class="about-bottom">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
+                                        <div class="audience-flex-box">
+                                            <div class="meta-row">
+                                                <div class="meta-item">
+                                                    <i class="fi fi-rr-users"></i>
+                                                    Suitable for:
+                                                    @php
+                                                        $audienceList = [
+                                                            1 => 'Student',
+                                                            2 => 'PhD Applicant',
+                                                            3 => 'PhD Candidate',
+                                                            4 => 'Post Doctoral Researcher',
+                                                            5 => 'Academic Faculty',
+                                                            6 => 'Research Professional',
+                                                        ];
+                                                    @endphp
+                                                    @foreach ($eventDetails->audiences as $audience)
+                                                        <strong>{{ $audienceList[$audience->audience] ?? '' }}@if(!$loop->last), @endif</strong>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @endif
+                                    </div>
+                                    <div class="col-md-4">
+                                        @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
+                                            @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
+                                                <div class="info-box">
+                                                    <i class="fi fi-rr-square-info"></i>
+                                                    Open to all members
+                                                </div>
+                                            @else
+                                            <div class="info-box">
+                                                @if(cn($eventDetails,'audienceCountry'))
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($eventDetails,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                    {{cn($eventDetails,'audienceCountry.name')}} members only
+                                                @endif
+                                            </div>
+                                            @endif
+                                        @endif
                                     </div>
                                 </div>
                             </div>
-                            @endif
                         </div>
                         <!-- What You'll Learn -->
                         @if(

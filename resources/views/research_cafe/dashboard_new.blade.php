@@ -1131,19 +1131,20 @@
     background-position: center;
     z-index: 1;
 }
+.featured-work-course .featured-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .75) 30%, rgba(0, 0, 0, .45) 65%, rgba(0, 0, 0, .15) 100%);
+}
 .featured-work-course .featured-banner .inner{
     z-index: 2;
     position: inherit;
     align-content: center;
-    padding: 4rem 3rem;
+    padding: 0 2rem;
     height: 12rem;
     width: 100%;
-}
-.featured-work-course .featured-banner .inner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    margin-top: 1rem;
 }
 .featured-work-course .featured-banner .inner * {
     z-index: 2;
@@ -1194,6 +1195,24 @@
     padding-left: 1rem;
     padding-top: 10px;
     padding-bottom: 10px;
+}
+.featured-work-course .featured-header .info-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c4c2d2;
+    margin-left: 4px;
+}
+.featured-work-course .featured-header .info-box i {
+    font-size: 15px;
+    top: 2px;
+    position: relative;
+}
+.featured-work-course .featured-header .info-box img {
+    width: 20px;
+    border-radius: 4px;
 }
 .featured-work-course .featured-body {
     position: relative;
@@ -1612,7 +1631,7 @@
                             $featuredBannerUrl = !empty($latestEvent->banner)
                                 ? tmp_aws_media($latestEvent->banner)
                                 : '';
-                            $featuredBannerUrl = $featuredBannerUrl ?: asset('web/images/resized_image_768x512.png');
+                            $featuredBannerUrl = $featuredBannerUrl ?: asset('web/images/event_bg.jfif');
                         @endphp
                         <div class="event-banner" style="background-image: url('{{ $featuredBannerUrl }}')">
                             <div class="inner">
@@ -2321,14 +2340,14 @@
                                 $workshopBannerUrl = !empty($latestWorkshop->banner)
                                     ? tmp_aws_media($latestWorkshop->banner)
                                     : '';
-                                $workshopBannerUrl = $workshopBannerUrl ?: asset('web/images/resized_image_768x512.png');
+                                $workshopBannerUrl = $workshopBannerUrl ?: asset('web/images/workshop_bg.jfif');
                             @endphp
                             <div class="featured-banner" style="background-image: url('{{ $workshopBannerUrl }}')">
                                 <div class="inner">
                                     <div class="bold-line">
                                         <a href="{{ url('/event/details/'.$latestWorkshop->id) }}" class="title hov_clr">{{ $latestWorkshop->title }}</a>
                                     </div>
-                                    <p class="mb-4">{{ $latestWorkshop->summary }}</p>
+                                    <p class="mb-0">{{ $latestWorkshop->summary }}</p>
                                 </div>
                             </div>
                             @php
@@ -2368,19 +2387,19 @@
                             <div class="featured-header">
                                 <div class="row align-items-center g-2">
                                     <div class="col">
-                                        <span class="icon-text me-3">
-                                            @if($latestWorkshop->audience_country == 1000)
-                                                <div class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    Open To All
-                                                </div>
-                                            @elseif($aud_country)
-                                                <div class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    {{ $aud_country }}
-                                                </div>
-                                            @endif
-                                        </span>
+                                        @if($latestWorkshop->audience_country == 1000)
+                                            <div class="info-box">
+                                                <i class="fi fi-rr-square-info"></i>
+                                                Open to all members
+                                            </div>
+                                        @elseif($aud_country)
+                                            <div class="info-box">
+                                                @if(cn($latestWorkshop,'audienceCountry'))
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($latestWorkshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                    {{cn($latestWorkshop,'audienceCountry.name')}} members only
+                                                @endif
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="col-auto">
                                         {{-- <span class="gen-badge feat-badge">Featured Workshop</span> --}}
@@ -2829,14 +2848,14 @@
                                 $courseBannerUrl = !empty($latestCourse->banner)
                                     ? tmp_aws_media($latestCourse->banner)
                                     : '';
-                                $courseBannerUrl = $courseBannerUrl ?: asset('web/images/resized_image_768x512.png');
+                                $courseBannerUrl = $courseBannerUrl ?: asset('web/images/course_bg.jfif');
                             @endphp
                             <div class="featured-banner" style="background-image: url('{{ $courseBannerUrl }}')">
                                 <div class="inner">
                                     <div class="bold-line">
                                         <a href="{{ url('/event/details/'. $latestCourse->id) }}" class="title hov_clr">{{ $latestCourse->title }}</a>
                                     </div>
-                                    <p class="mb-4">{{ $latestCourse->summary }}</p>
+                                    <p class="mb-0">{{ $latestCourse->summary }}</p>
                                 </div>
                             </div>
                             @php
@@ -2877,19 +2896,19 @@
                             <div class="featured-header">
                                 <div class="row align-items-center g-2">
                                     <div class="col">
-                                        <span class="icon-text me-3">
-                                            @if($latestCourse->audience_country == 1000)
-                                                <div class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    Open To All
-                                                </div>
-                                            @elseif($aud_country_course)
-                                                <div class="item">
-                                                    <i class="fi fi-rr-marker"></i>
-                                                    {{ $aud_country_course }}
-                                                </div>
-                                            @endif
-                                        </span>
+                                        @if($latestCourse->audience_country == 1000)
+                                            <div class="info-box">
+                                                <i class="fi fi-rr-square-info"></i>
+                                                Open to all members
+                                            </div>
+                                        @elseif($aud_country_course)
+                                            <div class="info-box">
+                                                @if(cn($latestCourse,'audienceCountry'))
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($latestCourse,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                    {{cn($latestCourse,'audienceCountry.name')}} members only
+                                                @endif
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="col-auto">
                                         {{-- <span class="gen-badge feat-badge">Featured Course</span> --}}

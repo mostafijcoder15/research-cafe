@@ -276,9 +276,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 24px;
-	margin-top: 22px;
-	padding-top: 18px;
-	border-top: 1px solid var(--border);
+	margin-top: 16px;
 	align-items: center;
 }
 .meta-item {
@@ -1104,6 +1102,65 @@
         opacity: .5;
     }
 
+    .hero.with-banner{
+        background-image: url('/cafe/web/images/resized_image_768x512.png');
+        background-size: cover;
+        background-position: center;
+    }
+    .hero.with-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+    .hero.with-banner .hero-bg{
+        visibility: hidden;
+    }
+    .hero.with-banner .hero-content h1 {
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-sub {
+        color: #d2cef7;
+    }
+    .hero .hero-content .hero-eyebrow.for-banner {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.default {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner {
+        display: block;
+        color: var(--accent-c);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.red {
+        background: #d4472a;
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.green {
+        background: #1e7a6a;
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-id {
+        width: fit-content;
+    }
+    .hero.with-banner .hero-content .countdown-badge, .hero.with-banner .hero-content .stats-glass {
+        background: #e5e4f2;
+    }
+    .hero .hero-content .hero-id.for-banner {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-id.default {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-id.for-banner {
+        display: block;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1112,13 +1169,13 @@
         <div class="row">
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
-                    <ul class="breadcrumb bg-white rounded p-2 mb-4">
+                    <ul class="breadcrumb rounded p-2 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('/admin/manage-course') }}">Manage Course</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Details</li>
                     </ul>
                 </nav>
                 <!-- ── HERO ── -->
-                <div class="hero mb-4">
+                <div class="hero mb-4 with-banner">
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
@@ -1127,44 +1184,50 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
-                                <div class="hero-eyebrow">
-                                    @php
-                                        $now = \Carbon\Carbon::now();
+                                @php
+                                    $now = \Carbon\Carbon::now();
 
-                                        $isPublished = $courseDetails->action_type == 'publish';  
+                                    $isPublished = $courseDetails->action_type == 'publish';  
 
-                                        $reg_deadline = null; 
+                                    $reg_deadline = null; 
 
-                                        if (!empty($courseDetails->registration_deadline)) {
-                                            $reg_deadline = \Carbon\Carbon::parse(
-                                                $courseDetails->registration_deadline,
-                                                'UTC'
-                                            );
-                                        }
+                                    if (!empty($courseDetails->registration_deadline)) {
+                                        $reg_deadline = \Carbon\Carbon::parse(
+                                            $courseDetails->registration_deadline,
+                                            'UTC'
+                                        );
+                                    }
 
-                                        $isRegEnded = $reg_deadline
-                                            ? now()->diffInDays($reg_deadline, false) < 0
-                                            : false;
+                                    $isRegEnded = $reg_deadline
+                                        ? now()->diffInDays($reg_deadline, false) < 0
+                                        : false;
 
-                                        $eventEndDateTime = null;
+                                    $eventEndDateTime = null;
 
-                                        if (!empty($courseDetails->end_date)) {
-                                            $eventEndDateTime = \Carbon\Carbon::parse(
-                                                $courseDetails->end_date
-                                            );
-                                        } 
-                                         
-                                        $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
-
+                                    if (!empty($courseDetails->end_date)) {
+                                        $eventEndDateTime = \Carbon\Carbon::parse(
+                                            $courseDetails->end_date
+                                        );
+                                    } 
                                         
-                                        $isOnline = $courseDetails->session_format == 'online';
-                                        $isInPerson = $courseDetails->session_format == 'in_person';
-                                    @endphp
+                                    $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
 
+                                    
+                                    $isOnline = $courseDetails->session_format == 'online';
+                                    $isInPerson = $courseDetails->session_format == 'in_person';
+                                @endphp
+                                <div class="hero-eyebrow default">
                                     <span class="hero-ey-lbl">{{ $isRegEnded ? 'Expired Course' : 'Upcoming Course' }}</span>
-
                                     @if($isPublished && !$isRegEnded)
-                                        <div class="hero-ey-div"></div>
+                                        <span class="gen-badge green">
+                                            <div class="hero-pill-dot"></div>
+                                            Registration Open
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="hero-eyebrow for-banner">
+                                    <span class="gen-badge me-1">{{ $isRegEnded ? 'Expired Course' : 'Upcoming Course' }}</span>
+                                    @if($isPublished && !$isRegEnded)
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
                                             Registration Open
@@ -1173,7 +1236,24 @@
                                 </div>
                                 <h1>{{ $courseDetails->title }}</h1>
                                 <p class="hero-sub">{{ $courseDetails->summary }}</p>
-                                <div class="hero-id"> 
+                                <div class="hero-id default"> 
+                                    @if($courseDetails->generate_code)
+                                      <span class="hero-id__evtnum"># {{ $courseDetails->generate_code }}</span>
+                                    @endif
+                                    <span class="hero-id__sep">·</span>
+                                    <span>Created {{ date('d M Y', strtotime($courseDetails->created_at)) }}</span>
+                                    <span class="hero-id__sep">·</span>
+                                    <span class="hero-id__status">
+                                        @if($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
+                                            In Review
+                                        @elseif($isPublished && !$isEventEnded)
+                                            Published
+                                        @elseif(!$isPublished && !$isEventEnded) 
+                                            Draft
+                                        @endif
+                                    </span>
+                                </div>
+                                <div class="hero-id for-banner gen-badge"> 
                                     @if($courseDetails->generate_code)
                                       <span class="hero-id__evtnum"># {{ $courseDetails->generate_code }}</span>
                                     @endif

@@ -3,6 +3,10 @@
 @push('css')
 <style>
 /* ── HERO ── */
+.hero{
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
 .hero .hero-content .hero-eyebrow {
 	display: flex;
 	align-items: center;
@@ -276,9 +280,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 24px;
-	margin-top: 22px;
-	padding-top: 18px;
-	border-top: 1px solid var(--border);
+	margin-top: 16px;
 	align-items: center;
 }
 .meta-item {
@@ -329,10 +331,6 @@
 
 /* ── SPEAKERS ── */
 .speaker-card {
-	background: var(--surface-alt);
-	border: 1px solid var(--border);
-	border-radius: 14px;
-	padding: 16px 14px;
 	display: flex;
 	gap: 12px;
 	align-items: flex-start;
@@ -345,31 +343,30 @@
 }
 .speaker-card .sp-av {
 	width: 42px;
-	height: 42px;
-	border-radius: 12px;
-	flex-shrink: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 13px;
-	font-weight: 800;
-	color: #fff;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+    background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+    color: #fff;
+    margin-top: 4px;
 }
 .speaker-card .sp-av img {
 	border-radius: 6px;
 }
 .speaker-card .sp-name {
 	font-size: 14px;
-	font-weight: 600;
-	color: var(--text);
-	line-height: 1.3;
+    font-weight: 600;
+    color: var(--text);
 }
 .speaker-card .sp-role {
-	font-size: 11px;
-	font-weight: 600;
-	color: var(--text-muted);
-	margin-top: 3px;
-	line-height: 1.4;
+	font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1;
 }
 .speaker-card .sp-org {
 	font-size: 11px;
@@ -1008,6 +1005,130 @@
         background: var(--primary) !important;
     }
 
+    .hero.with-banner{
+        background-image: url('/cafe/web/images/resized_image_768x512.png');
+        background-size: cover;
+        background-position: center;
+    }
+    .hero.with-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+    .hero.with-banner .hero-bg{
+        visibility: hidden;
+    }
+    .hero.with-banner .hero-content h1 {
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-sub {
+        color: #d2cef7;
+    }
+    .hero .hero-content .hero-eyebrow.for-banner {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.default {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner {
+        display: block;
+        color: var(--primary);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.red {
+        background: #d4472a;
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.green {
+        background: #1e7a6a;
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-id {
+        width: fit-content;
+    }
+    .hero.with-banner .hero-content .countdown-badge, .hero.with-banner .hero-content .stats-glass {
+        background: #e5e4f2;
+    }
+    .hero .hero-content .hero-id.for-banner {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-id.default {
+        display: none;
+    }
+    .hero.with-banner .hero-content .hero-id.for-banner {
+        display: block;
+    }
+
+    .status-bar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        border-bottom-left-radius: var(--radius);
+        border-bottom-right-radius: var(--radius);
+        padding: 6px 0;
+    }
+    .status-bar .container-fluid {
+        height: 46px;
+        padding: 0 36px;
+    }
+    .status-bar .s-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse 2s infinite;
+        margin-right: 5px;
+    }
+    .status-bar .s-info {
+        font-size: 12px;
+        color: var(--text-mid);
+        font-weight: 600;
+    }
+    .status-bar .s-action {
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 600;
+        background: transparent;
+        color: var(--text-muted);
+        border: 1.5px solid var(--border);
+        border-radius: 6px;
+        padding: 5px 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s;
+    }
+    .status-bar .s-action:hover {
+        background: var(--surface-alt);
+        color: var(--text);
+        border-color: var(--primary);
+    }
+    .status-bar .s-action i {
+        font-size: 10px;
+        top: 2px;
+        position: relative;
+    }
+    .status-bar .event-by {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        transition: background 0.15s;
+    }
+    .status-bar .event-by .flex-info {
+        flex: 1;
+        min-width: 0;
+    }
+    .status-bar .event-by .flex-info .flex-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1016,13 +1137,13 @@
         <div class="row">
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
-                    <ul class="breadcrumb bg-white rounded p-2 mb-4">
+                    <ul class="breadcrumb rounded p-2 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('/admin/manage-event') }}">Manage Event</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Details</li>
                     </ul>
                 </nav>
                 <!-- ── HERO ── -->
-                <div class="hero mb-4">
+                <div class="hero with-banner">
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
@@ -1031,64 +1152,72 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
-                                <div class="hero-eyebrow">
-                                    @php
-                                        $registrationClosed = !empty($eventDetails->registration_deadline)
-                                            && now()->diffInDays(\Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC'), false) < 0;
-                                    @endphp
+                                @php
+                                    $registrationClosed = !empty($eventDetails->registration_deadline)
+                                        && now()->diffInDays(\Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC'), false) < 0;
+
+                                    $tz = 'UTC';
+                                    $now = \Carbon\Carbon::now($tz);
+
+                                    $startDateTime =  \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')
+                                            ->setTimezone($tz)
+                                            ->format('Y-m-d H:i:s');
+
+
+                                    $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')
+                                            ->setTimezone($tz)
+                                            ->format('Y-m-d H:i:s');
+
+                                    $startDate = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
+
+                                    $endDate = \Carbon\Carbon::parse($eventDetails->end_date, $tz);
+
+                                    $isEnded = $now->greaterThan($startDate);
+
+                                    $isPublished = $eventDetails->action_type == 'publish';
+
+                                    $reg_deadline = null;
+
+                                    if (!empty($eventDetails->registration_deadline)) {
+                                        $reg_deadline = \Carbon\Carbon::parse(
+                                            $eventDetails->registration_deadline,
+                                            'UTC'
+                                        );
+                                    }
+
+                                    $isRegEnded = $reg_deadline
+                                        ? now()->diffInDays($reg_deadline, false) < 0
+                                        : false;
+
+                                    $eventEndDateTime = null;
+
+                                    if (!empty($eventDetails->end_date)) {
+                                        $eventEndDateTime = \Carbon\Carbon::parse(
+                                            $eventDetails->end_date
+                                        );
+                                    }
+
+                                    $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
+
+
+                                    $isOnline = $eventDetails->session_format == 'online';
+                                    $isInPerson = $eventDetails->session_format == 'in_person';
+
+                                @endphp
+                                <div class="hero-eyebrow default">
                                     <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Event' : 'Upcoming Event' }}</span>
-                                    @php
-                                        $tz = 'UTC';
-                                        $now = \Carbon\Carbon::now($tz);
-
-                                        $startDateTime =  \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s');
-
-
-                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')
-                                                ->setTimezone($tz)
-                                                ->format('Y-m-d H:i:s');
-
-                                        $startDate = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
-
-                                        $endDate = \Carbon\Carbon::parse($eventDetails->end_date, $tz);
-
-                                        $isEnded = $now->greaterThan($startDate);
-
-                                        $isPublished = $eventDetails->action_type == 'publish';
-
-                                        $reg_deadline = null;
-
-                                        if (!empty($eventDetails->registration_deadline)) {
-                                            $reg_deadline = \Carbon\Carbon::parse(
-                                                $eventDetails->registration_deadline,
-                                                'UTC'
-                                            );
-                                        }
-
-                                        $isRegEnded = $reg_deadline
-                                            ? now()->diffInDays($reg_deadline, false) < 0
-                                            : false;
-
-                                        $eventEndDateTime = null;
-
-                                        if (!empty($eventDetails->end_date)) {
-                                            $eventEndDateTime = \Carbon\Carbon::parse(
-                                                $eventDetails->end_date
-                                            );
-                                        }
-
-                                        $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
-
-
-                                        $isOnline = $eventDetails->session_format == 'online';
-                                        $isInPerson = $eventDetails->session_format == 'in_person';
-
-                                    @endphp
-
                                     @if($isPublished && !$isRegEnded)
-                                        <div class="hero-ey-div"></div>
+                                        {{-- <div class="hero-ey-div"></div> --}}
+                                        <span class="gen-badge green">
+                                            <div class="hero-pill-dot"></div>
+                                            Registration Open
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="hero-eyebrow for-banner">
+                                    <span class="gen-badge me-1">{{ $registrationClosed ? 'Expired Event' : 'Upcoming Event' }}</span>
+                                    @if($isPublished && !$isRegEnded)
+                                        {{-- <div class="hero-ey-div"></div> --}}
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
                                             Registration Open
@@ -1097,7 +1226,22 @@
                                 </div>
                                 <h1>{{ $eventDetails->title }}</h1>
                                 <p class="hero-sub">{{ $eventDetails->summary }}</p>
-                                <div class="hero-id">
+                                <div class="hero-id default">
+                                    @if($eventDetails->generate_code)
+                                      <span class="hero-id__evtnum"># {{ $eventDetails->generate_code }}</span>
+                                    @endif
+                                    <span class="hero-id__sep">·</span>
+                                    <span>Created {{ date('d M Y', strtotime($eventDetails->created_at)) }}</span>
+                                    <span class="hero-id__sep">·</span>
+                                    <span class="hero-id__status">
+                                        @if($isPublished && !$isEventEnded)
+                                            Published
+                                        @elseif(!$isPublished && !$isEventEnded)
+                                            Draft
+                                        @endif
+                                    </span>
+                                </div>
+                                <div class="hero-id for-banner gen-badge">
                                     @if($eventDetails->generate_code)
                                       <span class="hero-id__evtnum"># {{ $eventDetails->generate_code }}</span>
                                     @endif
@@ -1218,13 +1362,68 @@
                     </div>
                     <div class="hero-rule"></div>
                 </div>
+                @php
+                    $create_type = [
+                        'event' => 'Event',
+                        'workshop' => 'Workshop',
+                        'course' => 'Course',
+                    ];
+
+                    $contentType = $create_type[$eventDetails->create_type] ?? 'Event';
+                @endphp
+                <!-- ── Status Bar ── -->
+                <div class="status-bar mb-4">
+                    <div class="container-fluid d-flex align-items-center justify-content-between">
+                        <div class="event-by big">
+                            <img src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
+                            <div class="flex-info">
+                                <div class="flex-label"> 
+                                    {{ $contentType }} By
+                                </div>
+                                <div class="bold-line-sm">
+                                   {{  $eventDetails->event_by }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            @php
+                                $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
+                            @endphp
+                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span> 
+                                
+                                {{ $eventDetails->action_type =='publish' ? 'Published' : 'Draft'}}
+                                
+                            </div>
+                            @if($eventDetails->action_type == 'publish')
+                            <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
+                                {{-- ·
+                                Edited 2 days ago --}}
+                            </div>
+                            @endif
+                        </div>
+                        {{-- <div class="d-flex gap-2">
+                            <button class="s-action" onclick="copyLink()">
+                            <i class="fi fi-rr-copy-alt"></i>
+                            <span id="copy-label">Copy Link</span>
+                            </button>
+                            <button class="s-action">
+                            <i class="fi fi-rr-share"></i>
+                            Share
+                            </button>
+                            <button class="s-action">
+                            <i class="fi fi-rr-download"></i>
+                            Export
+                            </button>
+                        </div> --}}
+                    </div>
+                </div>
 
                 <!-- Two-column: col-lg-8 content | col-lg-4 sidebar -->
                 <div class="row g-4 align-items-start mb-2">
                     <!-- ── LEFT COLUMN ── -->
                     <div class="col-lg-8">
                         <!-- About -->
-                        <div class="rc-card pb mb-3">
+                        <div class="rc-card pb mb-4">
                             <div class="sec-label">Event Details</div>
                             <div class="row g-3 align-items-start">
                                 <div class="{{ !empty($eventDetails->banner) ? 'col-md-6' : 'col-md-12' }}">
@@ -1278,7 +1477,7 @@
                         </div>
                         <!-- Agenda -->
                         @if($eventDetails->sessions && count($eventDetails->sessions) > 0)
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 <div class="sec-label">Session Agenda</div>
                                 @foreach($eventDetails->sessions as $sns)
                                     <div class="agenda-item">
@@ -1319,7 +1518,7 @@
                         @endif
                         <!-- Speakers -->
                         @if($eventDetails->speakers && count($eventDetails->speakers) > 0)
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 <div class="sec-label">Session Speakers</div>
                                 <div class="row g-3">
                                     @foreach($eventDetails->speakers as $spk)
@@ -1329,13 +1528,13 @@
                                                     @if($spk->photo)
                                                         <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
                                                     @else
-                                                        <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
+                                                        <i class="fi fi-rr-user" data-tooltip="Speaker"></i>
                                                     @endif
                                                 </div>
                                                 <div>
                                                     <div class="sp-name">{{ $spk->name}}</div>
                                                     <div class="sp-role">{{ $spk->designation }}</div>
-                                                    <div class="sp-org"><i class="fi fi-rr-building"></i> {{ $spk->university}}</div>
+                                                    <div class="sp-role">{{ $spk->university}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1384,7 +1583,7 @@
                     <!-- ── SIDEBAR ── -->
                     <div class="col-lg-4">
                         <!-- Event Info -->
-                        <div class="rc-card pb mb-3">
+                        <div class="rc-card pb mb-4">
                             <div class="sec-label sec-label--tight">Event Info</div>
                             <div class="info-list">
                                 <div class="info-row">
@@ -1570,7 +1769,7 @@
                             $isParticipation = $eventDetails->certificate_participation;
                         @endphp
                         @if(!is_null($isCompletion) || !is_null($isParticipation))
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 @if(!is_null($isCompletion))
                                 <div class="host-row">
                                     <div class="host-ava">
@@ -1633,7 +1832,7 @@
                         </div> --}}
                         <!-- Organizer -->
                         @if(!empty($eventDetails->host_company_id) || !empty($eventDetails->host_member_id))
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 @php
                                     $member = $eventDetails->hostMember;
                                     $company = $eventDetails->hostCompany;
@@ -1692,116 +1891,120 @@
                 </div>
                 <!-- /row -->
                 <!-- ── STATS STRIP ── -->
-                <div class="row g-3 mb-4">
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num">{{ $eventDetails->event_reg_members()->count()  }}</div>
-                            <div class="stat-lbl">Registered Members</div>
-                            <div class="stat-sub">of {{ $eventDetails->capacity  }} capacity</div>
+                <div class="col-md-12 mb-4 mt-0">
+                    <div class="row">
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num">{{ $eventDetails->event_reg_members()->count()  }}</div>
+                                <div class="stat-lbl">Registered Members</div>
+                                <div class="stat-sub">of {{ $eventDetails->capacity  }} capacity</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num stat-num--success">0</div>
-                            <div class="stat-lbl">Attendance</div>
-                            <div class="stat-sub">Total</div>
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num stat-num--success">0</div>
+                                <div class="stat-lbl">Attendance</div>
+                                <div class="stat-sub">Total</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num stat-num--primary">0</div>
-                            <div class="stat-lbl">Revenue Collected</div>
-                            <div class="stat-sub"> Paid</div>
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num stat-num--primary">0</div>
+                                <div class="stat-lbl">Revenue Collected</div>
+                                <div class="stat-sub"> Paid</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="stat-card">
-                            <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
-                            <div class="stat-lbl">Days to Event</div>
-                            <div class="stat-sub">
-                                {{ $eventDetails->start_date ?  \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : ''}},
-                                {{ $eventDetails->start_date
-                                    ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
-                                    : null }}
+                        <div class="col-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
+                                <div class="stat-lbl">Days to Event</div>
+                                <div class="stat-sub">
+                                    {{ $eventDetails->start_date ?  \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : ''}},
+                                    {{ $eventDetails->start_date
+                                        ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
+                                        : null }}
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ── MAIN ── -->
-                <div class="rc-card pb">
-                    <!-- Table header -->
-                    <div class="row align-items-center g-2 mb-3">
-                        <div class="col-auto">
-                            <div class="tbl-title">
-                                <i class="fi fi-rr-users"></i>
-                                Registered Members List
-                               @if($eventDetails->event_reg_members()->count() > 0) <span class="cnt-badge"> ({{ $eventDetails->event_reg_members()->count() }})</span> @endif
+                <div class="col-md-12 mt-0">
+                    <div class="rc-card pb">
+                        <!-- Table header -->
+                        <div class="row align-items-center g-2 mb-3">
+                            <div class="col-auto">
+                                <div class="tbl-title">
+                                    <i class="fi fi-rr-users"></i>
+                                    Registered Members List
+                                   @if($eventDetails->event_reg_members()->count() > 0) <span class="cnt-badge"> ({{ $eventDetails->event_reg_members()->count() }})</span> @endif
+                                </div>
+                            </div>
+                            <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">
+                                <div class="search-wrap">
+                                    <i class="fi fi-rr-search"></i>
+                                    <input type="text" class="search-input" id="search_input" placeholder="Search members…"/>
+                                </div>
+                                <select class="filter-select" id="type_filtering">
+                                    <option value="">All Types</option>
+                                    <option value="1">Student</option>
+                                    <option value="2">PhD Applicant</option>
+                                    <option value="5">Faculty</option>
+                                    <option value="4">PhD Candidate</option>
+                                </select>
+                                <button class="btn-rc btn-rc-primary add-btn" onclick="toggleAddForm()">
+                                <i class="fi fi-rr-plus"></i> Add New
+                                </button>
                             </div>
                         </div>
-                        <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">
-                            <div class="search-wrap">
-                                <i class="fi fi-rr-search"></i>
-                                <input type="text" class="search-input" id="search_input" placeholder="Search members…"/>
+                        <!-- Inline Add Form -->
+                        <div id="inlineAddForm" class="inline-form" style="display:none;">
+                            <div class="inline-form__header">
+                                <span class="inline-form__title">Add New Member</span>
+                                <button onclick="toggleAddForm()" class="inline-form__close">×</button>
                             </div>
-                            <select class="filter-select" id="type_filtering">
-                                <option value="">All Types</option>
-                                <option value="1">Student</option>
-                                <option value="2">PhD Applicant</option>
-                                <option value="5">Faculty</option>
-                                <option value="4">PhD Candidate</option>
-                            </select>
-                            <button class="btn-rc btn-rc-primary add-btn" onclick="toggleAddForm()">
-                            <i class="fi fi-rr-plus"></i> Add New
-                            </button>
-                        </div>
-                    </div>
-                    <!-- Inline Add Form -->
-                    <div id="inlineAddForm" class="inline-form" style="display:none;">
-                        <div class="inline-form__header">
-                            <span class="inline-form__title">Add New Member</span>
-                            <button onclick="toggleAddForm()" class="inline-form__close">×</button>
-                        </div>
-                        <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
-                            <div class="row g-2 align-items-end">
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                                <input type="hidden" name="event_id" value="{{ $eventDetails->id }}" />
-                                <div class="col-md-3 form-group">
-                                    <label class="form-label">Membership No. <span class="req">*</span></label>
-                                    <div class="inline-input-wrap">
-                                    <input id="typeahead" type="text" class="form-control inline-input" placeholder="e.g. MEM-00512" autocomplete="off"/>
-                                    <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id') }}">
-                                    <div id="inlineSpinner" class="inline-spinner">
-                                        <i class="fi fi-rr-rotate-right"></i>
+                            <form method="POST" action="{{route('admin.ajax-post', ['name'=>'create_membership_event'])}}" class="member_form">
+                                <div class="row g-2 align-items-end">
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                                    <input type="hidden" name="event_id" value="{{ $eventDetails->id }}" />
+                                    <div class="col-md-3 form-group">
+                                        <label class="form-label">Membership No. <span class="req">*</span></label>
+                                        <div class="inline-input-wrap">
+                                        <input id="typeahead" type="text" class="form-control inline-input" placeholder="e.g. MEM-00512" autocomplete="off"/>
+                                        <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id') }}">
+                                        <div id="inlineSpinner" class="inline-spinner">
+                                            <i class="fi fi-rr-rotate-right"></i>
+                                        </div>
+                                        </div>
+                                        <div id="inlineHint" class="inline-hint">Enter membership number to lookup</div>
                                     </div>
+                                    <div class="col-md-3 form-group">
+                                        <label class="form-label">Member Name</label>
+                                        <input id="inlineNameInput" type="text" class="form-control inline-input inline-input--ro member_name" placeholder="Auto-filled" disabled/>
                                     </div>
-                                    <div id="inlineHint" class="inline-hint">Enter membership number to lookup</div>
+                                    <div class="col-md-3 form-group">
+                                        <label class="form-label">Payment <span class="req">*</span></label>
+                                        <select name="inline_payment" id="inlinePayment" class="form-control inline-input">
+                                            <option selected disabled>— Select —</option>
+                                            <option value="paid">Paid</option>
+                                            <option value="waived">Waived</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Note</label>
+                                        <input id="inlineNote" type="text" name="comments" class="form-control inline-input" placeholder="Optional note…"/>
+                                    </div>
                                 </div>
-                                <div class="col-md-3 form-group">
-                                    <label class="form-label">Member Name</label>
-                                    <input id="inlineNameInput" type="text" class="form-control inline-input inline-input--ro member_name" placeholder="Auto-filled" disabled/>
+                                <div class="d-flex justify-content-end mt-3">
+                                    <button class="btn-rc btn-rc-primary submit-btn">Add Member</button>
                                 </div>
-                                <div class="col-md-3 form-group">
-                                    <label class="form-label">Payment <span class="req">*</span></label>
-                                    <select name="inline_payment" id="inlinePayment" class="form-control inline-input">
-                                        <option selected disabled>— Select —</option>
-                                        <option value="paid">Paid</option>
-                                        <option value="waived">Waived</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-3">
-                                    <label class="form-label">Note</label>
-                                    <input id="inlineNote" type="text" name="comments" class="form-control inline-input" placeholder="Optional note…"/>
-                                </div>
-                            </div>
-                            <div class="d-flex justify-content-end mt-3">
-                                <button class="btn-rc btn-rc-primary submit-btn">Add Member</button>
-                            </div>
-                        </form>
-                        <div id="inlineError" class="inline-error" style="display:none;"></div>
+                            </form>
+                            <div id="inlineError" class="inline-error" style="display:none;"></div>
+                        </div>
+    
+                        <div id="event_member_list"></div>
                     </div>
-
-                    <div id="event_member_list"></div>
                 </div>
 
             </div>
