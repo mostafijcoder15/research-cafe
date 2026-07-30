@@ -29,11 +29,9 @@
 
             $isEnded = $now->greaterThan($endDateTime);  
             
-            $regDate = \Carbon\Carbon::parse($event->registration_deadline, $tz)->endOfDay();
-
-            $daysLeft = now($tz)->startOfDay()->diffInDays($regDate, false);
-
-            $daysLeft = $daysLeft < 0 ? 0 : $daysLeft;
+            $daysLeft = !empty($event->registration_deadline)
+                ? (int) now()->diffInDays(\Carbon\Carbon::parse($event->registration_deadline, 'UTC'), false)
+                : -1;
 
             $month = $startDateTime->format('M');      // May
             $day = $startDateTime->format('d');        // 17
@@ -59,9 +57,9 @@
                                     <span class="gen-badge green ms-1">
                                         <i class="fi fi-rr-calendar-xmark"></i>
                                         
-                                        @if($daysLeft > 1)
+                                        @if($daysLeft > 0)
                                             Registration closes on {{ $regDateTime->format('d M Y') }}  <span class="mx-1">&bull;</span>   {{ $daysLeft }} Days left
-                                        @elseif($daysLeft === 1)
+                                        @elseif($daysLeft === 0)
                                            Registration closes on {{ $regDateTime->format('d M Y') }}  <span class="mx-1">&bull;</span> Last day
                                         @else
                                           <span class="text-danger"> Registration Closed </span>
@@ -124,11 +122,11 @@
                             <div class="item-stat"><span class="item-stat-val">{{ $totalReg }}</span><span class="item-stat-lbl">Registered</span></div>
                             <div class="item-stat"><span class="item-stat-val">{{ $maxCapacity }}</span><span class="item-stat-lbl">Capacity</span></div> 
                             <div class="item-stat">
-                                @if($daysLeft > 1)
+                                @if($daysLeft > 0)
                                     <span class="item-stat-val">{{ $daysLeft }}</span>
                                     <span class="item-stat-lbl">Days Left</span>
 
-                                @elseif($daysLeft === 1)
+                                @elseif($daysLeft === 0)
                                     <span class="item-stat-val">1</span>
                                     <span class="item-stat-lbl">Last Day</span>  
                                 @else

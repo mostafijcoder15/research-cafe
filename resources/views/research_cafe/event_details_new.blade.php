@@ -1116,7 +1116,7 @@ course-page
                                 </div>
                             </div>
 
-                                <div class="hero-stat">
+                                <!-- <div class="hero-stat">
                                     @if(!$isFree && !empty($amount))
                                         <div class="hero-stat-icon fee text-danger">
                                             {{ $eventDetails->admission_currency}}
@@ -1128,11 +1128,11 @@ course-page
                                             @if(!$isFree && !empty($amount))
                                                 {{ $formattedAmount }}
                                             @else
-                                                Free
+                                                Free 
                                             @endif
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
 
                             @if($isInPerson)
                                 <div class="hero-stat">

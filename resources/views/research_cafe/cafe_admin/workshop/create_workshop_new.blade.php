@@ -2229,7 +2229,7 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <a href="{{ url('admin/manage-workshop-new')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <a href="{{ url('admin/manage-workshop')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 <button class="btn-rc btn-outline" name="action" value="draft">Save as Draft & Continue</button>
                             </div>
                         </div>

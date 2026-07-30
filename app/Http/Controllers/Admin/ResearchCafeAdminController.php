@@ -1472,6 +1472,7 @@ class ResearchCafeAdminController extends Controller
             'sessions',
             'hostMember',
             'hostCompany',
+            'venueCountry',
         ])
             ->withCount('event_reg_members')
             ->findOrFail($id);

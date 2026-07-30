@@ -117,8 +117,10 @@
                                 </div>
                             </td>
                             <td>
-                                University of Tasmania
-                                <div class="light-text">Consultant</div>
+                                {{ $member->university ?? '' }}
+                                @if(!empty($member->designation))
+                                    <div class="light-text">{{ $member->designation }}</div>
+                                @endif
                             </td>
                             <td class="text-center">
                                 @if($typeLabel)

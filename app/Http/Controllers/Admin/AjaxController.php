@@ -223,10 +223,12 @@ class AjaxController extends Controller
                         ->format('Y-m-d H:i:s')
                     : null;
 
-                $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
-                            ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
-                                ->format('Y-m-d H:i:s')
-                            : null;
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_online')) {
+                    $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 $time_zone = $req->time_zone_online;
 
@@ -242,10 +244,12 @@ class AjaxController extends Controller
                         ->format('Y-m-d H:i:s')
                     : null;
 
-                $reg_datetime = ($req->registration_deadline_ip && $req->registration_deadline_time_ip)
-                            ? Carbon::parse($req->registration_deadline_ip . ' ' . $req->registration_deadline_time_ip)
-                                ->format('Y-m-d H:i:s')
-                            : null;
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_ip')) {
+                    $regTime = $req->registration_deadline_time_ip ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_ip . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 $time_zone = $req->time_zone_ip;
             }
@@ -477,10 +481,12 @@ class AjaxController extends Controller
                         ->format('Y-m-d H:i:s')
                     : null;
 
-                $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
-                            ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
-                                ->format('Y-m-d H:i:s')
-                            : null;
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_online')) {
+                    $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 // $registration_deadline = $req->registration_deadline_online
                 //             ? Carbon::parse($req->registration_deadline_online)->format('Y-m-d')
@@ -502,10 +508,12 @@ class AjaxController extends Controller
                     : null;
 
 
-                $reg_datetime = ($req->registration_deadline_ip && $req->registration_deadline_time_ip)
-                            ? Carbon::parse($req->registration_deadline_ip . ' ' . $req->registration_deadline_time_ip)
-                                ->format('Y-m-d H:i:s')
-                            : null;
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_ip')) {
+                    $regTime = $req->registration_deadline_time_ip ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_ip . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 $time_zone = $req->time_zone_ip;
             }
@@ -1393,10 +1401,12 @@ class AjaxController extends Controller
                     ->format('Y-m-d H:i:s')
                 : null;
 
-            $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
-                        ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
-                            ->format('Y-m-d H:i:s')
-                        : null;
+            $reg_datetime = null;
+            if ($req->filled('registration_deadline_online')) {
+                $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+                $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)
+                    ->format('Y-m-d H:i:s');
+            }
 
             $user = Auth::guard('admin')->user();
 
@@ -1501,10 +1511,12 @@ class AjaxController extends Controller
                     ->format('Y-m-d H:i:s')
                 : null;
 
-            $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
-                        ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
-                            ->format('Y-m-d H:i:s')
-                        : null;
+            $reg_datetime = null;
+            if ($req->filled('registration_deadline_online')) {
+                $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+                $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)
+                    ->format('Y-m-d H:i:s');
+            }
 
             $user = Auth::guard('admin')->user();
 
