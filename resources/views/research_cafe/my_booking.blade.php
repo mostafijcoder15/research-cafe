@@ -799,13 +799,16 @@
                                    <div class="link-reveal">
                                         <i class="fi fi-rr-marker"></i>
                                         <div class="lr-label">
-                                            {{ $nextBooking->venue_name ?? '' }}
-                                            @if($nextBooking->venue_address)
-                                                ,{{ $nextBooking->venue_address ?? '' }}
-                                            @endif
-                                            @if($nextBooking->venue_city)
-                                                ,{{ $nextBooking->venue_city ?? '' }}
-                                             @endif
+                                            @php
+                                                $venueParts = array_values(array_filter([
+                                                    $nextBooking->venue_name ?? null,
+                                                    $nextBooking->venue_address ?? null,
+                                                    $nextBooking->venue_city ?? null,
+                                                    $nextBooking->venue_post_code ?? null,
+                                                    $nextBooking->venue_country_name ?? null,
+                                                ]));
+                                            @endphp
+                                            {{ !empty($venueParts) ? implode(', ', $venueParts) : '' }}
                                         </div>
                                     </div>
                                 @endif

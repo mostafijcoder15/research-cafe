@@ -729,9 +729,12 @@ class ResearchCafeController extends Controller
                 'e.venue_name',
                 'e.venue_address',
                 'e.venue_city',
+                'e.venue_post_code',
                 'e.venue_country',
+                'vc.name as venue_country_name',
                 'e.admission_type',
             )
+            ->leftJoin('countries as vc', 'vc.id', '=', 'e.venue_country')
             ->first();
 
         $now = now();
