@@ -61,6 +61,9 @@
     color: #161c2d;
     line-height: 1.5;
 }
+.hero .hero-content .stat-value{
+    font-size: 16px;
+}
 
 /* ── COUNTDOWN ── */
 .countdown-badge {
@@ -277,6 +280,8 @@
 	flex-wrap: wrap;
 	gap: 10px 24px;
 	margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
 	align-items: center;
 }
 .meta-item {
@@ -1160,6 +1165,15 @@
     .hero.with-banner .hero-content .hero-id.for-banner {
         display: block;
     }
+    .hero .hero-content .action-box {
+        position: absolute;
+        right: 1.5rem;
+        top: .25rem;
+    }
+    .hero .hero-content .action-box button .fi {
+        margin-right: 6px;
+        font-size: .65rem;
+    }
 
 </style>
 @endpush
@@ -1182,6 +1196,10 @@
                     <div class="hero-blob-purple"></div>
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
+                        <div class="action-box">
+                            <button type="button" class="btn-rc-light me-1"><i class="fi fi-rr-pencil"></i>Edit</button>
+                            <button type="button" class="btn-rc-light"><i class="fi fi-rr-trash"></i>Delete</button>
+                        </div>
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 @php

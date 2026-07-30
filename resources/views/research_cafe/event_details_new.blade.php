@@ -141,6 +141,25 @@
     font-weight: 500;
     color: var(--text-muted);
 }
+.status-bar .info-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: auto;
+    width: fit-content;
+}
+.status-bar .info-box i {
+    font-size: 14px;
+    top: 2px;
+    position: relative;
+    color: var(--primary);
+}
+.status-bar .info-box img {
+    width: 20px;
+    border-radius: 4px;
+}
 
 /* ── Cards ── */
 .review-banner-placeholder {
@@ -173,29 +192,10 @@
 
 .about-bottom {
     margin-top: 16px;
-    /* margin-bottom: 8px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border); */
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
 }
-.about-bottom .info-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    margin-left: auto;
-    width: fit-content;
-}
-.about-bottom .info-box i {
-    font-size: 14px;
-    top: 2px;
-    position: relative;
-    color: var(--primary);
-}
-.about-bottom .info-box img {
-    width: 20px;
-    border-radius: 4px;
-}
+
 .audience-flex-box {
     display: flex;
     /* align-items: center; */
@@ -1165,7 +1165,22 @@ course-page
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-3">
-                            @php
+                            @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
+                                @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
+                                    <div class="info-box">
+                                        <i class="fi fi-rr-square-info"></i>
+                                        Open to all members
+                                    </div>
+                                @else
+                                <div class="info-box">
+                                    @if(cn($eventDetails,'audienceCountry'))
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($eventDetails,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                        {{cn($eventDetails,'audienceCountry.name')}} members only
+                                    @endif
+                                </div>
+                                @endif
+                            @endif
+                            {{-- @php
                                 $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
                             @endphp
                             <div class="gen-badge {{ $classType }}"><span class="s-dot"></span> 
@@ -1175,10 +1190,8 @@ course-page
                             </div>
                             @if($eventDetails->action_type == 'publish')
                             <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
-                                {{-- ·
-                                Edited 2 days ago --}}
                             </div>
-                            @endif
+                            @endif --}}
                         </div>
                         {{-- <div class="d-flex gap-2">
                             <button class="s-action" onclick="copyLink()">
@@ -1248,21 +1261,7 @@ course-page
                                         @endif
                                     </div>
                                     <div class="col-md-4">
-                                        @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
-                                            @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
-                                                <div class="info-box">
-                                                    <i class="fi fi-rr-square-info"></i>
-                                                    Open to all members
-                                                </div>
-                                            @else
-                                            <div class="info-box">
-                                                @if(cn($eventDetails,'audienceCountry'))
-                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($eventDetails,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                                    {{cn($eventDetails,'audienceCountry.name')}} members only
-                                                @endif
-                                            </div>
-                                            @endif
-                                        @endif
+                                        
                                     </div>
                                 </div>
                             </div>
