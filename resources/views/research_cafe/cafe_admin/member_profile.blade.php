@@ -1072,15 +1072,15 @@
                                 <div class="hstat-label">Community Posts</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num hstat-accent">0</div>
+                                <div class="hstat-num hstat-accent">{{ $totalEventBooking }}</div>
                                 <div class="hstat-label">Events Booked</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num hstat-accent">0</div>
+                                <div class="hstat-num hstat-accent">{{ $totalWorkshopBooking }}</div>
                                 <div class="hstat-label">Workshops Booked</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num hstat-accent">0</div>
+                                <div class="hstat-num hstat-accent">{{ $totalCourseBooking }}</div>
                                 <div class="hstat-label">Courses Enrolled</div>
                                 </div>
                                 <div class="col hstat">

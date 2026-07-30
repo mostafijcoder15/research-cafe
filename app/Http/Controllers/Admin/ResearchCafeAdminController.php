@@ -222,6 +222,21 @@ class ResearchCafeAdminController extends Controller
     public function researchMemberProfileAdmin($id){
         $data['adminUser'] = Auth::guard('admin')->user();
         $data['registeredMember'] = ResearchCafe::with('host_member')->find($id);
+
+        $bookingStats = DB::table('seat_reservation_memberships as sr')
+            ->join('events as e', 'e.id', '=', 'sr.event_id')
+            ->where('sr.member_id', $id)
+            ->whereIn('e.action_type', ['publish', 'updated'])
+            ->selectRaw("
+                COALESCE(SUM(CASE WHEN e.create_type = 'event' THEN 1 ELSE 0 END), 0) as event_bookings,
+                COALESCE(SUM(CASE WHEN e.create_type = 'workshop' THEN 1 ELSE 0 END), 0) as workshop_bookings,
+                COALESCE(SUM(CASE WHEN e.create_type = 'course' THEN 1 ELSE 0 END), 0) as course_bookings
+            ")
+            ->first();
+
+        $data['totalEventBooking'] = (int) ($bookingStats->event_bookings ?? 0);
+        $data['totalWorkshopBooking'] = (int) ($bookingStats->workshop_bookings ?? 0);
+        $data['totalCourseBooking'] = (int) ($bookingStats->course_bookings ?? 0);
         
         return view('research_cafe.cafe_admin.member_profile', $data);
     }
