@@ -79,7 +79,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-md-12">
                     @php
                         $tz = 'UTC';
                         $now = \Carbon\Carbon::now($tz);  
@@ -146,12 +146,12 @@
                         @endif
                     </div>
                 </div>
-                <div class="col-md-4">
+                <!-- <div class="col-md-4">
                     <div class="pass-qr-box" id="passQrBox">
                         <img src="{{ asset('web/images/entry_pass_qr.png') }}" alt="QR Code">
                         <div class="text-label">Scan at entrance</div>
                     </div>
-                </div>
+                </div> -->
             </div>
             <div class="pass-tear"></div>
             <div class="row mt-3">

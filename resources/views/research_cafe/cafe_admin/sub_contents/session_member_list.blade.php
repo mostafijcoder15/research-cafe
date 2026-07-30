@@ -96,7 +96,7 @@
                             <td>
                                 <div class="d-flex gap-3">
                                     <div class="avatar">
-                                        <span style="color: #272727;">
+                                        <span>
                                             {{
                                                 strtoupper(
                                                     substr($member->first_name ?? '', 0, 1) .

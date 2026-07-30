@@ -305,6 +305,38 @@
         color: var(--success);
     }
 
+    /* Session members only — Vuexy .avatar overrides cai.css on this page */
+    #membersTableContainer .table-card .avatar,
+    #membersTable .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
+        position: relative;
+        flex-shrink: 0;
+        overflow: hidden;
+        background: var(--primary-soft);
+        background-color: var(--primary-soft);
+        color: var(--navy);
+    }
+    #membersTableContainer .table-card .avatar span,
+    #membersTable .avatar span {
+        color: var(--navy);
+        font-weight: 700;
+        line-height: 1;
+    }
+    #membersTableContainer .table-card .avatar img,
+    #membersTable .avatar img {
+        border-radius: 4px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
     #toastWrap {
         position: fixed;
         top: 20px;
