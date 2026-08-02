@@ -878,17 +878,24 @@
 }
 
 .hero.with-banner{
+    position: relative;
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 .hero.with-banner::after {
     content: "";
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
 }
 .hero.with-banner .hero-bg{
     visibility: hidden;
+}
+.hero.with-banner .hero-content {
+    position: relative;
+    z-index: 1;
 }
 .hero.with-banner .hero-content h1 {
     color: #fff;
@@ -955,15 +962,15 @@ course-page
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
                 @php
-                    $featuredBannerUrl = !empty($eventDetails->banner)
-                        ? tmp_aws_media($eventDetails->banner)
-                        : '';
-                    $featuredBannerUrl = $featuredBannerUrl ?: '';
+                    $featuredBannerUrl = '';
+                    if (!empty($eventDetails->banner)) {
+                        $featuredBannerUrl = tmp_aws_media($eventDetails->banner, '') ?: '';
+                    }
                 @endphp
-                <div class="hero @if($featuredBannerUrl) with-banner @endif"
-                @if($featuredBannerUrl)
-                    style="background-image: url('{{ $featuredBannerUrl }}')"
-                @endif
+                <div class="hero{{ !empty($featuredBannerUrl) ? ' with-banner' : '' }}"
+                    @if(!empty($featuredBannerUrl))
+                        style="background-image: url('{{ $featuredBannerUrl }}');"
+                    @endif
                 >
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
