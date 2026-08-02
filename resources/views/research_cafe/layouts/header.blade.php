@@ -970,6 +970,11 @@
                                     Back to Dashboard
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ url('/consultant-agreement') }}" class="sub-menu-item">
+                                    Consultant Agreement
+                                </a>
+                            </li>
 
                             {{-- <li>
                                 <a href="{{ url('/host-earnings') }}" class="sub-menu-item">
