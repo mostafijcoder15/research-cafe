@@ -1683,7 +1683,7 @@ course-page
                                         <div class="info-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                                     </div>
                                 </div>
-                                {{-- @if($isOnline && $eventDetails->venue_session_link)
+                                <!-- @if($isOnline && $eventDetails->venue_session_link)
                                     <div class="info-row">
                                         <div class="info-icon"><i class="fi fi-rr-link"></i></div>
                                         <div>
@@ -1691,7 +1691,28 @@ course-page
                                             <div class="info-val link" onclick="alert('Opening…')">{{ $eventDetails->venue_session_link }}</div>
                                         </div>
                                     </div>
-                                @endif --}}
+                                @endif -->
+                                @if($isInPerson)
+                                    @php
+                                        $venueAddressParts = array_filter([
+                                            $eventDetails->venue_name,
+                                            $eventDetails->venue_address,
+                                            $eventDetails->venue_city,
+                                            $eventDetails->venue_post_code,
+                                            optional($eventDetails->venueCountry)->name,
+                                        ]);
+                                        $venueFullAddress = implode(', ', $venueAddressParts);
+                                    @endphp
+                                    @if($venueFullAddress)
+                                        <div class="info-row">
+                                            <div class="info-icon"><i class="fi fi-rr-marker"></i></div>
+                                            <div>
+                                                <div class="info-key">Venue</div>
+                                                <div class="info-val">{{ $venueFullAddress }}</div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endif
                                 @if($eventDetails->languages && $eventDetails->languages->isNotEmpty())
                                     <div class="info-row">
                                         <div class="info-icon"><i class="fi fi-rr-language"></i></div>
