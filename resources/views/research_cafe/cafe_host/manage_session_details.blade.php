@@ -335,7 +335,15 @@
                                             'in_person' => ['icon' => 'fi fi-rr-marker', 'label' => 'In Person'],
                                         ];
 
-                                $format = $formats[$sessionDetails->session_format] ?? null;
+                                $format = $formats[$sessionDetails->session_format] ?? ['icon' => 'fi fi-rr-marker', 'label' => 'Session'];
+                                $isOnline = $sessionDetails->session_format === 'online';
+                                $venueParts = array_values(array_filter([
+                                    $sessionDetails->venue_name ?? null,
+                                    $sessionDetails->venue_address ?? null,
+                                    $sessionDetails->venue_city ?? null,
+                                    $sessionDetails->venue_post_code ?? null,
+                                    optional($sessionDetails->venueCountry)->name,
+                                ]));
 
                                 $tz = $sessionDetails->time_zone ?: config('app.timezone', 'UTC');
                                 try {
@@ -354,11 +362,9 @@
 
                                 $isEnded = $now->greaterThan($endDateTime);
 
-                                $regDate = \Carbon\Carbon::parse($sessionDetails->registration_deadline, $tz)->endOfDay();
-
-                                $daysLeft = $now->copy()->startOfDay()->diffInDays($regDate, false);
-
-                                $daysLeft = $daysLeft < 0 ? 0 : $daysLeft;
+                                $daysLeft = !empty($sessionDetails->registration_deadline)
+                                    ? (int) now()->diffInDays(\Carbon\Carbon::parse($sessionDetails->registration_deadline, 'UTC'), false)
+                                    : -1;
 
                                 $totalReg = $sessionDetails->event_reg_members_count ?? 0;
                                 $maxCapacity = (int) ($sessionDetails->capacity ?? 0);
@@ -415,24 +421,26 @@
                                             <span class="bold">{{ $hostName }}</span>
                                         </span>
                                     @endif
-                                @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
-                                    <span class="gen-badge green me-1 ms-2">Scheduled</span>
-                                @endif
+                                    @if($sessionDetails->host_status == 1 && $sessionDetails->action_type == 'pending')
+                                        <span class="gen-badge dark-blue me-1 ms-2">Awaiting Approval</span>
+                                    @elseif($sessionDetails->action_type == 'publish')
+                                        <span class="gen-badge green me-1 ms-2">Published</span>
+                                    @else
+                                        <span class="gen-badge orange me-1 ms-2">Draft</span>
+                                    @endif
                                 <br>
-                                @if($sessionDetails->session_format === 'online' && $sessionDetails->venue_session_link)
+                                @if($isOnline && !empty($sessionDetails->venue_session_link))
                                     <span class="hero-sub">
                                         <i class="{{ $format['icon'] }}"></i>
                                         <a href="{{ $sessionDetails->venue_session_link }}" class="ms-2 hov_clr" target="_blank">
                                             {{ $sessionDetails->venue_session_link }}
-                                        </a> 
+                                        </a>
                                     </span>
-                                @else
+                                @elseif(!$isOnline && !empty($venueParts))
                                     <span class="hero-sub">
                                         <i class="{{ $format['icon'] }}"></i>
-                                         {{ $sessionDetails->venue_name ? '  ' . $sessionDetails->venue_name : '' }}
-                                        {{ $sessionDetails->venue_address ? ', ' . $sessionDetails->venue_address  : '' }}
-                                        {{ $sessionDetails->venue_city ? ', ' . $sessionDetails->venue_city  : '' }}
-                                    </span> 
+                                        {{ implode(', ', $venueParts) }}
+                                    </span>
                                 @endif
                                 
                             </div>
@@ -446,12 +454,12 @@
                                         <div class="stat-value">{{ $maxCapacity}}</div>
                                         <div class="stat-label">Capacity</div>
                                     </div>
-                                    @if($daysLeft > 1)
+                                    @if($daysLeft > 0)
                                         <div class="stat-card">
                                             <div class="stat-value">{{ $daysLeft }}</div>
                                             <div class="stat-label">Days Left</div>
                                         </div> 
-                                    @elseif($daysLeft === 1)
+                                    @elseif($daysLeft === 0)
                                         <div class="stat-card">
                                             <div class="stat-value">1</div>
                                             <div class="stat-label">Last Day</div>

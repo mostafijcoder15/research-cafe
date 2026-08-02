@@ -96,7 +96,7 @@
                             <td>
                                 <div class="d-flex gap-3">
                                     <div class="avatar">
-                                        <span style="color: #272727;">
+                                        <span>
                                             {{
                                                 strtoupper(
                                                     substr($member->first_name ?? '', 0, 1) .
@@ -117,8 +117,10 @@
                                 </div>
                             </td>
                             <td>
-                                University of Tasmania
-                                <div class="light-text">Consultant</div>
+                                {{ $member->university ?? '' }}
+                                @if(!empty($member->designation))
+                                    <div class="light-text">{{ $member->designation }}</div>
+                                @endif
                             </td>
                             <td class="text-center">
                                 @if($typeLabel)

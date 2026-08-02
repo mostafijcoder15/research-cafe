@@ -1888,11 +1888,11 @@
                         @php
                             $isCompletion = $courseDetails->certificate_completion;
                             $isParticipation = $courseDetails->certificate_participation;
-                        @endphp 
-                        @if(!is_null($isCompletion) || !is_null($isParticipation))
+                        @endphp
+                        @if(($isCompletion == 1) || ($isParticipation == 1))
                             <div class="rc-card pb mb-4">
-                                @if(!is_null($isCompletion))
-                                <div class="host-row">
+                                @if($isCompletion == 1)
+                                <div class="host-row {{ $isParticipation == 1 ? '' : 'mb-0' }}">
                                     <div class="host-ava">
                                         <i class="fi fi-rr-diploma"></i>
                                     </div>
@@ -1904,7 +1904,7 @@
                                     </div>
                                 </div>
                                 @endif
-                                @if(!is_null($isParticipation))
+                                @if($isParticipation == 1)
                                 <div class="host-row mb-0">
                                     <div class="host-ava">
                                         <i class="fi fi-rr-document"></i>
@@ -1917,27 +1917,6 @@
                                     </div>
                                 </div>
                                 @endif
-                                {{-- <div class="sec-label sec-label--tight">Certification</div>
-                                <div class="cert-box">
-                                    @if(!is_null($isCompletion))
-                                        <div class="cert-icon">
-                                            <i class="fi fi-rr-shield-trust"></i>
-                                        </div>
-                                        <div> 
-                                            <div class="cert-title">Certificate of Completion</div>
-                                            <div class="cert-desc">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</div>  
-                                        </div>
-                                    @endif
-                                    @if(!is_null($isParticipation))
-                                        <div class="cert-icon">
-                                            <i class="fi fi-rr-diploma"></i>
-                                        </div>
-                                        <div> 
-                                            <div class="cert-title">Certificate of Participation</div>
-                                            <div class="cert-desc">{{ $isParticipation == 1 ? 'Yes' : 'No'}}</div> 
-                                        </div>
-                                    @endif
-                                </div> --}}
                             </div>
                         @endif
                         <!-- Share -->
