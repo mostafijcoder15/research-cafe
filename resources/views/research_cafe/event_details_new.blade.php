@@ -878,7 +878,6 @@
 }
 
 .hero.with-banner{
-    background-image: url('/cafe/web/images/resized_image_768x512.png');
     background-size: cover;
     background-position: center;
 }
@@ -955,7 +954,11 @@ course-page
             </div>
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
-                <div class="hero with-banner">
+                <div class="hero {{ !empty($eventDetails->banner) ? 'with-banner' : '' }}"
+                    @if(!empty($eventDetails->banner))
+                        style="background-image: url('{{ tmp_aws_media($eventDetails->banner) }}');"
+                    @endif
+                >
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
