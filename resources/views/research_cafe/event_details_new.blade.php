@@ -1135,17 +1135,29 @@ course-page
                                 </div> -->
 
                             @if($isInPerson)
-                                <div class="hero-stat">
-                                    <div class="hero-stat-icon">
-                                        <i class="fi fi-rr-marker"></i>
-                                    </div>
-                                    <div>
-                                        <div class="stat-label">{{ optional($eventDetails->venueCountry)->name ?? ''}} </div>
-                                        <div class="hero-stat-val">
-                                             {{ $eventDetails->venue_city}}
+                                @php
+                                    $venueAddressParts = array_filter([
+                                        $eventDetails->venue_name,
+                                        $eventDetails->venue_address,
+                                        $eventDetails->venue_city,
+                                        $eventDetails->venue_post_code,
+                                        optional($eventDetails->venueCountry)->name,
+                                    ]);
+                                    $venueFullAddress = implode(', ', $venueAddressParts);
+                                @endphp
+                                @if($venueFullAddress)
+                                    <div class="hero-stat">
+                                        <div class="hero-stat-icon">
+                                            <i class="fi fi-rr-marker"></i>
+                                        </div>
+                                        <div>
+                                            <div class="stat-label">Venue</div>
+                                            <div class="hero-stat-val">
+                                                {{ $venueFullAddress }}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                @endif
                             @endif
                         </div>
                     </div>
