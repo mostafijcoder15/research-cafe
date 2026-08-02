@@ -1713,17 +1713,28 @@
                                     <span class="info-val info-val--primary">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                                 </div>
                                 @if($isInPerson)
-                                    <div class="info-row info-row--block">
-                                        <div class="info-row-inner">
-                                            <i class="fi fi-rr-home info-icon"></i>
-                                            <span class="info-key">Venue</span>
-                                            <span class="info-val ms-auto">
-                                                {{ $workshopDetails->venue_city }}, 
-                                                {{ $workshopDetails->venueCountry->name ?? ''}}
-                                            </span>
+                                    @php
+                                        $venueAddressParts = array_filter([
+                                            $workshopDetails->venue_name,
+                                            $workshopDetails->venue_address,
+                                            $workshopDetails->venue_city,
+                                            $workshopDetails->venue_post_code,
+                                            optional($workshopDetails->venueCountry)->name,
+                                        ]);
+                                        $venueFullAddress = implode(', ', $venueAddressParts);
+                                    @endphp
+                                    @if($venueFullAddress)
+                                        <div class="info-row info-row--block">
+                                            <div class="info-row-inner">
+                                                <i class="fi fi-rr-home info-icon"></i>
+                                                <span class="info-key">Venue</span>
+                                                <span class="info-val ms-auto">
+                                                    {{ $venueFullAddress }}
+                                                </span>
+                                            </div>
+                                            <!-- <div class="info-hint">{{ $venueFullAddress }}</div> -->
                                         </div>
-                                        {{-- <div class="info-hint">TBA — confirmed on registration</div> --}}
-                                    </div>
+                                    @endif
                                 @endif
 
                                 <div class="info-row">  
@@ -1791,8 +1802,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="info-row info-row--block-sm">
-                                    @if(!empty($workshopDetails->registration_deadline))
+                                @if(!empty($workshopDetails->registration_deadline))
+                                    <div class="info-row info-row--block-sm"> 
                                         <div class="info-row-inner">
                                             <i class="fi fi-rr-calendar-clock info-icon"></i>
                                             <span class="info-key">Reg. Deadline</span>
@@ -1821,9 +1832,9 @@
                                             <div class="info-hint--warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </div>
-                                        @endif 
-                                    @endif 
-                                </div>
+                                        @endif  
+                                    </div>
+                                @endif 
                                 <div class="info-row info-row--block-sm">
                                     @php 
                                         $classType = $workshopDetails->action_type == 'publish'

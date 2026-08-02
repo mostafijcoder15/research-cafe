@@ -1722,17 +1722,28 @@
                                     <span class="info-val info-val--primary">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                                 </div>
                                 @if($isInPerson)
-                                    <div class="info-row info-row--block">
-                                        <div class="info-row-inner">
-                                            <i class="fi fi-rr-home info-icon"></i>
-                                            <span class="info-key">Venue</span>
-                                            <span class="info-val ms-auto">
-                                                {{ $courseDetails->venue_city }}, 
-                                                {{ $courseDetails->venueCountry->name ?? ''}}
-                                            </span>
+                                    @php
+                                        $venueAddressParts = array_filter([
+                                            $courseDetails->venue_name,
+                                            $courseDetails->venue_address,
+                                            $courseDetails->venue_city,
+                                            $courseDetails->venue_post_code,
+                                            optional($courseDetails->venueCountry)->name,
+                                        ]);
+                                        $venueFullAddress = implode(', ', $venueAddressParts);
+                                    @endphp
+                                    @if($venueFullAddress)
+                                        <div class="info-row info-row--block">
+                                            <div class="info-row-inner">
+                                                <i class="fi fi-rr-home info-icon"></i>
+                                                <span class="info-key">Venue</span>
+                                                <span class="info-val ms-auto">
+                                                    {{ $venueFullAddress }}
+                                                </span>
+                                            </div> 
+                                            <!-- <div class="info-hint">{{ $venueFullAddress }}</div> --> 
                                         </div>
-                                        {{-- <div class="info-hint">TBA — confirmed on registration</div> --}}
-                                    </div>
+                                    @endif
                                 @endif
                                  
                                 <div class="info-row">  
@@ -1798,8 +1809,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="info-row info-row--block-sm">
-                                    @if(!empty($courseDetails->registration_deadline))
+                                @if(!empty($courseDetails->registration_deadline))
+                                    <div class="info-row info-row--block-sm">
                                         <div class="info-row-inner">
                                             <i class="fi fi-rr-calendar-clock info-icon"></i>
                                             <span class="info-key">Reg. Deadline</span>
@@ -1829,8 +1840,8 @@
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </div>
                                         @endif 
-                                    @endif 
-                                </div>
+                                    </div>
+                                @endif 
                                 <div class="info-row info-row--block-sm">
                                     @php 
                                         $classType = $courseDetails->action_type == 'publish'

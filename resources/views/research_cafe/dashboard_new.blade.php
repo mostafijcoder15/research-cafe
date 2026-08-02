@@ -1428,7 +1428,7 @@
                     <div class="ps-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col-lg-8 col-md-7 py-4">
-                                <div class="sec-eyebrow">Member Dashboardujhygfujyf</div>
+                                <div class="sec-eyebrow">Member Dashboard</div>
                                 <div class="welcome-flex">
                                     <div class="left">
                                         @php

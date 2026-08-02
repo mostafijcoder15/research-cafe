@@ -269,6 +269,9 @@
         height: 30px;
         border-radius: 8px;
     }
+    .rc-card .rc-card-body .list-rows.member-list .list-row .list-val {
+        font-weight: 300;
+    }
     .rc-card .rc-card-body .list-rows.member-list .list-row .list-val .light-text {
         font-weight: 400;
     }
@@ -894,7 +897,7 @@
                                                         
                                                         <div class="d-flex flex-column">
                                                             <a href="{{ url('/admin/member-profile/' .$row->id)}}">
-                                                            <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                                            <span class="theme-bold" style="font-size: 13px;">{{$row->first_name }} {{$row->last_name }}</span>
                                                             </a>
                                                             <div class="{{ $classMap[$row->current_level] ?? '' }}">
                                                                 {{ $levelMap[$row->current_level] ?? '' }}
