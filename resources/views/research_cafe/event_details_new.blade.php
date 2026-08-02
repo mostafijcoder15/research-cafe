@@ -878,10 +878,8 @@
 }
 
 .hero.with-banner{
-    position: relative;
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
 }
 .hero.with-banner::after {
     content: "";
@@ -956,13 +954,14 @@ course-page
             </div>
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
-                <div class="hero"
-                    @if(!empty($eventDetails->banner))
-                        style="background-image: url('{{ tmp_aws_media($eventDetails->banner) }}'); position: relative;
-                        background-size: cover;
-                        background-position: center;
-                        background-repeat: no-repeat;"
-                    @endif
+                @php
+                    $featuredBannerUrl = !empty($eventDetails->banner)
+                        ? tmp_aws_media($eventDetails->banner)
+                        : '';
+                    $featuredBannerUrl = $featuredBannerUrl ?: '';
+                @endphp
+                <div class="hero with-banner"
+                    style="background-image: url('{{ $featuredBannerUrl }}')"
                 >
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
