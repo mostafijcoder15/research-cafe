@@ -954,7 +954,7 @@ course-page
             </div>
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
-                <div class="hero {{ !empty($eventDetails->banner) ? 'with-banner' : '' }}"
+                <div class="hero {{ empty($eventDetails->banner) ? 'with-banner' : '' }}"
                     @if(!empty($eventDetails->banner))
                         style="background-image: url('{{ tmp_aws_media($eventDetails->banner) }}');"
                     @endif
@@ -1231,12 +1231,12 @@ course-page
                         <div class="rc-card pb mb-3">
                             <div class="sec-label">About This {{$contentType}}</div>
                             <div class="row g-2">
-                                <div class="{{ !empty($eventDetails->banner) ? 'col-md-6' : 'col-md-12' }}">
+                                <div class="col-md-12">
                                     <div class="description">
                                         {!! $eventDetails->description !!}
                                     </div>
                                 </div>
-                                @if(!empty($eventDetails->banner))
+                                <!-- @if(!empty($eventDetails->banner))
                                     <div class="col-md-6">
                                         <div class="review-banner-placeholder">
                                             <img src="{{ $eventDetails->banner ? tmp_aws_media($eventDetails->banner) : asset('/web/images/1200360.png') }}"
@@ -1246,7 +1246,7 @@ course-page
                                             <span class="text-muted-sm">Event Banner</span> --}}
                                         </div>
                                     </div>
-                                @endif
+                                @endif -->
                             </div>
                             <div class="about-bottom">
                                 <div class="row">
@@ -1356,60 +1356,7 @@ course-page
                                             @endif
                                         </div>
                                     </div>
-                                @endforeach
-                                {{-- <div class="agenda-row">
-                                    <div class="gen-bdg-bold">09:30-11:00</div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                                {{-- <div class="agenda-row">
-                                    <div class="gen-bdg-bold">09:30-11:00</div>
-                                    <div class="flex-grow-1">
-                                    <div class="ag-title">Panel: AI Adoption Journeys</div>
-                                    <div class="ag-desc">Three enterprise leaders share first-hand experiences deploying AI at scale — what worked, what didn't, and what they'd do differently.</div>
-                                    </div>
-                                    <div class="ag-dur">90 min</div>
-                                </div>
-                                <div class="agenda-row">
-                                    <div class="gen-bdg-bold">11:00-11:15</div>
-                                    <div class="flex-grow-1">
-                                    <div class="ag-title">Networking Break</div>
-                                    <div class="ag-desc">Coffee break and open networking via breakout rooms.</div>
-                                    </div>
-                                    <div class="ag-dur">15 min</div>
-                                </div>
-                                <div class="agenda-row">
-                                    <div class="gen-bdg-bold">11:15-13:00</div>
-                                    <div class="flex-grow-1">
-                                    <div class="ag-title">Workshop: Building Your AI Roadmap</div>
-                                    <div class="ag-desc">Hands-on group exercise with facilitated breakout rooms. Teams will map AI readiness and define 90-day action plans.</div>
-                                    </div>
-                                    <div class="ag-dur">1h 45m</div>
-                                </div>
-                                <div class="agenda-row">
-                                    <div class="gen-bdg-bold">13:00-14:00</div>
-                                    <div class="flex-grow-1">
-                                    <div class="ag-title">Lunch Break</div>
-                                    <div class="ag-desc">Informal lunch and peer networking.</div>
-                                    </div>
-                                    <div class="ag-dur">60 min</div>
-                                </div>
-                                <div class="agenda-row">
-                                    <div class="gen-bdg-bold">14:00-16:00</div>
-                                    <div class="flex-grow-1">
-                                    <div class="ag-title">Deep-Dive Tracks</div>
-                                    <div class="ag-desc">Parallel sessions — choose from Data Governance, MLOps in Production, and Responsible AI Frameworks.</div>
-                                    </div>
-                                    <div class="ag-dur">2 hours</div>
-                                </div>
-                                <div class="agenda-row">
-                                    <div class="gen-bdg-bold">16:00-17:00</div>
-                                    <div class="flex-grow-1">
-                                    <div class="ag-title">Q&amp;A Panel + Closing Remarks</div>
-                                    <div class="ag-desc">Open Q&amp;A with all speakers, synthesis of the day's themes, and closing remarks.</div>
-                                    </div>
-                                    <div class="ag-dur">60 min</div>
-                                </div> --}}
+                                @endforeach 
                             </div>
                         @endif
                         <!-- Speakers -->
