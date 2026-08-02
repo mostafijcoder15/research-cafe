@@ -956,9 +956,12 @@ course-page
             </div>
             <div class="col-md-12">
                 <!-- ── Hero Banner ── -->
-                <div class="hero {{ !empty($eventDetails->banner) ? 'with-banner' : '' }}"
+                <div class="hero"
                     @if(!empty($eventDetails->banner))
-                        style="background-image: url('{{ tmp_aws_media($eventDetails->banner) }}');"
+                        style="background-image: url('{{ tmp_aws_media($eventDetails->banner) }}'); position: relative;
+                        background-size: cover;
+                        background-position: center;
+                        background-repeat: no-repeat;"
                     @endif
                 >
                     <div class="hero-bg"></div>
