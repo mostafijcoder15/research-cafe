@@ -960,8 +960,10 @@ course-page
                         : '';
                     $featuredBannerUrl = $featuredBannerUrl ?: '';
                 @endphp
-                <div class="hero with-banner"
+                <div class="hero @if($featuredBannerUrl) with-banner @endif"
+                @if($featuredBannerUrl)
                     style="background-image: url('{{ $featuredBannerUrl }}')"
+                @endif
                 >
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
