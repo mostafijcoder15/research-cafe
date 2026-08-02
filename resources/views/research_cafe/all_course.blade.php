@@ -11,6 +11,122 @@
 .hero .hero-content h1 em {
     color: var(--accent-c);
 }
+/* ─── Filter ─── */
+.form_box {
+    background: #fff;
+    border-radius: 0.375rem;
+    display: flex;
+    width: 100%;
+    border: 1px solid #afaad62e;
+}
+.form_box .items {
+    background: #ddd2db;
+    padding: 0.5rem 1rem .95rem;
+    width: 100%;
+    border-radius: .375rem;
+}
+.form_box .btns {
+    width: 11rem;
+    padding: 0.5rem 1rem;
+    align-content: center;
+}
+.form_box .btns .btn {
+    padding: 8px 20px;
+}
+.form_box .btns .btn.gen_btn_cl {
+    padding: 8px 11px;
+}
+.form_box .btns .btn.gen_btn_cl .fi {
+    font-size: inherit;
+}
+.form_box .float_item {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.form_box .float_item input {
+    padding: 1rem 0.8rem 0.5rem 3.25rem;
+    border: 1px solid #d0d7df;
+    border-radius: 0.375rem;
+    outline: none;
+    color: rgb(57, 59, 62);
+    font-weight: 500;
+font-size: .9rem;
+}
+.form_box .float_item input:focus{
+    border-color: #afaad6;
+}
+.form_box .float_item label {
+    position: absolute;
+    left: 3rem;
+    top: .8rem;
+    font-size: .85rem;
+    font-weight: 400;
+    color: #585757;
+    pointer-events: none;
+    transition: 0.2s ease all;
+    background: white;
+    padding: 0 4px;
+}
+.form_box .float_item input:focus + label,
+.form_box .float_item input:not(:placeholder-shown) + label {
+    top: 0.15rem;
+    left: 2.875rem;
+    font-weight: 500;
+    font-size: .8rem;
+    color: #585757;
+}
+.form_box .float_item .logo{
+    width: 2rem;
+    height: 2.2rem;
+    position: absolute;
+    top: .525rem;
+    left: .5rem;
+}
+.form_box .float_item.no_logo input {
+    padding: 1rem 0.8rem 0.5rem 0.8rem;
+}
+.form_box .float_item.no_logo label{
+    left: 0.55rem;
+    width: stretch;
+}
+.form_box .float_item.no_logo input:focus + label, .form_box .float_item.no_logo input:not(:placeholder-shown) + label{
+    left: 0.425rem;
+}
+.form_box .float_item select {
+    padding: 1rem 0.8rem 0.5rem 0.8rem;
+    border: 1px solid #d0d7df;
+    border-radius: 0.375rem;
+    outline: none;
+    color: rgb(57, 59, 62);
+    font-weight: 500;
+font-size: .9rem;
+    appearance: none;
+    background: white;
+}
+.form_box .float_item select:focus {
+    border-color: #afaad6;
+}
+.form_box .float_item select + label {
+    position: absolute;
+    left: 0.55rem;
+    top: .8rem;
+    font-size: .85rem;
+    font-weight: 400;
+    color: #585757;
+    pointer-events: none;
+    transition: 0.2s ease all;
+    background: white;
+    padding: 0 4px;
+}
+.form_box .float_item select:focus + label,
+.form_box .float_item select.has-value + label {
+    top: 0.15rem;
+    left: 0.425rem;
+    font-weight: 500;
+    font-size: .8rem;
+    color: #585757;
+}
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;
@@ -275,6 +391,73 @@
                     </div>
                     <div class="hero-rule"></div>
                 </div>
+                <div class="form_box mb-4">
+                    <div class="items">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="float_item mt-2 no_logo">
+                                    <input type="text" id="search_text" name="search_text" placeholder="" autocomplete="off">
+                                    <label for="search_text">Search by course name or keywords</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="format" id="session_format">
+                                        <option disabled selected value="">Choose one....</option>
+                                        <option value="online">Online</option>
+                                        <option value="in_person">In Person</option>
+                                    </select>
+                                    <label for="session_format">Choose Format</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <input type="text" id="date_range" class="date-range" name="date_range" placeholder="" autocomplete="off">
+                                    <label for="date_range">Search by Date</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="suitable_for" id="suitable_for">
+                                        <option disabled selected value="">Choose one....</option>
+                                        <option value="">Opt one</option>
+                                        <option value="">Opt two</option>
+                                    </select>
+                                    <label for="suitable_for">Suitable For</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="admission_type" id="admission_type">
+                                        <option disabled selected value="">Choose one....</option>
+                                        <option value="free">Free</option>
+                                        <option value="paid">Paid</option>
+                                    </select>
+                                    <label for="admission_type">Admission Type</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="audience_country" id="audience_country">
+                                        <option disabled selected value="">Choose one....</option>
+                                        @foreach($countries as $country)
+                                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label for="audience_country">Audience Country</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-12 text-end">
+                                <a href="javascript:void(0)" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
+                                <button type="button" class="btn gen_btn search_button">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Upcoming Course -->
                 <div class="upcoming-section course mb-4">
                     <div class="row">
@@ -473,6 +656,14 @@
 
 @push('js')
 <script>
-
+$(document).ready(function () {
+    // Date range picker
+    $(".date-range").flatpickr({
+        mode: 'range',
+        dateFormat: 'd-m-Y',
+        minDate: 'today',
+        allowInput: false
+    });
+});
 </script>
 @endpush
