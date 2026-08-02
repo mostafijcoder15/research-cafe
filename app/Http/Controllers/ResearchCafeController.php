@@ -233,12 +233,15 @@ class ResearchCafeController extends Controller
 
         $page_sl = new PageSL($events);
 
+        $countries = Country::where('status', 1)->orderBy('name', 'asc')->get();
+
         $data = [
             'events'=> $events,
             'page_sl' => $page_sl,
             'totalUpcoming' => $totalUpcoming,
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
+            'countries' => $countries,
         ];
 
         return view('research_cafe.all_event', $data);
@@ -281,12 +284,15 @@ class ResearchCafeController extends Controller
 
         $page_sl = new PageSL($events);
 
+        $countries = Country::where('status', 1)->orderBy('name', 'asc')->get();
+
         $data = [
             'events'=> $events,
             'page_sl' => $page_sl,
             'totalUpcoming' => $totalUpcoming,
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
+            'countries' => $countries,
         ];
         return view('research_cafe.all_course', $data);
     }
@@ -328,12 +334,15 @@ class ResearchCafeController extends Controller
 
         $page_sl = new PageSL($events);
 
+        $countries = Country::where('status', 1)->orderBy('name', 'asc')->get();
+
         $data = [
             'events'=> $events,
             'page_sl' => $page_sl,
             'totalUpcoming' => $totalUpcoming,
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
+            'countries' => $countries,
         ];
         return view('research_cafe.all_workshop', $data);
     }

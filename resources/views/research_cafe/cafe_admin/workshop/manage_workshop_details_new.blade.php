@@ -64,6 +64,26 @@
 .hero .hero-content .stat-value{
     font-size: 16px;
 }
+.hero .hero-content .audience-badge {
+    background: var(--success);
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 20px;
+    padding: 0 22px;
+    right: 0;
+    position: absolute;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    top: 1.5rem;
+}
+.hero .hero-content .audience-badge span:last-child {
+    margin-left: 1rem;
+    padding-left: 1rem;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-left: 1px solid #9a95bf;
+}
 
 /* ── COUNTDOWN ── */
 .countdown-badge {
@@ -77,6 +97,7 @@
 	text-align: center;
 	min-width: 238px;
 	overflow: hidden;
+    margin-top: 5rem;
 }
 
 .countdown-badge::before {
@@ -1170,11 +1191,14 @@
     }
     .hero .hero-content .action-box {
         position: absolute;
-        right: 1.5rem;
-        top: .25rem;
+        right: 11.25rem;
+        top: 1.65rem;
+        z-index: 1;
+    }
+    .hero .hero-content .action-box button {
+        padding: 8px 12px;
     }
     .hero .hero-content .action-box button .fi {
-        margin-right: 6px;
         font-size: .65rem;
     }
 
@@ -1199,9 +1223,13 @@
                     <div class="hero-blob-purple"></div>
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
+                        <span class="gen-badge audience-badge ms-2">
+                            {{ $workshopDetails->admission_type == "free" ? "Free" : "Paid"}}
+                            <span>Workshop</span>
+                        </span>
                         <div class="action-box">
-                            <button type="button" class="btn-rc-light me-1"><i class="fi fi-rr-pencil"></i>Edit</button>
-                            <button type="button" class="btn-rc-light"><i class="fi fi-rr-trash"></i>Delete</button>
+                            <button type="button" class="btn-rc-light me-1"><i class="fi fi-rr-pencil"></i></button>
+                            <button type="button" class="btn-rc-light"><i class="fi fi-rr-trash"></i></button>
                         </div>
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
