@@ -114,13 +114,9 @@
                                             ? number_format((float) $payAmount, 0)
                                             : number_format((float) $payAmount, 2);
                                     @endphp
-                                    @if((float) $payAmount == 0)
-                                        <div class="light-text">Free</div>
-                                    @else
+                                    @if((float) $payAmount > 0)
                                         <div class="light-text">{{ trim($payCurrency . ' ' . $formattedPayAmount) }}</div>
                                     @endif
-                                @elseif($paymentLabel == 'Free')
-                                    <div class="light-text">Free</div>
                                 @endif
                             </td>
                             <td class="text-center">
