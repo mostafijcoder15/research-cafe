@@ -1744,6 +1744,7 @@ class AjaxController extends Controller
                 'items' => 'required|array|min:1',
                 'items.*.id' => 'required|integer|exists:seat_reservation_memberships,id',
                 'items.*.attendance_status' => 'required|in:confirmed,attended,absent,pending',
+                'items.*.host_fee' => 'nullable|numeric|min:0',
             ]);
 
             if ($validator->fails()) {
@@ -1756,9 +1757,16 @@ class AjaxController extends Controller
 
             $saved = 0;
             foreach ($req->items as $item) {
+                $data = ['attendance_status' => $item['attendance_status']];
+                if (array_key_exists('host_fee', $item)) {
+                    $data['host_fee'] = $item['host_fee'] === '' || $item['host_fee'] === null
+                        ? null
+                        : $item['host_fee'];
+                }
+
                 $updated = SeatReservationMembership::where('id', $item['id'])
                     ->where('event_id', $event->id)
-                    ->update(['attendance_status' => $item['attendance_status']]);
+                    ->update($data);
 
                 if ($updated) {
                     $saved++;
@@ -1768,6 +1776,7 @@ class AjaxController extends Controller
             return response([
                 'msg' => "Attendance saved for {$saved} member" . ($saved !== 1 ? 's' : '') . '.',
                 'saved' => $saved,
+                'host_fee_total' => (float) SeatReservationMembership::where('event_id', $event->id)->sum('host_fee'),
             ]);
 
         }elseif($name=="save_session_attendance"){
@@ -1775,6 +1784,7 @@ class AjaxController extends Controller
             $validator = \Validator::make($req->all(), [
                 'id' => 'required|integer|exists:seat_reservation_memberships,id',
                 'attendance_status' => 'required|in:confirmed,attended,absent,pending',
+                'host_fee' => 'nullable|numeric|min:0',
             ]);
 
             if ($validator->fails()) {
@@ -1785,12 +1795,19 @@ class AjaxController extends Controller
             $reservation = SeatReservationMembership::where('id', $req->id)->firstOrFail();
 
             $reservation->attendance_status = $req->attendance_status;
+            if ($req->has('host_fee')) {
+                $reservation->host_fee = $req->host_fee === '' || $req->host_fee === null
+                    ? null
+                    : $req->host_fee;
+            }
             $reservation->save();
 
             return response([
                 'msg' => 'Attendance saved successfully.',
                 'id' => $reservation->id,
                 'attendance_status' => $reservation->attendance_status,
+                'host_fee' => $reservation->host_fee,
+                'host_fee_total' => (float) SeatReservationMembership::where('event_id', $reservation->event_id)->sum('host_fee'),
             ]);
 
         }elseif($name=="delete_session_member"){

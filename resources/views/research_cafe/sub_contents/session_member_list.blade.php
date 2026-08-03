@@ -104,7 +104,25 @@
                                     <span class="gen-badge user-type {{ $typeClass }}">{{ $typeLabel }}</span>
                                 @endif
                             </td>
-                            <td class="text-center"><span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span></td>
+                            <td class="text-center">
+                                <span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span>
+                                @if($paymentLabel == 'Paid')
+                                    @php
+                                        $payAmount = $reservation->paid_amount ?? $reservation->total_amount ?? optional($event ?? null)->admission_amount ?? 0;
+                                        $payCurrency = $reservation->currency ?? optional($event ?? null)->admission_currency ?? '';
+                                        $formattedPayAmount = fmod((float) $payAmount, 1) == 0
+                                            ? number_format((float) $payAmount, 0)
+                                            : number_format((float) $payAmount, 2);
+                                    @endphp
+                                    @if((float) $payAmount == 0)
+                                        <div class="light-text">Free</div>
+                                    @else
+                                        <div class="light-text">{{ trim($payCurrency . ' ' . $formattedPayAmount) }}</div>
+                                    @endif
+                                @elseif($paymentLabel == 'Free')
+                                    <div class="light-text">Free</div>
+                                @endif
+                            </td>
                             <td class="text-center">
                                 <div class="dropdown badge-drop att-drop">
                                     <div class="gen-badge att-sel att-{{ $attStatus }} dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-val="{{ $attStatus }}">

@@ -619,11 +619,14 @@
                                 @php
                                     $currency = $earnings['currency'] ?? '£';
                                     $feePerMember = (float) ($earnings['fee_per_member'] ?? 0);
+                                    $isPaidSession = (bool) ($earnings['is_paid'] ?? false);
                                     $paidCount = (int) ($earnings['paid_count'] ?? 0);
                                     $waivedCount = (int) ($earnings['waived_count'] ?? 0);
                                     $gross = (float) ($earnings['gross'] ?? 0);
                                     $commission = (float) ($earnings['commission'] ?? 0);
                                     $hostShare = (float) ($earnings['host_share'] ?? 0);
+                                    $commissionPercent = (float) ($earnings['commission_percent'] ?? 30);
+                                    $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 70);
                                     $formatMoney = function ($amount) use ($currency) {
                                         return $currency . number_format((float) $amount, 2);
                                     };
@@ -633,37 +636,47 @@
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl">Session fee / per member</span>
-                                            <span class="fee-val" id="fee-per-member">{{ $formatMoney($feePerMember) }}</span>
+                                            <span class="fee-val" id="fee-per-member">
+                                                {{ $isPaidSession ? $formatMoney($feePerMember) : 'Free' }}
+                                            </span>
                                         </div>
                                         <div class="fee-row">
                                             <span class="fee-lbl">Paid registrations</span>
                                             <span class="fee-val" id="fee-paid-count">
-                                                {{ $paidCount }} member{{ $paidCount !== 1 ? 's' : '' }}
+                                                @if($isPaidSession)
+                                                    {{ $paidCount }} member{{ $paidCount !== 1 ? 's' : '' }}
+                                                @else
+                                                    —
+                                                @endif
                                             </span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl">Gross collected</span>
-                                            <span class="fee-val" id="fee-gross">{{ $formatMoney($gross) }}</span>
+                                            <span class="fee-val" id="fee-gross">{{ $isPaidSession ? $formatMoney($gross) : '—' }}</span>
                                         </div>
                                         <div class="fee-row">
-                                            <span class="fee-lbl muted">Platform commission (30%)</span>
-                                            <span class="fee-val red" id="fee-commission">− {{ $formatMoney($commission) }}</span>
+                                            <span class="fee-lbl muted">Platform commission (<span id="fee-commission-pct">{{ rtrim(rtrim(number_format($commissionPercent, 2, '.', ''), '0'), '.') }}</span>%)</span>
+                                            <span class="fee-val red" id="fee-commission">{{ $isPaidSession ? '− ' . $formatMoney($commission) : '—' }}</span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl muted" id="fee-waived-label">
-                                                Waived fees ({{ $waivedCount }} member{{ $waivedCount !== 1 ? 's' : '' }})
+                                                @if($isPaidSession)
+                                                    Waived fees ({{ $waivedCount }} member{{ $waivedCount !== 1 ? 's' : '' }})
+                                                @else
+                                                    Waived fees
+                                                @endif
                                             </span>
-                                            <span class="fee-val fee-val-muted" id="fee-waived">{{ $formatMoney(0) }}</span>
+                                            <span class="fee-val fee-val-muted" id="fee-waived">{{ $isPaidSession ? $formatMoney(0) : '—' }}</span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-total-row">
-                                            <span class="fee-total-lbl">Your Share (70%)</span>
-                                            <span class="fee-total-val" id="fee-total">{{ $formatMoney($hostShare) }}</span>
+                                            <span class="fee-total-lbl">Your Share (<span id="fee-host-share-pct">{{ rtrim(rtrim(number_format($hostSharePercent, 2, '.', ''), '0'), '.') }}</span>%)</span>
+                                            <span class="fee-total-val" id="fee-total">{{ $isPaidSession ? $formatMoney($hostShare) : '—' }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -753,8 +766,12 @@ let currentStatus = @json($selectedStatus ?? 'upcoming');
 const sessionId = {{ (int) $sessionDetails->id }};
 const SESSION_FEE = {{ (float) ($earnings['fee_per_member'] ?? 0) }};
 const SESSION_CURRENCY = @json($earnings['currency'] ?? '£');
+const SESSION_IS_PAID = {{ !empty($earnings['is_paid']) ? 'true' : 'false' }};
+const SESSION_COMMISSION_PCT = {{ (float) ($earnings['commission_percent'] ?? 30) }};
+const SESSION_HOST_SHARE_PCT = {{ (float) ($earnings['host_share_percent'] ?? 70) }};
 let earningsPaidCount = {{ (int) ($earnings['paid_count'] ?? 0) }};
 let earningsWaivedCount = {{ (int) ($earnings['waived_count'] ?? 0) }};
+let earningsGross = {{ (float) ($earnings['gross'] ?? 0) }};
 const saveableStatuses = ['completed', 'cancelled'];
 // DB-saved terminal status (empty if still active / not yet marked)
 const savedSessionStatus = @json($savedSessionStatus ?? '');
@@ -915,10 +932,15 @@ function saveAllAttendance(btnEl) {
     document.querySelectorAll('#membersBody tr[data-id]').forEach(tr => {
         const toggle = tr.querySelector('.att-sel');
         if (!toggle) return;
-        items.push({
+        const hostFeeInput = tr.querySelector('.host-fee-input');
+        const item = {
             id: tr.dataset.id,
             attendance_status: toggle.dataset.val || 'confirmed',
-        });
+        };
+        if (hostFeeInput) {
+            item.host_fee = hostFeeInput.value.trim() === '' ? null : hostFeeInput.value.trim();
+        }
+        items.push(item);
     });
 
     if (!items.length) {
@@ -945,7 +967,11 @@ function saveAllAttendance(btnEl) {
         });
         showToast(res.msg || ('Attendance saved for ' + items.length + ' members.'), 'success');
         updateAttendedCount();
-        updateBannerStats();
+        updateBannerStats(
+            typeof res.paid_count === 'number' ? res.paid_count : undefined,
+            typeof res.waived_count === 'number' ? res.waived_count : undefined,
+            typeof res.host_fee_total === 'number' ? res.host_fee_total : undefined
+        );
     }).fail(function (err) {
         resetBulkSaveButton(bulkBtn);
         const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to save attendance.';
@@ -959,8 +985,12 @@ function saveAllAttendance(btnEl) {
 function saveRow(btn) {
     const tr = btn.closest('tr');
     const toggle = tr ? tr.querySelector('.att-sel') : null;
+    const hostFeeInput = tr ? tr.querySelector('.host-fee-input') : null;
     const id = btn.dataset.id || (tr ? tr.dataset.id : null);
     const attendanceStatus = toggle ? (toggle.dataset.val || 'confirmed') : null;
+    const hostFee = hostFeeInput
+        ? (hostFeeInput.value.trim() === '' ? null : hostFeeInput.value.trim())
+        : null;
 
     if (!id || !attendanceStatus) {
         showToast('Unable to save this row.', 'error');
@@ -974,11 +1004,16 @@ function saveRow(btn) {
         _token: "{{ csrf_token() }}",
         id: id,
         attendance_status: attendanceStatus,
+        host_fee: hostFee,
     }).done(function (res) {
         btn.textContent = 'Saved ✓';
         btn.classList.add('saved');
         updateAttendedCount();
-        updateBannerStats();
+        updateBannerStats(
+            typeof res.paid_count === 'number' ? res.paid_count : undefined,
+            typeof res.waived_count === 'number' ? res.waived_count : undefined,
+            typeof res.host_fee_total === 'number' ? res.host_fee_total : undefined
+        );
         setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 3000);
         if (typeof pop_up_msg === 'function') {
             pop_up_msg(res.msg || 'Attendance saved successfully.');
@@ -1013,19 +1048,23 @@ function formatMoney(amount) {
     return SESSION_CURRENCY + Number(amount || 0).toFixed(2);
 }
 
-function updateBannerStats(paidCount, waivedCount) {
+function updateBannerStats(paidCount, waivedCount, grossTotal) {
     if (typeof paidCount === 'number') {
         earningsPaidCount = paidCount;
     }
     if (typeof waivedCount === 'number') {
         earningsWaivedCount = waivedCount;
     }
+    if (typeof grossTotal === 'number') {
+        earningsGross = grossTotal;
+    }
 
     const paid = earningsPaidCount;
     const waived = earningsWaivedCount;
-    const gross = paid * SESSION_FEE;
-    const commission = gross * 0.30;
-    const hostShare = gross * 0.70;
+    const gross = earningsGross;
+    const commission = gross * (SESSION_COMMISSION_PCT / 100);
+    const hostShare = gross * (SESSION_HOST_SHARE_PCT / 100);
+    const dash = '—';
 
     const paidEl = document.getElementById('fee-paid-count');
     const grossEl = document.getElementById('fee-gross');
@@ -1035,7 +1074,18 @@ function updateBannerStats(paidCount, waivedCount) {
     const totalEl = document.getElementById('fee-total');
     const perMemberEl = document.getElementById('fee-per-member');
 
-    if (perMemberEl) perMemberEl.textContent = formatMoney(SESSION_FEE);
+    if (perMemberEl) perMemberEl.textContent = SESSION_IS_PAID ? formatMoney(SESSION_FEE) : 'Free';
+
+    if (!SESSION_IS_PAID) {
+        if (paidEl) paidEl.textContent = dash;
+        if (grossEl) grossEl.textContent = dash;
+        if (commissionEl) commissionEl.textContent = dash;
+        if (waivedLabelEl) waivedLabelEl.textContent = 'Waived fees';
+        if (waivedEl) waivedEl.textContent = dash;
+        if (totalEl) totalEl.textContent = dash;
+        return;
+    }
+
     if (paidEl) paidEl.textContent = paid + ' member' + (paid !== 1 ? 's' : '');
     if (grossEl) grossEl.textContent = formatMoney(gross);
     if (commissionEl) commissionEl.textContent = '− ' + formatMoney(commission);

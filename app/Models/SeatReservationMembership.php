@@ -20,6 +20,7 @@ class SeatReservationMembership extends Model
         'status',
         'inline_payment',
         'attendance_status',
+        'host_fee',
         'comments',
         'payment_method',
         'transaction_id',

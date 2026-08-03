@@ -1508,25 +1508,38 @@ class ResearchCafeAdminController extends Controller
             ->count();
 
         $feePerMember = (float) ($sessionDetails->admission_amount ?? 0);
-        if (($sessionDetails->admission_type ?? '') !== 'paid') {
+        $isPaidSession = ($sessionDetails->admission_type ?? '') === 'paid';
+        if (! $isPaidSession) {
             $feePerMember = 0;
         }
 
         $currency = $sessionDetails->admission_currency ?: '£';
-        $gross = $paidCount * $feePerMember;
-        $commission = $gross * 0.30;
-        $hostShare = $gross * 0.70;
+        $gross = (float) SeatReservationMembership::where('event_id', $sessionDetails->id)->sum('host_fee');
+
+        $hostManagement = HostManagement::where('user_id', $sessionDetails->host_member_id)->first();
+        $hostSharePercent = (float) (($hostManagement->host_share ?? null) !== null && ($hostManagement->host_share ?? '') !== ''
+            ? $hostManagement->host_share
+            : 70);
+        $commissionPercent = (float) (($hostManagement->research_share ?? null) !== null && ($hostManagement->research_share ?? '') !== ''
+            ? $hostManagement->research_share
+            : max(0, 100 - $hostSharePercent));
+
+        $commission = $gross * ($commissionPercent / 100);
+        $hostShare = $gross * ($hostSharePercent / 100);
 
         $data = [
             'sessionDetails' => $sessionDetails,
             'earnings' => [
                 'currency' => $currency,
                 'fee_per_member' => $feePerMember,
+                'is_paid' => $isPaidSession,
                 'paid_count' => $paidCount,
                 'waived_count' => $waivedCount,
                 'gross' => $gross,
                 'commission' => $commission,
                 'host_share' => $hostShare,
+                'commission_percent' => $commissionPercent,
+                'host_share_percent' => $hostSharePercent,
             ],
         ];
 
