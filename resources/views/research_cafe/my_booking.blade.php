@@ -2,6 +2,12 @@
 @push('title') My Booking @endpush
 @push('css')
 <style>
+.hero .hero-content .sec-eyebrow {
+    color: var(--text-muted);
+}
+.hero .hero-content .sec-eyebrow::before {
+    background: var(--text-muted);
+}
 /* ─────────────────────────────────────────
    TYPE LEGEND
 ───────────────────────────────────────── */
@@ -662,7 +668,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Courses · Workshops · Events</div>
-                                <h1>My <em>Bookings</em></h1>
+                                <h1>My Bookings</h1>
                                 <p class="hero-sub">All your confirmed and paid bookings in one place. Your session link or venue address will appear directly in your booking confirmation 2 hours before each booking begins.</p>
                             </div>
                             <div class="col-auto">
@@ -690,12 +696,12 @@
                     <div class="hero-rule"></div>
                 </div>
                 <!-- Type legend -->
-                <div class="booking-type">
+                {{-- <div class="booking-type">
                     <span class="type-label">Booking types:</span>
                     <span class="type-chip event"><i class="fi fi-rr-calendar"></i>Event</span>
                     <span class="type-chip workshop"><i class="fi fi-rr-tools"></i>Workshop</span>
                     <span class="type-chip course"><i class="fi fi-rr-book-alt"></i>Course</span>
-                </div>
+                </div> --}}
                 <!-- NEXT-UP ALERT -->
                 @php
                     $eventStartDate = null;

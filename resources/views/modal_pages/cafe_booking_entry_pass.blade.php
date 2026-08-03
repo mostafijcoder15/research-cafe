@@ -155,11 +155,12 @@
             </div>
             <div class="pass-tear"></div>
             <div class="row mt-3">
-                <div class="col-md-8">
+                <div class="col-md-12">
                     <div class="text-label">Attendee</div>
+                </div>
+                <div class="col-md-8">
                     <div class="bold-line">{{$user->first_name ?? ''}} {{$user->last_name ?? ''}}</div>
                     <div class="text-label mb-2">Member No. {{$user->membership_number ?? ''}}</div>
-                    <span class="gen-badge green">✓ &nbsp;VALID FOR ENTRY</span>
                 </div>
                 <div class="col-md-4 text-end">
                     <div class="text-label">Booking Reference</div>
@@ -177,7 +178,7 @@
 </div>
 <div class="modal-footer-rc">
     <div class="modal-footer-actions">
-        
+        <span class="gen-badge green">✓ &nbsp;VALID FOR ENTRY</span>
     </div>
     <button class="btn-modal-rc">Save Pass (PDF)</button>
 </div>
