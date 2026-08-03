@@ -112,7 +112,19 @@
                                     @endif --}}
                                     <div class="d-flex flex-column gap-1">
                                         <span class="theme-bold">{{ $member->first_name }} {{ $member->last_name }}</span>
-                                        <span class="light-text mt-0">{{ $member->membership_number }}</span>
+                                        @if(!empty($member->membership_number) || !empty($reservation->ref_no))
+                                            <span class="light-text mt-0">
+                                                @if(!empty($member->membership_number))
+                                                    {{ $member->membership_number }}
+                                                @endif
+                                                @if(!empty($member->membership_number) && !empty($reservation->ref_no))
+                                                    <span class="mx-1">&bull;</span>
+                                                @endif
+                                                @if(!empty($reservation->ref_no))
+                                                    Ref: {{ $reservation->ref_no }}
+                                                @endif
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
