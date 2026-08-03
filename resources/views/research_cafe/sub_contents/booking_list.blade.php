@@ -1,3 +1,34 @@
+<style>
+    .link-reveal.address{
+        border-top: 1px solid var(--border);
+        border-radius: 0;
+        padding: 0;
+        background: none;
+        padding-top: .5rem;
+        margin-top: 0.75rem;
+        gap: .5rem;
+        margin-right: 2rem;
+    }
+    .link-reveal.address .fi{
+        color: inherit;
+        font-size: .825rem;
+        margin-top: 2px;        
+    }
+    .link-reveal.address .lr-label{
+        color: inherit;
+        font-size: .825rem;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: normal;      
+    }
+    .btns{
+        height: 4.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+</style>
+
 @if($allBookingList->count() > 0)
     @foreach($allBookingList as $booking)
             @php
@@ -99,7 +130,7 @@
                         <div class="month">{{ $startDateTime->format('M') }}</div>
                         <div class="year">{{ $startDateTime->format('Y') }}</div>
                     </div>
-                    <div class="time"><i class="fi fi-rr-clock"></i>{{ $startDateTime->format('g:i') }} – {{ $endDateTime->format('g:i') }}</div>
+                    {{-- <div class="time"><i class="fi fi-rr-clock"></i>{{ $startDateTime->format('g:i') }} – {{ $endDateTime->format('g:i') }}</div> --}}
                 </div> 
                 <div class="col card-info">
                     <div class="bk-top-row">
@@ -124,7 +155,10 @@
                         </div>
                     @endif --}}
                     <div class="icon-text mb-2">
-                        <div class="item"><i class="fi fi-rr-clock"></i>
+                        <div class="item">
+                            <i class="fi fi-rr-clock"></i>
+                            {{ $startDateTime->format('g:i') }} – {{ $endDateTime->format('g:i') }}
+                            <span class="mx-1">&bull;</span>
                             @if($hours > 0)
                                 {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
                             @endif 
@@ -132,6 +166,14 @@
                                 {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
                             @endif
                         </div>
+                        {{-- <div class="item"><i class="fi fi-rr-clock"></i>
+                            @if($hours > 0)
+                                {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
+                            @endif 
+                            @if($minutes > 0)  
+                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                            @endif
+                        </div> --}}
                         <div class="item">
                             @if($isOnline)
                                 <i class="fi fi-rr-computer"></i>
@@ -140,9 +182,12 @@
                             @endif 
                             {{ $isOnline ? 'Online' : 'In Person' }}
                         </div>
-                        @if($booking->level)
-                            <div class="item"><i class="fi fi-rr-book-alt"></i>{{ $expert_level[$booking->level] ?? ''}}</div>
-                        @endif
+                        {{-- @if($booking->level)
+                            <div class="item">
+                                <i class="fi fi-rr-book-alt"></i>
+                                {{ $expert_level[$booking->level] ?? ''}}
+                            </div>
+                        @endif --}}
                         @if($hostName && ($booking->create_type === 'course' || $booking->create_type === 'workshop'))
                         <div class="item">
                             <i class="fi fi-rr-user"></i>
@@ -174,7 +219,7 @@
                             </div>
                         @endif
                     @elseif($isInPerson)
-                        <div class="link-reveal">
+                        <div class="link-reveal address">
                             <i class="fi fi-rr-marker"></i> 
                             <div class="lr-label">
                                 {{ $booking->venue_name ?? '' }}
@@ -189,7 +234,7 @@
                     @endif 
                 </div>
                 <div class="col-auto text-end">
-                    <div class="text-end mb-3">
+                    <div class="text-end mb-2">
                         @if(!$isFree)
                             <div class="amount-green-bold">
                                 <i class="fi fi-rr-check me-1"></i> 
@@ -203,14 +248,16 @@
                         @endif
                         <div class="light-text mt-0">Admission fee</div>
                     </div>
-                    {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
-                    @if($isInPerson)
-                        <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                    @endif
-                    {{-- <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button> --}}
-                    @if(!$isFree && !empty($amount))
-                        <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - RESERVE A SEAT" data-eye_brow="Booking Confirmation">Confirmation</button>
-                    @endif
+                    <div class="btns">
+                        {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
+                        @if($isInPerson)
+                            <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                        @endif
+                        {{-- <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button> --}}
+                        @if(!$isFree && !empty($amount))
+                            <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - RESERVE A SEAT" data-eye_brow="Booking Confirmation">Confirmation</button>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
