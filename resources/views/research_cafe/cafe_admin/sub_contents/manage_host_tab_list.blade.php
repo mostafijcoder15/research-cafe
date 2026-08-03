@@ -135,12 +135,21 @@
                                             {{ $event->venue_session_link }}
                                         </a> 
                                     @else
-                                        <a href="javascript:void(0);" class="ms-2">
-                                            {{-- Research Hub, Gulshan-1, Dhaka --}}
-                                            {{ $event->venue_name ? '  ' . $event->venue_name : '' }}
-                                            {{ $event->venue_address ? ', ' . $event->venue_address  : '' }}
-                                            {{ $event->venue_city ? ', ' . $event->venue_city  : '' }} 
-                                        </a>
+                                        @php
+                                            $venueAddressParts = array_filter([
+                                                $event->venue_name,
+                                                $event->venue_address,
+                                                $event->venue_city,
+                                                $event->venue_post_code,
+                                                optional($event->venueCountry)->name,
+                                            ]);
+                                            $venueFullAddress = implode(', ', $venueAddressParts);
+                                        @endphp
+                                        @if($venueFullAddress)
+                                            <a href="javascript:void(0);" class="ms-2">
+                                                {{ $venueFullAddress }}
+                                            </a>
+                                        @endif
                                     @endif
                                 </span>
                             </div>

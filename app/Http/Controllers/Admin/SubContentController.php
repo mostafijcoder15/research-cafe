@@ -690,7 +690,7 @@ class SubContentController extends Controller
             $isDraftStatus  = $statusValue === 'draft';
 
             $hostEvents = Event::query()
-                ->with(['hostMember', 'hostCompany'])
+                ->with(['hostMember', 'hostCompany', 'venueCountry'])
                 ->withCount('event_reg_members')
                 ->where('status', 1)
                 ->whereIn('create_type', ['event', 'course', 'workshop'])
