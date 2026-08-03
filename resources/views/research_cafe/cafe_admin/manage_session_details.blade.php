@@ -625,8 +625,8 @@
                                     $gross = (float) ($earnings['gross'] ?? 0);
                                     $commission = (float) ($earnings['commission'] ?? 0);
                                     $hostShare = (float) ($earnings['host_share'] ?? 0);
-                                    $commissionPercent = (float) ($earnings['commission_percent'] ?? 30);
-                                    $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 70);
+                                    $commissionPercent = (float) ($earnings['commission_percent'] ?? 0);
+                                    $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 0);
                                     $formatMoney = function ($amount) use ($currency) {
                                         return $currency . number_format((float) $amount, 2);
                                     };
@@ -767,8 +767,8 @@ const sessionId = {{ (int) $sessionDetails->id }};
 const SESSION_FEE = {{ (float) ($earnings['fee_per_member'] ?? 0) }};
 const SESSION_CURRENCY = @json($earnings['currency'] ?? '£');
 const SESSION_IS_PAID = {{ !empty($earnings['is_paid']) ? 'true' : 'false' }};
-const SESSION_COMMISSION_PCT = {{ (float) ($earnings['commission_percent'] ?? 30) }};
-const SESSION_HOST_SHARE_PCT = {{ (float) ($earnings['host_share_percent'] ?? 70) }};
+const SESSION_COMMISSION_PCT = {{ (float) ($earnings['commission_percent'] ?? 0) }};
+const SESSION_HOST_SHARE_PCT = {{ (float) ($earnings['host_share_percent'] ?? 0) }};
 let earningsPaidCount = {{ (int) ($earnings['paid_count'] ?? 0) }};
 let earningsWaivedCount = {{ (int) ($earnings['waived_count'] ?? 0) }};
 let earningsGross = {{ (float) ($earnings['gross'] ?? 0) }};

@@ -1519,10 +1519,10 @@ class ResearchCafeAdminController extends Controller
         $hostManagement = HostManagement::where('user_id', $sessionDetails->host_member_id)->first();
         $hostSharePercent = (float) (($hostManagement->host_share ?? null) !== null && ($hostManagement->host_share ?? '') !== ''
             ? $hostManagement->host_share
-            : 70);
+            : 0);
         $commissionPercent = (float) (($hostManagement->research_share ?? null) !== null && ($hostManagement->research_share ?? '') !== ''
             ? $hostManagement->research_share
-            : max(0, 100 - $hostSharePercent));
+            : 0);
 
         $commission = $gross * ($commissionPercent / 100);
         $hostShare = $gross * ($hostSharePercent / 100);
