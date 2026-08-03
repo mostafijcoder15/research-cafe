@@ -148,6 +148,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchConsultantAgreement'])
                 ->name('cafe-consultant-agreement');
 
+        Route::get('create-workshop-course-guide',
+                [App\Http\Controllers\ResearchCafeController::class,'researchCreateWorkshopCourseGuide'])
+                ->name('cafe-create-workshop-course-guide');
+
         Route::get('host-registration',
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostRegistration'])
                 ->name('cafe-host-registration');
