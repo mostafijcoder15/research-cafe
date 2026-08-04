@@ -83,7 +83,19 @@
                                     @endif
                                     <div class="d-flex flex-column gap-1">
                                         <span class="theme-bold">{{ $member->first_name }} {{ $member->last_name }}</span>
-                                        <span class="light-text mt-0">{{ $member->membership_number }}</span>
+                                        @if(!empty($member->membership_number) || !empty($reservation->ref_no))
+                                            <span class="light-text mt-0">
+                                                @if(!empty($member->membership_number))
+                                                    {{ $member->membership_number }}
+                                                @endif
+                                                @if(!empty($member->membership_number) && !empty($reservation->ref_no))
+                                                    <span class="mx-1">&bull;</span>
+                                                @endif
+                                                @if(!empty($reservation->ref_no))
+                                                    Ref: {{ $reservation->ref_no }}
+                                                @endif
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -92,7 +104,21 @@
                                     <span class="gen-badge user-type {{ $typeClass }}">{{ $typeLabel }}</span>
                                 @endif
                             </td>
-                            <td class="text-center"><span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span></td>
+                            <td class="text-center">
+                                <span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span>
+                                @if($paymentLabel == 'Paid')
+                                    @php
+                                        $payAmount = $reservation->paid_amount ?? $reservation->total_amount ?? optional($event ?? null)->admission_amount ?? 0;
+                                        $payCurrency = $reservation->currency ?? optional($event ?? null)->admission_currency ?? '';
+                                        $formattedPayAmount = fmod((float) $payAmount, 1) == 0
+                                            ? number_format((float) $payAmount, 0)
+                                            : number_format((float) $payAmount, 2);
+                                    @endphp
+                                    @if((float) $payAmount > 0)
+                                        <div class="light-text">{{ trim($payCurrency . ' ' . $formattedPayAmount) }}</div>
+                                    @endif
+                                @endif
+                            </td>
                             <td class="text-center">
                                 <div class="dropdown badge-drop att-drop">
                                     <div class="gen-badge att-sel att-{{ $attStatus }} dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-val="{{ $attStatus }}">

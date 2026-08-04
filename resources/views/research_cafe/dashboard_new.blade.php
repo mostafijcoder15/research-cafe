@@ -2542,8 +2542,23 @@
                                                     <div class="flex-label">Trainer </div>
                                                     <div class="bold-line-sm">{{ $hostName }}</div>
                                                     @if(!empty($latestWorkshop->host_member_id))
-                                                        <div class="flex-label">{{ optional($latestWorkshop->hostMember)->designation }}</div>
-                                                        <div class="flex-label">{{ $hostUni }}, {{ optional(optional($latestWorkshop->hostMember)->instituteCountry)->name }}</div>
+                                                        @php
+                                                            $hostCountry = optional(optional($latestWorkshop->hostMember)->instituteCountry)->name;
+                                                        @endphp
+                                                        @if(!empty(optional($latestWorkshop->hostMember)->designation))
+                                                            <div class="flex-label">{{ optional($latestWorkshop->hostMember)->designation }}</div>
+                                                        @endif
+                                                        @if(!empty($hostUni) || !empty($hostCountry))
+                                                            <div class="flex-label" style="white-space: nowrap;">
+                                                                @if(!empty($hostUni) && !empty($hostCountry))
+                                                                    {{ $hostUni }}, {{ $hostCountry }}
+                                                                @elseif(!empty($hostUni))
+                                                                    {{ $hostUni }}
+                                                                @else
+                                                                    {{ $hostCountry }}
+                                                                @endif
+                                                            </div>
+                                                        @endif
                                                     @endif
                                                 </div>
                                             </div>

@@ -475,6 +475,24 @@
 	color: var(--text-muted);
 	padding-left: 23px;
 }
+.info-list .info-row.info-row--venue {
+	display: block;
+	overflow: hidden;
+}
+.info-list .info-row.info-row--venue .info-icon,
+.info-list .info-row.info-row--venue .info-key {
+	float: left;
+	margin-right: 8px;
+	line-height: 1.45;
+}
+.info-list .info-row.info-row--venue .info-venue-address {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--navy);
+	line-height: 1.45;
+	word-break: break-word;
+	white-space: normal;
+}
 .info-list .info-hint--warning {
 	font-size: 11px;
 	font-weight: 600;
@@ -1695,15 +1713,10 @@
                                         $venueFullAddress = implode(', ', $venueAddressParts);
                                     @endphp
                                     @if($venueFullAddress)
-                                        <div class="info-row info-row--block">
-                                            <div class="info-row-inner">
-                                                <i class="fi fi-rr-home info-icon"></i>
-                                                <span class="info-key">Venue</span>
-                                                <span class="info-val ms-auto">
-                                                    {{ $venueFullAddress }}
-                                                </span>
-                                            </div>
-                                            <!-- <div class="info-hint">{{ $venueFullAddress }}</div> -->
+                                        <div class="info-row info-row--venue">
+                                            <i class="fi fi-rr-home info-icon"></i>
+                                            <span class="info-key">Venue</span>
+                                            <span class="info-venue-address">{{ $venueFullAddress }}</span>
                                         </div>
                                     @endif
                                 @endif

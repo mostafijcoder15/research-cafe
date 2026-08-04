@@ -227,6 +227,7 @@ class SubContentController extends Controller
                 END
             ")
             ->orderBy('start_date', 'asc')
+            ->with('venueCountry')
             ->get();
 
             $data['hostEvents'] = $hostEvents;

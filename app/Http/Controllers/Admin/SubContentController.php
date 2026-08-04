@@ -690,7 +690,7 @@ class SubContentController extends Controller
             $isDraftStatus  = $statusValue === 'draft';
 
             $hostEvents = Event::query()
-                ->with(['hostMember', 'hostCompany'])
+                ->with(['hostMember', 'hostCompany', 'venueCountry'])
                 ->withCount('event_reg_members')
                 ->where('status', 1)
                 ->whereIn('create_type', ['event', 'course', 'workshop'])
@@ -847,11 +847,14 @@ class SubContentController extends Controller
                 ->where('inline_payment', 'waived')
                 ->count();
 
+            $hostFeeTotal = (float) SeatReservationMembership::where('event_id', $event->id)->sum('host_fee');
+
             $data = [
                 'sessionMembers' => $sessionMembers,
                 'event' => $event,
                 'paidCount' => $paidCount,
                 'waivedCount' => $waivedCount,
+                'hostFeeTotal' => $hostFeeTotal,
             ];
         }
 

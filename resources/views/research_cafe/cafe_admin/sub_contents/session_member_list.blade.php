@@ -112,7 +112,19 @@
                                     @endif --}}
                                     <div class="d-flex flex-column gap-1">
                                         <span class="theme-bold">{{ $member->first_name }} {{ $member->last_name }}</span>
-                                        <span class="light-text mt-0">{{ $member->membership_number }}</span>
+                                        @if(!empty($member->membership_number) || !empty($reservation->ref_no))
+                                            <span class="light-text mt-0">
+                                                @if(!empty($member->membership_number))
+                                                    {{ $member->membership_number }}
+                                                @endif
+                                                @if(!empty($member->membership_number) && !empty($reservation->ref_no))
+                                                    <span class="mx-1">&bull;</span>
+                                                @endif
+                                                @if(!empty($reservation->ref_no))
+                                                    Ref: {{ $reservation->ref_no }}
+                                                @endif
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -129,11 +141,28 @@
                             </td>
                             <td class="text-center">
                                 <span class="gen-badge {{ $paymentClass }}">{{ $paymentLabel }}</span>
-                                @if($paymentLabel == 'Paid') <div class="light-text">£50</div> @endif
+                                @if($paymentLabel == 'Paid')
+                                    @php
+                                        $payAmount = $reservation->paid_amount ?? $reservation->total_amount ?? optional($event ?? null)->admission_amount ?? 0;
+                                        $payCurrency = $reservation->currency ?? optional($event ?? null)->admission_currency ?? '';
+                                        $formattedPayAmount = fmod((float) $payAmount, 1) == 0
+                                            ? number_format((float) $payAmount, 0)
+                                            : number_format((float) $payAmount, 2);
+                                    @endphp
+                                    @if((float) $payAmount > 0)
+                                        <div class="light-text">{{ trim($payCurrency . ' ' . $formattedPayAmount) }}</div>
+                                    @endif
+                                @endif
                             </td>
                             <td class="text-center">
                                 <div class="d-flex gap-2 host-fee">
-                                    <input type="text" class="form-control" placeholder="Amount">
+                                    <input
+                                        type="text"
+                                        class="form-control host-fee-input"
+                                        name="host_fee"
+                                        placeholder="Amount"
+                                        value="{{ $reservation->host_fee !== null && $reservation->host_fee !== '' ? (fmod((float) $reservation->host_fee, 1) == 0 ? number_format((float) $reservation->host_fee, 0, '.', '') : number_format((float) $reservation->host_fee, 2, '.', '')) : '' }}"
+                                    >
                                 </div>
                             </td>
                             <td class="text-center">
@@ -151,7 +180,11 @@
                             </td>
                             <td class="text-center">
                                 <span class="light-text">
-                                    {{ !empty($reservation->created_at) ? \Carbon\Carbon::parse($reservation->created_at)->format('d M Y') : '' }} <br> 5:44 AM
+                                    @if(!empty($reservation->created_at))
+                                        {{ \Carbon\Carbon::parse($reservation->created_at)->format('d M Y') }}
+                                        <br>
+                                        {{ \Carbon\Carbon::parse($reservation->created_at)->format('g:i A') }}
+                                    @endif
                                 </span>
                             </td>
                             <td class="text-center">
@@ -194,6 +227,10 @@
 <script>
     if (typeof updateAttendedCount === 'function') updateAttendedCount();
     if (typeof updateBannerStats === 'function') {
-        updateBannerStats({{ (int) ($paidCount ?? 0) }}, {{ (int) ($waivedCount ?? 0) }});
+        updateBannerStats(
+            {{ (int) ($paidCount ?? 0) }},
+            {{ (int) ($waivedCount ?? 0) }},
+            {{ (float) ($hostFeeTotal ?? 0) }}
+        );
     }
 </script>
