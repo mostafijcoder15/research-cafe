@@ -464,7 +464,7 @@
                   <button type="submit" class="login_button my-3">{{ __('Send Request') }}</button>
                </form>
 
-               <p><a href="{{ url('/login') }}">Back to Main Login</a></p>
+               <p><a href="https://researchadmission.com/login">Back to Main Login</a></p>
             </div>
 
          </div>

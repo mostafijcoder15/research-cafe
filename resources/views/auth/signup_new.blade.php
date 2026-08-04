@@ -448,7 +448,7 @@
                               </div>
                            </form>
                                  <div class="col-md-12" style="">
-                                    <p class="text-center mt-3" style="font-weight: 400;"><span class="new-line">Already registered ?</span><a href="{{ url('/login') }}"><span class="click ms-1">Login Here </span></a></p>      
+                                    <p class="text-center mt-3" style="font-weight: 400;"><span class="new-line">Already registered ?</span><a href="https://researchadmission.com/login"><span class="click ms-1">Login Here </span></a></p>      
                                  </div>
                               </div>
                            </div>
