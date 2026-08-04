@@ -20,6 +20,11 @@
     font-weight: 700;
     margin-left: auto;
 }
+.stat-list .stat-row .stat-val .form-control {
+    padding: 6px 12px;
+    width: 6rem;
+    background: #fff;
+}
 .gen-badge.event {
     background: var(--primary-soft);
     color: var(--primary);
@@ -83,25 +88,34 @@
                 <div class="stat-row">
                     <span class="stat-label">Approval Status</span>
                     <span class="stat-val">
-                        {{-- <span class="gen-badge orange">Pending</span> --}}
-                        <span class="gen-badge green">Approved</span>
+                        <select name="" class="form-control" id="">
+                            <option value="">Choose one</option>
+                            <option value="">Pending</option>
+                            <option value="">Hold</option>
+                            <option value="">Approved</option>
+                        </select>
                     </span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Destination Wallet</span>
-                    <span class="stat-val">XXXX XXXX XXXX 1234</span>
+                    <span class="stat-val">Payment to Bank</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Invoice status</span>
                     <span class="stat-val">
-                        <span class="gen-badge orange">Pending</span>
-                        {{-- <span class="gen-badge green">Paid</span>
-                        <span class="gen-badge red">Cancelled</span> --}}
+                        <select name="" class="form-control" id="">
+                            <option value="">Choose one</option>
+                            <option value="">Pending</option>
+                            <option value="">Paid</option>
+                            <option value="">Cancelled</option>
+                        </select>
                     </span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Payment Date</span>
-                    <span class="stat-val">23 Jun 2026</span>
+                    <span class="stat-val">
+                        <input type="text" class="form-control pay_date" name="pay_date" placeholder="Choose date" value="" autocomplete="off" readonly="readonly">
+                    </span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Invoice Number</span>
@@ -132,6 +146,16 @@
         <button type="button" class="btn-rc-light">Cancel</button>
         <button type="button" class="btn-rc-light">Hold Approval</button>
     </div>
-    <button class="btn-modal-rc">Approve</button>
+    <button class="btn-modal-rc">Save</button>
 </div>
 @endsection
+
+<script>
+    $(document).ready(function () { 
+
+        $(".pay_date").flatpickr({
+            dateFormat: 'd-m-Y',
+            allowInput: false
+        });
+    });
+</script>
