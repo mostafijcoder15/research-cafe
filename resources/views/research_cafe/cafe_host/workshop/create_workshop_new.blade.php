@@ -1724,10 +1724,15 @@
                             <div class="col-lg-12">
                                 <div class="sec-eyebrow">Research Café · Workshop Creator</div>
                                 <h1>Create &amp; Publish The Next Workshop</h1>
-                                <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
-                                  
+                                <div class="row">
+                                    <div class="col-md-10">
+                                        <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
+                                    </div>
+                                    <div class="col-md-2 text-end">
+                                        <a href="{{ url('create-workshop-course-guide') }}" class="gen-badge act-link hov_clr"><i class="fi fi-rr-interrogation"></i>User Guide</a>
+                                    </div>
+                                </div>
                             </div>
-                           
                         </div>
                     </div>
                     <div class="hero-rule"></div>

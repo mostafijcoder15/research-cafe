@@ -40,6 +40,8 @@ class ModalController extends Controller{
 
         }elseif($name=="manage_community_view"){
 
+        }elseif($name=="payout_approval_details"){
+
         }elseif($name=="host_management"){
             $data['host_user'] = HostManagement::with('user')->find($req->id);
 

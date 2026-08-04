@@ -8,29 +8,12 @@
     .hero .hero-content .sec-eyebrow::before {
         background: var(--text-muted);
     }
-    .rc-card .party-box .item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--border);
-    }
-    .rc-card .party-box .item:last-child {
-        padding-bottom: 0;
-        border-bottom: none;
-    }
-    .rc-card .party-box .item .key {
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        color: #5a5780;
-    }
-    .rc-card .party-box .item .val {
-        font-size: 13px;
+    .rc-card .card-header-rc .card-icon {
+        line-height: 30px;
         font-weight: 600;
-        color: var(--navy);
-        text-align: right;
+    }
+    .rc-card p{
+        font-size: .85rem;
     }
     .table-card{
         border-radius: 0;
@@ -66,6 +49,29 @@
         border-radius: 50%;
         background: var(--primary);
     }
+    .rc-card .note-box {
+        margin-top: 14px;
+        padding: 12px 16px;
+        background: var(--surface-alt);
+        border-radius: var(--radius-sm);
+        font-size: 12px;
+        font-weight: 600;
+        color: #5a5780;
+        font-style: italic;
+        border-left: 3px solid var(--primary);
+        margin-bottom: 4px;
+    }
+    .rc-card .signature-box{
+        background: #f4f4f5;
+        border-radius: var(--radius);
+        padding: 1rem;
+    }
+    .rc-card .signature-box input.form-control,.rc-card .signature-box  select.form-control{
+        background: #fff;
+    }
+    .rc-card .signature-box .row .col-md-4:first-child input::placeholder{
+        font-style: italic;
+    }
 
 </style>
 @endpush
@@ -78,7 +84,7 @@
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="{{ url('host-dashboard') }}">Host Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Manage Session</li>
+                        <li class="breadcrumb-item active" aria-current="page">Consultant Agreement</li>
                     </ul>
                 </nav>
             </div>
@@ -100,8 +106,8 @@
                                 </span>
                                 <div class="mt-3">
                                     <span class="gen-badge dark-blue me-1">Freelance / Self-Employed</span>
-                                    <span class="gen-badge orange me-1">Free to Onboard</span>
-                                    <span class="gen-badge green me-1">70/30 First 50 Consultants</span>
+                                    <span class="gen-badge orange me-1">Draft</span>
+                                    <span class="gen-badge green me-1">Active</span>
                                 </div>
                             </div>
                             <div class="col-auto">
@@ -114,34 +120,78 @@
             </div>
             <div class="col-md-12 mb-4">
                 <div class="rc-card">
-                    <div class="card-header-rc with-sub mb-3">
+                    <div class="card-header-rc mb-3">
                         <div class="card-icon">
-                            <i class="fi fi-rr-info"></i>
+                            {{-- <i class="fi fi-rr-info"></i> --}}
+                            1
                         </div>
-                        <span class="card-title-rc">Parties</span>
-                        <span class="light-text">Lorem ipsum dolor sit amet, consectetur adipisicing.</span>
+                        <span class="card-title-rc">Parties & Role Summary</span>
                     </div>
                     <div class="rc-card-body p-0">
-                        <div class="party-box">
-                            <div class="item">
-                                <span class="key">Consultant name</span>
-                                <span class="val">Hello Cafe</span>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="table-card mt-2">
+                                    <div class="table-responsive">
+                                        <table class="table mb-0">
+                                            <tbody>
+                                                <tr>
+                                                    <td>Consultant name</td>
+                                                    <td>Hello Cafe</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Email address</td>
+                                                    <td>helc@gmail.com</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Institution</td>
+                                                    <td>Aston University</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Effective date</td>
+                                                    <td>20 Jan 2025</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="item">
-                                <span class="key">Email address</span>
-                                <span class="val">helc@gmail.com</span>
-                            </div>
-                            <div class="item">
-                                <span class="key">Institution / affiliation</span>
-                                <span class="val">Aston University</span>
-                            </div>
-                            <div class="item">
-                                <span class="key">Primary subject area(s)</span>
-                                <span class="val">Social Science</span>
-                            </div>
-                            <div class="item">
-                                <span class="key">Effective date</span>
-                                <span class="val">20 Jan 2025</span>
+                            <div class="col-md-8">
+                                <div class="table-card mt-2">
+                                    <div class="table-responsive">
+                                        <table class="table mb-0">
+                                            <tbody>
+                                                <tr>
+                                                    <td>Role</td>
+                                                    <td>Consultant, Research Café</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Engagement type</td>
+                                                    <td>Freelance / self-employed — not a Research Café employee</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Services</td>
+                                                    <td>Workshops, courses, and one-to-one consultancy (one-to-one consultancy launching soon)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Registration cost</td>
+                                                    <td>Free, no fee to onboard</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Compensation model</td>
+                                                    <td>70/30 for the first 50 Consultants; 50/50 thereafter (see Section 5)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Payment method</td>
+                                                    <td>Payment to bank</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Term</td>
+                                                    <td>12 months from the Effective Date, renewable (see Section 8)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -151,62 +201,7 @@
                 <div class="rc-card">
                     <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
-                            <i class="fi fi-rr-info"></i>
-                        </div>
-                        <span class="card-title-rc">Role Summary</span>
-                        <span class="light-text">Lorem ipsum dolor sit amet, consectetur adipisicing.</span>
-                    </div>
-                    <div class="rc-card-body p-0">
-                        <div class="table-card">
-                            <div class="table-responsive">
-                                <table class="table mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th style="width: 25%;">Field</th>
-                                            <th class="text-start">Detail</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>Role</td>
-                                            <td>Consultant, Research Café</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Engagement type</td>
-                                            <td>Freelance / self-employed — not a Research Café employee</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Services</td>
-                                            <td>Workshops, courses, and one-to-one consultancy (one-to-one consultancy launching soon)</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Registration cost</td>
-                                            <td>Free, no fee to onboard</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Compensation model</td>
-                                            <td>70/30 for the first 50 Consultants; 50/50 thereafter (see Section 5)</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Payment method</td>
-                                            <td>Payment to bank</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Term</td>
-                                            <td>12 months from the Effective Date, renewable (see Section 8)</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-12 mb-4">
-                <div class="rc-card">
-                    <div class="card-header-rc with-sub mb-3">
-                        <div class="card-icon">
-                            <i class="fi fi-rr-info"></i>
+                            2
                         </div>
                         <span class="card-title-rc">What the Consultant Confirms</span>
                         <span class="light-text">By signing this Agreement, the Consultant confirms the following:</span>
@@ -226,7 +221,7 @@
                 <div class="rc-card">
                     <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
-                            <i class="fi fi-rr-info"></i>
+                            3
                         </div>
                         <span class="card-title-rc">Minimum Activity Standards</span>
                         <span class="light-text">To remain in good standing as a Consultant, I agree to:</span>
@@ -246,7 +241,7 @@
                 <div class="rc-card">
                     <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
-                            <i class="fi fi-rr-info"></i>
+                            4
                         </div>
                         <span class="card-title-rc">Compensation & Payment</span>
                         <span class="light-text">Sessions delivered under this Agreement are compensated as a share of the fees collected from paid attendees, according to the following structure:</span>
@@ -277,6 +272,85 @@
                                     </tbody>
                                 </table>
                             </div>
+                            <p class="mt-3">Payment is made directly to the Consultant's verified bank account after a session is completed and attendance is confirmed, subject to admin approval. Where bank details require re-verification, payment will be held until verification is complete and the Consultant has been notified.</p>
+                            <div class="note-box">The compensation tier that applies to a Consultant is fixed at the time of onboarding and is based on onboarding order, not session date.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            5
+                        </div>
+                        <span class="card-title-rc">What This Agreement Does Not Do</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <ul class="clause-list mb-0">
+                            <li>This Agreement does not create an employment relationship, partnership, or joint venture between the Consultant and Research Café or Research Admission</li>
+                            <li>This Agreement does not guarantee a minimum number of sessions, members, or bookings</li>
+                            <li>This Agreement does not guarantee any minimum level of income — payment depends entirely on sessions running and reaching paid capacity</li>
+                            <li>This Agreement does not grant the Consultant authority to act, contract, or make commitments on behalf of Research Café or Research Admission</li>
+                            <li>This Agreement does not transfer ownership of Research Café's brand, platform, or member data to the Consultant</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            6
+                        </div>
+                        <span class="card-title-rc">Confidentiality & Conduct</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <p class="mb-0">The Consultant agrees to keep confidential any non-public information about Research Café's members, operations, or business shared in the course of this engagement, and to use member contact details only for the purpose of delivering the agreed session(s). The Consultant will conduct all sessions professionally, inclusively, and in a manner consistent with Research Café's community guidelines.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            7
+                        </div>
+                        <span class="card-title-rc">Term, Renewal & Termination</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <p class="mb-0">This Agreement runs for 12 months from the Effective Date and renews automatically for successive 12-month periods unless either party gives 30 days' written notice of non-renewal. Either party may terminate this Agreement earlier, with immediate effect, in the event of a material breach of its terms, or with 14 days' written notice for any other reason. Termination does not affect payment due for sessions already delivered prior to the termination date.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="rc-card">
+                    <div class="card-header-rc with-sub mb-3">
+                        <div class="card-icon">
+                            8
+                        </div>
+                        <span class="card-title-rc">Signatures</span>
+                        <span class="light-text">By signing below, the Consultant agrees to the terms set out in this Agreement. Fill in your details and click Save — your signature will be locked and time-stamped.</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <div class="signature-box">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label" for="">Signature (type full name to sign)</label>
+                                    <input type="text" class="form-control" name="signature" placeholder="Your signature" autocomplete="off">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="">Date</label>
+                                    <input type="text" class="form-control signature-date" name="signature_date" placeholder="Date" autocomplete="off">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="">Full name</label>
+                                    <input type="text" class="form-control" name="signature" placeholder="Full name" autocomplete="off">
+                                </div>
+                                <div class="col-md-12 mt-3 text-end">
+                                    <button type="button" class="btn gen_btn">Save Consultant Signature</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -289,6 +363,11 @@
 
 @push('js')
 <script>
-
+$(document).ready(function () { 
+    $(".signature-date").flatpickr({
+        dateFormat: 'd-m-Y',
+        allowInput: false
+    });
+});
 </script>
 @endpush
