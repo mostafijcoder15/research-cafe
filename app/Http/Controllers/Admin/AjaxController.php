@@ -1836,6 +1836,35 @@ class AjaxController extends Controller
                 'id' => $req->id,
             ]);
 
+        }elseif($name=="accept_session_earnings"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:events,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            $event = Event::where('id', $req->id)->firstOrFail();
+
+            if ($event->earnings_accepted) {
+                return response([
+                    'msg' => 'Earnings are already accepted for the host.',
+                    'earnings_accepted' => true,
+                ]);
+            }
+
+            $event->earnings_accepted = 1;
+            $event->updated_by = $user->id;
+            $event->save();
+
+            return response([
+                'msg' => 'Earnings accepted. Host can now view the earnings breakdown.',
+                'earnings_accepted' => true,
+            ]);
+
         }
     }
 }

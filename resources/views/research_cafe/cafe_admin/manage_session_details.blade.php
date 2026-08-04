@@ -137,8 +137,30 @@
         text-transform: uppercase;
         font-weight: 600;
         color: #8f6800;
-        margin-bottom: 6px;
+        margin-bottom: 0;
         padding: 4px 10px;
+    }
+    .fee-card .fee-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+    }
+    .fee-card .fee-accept-btn {
+        white-space: nowrap;
+    }
+    .fee-card .fee-accepted-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1f7a4d;
+        background: #d9f5e7;
+        border-radius: 999px;
+        padding: 5px 12px;
     }
     .fee-card .fee-row {
         display: flex;
@@ -615,6 +637,7 @@
                                     </button>
                                 </div>
                             </div>
+                            @if($isCompleted)
                             <div class="fee-card mt-3">
                                 @php
                                     $currency = $earnings['currency'] ?? '£';
@@ -627,11 +650,26 @@
                                     $hostShare = (float) ($earnings['host_share'] ?? 0);
                                     $commissionPercent = (float) ($earnings['commission_percent'] ?? 0);
                                     $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 0);
+                                    $earningsAccepted = (bool) ($sessionDetails->earnings_accepted ?? false);
                                     $formatMoney = function ($amount) use ($currency) {
                                         return $currency . number_format((float) $amount, 2);
                                     };
                                 @endphp
-                                <div class="gen-badge breakdown">Earnings Breakdown</div>
+                                <div class="fee-card-head">
+                                    <div class="gen-badge breakdown">Earnings Breakdown</div>
+                                    @if($earningsAccepted)
+                                        <span class="fee-accepted-badge" id="earningsAcceptedBadge">
+                                            <i class="fi fi-rr-check-circle"></i> Accepted
+                                        </span>
+                                    @else
+                                        <button type="button"
+                                            class="btn gen_btn fee-accept-btn"
+                                            id="acceptEarningsBtn"
+                                            onclick="acceptSessionEarnings(this)">
+                                            <i class="fi fi-rr-check-circle"></i> Accept
+                                        </button>
+                                    @endif
+                                </div>
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="fee-row">
@@ -664,27 +702,32 @@
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl muted" id="fee-waived-label">
-                                                @if($isPaidSession)
+                                                @if($isPaidSession && $waivedCount > 0)
                                                     Waived fees ({{ $waivedCount }} member{{ $waivedCount !== 1 ? 's' : '' }})
                                                 @else
                                                     Waived fees
                                                 @endif
                                             </span>
-                                            <span class="fee-val fee-val-muted" id="fee-waived">{{ $isPaidSession ? $formatMoney(0) : '—' }}</span>
+                                            <span class="fee-val fee-val-muted" id="fee-waived">—</span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-total-row">
                                             <span class="fee-total-lbl">Your Share (<span id="fee-host-share-pct">{{ rtrim(rtrim(number_format($hostSharePercent, 2, '.', ''), '0'), '.') }}</span>%)</span>
-                                            <span class="fee-total-val" id="fee-total">{{ $isPaidSession ? $formatMoney($hostShare) : '—' }}</span>
+                                            <span class="fee-total-val" id="fee-total">{{ ($isPaidSession && $hostShare > 0) ? $formatMoney($hostShare) : '—' }}</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="fee-notice">
                                     <i class="fi fi-rr-information fee-notice-icon"></i>
-                                    Payment will be processed after session is marked <strong>Completed</strong>
+                                    @if($earningsAccepted)
+                                        Earnings are visible on the host session details page.
+                                    @else
+                                        Accept earnings to make this breakdown visible on the host session details page.
+                                    @endif
                                 </div>
                             </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -819,9 +862,6 @@ function saveStatus() {
         } else if (typeof showToast === 'function') {
             showToast(res.msg || ('Session status updated to "' + labels[currentStatus] + '"'), 'success');
         }
-        if (currentStatus === 'completed' && typeof showToast === 'function') {
-            showToast('Earnings will be processed within 3–5 business days.', 'gold');
-        }
         setTimeout(function () {
             location.reload();
         }, 1200);
@@ -829,6 +869,50 @@ function saveStatus() {
         btn.disabled = false;
         btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Save Status';
         const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to update status.';
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(msg, 'error');
+        } else if (typeof showToast === 'function') {
+            showToast(msg, 'error');
+        } else {
+            alert(msg);
+        }
+    });
+}
+
+function acceptSessionEarnings(btn) {
+    if (!btn) return;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fi fi-rr-rotate-right" style="animation:spin .7s linear infinite;display:inline-block;"></i> Accepting…';
+
+    $.post("{{ route('admin.ajax-post', ['name' => 'accept_session_earnings']) }}", {
+        _token: "{{ csrf_token() }}",
+        id: sessionId,
+    }).done(function (res) {
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(res.msg || 'Earnings accepted for host.');
+        } else if (typeof showToast === 'function') {
+            showToast(res.msg || 'Earnings accepted for host.', 'success');
+        }
+
+        const head = btn.parentElement;
+        if (head) {
+            btn.remove();
+            const badge = document.createElement('span');
+            badge.className = 'fee-accepted-badge';
+            badge.id = 'earningsAcceptedBadge';
+            badge.innerHTML = '<i class="fi fi-rr-check-circle"></i> Accepted';
+            head.appendChild(badge);
+        }
+
+        const notice = document.querySelector('.fee-card .fee-notice');
+        if (notice) {
+            notice.innerHTML = '<i class="fi fi-rr-information fee-notice-icon"></i> Earnings are visible on the host session details page.';
+        }
+    }).fail(function (err) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Accept';
+        const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to accept earnings.';
         if (typeof pop_up_msg === 'function') {
             pop_up_msg(msg, 'error');
         } else if (typeof showToast === 'function') {
@@ -1090,10 +1174,12 @@ function updateBannerStats(paidCount, waivedCount, grossTotal) {
     if (grossEl) grossEl.textContent = formatMoney(gross);
     if (commissionEl) commissionEl.textContent = '− ' + formatMoney(commission);
     if (waivedLabelEl) {
-        waivedLabelEl.textContent = 'Waived fees (' + waived + ' member' + (waived !== 1 ? 's' : '') + ')';
+        waivedLabelEl.textContent = waived > 0
+            ? ('Waived fees (' + waived + ' member' + (waived !== 1 ? 's' : '') + ')')
+            : 'Waived fees';
     }
-    if (waivedEl) waivedEl.textContent = formatMoney(0);
-    if (totalEl) totalEl.textContent = formatMoney(hostShare);
+    if (waivedEl) waivedEl.textContent = dash;
+    if (totalEl) totalEl.textContent = hostShare > 0 ? formatMoney(hostShare) : dash;
 }
 
 // ── TOAST ──

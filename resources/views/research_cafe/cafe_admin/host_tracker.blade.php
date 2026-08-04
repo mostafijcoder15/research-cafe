@@ -458,8 +458,27 @@
                                         <div class="stat-delta">Next: {{ $nextUpcomingDate ? \Carbon\Carbon::parse($nextUpcomingDate)->format('d M') : '' }}</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value text-warning">0</div>
-                                        <div class="stat-label">Total Earnings (0%)</div>
+                                        @php
+                                            $totalEarnings = (float) ($totalEarnings ?? 0);
+                                            $earningsCurrency = $earningsCurrency ?? '£';
+                                            $earningsSharePercent = (float) ($earningsSharePercent ?? 0);
+                                            $earningsShareLabel = rtrim(rtrim(number_format($earningsSharePercent, 2, '.', ''), '0'), '.');
+                                        @endphp
+                                        <div class="stat-value text-warning">
+                                            @if($totalEarnings > 0)
+                                                {{ $earningsCurrency . number_format($totalEarnings, 2) }}
+                                            @else
+                                                —
+                                            @endif
+                                        </div>
+                                        <div class="stat-label">
+                                            Total Earnings
+                                            @if($totalEarnings > 0)
+                                                ({{ $earningsShareLabel }}%)
+                                            @else
+                                                (—)
+                                            @endif
+                                        </div>
                                         <div class="stat-delta"></div>
                                     </div>
                                     <div class="stat-card">

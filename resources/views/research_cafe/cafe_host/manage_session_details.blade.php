@@ -556,6 +556,7 @@
                                     </button>
                                 </div>
                             </div>
+                            @if(!empty($sessionDetails->earnings_accepted))
                             <div class="fee-card mt-3">
                                 @php
                                     $currency = $earnings['currency'] ?? '£';
@@ -605,19 +606,19 @@
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl muted" id="fee-waived-label">
-                                                @if($isPaidSession)
+                                                @if($isPaidSession && $waivedCount > 0)
                                                     Waived fees ({{ $waivedCount }} member{{ $waivedCount !== 1 ? 's' : '' }})
                                                 @else
                                                     Waived fees
                                                 @endif
                                             </span>
-                                            <span class="fee-val fee-val-muted" id="fee-waived">{{ $isPaidSession ? $formatMoney(0) : '—' }}</span>
+                                            <span class="fee-val fee-val-muted" id="fee-waived">—</span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-total-row">
                                             <span class="fee-total-lbl">Your Share ({{ rtrim(rtrim(number_format($hostSharePercent, 2, '.', ''), '0'), '.') }}%)</span>
-                                            <span class="fee-total-val" id="fee-total">{{ $isPaidSession ? $formatMoney($hostShare) : '—' }}</span>
+                                            <span class="fee-total-val" id="fee-total">{{ ($isPaidSession && $hostShare > 0) ? $formatMoney($hostShare) : '—' }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -626,6 +627,7 @@
                                     Payment will be processed after session is marked <strong>Completed</strong>
                                 </div>
                             </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -757,9 +759,6 @@ function saveStatus() {
             pop_up_msg(res.msg || ('Session marked as ' + labels[currentStatus]));
         } else if (typeof showToast === 'function') {
             showToast(res.msg || ('Session status updated to "' + labels[currentStatus] + '"'), 'success');
-        }
-        if (currentStatus === 'completed' && typeof showToast === 'function') {
-            showToast('Earnings will be processed within 3–5 business days.', 'gold');
         }
         setTimeout(function () {
             location.reload();
@@ -958,10 +957,12 @@ function updateBannerStats(paidCount, waivedCount, grossTotal) {
     if (grossEl) grossEl.textContent = formatMoney(gross);
     if (commissionEl) commissionEl.textContent = '− ' + formatMoney(commission);
     if (waivedLabelEl) {
-        waivedLabelEl.textContent = 'Waived fees (' + waived + ' member' + (waived !== 1 ? 's' : '') + ')';
+        waivedLabelEl.textContent = waived > 0
+            ? ('Waived fees (' + waived + ' member' + (waived !== 1 ? 's' : '') + ')')
+            : 'Waived fees';
     }
-    if (waivedEl) waivedEl.textContent = formatMoney(0);
-    if (totalEl) totalEl.textContent = formatMoney(hostShare);
+    if (waivedEl) waivedEl.textContent = dash;
+    if (totalEl) totalEl.textContent = hostShare > 0 ? formatMoney(hostShare) : dash;
 }
 
 // ── TOAST ──
