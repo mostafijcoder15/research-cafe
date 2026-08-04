@@ -256,7 +256,8 @@
                                 $hostDashboardActive = request()->is([
                                     'host-dashboard',
                                     'manage-session-details/*',
-                                    'host-earnings'
+                                    'host-earnings',
+                                    'consultant-agreement'
                                 ]);
 
                                 // if (Request::is('event/details/*')) {
@@ -962,7 +963,8 @@
                         @if (
                             Request::is('host-dashboard') ||
                             Request::is('manage-session-details/*') ||
-                            Request::is('host-earnings') 
+                            Request::is('host-earnings') ||
+                            Request::is('consultant-agreement')
                         )
                         {{-- || (Request::is('event/details/*') && $event && $event->host_status == 1) --}}
                             <li>
@@ -970,11 +972,11 @@
                                     Back to Dashboard
                                 </a>
                             </li>
-                            {{-- <li>
+                            <li>
                                 <a href="{{ url('/consultant-agreement') }}" class="sub-menu-item">
                                     Consultant Agreement
                                 </a>
-                            </li> --}}
+                            </li>
 
                             {{-- <li>
                                 <a href="{{ url('/host-earnings') }}" class="sub-menu-item">

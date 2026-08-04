@@ -66,11 +66,6 @@
         border-radius: var(--radius);
         padding: 1rem;
     }
-    .rc-card .signature-box .btn{
-        font-size: .85rem;
-        padding: .6rem;
-        width: 100%;
-    }
     .rc-card .signature-box input.form-control,.rc-card .signature-box  select.form-control{
         background: #fff;
     }
@@ -138,12 +133,6 @@
                                 <div class="table-card mt-2">
                                     <div class="table-responsive">
                                         <table class="table mb-0">
-                                            <thead>
-                                                <tr>
-                                                    <th style="width: 40%;">Field</th>
-                                                    <th class="text-start">Detail</th>
-                                                </tr>
-                                            </thead>
                                             <tbody>
                                                 <tr>
                                                     <td>Consultant name</td>
@@ -170,12 +159,6 @@
                                 <div class="table-card mt-2">
                                     <div class="table-responsive">
                                         <table class="table mb-0">
-                                            <thead>
-                                                <tr>
-                                                    <th style="width: 25%;">Field</th>
-                                                    <th class="text-start">Detail</th>
-                                                </tr>
-                                            </thead>
                                             <tbody>
                                                 <tr>
                                                     <td>Role</td>
@@ -216,14 +199,14 @@
             </div>
             <div class="col-md-12 mb-4">
                 <div class="rc-card">
-                    <div class="card-header-rc mb-3">
+                    <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
                             2
                         </div>
                         <span class="card-title-rc">What the Consultant Confirms</span>
+                        <span class="light-text">By signing this Agreement, the Consultant confirms the following:</span>
                     </div>
                     <div class="rc-card-body p-0">
-                        <p>By signing this Agreement, the Consultant confirms the following:</p>
                         <ul class="clause-list mb-0">
                             <li>I have the subject-matter expertise, qualifications, or professional experience necessary to deliver the session(s) I propose.</li>
                             <li>The content I deliver will be my own original work, or I hold the rights necessary to use and present any third-party material I include.</li>
@@ -236,14 +219,14 @@
             </div>
             <div class="col-md-12 mb-4">
                 <div class="rc-card">
-                    <div class="card-header-rc mb-3">
+                    <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
                             3
                         </div>
                         <span class="card-title-rc">Minimum Activity Standards</span>
+                        <span class="light-text">To remain in good standing as a Consultant, I agree to:</span>
                     </div>
                     <div class="rc-card-body p-0">
-                        <p>To remain in good standing as a Consultant, I agree to:</p>
                         <ul class="clause-list mb-0">
                             <li>Publish accurate session listings, including a clear description, format, capacity, and price, ahead of the scheduled date</li>
                             <li>Deliver every published session on time and in full, or provide reasonable advance notice to Research Café and affected members if a session must be rescheduled or cancelled</li>
@@ -256,14 +239,14 @@
             </div>
             <div class="col-md-12 mb-4">
                 <div class="rc-card">
-                    <div class="card-header-rc mb-3">
+                    <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
                             4
                         </div>
                         <span class="card-title-rc">Compensation & Payment</span>
+                        <span class="light-text">Sessions delivered under this Agreement are compensated as a share of the fees collected from paid attendees, according to the following structure:</span>
                     </div>
                     <div class="rc-card-body p-0">
-                        <p>Sessions delivered under this Agreement are compensated as a share of the fees collected from paid attendees, according to the following structure:</p>
                         <div class="table-card">
                             <div class="table-responsive">
                                 <table class="table mb-0">
@@ -342,14 +325,14 @@
             </div>
             <div class="col-md-12">
                 <div class="rc-card">
-                    <div class="card-header-rc mb-3">
+                    <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
                             8
                         </div>
                         <span class="card-title-rc">Signatures</span>
+                        <span class="light-text">By signing below, the Consultant agrees to the terms set out in this Agreement. Fill in your details and click Save — your signature will be locked and time-stamped.</span>
                     </div>
                     <div class="rc-card-body p-0">
-                        <p>By signing below, the Consultant agrees to the terms set out in this Agreement. Fill in your details and click Save — your signature will be locked and time-stamped.</p>
                         <div class="signature-box">
                             <div class="row">
                                 <div class="col-md-4">
@@ -364,12 +347,11 @@
                                     <label class="form-label" for="">Full name</label>
                                     <input type="text" class="form-control" name="signature" placeholder="Full name" autocomplete="off">
                                 </div>
-                                <div class="col-md-12 mt-3">
+                                <div class="col-md-12 mt-3 text-end">
                                     <button type="button" class="btn gen_btn">Save Consultant Signature</button>
                                 </div>
                             </div>
                         </div>
-                        <span class="light-text text-center d-block mt-3">Signatures are stored with this document and are visible to anyone with access to it.</span>
                     </div>
                 </div>
             </div>

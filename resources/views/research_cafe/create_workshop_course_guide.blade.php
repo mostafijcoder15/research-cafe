@@ -23,11 +23,11 @@
         font-weight: 600;
         color: var(--navy);
     }
-    ul.clause-list {
+    .rc-card ul.clause-list {
         list-style: none;
         padding-left: 4px;
     }
-    ul.clause-list li {
+    .rc-card ul.clause-list li {
         position: relative;
         padding: 9px 0 9px 20px;
         font-size: 14px;
@@ -35,11 +35,11 @@
         line-height: 1.6;
         border-bottom: 1px solid var(--border);
     }
-    ul.clause-list li:last-child {
+    .rc-card ul.clause-list li:last-child {
         border-bottom: none;
         padding-bottom: 0;
     }
-    ul.clause-list li::before {
+    .rc-card ul.clause-list li::before {
         content: "";
         position: absolute;
         left: 0;
@@ -50,7 +50,7 @@
         background: var(--primary);
     }
     /* Callouts */
-    .msg-box {
+    .rc-card .msg-box {
         display: flex;
         gap: 12px;
         border: 1px solid var(--border);
@@ -62,30 +62,30 @@
         line-height: 1.6;
         background: var(--surface-alt);
     }
-    .msg-box .icon {
+    .rc-card .msg-box .icon {
         flex-shrink: 0;
         margin-top: 2px;
         font-size: 14px;
     }
-    .msg-box strong {
+    .rc-card .msg-box strong {
         font-weight: 700;
     }
-    .msg-box.red{
+    .rc-card .msg-box.red{
         background: rgba(212, 71, 42, 0.09);
     }
-    .msg-box.red .fi, .msg-box.red strong{
+    .rc-card .msg-box.red .fi, .msg-box.red strong{
         color: #d4472a;
     }
-    .msg-box.orange{
+    .rc-card .msg-box.orange{
         background: rgba(217,119,6,.1);
     }
-    .msg-box.orange .fi, .msg-box.orange strong{
+    .rc-card .msg-box.orange .fi, .msg-box.orange strong{
         color: #d97706;
     }
-    .toc {
+    .rc-card .toc {
         list-style: none;
     }
-    .toc li a {
+    .rc-card .toc li a {
         display: flex;
         align-items: center;
         gap: 10px;
@@ -94,10 +94,10 @@
         padding: 8px 0;
         border-bottom: 1px solid var(--border);
     }
-    .toc li:last-child a {
+    .rc-card .toc li:last-child a {
         border-bottom: none;
     }
-    .toc li a .n {
+    .rc-card .toc li a .n {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -110,10 +110,10 @@
         font-weight: 800;
         flex-shrink: 0;
     }
-    .toc li a:hover {
+    .rc-card .toc li a:hover {
         color: #f57629;
     }
-    .support-btn .fi{
+    .rc-card .support-btn .fi{
         top: 2px;
         position: relative;
     }
