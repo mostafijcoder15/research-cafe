@@ -300,7 +300,7 @@
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
-                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029 · Wallet: RCW-0029" data-title="Approval Detail — Prof. James Osei">
+                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
                                             <i class="fi fi-rr-eye"></i>
                                         </a>
                                     </div>
@@ -350,7 +350,7 @@
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
-                                        <a href="javascript:void()" class="act-btn" title="View">
+                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
                                             <i class="fi fi-rr-eye"></i>
                                         </a>
                                     </div>
@@ -399,7 +399,7 @@
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
-                                        <a href="javascript:void()" class="act-btn" title="View">
+                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
                                             <i class="fi fi-rr-eye"></i>
                                         </a>
                                     </div>
@@ -448,7 +448,7 @@
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
-                                        <a href="javascript:void()" class="act-btn" title="View">
+                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
                                             <i class="fi fi-rr-eye"></i>
                                         </a>
                                     </div>
@@ -497,7 +497,7 @@
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
-                                        <a href="javascript:void()" class="act-btn" title="View">
+                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
                                             <i class="fi fi-rr-eye"></i>
                                         </a>
                                     </div>
@@ -546,7 +546,7 @@
                                         <a href="javascript:void()" class="act-btn" title="Pause">
                                             <i class="fi fi-rr-pause"></i>
                                         </a>
-                                        <a href="javascript:void()" class="act-btn" title="View">
+                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
                                             <i class="fi fi-rr-eye"></i>
                                         </a>
                                     </div>
