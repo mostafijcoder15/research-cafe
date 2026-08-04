@@ -358,6 +358,12 @@
         background: var(--success-soft);
         color: var(--success);
     }
+    .data-card.mt-4 {
+        overflow: visible;
+    }
+    #membersTableContainer {
+        overflow: visible;
+    }
 
     /* Session members only — Vuexy .avatar overrides cai.css on this page */
     #membersTableContainer .table-card .avatar,
@@ -816,8 +822,20 @@ const attMap = {
     pending   : { cls: 'att-pending',   label: 'Pending'   },
 };
 
+function toggleAttMenu(btn) {
+    const drop = btn.closest('.att-drop');
+    if (!drop) return;
+
+    document.querySelectorAll('#membersTableContainer .att-drop.open').forEach(function (el) {
+        if (el !== drop) el.classList.remove('open');
+    });
+    drop.classList.toggle('open');
+}
+
 function setAttStatus(item, val) {
-    const toggle = item.closest('.att-drop').querySelector('.att-sel');
+    const drop = item.closest('.att-drop');
+    const toggle = drop ? drop.querySelector('.att-sel') : null;
+    if (!toggle || !attMap[val]) return;
 
     // Remove all old status classes
     toggle.classList.remove('att-confirmed', 'att-attended', 'att-absent', 'att-pending');
@@ -828,11 +846,18 @@ function setAttStatus(item, val) {
     // Update label text (keep the icon element)
     const icon = toggle.querySelector('.fi');
     toggle.textContent = attMap[val].label + ' ';
-    toggle.appendChild(icon);
+    if (icon) {
+        toggle.appendChild(icon);
+    } else {
+        const newIcon = document.createElement('i');
+        newIcon.className = 'fi fi-rr-angle-small-down';
+        toggle.appendChild(newIcon);
+    }
 
     // Store value on the element so updateAttendedCount() can read it
     toggle.dataset.val = val;
 
+    if (drop) drop.classList.remove('open');
     updateAttendedCount();
 }
 
@@ -1266,6 +1291,12 @@ $(function(){
         e.preventDefault();
         const href = $(this).attr('href');
         if (href) fetch_sub_content('#membersTableContainer', href);
+    });
+
+    $(document).off('click.sessionAttClose').on('click.sessionAttClose', function (e) {
+        if (!$(e.target).closest('#membersTableContainer .att-drop').length) {
+            $('#membersTableContainer .att-drop.open').removeClass('open');
+        }
     });
 });
 </script>
