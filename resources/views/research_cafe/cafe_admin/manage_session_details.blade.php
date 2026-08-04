@@ -148,19 +148,51 @@
         margin-bottom: 6px;
         flex-wrap: wrap;
     }
-    .fee-card .fee-accept-btn {
-        white-space: nowrap;
-    }
-    .fee-card .fee-accepted-badge {
+    .fee-card .earn-vis-toggle {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 10px;
+    }
+    .fee-card .earn-vis-toggle .earn-vis-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+    .fee-card .earn-vis-switch {
+        display: inline-flex;
+        padding: 3px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        gap: 2px;
+    }
+    .fee-card .earn-vis-switch button {
+        border: 0;
+        background: transparent;
+        padding: 5px 14px;
         font-size: 12px;
         font-weight: 700;
-        color: #1f7a4d;
-        background: #d9f5e7;
         border-radius: 999px;
-        padding: 5px 12px;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all .15s;
+        line-height: 1.2;
+    }
+    .fee-card .earn-vis-switch button:hover:not(.active-yes):not(.active-no):not(:disabled) {
+        color: var(--text);
+    }
+    .fee-card .earn-vis-switch button.active-yes {
+        background: #d9f5e7;
+        color: #1f7a4d;
+    }
+    .fee-card .earn-vis-switch button.active-no {
+        background: #fde8e6;
+        color: #c0392b;
+    }
+    .fee-card .earn-vis-switch button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
     }
     .fee-card .fee-row {
         display: flex;
@@ -657,18 +689,19 @@
                                 @endphp
                                 <div class="fee-card-head">
                                     <div class="gen-badge breakdown">Earnings Breakdown</div>
-                                    @if($earningsAccepted)
-                                        <span class="fee-accepted-badge" id="earningsAcceptedBadge">
-                                            <i class="fi fi-rr-check-circle"></i> Accepted
-                                        </span>
-                                    @else
-                                        <button type="button"
-                                            class="btn gen_btn fee-accept-btn"
-                                            id="acceptEarningsBtn"
-                                            onclick="acceptSessionEarnings(this)">
-                                            <i class="fi fi-rr-check-circle"></i> Accept
-                                        </button>
-                                    @endif
+                                    <div class="earn-vis-toggle">
+                                        <span class="earn-vis-label">Show to host</span>
+                                        <div class="earn-vis-switch" id="earnVisSwitch" role="group" aria-label="Show earnings to host">
+                                            <button type="button"
+                                                class="{{ $earningsAccepted ? 'active-yes' : '' }}"
+                                                data-val="1"
+                                                onclick="toggleSessionEarnings(this)">Yes</button>
+                                            <button type="button"
+                                                class="{{ !$earningsAccepted ? 'active-no' : '' }}"
+                                                data-val="0"
+                                                onclick="toggleSessionEarnings(this)">No</button>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-3">
@@ -723,7 +756,7 @@
                                     @if($earningsAccepted)
                                         Earnings are visible on the host session details page.
                                     @else
-                                        Accept earnings to make this breakdown visible on the host session details page.
+                                        Earnings are hidden from the host. Switch to Yes to show.
                                     @endif
                                 </div>
                             </div>
@@ -879,40 +912,48 @@ function saveStatus() {
     });
 }
 
-function acceptSessionEarnings(btn) {
-    if (!btn) return;
+function toggleSessionEarnings(btn) {
+    if (!btn || btn.disabled) return;
 
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fi fi-rr-rotate-right" style="animation:spin .7s linear infinite;display:inline-block;"></i> Accepting…';
+    const accepted = parseInt(btn.dataset.val, 10);
+    const switchEl = document.getElementById('earnVisSwitch');
+    const buttons = switchEl ? switchEl.querySelectorAll('button') : [];
+
+    // Already selected — no-op
+    if (btn.classList.contains('active-yes') || btn.classList.contains('active-no')) {
+        return;
+    }
+
+    buttons.forEach(b => { b.disabled = true; });
 
     $.post("{{ route('admin.ajax-post', ['name' => 'accept_session_earnings']) }}", {
         _token: "{{ csrf_token() }}",
         id: sessionId,
+        accepted: accepted,
     }).done(function (res) {
-        if (typeof pop_up_msg === 'function') {
-            pop_up_msg(res.msg || 'Earnings accepted for host.');
-        } else if (typeof showToast === 'function') {
-            showToast(res.msg || 'Earnings accepted for host.', 'success');
-        }
-
-        const head = btn.parentElement;
-        if (head) {
-            btn.remove();
-            const badge = document.createElement('span');
-            badge.className = 'fee-accepted-badge';
-            badge.id = 'earningsAcceptedBadge';
-            badge.innerHTML = '<i class="fi fi-rr-check-circle"></i> Accepted';
-            head.appendChild(badge);
-        }
+        buttons.forEach(b => {
+            b.disabled = false;
+            b.classList.remove('active-yes', 'active-no');
+            if (parseInt(b.dataset.val, 10) === accepted) {
+                b.classList.add(accepted ? 'active-yes' : 'active-no');
+            }
+        });
 
         const notice = document.querySelector('.fee-card .fee-notice');
         if (notice) {
-            notice.innerHTML = '<i class="fi fi-rr-information fee-notice-icon"></i> Earnings are visible on the host session details page.';
+            notice.innerHTML = accepted
+                ? '<i class="fi fi-rr-information fee-notice-icon"></i> Earnings are visible on the host session details page.'
+                : '<i class="fi fi-rr-information fee-notice-icon"></i> Earnings are hidden from the host. Switch to Yes to show.';
+        }
+
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(res.msg || (accepted ? 'Visible to host.' : 'Hidden from host.'));
+        } else if (typeof showToast === 'function') {
+            showToast(res.msg || (accepted ? 'Visible to host.' : 'Hidden from host.'), 'success');
         }
     }).fail(function (err) {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Accept';
-        const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to accept earnings.';
+        buttons.forEach(b => { b.disabled = false; });
+        const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to update visibility.';
         if (typeof pop_up_msg === 'function') {
             pop_up_msg(msg, 'error');
         } else if (typeof showToast === 'function') {

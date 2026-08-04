@@ -759,6 +759,9 @@
     background: rgba(217,119,6,.1);
     color: #d97706;
 }
+.rc-card.pb {
+	overflow: visible;
+}
 
 .tbl-title {
 	font-size: 15px;

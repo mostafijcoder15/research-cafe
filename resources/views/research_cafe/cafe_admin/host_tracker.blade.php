@@ -425,7 +425,7 @@
                                 <div class="sec-eyebrow">Host Tracker</div>
                                 <h1>Welcome to Host Tracker</h1>
                                 <span class="hero-sub">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum unde incidunt dolore, ad enim officia praesentium iusto adipisci. Maxime nam rem, ullam quo voluptas eligendi.
+                                    <!-- Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum unde incidunt dolore, ad enim officia praesentium iusto adipisci. Maxime nam rem, ullam quo voluptas eligendi. -->
                                 </span>
 
                                 {{-- <h1>

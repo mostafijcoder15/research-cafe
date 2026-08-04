@@ -1,3 +1,88 @@
+<style>
+    /* Allow attendance menu to escape table clipping */
+    #workshop_member_list .table-card,
+    #workshop_member_list .table-responsive {
+        overflow: visible !important;
+    }
+    #workshop_member_list .table-card tbody tr,
+    #workshop_member_list .table-card td {
+        overflow: visible;
+    }
+    #workshop_member_list .gen-badge.att-confirmed {
+        background: rgba(42, 158, 138, 0.10);
+        color: #1e7a6a;
+    }
+    #workshop_member_list .gen-badge.att-attended {
+        background-color: var(--primary-soft);
+        color: var(--primary);
+    }
+    #workshop_member_list .gen-badge.att-absent {
+        background: rgba(212, 71, 42, 0.09);
+        color: #d4472a;
+    }
+    #workshop_member_list .gen-badge.att-pending {
+        background: rgba(217, 119, 6, .1);
+        color: #d97706;
+    }
+    #workshop_member_list .save-row-btn {
+        top: -3px;
+        position: relative;
+        margin-left: 6px;
+    }
+    #workshop_member_list .save-row-btn.saved {
+        background: var(--success-soft);
+        color: var(--success);
+    }
+    #workshop_member_list .att-drop {
+        position: relative;
+        display: inline-block;
+        text-align: left;
+    }
+    #workshop_member_list .att-drop .att-sel {
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border: 0;
+        appearance: none;
+    }
+    #workshop_member_list .att-drop .att-drop-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1080;
+        min-width: 9.5rem;
+        padding: 6px;
+        margin: 0;
+        list-style: none;
+        border: 1px solid var(--border, #e5e5ef);
+        border-radius: var(--radius-sm, 8px);
+        box-shadow: 0 10px 28px rgba(30, 27, 58, 0.14);
+        background: #fff;
+    }
+    #workshop_member_list .att-drop.open .att-drop-menu {
+        display: block;
+    }
+    #workshop_member_list .att-drop .att-drop-menu li a {
+        display: block;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--navy, #1e1b3a);
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    #workshop_member_list .att-drop .att-drop-menu li a:hover {
+        background: #eaeaf9;
+        color: var(--navy, #1e1b3a);
+    }
+</style>
 <div class="table-card">
     <div class="table-responsive">
         <table class="table mb-0">
@@ -8,19 +93,30 @@
                 <th>Country</th>
                 <th>Role</th>
                 <th>Payment</th>
-                <th>Attendance</th>
+                <th class="text-center">Attendance</th>
                 <th>Register Date</th>
                 <th class="text-center">Actions</th>
             </tr>
             </thead>
-            <tbody> 
+            <tbody>
                 @if($workshopMemberList->count() > 0)
                     @foreach($workshopMemberList as $key => $workshop)
                         @php
                             $member = $workshop->member;
                         @endphp
                         @if($member)
-                            <tr>
+                            @php
+                                $attStatus = in_array($workshop->attendance_status, ['confirmed', 'attended', 'absent', 'pending'], true)
+                                    ? $workshop->attendance_status
+                                    : 'pending';
+                                $attLabels = [
+                                    'confirmed' => 'Confirmed',
+                                    'attended' => 'Attended',
+                                    'absent' => 'Absent',
+                                    'pending' => 'Pending',
+                                ];
+                            @endphp
+                            <tr data-id="{{ $workshop->id }}">
                                 <td><span class="sl-num">{{ $key + 1 }}</span></td>
                                 <td>
                                     <div class="d-flex gap-3">
@@ -39,7 +135,7 @@
                                     @if(cn($member,'instituteCountry'))
                                         <div class="uni-cell">
                                             <div class="d-flex align-items-center gap-2 uni-country">
-                                                <div class="avatar"> 
+                                                <div class="avatar">
                                                     <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($member,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="">
                                                 </div>
                                                 <div class="d-flex flex-column gap-1">
@@ -53,15 +149,15 @@
                                      @php
                                         $levelMap = [
                                             1 => 'Student',
-                                            2 => 'PhD Applicant', 
+                                            2 => 'PhD Applicant',
                                             4 => 'Postdoctoral Researcher',
-                                            5 => 'Academic Faculty', 
+                                            5 => 'Academic Faculty',
                                         ];
                                         $classMap = [
                                             1 => 'role-student',
-                                            2 => 'role-phd-applicant', 
+                                            2 => 'role-phd-applicant',
                                             4 => 'role-postdoc',
-                                            5 => 'role-faculty', 
+                                            5 => 'role-faculty',
                                         ];
                                     @endphp
                                     @if($member->current_level && isset($levelMap[$member->current_level]))
@@ -79,25 +175,39 @@
                                         <div class="gen-badge orange">Free</div>
                                     @endif
                                 </td>
-                                <td>
-                                    <div class="gen-badge green">Confirmed</div>
+                                <td class="text-center">
+                                    <div class="att-drop">
+                                        <button type="button"
+                                            class="gen-badge att-sel att-{{ $attStatus }}"
+                                            data-val="{{ $attStatus }}"
+                                            onclick="toggleWorkshopAttMenu(this)">
+                                            {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
+                                        </button>
+                                        <ul class="att-drop-menu">
+                                            <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                            <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'attended')">Attended</a></li>
+                                            <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'absent')">Absent</a></li>
+                                            <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'pending')">Pending</a></li>
+                                        </ul>
+                                    </div>
                                 </td>
                                 <td>
                                     {{ !empty($workshop->created_at) ? date('d M Y,  h:i A', strtotime($workshop->created_at)) : '' }}
                                 </td>
                                 <td class="text-center">
-                                    <div class="d-inline-flex gap-1">
+                                    <div class="d-inline-flex gap-1 align-items-center">
                                         <button class="act-btn danger delete_member" data-id="{{$workshop->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
+                                        <button type="button" class="btn-rc-light-sm save-row-btn" onclick="saveWorkshopAttendance(this)" data-id="{{ $workshop->id }}">Save</button>
                                     </div>
                                 </td>
                             </tr>
-                        @endif 
+                        @endif
                     @endforeach
                 @else
                     <tr>
                         <td colspan="8" class="text-center text-danger">No Member available</td>
-                    </tr>          
-                @endif 
+                    </tr>
+                @endif
             </tbody>
         </table>
     </div>
@@ -105,9 +215,9 @@
     <div class="table-pagination d-flex align-items-center justify-content-between">
         @if($workshopMemberList->count())
             <span class="page-info">
-            Showing 
-            <strong>{{ $workshopMemberList->firstItem() }}–{{ $workshopMemberList->lastItem() }}</strong> 
-            of 
+            Showing
+            <strong>{{ $workshopMemberList->firstItem() }}–{{ $workshopMemberList->lastItem() }}</strong>
+            of
             <strong>{{ $workshopMemberList->total() }}</strong> members
             </span>
         @else
@@ -115,7 +225,7 @@
                 Showing <strong>0</strong> members
             </span>
         @endif
-         
+
         <div class="d-flex gap-1">
             {{ $workshopMemberList->appends(request()->all())->links() }}
         </div>
@@ -123,11 +233,96 @@
 </div>
 
 <script>
+    window.workshopAttMap = {
+        confirmed : { cls: 'att-confirmed', label: 'Confirmed' },
+        attended  : { cls: 'att-attended',  label: 'Attended'  },
+        absent    : { cls: 'att-absent',    label: 'Absent'    },
+        pending   : { cls: 'att-pending',   label: 'Pending'   },
+    };
+
+    window.toggleWorkshopAttMenu = function (btn) {
+        const drop = btn.closest('.att-drop');
+        if (!drop) return;
+
+        document.querySelectorAll('#workshop_member_list .att-drop.open').forEach(function (el) {
+            if (el !== drop) el.classList.remove('open');
+        });
+        drop.classList.toggle('open');
+    };
+
+    window.setWorkshopAttStatus = function (item, val) {
+        const drop = item.closest('.att-drop');
+        const toggle = drop ? drop.querySelector('.att-sel') : null;
+        if (!toggle || !window.workshopAttMap[val]) return;
+
+        toggle.classList.remove('att-confirmed', 'att-attended', 'att-absent', 'att-pending');
+        toggle.classList.add(window.workshopAttMap[val].cls);
+
+        const icon = toggle.querySelector('.fi');
+        toggle.textContent = window.workshopAttMap[val].label + ' ';
+        if (icon) {
+            toggle.appendChild(icon);
+        } else {
+            const newIcon = document.createElement('i');
+            newIcon.className = 'fi fi-rr-angle-small-down';
+            toggle.appendChild(newIcon);
+        }
+
+        toggle.dataset.val = val;
+        if (drop) drop.classList.remove('open');
+    };
+
+    window.saveWorkshopAttendance = function (btn) {
+        const tr = btn.closest('tr');
+        const toggle = tr ? tr.querySelector('.att-sel') : null;
+        const id = btn.dataset.id || (tr ? tr.dataset.id : null);
+        const attendanceStatus = toggle ? (toggle.dataset.val || 'pending') : null;
+
+        if (!id || !attendanceStatus) {
+            if (typeof pop_up_msg === 'function') pop_up_msg('Unable to save this row.', 'error');
+            return;
+        }
+
+        btn.textContent = '…';
+        btn.disabled = true;
+
+        $.post("{{ route('admin.ajax-post', ['name' => 'save_session_attendance']) }}", {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            attendance_status: attendanceStatus,
+        }).done(function (res) {
+            btn.textContent = 'Saved ✓';
+            btn.classList.add('saved');
+            setTimeout(function () {
+                btn.textContent = 'Save';
+                btn.classList.remove('saved');
+            }, 3000);
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(res.msg || 'Attendance saved successfully.');
+            }
+        }).fail(function (err) {
+            const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to save attendance.';
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(msg, 'error');
+            } else {
+                alert(msg);
+            }
+            btn.textContent = 'Save';
+        }).always(function () {
+            btn.disabled = false;
+        });
+    };
+
     $(function(){
+        $(document).off('click.workshopAttClose').on('click.workshopAttClose', function (e) {
+            if (!$(e.target).closest('#workshop_member_list .att-drop').length) {
+                $('#workshop_member_list .att-drop.open').removeClass('open');
+            }
+        });
 
         $('.page-link').on('click',function(ev) {
             ev.preventDefault();
-            $('#event_member_list').load($(this).attr('href'));
+            $('#workshop_member_list').load($(this).attr('href'));
         });
 
         $('.delete_member').on('click', function(){
