@@ -57,7 +57,7 @@
                             </div>
                         </div>
                     </form>
-                    <p class="text-left mt-4 pb-4"><a href="{{ url('/applicant/login') }}" class="ps-2"><i class="fa fa-arrow-left" aria-hidden="true" style="color: black;"></i><span class="ms-2" style="font-size: 17px; color: black;">Back to Log In</span></a></p> 
+                    <p class="text-left mt-4 pb-4"><a href="https://researchadmission.com/login" class="ps-2"><i class="fa fa-arrow-left" aria-hidden="true" style="color: black;"></i><span class="ms-2" style="font-size: 17px; color: black;">Back to Log In</span></a></p> 
                 </div>
             </div>
         </div>

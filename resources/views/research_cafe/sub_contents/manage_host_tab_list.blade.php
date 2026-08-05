@@ -143,7 +143,19 @@
                                     <span class="item-stat-lbl">Closed</span>
                                 @endif
                             </div>
-                            <div class="item-stat"><span class="item-stat-val">-</span><span class="item-stat-lbl">Earnings</span></div>
+                            <div class="item-stat">
+                                @php
+                                    $isPaidSession = ($event->admission_type ?? '') === 'paid';
+                                    $currency = $event->admission_currency ?: '£';
+                                    $hostEarnings = (float) ($event->host_earnings ?? 0);
+                                @endphp
+                                @if($isPaidSession && $hostEarnings > 0)
+                                    <span class="item-stat-val">{{ $currency . number_format($hostEarnings, 2) }}</span>
+                                @else
+                                    <span class="item-stat-val">—</span>
+                                @endif
+                                <span class="item-stat-lbl">Earnings</span>
+                            </div>
                         </div>
                         @php
                             $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);

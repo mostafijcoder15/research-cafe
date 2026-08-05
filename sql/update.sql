@@ -585,5 +585,7 @@ ALTER TABLE `events`
 	ADD COLUMN `session_status` TINYINT(3) NULL DEFAULT '1' AFTER `host_status`; // 1 = Active; 2 = Completed; 3 = Cancelled
 
  
-
+ALTER TABLE events
+ADD COLUMN earnings_accepted TINYINT(1) NOT NULL DEFAULT 0
+AFTER session_status;
 

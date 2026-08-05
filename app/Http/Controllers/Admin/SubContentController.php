@@ -692,6 +692,7 @@ class SubContentController extends Controller
             $hostEvents = Event::query()
                 ->with(['hostMember', 'hostCompany', 'venueCountry'])
                 ->withCount('event_reg_members')
+                ->withSum('event_reg_members', 'host_fee')
                 ->where('status', 1)
                 ->whereIn('create_type', ['event', 'course', 'workshop'])
 
@@ -763,6 +764,22 @@ class SubContentController extends Controller
                 ")
                 ->orderBy('start_date', 'asc')
                 ->get();
+
+            // Same earnings math as manage-session-details:
+            // host share = sum(host_fee) × host_share%
+            $hostShareByUser = HostManagement::whereIn(
+                'user_id',
+                $hostEvents->pluck('host_member_id')->filter()->unique()->values()
+            )->pluck('host_share', 'user_id');
+
+            $hostEvents->each(function ($event) use ($hostShareByUser) {
+                $gross = (float) ($event->event_reg_members_sum_host_fee ?? 0);
+                $rawShare = $hostShareByUser[$event->host_member_id] ?? null;
+                $hostSharePercent = ($rawShare !== null && $rawShare !== '')
+                    ? (float) $rawShare
+                    : 0.0;
+                $event->host_earnings = $gross * ($hostSharePercent / 100);
+            });
 
             $data['hostEvents'] = $hostEvents;
 

@@ -1,4 +1,12 @@
 <style>
+    #membersTableContainer .table-card,
+    #membersTableContainer .table-responsive {
+        overflow: visible !important;
+    }
+    #membersTableContainer .table-card tbody tr,
+    #membersTableContainer .table-card td {
+        overflow: visible;
+    }
     #membersTable .host-fee{
         margin: 0 auto;
         width: fit-content;
@@ -12,6 +20,55 @@
         top: -3px;
         position: relative;
         margin-left: 6px;
+    }
+    #membersTableContainer .att-drop {
+        position: relative;
+        display: inline-block;
+        text-align: left;
+    }
+    #membersTableContainer .att-drop .att-sel {
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border: 0;
+        appearance: none;
+    }
+    #membersTableContainer .att-drop .att-drop-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1080;
+        min-width: 9.5rem;
+        padding: 6px;
+        margin: 0;
+        list-style: none;
+        border: 1px solid var(--border, #e5e5ef);
+        border-radius: var(--radius-sm, 8px);
+        box-shadow: 0 10px 28px rgba(30, 27, 58, 0.14);
+        background: #fff;
+    }
+    #membersTableContainer .att-drop.open .att-drop-menu {
+        display: block;
+    }
+    #membersTableContainer .att-drop .att-drop-menu li a {
+        display: block;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--navy, #1e1b3a);
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    #membersTableContainer .att-drop .att-drop-menu li a:hover {
+        background: #eaeaf9;
+        color: var(--navy, #1e1b3a);
     }
 </style>
 
@@ -166,15 +223,18 @@
                                 </div>
                             </td>
                             <td class="text-center">
-                                <div class="dropdown badge-drop att-drop">
-                                    <div class="gen-badge att-sel att-{{ $attStatus }} dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-val="{{ $attStatus }}">
+                                <div class="att-drop">
+                                    <button type="button"
+                                        class="gen-badge att-sel att-{{ $attStatus }}"
+                                        data-val="{{ $attStatus }}"
+                                        onclick="toggleAttMenu(this)">
                                         {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
-                                    </div>
-                                    <ul class="dropdown-menu att-drop-menu">
-                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
-                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                        <li><a class="dropdown-item" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                    </button>
+                                    <ul class="att-drop-menu">
+                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
+                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'pending')">Pending</a></li>
                                     </ul>
                                 </div>
                             </td>
@@ -203,7 +263,7 @@
                 @endforeach
                 @unless($hasRows)
                     <tr>
-                        <td colspan="7" class="text-center text-danger">No members registered for this session.</td>
+                        <td colspan="9" class="text-center text-danger">No members registered for this session.</td>
                     </tr>
                 @endunless
             </tbody>

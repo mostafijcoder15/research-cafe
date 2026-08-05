@@ -137,8 +137,62 @@
         text-transform: uppercase;
         font-weight: 600;
         color: #8f6800;
-        margin-bottom: 6px;
+        margin-bottom: 0;
         padding: 4px 10px;
+    }
+    .fee-card .fee-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+    }
+    .fee-card .earn-vis-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .fee-card .earn-vis-toggle .earn-vis-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+    .fee-card .earn-vis-switch {
+        display: inline-flex;
+        padding: 3px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        gap: 2px;
+    }
+    .fee-card .earn-vis-switch button {
+        border: 0;
+        background: transparent;
+        padding: 5px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 999px;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all .15s;
+        line-height: 1.2;
+    }
+    .fee-card .earn-vis-switch button:hover:not(.active-yes):not(.active-no):not(:disabled) {
+        color: var(--text);
+    }
+    .fee-card .earn-vis-switch button.active-yes {
+        background: #d9f5e7;
+        color: #1f7a4d;
+    }
+    .fee-card .earn-vis-switch button.active-no {
+        background: #fde8e6;
+        color: #c0392b;
+    }
+    .fee-card .earn-vis-switch button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
     }
     .fee-card .fee-row {
         display: flex;
@@ -303,6 +357,12 @@
     .table-card td .save-row-btn.saved {
         background: var(--success-soft);
         color: var(--success);
+    }
+    .data-card.mt-4 {
+        overflow: visible;
+    }
+    #membersTableContainer {
+        overflow: visible;
     }
 
     /* Session members only — Vuexy .avatar overrides cai.css on this page */
@@ -615,6 +675,7 @@
                                     </button>
                                 </div>
                             </div>
+                            @if($isCompleted)
                             <div class="fee-card mt-3">
                                 @php
                                     $currency = $earnings['currency'] ?? '£';
@@ -627,11 +688,27 @@
                                     $hostShare = (float) ($earnings['host_share'] ?? 0);
                                     $commissionPercent = (float) ($earnings['commission_percent'] ?? 0);
                                     $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 0);
+                                    $earningsAccepted = (bool) ($sessionDetails->earnings_accepted ?? false);
                                     $formatMoney = function ($amount) use ($currency) {
                                         return $currency . number_format((float) $amount, 2);
                                     };
                                 @endphp
-                                <div class="gen-badge breakdown">Earnings Breakdown</div>
+                                <div class="fee-card-head">
+                                    <div class="gen-badge breakdown">Earnings Breakdown</div>
+                                    <div class="earn-vis-toggle">
+                                        <span class="earn-vis-label">Show to host</span>
+                                        <div class="earn-vis-switch" id="earnVisSwitch" role="group" aria-label="Show earnings to host">
+                                            <button type="button"
+                                                class="{{ $earningsAccepted ? 'active-yes' : '' }}"
+                                                data-val="1"
+                                                onclick="toggleSessionEarnings(this)">Yes</button>
+                                            <button type="button"
+                                                class="{{ !$earningsAccepted ? 'active-no' : '' }}"
+                                                data-val="0"
+                                                onclick="toggleSessionEarnings(this)">No</button>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="fee-row">
@@ -664,27 +741,32 @@
                                     <div class="col-md-3">
                                         <div class="fee-row">
                                             <span class="fee-lbl muted" id="fee-waived-label">
-                                                @if($isPaidSession)
+                                                @if($isPaidSession && $waivedCount > 0)
                                                     Waived fees ({{ $waivedCount }} member{{ $waivedCount !== 1 ? 's' : '' }})
                                                 @else
                                                     Waived fees
                                                 @endif
                                             </span>
-                                            <span class="fee-val fee-val-muted" id="fee-waived">{{ $isPaidSession ? $formatMoney(0) : '—' }}</span>
+                                            <span class="fee-val fee-val-muted" id="fee-waived">—</span>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="fee-total-row">
                                             <span class="fee-total-lbl">Your Share (<span id="fee-host-share-pct">{{ rtrim(rtrim(number_format($hostSharePercent, 2, '.', ''), '0'), '.') }}</span>%)</span>
-                                            <span class="fee-total-val" id="fee-total">{{ $isPaidSession ? $formatMoney($hostShare) : '—' }}</span>
+                                            <span class="fee-total-val" id="fee-total">{{ ($isPaidSession && $hostShare > 0) ? $formatMoney($hostShare) : '—' }}</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="fee-notice">
                                     <i class="fi fi-rr-information fee-notice-icon"></i>
-                                    Payment will be processed after session is marked <strong>Completed</strong>
+                                    @if($earningsAccepted)
+                                        Earnings are visible on the host session details page.
+                                    @else
+                                        Earnings are hidden from the host. Switch to Yes to show.
+                                    @endif
                                 </div>
                             </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -740,8 +822,20 @@ const attMap = {
     pending   : { cls: 'att-pending',   label: 'Pending'   },
 };
 
+function toggleAttMenu(btn) {
+    const drop = btn.closest('.att-drop');
+    if (!drop) return;
+
+    document.querySelectorAll('#membersTableContainer .att-drop.open').forEach(function (el) {
+        if (el !== drop) el.classList.remove('open');
+    });
+    drop.classList.toggle('open');
+}
+
 function setAttStatus(item, val) {
-    const toggle = item.closest('.att-drop').querySelector('.att-sel');
+    const drop = item.closest('.att-drop');
+    const toggle = drop ? drop.querySelector('.att-sel') : null;
+    if (!toggle || !attMap[val]) return;
 
     // Remove all old status classes
     toggle.classList.remove('att-confirmed', 'att-attended', 'att-absent', 'att-pending');
@@ -752,11 +846,18 @@ function setAttStatus(item, val) {
     // Update label text (keep the icon element)
     const icon = toggle.querySelector('.fi');
     toggle.textContent = attMap[val].label + ' ';
-    toggle.appendChild(icon);
+    if (icon) {
+        toggle.appendChild(icon);
+    } else {
+        const newIcon = document.createElement('i');
+        newIcon.className = 'fi fi-rr-angle-small-down';
+        toggle.appendChild(newIcon);
+    }
 
     // Store value on the element so updateAttendedCount() can read it
     toggle.dataset.val = val;
 
+    if (drop) drop.classList.remove('open');
     updateAttendedCount();
 }
 
@@ -819,9 +920,6 @@ function saveStatus() {
         } else if (typeof showToast === 'function') {
             showToast(res.msg || ('Session status updated to "' + labels[currentStatus] + '"'), 'success');
         }
-        if (currentStatus === 'completed' && typeof showToast === 'function') {
-            showToast('Earnings will be processed within 3–5 business days.', 'gold');
-        }
         setTimeout(function () {
             location.reload();
         }, 1200);
@@ -829,6 +927,58 @@ function saveStatus() {
         btn.disabled = false;
         btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Save Status';
         const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to update status.';
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(msg, 'error');
+        } else if (typeof showToast === 'function') {
+            showToast(msg, 'error');
+        } else {
+            alert(msg);
+        }
+    });
+}
+
+function toggleSessionEarnings(btn) {
+    if (!btn || btn.disabled) return;
+
+    const accepted = parseInt(btn.dataset.val, 10);
+    const switchEl = document.getElementById('earnVisSwitch');
+    const buttons = switchEl ? switchEl.querySelectorAll('button') : [];
+
+    // Already selected — no-op
+    if (btn.classList.contains('active-yes') || btn.classList.contains('active-no')) {
+        return;
+    }
+
+    buttons.forEach(b => { b.disabled = true; });
+
+    $.post("{{ route('admin.ajax-post', ['name' => 'accept_session_earnings']) }}", {
+        _token: "{{ csrf_token() }}",
+        id: sessionId,
+        accepted: accepted,
+    }).done(function (res) {
+        buttons.forEach(b => {
+            b.disabled = false;
+            b.classList.remove('active-yes', 'active-no');
+            if (parseInt(b.dataset.val, 10) === accepted) {
+                b.classList.add(accepted ? 'active-yes' : 'active-no');
+            }
+        });
+
+        const notice = document.querySelector('.fee-card .fee-notice');
+        if (notice) {
+            notice.innerHTML = accepted
+                ? '<i class="fi fi-rr-information fee-notice-icon"></i> Earnings are visible on the host session details page.'
+                : '<i class="fi fi-rr-information fee-notice-icon"></i> Earnings are hidden from the host. Switch to Yes to show.';
+        }
+
+        if (typeof pop_up_msg === 'function') {
+            pop_up_msg(res.msg || (accepted ? 'Visible to host.' : 'Hidden from host.'));
+        } else if (typeof showToast === 'function') {
+            showToast(res.msg || (accepted ? 'Visible to host.' : 'Hidden from host.'), 'success');
+        }
+    }).fail(function (err) {
+        buttons.forEach(b => { b.disabled = false; });
+        const msg = (typeof err_msg === 'function') ? err_msg(err) : 'Failed to update visibility.';
         if (typeof pop_up_msg === 'function') {
             pop_up_msg(msg, 'error');
         } else if (typeof showToast === 'function') {
@@ -1090,10 +1240,12 @@ function updateBannerStats(paidCount, waivedCount, grossTotal) {
     if (grossEl) grossEl.textContent = formatMoney(gross);
     if (commissionEl) commissionEl.textContent = '− ' + formatMoney(commission);
     if (waivedLabelEl) {
-        waivedLabelEl.textContent = 'Waived fees (' + waived + ' member' + (waived !== 1 ? 's' : '') + ')';
+        waivedLabelEl.textContent = waived > 0
+            ? ('Waived fees (' + waived + ' member' + (waived !== 1 ? 's' : '') + ')')
+            : 'Waived fees';
     }
-    if (waivedEl) waivedEl.textContent = formatMoney(0);
-    if (totalEl) totalEl.textContent = formatMoney(hostShare);
+    if (waivedEl) waivedEl.textContent = dash;
+    if (totalEl) totalEl.textContent = hostShare > 0 ? formatMoney(hostShare) : dash;
 }
 
 // ── TOAST ──
@@ -1139,6 +1291,12 @@ $(function(){
         e.preventDefault();
         const href = $(this).attr('href');
         if (href) fetch_sub_content('#membersTableContainer', href);
+    });
+
+    $(document).off('click.sessionAttClose').on('click.sessionAttClose', function (e) {
+        if (!$(e.target).closest('#membersTableContainer .att-drop').length) {
+            $('#membersTableContainer .att-drop.open').removeClass('open');
+        }
     });
 });
 </script>

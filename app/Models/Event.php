@@ -96,6 +96,11 @@ class Event extends Model
         'created_by',
         'updated_by',
         'session_status', // 1 = Active; 2 = Completed; 3 = Cancelled
+        'earnings_accepted', // 0 = hidden from host; 1 = visible to host
+    ];
+
+    protected $casts = [
+        'earnings_accepted' => 'boolean',
     ];
 
     /* ================= Relationships ================= */

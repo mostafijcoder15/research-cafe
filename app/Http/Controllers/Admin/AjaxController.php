@@ -949,6 +949,7 @@ class AjaxController extends Controller
                 'event_id'=> $req->event_id,
                 'member_id'=> $req->member_id,
                 'inline_payment'=> $req->inline_payment,
+                'attendance_status'=> 'pending',
                 'comments'=> $req->comments,
                 'created_by'=> $adminUser->id,
             ]);
@@ -1834,6 +1835,32 @@ class AjaxController extends Controller
             return response([
                 'msg' => 'Member removed from the session successfully.',
                 'id' => $req->id,
+            ]);
+
+        }elseif($name=="accept_session_earnings"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:events,id',
+                'accepted' => 'required|in:0,1',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            $event = Event::where('id', $req->id)->firstOrFail();
+
+            $accepted = (int) $req->accepted;
+            $event->earnings_accepted = $accepted;
+            $event->updated_by = $user->id;
+            $event->save();
+
+            return response([
+                'msg' => $accepted
+                    ? 'Earnings are now visible to the host.'
+                    : 'Earnings are now hidden from the host.',
+                'earnings_accepted' => (bool) $accepted,
             ]);
 
         }

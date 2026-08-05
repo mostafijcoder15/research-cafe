@@ -1853,12 +1853,7 @@
                                     </div>
                                 </div>
 
-                                <div class="row">
-                                    <div class="col-md-12 form-group mt-3">
-                                        <label class="form-label">Course By<span class="req">*</span></label>
-                                        <input type="text" name="event_by" value="{{ $editCourse->event_by}}" class="form-control" {{ $isPublished ? 'readonly' : ''}} placeholder="Enter course by name.."/>
-                                    </div>
-                                </div>
+                                <input type="hidden" name="event_by" value="{{ $editCourse->event_by ?: 'Research Café' }}"/>
                             </div>
                             <!-- Session Details -->
                             <div class="rc-card pb mb-3">

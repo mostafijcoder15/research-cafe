@@ -1455,6 +1455,46 @@ class ResearchCafeAdminController extends Controller
             ->orderBy('start_date', 'asc')
             ->value('start_date');
 
+        // Total host earnings = sum(host_fee) × each host's host_share%
+        // Same formula as manage-session-details / manage_host_tab_list
+        $earningsEvents = Event::query()
+            ->where('status', 1)
+            ->whereIn('create_type', ['event', 'course', 'workshop'])
+            ->withSum('event_reg_members', 'host_fee')
+            ->get(['id', 'host_member_id', 'admission_currency']);
+
+        $hostShareByUser = HostManagement::whereIn(
+            'user_id',
+            $earningsEvents->pluck('host_member_id')->filter()->unique()->values()
+        )->pluck('host_share', 'user_id');
+
+        $totalEarnings = 0.0;
+        $totalGross = 0.0;
+        $earningsCurrency = '£';
+
+        foreach ($earningsEvents as $event) {
+            $gross = (float) ($event->event_reg_members_sum_host_fee ?? 0);
+            if ($gross <= 0) {
+                continue;
+            }
+
+            $rawShare = $hostShareByUser[$event->host_member_id] ?? null;
+            $hostSharePercent = ($rawShare !== null && $rawShare !== '')
+                ? (float) $rawShare
+                : 0.0;
+
+            $totalGross += $gross;
+            $totalEarnings += $gross * ($hostSharePercent / 100);
+
+            if (! empty($event->admission_currency)) {
+                $earningsCurrency = $event->admission_currency;
+            }
+        }
+
+        $earningsSharePercent = $totalGross > 0
+            ? round(($totalEarnings / $totalGross) * 100, 2)
+            : 0.0;
+
         
         $data = [  
              
@@ -1471,6 +1511,10 @@ class ResearchCafeAdminController extends Controller
             'totalUpcoming' => $totalUpcoming,
             'totalUpcomingCurrentMonth' => $totalUpcomingCurrentMonth,
             'nextUpcomingDate' => $nextUpcomingDate,
+
+            'totalEarnings' => $totalEarnings,
+            'earningsCurrency' => $earningsCurrency,
+            'earningsSharePercent' => $earningsSharePercent,
         ];
 
         return view('research_cafe.cafe_admin.host_tracker', $data);
