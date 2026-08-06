@@ -1,144 +1,210 @@
 <style>
-  /* .modal{
-      height: calc(100% - 78px);
-  } */
-  .modal.show .modal-dialog {
-      max-width: 540px;
-  }
-  .modal-content {
-      background-color: transparent;
-      border-radius: 12px;
-  }
-  .modal-header {
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
-      display: block;
-      background: linear-gradient(90deg, #1e1b3a 0%, #2d2a60 50%, #3a3580 100%);
-      padding: 20px 24px 18px;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      position: relative;
-      overflow: hidden;
-  }
-  .modal-header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(91,91,214,0.28) 1px, transparent 1px);
-      background-size: 22px 22px;
-      mask-image: radial-gradient(ellipse 80% 100% at 50% 50%, black 30%, transparent 100%);
-      pointer-events: none;
-  }
-  .modal-eye_brow {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: rgba(255, 255, 255, .55);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-  }
-  .modal-eye_brow::before {
-      content: '';
-      width: 16px;
-      height: 1.5px;
-      background: var(--accent);
-      display: block;
-  }
-  .modal-title{
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.35;
-      max-width: 380px;
-  }
-  .modal-header .btn-close {
-      border-radius: 50%;
-      color: #50519e;
-      z-index: 1;
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .1);
-      border: 1px solid rgba(255, 255, 255, .18);
-      color: rgba(255, 255, 255, .75);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background .15s, color .15s;
-      margin-top: 2px;
-      padding: 0;
-      margin: 0;
-      color: #fff;
-  }
-  .modal-header .btn-close .fi {
-      font-size: 10px;
-  }
-  .modal-body{
+/* .modal{
+    height: calc(100% - 78px);
+} */
+.modal.show .modal-dialog {
+    max-width: 540px;
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 3.5rem);
+}
+.modal-content {
+    background-color: transparent;
+    border-radius: 12px;
+}
+.modal-header {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: block;
+    background: linear-gradient(90deg, #1e1b3a 0%, #2d2a60 50%, #3a3580 100%);
+    padding: 20px 24px 18px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+}
+.modal-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(91,91,214,0.28) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 80% 100% at 50% 50%, black 30%, transparent 100%);
+    pointer-events: none;
+}
+.modal-eye_brow {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: rgba(255, 255, 255, .55);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.modal-eye_brow::before {
+    content: '';
+    width: 16px;
+    height: 1.5px;
+    background: var(--accent);
+    display: block;
+}
+.modal-title{
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.35;
+    max-width: 380px;
+}
+.modal-header .btn-close {
+    border-radius: 50%;
+    color: #50519e;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: rgba(255, 255, 255, .75);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, color .15s;
+    margin-top: 2px;
+    padding: 0;
+    margin: 0;
+    color: #fff;
+}
+.modal-header .btn-close .fi {
+    font-size: 10px;
+}
+.modal-body{
     background: #ffffff;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
     padding: 0;
-  }
+}
 
-  .modal-body .body-inner{
-      padding: 16px 24px 20px;
-  }
-  .modal-footer-rc {
-      padding: 16px 24px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-  }
-  .modal-footer-rc .modal-footer-actions {
-      display: flex;
-      gap: 8px;
-  }
-  .modal-footer-rc .btn-modal-rc {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      background: #1e1b3a;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 20px;
-      cursor: pointer;
-      font-family: var(--font);
-      transition: background .15s;
-  }
-  .modal-footer-rc .btn-modal-rc:hover {
-      background: #2d2a52;
-  }
-  .modal-footer-rc .btn-rc-light .fi {
-      top: 1.5px;
-      position: relative;
-      margin-right: 6px;
-      font-size: 12px;
-  }
+.modal-body .body-inner{
+    padding: 16px 24px 20px;
+}
+.modal-footer-rc {
+    padding: 16px 24px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.modal-footer-rc .modal-footer-actions {
+    display: flex;
+    gap: 8px;
+}
+.modal-footer-rc .btn-modal-rc {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: #1e1b3a;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: background .15s;
+}
+.modal-footer-rc .btn-modal-rc:hover {
+    background: #2d2a52;
+}
+.modal-footer-rc .btn-rc-light .fi {
+    top: 1.5px;
+    position: relative;
+    margin-right: 6px;
+    font-size: 12px;
+}
 
-  .body-inner .text-label {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .9px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-  }
-  .body-inner .text-value {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.35;
-  }
+.body-inner .text-label {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .9px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+.body-inner .text-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.35;
+}
+
+
+.info-modal .modal-header{
+    background: #fff;
+}
+.info-modal .modal-header .modal-title{
+    color: currentColor;
+    line-height: inherit;
+}
+.info-modal .modal-header .btn-close{
+    color: rgb(22 23 25);
+    border: 1px solid #9e9da5;
+    line-height: 28px;
+    display: block;
+}
+.info-modal.show .modal-dialog {
+    max-width: 800px;
+}
+.info-modal.show .modal-dialog .modal-content .btn-close {
+    z-index: 1;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, color .15s;
+    margin-top: 2px;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    color: rgb(22 23 25);
+    right: 0.5rem;
+    top: 0.5rem;
+}
+.info-modal.show .modal-dialog .modal-content .btn-close .fi {
+    font-size: 10px;
+}
+.info-modal.show .modal-dialog .modal-content .btn-close .fi:before {
+    display: none;
+}
+.info-modal.show .modal-dialog .modal-content .modal-body {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
 </style>
 
+@if(Request::is([
+    'host/workshop/create',
+    'host/course/create'
+]))
+<div class="modal fade info-modal" id="modal_page" aria-hidden="true" aria-labelledby="exampleModalLabel" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+              <i class="fi fi-rr-cross"></i>
+          </button>
+          <div class="modal-body">
+            <div class="body-inner"></div>
+          </div>
+      </div>
+  </div>
+</div>
+@else
 <div class="modal fade" id="modal_page" aria-hidden="true" aria-labelledby="exampleModalLabel" tabindex="-1" data-bs-backdrop="static">
   <div class="modal-dialog modal-lg">
       <div class="modal-content">
@@ -161,6 +227,7 @@
       </div>
   </div>
 </div>
+@endif
 
 <script>  
 

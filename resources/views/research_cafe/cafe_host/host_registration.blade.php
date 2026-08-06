@@ -269,7 +269,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
                                 <div class="sec-eyebrow">Become a Consultant</div>
-                                <h1>Share your expertise <span class="mx-1 light-text">&bull;</span> Earn for your session</h1>
+                                <h1>Offer your expertise through paid sessions worldwide.</h1>
                                 <p class="hero-sub">Join Research Café as a consultant and offer workshops, short courses, and one-to-one sessions to our global community of future researchers, doctoral candidates and early stage of academics. <br> <span class="bold">Earn from your sessions — registration is completely free.</span></p>
                             </div>
                             <div class="col-md-3">

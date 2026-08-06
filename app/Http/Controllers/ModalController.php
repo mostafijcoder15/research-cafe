@@ -55,6 +55,16 @@ class ModalController extends Controller{
 
         }elseif($name=="manage_community_view"){
 
+        }elseif($name=="basic_guide"){
+
+        }elseif($name=="session_details_guide"){
+
+        }elseif($name=="audience_access_guide"){
+
+        }elseif($name=="certificates_guide"){
+
+        }elseif($name=="search_keywords_guide"){
+
         }else $name='default';
 
 

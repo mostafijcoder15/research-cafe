@@ -1769,6 +1769,24 @@
                                     <span class="gen-badge course">Course</span>
                                      ·
                                     <span class="gen-bdg-bold">{{ $editCourse->generate_code }}</span>
+                                    @php
+                                        $tz = 'UTC';
+                                        $now = \Carbon\Carbon::now($tz);
+                                        $endDateTime = \Carbon\Carbon::parse($editCourse->end_date, $tz);
+                                        $isEnded = $now->greaterThan($endDateTime);
+                                    @endphp
+                                    @if(!$isEnded)
+                                     ·
+                                        @if($editCourse->host_status == 1 && $editCourse->action_type == 'pending')
+                                            <span class="gen-badge dark-blue">Pending</span>
+                                        @elseif($editCourse->action_type == 'updated')
+                                            <span class="gen-badge orange">Updated</span>
+                                        @elseif($editCourse->action_type =='publish')
+                                            <span class="gen-badge green">Published</span>
+                                        @else
+                                            <span class="gen-badge orange">Draft</span>
+                                        @endif
+                                    @endif
                                 </div>
                                 <h1>{{ $editCourse->title }}</h1>
                                 <p class="hero-sub">{{ $editCourse->summary }}</p>
@@ -2290,7 +2308,7 @@
                             </div>
                             <!-- Visibility & Tags -->
                             <div class="rc-card pb mb-3">
-                                <div class="sec-label">Visibility &amp; Tags</div>
+                                <div class="sec-label">Search Keywords</div>
                                 <div class="row g-3">
                                     <input type="hidden"  name="event_category" value="Course"/>
                                     {{-- <div class="form-group col-md-6">
@@ -2312,7 +2330,7 @@
                                         </div>
                                     </div> --}}
                                     <div class="form-group col-md-12">
-                                        <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
+                                        <label class="form-label"><span class="hint">Press Enter to add</span></label>
                                         <div class="tag-input-wrap {{ $isPublished ? 'disabled-zone' : '' }}" id="p1-tags">
                                             <input class="form-control tag-input"  placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')" {{ $isPublished ? 'readonly' : '' }}/>
                                                 <!-- Hidden container -->
@@ -2342,7 +2360,7 @@
                                     <div class="acc-icon"><i class="fi fi-rr-graduation-cap d-flex" style="font-size:20px;"></i></div>
                                     <div>
                                         <div class="acc-title">What you'll learn</div>
-                                        <div class="acc-sub">Add key takeaways — attendees can see these before registering</div>
+                                        <div class="acc-sub">List key learning outcomes as separate rows (add as many as needed).</div>
                                     </div>
                                     </div>
                                     <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
@@ -2359,7 +2377,7 @@
                                     <div class="acc-icon"><i class="fi fi-rr-star d-flex" style="font-size:20px;"></i></div>
                                     <div>
                                         <div class="acc-title">Skills you'll gain</div>
-                                        <div class="acc-sub">Tag the skills attendees will develop at this event</div>
+                                        <div class="acc-sub">Add skills as tags, e.g. Critical Thinking, Research Design, Academic Writing.</div>
                                     </div>
                                     </div>
                                     <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
@@ -2381,7 +2399,7 @@
                                     <div class="acc-icon"><i class="fi fi-rr-document d-flex" style="font-size:20px;"></i></div>
                                     <div>
                                         <div class="acc-title">Requirements</div>
-                                        <div class="acc-sub">What should attendees know or bring before joining?</div>
+                                        <div class="acc-sub">What attendees should already know or bring, listed as separate rows.</div>
                                     </div>
                                     </div>
                                     <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
@@ -2398,7 +2416,7 @@
                                     <div class="acc-icon"><i class="fi fi-rr-clock d-flex" style="font-size:20px;"></i></div>
                                     <div>
                                         <div class="acc-title">Session Breakdown</div>
-                                        <div class="acc-sub">Give attendees a clear agenda with topics and time slots</div>
+                                        <div class="acc-sub">Break the session into agenda items, each with a topic, duration, and short description.</div>
                                     </div>
                                     </div>
                                     <div class="acc-toggle"><i class="fi fi-rr-plus d-flex"></i></div>
@@ -2465,7 +2483,7 @@
                         <div class="pub-modal-title">Course submited for review!</div>
                         <div class="pub-modal-desc">Your course <strong>"{{ $editCourse->title }}"</strong> submited for review.</div>
                         <button class="btn btn-indigo w-100 justify-content-center" onclick="document.getElementById('pub-modal').classList.remove('active')">
-                        {{-- <a href="{{ url('/host-dashboard') }}">View Course →</a> --}}
+                        <a href="{{ url('/host-dashboard') }}">View Course →</a>
                         </button>
                     </div>
                 </div>
