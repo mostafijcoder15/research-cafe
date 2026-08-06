@@ -1053,8 +1053,12 @@ class ResearchCafeController extends Controller
         return view('research_cafe.consultant_agreement');
     }
 
-    public function researchCreateWorkshopCourseGuide(){
-        return view('research_cafe.create_workshop_course_guide');
+    public function researchCreateWorkshopGuide(){
+        return view('research_cafe.create_workshop_guide');
+    }
+
+    public function researchCreateCourseGuide(){
+        return view('research_cafe.create_course_guide');
     }
 
     public function researchHostRegistration(){

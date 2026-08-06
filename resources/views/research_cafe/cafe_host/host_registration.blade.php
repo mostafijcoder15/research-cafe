@@ -280,7 +280,7 @@
                                     </div>
                                     <div class="gen-badge green">
                                         <i class="fi fi-rr-user me-2"></i>
-                                        You qualify under
+                                        You qualify as
                                         <span class="role-type ms-1">
                                              
                                             {{-- <span class="gen-badge user-type role-phd-applicant">PhD Applicant</span>

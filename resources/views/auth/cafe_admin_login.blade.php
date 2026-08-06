@@ -173,7 +173,7 @@
             box-shadow: 0 32px 64px rgb(0 0 0 / 20%), inset 0 1px 0 rgb(255 255 255 / 30%);
       }
       .full_body .main_area .form_box .top{
-            width: 20rem;
+            width: 16rem;
             text-align: center;
             margin: 0 auto;
             padding: 2rem 0;
@@ -329,7 +329,7 @@
 
             <div class="form_box">
                 <div class="top">
-                  <img class="img-responsive" src="{{ asset('web/images/ra-logo-new.png') }}" alt="Logo">
+                  <img class="img-responsive" src="{{ asset('web/images/ra-cafe-logo.png') }}" alt="Logo">
                 </div>
                     <div class="form_part">
                         <h5>Login to your Account</h5>

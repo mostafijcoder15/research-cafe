@@ -1696,6 +1696,14 @@
         height: 36px !important;
     }
 
+    .guide-btn{
+        font-size: 15px;
+        font-weight: 300;
+        color: #4e4b6e;
+        width: min-content;
+        margin-left: auto;
+    }
+
 </style>
 @endpush
 @section('content')
@@ -1728,8 +1736,11 @@
                                     <div class="col-md-10">
                                         <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                     </div>
-                                    <div class="col-md-2 text-end">
-                                        <a href="{{ url('create-workshop-course-guide') }}" class="gen-badge act-link hov_clr"><i class="fi fi-rr-interrogation"></i>User Guide</a>
+                                    <div class="col-md-2">
+                                        <div class="guide-btn">
+                                            Need help?
+                                            <a href="{{ url('create-workshop-guide') }}" class="gen-badge act-link hov_clr mt-1"><i class="fi fi-rr-interrogation"></i>How to Guide</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

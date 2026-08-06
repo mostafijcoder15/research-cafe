@@ -144,7 +144,6 @@
 <div class="modal-footer-rc">
     <div class="modal-footer-actions">
         <button type="button" class="btn-rc-light">Cancel</button>
-        <button type="button" class="btn-rc-light">Hold Approval</button>
     </div>
     <button class="btn-modal-rc">Save</button>
 </div>

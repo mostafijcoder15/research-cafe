@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Create Workshop Course Guide @endpush
+@push('title') Create Workshop Guide @endpush
 @push('css')
 <style>
     .hero .hero-content .sec-eyebrow {
@@ -117,6 +117,11 @@
         top: 2px;
         position: relative;
     }
+    .back-btn .fi{
+        top: 2px;
+        position: relative;
+        margin-right: 6px;
+    }
 
 
 
@@ -126,14 +131,17 @@
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-9">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ url('host-dashboard') }}">Host Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('host-dashboard') }}">Consultant Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Consultant Guide</li>
                     </ul>
                 </nav>
+            </div>
+            <div class="col-md-3 text-end">
+                <a href="{{ url('host/workshop/create') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to Create Workshop</a>
             </div>
             <div class="col-md-12">
 				<!-- ── Hero Banner ── -->
