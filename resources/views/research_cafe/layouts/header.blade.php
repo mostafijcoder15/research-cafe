@@ -276,7 +276,7 @@
                                     <a href="{{ url('/host-dashboard') }}"
                                     class="{{ $hostDashboardActive ? 'current' : '' }}">
                                         <i class="fi fi-rr-house-user"></i>
-                                        Host Dashboard
+                                        Consultant Dashboard
                                     </a>
                                 </li>
                             @endif
