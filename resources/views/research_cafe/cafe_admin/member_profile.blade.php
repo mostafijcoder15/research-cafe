@@ -308,6 +308,10 @@
 	background: rgba(64, 112, 64, 0.10) !important;
 	color: #3a6e3a;
 }
+.gen-badge.consultant {
+	background: #b76b34bf !important;
+	color: #fff !important;
+}
 
 .rc-card .rc-card-body {
 	padding: 0;
@@ -1029,6 +1033,9 @@
                                             {{ $registeredMember->account_status == 1 ? 'Active' : 'Suspended' }}
                                         </span>
                                         <span class="gen-badge">Basic</span>
+                                        @if((int) $registeredMember->host_dashboard_access === 2)
+                                            <span class="gen-badge consultant">Host</span>
+                                        @endif
                                     </div>
                                 </div>
                                 <!-- Actions -->
@@ -1411,7 +1418,13 @@
                                     <div class="card-icon">
                                         <i class="fi fi-rr-user"></i>
                                     </div>
-                                    <span class="card-title-rc">Host Profile</span>
+                                    <span class="card-title-rc">
+                                        Host Profile
+                                        @if(!empty($hostUser->host_code))
+                                            <span class="ms-2 light-text"></span>
+                                            <span class="gen-bdg-bold ms-1">{{ $hostUser->host_code }}</span>
+                                        @endif
+                                    </span>
                                     <div class="card-header-right">
                                         <button class="btn-edit open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'host_profile_edit','id'=>$hostUser->id])}}" data-title="HOST PROFILE EDIT">
                                             <i class="fi fi-rr-pencil"></i> Edit

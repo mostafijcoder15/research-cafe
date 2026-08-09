@@ -589,3 +589,9 @@ ALTER TABLE events
 ADD COLUMN earnings_accepted TINYINT(1) NOT NULL DEFAULT 0
 AFTER session_status;
 
+ALTER TABLE `host_managements`
+  ADD COLUMN `consultant_signature` VARCHAR(255) NULL AFTER `reject_reason`,
+  ADD COLUMN `consultant_full_name` VARCHAR(255) NULL AFTER `consultant_signature`,
+  ADD COLUMN `consultant_signature_date` DATE NULL AFTER `consultant_full_name`,
+  ADD COLUMN `consultant_signed_at` TIMESTAMP NULL AFTER `consultant_signature_date`;
+

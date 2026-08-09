@@ -201,7 +201,7 @@
                                 @if($paymentLabel == 'Paid')
                                     @php
                                         $payAmount = $reservation->paid_amount ?? $reservation->total_amount ?? optional($event ?? null)->admission_amount ?? 0;
-                                        $payCurrency = $reservation->currency ?? optional($event ?? null)->admission_currency ?? '';
+                                        $payCurrency = getCurrencySymbol($reservation->currency ?? optional($event ?? null)->admission_currency ?? '');
                                         $formattedPayAmount = fmod((float) $payAmount, 1) == 0
                                             ? number_format((float) $payAmount, 0)
                                             : number_format((float) $payAmount, 2);

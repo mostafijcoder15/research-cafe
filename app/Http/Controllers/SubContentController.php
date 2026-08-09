@@ -100,6 +100,7 @@ class SubContentController extends Controller
                     ->leftJoin('research_cafes as m', 'm.id', '=', 'e.host_member_id')
                     // Join companies table for company names
                     ->leftJoin('companies as c', 'c.id', '=', 'e.host_company_id')
+                    ->leftJoin('countries as vc', 'vc.id', '=', 'e.venue_country')
                     ->where('sr.member_id', $userId)
                     ->whereIn('e.action_type', ['publish', 'updated'])
                     ->when($req->filled('search_value'), function ($q) use ($req) {
@@ -133,9 +134,13 @@ class SubContentController extends Controller
                         'e.venue_name',
                         'e.venue_address',
                         'e.venue_city',
-                        'e.venue_country',  
+                        'e.venue_post_code',
+                        'e.venue_country',
+                        'vc.name as venue_country_name',
                         'm.first_name as member_first_name', 
                         'm.last_name as member_last_name',
+                        'm.designation as member_designation',
+                        'm.university as member_university',
                         'c.name as company_name'
                     )->get();
 

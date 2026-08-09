@@ -97,20 +97,18 @@
                         ];
 
                         $hostName = null;
-                        $hostType = null;
-                        // $hostUni = null;
-                        // $presentLocation = null;
+                        $hostMeta = null;
 
                         if ($bookingEntryPass->host_type === 'member' && !empty($bookingEntryPass->host_member_id)) {
-                            $hostName = trim(($bookingEntryPass->hostMember->first_name ?? '') . ' ' . ($bookingEntryPass->hostMember->last_name ?? ''));
-                            $hostType = 'Member';
-                            // $hostUni = $bookingEntryPass->hostMember->university;
-                            // $presentLocation = $bookingEntryPass->hostMember->presentLocation->name ?? '';
+                            $hostMember = $bookingEntryPass->hostMember;
+                            $hostName = trim(($hostMember->first_name ?? '') . ' ' . ($hostMember->last_name ?? ''));
+                            $hostMeta = collect([
+                                $hostMember->designation ?? null,
+                                $hostMember->university ?? null,
+                                optional($hostMember->country)->name ?? null,
+                            ])->filter()->implode(' · ');
                         } elseif ($bookingEntryPass->host_type === 'company' && !empty($bookingEntryPass->host_company_id)) {
                             $hostName = $bookingEntryPass->hostCompany->name ?? '';
-                            $hostType = 'Organisation';
-                            // $hostUni = '';
-                            // $presentLocation = '';
                         }
                         
                     @endphp
@@ -128,19 +126,29 @@
                             <div class="text-label">Time</div>
                             <div class="text-value" id="passTime">{{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</div>
                         </div>
-                        @if($bookingEntryPass->venue_name &&  $bookingEntryPass->venue_city)
+                        @php
+                            $venueParts = array_values(array_filter([
+                                $bookingEntryPass->venue_name ?? null,
+                                $bookingEntryPass->venue_address ?? null,
+                                $bookingEntryPass->venue_city ?? null,
+                                $bookingEntryPass->venue_post_code ?? null,
+                                optional($bookingEntryPass->venueCountry)->name ?? null,
+                            ]));
+                        @endphp
+                        @if(!empty($venueParts))
                             <div class="col-md-6">
                                 <div class="text-label">Venue</div>
-                                <div class="text-value" id="passVenue">{{$bookingEntryPass->venue_name}}, {{ $bookingEntryPass->venue_city}}</div>
+                                <div class="text-value" id="passVenue">{{ implode(', ', $venueParts) }}</div>
                             </div>
                         @endif
-                        @if($hostName)
+                        @if(!empty($hostName))
                             <div class="col-md-6">
                                 <div class="text-label">Hosted By</div>
                                 <div class="text-value" id="passHost">
                                     {{ $hostName }}
-                                    {{-- @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif 
-                                    @if($presentLocation) &nbsp;·&nbsp; {{ $presentLocation}} @endif --}}
+                                    @if(!empty($hostMeta))
+                                        <span class="text-label d-block mt-1 mb-0">{{ $hostMeta }}</span>
+                                    @endif
                                 </div>
                             </div>
                         @endif

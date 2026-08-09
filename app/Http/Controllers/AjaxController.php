@@ -1307,6 +1307,66 @@ class AjaxController extends Controller
              return response([
                 'msg' => 'Application saved successfully.Your Application is Under Review', 
              ]);
+
+        }elseif($name=="consultant_signature"){
+
+            $validator = \Validator::make($req->all(), [
+                'signature' => 'required|string|max:255',
+                'signature_date' => 'required|string',
+                'full_name' => 'required|string|max:255',
+            ],[
+                'signature.required' => 'Signature field is required.',
+                'signature_date.required' => 'Date field is required.',
+                'full_name.required' => 'Full name field is required.',
+            ]);
+
+            if($validator->fails()){
+                $errors = $validator->errors()->all();
+                return response(['msg' => $errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            if(!$user || (int) $user->host_dashboard_access !== 2){
+                return response(['msg' => 'You are not authorised to sign this agreement.'], 403);
+            }
+
+            $hostUser = HostManagement::where('user_id', $user->id)->first();
+
+            if(!$hostUser){
+                return response(['msg' => 'Host profile not found.'], 404);
+            }
+
+            if(!empty($hostUser->consultant_signed_at)){
+                return response(['msg' => 'Signature already saved and locked.'], 422);
+            }
+
+            $registeredName = trim(($user->first_name ?? '') . ' ' . ($user->last_name ?? ''));
+            $normalizeName = function ($value) {
+                return strtolower(preg_replace('/\s+/', ' ', trim((string) $value)));
+            };
+
+            if($normalizeName($req->full_name) !== $normalizeName($registeredName)){
+                return response([
+                    'msg' => 'Full name does not match your registered name. Please type: ' . $registeredName,
+                ], 422);
+            }
+
+            try {
+                $signatureDate = Carbon::createFromFormat('d-m-Y', $req->signature_date)->format('Y-m-d');
+            } catch (\Exception $e) {
+                return response(['msg' => 'Invalid signature date format.'], 422);
+            }
+
+            $hostUser->consultant_signature = $req->signature;
+            $hostUser->consultant_full_name = $registeredName;
+            $hostUser->consultant_signature_date = $signatureDate;
+            $hostUser->consultant_signed_at = now();
+            $hostUser->save();
+
+            return response([
+                'msg' => 'Consultant signature saved successfully.',
+            ]);
         }
            
     }

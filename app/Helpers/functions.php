@@ -416,6 +416,21 @@ if (!function_exists('getCurrencyCode')) {
     }
 }
 
+if (!function_exists('getCurrencySymbol')) {
+    function getCurrencySymbol($currency)
+    {
+        $currency = strtolower(trim((string) $currency));
+
+        return match ($currency) {
+            'usd', '$' => '$',
+            'eur', '€' => '€',
+            'gbp', '£' => '£',
+            'bdt', '৳' => '৳',
+            default => $currency !== '' ? $currency : '£',
+        };
+    }
+}
+
 function bookingRefNumber($eventType, $selectedLevel, $isFree)
 {
     // Year => 26
