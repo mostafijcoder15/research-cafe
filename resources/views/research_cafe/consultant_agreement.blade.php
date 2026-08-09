@@ -273,6 +273,16 @@
                         <span class="light-text">Sessions delivered under this Agreement are compensated as a share of the fees collected from paid attendees, according to the following structure:</span>
                     </div>
                     <div class="rc-card-body p-0">
+                        @php
+                            $formatSharePercent = function ($value, $fallback) {
+                                if ($value === null || $value === '') {
+                                    $value = $fallback;
+                                }
+                                return rtrim(rtrim(number_format((float) $value, 2, '.', ''), '0'), '.');
+                            };
+                            $consultantSharePercent = $formatSharePercent(optional($hostUser)->host_share, 0);
+                            $platformSharePercent = $formatSharePercent(optional($hostUser)->research_share, 0);
+                        @endphp
                         <div class="table-card">
                             <div class="table-responsive">
                                 <table class="table mb-0">
@@ -285,7 +295,7 @@
                                     <tbody>
                                         <tr>
                                             <td>Compensation Model</td>
-                                            <td>70% Consultant / 30% Research Café</td>
+                                            <td>Your share  {{ $consultantSharePercent }}% /  Research Café share {{ $platformSharePercent }}%</td>
                                         </tr>
                                         <!-- <tr>
                                             <td>All Consultants onboarded from the 51st onward</td>
@@ -382,7 +392,7 @@
                                         <label class="form-label" for="consultant_full_name">Full name</label>
                                         <input type="text" class="form-control" id="consultant_full_name" name="full_name" placeholder="Type your full name as registered" autocomplete="off" value="{{ $isSigned ? (optional($hostUser)->consultant_full_name ?: $defaultFullName) : '' }}" {{ $isSigned ? 'disabled' : '' }} required>
                                         @if(!$isSigned)
-                                            <small class="text-muted">Must match your registered name: <strong>{{ $defaultFullName }}</strong></small>
+                                            <small class="text-danger">You Must match your registered name</small>
                                         @endif
                                     </div>
                                     @if(!$isSigned)
@@ -428,7 +438,7 @@ $(document).ready(function () {
         }
 
         if(normalize(fullName) !== normalize(registeredName)){
-            pop_up_msg('Full name does not match your registered name. Please type: ' + registeredName, 'error');
+            pop_up_msg('Full name does not match your registered name.', 'error');
             return;
         }
 

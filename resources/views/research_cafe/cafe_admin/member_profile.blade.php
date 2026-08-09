@@ -1422,7 +1422,7 @@
                                         Host Profile
                                         @if(!empty($hostUser->host_code))
                                             <span class="ms-2 light-text"></span>
-                                            <span class="gen-bdg-bold ms-1">{{ $hostUser->host_code }}</span>
+                                            <span class="gen-bdg-bold ms-1">Host Ref. {{ $hostUser->host_code }}</span>
                                         @endif
                                     </span>
                                     <div class="card-header-right">
