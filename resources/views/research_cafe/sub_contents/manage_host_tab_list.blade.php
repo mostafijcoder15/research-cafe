@@ -101,6 +101,7 @@
                                     {{ $format['label'] }}
                                     @if($event->session_format === 'online' && $event->venue_session_link)
                                         <a href="{{ $event->venue_session_link }}" class="ms-2" target="_blank">
+                                            <i class="fi fi-rr-link-alt"></i>
                                             {{ $event->venue_session_link }}
                                         </a> 
                                     @else
@@ -116,6 +117,7 @@
                                         @endphp
                                         @if($venueFullAddress)
                                             <a href="javascript:void(0);" class="ms-2">
+                                                <i class="fi fi-rr-marker"></i>
                                                 {{ $venueFullAddress }}
                                             </a>
                                         @endif
