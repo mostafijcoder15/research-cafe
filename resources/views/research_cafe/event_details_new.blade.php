@@ -1795,7 +1795,7 @@ course-page
                             <!-- Tags -->
                             @if($eventDetails->tags && $eventDetails->tags != '')
                                 <div class="rc-card pb">
-                                    <div class="sec-label">Tags</div>
+                                    <div class="sec-label">Keywords</div>
                                     <div class="pill-row">
                                         @foreach($eventDetails->tags as $tg)
                                             <span class="gen-badge">{{ $tg->tag }}</span>

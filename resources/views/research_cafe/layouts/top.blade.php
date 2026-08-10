@@ -314,7 +314,7 @@
 
         #topnav.nav-sticky .navigation-menu.nav-light > li > a{
             color: #fff;
-            width: 9rem;
+            min-width: 9rem;
             text-align: center;
         }
         #topnav.nav-sticky .navigation-menu.nav-light > li > a:hover{

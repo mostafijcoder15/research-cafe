@@ -116,6 +116,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
                 ->name('cafe-my-community-details');
 
+        Route::get('my-community-new',
+                [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityNew'])
+                ->name('cafe-my-community-new');
+
         Route::get('consultant-dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboard'])
                 ->name('cafe-consultant-dashboard');
@@ -213,5 +217,6 @@ Route::middleware(['cafe.auth'])->group(function () {
                 App\Http\Controllers\StripePaymentController::class, 'stripePost'
         ])->name('stripe.post');
 });
+
 
 ?>

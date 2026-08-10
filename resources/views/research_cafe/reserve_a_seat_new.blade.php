@@ -1232,7 +1232,7 @@ course-page
                                         <label class="agree-check">
                                             <input type="checkbox" required>
                                             <span class="checkmark"></span>
-                                            I agree to the&nbsp;<a href="{{ url('terms-of-business') }}" class="hov_clr">Terms & Conditions</a>
+                                            I agree to the&nbsp;<a href="{{ url('terms-of-business') }}" class="hov_clr">Terms of Business</a>
                                         </label>
                                     </div>
                                 </div>

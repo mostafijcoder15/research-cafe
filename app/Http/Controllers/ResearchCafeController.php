@@ -844,6 +844,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_details');
     }
 
+    public function researchMyCommunityNew(){
+        return view('research_cafe.my_community_new');
+    }
+
     public function researchHostDashboard(){
 
         $user = Auth::guard('researchcafe')->user();
