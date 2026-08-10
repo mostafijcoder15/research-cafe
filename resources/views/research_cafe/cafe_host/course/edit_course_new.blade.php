@@ -123,6 +123,24 @@
             transform: translateY(0);
         }
     }
+    .section-highlight {
+        animation: sectionHighlight 2.2s ease;
+        border-radius: 12px;
+    }
+    @keyframes sectionHighlight {
+        0% {
+            box-shadow: 0 0 0 0 rgba(91, 91, 214, 0.55);
+            background-color: rgba(91, 91, 214, 0.12);
+        }
+        40% {
+            box-shadow: 0 0 0 6px rgba(91, 91, 214, 0.18);
+            background-color: rgba(91, 91, 214, 0.08);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(91, 91, 214, 0);
+            background-color: transparent;
+        }
+    }
 
     /* ═══════════════════════════════════════
     FORM TOPBAR & STEP TRAIL
@@ -2215,7 +2233,7 @@
                                 </div>
                             </div>
                             <!-- Host & Certificates -->
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-3" id="certificates-section">
                                 <div class="sec-label">Certificates</div>
                                 {{-- <div class="row g-3">
                                     <div class="form-group col-md-6 mb-3">
@@ -2518,11 +2536,27 @@
         });
     });
     /* ─── Navigation ─── */
-    function goToPage(n) {
+    function goToPage(n, focusId) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById('page' + n).classList.add('active');
         $('#current_step').val(n);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (focusId) {
+            setTimeout(function () {
+                const el = document.getElementById(focusId);
+                if (!el) return;
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.remove('section-highlight');
+                void el.offsetWidth;
+                el.classList.add('section-highlight');
+                setTimeout(function () {
+                    el.classList.remove('section-highlight');
+                }, 2200);
+            }, 80);
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         if (n === 3) animateRing();
     }
 

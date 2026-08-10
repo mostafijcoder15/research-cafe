@@ -144,9 +144,16 @@
                                 <div class="mt-3">
                                     <span class="gen-badge dark-blue me-1">Freelance / Self-Employed</span>
                                     @if(empty(optional($hostUser)->consultant_signed_at))
-                                        <span class="gen-badge orange me-1">Draft</span>
+                                        <span class="gen-badge orange me-1">You haven't signed the agreement yet</span>
                                     @else
-                                        <span class="gen-badge green me-1">Active</span>
+                                        @php
+                                            $agreementSignedDate = optional($hostUser)->consultant_signature_date
+                                                ?: optional($hostUser)->consultant_signed_at;
+                                            $agreementSignedDateFormatted = $agreementSignedDate
+                                                ? date('d M Y', strtotime($agreementSignedDate))
+                                                : '';
+                                        @endphp
+                                        <span class="gen-badge green me-1">You have signed the agreement on {{ $agreementSignedDateFormatted }}</span>
                                     @endif
                                 </div>
                             </div>

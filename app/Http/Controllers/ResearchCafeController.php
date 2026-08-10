@@ -54,6 +54,7 @@ class ResearchCafeController extends Controller
             'sessions',
             'speakers',
         ])
+        ->where('action_type', Event::ACTION_PUBLISH)
         ->where('status', 1);
 
         $latestEvent = (clone $baseQuery)
@@ -368,12 +369,12 @@ class ResearchCafeController extends Controller
             && !empty($eventDetails->host_member_id)
             && (int) $eventDetails->host_member_id === (int) $cafeUser->id;
 
+        // Creator/host: can open details for all statuses.
         // Other members: only published sessions.
-        // Creator: can view all statuses (publish, updated, draft, pending, etc.).
         $isPublicPublished = $eventDetails->action_type === Event::ACTION_PUBLISH
             && (int) $eventDetails->status === 1;
 
-        if (!$isPublicPublished && !$isCreator) {
+        if (!$isCreator && !$isPublicPublished) {
             abort(404);
         }
 

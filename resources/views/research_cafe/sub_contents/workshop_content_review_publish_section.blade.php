@@ -267,7 +267,7 @@
                         </div>
                         <span class="card-title-rc">Host &amp; Certificates</span>
                         <div class="card-header-right">
-                            <button type="button" class="btn-edit" onclick="goToPage(1)">
+                            <button type="button" class="btn-edit" onclick="goToPage(1, 'certificates-section')">
                                 <i class="fi fi-rr-pencil"></i> Edit
                             </button>
                         </div>

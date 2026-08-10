@@ -23,10 +23,10 @@ class Event extends Model
     const FORMAT_ONLINE     = 'online';
     const FORMAT_IN_PERSON  = 'in_person';
 
-    /** Publicly visible workflow statuses */
+    /** Publicly visible workflow statuses (other members) */
     public static function liveActionTypes(): array
     {
-        return [self::ACTION_PUBLISH, self::ACTION_UPDATED];
+        return [self::ACTION_PUBLISH];
     }
 
     public function scopeLive($query)
