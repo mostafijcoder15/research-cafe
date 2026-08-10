@@ -147,7 +147,7 @@
                                 <div class="text-value" id="passHost">
                                     {{ $hostName }}
                                     @if(!empty($hostMeta))
-                                        <span class="text-label d-block mt-1 mb-0">{{ $hostMeta }}</span>
+                                        <span class="text-value d-block mt-1 mb-0">{{ $hostMeta }}</span>
                                     @endif
                                 </div>
                             </div>
