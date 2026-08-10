@@ -1067,6 +1067,11 @@ class ResearchCafeController extends Controller
 
     public function researchConsultantAgreement(){
         $user = Auth::guard('researchcafe')->user();
+
+        if ($user->host_dashboard_access != 2) {
+            return redirect()->route('cafe-dashboard');
+        }
+
         $hostUser = HostManagement::with('user')->where('user_id', $user->id)->first();
         $data = [
             'hostUser' => $hostUser,
