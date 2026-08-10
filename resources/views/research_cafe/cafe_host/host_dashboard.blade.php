@@ -716,8 +716,8 @@
                                     <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
                                         <i class="fi fi-rr-plus"></i> Create New Session
                                     </button>
-                                    <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="What would you like to offer?" data-title="Update Preference">
-                                        <i class="fi fi-rr-settings"></i>
+                                    <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Choose and manage your preferred services" data-title="Service Preferences">
+                                        <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
                                     </button>
                                 </div>
                             </div>
