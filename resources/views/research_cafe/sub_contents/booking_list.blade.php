@@ -55,33 +55,19 @@
                     $endDateTime
                 );
 
-                $eventEnded = $now->greaterThan($endDateTime);
-
-                
-                // $hostUni = null;
-                // $presentLocation = null;
-
-                // if ($booking->host_type === 'member' && !empty($booking->host_member_id)) {
-                //     $hostName = trim(($booking->hostMember->first_name ?? '') . ' ' . ($booking->hostMember->last_name ?? ''));
-                //     $hostType = 'Member';
-                //     // $hostUni = $booking->hostMember->university;
-                //     // $presentLocation = $booking->hostMember->presentLocation->name ?? '';
-                // } elseif ($booking->host_type === 'company' && !empty($booking->host_company_id)) {
-                //     $hostName = $booking->hostCompany->name ?? '';
-                //     $hostType = 'Organisation';
-                //     // $hostUni = '';
-                //     // $presentLocation = '';
-                // }
+                $eventEnded = $now->greaterThan($endDateTime); 
 
                 $hostName = null;
-                $hostType = null;
+                $hostMeta = null;
 
                 if ($booking->host_type === 'member' && !empty($booking->host_member_id)) {
                     $hostName = trim(($booking->member_first_name ?? '') . ' ' . ($booking->member_last_name ?? ''));
-                    $hostType = 'Member';
+                    $hostMeta = collect([
+                        $booking->member_designation ?? null,
+                        $booking->member_university ?? null,
+                    ])->filter()->implode(' · ');
                 } elseif ($booking->host_type === 'company' && !empty($booking->host_company_id)) {
                     $hostName = $booking->company_name ?? '';
-                    $hostType = 'Organisation';
                 }
 
                 $create_type = [
@@ -188,10 +174,13 @@
                                 {{ $expert_level[$booking->level] ?? ''}}
                             </div>
                         @endif --}}
-                        @if($hostName && ($booking->create_type === 'course' || $booking->create_type === 'workshop'))
+                        @if(!empty($hostName) && ($booking->create_type === 'course' || $booking->create_type === 'workshop'))
                         <div class="item">
                             <i class="fi fi-rr-user"></i>
                             {{ $hostName }}
+                            @if(!empty($hostMeta))
+                                <span class="text-muted"> · {{ $hostMeta }}</span>
+                            @endif
                         </div>
                         @endif
                     </div>
@@ -222,13 +211,16 @@
                         <div class="link-reveal address">
                             <i class="fi fi-rr-marker"></i> 
                             <div class="lr-label">
-                                {{ $booking->venue_name ?? '' }}
-                                @if($booking->venue_address) 
-                                    ,{{ $booking->venue_address ?? '' }}
-                                @endif
-                                @if($booking->venue_city) 
-                                    ,{{ $booking->venue_city ?? '' }}
-                                    @endif 
+                                @php
+                                    $venueParts = array_values(array_filter([
+                                        $booking->venue_name ?? null,
+                                        $booking->venue_address ?? null,
+                                        $booking->venue_city ?? null,
+                                        $booking->venue_post_code ?? null,
+                                        $booking->venue_country_name ?? null,
+                                    ]));
+                                @endphp
+                                {{ !empty($venueParts) ? implode(', ', $venueParts) : '-' }}
                             </div> 
                         </div>
                     @endif 
@@ -238,7 +230,7 @@
                         @if(!$isFree)
                             <div class="amount-green-bold">
                                 <i class="fi fi-rr-check me-1"></i> 
-                                {{$booking->currency }} {{$formattedAmount}} Paid
+                                {{ getCurrencySymbol($booking->currency) }} {{$formattedAmount}}
                             </div>
                         @else
                             <div class="amount-gold-bold">
@@ -251,11 +243,11 @@
                     <div class="btns">
                         {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
                         @if($isInPerson)
-                            <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                            <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
                         @endif
                         {{-- <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button> --}}
                         @if(!$isFree && !empty($amount))
-                            <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }} - RESERVE A SEAT" data-eye_brow="Booking Confirmation">Confirmation</button>
+                            <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}" data-eye_brow="Booking Confirmation">Confirmation</button>
                         @endif
                     </div>
                 </div>

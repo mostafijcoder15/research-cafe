@@ -6,7 +6,13 @@
             </div>
             <div>
             <div class="form-topbar-title">Preview Course</div>
-            <div class="form-topbar-sub"> Review &amp; Publish</div>
+            <div class="form-topbar-sub">
+                @if(in_array(($editCourse->action_type ?? ''), ['draft', 'updated'], true))
+                    This course is not yet published.
+                @else
+                    This course is live. Any updates require review by the Research Cafe team before they are published.
+                @endif
+            </div>
             </div>
         </div>
     </div>
@@ -572,23 +578,24 @@
                     </div>
                 @endif
                 {{-- <div class="snapshot-row"><span class="snapshot-label">Speakers</span><span class="snapshot-val">{{ $editCourse->speakers()->count() }}</span></div> --}}
-                <div class="snapshot-row"><span class="snapshot-label">Certificates</span>
-                    @php
-                       $certificate_com = $editCourse->certificate_completion == 1;
-                       $certificate_part = $editCourse->certificate_participation == 1;
-                    @endphp
-                    <span class="snapshot-val snapshot-val-success">
-                        @if($certificate_com && $certificate_part)
-                            Both
-                        @elseif($certificate_com)
-                            Completion
-                        @elseif($certificate_part)
-                            Participation
-                        @else
-
-                        @endif
-                    </span>
-                </div>
+                @php
+                    $certificate_com = $editCourse->certificate_completion == 1;
+                    $certificate_part = $editCourse->certificate_participation == 1;
+                @endphp
+                @if($certificate_com || $certificate_part)
+                    <div class="snapshot-row">
+                        <span class="snapshot-label">Certificates</span>
+                        <span class="snapshot-val snapshot-val-success">
+                            @if($certificate_com && $certificate_part)
+                                Both
+                            @elseif($certificate_com)
+                                Completion
+                            @else
+                                Participation
+                            @endif
+                        </span>
+                    </div>
+                @endif
                 @if(!empty($editCourse->registration_deadline))
                     <div class="review-divider"></div>
                     <div class="snapshot-row"><span class="snapshot-label">Reg. Deadline</span><span class="snapshot-val">{{ !empty($editCourse->registration_deadline) ? date('d M Y', strtotime($editCourse->registration_deadline)) : '' }}</span></div>

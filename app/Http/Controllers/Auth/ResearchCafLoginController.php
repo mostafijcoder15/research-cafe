@@ -128,43 +128,54 @@ class ResearchCafLoginController extends Controller
 
     public function cafeLogin(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
-
-        $cafeUser = ResearchCafe::where('email', $request->email)
-            //->where('status', 1)
-            ->first();
-
-        if (! $cafeUser || ! Hash::check($request->password, $cafeUser->password)) {
-            return back()->withErrors([
-                'email' => 'Invalid credentials or account inactive.',
-            ]);
-        }
+        $email = $request->email;
+        $password = $request->password;
 
         /*
-        |----------------------------------------------------------------------
-        | Drop previous single-session row before creating the new auth session
-        |----------------------------------------------------------------------
+        |--------------------------------------------------------------------------
+        | Try ResearchCafe Login First
+        |--------------------------------------------------------------------------
         */
-        $oldSessionId = $cafeUser->last_session_id;
+        $cafeUser = ResearchCafe::where('email', $email)
+            ->where('status', 1)
+            ->first();
 
-        if ($oldSessionId && $oldSessionId !== $request->session()->getId()) {
-            DB::table('sessions')->where('id', $oldSessionId)->delete();
+        if ($cafeUser && Hash::check($password, $cafeUser->password)) {
+
+            Auth::guard('researchcafe')->login($cafeUser);
+
+            // THEN regenerate session (IMPORTANT)
+            $request->session()->regenerate();
+
+            /*
+            |----------------------------------------------------------------------
+            | Kill old session safely BEFORE login
+            |----------------------------------------------------------------------
+            */
+            $oldSessionId = $cafeUser->last_session_id;
+
+            if ($oldSessionId && $oldSessionId !== Session::getId()) {
+                DB::table('sessions')->where('id', $oldSessionId)->delete();
+            }
+
+            $cafeUser->last_session_id = Session::getId();
+            $cafeUser->last_logged_timezone = $request->last_logged_timezone;
+            $cafeUser->last_logged_at = now();
+            $cafeUser->save();
+
+            // dd($cafeUser);
+
+           // return redirect()->route('cafe-dashboard');
+            return redirect()->intended(route('cafe-dashboard'));
         }
-
-        Auth::guard('researchcafe')->login($cafeUser);
-
-        // Prevent session fixation; keeps auth data on the new session id
-        $request->session()->regenerate();
-
-        $cafeUser->last_session_id = $request->session()->getId();
-        $cafeUser->last_logged_timezone = $request->input('last_logged_timezone');
-        $cafeUser->last_logged_at = now();
-        $cafeUser->save();
-
-        return redirect()->route('cafe-dashboard');
+        /*
+        |--------------------------------------------------------------------------
+        | Login Failed
+        |--------------------------------------------------------------------------
+        */
+        return back()->withErrors([
+            'email' => 'Invalid credentials or account inactive.',
+        ]);
     }
 
 }

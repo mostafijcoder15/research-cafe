@@ -1050,7 +1050,13 @@ class ResearchCafeController extends Controller
     }
 
     public function researchConsultantAgreement(){
-        return view('research_cafe.consultant_agreement');
+        $user = Auth::guard('researchcafe')->user();
+        $hostUser = HostManagement::with('user')->where('user_id', $user->id)->first();
+        $data = [
+            'hostUser' => $hostUser,
+            'member' => $user,
+        ];
+        return view('research_cafe.consultant_agreement', $data);
     }
 
     public function researchCreateWorkshopGuide(){

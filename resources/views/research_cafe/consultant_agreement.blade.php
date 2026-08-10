@@ -72,6 +72,16 @@
     .rc-card .signature-box .row .col-md-4:first-child input::placeholder{
         font-style: italic;
     }
+    .rc-card .signature-box input.form-control.is-signed,
+    .rc-card .signature-box input.form-control:disabled{
+        background: #f8f8f9;
+        cursor: not-allowed;
+    }
+    .rc-card .signature-box #consultant_signature.is-signed{
+        font-weight: 700;
+        font-style: italic;
+        color: var(--navy);
+    }
 
 </style>
 @endpush
@@ -106,8 +116,11 @@
                                 </span>
                                 <div class="mt-3">
                                     <span class="gen-badge dark-blue me-1">Freelance / Self-Employed</span>
-                                    <span class="gen-badge orange me-1">Draft</span>
-                                    <span class="gen-badge green me-1">Active</span>
+                                    @if(empty(optional($hostUser)->consultant_signed_at))
+                                        <span class="gen-badge orange me-1">Draft</span>
+                                    @else
+                                        <span class="gen-badge green me-1">Active</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-auto">
@@ -136,20 +149,22 @@
                                             <tbody>
                                                 <tr>
                                                     <td>Consultant name</td>
-                                                    <td>Hello Cafe</td>
+                                                    <td>{{ trim(($member->first_name ?? '') . ' ' . ($member->last_name ?? '')) ?: '-' }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td>Email address</td>
-                                                    <td>helc@gmail.com</td>
+                                                    <td>{{ $member->email ?? '-' }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td>Institution</td>
-                                                    <td>Aston University</td>
+                                                    <td>{{ $member->university ?: '-' }}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td>Effective date</td>
-                                                    <td>20 Jan 2025</td>
-                                                </tr>
+                                                @if(!empty(optional($hostUser)->consultant_signed_at))
+                                                    <tr>
+                                                        <td>Effective date</td>
+                                                        <td>{{ date('d M Y', strtotime($hostUser->host_submitted_at)) }}</td>
+                                                    </tr>
+                                                @endif
                                             </tbody>
                                         </table>
                                     </div>
@@ -170,7 +185,18 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Services</td>
-                                                    <td>Workshops, courses, and one-to-one consultancy (one-to-one consultancy launching soon)</td>
+                                                    <td>
+                                                        @php
+                                                            $services = [];
+                                                            if (optional($hostUser)->like_to_host_workshop == 1) {
+                                                                $services[] = 'Workshop';
+                                                            }
+                                                            if (optional($hostUser)->like_to_host_course == 1) {
+                                                                $services[] = 'Course';
+                                                            }
+                                                        @endphp
+                                                        {{ !empty($services) ? implode(', ', $services) : '-' }}
+                                                    </td>
                                                 </tr>
                                                 <tr>
                                                     <td>Registration cost</td>
@@ -178,7 +204,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Compensation model</td>
-                                                    <td>70/30 for the first 50 Consultants; 50/50 thereafter (see Section 5)</td>
+                                                    <td>See Section 4</td>
                                                 </tr>
                                                 <tr>
                                                     <td>Payment method</td>
@@ -247,6 +273,16 @@
                         <span class="light-text">Sessions delivered under this Agreement are compensated as a share of the fees collected from paid attendees, according to the following structure:</span>
                     </div>
                     <div class="rc-card-body p-0">
+                        @php
+                            $formatSharePercent = function ($value, $fallback) {
+                                if ($value === null || $value === '') {
+                                    $value = $fallback;
+                                }
+                                return rtrim(rtrim(number_format((float) $value, 2, '.', ''), '0'), '.');
+                            };
+                            $consultantSharePercent = $formatSharePercent(optional($hostUser)->host_share, 0);
+                            $platformSharePercent = $formatSharePercent(optional($hostUser)->research_share, 0);
+                        @endphp
                         <div class="table-card">
                             <div class="table-responsive">
                                 <table class="table mb-0">
@@ -258,13 +294,13 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>First 50 Consultants onboarded to the platform</td>
-                                            <td>70% Consultant / 30% Research Café</td>
+                                            <td>Compensation Model</td>
+                                            <td>Your share  {{ $consultantSharePercent }}% /  Research Café share {{ $platformSharePercent }}%</td>
                                         </tr>
-                                        <tr>
+                                        <!-- <tr>
                                             <td>All Consultants onboarded from the 51st onward</td>
                                             <td>50% Consultant / 50% Research Café</td>
-                                        </tr>
+                                        </tr> -->
                                         <tr>
                                             <td>Free sessions (where offered)</td>
                                             <td>No fee charged; no payment due either party</td>
@@ -330,27 +366,42 @@
                             8
                         </div>
                         <span class="card-title-rc">Signatures</span>
-                        <span class="light-text">By signing below, the Consultant agrees to the terms set out in this Agreement. Fill in your details and click Save — your signature will be locked and time-stamped.</span>
+                        <span class="light-text">By signing below, the Consultant agrees to the terms set out in this Agreement. Fill in your details and click Sign It — your signature will be locked and time-stamped.</span>
                     </div>
                     <div class="rc-card-body p-0">
+                        @php
+                            $isSigned = !empty(optional($hostUser)->consultant_signed_at);
+                            $signedDate = optional($hostUser)->consultant_signature_date
+                                ? date('d-m-Y', strtotime($hostUser->consultant_signature_date))
+                                : date('d-m-Y');
+                            $defaultFullName = trim(($member->first_name ?? '') . ' ' . ($member->last_name ?? ''));
+                        @endphp
                         <div class="signature-box">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <label class="form-label" for="">Signature (type full name to sign)</label>
-                                    <input type="text" class="form-control" name="signature" placeholder="Your signature" autocomplete="off">
+                            <form method="POST" action="{{ route('ajax-post', ['name' => 'consultant_signature']) }}" class="consultant_signature_form">
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="consultant_signature">Signature (type full name to sign)</label>
+                                        <input type="text" class="form-control {{ $isSigned ? 'is-signed' : '' }}" id="consultant_signature" name="signature" placeholder="Your signature" autocomplete="off" value="{{ optional($hostUser)->consultant_signature }}" {{ $isSigned ? 'disabled' : '' }} required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="consultant_signature_date">Date</label>
+                                        <input type="text" class="form-control signature-date" id="consultant_signature_date" name="signature_date" placeholder="Date" autocomplete="off" value="{{ $signedDate }}" {{ $isSigned ? 'disabled' : '' }} required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="consultant_full_name">Full name</label>
+                                        <input type="text" class="form-control" id="consultant_full_name" name="full_name" placeholder="Type your full name as registered" autocomplete="off" value="{{ $isSigned ? (optional($hostUser)->consultant_full_name ?: $defaultFullName) : '' }}" {{ $isSigned ? 'disabled' : '' }} required>
+                                        @if(!$isSigned)
+                                            <small class="text-danger">You Must match your registered name</small>
+                                        @endif
+                                    </div>
+                                    @if(!$isSigned)
+                                        <div class="col-md-12 mt-3 text-end">
+                                            <button type="submit" class="btn gen_btn sign-it-btn">Sign It</button>
+                                        </div>
+                                    @endif
                                 </div>
-                                <div class="col-md-4">
-                                    <label class="form-label" for="">Date</label>
-                                    <input type="text" class="form-control signature-date" name="signature_date" placeholder="Date" autocomplete="off">
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="form-label" for="">Full name</label>
-                                    <input type="text" class="form-control" name="signature" placeholder="Full name" autocomplete="off">
-                                </div>
-                                <div class="col-md-12 mt-3 text-end">
-                                    <button type="button" class="btn gen_btn">Save Consultant Signature</button>
-                                </div>
-                            </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -363,10 +414,40 @@
 
 @push('js')
 <script>
-$(document).ready(function () { 
-    $(".signature-date").flatpickr({
-        dateFormat: 'd-m-Y',
-        allowInput: false
+$(document).ready(function () {
+    @if(!$isSigned)
+        $(".signature-date").flatpickr({
+            dateFormat: 'd-m-Y',
+            allowInput: false,
+            defaultDate: 'today'
+        });
+    @endif
+
+    $('.consultant_signature_form').on('submit', function(event){
+        event.preventDefault();
+        var self = $(this);
+        var registeredName = @json($defaultFullName);
+        var normalize = function(value){
+            return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        };
+        var fullName = self.find('[name="full_name"]').val();
+
+        if(!normalize(fullName)){
+            pop_up_msg('Please type your full name.', 'error');
+            return;
+        }
+
+        if(normalize(fullName) !== normalize(registeredName)){
+            pop_up_msg('Full name does not match your registered name.', 'error');
+            return;
+        }
+
+        ajax_form(self, function(form, res){
+            self.find('input').prop('disabled', true).addClass('is-signed');
+            self.find('#consultant_signature').css('font-weight', '700');
+            self.find('.sign-it-btn').closest('.col-md-12').hide();
+            window.location.reload();
+        });
     });
 });
 </script>

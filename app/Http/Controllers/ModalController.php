@@ -38,20 +38,25 @@ class ModalController extends Controller{
         }elseif($name=="cafe_booking_confirmation"){
 
             $data['bookingConfirmation'] =  Event::with([ 
-                'hostMember',
+                'hostMember.country',
                 'hostCompany',  
             ])->findOrFail($req->id);
 
-            $data['bookingRefNumber'] = SeatReservationMembership::where('event_id', $req->id)->first();
+            $data['bookingRefNumber'] = SeatReservationMembership::where('event_id', $req->id)
+                ->where('member_id', Auth::guard('researchcafe')->id())
+                ->first();
 
         }elseif($name=="cafe_booking_entry_pass"){
             $data['user'] = Auth::guard('researchcafe')->user();
             $data['bookingEntryPass'] =  Event::with([ 
-                'hostMember',
-                'hostCompany',  
+                'hostMember.country',
+                'hostCompany',
+                'venueCountry',
             ])->findOrFail($req->id);
 
-            $data['bookingRefNumber'] = SeatReservationMembership::where('event_id', $req->id)->first();
+            $data['bookingRefNumber'] = SeatReservationMembership::where('event_id', $req->id)
+                ->where('member_id', Auth::guard('researchcafe')->id())
+                ->first();
 
         }elseif($name=="manage_community_view"){
 

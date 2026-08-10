@@ -1221,6 +1221,16 @@
                                                             </span>
                                                         @endif
                                                     </div>
+                                                    @if($event->host_status == 1)
+                                                        <span class="gen-badge orange mt-1"> 
+                                                            Host
+                                                        </span>
+                                                        @if($event->created_at)
+                                                            <span class="light-text mt-1 ms-1">
+                                                                Submitted {{ \Carbon\Carbon::parse($event->created_at)->format('d M Y, g:i A') }}
+                                                            </span>
+                                                        @endif
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     {{ $startDateTime->format('d M Y') }}

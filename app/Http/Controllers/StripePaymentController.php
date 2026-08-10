@@ -29,13 +29,14 @@ class StripePaymentController extends Controller
 
             $amount = (float) $request->payment_amount;
 
-            $currency = getCurrencyCode($request->currency); 
+            $currency = $request->currency ?: '£';
+            $currencyCode = getCurrencyCode($currency);
 
             Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
 
             $charge = Stripe\Charge::create ([
                 "amount" => (int) ($amount * 100),
-                "currency" => $currency,
+                "currency" => $currencyCode,
                 "source" => $request->stripeToken,
                 "description" => "Reserve a seat"
             ]);
@@ -127,7 +128,7 @@ class StripePaymentController extends Controller
         $isFree = $payment_status === 'free' || empty($amount);
         $amountDisplay = $isFree
             ? 'Free'
-            : trim(($currency ? strtoupper($currency) . ' ' : '') . number_format((float) $amount, 2));
+            : trim(($currency ? getCurrencySymbol($currency) . ' ' : '') . number_format((float) $amount, 2));
 
         $paidVia = $isFree
             ? 'Free'

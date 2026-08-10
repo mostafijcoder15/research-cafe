@@ -972,11 +972,13 @@
                                     Back to Dashboard
                                 </a>
                             </li>
-                            <li>
-                                <a href="{{ url('/consultant-agreement') }}" class="sub-menu-item">
-                                    Consultant Agreement
-                                </a>
-                            </li>
+                            @if(Auth::guard('researchcafe')->check() && Auth::guard('researchcafe')->user()->host_dashboard_access == 2)
+                                <li>
+                                    <a href="{{ url('/consultant-agreement') }}" class="sub-menu-item">
+                                        Consultant Agreement
+                                    </a>
+                                </li>
+                            @endif
 
                             {{-- <li>
                                 <a href="{{ url('/host-earnings') }}" class="sub-menu-item">

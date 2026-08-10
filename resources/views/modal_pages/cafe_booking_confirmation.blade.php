@@ -63,10 +63,25 @@
 <div class="body-inner">
     <div class="row">
         <div class="col-md-12">
+            @php
+                $amount = $bookingRefNumber
+                    ?? \DB::table('seat_reservation_memberships')
+                        ->select('paid_amount','currency')
+                        ->where('event_id', $bookingConfirmation->id)
+                        ->where('member_id', Auth::guard('researchcafe')->id())
+                        ->first();
+
+                $totalPaid = (float) ($amount->paid_amount ?? 0);
+                $currency  = getCurrencySymbol($amount->currency ?? '');
+
+                $formattedPaid = $totalPaid > 0
+                    ? ($currency . ' ' . rtrim(rtrim(number_format($totalPaid, 2), '0'), '.'))
+                    : '0';
+            @endphp
             <div class="conf-status-bar">
                 <div class="conf-status-dot"></div>
                 <div>
-                    <div class="conf-status-text" id="confStatus">✓ Reserved &amp; Paid</div>
+                    <div class="conf-status-text" id="confStatus">✓ Reserved @if($totalPaid > 0)& paid @endif</div>
                     <div class="conf-status-sub" id="confStatusSub">Your place is secured. A confirmation was sent to your registered email.</div>
                 </div>
             </div>
@@ -113,19 +128,6 @@
                         <div class="text-value" id="confFormat">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                     </div>
                 </div>
-                @php
-                    $amount = \DB::table('seat_reservation_memberships')
-                        ->select('paid_amount','currency')
-                        ->where('event_id', $bookingConfirmation->id)
-                        ->first();
-
-                    $totalPaid = (float) $amount->paid_amount;
-                    $currency  =  $amount->currency;
-                        
-                    $formattedPaid = $totalPaid > 0
-                        ? ($currency . ' ' . rtrim(rtrim(number_format($totalPaid, 2), '0'), '.'))
-                        : '0';
-                @endphp
                 <div class="col-6">
                     <div class="gray-box">
                         <div class="text-label">Amount Paid</div>
@@ -134,30 +136,29 @@
                 </div>
                 @php
                     $hostName = null;
-                    $hostType = null;
-                    // $hostUni = null;
-                    // $presentLocation = null;
+                    $hostMeta = null;
 
                     if ($bookingConfirmation->host_type === 'member' && !empty($bookingConfirmation->host_member_id)) {
-                        $hostName = trim(($bookingConfirmation->hostMember->first_name ?? '') . ' ' . ($bookingConfirmation->hostMember->last_name ?? ''));
-                        $hostType = 'Member';
-                        // $hostUni = $bookingConfirmation->hostMember->university;
-                        // $presentLocation = $bookingConfirmation->hostMember->presentLocation->name ?? '';
+                        $hostMember = $bookingConfirmation->hostMember;
+                        $hostName = trim(($hostMember->first_name ?? '') . ' ' . ($hostMember->last_name ?? ''));
+                        $hostMeta = collect([
+                            $hostMember->designation ?? null,
+                            $hostMember->university ?? null,
+                            optional($hostMember->country)->name ?? null,
+                        ])->filter()->implode(' · ');
                     } elseif ($bookingConfirmation->host_type === 'company' && !empty($bookingConfirmation->host_company_id)) {
                         $hostName = $bookingConfirmation->hostCompany->name ?? '';
-                        $hostType = 'Organisation';
-                        // $hostUni = '';
-                        // $presentLocation = '';
                     }
                 @endphp
-                @if($hostName)
+                @if(!empty($hostName))
                     <div class="col-12">
                         <div class="gray-box">
                             <div class="text-label">Host</div>
                             <div class="text-value" id="confHost">
                                 {{ $hostName }}
-                                {{-- @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif 
-                                @if($presentLocation) &nbsp;·&nbsp; {{ $presentLocation}} @endif --}}
+                                @if(!empty($hostMeta))
+                                    <span class="text-label d-block mt-1 mb-0">{{ $hostMeta }}</span>
+                                @endif
                             </div>
                         </div>
                     </div>

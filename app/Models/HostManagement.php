@@ -27,6 +27,10 @@ class HostManagement extends Model
         'reject_reason',
         'host_share',
         'research_share',
+        'consultant_signature',
+        'consultant_full_name',
+        'consultant_signature_date',
+        'consultant_signed_at',
     ];
 
     public function user()

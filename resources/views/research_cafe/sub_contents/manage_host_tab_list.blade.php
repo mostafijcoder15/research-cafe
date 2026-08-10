@@ -194,7 +194,7 @@
                             @if($isDraft)
                                 <button class="btn-rc-light-sm delete_event" data-id="{{$event->id}}">Delete</button>
                             @endif
-                            @if(!$isApprovalAwaiting)
+                            @if(!$isApprovalAwaiting && !$isDraft)
                                 <a href="{{ route('cafe-manage-session-details', ['id' => $event->id]) }}">
                                     <button class="btn-rc-light-sm">
                                         Manage →
