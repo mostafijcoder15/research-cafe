@@ -1242,6 +1242,11 @@ class ResearchCafeController extends Controller
         return view('research_cafe.consult_peer_modal');
     }
 
+    public function cafeHome()
+    {
+        return redirect()->route('cafe-dashboard');
+    }
+
     public function cafeLogout(Request $request)
     {
         $cafeUser = Auth::guard('researchcafe')->user();
@@ -1249,7 +1254,12 @@ class ResearchCafeController extends Controller
         if ($cafeUser) {
             ResearchCafe::where('id', $cafeUser->id)->update(['last_session_id' => null]);
 
-            $this->destroyApplicantSession($request, $cafeUser->email);
+            try {
+                $this->destroyApplicantSession($request, $cafeUser->email);
+            } catch (\Throwable $e) {
+                // The applicant app may not share this schema; never block the logout over it.
+                \Log::warning('Cafe logout could not clear the applicant session: ' . $e->getMessage());
+            }
         }
 
         foreach (['researchcafe', 'admin', 'web'] as $guard) {
@@ -1272,7 +1282,9 @@ class ResearchCafeController extends Controller
             ));
         }
 
-        return redirect()->away(config('cafe.applicant_login_url'));
+        $loginUrl = trim((string) config('cafe.applicant_login_url'));
+
+        return redirect()->away($loginUrl ?: 'https://researchadmission.com/login');
     }
 
     /**
@@ -1291,7 +1303,6 @@ class ResearchCafeController extends Controller
         $loginKey = Auth::guard(config('cafe.applicant_guard'))->getName();
 
         $staleSessions = DB::table('sessions')
-            ->where('user_agent', $request->userAgent())
             ->where('payload', 'like', '%' . $loginKey . '%')
             ->get(['id', 'payload']);
 

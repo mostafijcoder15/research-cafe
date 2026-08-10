@@ -13,6 +13,10 @@ Route::post('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'a
 ->name('basic.ajax-post');
 
 Route::middleware(['cafe.auth'])->group(function () {
+        Route::get('/',
+                [App\Http\Controllers\ResearchCafeController::class,'cafeHome'])
+                ->name('cafe-home');
+
         Route::post('cafe-logout', [App\Http\Controllers\ResearchCafeController::class,'cafeLogout'])->name('cafe.logout');
 
         Route::get('/profile',

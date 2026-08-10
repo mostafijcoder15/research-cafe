@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Admin;
 use App\Models\ResearchCafe;
 use App\Country;
 use App\Models\Event;
@@ -1617,10 +1618,21 @@ class ResearchCafeAdminController extends Controller
 
     public function cafeAdminLogout(Request $request)
     {
-        Auth::guard('admin')->logout();
+        $adminUser = Auth::guard('admin')->user();
+
+        if ($adminUser) {
+            Admin::where('id', $adminUser->id)->update(['last_session_id' => null]);
+        }
+
+        // The admin guard logs in with "remember me", so logout() must run to drop
+        // the recaller cookie; invalidating the session alone would sign them back in.
+        foreach (['admin', 'researchcafe', 'web'] as $guard) {
+            if (Auth::guard($guard)->check()) {
+                Auth::guard($guard)->logout();
+            }
+        }
 
         $request->session()->invalidate();
-        $request->session()->regenerate();
         $request->session()->regenerateToken();
 
         return redirect()->route('admin-login-form');
