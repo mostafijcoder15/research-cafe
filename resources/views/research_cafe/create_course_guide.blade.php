@@ -135,13 +135,13 @@
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ url('host-dashboard') }}">Consultant Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('consultant-dashboard') }}">Consultant Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Consultant Guide</li>
                     </ul>
                 </nav>
             </div>
             <div class="col-md-3 text-end">
-                <a href="{{ url('host/course/create') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to Create Course</a>
+                <a href="{{ url('consultant/course/create') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to Create Course</a>
             </div>
             <div class="col-md-12">
 				<!-- ── Hero Banner ── -->

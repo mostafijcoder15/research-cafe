@@ -206,8 +206,12 @@
                                     <span class="gen-badge red">Expired</span>
                                 @endif
                                 @if(!$isEnded)
-                                    @if($event->action_type =='publish')
-                                        <span class="gen-badge green">Active</span>
+                                    @if($event->host_status == 1 && $event->action_type == 'pending')
+                                        <span class="gen-badge dark-blue">Pending</span>
+                                    @elseif($event->action_type == 'updated')
+                                        <span class="gen-badge orange">Updated</span>
+                                    @elseif($event->action_type =='publish')
+                                        <span class="gen-badge green">Published</span>
                                     @else
                                         <span class="gen-badge orange">Draft</span>
                                     @endif

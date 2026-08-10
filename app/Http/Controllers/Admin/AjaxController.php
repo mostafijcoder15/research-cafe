@@ -138,6 +138,7 @@ class AjaxController extends Controller
                 $rules['start_time_online'] = 'required';
                 $rules['end_date_online']   = 'required|date|after_or_equal:start_date_online';
                 $rules['end_time_online']   = 'required';
+                $rules['registration_deadline_online'] = 'nullable|date|before:start_date_online';
 
                 $rules['venue_session_link'] = 'required|url';
 
@@ -147,6 +148,7 @@ class AjaxController extends Controller
                 $rules['start_time_ip'] = 'required';
                 $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
                 $rules['end_time_ip']   = 'required';
+                $rules['registration_deadline_ip'] = 'nullable|date|before:start_date_ip';
 
                 $rules['venue_name']    = 'required';
                 $rules['venue_address'] = 'required';
@@ -179,12 +181,14 @@ class AjaxController extends Controller
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
                 'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_online.before' => 'Registration deadline must be before the start date.',
 
                 // IN PERSON
                 'start_date_ip.required' => 'Start date is required.',
                 'start_time_ip.required' => 'Start time is required.',
                 'end_date_ip.required'   => 'End date is required.',
                 'end_date_ip.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_ip.before' => 'Registration deadline must be before the start date.',
 
                 // Venue
                 'venue_session_link.required' => 'Session link is required for online event.',
@@ -394,6 +398,7 @@ class AjaxController extends Controller
                 $rules['start_time_online'] = 'required';
                 $rules['end_date_online']   = 'required|date|after_or_equal:start_date_online';
                 $rules['end_time_online']   = 'required';
+                $rules['registration_deadline_online'] = 'nullable|date|before:start_date_online';
 
                 $rules['venue_session_link'] = 'required|url';
 
@@ -403,6 +408,7 @@ class AjaxController extends Controller
                 $rules['start_time_ip'] = 'required';
                 $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
                 $rules['end_time_ip']   = 'required';
+                $rules['registration_deadline_ip'] = 'nullable|date|before:start_date_ip';
             }
 
             if($req->admission_type == 'paid'){
@@ -429,12 +435,14 @@ class AjaxController extends Controller
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
                 'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_online.before' => 'Registration deadline must be before the start date.',
 
                 // IN PERSON
                 'start_date_ip.required' => 'Start date is required.',
                 'start_time_ip.required' => 'Start time is required.',
                 'end_date_ip.required'   => 'End date is required.',
                 'end_date_ip.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_ip.before' => 'Registration deadline must be before the start date.',
 
                 // Venue
                 'venue_session_link.required' => 'Session link is required for online event.',
@@ -1349,6 +1357,7 @@ class AjaxController extends Controller
                 'start_time_online'  => 'required',
                 'end_date_online'    => 'required|date|after_or_equal:start_date_online',
                 'end_time_online'    => 'required',
+                'registration_deadline_online' => 'nullable|date|before:start_date_online',
                 'session_format'     => 'required|in:online,in_person',
                 'admission_type'     => 'required|in:free,paid',
             ];
@@ -1374,6 +1383,7 @@ class AjaxController extends Controller
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
                 'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_online.before' => 'Registration deadline must be before the start date.',
 
                 'session_format.required' => 'Please select a session format.',
                 'session_format.in'       => 'Invalid session format selected.',
@@ -1459,6 +1469,7 @@ class AjaxController extends Controller
                 'start_time_online'  => 'required',
                 'end_date_online'    => 'required|date|after_or_equal:start_date_online',
                 'end_time_online'    => 'required',
+                'registration_deadline_online' => 'nullable|date|before:start_date_online',
                 'session_format'     => 'required|in:online,in_person',
                 'admission_type'     => 'required|in:free,paid',
             ];
@@ -1484,6 +1495,7 @@ class AjaxController extends Controller
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
                 'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_online.before' => 'Registration deadline must be before the start date.',
 
                 'session_format.required' => 'Please select a session format.',
                 'session_format.in'       => 'Invalid session format selected.',

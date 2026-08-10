@@ -1975,7 +1975,7 @@ textarea {
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
-                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online"  oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online"  oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Time <span class="req">*</span></label>
@@ -1988,7 +1988,7 @@ textarea {
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Registration Deadline</label>
-                                                            <input type="date" name="registration_deadline_online" class="form-control reg_deadline"/>
+                                                            <input type="date" name="registration_deadline_online" id="evt-reg-deadline" class="form-control reg_deadline"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Deadline Time</label>
@@ -2030,7 +2030,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Date <span class="req">*</span></label>
-                                                        <input id="evt-end-date-ip" type="date" name="end_date_ip" class="form-control end_date" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-end-date-ip" type="date" name="end_date_ip" class="form-control end_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Time <span class="req">*</span></label>
@@ -2038,7 +2038,7 @@ textarea {
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Registration Deadline</label>
-                                                         <input type="date" name="registration_deadline_ip" class="form-control reg_deadline"/>
+                                                         <input type="date" name="registration_deadline_ip" id="evt-reg-deadline-ip" class="form-control reg_deadline"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Deadline Time</label>
@@ -2358,11 +2358,36 @@ textarea {
     }
 
     function setMinEndDate() {
-        const startDateIp = document.getElementById('evt-start-date-ip').value;
-        const startDate = document.getElementById('evt-start-date').value;
-        document.getElementById('evt-end-date-ip').min = startDateIp;
-        document.getElementById('evt-end-date').min = startDate;
+        const startDateIp = document.getElementById('evt-start-date-ip')?.value || '';
+        const startDate = document.getElementById('evt-start-date')?.value || '';
+
+        const endDateIpEl = document.getElementById('evt-end-date-ip');
+        const endDateEl = document.getElementById('evt-end-date');
+        if (endDateIpEl) endDateIpEl.min = startDateIp;
+        if (endDateEl) endDateEl.min = startDate;
+
+        // Registration deadline must be before start date (e.g. start 10th => max 9th)
+        constrainRegDeadline(document.getElementById('evt-reg-deadline'), startDate);
+        constrainRegDeadline(document.getElementById('evt-reg-deadline-ip'), startDateIp);
     }
+
+    function constrainRegDeadline(el, startDate) {
+        if (!el) return;
+        el.removeAttribute('min');
+        if (startDate) {
+            const maxDate = new Date(startDate + 'T00:00:00');
+            maxDate.setDate(maxDate.getDate() - 1);
+            const yyyy = maxDate.getFullYear();
+            const mm = String(maxDate.getMonth() + 1).padStart(2, '0');
+            const dd = String(maxDate.getDate()).padStart(2, '0');
+            el.max = `${yyyy}-${mm}-${dd}`;
+            if (el.value && el.value >= startDate) el.value = '';
+        } else {
+            el.removeAttribute('max');
+        }
+    }
+    document.addEventListener('DOMContentLoaded', setMinEndDate);
+
     /* ─── Summary word count ─── */
     function updateSummaryCount(el) {
         const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;

@@ -244,7 +244,7 @@
 
                             {{-- @if(Auth::guard('researchcafe')->user()->host_dashboard_access == 2) <!--2 for approved-->
                                 <li class="list-inline-item mb-0">
-                                    <a href="{{ url('/host-dashboard') }}" class="{{ request()->is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']) ? 'current' : '' }}">
+                                    <a href="{{ url('/consultant-dashboard') }}" class="{{ request()->is(['consultant-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']) ? 'current' : '' }}">
                                         <i class="fi fi-rr-house-user"></i>
                                         Host Dashboard
                                     </a>
@@ -254,26 +254,29 @@
                             @php
                                 $showHostDashboard = Auth::guard('researchcafe')->user()->host_dashboard_access == 2;
                                 $hostDashboardActive = request()->is([
-                                    'host-dashboard',
+                                    'consultant-dashboard',
                                     'manage-session-details/*',
                                     'host-earnings',
-                                    'consultant-agreement'
+                                    'consultant-agreement',
+                                    'consultant/workshop/*',
+                                    'consultant/course/*',
+                                    'create-workshop-guide',
+                                    'create-course-guide'
                                 ]);
 
-                                // if (Request::is('event/details/*')) {
-                                //     $id = request()->route('id');
-                                //     $host_event = \App\Models\Event::find($id);
+                                if (Request::is('event/details/*') && $showHostDashboard) {
+                                    $id = request()->route('id');
+                                    $host_event = \App\Models\Event::find($id);
 
-                                //     if ($host_event && $host_event->host_status == 1) {
-                                //         $showHostDashboard = true;
-                                //         $hostDashboardActive = true;
-                                //     }
-                                // }
+                                    if ($host_event && $host_event->host_status == 1) {
+                                        $hostDashboardActive = true;
+                                    }
+                                }
                             @endphp
 
                             @if($showHostDashboard)
                                 <li class="list-inline-item mb-0">
-                                    <a href="{{ url('/host-dashboard') }}"
+                                    <a href="{{ url('/consultant-dashboard') }}"
                                     class="{{ $hostDashboardActive ? 'current' : '' }}">
                                         <i class="fi fi-rr-house-user"></i>
                                         Consultant Dashboard
@@ -948,7 +951,7 @@
                             <li class="{{ request()->is(['create-course']) ? 'active' : '' }}"><a href="{{ url('manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                             <li><a href="{{ url('manage-service') }}" class="sub-menu-item">Manage Services</a></li>
                         @else --}}
-                        {{-- @if (Request::is(['host-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']))
+                        {{-- @if (Request::is(['consultant-dashboard', 'event/details/*', 'manage-session-details/*', 'host-earnings']))
                             <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
                             <li><a href="{{ url('/host-earnings') }}" class="sub-menu-item">Host Earnings</a></li> --}}
                         {{-- @php
@@ -959,21 +962,48 @@
                                 $event = \App\Models\Event::find($id);
                             }
                         @endphp --}}
+                        @php
+                            $navHostEvent = null;
+                            $isApprovedHostNav = Auth::guard('researchcafe')->check()
+                                && Auth::guard('researchcafe')->user()->host_dashboard_access == 2;
+                            if (Request::is('event/details/*')) {
+                                $navHostEvent = \App\Models\Event::find(request()->route('id'));
+                            }
+                            $isHostCreatedEventDetails = $isApprovedHostNav
+                                && $navHostEvent
+                                && (int) $navHostEvent->host_status === 1;
+                        @endphp
 
                         @if (
-                            Request::is('host-dashboard') ||
+                            Request::is('consultant-dashboard') ||
                             Request::is('manage-session-details/*') ||
                             Request::is('host-earnings') ||
-                            Request::is('consultant-agreement')
+                            Request::is('consultant-agreement') ||
+                            Request::is('consultant/workshop/*') ||
+                            Request::is('consultant/course/*') ||
+                            Request::is('create-workshop-guide') ||
+                            Request::is('create-course-guide') ||
+                            $isHostCreatedEventDetails
                         )
-                        {{-- || (Request::is('event/details/*') && $event && $event->host_status == 1) --}}
                             <li>
                                 <a href="{{ url('/dashboard') }}" class="sub-menu-item">
-                                    Back to Dashboard
+                                    Back to Main Dashboard
                                 </a>
                             </li>
-                            @if(Auth::guard('researchcafe')->check() && Auth::guard('researchcafe')->user()->host_dashboard_access == 2)
-                                <li>
+                            @if($isApprovedHostNav)
+                                <li class="{{ request()->is([
+                                    'consultant-dashboard',
+                                    'consultant/workshop/*',
+                                    'consultant/course/*',
+                                    'create-workshop-guide',
+                                    'create-course-guide',
+                                    'manage-session-details/*'
+                                ]) || $isHostCreatedEventDetails ? 'active' : '' }}">
+                                    <a href="{{ url('/consultant-dashboard') }}" class="sub-menu-item">
+                                        Consultant Dashboard
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('consultant-agreement') ? 'active' : '' }}">
                                     <a href="{{ url('/consultant-agreement') }}" class="sub-menu-item">
                                         Consultant Agreement
                                     </a>

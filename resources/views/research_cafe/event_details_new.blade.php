@@ -956,7 +956,17 @@ course-page
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        @php
+                            $isHostCreatedContent = (int) $eventDetails->host_status === 1;
+                            $isApprovedHost = Auth::guard('researchcafe')->check()
+                                && Auth::guard('researchcafe')->user()->host_dashboard_access == 2;
+                            $breadcrumbHomeIsConsultant = $isHostCreatedContent && $isApprovedHost;
+                        @endphp
+                        <li class="breadcrumb-item">
+                            <a href="{{ $breadcrumbHomeIsConsultant ? url('consultant-dashboard') : url('dashboard') }}">
+                                {{ $breadcrumbHomeIsConsultant ? 'Consultant Dashboard' : 'Home' }}
+                            </a>
+                        </li>
                         <li class="breadcrumb-item active" aria-current="page">{{$contentType}} Details</li>
                     </ul>
                 </nav>
@@ -995,13 +1005,18 @@ course-page
                                 <span>{{ $contentType }}</span>
                             </span>
                         @endif
+                        @php
+                            $isUnderReview = $eventDetails->action_type === 'pending';
+                            $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
+                            $daysLeft = now()->diffInDays($deadlineDate, false);
+                        @endphp
                         <div class="sec-eyebrow default">
                             {{$contentType}} Details
-                            @php 
-                                $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
-                                $daysLeft = now()->diffInDays($deadlineDate, false);
-                            @endphp
-                            @if($daysLeft >= 0)
+                            @if($isUnderReview)
+                                <span class="gen-badge dark-blue">
+                                    This session is under review
+                                </span>
+                            @elseif($daysLeft >= 0)
                                 <span class="gen-badge green">
                                     <span class="pulse-dot"></span>
                                     Registration Open
@@ -1019,12 +1034,12 @@ course-page
                             @endif
                         </div>
                         <div class="sec-eyebrow for-banner">
-                            <span class="gen-badge me-1">{{$contentType}} Details</span> 
-                            @php 
-                                $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
-                                $daysLeft = now()->diffInDays($deadlineDate, false);
-                            @endphp
-                            @if($daysLeft >= 0)
+                            <span class="gen-badge me-1">{{$contentType}} Details</span>
+                            @if($isUnderReview)
+                                <span class="gen-badge dark-blue">
+                                    This session is under review
+                                </span>
+                            @elseif($daysLeft >= 0)
                                 <span class="gen-badge green">
                                     <span class="pulse-dot"></span>
                                     Registration Open
@@ -1485,6 +1500,7 @@ course-page
                                     $is_booked = false;
                                     $reserved = null;
                                     $registrationClosed = false;
+                                    $isUnderReview = $eventDetails->action_type === 'pending';
 
                                     if (!empty($eventDetails->registration_deadline)) {
                                         $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
@@ -1507,7 +1523,14 @@ course-page
                                     }
                                 @endphp
                                 <div class="reg-card-hero">
-                                    @if(!$is_booked)
+                                    @if($isUnderReview)
+                                        <div class="reg-fee-pill">
+                                            Status
+                                        </div>
+                                        <div class="reg-heading">
+                                            This session is under review
+                                        </div>
+                                    @elseif(!$is_booked)
                                         <div class="reg-fee-pill">
                                             Admission Fee:
                                             @if(!$isFree && !empty($amount))
@@ -1517,22 +1540,25 @@ course-page
                                                 Free
                                             @endif
                                         </div>
+                                        <div class="reg-heading">
+                                            Reserve Your Spot
+                                        </div>
                                     @else
                                         <div class="reg-fee-pill">
-                                            Status  
+                                            Status
+                                        </div>
+                                        <div class="reg-heading">
+                                            Registration Confirmed
                                         </div>
                                     @endif
-
-                                    <div class="reg-heading">
-                                        @if(!$is_booked)
-                                            Reserve Your Spot
-                                        @else
-                                            Registration Confirmed
-                                        @endif
-                                    </div>
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
                                 </div>
-                                @if(!empty($eventDetails->registration_deadline) && !$is_booked)
+                                @if($isUnderReview)
+                                    <div class="reg-deadline">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Waiting for approval before registration opens
+                                    </div>
+                                @elseif(!empty($eventDetails->registration_deadline) && !$is_booked)
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
                                         @if($registrationClosed)
@@ -1563,7 +1589,12 @@ course-page
                                             {{ $formattedAmount }} @else Free @endif
                                         </button>
                                     </a> --}}
-                                    @if(!$is_booked)
+                                    @if($isUnderReview)
+                                        <div class="reg-btn reg-btn-closed">
+                                            <i class="fi fi-rr-hourglass"></i>
+                                            This session is under review
+                                        </div>
+                                    @elseif(!$is_booked)
                                         @if($registrationClosed)
                                             <div class="reg-btn reg-btn-closed">
                                                 <i class="fi fi-rr-ban"></i>
@@ -1587,7 +1618,7 @@ course-page
                                         ];
                                         $session_type = $sessionType[$eventDetails->create_type];
                                     @endphp
-                                    @if(!$registrationClosed)
+                                    @if(!$isUnderReview && !$registrationClosed)
                                         <div class="reg-note">You can cancel your registration any time before the {{ $session_type }}.</div>
                                     @endif 
                                 </div>

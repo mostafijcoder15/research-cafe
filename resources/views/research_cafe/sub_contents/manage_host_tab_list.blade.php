@@ -178,14 +178,14 @@
                         @endif
                         <div class="card-actions"> 
                             @if($event->create_type === 'workshop')
-                                <a href="{{ route('cafe-host-workshop-edit', ['id' => $event->id]) }}" class="btn-link">
+                                <a href="{{ route('cafe-consultant-workshop-edit', ['id' => $event->id]) }}" class="btn-link">
                                     <button class="btn-rc-light-sm">
                                         Edit
                                     </button>
                                 </a>
                             @endif
                             @if($event->create_type === 'course')
-                                <a href="{{ route('cafe-host-course-edit', ['id' => $event->id]) }}" class="btn-link">
+                                <a href="{{ route('cafe-consultant-course-edit', ['id' => $event->id]) }}" class="btn-link">
                                     <button class="btn-rc-light-sm">
                                         Edit
                                     </button>
