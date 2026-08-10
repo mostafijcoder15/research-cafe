@@ -1244,14 +1244,70 @@ class ResearchCafeController extends Controller
 
     public function cafeLogout(Request $request)
     {
-        // Logout from both guards
-        Auth::guard('researchcafe')->logout();
+        $cafeUser = Auth::guard('researchcafe')->user();
 
+        if ($cafeUser) {
+            ResearchCafe::where('id', $cafeUser->id)->update(['last_session_id' => null]);
+
+            $this->destroyApplicantSession($request, $cafeUser->email);
+        }
+
+        foreach (['researchcafe', 'admin', 'web'] as $guard) {
+            if (Auth::guard($guard)->check()) {
+                Auth::guard($guard)->logout();
+            }
+        }
+
+        // invalidate() flushes the data and deletes the row from the sessions table
         $request->session()->invalidate();
-        $request->session()->regenerate();
         $request->session()->regenerateToken();
 
-        return redirect('https://researchadmission.com/login');
+        $applicantCookie = config('cafe.applicant_session_cookie');
+
+        if ($applicantCookie) {
+            cookie()->queue(cookie()->forget(
+                $applicantCookie,
+                config('session.path'),
+                config('session.domain')
+            ));
+        }
+
+        return redirect()->away(config('cafe.applicant_login_url'));
+    }
+
+    /**
+     * The applicant app stores its sessions in the same table as this app, so a
+     * member who logs out here would otherwise still be signed in over there and
+     * get bounced away from the login page.
+     */
+    private function destroyApplicantSession(Request $request, $email)
+    {
+        $applicantId = DB::table('users')->where('email', $email)->value('id');
+
+        if (!$applicantId) {
+            return;
+        }
+
+        $loginKey = Auth::guard(config('cafe.applicant_guard'))->getName();
+
+        $staleSessions = DB::table('sessions')
+            ->where('user_agent', $request->userAgent())
+            ->where('payload', 'like', '%' . $loginKey . '%')
+            ->get(['id', 'payload']);
+
+        $ids = [];
+
+        foreach ($staleSessions as $session) {
+            $payload = @unserialize(base64_decode($session->payload));
+
+            if (is_array($payload) && isset($payload[$loginKey]) && (int) $payload[$loginKey] === (int) $applicantId) {
+                $ids[] = $session->id;
+            }
+        }
+
+        if ($ids) {
+            DB::table('sessions')->whereIn('id', $ids)->delete();
+        }
     }
 
 }
