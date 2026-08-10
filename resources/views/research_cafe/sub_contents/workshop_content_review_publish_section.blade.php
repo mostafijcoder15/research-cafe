@@ -273,7 +273,7 @@
                         </div>
                     </div>
                     <div class="row g-3">
-                        <div class="col-md-3">
+                        <!-- <div class="col-md-3">
                             <div class="review-meta-key">Host Type</div>
                             <div class="review-meta-val">{{ $editEvent->host_type == 'member' ? 'Member' : 'Company' }}</div>
                         </div>
@@ -286,7 +286,7 @@
                                     {{ $editEvent->hostCompany->name ?? '' }}
                                 @endif
                             </div>
-                        </div>
+                        </div> -->
                         @php
                             $isCompletion = $editEvent->certificate_completion;
                             $isParticipation = $editEvent->certificate_participation;
