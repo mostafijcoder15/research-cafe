@@ -82,6 +82,33 @@
         font-style: italic;
         color: var(--navy);
     }
+    .offer-msg-box{
+        background: azure;
+    }
+    .offer-msg-box .gen-badge{
+        color: #007474;
+        background: #deffff;
+        margin-bottom: .75rem;
+        font-weight: 500;
+        border: 1px solid #b0f6f6;
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+    .offer-msg-box p{
+        font-size: .875rem;
+        color: #3c3960;
+    }
+    .offer-msg-box .info-box{
+        font-size: 13px;
+        margin-bottom: .75rem;
+        color: #007474;
+        float: right;
+    }
+    .offer-msg-box .info-box .fi{
+        top: 2px;
+        position: relative;
+        margin-right: 6px;
+    }
 
 </style>
 @endpush
@@ -129,6 +156,14 @@
                         </div>
                     </div>
                     <div class="hero-rule"></div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card offer-msg-box">
+                    <div class="gen-badge">Founding Consultant offer</div>
+                    <span class="info-box"><i class="fi fi-rr-info"></i>You're eligible.</span>
+                    <p>Our first 50 consultants to join the platform will be recognized as Founding Consultants. Founding Consultants are eligible to receive a <strong>70% revenue share</strong> on paid <strong>workshops and course sessions</strong> by hosting <strong>one complimentary 15-minute session for our members each calendar month.</strong> </p>
+                    <p class="mb-0">If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
                 </div>
             </div>
             <div class="col-md-12 mb-4">
