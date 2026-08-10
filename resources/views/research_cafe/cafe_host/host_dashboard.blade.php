@@ -605,7 +605,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
 
-                                <div class="sec-eyebrow">Host Dashboard</div>
+                                <div class="sec-eyebrow">Consultant Dashboard</div>
                                 <div class="welcome-flex">
                                     <div class="left">
                                         @php
@@ -804,7 +804,7 @@
         <div class="create-options">
             @if($hostUser->like_to_host_course == 1)
                 <div class="create-card course-card">
-                    <a href="{{ route('cafe-host-course-create')}}">
+                    <a href="{{ route('cafe-consultant-course-create')}}">
                         <div class="create-icon">
                             <i class="fi fi-rr-book-alt"></i>
                         </div>
@@ -815,7 +815,7 @@
             @endif
             @if($hostUser->like_to_host_workshop == 1)
                 <div class="create-card workshop-card">
-                    <a href="{{ route('cafe-host-workshop-create')}}">
+                    <a href="{{ route('cafe-consultant-workshop-create')}}">
                         <div class="create-icon">
                             <i class="fi fi-rr-tools"></i>
                         </div>

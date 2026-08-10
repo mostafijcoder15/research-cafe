@@ -364,7 +364,18 @@ class ResearchCafeController extends Controller
             'speakers',
         ])->findOrFail($id);
 
-       
+        $isCreator = $cafeUser
+            && !empty($eventDetails->host_member_id)
+            && (int) $eventDetails->host_member_id === (int) $cafeUser->id;
+
+        // Other members: only published sessions.
+        // Creator: can view all statuses (publish, updated, draft, pending, etc.).
+        $isPublicPublished = $eventDetails->action_type === Event::ACTION_PUBLISH
+            && (int) $eventDetails->status === 1;
+
+        if (!$isPublicPublished && !$isCreator) {
+            abort(404);
+        }
 
         $data =[
             'cafeUser'=> $cafeUser,

@@ -436,6 +436,7 @@ class AjaxController extends Controller
                 $rules['start_time_online'] = 'required';
                 $rules['end_date_online']   = 'required|date|after_or_equal:start_date_online';
                 $rules['end_time_online']   = 'required';
+                $rules['registration_deadline_online'] = 'nullable|date|before:start_date_online';
 
                 $rules['venue_session_link'] = 'required|url';
 
@@ -445,6 +446,7 @@ class AjaxController extends Controller
                 $rules['start_time_ip'] = 'required';
                 $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
                 $rules['end_time_ip']   = 'required';
+                $rules['registration_deadline_ip'] = 'nullable|date|before:start_date_ip';
 
                 $rules['venue_name']    = 'required';
                 $rules['venue_address'] = 'required';
@@ -477,12 +479,14 @@ class AjaxController extends Controller
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
                 'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_online.before' => 'Registration deadline must be before the start date.',
 
                 // IN PERSON
                 'start_date_ip.required' => 'Start date is required.',
                 'start_time_ip.required' => 'Start time is required.',
                 'end_date_ip.required'   => 'End date is required.',
                 'end_date_ip.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_ip.before' => 'Registration deadline must be before the start date.',
 
                 // Venue
                 'venue_session_link.required' => 'Session link is required for online event.',
@@ -523,10 +527,12 @@ class AjaxController extends Controller
                         ->format('Y-m-d H:i:s')
                     : null;
 
-                $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
-                            ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
-                                ->format('Y-m-d H:i:s')
-                            : null;
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_online')) {
+                    $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 $time_zone = $req->time_zone_online;
 
@@ -542,10 +548,12 @@ class AjaxController extends Controller
                         ->format('Y-m-d H:i:s')
                     : null;
 
-                $reg_datetime = ($req->registration_deadline_ip && $req->registration_deadline_time_ip)
-                            ? Carbon::parse($req->registration_deadline_ip . ' ' . $req->registration_deadline_time_ip)
-                                ->format('Y-m-d H:i:s')
-                            : null;
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_ip')) {
+                    $regTime = $req->registration_deadline_time_ip ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_ip . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 $time_zone = $req->time_zone_ip;
             } 
@@ -682,6 +690,7 @@ class AjaxController extends Controller
                 $rules['start_time_online'] = 'required';
                 $rules['end_date_online']   = 'required|date|after_or_equal:start_date_online';
                 $rules['end_time_online']   = 'required';
+                $rules['registration_deadline_online'] = 'nullable|date|before:start_date_online';
 
                 $rules['venue_session_link'] = 'required|url';
 
@@ -690,7 +699,8 @@ class AjaxController extends Controller
                 $rules['start_date_ip'] = 'required|date';
                 $rules['start_time_ip'] = 'required';
                 $rules['end_date_ip']   = 'required|date|after_or_equal:start_date_ip';
-                $rules['end_time_ip']   = 'required'; 
+                $rules['end_time_ip']   = 'required';
+                $rules['registration_deadline_ip'] = 'nullable|date|before:start_date_ip';
             }
 
             if($req->admission_type == 'paid'){
@@ -717,27 +727,29 @@ class AjaxController extends Controller
                 'start_time_online.required' => 'Start time is required.',
                 'end_date_online.required'   => 'End date is required.',
                 'end_date_online.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_online.before' => 'Registration deadline must be before the start date.',
 
                 // IN PERSON
                 'start_date_ip.required' => 'Start date is required.',
                 'start_time_ip.required' => 'Start time is required.',
                 'end_date_ip.required'   => 'End date is required.',
                 'end_date_ip.after_or_equal' => 'End date cannot be before start date.',
+                'registration_deadline_ip.before' => 'Registration deadline must be before the start date.',
 
                 // Venue
                 'venue_session_link.required' => 'Session link is required for online event.',
-                'venue_session_link.url'      => 'Please enter a valid URL.', 
+                'venue_session_link.url'      => 'Please enter a valid URL.',
 
                 'admission_type.required' => 'Admission type is required.',
                 'admission_amount.required' => 'Ticket price field is required.',
-                'admission_currency.required' => 'Currency field is required.', 
+                'admission_currency.required' => 'Currency field is required.',
 
             ]);
 
             if($validator->fails()){
                 $errors=$validator->errors()->all();
                 return response(['msg'=>$errors[0]], 422);
-            } 
+            }
 
             $user = Auth::guard('researchcafe')->user();
 
@@ -753,10 +765,12 @@ class AjaxController extends Controller
                         ->format('Y-m-d H:i:s')
                     : null;
 
-                $reg_datetime = ($req->registration_deadline_online && $req->registration_deadline_time_online)
-                            ? Carbon::parse($req->registration_deadline_online . ' ' . $req->registration_deadline_time_online)
-                                ->format('Y-m-d H:i:s')
-                            : null; 
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_online')) {
+                    $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 $time_zone = $req->time_zone_online;
 
@@ -772,13 +786,15 @@ class AjaxController extends Controller
                     : null;
 
 
-                $reg_datetime = ($req->registration_deadline_ip && $req->registration_deadline_time_ip)
-                            ? Carbon::parse($req->registration_deadline_ip . ' ' . $req->registration_deadline_time_ip)
-                                ->format('Y-m-d H:i:s')
-                            : null;  
+                $reg_datetime = null;
+                if ($req->filled('registration_deadline_ip')) {
+                    $regTime = $req->registration_deadline_time_ip ?: '23:59:59';
+                    $reg_datetime = Carbon::parse($req->registration_deadline_ip . ' ' . $regTime)
+                        ->format('Y-m-d H:i:s');
+                }
 
                 $time_zone = $req->time_zone_ip;
-            }   
+            }       
 
             $editEvent = Event::findOrFail($req->id);
             $previousAction = $editEvent->action_type;

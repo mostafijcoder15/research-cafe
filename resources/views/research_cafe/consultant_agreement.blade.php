@@ -93,7 +93,7 @@
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ url('host-dashboard') }}">Host Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('consultant-dashboard') }}">Consultant Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Consultant Agreement</li>
                     </ul>
                 </nav>
@@ -159,6 +159,14 @@
                                                     <td>Institution</td>
                                                     <td>{{ $member->university ?: '-' }}</td>
                                                 </tr>
+                                                <tr>
+                                                    <td>Role</td>
+                                                    <td>Consultant, Research Café</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Consultant ID</td>
+                                                    <td>{{ $hostUser->host_code ?? '-' }}</td>
+                                                </tr>
                                                 @if(!empty(optional($hostUser)->consultant_signed_at))
                                                     <tr>
                                                         <td>Effective date</td>
@@ -174,11 +182,7 @@
                                 <div class="table-card mt-2">
                                     <div class="table-responsive">
                                         <table class="table mb-0">
-                                            <tbody>
-                                                <tr>
-                                                    <td>Role</td>
-                                                    <td>Consultant, Research Café</td>
-                                                </tr>
+                                            <tbody> 
                                                 <tr>
                                                     <td>Engagement type</td>
                                                     <td>Freelance / self-employed — not a Research Café employee</td>
@@ -212,7 +216,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Term</td>
-                                                    <td>12 months from the Effective Date, renewable (see Section 8)</td>
+                                                    <td>12 months from the Effective Date, renewable (see Section 7)</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -392,7 +396,7 @@
                                         <label class="form-label" for="consultant_full_name">Full name</label>
                                         <input type="text" class="form-control" id="consultant_full_name" name="full_name" placeholder="Type your full name as registered" autocomplete="off" value="{{ $isSigned ? (optional($hostUser)->consultant_full_name ?: $defaultFullName) : '' }}" {{ $isSigned ? 'disabled' : '' }} required>
                                         @if(!$isSigned)
-                                            <small class="text-danger">You Must match your registered name</small>
+                                            <small class="text-danger">It must match your registered name</small>
                                         @endif
                                     </div>
                                     @if(!$isSigned)

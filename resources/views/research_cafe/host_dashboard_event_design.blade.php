@@ -310,7 +310,7 @@
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ url('host-dashboard') }}">Host Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('consultant-dashboard') }}">Host Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Manage Session</li>
                     </ul>
                 </nav>

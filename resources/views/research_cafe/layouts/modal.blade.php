@@ -189,8 +189,8 @@
 </style>
 
 @if(Request::is([
-    'host/workshop/create',
-    'host/course/create'
+    'consultant/workshop/create',
+    'consultant/course/create'
 ]))
 <div class="modal fade info-modal" id="modal_page" aria-hidden="true" aria-labelledby="exampleModalLabel" tabindex="-1" data-bs-backdrop="static">
   <div class="modal-dialog modal-lg">

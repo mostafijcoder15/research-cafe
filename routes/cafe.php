@@ -116,33 +116,40 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityDetails'])
                 ->name('cafe-my-community-details');
 
-        Route::get('host-dashboard',
+        Route::get('consultant-dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboard'])
-                ->name('cafe-host-dashboard');
+                ->name('cafe-consultant-dashboard');
 
-        // Route::get('host-dashboard-v2',
+        Route::redirect('host-dashboard', 'consultant-dashboard', 301);
+
+        // Route::get('consultant-dashboard-v2',
         //         [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboardV2'])
-        // ->name('cafe-host-dashboard-v2');
+        // ->name('cafe-consultant-dashboard-v2');
 
         Route::get('manage-session-details/{id}',
                 [App\Http\Controllers\ResearchCafeController::class,'manageSessionDetails'])
         ->name('cafe-manage-session-details');
 
-        Route::get('host/course/create',
+        Route::get('consultant/course/create',
                 [App\Http\Controllers\ResearchCafeController::class,'hostCourseCreate'])
-        ->name('cafe-host-course-create');
+        ->name('cafe-consultant-course-create');
 
-        Route::get('host/course/edit/{id}',
+        Route::get('consultant/course/edit/{id}',
                 [App\Http\Controllers\ResearchCafeController::class,'hostCourseEdit'])
-        ->name('cafe-host-course-edit');
+        ->name('cafe-consultant-course-edit');
 
-        Route::get('host/workshop/create',
+        Route::get('consultant/workshop/create',
                 [App\Http\Controllers\ResearchCafeController::class,'hostWorkshopCreate'])
-        ->name('cafe-host-workshop-create');
+        ->name('cafe-consultant-workshop-create');
 
-        Route::get('host/workshop/edit/{id}',
+        Route::get('consultant/workshop/edit/{id}',
                 [App\Http\Controllers\ResearchCafeController::class,'hostWorkshopEdit'])
-        ->name('cafe-host-workshop-edit');
+        ->name('cafe-consultant-workshop-edit');
+
+        Route::redirect('host/course/create', 'consultant/course/create', 301);
+        Route::redirect('host/course/edit/{id}', 'consultant/course/edit/{id}', 301);
+        Route::redirect('host/workshop/create', 'consultant/workshop/create', 301);
+        Route::redirect('host/workshop/edit/{id}', 'consultant/workshop/edit/{id}', 301);
 
         Route::get('host-earnings',
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostEarnings'])
