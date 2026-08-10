@@ -1093,6 +1093,17 @@ class ResearchCafeController extends Controller
 
 
     public function hostCourseCreate(){
+        $user = Auth::guard('researchcafe')->user();
+
+        if ($user->host_dashboard_access != 2) {
+            return redirect()->route('cafe-dashboard');
+        }
+
+        $hostUser = HostManagement::where('user_id', $user->id)->first();
+        if (!$hostUser || (int) $hostUser->like_to_host_course !== 1) {
+            return redirect()->route('cafe-dashboard');
+        }
+
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [
             'countries'=> $countries,
@@ -1167,6 +1178,16 @@ class ResearchCafeController extends Controller
     }
 
     public function hostWorkshopCreate(){
+        $user = Auth::guard('researchcafe')->user();
+
+        if ($user->host_dashboard_access != 2) {
+            return redirect()->route('cafe-dashboard');
+        }
+
+        $hostUser = HostManagement::where('user_id', $user->id)->first();
+        if (!$hostUser || (int) $hostUser->like_to_host_workshop !== 1) {
+            return redirect()->route('cafe-dashboard');
+        }
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [
