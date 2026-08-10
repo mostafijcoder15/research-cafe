@@ -132,6 +132,9 @@
     gap: 11px;
     transition: background 0.15s;
 }
+.status-bar .event-by img {
+    border-radius: 8px;
+}
 .status-bar .event-by .flex-info {
     flex: 1;
     min-width: 0;
