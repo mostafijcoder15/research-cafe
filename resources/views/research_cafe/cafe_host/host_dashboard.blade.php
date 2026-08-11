@@ -2,6 +2,9 @@
 @push('title') Host Dashboard @endpush
 @push('css')
 <style>
+    .hero {
+        padding: 44px 0 50px;
+    }
     .hero .hero-content .sec-eyebrow {
         color: var(--text-muted);
     }
@@ -89,6 +92,19 @@
     }
     .hero .welcome-flex .right .hero-sub .bold{
         font-weight: 700;
+    }
+    .hero .info-box{
+        display: flex;
+        gap: 12px;
+        margin: 10px 0 10px;
+        font-size: 13px;
+        color: #2e9e61;
+        line-height: 1.6;
+    }
+    .hero .info-box .fi {
+        flex-shrink: 0;
+        margin-top: 1px;
+        font-size: 13px;
     }
     /* ── About Section ── */
     .about-section{
@@ -497,19 +513,19 @@
         display: none !important;
     }
     /* Modal */
-    .hero .hero-content .btns{
+    .hero .btns{
         position: absolute;
-        bottom: -46px;
-        right: 13px;
+        bottom: 18px;
+        right: 24px;
         display: flex;
         gap: 10px;
     }
-    .hero .hero-content .btns .preference-btn{
+    .hero .btns .preference-btn{
         background: none;
         border: none;
         padding-top: 4px;
     }
-    .hero .hero-content .btns .preference-btn:hover {
+    .hero .btns .preference-btn:hover {
         color: #f57629 !important;
     }
     /* .create-new-btn{
@@ -712,16 +728,22 @@
                                         <div class="stat-delta text-danger">Needs attention</div>
                                     </div>
                                 </div>
-                                <div class="btns">
-                                    <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
-                                        <i class="fi fi-rr-plus"></i> Create New Session
-                                    </button>
-                                    <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Choose and manage your preferred services" data-title="Service Preferences">
-                                        <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
-                                    </button>
-                                </div>
                             </div>
+                            {{-- <div class="col-md-12">
+                                <div class="info-box">
+                                    <i class="fi fi-rr-camera"></i>
+                                    <div>Upload a profile photo so other members can recognize you. Click the camera icon to add a photo, then click it again to save your changes. You can update your photo anytime.</div>
+                                </div>
+                            </div> --}}
                         </div>
+                    </div>
+                    <div class="btns">
+                        <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
+                            <i class="fi fi-rr-plus"></i> Create New Session
+                        </button>
+                        <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Choose and manage your preferred services" data-title="Service Preferences">
+                            <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
+                        </button>
                     </div>
                     <div class="hero-rule"></div>
                 </div>
