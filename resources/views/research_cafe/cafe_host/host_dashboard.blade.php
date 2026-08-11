@@ -96,7 +96,7 @@
     .hero .info-box{
         display: flex;
         gap: 12px;
-        margin: 10px 0 10px;
+        margin: 10px 0 0;
         font-size: 13px;
         color: #2e9e61;
         line-height: 1.6;
@@ -105,6 +105,13 @@
         flex-shrink: 0;
         margin-top: 1px;
         font-size: 13px;
+    }
+    .hero .guide-btn{
+        font-size: 15px;
+        font-weight: 300;
+        color: #4e4b6e;
+        width: 10rem;
+        margin-left: auto;
     }
     /* ── About Section ── */
     .about-section{
@@ -632,7 +639,7 @@
                     <div class="hero-stripes"></div>
                     <div class="hero-blob-purple"></div>
                     <div class="hero-blob-crimson"></div>
-                    <div class="px-4 hero-content">
+                    <div class="px-4 hero-content mb-3">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
 
@@ -706,6 +713,10 @@
                                 </span> --}}
                             </div>
                             <div class="col-auto">
+                                <div class="guide-btn mb-3">
+                                    <span class="bold-line-sm">Not sure how to do? </span>
+                                    <a href="{{ url('create-workshop-course-guide') }}" class="act-link hov_clr d-block">Follow the step-by-step guide</a>
+                                </div>
                                 <div class="hero-stats">
                                     <div class="stat-card">
                                         <div class="stat-value">{{ $totalSession }}</div>
@@ -741,7 +752,7 @@
                         <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
                             <i class="fi fi-rr-plus"></i> Create New Session
                         </button>
-                        <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Choose and manage your preferred services" data-title="Service Preferences">
+                        <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Service Preferences" data-title="Choose and manage your preferred services">
                             <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
                         </button>
                     </div>

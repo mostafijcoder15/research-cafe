@@ -1088,6 +1088,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.create_course_guide');
     }
 
+    public function researchCreateWorkshopCourseGuide(){
+        return view('research_cafe.create_workshop_course_guide');
+    }
+
     public function researchHostRegistration(){
         $hostUser = Auth::guard('researchcafe')->user();
         $data = [

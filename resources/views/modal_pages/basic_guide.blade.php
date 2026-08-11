@@ -61,10 +61,6 @@
                                         <td>Description <span class="gen-badge red ms-2">Required</span></td>
                                         <td>The full description — agenda, goals, and format. Use the rich text toolbar for headings and formatting.</td>
                                     </tr>
-                                    <tr>
-                                        <td>Tags</td>
-                                        <td>Add keywords (e.g. AI, Leadership, Design). Press Enter after each tag.</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
