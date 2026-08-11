@@ -244,7 +244,7 @@
 
                     @if($editEvent->audienceCountry)
                         <div class="col-md-3">
-                            <div class="review-meta-key">Country</div>
+                            <div class="review-meta-key">Audience Country</div>
                             <div class="review-meta-val">
                                 {{ optional($editEvent->audienceCountry)->name ?? '' }}
                             </div>
@@ -265,7 +265,7 @@
                         <div class="card-icon">
                             <i class="fi fi-rr-user"></i>
                         </div>
-                        <span class="card-title-rc">Host &amp; Certificates</span>
+                        <span class="card-title-rc"> Certificates</span>
                         <div class="card-header-right">
                             <button type="button" class="btn-edit" onclick="goToPage(1, 'certificates-section')">
                                 <i class="fi fi-rr-pencil"></i> Edit
@@ -279,13 +279,13 @@
                         @endphp
                         @if(!is_null($isCompletion))
                             <div class="col-md-3">
-                                <div class="review-meta-key">Cert. Completion</div>
+                                <div class="review-meta-key">Certificate on Completion</div>
                                 <span class="gen-badge {{ $isCompletion == 1 ? 'green' : 'red' }}">{{ $isCompletion == 1 ? 'Yes' : 'No' }}</span>
                             </div>
                         @endif
                         @if(!is_null($isParticipation))
                             <div class="col-md-3">
-                                <div class="review-meta-key">Cert. Participation</div>
+                                <div class="review-meta-key">Certificate on Participation</div>
                                 <span class="gen-badge {{ $isParticipation == 1 ? 'green' : 'red' }}">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
                             </div>
                         @endif
