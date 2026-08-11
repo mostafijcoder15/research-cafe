@@ -1163,8 +1163,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
-        // Published / Updated content stays editable by the owner
-        $isPublished = false;
+        // After host submit (pending/publish/updated), lock crossed fields in the edit form
+        $isPublished = in_array($editCourse->action_type, ['pending', 'publish', 'updated'], true);
 
         $data = [
             'editCourse' => $editCourse,
@@ -1247,8 +1247,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
-        // Published / Updated content stays editable by the owner
-        $isPublished = false;
+        // After host submit (pending/publish/updated), lock crossed fields in the edit form
+        $isPublished = in_array($editEvent->action_type, ['pending', 'publish', 'updated'], true);
 
         $data = [
             'editEvent' => $editEvent,

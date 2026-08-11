@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Host Dashboard @endpush
+@push('title') Consultant Dashboard @endpush
 @push('css')
 <style>
     .hero {
