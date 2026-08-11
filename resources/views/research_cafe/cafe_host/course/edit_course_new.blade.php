@@ -1785,8 +1785,10 @@
                             <div class="col-lg-8">
                                 <div class="sec-eyebrow">
                                     <span class="gen-badge course">Course</span>
+                                    @if(!empty($editCourse->generate_code))
                                      ·
                                     <span class="gen-bdg-bold">{{ $editCourse->generate_code }}</span>
+                                    @endif
                                     @php
                                         $tz = 'UTC';
                                         $now = \Carbon\Carbon::now($tz);
@@ -2216,7 +2218,7 @@
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
                                                 <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                             <input type="hidden"
                                                 name="admission_currency"
                                                 value="{{ $admissionCurrency }}">
@@ -2227,7 +2229,7 @@
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
                                                 <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                         @endif
                                     </div>
                                 </div>
@@ -2650,7 +2652,10 @@
 
     function constrainRegDeadline(el, startDate) {
         if (!el) return;
-        el.removeAttribute('min');
+        // Block dates before today; also keep max = day before start
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
         if (startDate) {
             const maxDate = new Date(startDate + 'T00:00:00');
             maxDate.setDate(maxDate.getDate() - 1);
@@ -2662,6 +2667,7 @@
         } else {
             el.removeAttribute('max');
         }
+        if (el.value && el.value < today) el.value = '';
     }
     document.addEventListener('DOMContentLoaded', setMinEndDate); 
 

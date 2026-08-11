@@ -2327,7 +2327,10 @@
 
     function constrainRegDeadline(el, startDate) {
         if (!el) return;
-        el.removeAttribute('min');
+        // Block dates before today; also keep max = day before start
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
         if (startDate) {
             const maxDate = new Date(startDate + 'T00:00:00');
             maxDate.setDate(maxDate.getDate() - 1);
@@ -2339,6 +2342,7 @@
         } else {
             el.removeAttribute('max');
         }
+        if (el.value && el.value < today) el.value = '';
     }
     document.addEventListener('DOMContentLoaded', setMinEndDate);
 

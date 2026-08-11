@@ -102,7 +102,7 @@
                     <option value="£" {{ $admissionCurrency == '£' ? 'selected' : ''}}>£</option>
                     <option value="€" {{ $admissionCurrency == '€' ? 'selected' : ''}}>€</option>
                     <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : ''}}>৳</option>
-                </select>
+                                        </select>
             </div>
             <div class="col-md-12 text-end">
                 <button type="button" class="btn gen_btn_cl me-2 close-edit-event-form-btn">Close</button>

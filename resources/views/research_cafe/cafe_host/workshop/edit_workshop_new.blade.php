@@ -2223,10 +2223,10 @@ textarea {
                                         <label class="form-label">Currency <span class="req">*</span></label>
                                         {{-- <select name="admission_currency" class="form-control">
                                             <option selected disabled>Select currency</option>
-                                            <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
-                                            <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                            <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
-                                            <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
+                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
+                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
+                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
+                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select> --}}
                                         @if($isPublished)
                                             <select name="admission_currency" class="form-control" disabled>
@@ -2235,7 +2235,7 @@ textarea {
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
                                                 <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                             <input type="hidden"
                                                 name="admission_currency"
                                                 value="{{ $admissionCurrency }}">
@@ -2246,7 +2246,7 @@ textarea {
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
                                                 <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                         @endif
                                     </div>
                                 </div>
@@ -2701,7 +2701,10 @@ textarea {
 
     function constrainRegDeadline(el, startDate) {
         if (!el) return;
-        el.removeAttribute('min');
+        // Block dates before today; also keep max = day before start
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
         if (startDate) {
             const maxDate = new Date(startDate + 'T00:00:00');
             maxDate.setDate(maxDate.getDate() - 1);
@@ -2713,6 +2716,7 @@ textarea {
         } else {
             el.removeAttribute('max');
         }
+        if (el.value && el.value < today) el.value = '';
     }
     document.addEventListener('DOMContentLoaded', setMinEndDate);
 
