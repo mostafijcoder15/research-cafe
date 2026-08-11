@@ -497,11 +497,26 @@
         display: none !important;
     }
     /* Modal */
-    .create-new-btn{
+    .hero .hero-content .btns{
         position: absolute;
         bottom: -46px;
         right: 13px;
+        display: flex;
+        gap: 10px;
     }
+    .hero .hero-content .btns .preference-btn{
+        background: none;
+        border: none;
+        padding-top: 4px;
+    }
+    .hero .hero-content .btns .preference-btn:hover {
+        color: #f57629 !important;
+    }
+    /* .create-new-btn{
+        position: absolute;
+        bottom: -46px;
+        right: 13px;
+    } */
     .create-new-btn .fi{
         font-size: .6rem;
         margin-right: 4px;
@@ -697,9 +712,14 @@
                                         <div class="stat-delta text-danger">Needs attention</div>
                                     </div>
                                 </div>
-                                <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
-                                    <i class="fi fi-rr-plus"></i> Create New Session
-                                </button>
+                                <div class="btns">
+                                    <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
+                                        <i class="fi fi-rr-plus"></i> Create New Session
+                                    </button>
+                                    <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Choose and manage your preferred services" data-title="Service Preferences">
+                                        <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>

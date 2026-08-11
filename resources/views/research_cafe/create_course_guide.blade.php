@@ -439,7 +439,7 @@
                                 <p>The final step shows a complete summary of everything you've entered, organised into the same sections as the form, each with an Edit button so you can jump back and fix anything.</p>
                                 <ul class="clause-list mb-0">
                                     <li>Banner, title, and summary at a glance</li>
-                                    <li>Basic Info — title, summary, description, tags</li>
+                                    <li>Basic Info — title, summary, description, Search Keywords</li>
                                     <li>Session Details — format, link/venue, all date and time fields, timezone</li>
                                     <li>Audience &amp; Access — level, target audience, admission type</li>
                                     <li>Consultant &amp; Certificates — consultant details and certificate settings</li>

@@ -70,6 +70,8 @@ class ModalController extends Controller{
 
         }elseif($name=="search_keywords_guide"){
 
+        }elseif($name=="host_pereference"){
+
         }else $name='default';
 
 

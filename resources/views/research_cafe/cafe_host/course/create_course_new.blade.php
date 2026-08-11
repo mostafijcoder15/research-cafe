@@ -1698,13 +1698,8 @@
             font-size: 15px;
             font-weight: 300;
             color: #4e4b6e;
-            width: 8rem;
+            width: 10rem;
             margin-left: auto;
-        }
-        .guide-btn a .fi{
-            top: .1rem;
-            position: relative;
-            margin-right: .35rem;
         }
         .sec-label .single-guide-btn{
             position: absolute;
@@ -1744,13 +1739,13 @@
                                 <div class="sec-eyebrow">Research Café · Course Creator</div>
                                 <h1>Create &amp; Publish The Next Course</h1>
                                 <div class="row">
-                                    <div class="col-md-10">
+                                    <div class="col-md-9">
                                         <p class="hero-sub">Fill in your event details across four guided steps — session info, speakers, content, and a final review — then go live instantly to your audience.</p>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <div class="guide-btn">
-                                            <span class="gen-badge">Need help?</span>
-                                            <a href="{{ url('create-course-guide') }}" class="act-link hov_clr mt-1 d-block"><i class="fi fi-rr-interrogation"></i>Step by Step Guide</a>
+                                            <span class="bold-line-sm">Not sure how to do? </span>
+                                            <a href="{{ url('create-course-guide') }}" class="act-link hov_clr d-block">Follow the step-by-step guide</a>
                                         </div>
                                     </div>
                                 </div>
