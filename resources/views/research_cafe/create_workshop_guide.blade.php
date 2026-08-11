@@ -33,7 +33,7 @@
         font-size: 14px;
         color: #3c3960;
         line-height: 1.6;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px dashed var(--border);
     }
     .rc-card ul.clause-list li:last-child {
         border-bottom: none;
@@ -241,7 +241,7 @@
                                                     <td>The full description — agenda, goals, and format. Use the rich text toolbar for headings and formatting.</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>Tags</td>
+                                                    <td>Keywords</td>
                                                     <td>Add keywords (e.g. AI, Leadership, Design). Press Enter after each tag.</td>
                                                 </tr>
                                             </tbody>

@@ -83,7 +83,7 @@
 
                 @if($editEvent->tags && $editEvent->tags->count())
                     <div class="review-divider"></div>
-                    <div class="review-meta-key mb-2">Tags</div>
+                    <div class="review-meta-key mb-2">Search Keywords</div>
                     <div class="d-flex flex-wrap gap-2">
                         @foreach($editEvent->tags as $tg)
                             <span class="gen-badge">{{ $tg->tag }}</span>

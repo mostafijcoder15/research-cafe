@@ -33,7 +33,7 @@
         font-size: 14px;
         color: #3c3960;
         line-height: 1.6;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px dashed var(--border);
     }
     ul.clause-list li:last-child {
         border-bottom: none;
@@ -108,6 +108,11 @@
         top: 2px;
         position: relative;
         margin-right: 6px;
+    }
+    .bg-table{
+        background: #f3f3f5;
+        border-radius: 8px;
+        height: -webkit-fill-available;
     }
 
 </style>
@@ -185,7 +190,7 @@
                     <div class="rc-card-body p-0">
                         <div class="row">
                             <div class="col-md-4">
-                                <div class="table-card mt-2">
+                                <div class="table-card mt-2 bg-table">
                                     <div class="table-responsive">
                                         <table class="table mb-0">
                                             <tbody>
