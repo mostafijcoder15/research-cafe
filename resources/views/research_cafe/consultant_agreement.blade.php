@@ -124,7 +124,7 @@
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Main Dashboard</a></li>
                         <li class="breadcrumb-item"><a href="{{ url('consultant-dashboard') }}">Consultant Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Consultant Agreement</li>
                     </ul>
@@ -173,7 +173,7 @@
             <div class="col-md-12 mb-4">
                 <div class="rc-card offer-msg-box">
                     <div class="gen-badge">Founding Consultant offer</div>
-                    <span class="info-box"><i class="fi fi-rr-info"></i>You're eligible.</span>
+                    <span class="info-box"><i class="fi fi-rr-info"></i>@if(empty(optional($hostUser)->consultant_signed_at))You're eligible.@else Applicable to you @endif</span>
                     <p>Our first 50 consultants to join the platform will be recognized as Founding Consultants. Founding Consultants are eligible to receive a <strong>70% revenue share</strong> on paid <strong>workshops and course sessions</strong> by hosting <strong>one complimentary 15-minute session for our members each calendar month.</strong> </p>
                     <p class="mb-0">If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
                 </div>

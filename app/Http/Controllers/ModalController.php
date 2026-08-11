@@ -4,10 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller; 
+use App\Models\HostManagement;
 use App\Models\Event;
-use App\Country;
-use App\Models\ReferUser; 
-use App\Models\SeatReservationMembership; 
+use App\Models\SeatReservationMembership;
 use Hash;
 use DB;
 use Session;
@@ -71,9 +70,10 @@ class ModalController extends Controller{
         }elseif($name=="search_keywords_guide"){
 
         }elseif($name=="host_pereference"){
+            $user = Auth::guard('researchcafe')->user();
+            $data['hostUser'] = HostManagement::where('user_id', $user->id)->first();
 
         }else $name='default';
-
 
         return view("modal_pages.{$name}", $data);
     }

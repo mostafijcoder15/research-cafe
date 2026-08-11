@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Create Workshop Guide @endpush
+@push('title') Consultant Guide @endpush
 @push('css')
 <style>
     .hero .hero-content .sec-eyebrow {
@@ -506,7 +506,8 @@
                             </div>
                             <div class="rc-card-body p-0">
                                 <p>If you're stuck on any step, your platform moderator or the Research Café support team can help before you submit for review.</p>
-                                <button class="btn-rc-light support-btn"><i class="fi fi-rr-comment me-2"></i>Contact Support</button>
+                                <div>Contact Support Team</div>
+                                <div><a href="mailto:support@researchadmission.com">support@researchadmission.com</a></div>
                             </div>
                         </div>
                     </div>

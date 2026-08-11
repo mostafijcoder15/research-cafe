@@ -685,10 +685,10 @@
                                         <div class="stat-value">{{ $totalBookings ?? 0}}</div>
                                         <div class="stat-label">Total<br>Bookings</div>
                                     </div>
-                                    <div class="stat-card">
+                                    {{-- <div class="stat-card">
                                         <div class="stat-value stat-value-warn">{{ $formattedPaid ?? 0}}</div>
                                         <div class="stat-label">Total Paid</div>
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
                         </div>

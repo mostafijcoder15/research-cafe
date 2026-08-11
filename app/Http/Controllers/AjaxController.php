@@ -1383,6 +1383,40 @@ class AjaxController extends Controller
             return response([
                 'msg' => 'Consultant signature saved successfully.',
             ]);
+        }elseif($name=="host_pereference"){
+
+            $validator = \Validator::make($req->all(), [
+                'like_to_host_workshop'=> 'nullable|required_without:like_to_host_course',
+                'like_to_host_course'  => 'nullable|required_without:like_to_host_workshop',
+            ],[
+                'like_to_host_workshop.required_without' => 'Please select at least one service.',
+                'like_to_host_course.required_without'   => 'Please select at least one service.',
+            ]);
+
+            if($validator->fails()){
+                $errors = $validator->errors()->all();
+                return response(['msg' => $errors[0]], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+
+            if(!$user || (int) $user->host_dashboard_access !== 2){
+                return response(['msg' => 'You are not authorised to update preferences.'], 403);
+            }
+
+            $hostUser = HostManagement::where('user_id', $user->id)->first();
+
+            if(!$hostUser){
+                return response(['msg' => 'Host profile not found.'], 404);
+            }
+
+            $hostUser->like_to_host_workshop = $req->filled('like_to_host_workshop') ? 1 : 0;
+            $hostUser->like_to_host_course = $req->filled('like_to_host_course') ? 1 : 0;
+            $hostUser->save();
+
+            return response([
+                'msg' => 'Service preferences updated successfully.',
+            ]);
         }
            
     }
