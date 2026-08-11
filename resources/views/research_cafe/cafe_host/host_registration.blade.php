@@ -423,7 +423,7 @@
                                         <div class="col-12 col-sm-12 form-group">
                                             <label class="rc-terms">
                                                 <input type="checkbox" name="terms_condition" {{ $hostUser->terms_condition == 1 ? 'checked' : '' }}>
-                                                <span>I agree to the <span class="bold_text">Consultancy Terms</span> and <span class="bold_text">Community Guidelines</span>, and confirm the information provided is accurate.</span>
+                                                <span>I agree to the <span class="bold_text">Consultancy Terms</span> and <a href="{{ url('community-guideline') }}" target="__blank" class="bold_text hov_clr">Community Guidelines</a>, and confirm the information provided is accurate.</span>
                                             </label>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
