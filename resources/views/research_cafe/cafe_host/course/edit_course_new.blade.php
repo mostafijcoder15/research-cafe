@@ -2145,7 +2145,8 @@
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editCourse->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150" {{ $isPublished ? 'readonly' : '' }}/>
+                                        <input type="hidden" name="max_reservation" value="1"/>
+                                        <input type="number" value="1" class="form-control" placeholder="e.g. 150" disabled/>
                                         <div class="capacity-hint">Maximum registrations allowed</div>
                                     </div>
                                 </div>
@@ -2206,7 +2207,6 @@
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select>
                                             <input type="hidden"
@@ -2217,7 +2217,6 @@
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select>
                                         @endif
@@ -2226,62 +2225,7 @@
                             </div>
                             <!-- Host & Certificates -->
                             <div class="rc-card pb mb-3" id="certificates-section">
-                                <div class="sec-label">Certificates</div>
-                                {{-- <div class="row g-3">
-                                    <div class="form-group col-md-6 mb-3">
-                                        <label class="form-label">Host Type <span class="req">*</span></label>
-                                        <div class="radio-group">
-                                            <label class="radio-card">
-                                                <input class="host_type_select" type="radio" name="host_type" value="member" {{ (old('host_type', $editCourse->host_type ?? 'member') == 'member') ? 'checked' : '' }}/>
-                                                <div class="radio-dot"></div>
-                                                Member
-                                            </label>
-                                            <label class="radio-card">
-                                                <input class="host_type_select" type="radio" name="host_type" value="company" {{ (old('host_type', $editCourse->host_type ?? '') == 'company') ? 'checked' : '' }}/>
-                                                <div class="radio-dot"></div>
-                                                Company
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-3">
-                                        <label class="form-label">Manage Host</label>
-                                        @php
-                                            $hostMemberId = old('host_member_id', $editCourse->host_member_id ?? '');
-                                            $hostCompanyId = old('host_company_id', $editCourse->host_company_id ?? '');
-                                            $hostName = '';
-
-                                            if ($hostMemberId && isset($editCourse->hostMember)) {
-
-                                                $firstName = $editCourse->hostMember->first_name ?? '';
-                                                $lastName  = $editCourse->hostMember->last_name ?? '';
-                                                $email     = $editCourse->hostMember->email ?? '';
-
-                                                $hostName = trim($firstName . ' ' . $lastName);
-
-                                                if (!empty($email)) {
-                                                    $hostName .= ' (' . $email . ')';
-                                                }
-
-                                            } elseif ($hostCompanyId && isset($editCourse->hostCompany)) {
-
-                                                $Name = $editCourse->hostCompany->name ?? '';
-                                                $email     = $editCourse->hostCompany->email ?? '';
-
-                                                $hostName = trim($Name);
-
-                                                if (!empty($email)) {
-                                                    $hostName .= ' (' . $email . ')';
-                                                }
-                                            }
-                                        @endphp
-                                        <div class="search-wrap">
-                                            <input type="text" value="{{ $hostName }}" id="typeahead" class="form-control" placeholder="Search host by name…" autocomplete="off"/>
-                                            <span class="search-icon"><i class="fi fi-rr-search d-flex"></i></span>
-                                            <input type="hidden" name="host_member_id" id="host_member_id" value="{{ $hostMemberId }}">
-                                            <input type="hidden" name="host_company_id" id="host_company_id" value="{{ $hostCompanyId }}">
-                                        </div>
-                                    </div>
-                                </div> --}}
+                                <div class="sec-label">Certificates</div> 
                                  <div class="row g-3">
                                     @php
                                         $certCompletion = old('certificate_completion', $editCourse->certificate_completion);
@@ -2324,24 +2268,7 @@
                                 <div class="sec-label">Search Keywords</div>
                                 <div class="row g-3">
                                     <input type="hidden"  name="event_category" value="Course"/>
-                                    {{-- <div class="form-group col-md-6">
-                                        <label class="form-label">Course Category</label>
-                                        <select class="form-control" name="event_category">
-                                            <option selected disabled>Select category</option>
-                                            <option value="Event" {{ $editCourse->event_category === 'Event' ? 'selected' : ''}}>Event</option>
-                                            <option value="Conference" {{ $editCourse->event_category === 'Conference' ? 'selected' : ''}}>Conference</option>
-                                            <option value="Workshop" {{ $editCourse->event_category === 'Workshop' ? 'selected' : ''}}>Workshop</option>
-                                            <option value="Course" {{ $editCourse->event_category === 'Course' ? 'selected' : ''}}>Course</option>
-                                            <option value="ResearchCon Student" {{ $editCourse->event_category === 'ResearchCon Student' ? 'selected' : ''}}>ResearchCon Student</option>
-                                            <option value="ResearchCon Academic" {{ $editCourse->event_category === 'ResearchCon Academic' ? 'selected' : ''}}>ResearchCon Academic</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label class="form-label">Featured Course</label>
-                                        <div class="check-group">
-                                            <label class="check-item"><input type="checkbox" name="featured_status" {{ old('featured_status', $editCourse->featured_status) === 1 ? 'checked' : '' }}/><span class="check-box"></span> Yes — promote on homepage</label>
-                                        </div>
-                                    </div> --}}
+                                   
                                     <div class="form-group col-md-12">
                                         <label class="form-label"><span class="hint">Press Enter to add</span></label>
                                         <div class="tag-input-wrap" id="p1-tags">

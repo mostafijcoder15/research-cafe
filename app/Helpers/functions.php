@@ -407,10 +407,11 @@ if (!function_exists('getCurrencyCode')) {
     function getCurrencyCode($symbol)
     {
         return match ($symbol) {
-            '$' => 'usd',
-            '€' => 'eur',
-            '£' => 'gbp',
-            '৳' => 'BDT',
+			'£' => 'gbp',
+			'$' => 'cad',
+			'$' => 'aud', 
+            '$' => 'usd',  
+            '৳' => 'bdt',
             default => 'usd'
         };
     }
@@ -422,9 +423,10 @@ if (!function_exists('getCurrencySymbol')) {
         $currency = strtolower(trim((string) $currency));
 
         return match ($currency) {
-            'usd', '$' => '$',
-            'eur', '€' => '€',
-            'gbp', '£' => '£',
+			'gbp', '£' => '£',
+			'cad', '$' => '$',
+			'aud', '$' => '$', 
+            'usd', '$' => '$',  
             'bdt', '৳' => '৳',
             default => $currency !== '' ? $currency : '£',
         };

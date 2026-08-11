@@ -2143,7 +2143,8 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editEvent->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150" {{ $isPublished ? 'readonly' : '' }}/>
+                                        <input type="hidden" name="max_reservation" value="1"/>
+                                        <input type="number" value="1" class="form-control" placeholder="e.g. 150" disabled/>
                                         <div class="capacity-hint">Maximum registrations allowed</div>
                                     </div>
                                 </div>
@@ -2215,7 +2216,6 @@ textarea {
                                             <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select> --}}
                                         @if($isPublished)
@@ -2223,7 +2223,6 @@ textarea {
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select>
                                             <input type="hidden"
@@ -2234,7 +2233,6 @@ textarea {
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select>
                                         @endif

@@ -2057,7 +2057,8 @@
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" class="form-control" placeholder="e.g. 150"/>
+                                        <input type="hidden" name="max_reservation" value="1"/>
+                                        <input type="number" value="1" class="form-control" placeholder="e.g. 150" disabled/>
                                         <div class="capacity-hint">Max registrations allowed per member</div>
                                     </div>
                                 </div>
@@ -2087,7 +2088,6 @@
                                             <option selected disabled>Select currency</option>
                                             <option value="$">$</option>
                                             <option value="£">£</option>
-                                            <option value="€">€</option>
                                             <option value="৳">৳</option>
                                         </select>
                                     </div>

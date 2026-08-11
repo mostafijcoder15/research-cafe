@@ -1167,8 +1167,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
-        // After host submit (pending/publish/updated), lock crossed fields in the edit form
-        $isPublished = in_array($editCourse->action_type, ['pending', 'publish', 'updated'], true);
+        // Only published content locks the crossed fields for host edit
+        $isPublished = $editCourse->action_type === 'publish';
 
         $data = [
             'editCourse' => $editCourse,
@@ -1251,8 +1251,8 @@ class ResearchCafeController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
-        // After host submit (pending/publish/updated), lock crossed fields in the edit form
-        $isPublished = in_array($editEvent->action_type, ['pending', 'publish', 'updated'], true);
+        // Only published content locks the crossed fields for host edit
+        $isPublished = $editEvent->action_type === 'publish';
 
         $data = [
             'editEvent' => $editEvent,
