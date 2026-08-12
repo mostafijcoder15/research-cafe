@@ -257,7 +257,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Compensation model</td>
-                                                    <td>See Section 4</td>
+                                                    <td>See section 4</td>
                                                 </tr>
                                                 <tr>
                                                     <td>Payment method</td>
@@ -265,7 +265,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Term</td>
-                                                    <td>12 months from the Effective Date, renewable (see Section 7)</td>
+                                                    <td>12 months from the Effective Date, renewable (See section 10)</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -392,10 +392,15 @@
                         <div class="card-icon">
                             6
                         </div>
-                        <span class="card-title-rc">Confidentiality & Conduct</span>
+                        <span class="card-title-rc">Intellectual Property</span>
                     </div>
                     <div class="rc-card-body p-0">
-                        <p class="mb-0">The Consultant agrees to keep confidential any non-public information about Research Café's members, operations, or business shared in the course of this engagement, and to use member contact details only for the purpose of delivering the agreed session(s). The Consultant will conduct all sessions professionally, inclusively, and in a manner consistent with Research Café's community guidelines.</p>
+                        <ul class="clause-list mb-0">
+                            <li>The Consultant retains ownership of the original course and workshop materials they create and deliver.</li>
+                            <li>By listing a session, the Consultant grants Research Café a non-exclusive, worldwide licence to host, display, and promote the listing (title, description, and preview materials) on the platform and in its marketing.</li>
+                            <li>The Consultant must have the rights to any third-party material used, and must give proper attribution where required.</li>
+                            <li>The Consultant may not use Research Café branding, logos, or the Research Café name to imply endorsement beyond their status as a verified Consultant.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -405,10 +410,81 @@
                         <div class="card-icon">
                             7
                         </div>
-                        <span class="card-title-rc">Term, Renewal & Termination</span>
+                        <span class="card-title-rc">Confidentiality & Conduct</span>
                     </div>
                     <div class="rc-card-body p-0">
-                        <p class="mb-0">This Agreement runs for 12 months from the Effective Date and renews automatically for successive 12-month periods unless either party gives 30 days' written notice of non-renewal. Either party may terminate this Agreement earlier, with immediate effect, in the event of a material breach of its terms, or with 14 days' written notice for any other reason. Termination does not affect payment due for sessions already delivered prior to the termination date.</p>
+                        <p>The Consultant agrees to keep confidential any non-public information about Research Café's members, operations, or business shared in the course of this engagement, and to use member contact details only for the purpose of delivering the agreed session(s). The Consultant will conduct all sessions professionally, inclusively, and in a manner consistent with Research Café's community guidelines.</p>
+                        <p class="mb-0">Handling of personal data is also governed by Research Café's Privacy Policy, which applies in full to Consultant activity under this Agreement.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            8
+                        </div>
+                        <span class="card-title-rc">Cancellations & Refunds</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <p>If the Consultant cancels a paid session, enrolled members are entitled to a full refund. Repeated late cancellations may affect the Consultant's standing on the platform.</p>
+                        <p class="mb-0">Refund requests from members for sessions that were not delivered as listed are reviewed by Research Café and may be granted at Research Café's discretion, with the corresponding amount deducted from the Consultant's payout.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            9
+                        </div>
+                        <span class="card-title-rc">Liability & Disclaimers</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <p>The Consultant acts as an independent contractor, not as an employee, agent, or representative of Research Café. Research Café is not responsible for the specific academic content, advice, or opinions the Consultant delivers in a session.</p>
+                        <p class="mb-0">Research Café's platform and payment services are provided "as is." To the extent permitted by law, Research Café's liability to the Consultant in connection with this Agreement is limited to the fees actually paid to the Consultant in the twelve months preceding the claim.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            10
+                        </div>
+                        <span class="card-title-rc">Term, Renewal, Suspension & Termination</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <p>This Agreement runs for 12 months from the Effective Date and renews automatically for successive 12-month periods unless either party gives 30 days' written notice of non-renewal. Either party may terminate this Agreement earlier, with immediate effect, in the event of a material breach of its terms, or with 14 days' written notice for any other reason. Termination does not affect payment due for sessions already delivered prior to the termination date.</p>
+                        <p>Research Café may issue a warning, remove a listing, suspend, or terminate Consultant status for breach of this Agreement or the Community Guidelines, misrepresentation of credentials, repeated member complaints, or non-delivery of listed sessions.</p>
+                        <p class="mb-0">The Consultant may stop hosting and close their Consultant profile at any time by contacting the Research Café team. Outstanding balances remain payable subject to any active disputes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            11
+                        </div>
+                        <span class="card-title-rc">Changes to This Agreement</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <p class="mb-0">Research Café may update this Agreement from time to time, including the permitted session formats and fee structure. Material changes will be notified by email or in-platform notice, and continued hosting of sessions after the effective date of a change constitutes acceptance of the updated Agreement.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-4">
+                <div class="rc-card">
+                    <div class="card-header-rc mb-3">
+                        <div class="card-icon">
+                            12
+                        </div>
+                        <span class="card-title-rc">Governing Law & Dispute Resolution</span>
+                    </div>
+                    <div class="rc-card-body p-0">
+                        <p>This Agreement is governed by the laws applicable to Research Café's general Terms of Service. Any dispute arising from this Agreement will first be addressed through good-faith discussion with the Research Café team before any formal proceedings.</p>
+                        <p class="mb-0">Questions about this Agreement can be directed to the Consultant Team via the contact details on the Consultant's dashboard.</p>
                     </div>
                 </div>
             </div>
@@ -416,7 +492,7 @@
                 <div class="rc-card">
                     <div class="card-header-rc with-sub mb-3">
                         <div class="card-icon">
-                            8
+                            13
                         </div>
                         <span class="card-title-rc">Signatures</span>
                         <span class="light-text">By signing below, the Consultant agrees to the terms set out in this Agreement. Fill in your details and click Sign It — your signature will be locked and time-stamped.</span>
