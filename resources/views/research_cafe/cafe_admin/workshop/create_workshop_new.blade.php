@@ -517,9 +517,14 @@ textarea {
 	min-width: 80px;
 	flex: 1;
 }
-.tag-input-wrap .tag-input::placeholder {
-	color: var(--text-placeholder);
-}
+    .tag-input-wrap .tag-input::placeholder {
+        color: var(--text-placeholder);
+    }
+    .tag-input-wrap:has(.tag) .tag-input::placeholder,
+    .tag-input-wrap.has-value .tag-input::placeholder {
+        color: transparent;
+        opacity: 0;
+    }
 
 /* ═══════════════════════════════════════
    SEARCH WRAP
@@ -2529,6 +2534,27 @@ textarea {
     }
 
     // Tags
+    function syncTagsPlaceholder(wrap) {
+        if (!wrap) return;
+        let input = wrap.querySelector('.tag-input');
+        if (!input) return;
+
+        if (!input.dataset.placeholder) {
+            input.dataset.placeholder = input.getAttribute('placeholder') || 'e.g. AI, Leadership, Design…';
+        }
+
+        let hasTags = wrap.querySelectorAll('.tag').length > 0;
+        let hasValue = (input.value || '').trim().length > 0;
+
+        if (hasTags || hasValue) {
+            wrap.classList.add('has-value');
+            input.removeAttribute('placeholder');
+        } else {
+            wrap.classList.remove('has-value');
+            input.setAttribute('placeholder', input.dataset.placeholder);
+        }
+    }
+
     function addTags(e, wrapId) {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -2546,7 +2572,8 @@ textarea {
             tag.innerHTML = value +
                 ' <span class="tag-x" onclick="removeTags(this)">×</span>';
 
-            document.getElementById(wrapId).insertBefore(tag, input);
+            let wrap = document.getElementById(wrapId);
+            wrap.insertBefore(tag, input);
 
             // Hidden input
             let hidden = document.createElement('input');
@@ -2561,11 +2588,26 @@ textarea {
             document.getElementById('tags-hidden').appendChild(hidden);
 
             input.value = '';
+            syncTagsPlaceholder(wrap);
+        } else {
+            syncTagsPlaceholder(document.getElementById(wrapId));
         }
     }
 
+    document.addEventListener("DOMContentLoaded", function () {
+        let wrap = document.getElementById('p1-tags');
+        let input = wrap ? wrap.querySelector('.tag-input') : null;
+        if (input) {
+            input.addEventListener('input', function () {
+                syncTagsPlaceholder(wrap);
+            });
+        }
+        syncTagsPlaceholder(wrap);
+    });
+
     function removeTags(el) {
         let tag = el.closest('.tag');
+        let wrap = tag ? tag.closest('.tag-input-wrap') : null;
 
         // remove hidden input also
         if (tag.hiddenInput) {
@@ -2573,6 +2615,7 @@ textarea {
         }
 
         tag.remove();
+        syncTagsPlaceholder(wrap);
     }
 
     /* ─── Banner preview ─── */

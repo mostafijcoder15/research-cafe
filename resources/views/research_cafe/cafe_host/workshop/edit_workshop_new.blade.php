@@ -535,9 +535,14 @@ textarea {
 	min-width: 80px;
 	flex: 1;
 }
-.tag-input-wrap .tag-input::placeholder {
-	color: var(--text-placeholder);
-}
+    .tag-input-wrap .tag-input::placeholder {
+        color: var(--text-placeholder);
+    }
+    .tag-input-wrap:has(.tag) .tag-input::placeholder,
+    .tag-input-wrap.has-value .tag-input::placeholder {
+        color: transparent;
+        opacity: 0;
+    }
 
 /* ═══════════════════════════════════════
    SEARCH WRAP
@@ -1800,9 +1805,9 @@ textarea {
                                     @else
                                      ·
                                         @if($editEvent->host_status == 1 && $editEvent->action_type == 'pending')
-                                            <span class="gen-badge dark-blue">Pending</span>
+                                            <span class="gen-badge dark-blue">In Review</span>
                                         @elseif($editEvent->action_type == 'updated')
-                                            <span class="gen-badge orange">Updated</span>
+                                            <span class="gen-badge orange">In Review - Updated</span>
                                         @elseif($editEvent->action_type =='publish')
                                             <span class="gen-badge green">Published</span>
                                         @else
@@ -2120,12 +2125,22 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
-                                        <select class="form-control" name="audience_country">
-                                            <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
-                                            @foreach($countries as $country)
-                                                <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
-                                            @endforeach
-                                        </select>
+                                        @if($isPublished)
+                                            <input type="hidden" name="audience_country" value="{{ $editEvent->audience_country ?? 1000 }}">
+                                            <select class="form-control" disabled>
+                                                <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        @else
+                                            <select class="form-control" name="audience_country">
+                                                <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="row g-3">
@@ -2223,6 +2238,7 @@ textarea {
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
+                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select>
                                             <input type="hidden"
@@ -2233,6 +2249,7 @@ textarea {
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
+                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select>
                                         @endif
@@ -2907,6 +2924,27 @@ textarea {
 
     });
 
+    function syncTagsPlaceholder(wrap) {
+        if (!wrap) return;
+        let input = wrap.querySelector('.tag-input');
+        if (!input) return;
+
+        if (!input.dataset.placeholder) {
+            input.dataset.placeholder = input.getAttribute('placeholder') || 'e.g. AI, Leadership, Design…';
+        }
+
+        let hasTags = wrap.querySelectorAll('.tag').length > 0;
+        let hasValue = (input.value || '').trim().length > 0;
+
+        if (hasTags || hasValue) {
+            wrap.classList.add('has-value');
+            input.removeAttribute('placeholder');
+        } else {
+            wrap.classList.remove('has-value');
+            input.setAttribute('placeholder', input.dataset.placeholder);
+        }
+    }
+
     function addTags(e, wrapId) {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -2924,7 +2962,8 @@ textarea {
             tag.innerHTML = value +
                 ' <span class="tag-x" onclick="removeTags(this)">×</span>';
 
-            document.getElementById(wrapId).insertBefore(tag, input);
+            let wrap = document.getElementById(wrapId);
+            wrap.insertBefore(tag, input);
 
             // Hidden input
             let hidden = document.createElement('input');
@@ -2939,18 +2978,30 @@ textarea {
             document.getElementById('tags-hidden').appendChild(hidden);
 
             input.value = '';
+            syncTagsPlaceholder(wrap);
+        } else {
+            syncTagsPlaceholder(document.getElementById(wrapId));
         }
     }
 
     document.addEventListener("DOMContentLoaded", function () {
 
         let existingTags = `{{ $tags }}`; // "AI,Leadership,Design"
-
-        if (!existingTags) return;
-
         let wrap = document.getElementById('p1-tags');
+        let input = wrap ? wrap.querySelector('.tag-input') : null;
+
+        if (input) {
+            input.addEventListener('input', function () {
+                syncTagsPlaceholder(wrap);
+            });
+        }
+
+        if (!existingTags) {
+            syncTagsPlaceholder(wrap);
+            return;
+        }
+
         let hiddenWrap = document.getElementById('tags-hidden');
-        let input = wrap.querySelector('.tag-input');
 
         existingTags.split(',').forEach(tagValue => {
 
@@ -2976,10 +3027,12 @@ textarea {
             hiddenWrap.appendChild(hidden);
         });
 
+        syncTagsPlaceholder(wrap);
     });
 
     function removeTags(el) {
         let tag = el.closest('.tag');
+        let wrap = tag ? tag.closest('.tag-input-wrap') : null;
 
         // remove hidden input also
         if (tag.hiddenInput) {
@@ -2987,6 +3040,7 @@ textarea {
         }
 
         tag.remove();
+        syncTagsPlaceholder(wrap);
     }
 
     function addTagSkills(e, wrapId) {

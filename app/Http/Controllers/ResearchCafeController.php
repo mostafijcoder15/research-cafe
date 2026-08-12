@@ -1073,9 +1073,16 @@ class ResearchCafeController extends Controller
         }
 
         $hostUser = HostManagement::with('user')->where('user_id', $user->id)->first();
+
+        // Show Founding Consultant offer only while fewer than 50 hosts are approved.
+        // Once approved count reaches 50, hide this block for all users.
+        $approvedHostCount = HostManagement::where('status', 1)->count();
+        $isFoundingConsultant = $approvedHostCount < 50;
+
         $data = [
             'hostUser' => $hostUser,
             'member' => $user,
+            'isFoundingConsultant' => $isFoundingConsultant,
         ];
         return view('research_cafe.consultant_agreement', $data);
     }

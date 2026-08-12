@@ -285,16 +285,16 @@
                             $isCompletion = $editEvent->certificate_completion;
                             $isParticipation = $editEvent->certificate_participation;
                         @endphp
-                        @if(!empty($isCompletion))
+                        @if(!is_null($isCompletion))
                             <div class="col-md-3">
-                                <div class="review-meta-key">Cert. Completion</div>
-                                <span class="gen-badge green">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</span>
+                                <div class="review-meta-key">Certificate on Completion</div>
+                                <span class="gen-badge {{ $isCompletion == 1 ? 'green' : 'red' }}">{{ $isCompletion == 1 ? 'Yes' : 'No' }}</span>
                             </div>
                         @endif
-                        @if(!empty($isParticipation))
+                        @if(!is_null($isParticipation))
                             <div class="col-md-3">
-                                <div class="review-meta-key">Cert. Participation</div>
-                                <span class="gen-badge green">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
+                                <div class="review-meta-key">Certificate on Participation</div>
+                                <span class="gen-badge {{ $isParticipation == 1 ? 'green' : 'red' }}">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
                             </div>
                         @endif
                     </div>

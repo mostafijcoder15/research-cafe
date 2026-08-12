@@ -279,13 +279,13 @@
                             $isParticipation = $editCourse->certificate_participation;
                         @endphp
                         @if(!is_null($isCompletion))
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="review-meta-key">Certificate on Completion</div>
                                 <span class="gen-badge {{ $isCompletion == 1 ? 'green' : 'red' }}">{{ $isCompletion == 1 ? 'Yes' : 'No' }}</span>
                             </div>
                         @endif
                         @if(!is_null($isParticipation))
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="review-meta-key">Certificate on Participation</div>
                                 <span class="gen-badge {{ $isParticipation == 1 ? 'green' : 'red' }}">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
                             </div>

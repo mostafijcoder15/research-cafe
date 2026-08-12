@@ -170,6 +170,7 @@
                     <div class="hero-rule"></div>
                 </div>
             </div>
+            @if($isFoundingConsultant)
             <div class="col-md-12 mb-4">
                 <div class="rc-card offer-msg-box">
                     <div class="gen-badge">Founding Consultant offer</div>
@@ -178,6 +179,7 @@
                     <p class="mb-0">If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
                 </div>
             </div>
+            @endif
             <div class="col-md-12 mb-4">
                 <div class="rc-card">
                     <div class="card-header-rc mb-3">
