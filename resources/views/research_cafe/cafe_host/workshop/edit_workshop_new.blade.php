@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Workshop Edit @endpush
+@push('title') Edit New Workshop  @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
@@ -1767,7 +1767,7 @@ textarea {
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Main Dashboard</a></li>
                         <li class="breadcrumb-item"><a href="{{ url('/consultant-dashboard') }}">Consultant Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit Workshop</li>
                     </ul>
@@ -2120,22 +2120,12 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
-                                        @if($isPublished)
-                                            <input type="hidden" name="audience_country" value="{{ $editEvent->audience_country ?? 1000 }}">
-                                            <select class="form-control" disabled>
-                                                <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
-                                                @foreach($countries as $country)
-                                                    <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        @else
-                                            <select class="form-control" name="audience_country">
-                                                <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
-                                                @foreach($countries as $country)
-                                                    <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        @endif
+                                        <select class="form-control" name="audience_country">
+                                            <option value="1000" {{ (!isset($editEvent) || $editEvent->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}" {{ (isset($editEvent) && $editEvent->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="row g-3">
@@ -2153,7 +2143,8 @@ textarea {
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editEvent->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150" {{ $isPublished ? 'readonly' : '' }}/>
+                                        <input type="hidden" name="max_reservation" value="1"/>
+                                        <input type="number" value="1" class="form-control" placeholder="e.g. 150" disabled/>
                                         <div class="capacity-hint">Maximum registrations allowed</div>
                                     </div>
                                 </div>
@@ -2223,19 +2214,17 @@ textarea {
                                         <label class="form-label">Currency <span class="req">*</span></label>
                                         {{-- <select name="admission_currency" class="form-control">
                                             <option selected disabled>Select currency</option>
-                                            <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
-                                            <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                            <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
-                                            <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
+                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
+                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
+                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
                                         </select> --}}
                                         @if($isPublished)
                                             <select name="admission_currency" class="form-control" disabled>
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                             <input type="hidden"
                                                 name="admission_currency"
                                                 value="{{ $admissionCurrency }}">
@@ -2244,9 +2233,8 @@ textarea {
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                         @endif
                                     </div>
                                 </div>
@@ -2371,8 +2359,8 @@ textarea {
                                     </div> --}}
                                     <div class="form-group col-md-12">
                                         <label class="form-label"><span class="hint">Press Enter to add</span></label>
-                                        <div class="tag-input-wrap {{ $isPublished ? 'disabled-zone' : '' }}" id="p1-tags">
-                                            <input class="form-control tag-input" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')" {{ $isPublished ? 'readonly' : '' }}/>
+                                        <div class="tag-input-wrap" id="p1-tags">
+                                            <input class="form-control tag-input" placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')"/>
                                             <!-- Hidden container -->
                                             <div id="tags-hidden"></div>
                                         </div>
@@ -2701,7 +2689,10 @@ textarea {
 
     function constrainRegDeadline(el, startDate) {
         if (!el) return;
-        el.removeAttribute('min');
+        // Block dates before today; also keep max = day before start
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
         if (startDate) {
             const maxDate = new Date(startDate + 'T00:00:00');
             maxDate.setDate(maxDate.getDate() - 1);
@@ -2713,6 +2704,7 @@ textarea {
         } else {
             el.removeAttribute('max');
         }
+        if (el.value && el.value < today) el.value = '';
     }
     document.addEventListener('DOMContentLoaded', setMinEndDate);
 

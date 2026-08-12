@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Workshop Create @endpush
+@push('title') Create New Workshop  @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
@@ -1721,7 +1721,7 @@
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Main Dashboard</a></li>
                         <li class="breadcrumb-item"><a href="{{ url('/consultant-dashboard') }}">Consultant Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Create Workshop</li>
                     </ul>
@@ -2054,7 +2054,8 @@
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" class="form-control" placeholder="e.g. 150"/>
+                                        <input type="hidden" name="max_reservation" value="1"/>
+                                        <input type="number" value="1" class="form-control" placeholder="e.g. 150" disabled/>
                                         <div class="capacity-hint">Max registrations allowed per member</div>
                                     </div>
                                 </div>
@@ -2084,7 +2085,6 @@
                                             <option selected disabled>Select currency</option>
                                             <option value="$">$</option>
                                             <option value="£">£</option>
-                                            <option value="€">€</option>
                                             <option value="৳">৳</option>
                                         </select>
                                     </div>
@@ -2322,7 +2322,10 @@
 
     function constrainRegDeadline(el, startDate) {
         if (!el) return;
-        el.removeAttribute('min');
+        // Block dates before today; also keep max = day before start
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
         if (startDate) {
             const maxDate = new Date(startDate + 'T00:00:00');
             maxDate.setDate(maxDate.getDate() - 1);
@@ -2334,6 +2337,7 @@
         } else {
             el.removeAttribute('max');
         }
+        if (el.value && el.value < today) el.value = '';
     }
     document.addEventListener('DOMContentLoaded', setMinEndDate);
 

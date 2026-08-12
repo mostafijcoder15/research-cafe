@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Course Edit @endpush
+@push('title') Edit New Course  @endpush
 @push('css')
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
@@ -1766,7 +1766,7 @@
             <div class="col-md-12">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
-                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Main Dashboard</a></li>
                         <li class="breadcrumb-item"><a href="{{ url('/consultant-dashboard') }}">Consultant Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit Course</li>
                     </ul>
@@ -1785,8 +1785,10 @@
                             <div class="col-lg-8">
                                 <div class="sec-eyebrow">
                                     <span class="gen-badge course">Course</span>
+                                    @if(!empty($editCourse->generate_code))
                                      ·
                                     <span class="gen-bdg-bold">{{ $editCourse->generate_code }}</span>
+                                    @endif
                                     @php
                                         $tz = 'UTC';
                                         $now = \Carbon\Carbon::now($tz);
@@ -2120,22 +2122,12 @@
                                     </div>
                                     <div class="form-group col-md-4 mb-3">
                                         <label class="form-label">Audience Country</label>
-                                        @if($isPublished)
-                                            <input type="hidden" name="audience_country" value="{{ $editCourse->audience_country ?? 1000 }}">
-                                            <select class="form-control" disabled>
-                                                <option value="1000" {{ (!isset($editCourse) || $editCourse->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
-                                                @foreach($countries as $country)
-                                                    <option value="{{ $country->id }}" {{ (isset($editCourse) && $editCourse->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        @else
-                                            <select class="form-control" name="audience_country">
-                                                <option value="1000" {{ (!isset($editCourse) || $editCourse->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
-                                                @foreach($countries as $country)
-                                                    <option value="{{ $country->id }}" {{ (isset($editCourse) && $editCourse->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        @endif
+                                        <select class="form-control" name="audience_country">
+                                            <option value="1000" {{ (!isset($editCourse) || $editCourse->audience_country == 1000) ? 'selected' : '' }}>All Countries</option>
+                                            @foreach($countries as $country)
+                                                <option value="{{ $country->id }}" {{ (isset($editCourse) && $editCourse->audience_country == $country->id) ? 'selected' : ''}}>{{ $country->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="row g-3">
@@ -2153,7 +2145,8 @@
                                     </div>
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Registration Limit</label>
-                                        <input type="number" name="max_reservation" value="{{ old('max_reservation', $editCourse->max_reservation ?? '') }}" class="form-control" placeholder="e.g. 150" {{ $isPublished ? 'readonly' : '' }}/>
+                                        <input type="hidden" name="max_reservation" value="1"/>
+                                        <input type="number" value="1" class="form-control" placeholder="e.g. 150" disabled/>
                                         <div class="capacity-hint">Maximum registrations allowed</div>
                                     </div>
                                 </div>
@@ -2214,9 +2207,8 @@
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                             <input type="hidden"
                                                 name="admission_currency"
                                                 value="{{ $admissionCurrency }}">
@@ -2225,71 +2217,15 @@
                                                 <option selected disabled>Select currency</option>
                                                 <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
                                                 <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
                                                 <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
-                                            </select>
+                                        </select>
                                         @endif
                                     </div>
                                 </div>
                             </div>
                             <!-- Host & Certificates -->
                             <div class="rc-card pb mb-3" id="certificates-section">
-                                <div class="sec-label">Certificates</div>
-                                {{-- <div class="row g-3">
-                                    <div class="form-group col-md-6 mb-3">
-                                        <label class="form-label">Host Type <span class="req">*</span></label>
-                                        <div class="radio-group">
-                                            <label class="radio-card">
-                                                <input class="host_type_select" type="radio" name="host_type" value="member" {{ (old('host_type', $editCourse->host_type ?? 'member') == 'member') ? 'checked' : '' }}/>
-                                                <div class="radio-dot"></div>
-                                                Member
-                                            </label>
-                                            <label class="radio-card">
-                                                <input class="host_type_select" type="radio" name="host_type" value="company" {{ (old('host_type', $editCourse->host_type ?? '') == 'company') ? 'checked' : '' }}/>
-                                                <div class="radio-dot"></div>
-                                                Company
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-3">
-                                        <label class="form-label">Manage Host</label>
-                                        @php
-                                            $hostMemberId = old('host_member_id', $editCourse->host_member_id ?? '');
-                                            $hostCompanyId = old('host_company_id', $editCourse->host_company_id ?? '');
-                                            $hostName = '';
-
-                                            if ($hostMemberId && isset($editCourse->hostMember)) {
-
-                                                $firstName = $editCourse->hostMember->first_name ?? '';
-                                                $lastName  = $editCourse->hostMember->last_name ?? '';
-                                                $email     = $editCourse->hostMember->email ?? '';
-
-                                                $hostName = trim($firstName . ' ' . $lastName);
-
-                                                if (!empty($email)) {
-                                                    $hostName .= ' (' . $email . ')';
-                                                }
-
-                                            } elseif ($hostCompanyId && isset($editCourse->hostCompany)) {
-
-                                                $Name = $editCourse->hostCompany->name ?? '';
-                                                $email     = $editCourse->hostCompany->email ?? '';
-
-                                                $hostName = trim($Name);
-
-                                                if (!empty($email)) {
-                                                    $hostName .= ' (' . $email . ')';
-                                                }
-                                            }
-                                        @endphp
-                                        <div class="search-wrap">
-                                            <input type="text" value="{{ $hostName }}" id="typeahead" class="form-control" placeholder="Search host by name…" autocomplete="off"/>
-                                            <span class="search-icon"><i class="fi fi-rr-search d-flex"></i></span>
-                                            <input type="hidden" name="host_member_id" id="host_member_id" value="{{ $hostMemberId }}">
-                                            <input type="hidden" name="host_company_id" id="host_company_id" value="{{ $hostCompanyId }}">
-                                        </div>
-                                    </div>
-                                </div> --}}
+                                <div class="sec-label">Certificates</div> 
                                  <div class="row g-3">
                                     @php
                                         $certCompletion = old('certificate_completion', $editCourse->certificate_completion);
@@ -2332,28 +2268,11 @@
                                 <div class="sec-label">Search Keywords</div>
                                 <div class="row g-3">
                                     <input type="hidden"  name="event_category" value="Course"/>
-                                    {{-- <div class="form-group col-md-6">
-                                        <label class="form-label">Course Category</label>
-                                        <select class="form-control" name="event_category">
-                                            <option selected disabled>Select category</option>
-                                            <option value="Event" {{ $editCourse->event_category === 'Event' ? 'selected' : ''}}>Event</option>
-                                            <option value="Conference" {{ $editCourse->event_category === 'Conference' ? 'selected' : ''}}>Conference</option>
-                                            <option value="Workshop" {{ $editCourse->event_category === 'Workshop' ? 'selected' : ''}}>Workshop</option>
-                                            <option value="Course" {{ $editCourse->event_category === 'Course' ? 'selected' : ''}}>Course</option>
-                                            <option value="ResearchCon Student" {{ $editCourse->event_category === 'ResearchCon Student' ? 'selected' : ''}}>ResearchCon Student</option>
-                                            <option value="ResearchCon Academic" {{ $editCourse->event_category === 'ResearchCon Academic' ? 'selected' : ''}}>ResearchCon Academic</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label class="form-label">Featured Course</label>
-                                        <div class="check-group">
-                                            <label class="check-item"><input type="checkbox" name="featured_status" {{ old('featured_status', $editCourse->featured_status) === 1 ? 'checked' : '' }}/><span class="check-box"></span> Yes — promote on homepage</label>
-                                        </div>
-                                    </div> --}}
+                                   
                                     <div class="form-group col-md-12">
                                         <label class="form-label"><span class="hint">Press Enter to add</span></label>
-                                        <div class="tag-input-wrap {{ $isPublished ? 'disabled-zone' : '' }}" id="p1-tags">
-                                            <input class="form-control tag-input"  placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')" {{ $isPublished ? 'readonly' : '' }}/>
+                                        <div class="tag-input-wrap" id="p1-tags">
+                                            <input class="form-control tag-input"  placeholder="e.g. AI, Leadership, Design…" onkeydown="addTags(event,'p1-tags')"/>
                                                 <!-- Hidden container -->
                                             <div id="tags-hidden"></div>
                                         </div>
@@ -2650,7 +2569,10 @@
 
     function constrainRegDeadline(el, startDate) {
         if (!el) return;
-        el.removeAttribute('min');
+        // Block dates before today; also keep max = day before start
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
         if (startDate) {
             const maxDate = new Date(startDate + 'T00:00:00');
             maxDate.setDate(maxDate.getDate() - 1);
@@ -2662,6 +2584,7 @@
         } else {
             el.removeAttribute('max');
         }
+        if (el.value && el.value < today) el.value = '';
     }
     document.addEventListener('DOMContentLoaded', setMinEndDate); 
 

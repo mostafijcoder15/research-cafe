@@ -268,7 +268,11 @@
                                     $id = request()->route('id');
                                     $host_event = \App\Models\Event::find($id);
 
-                                    if ($host_event && $host_event->host_status == 1) {
+                                    if (
+                                        $host_event
+                                        && in_array($host_event->create_type, ['course', 'workshop'], true)
+                                        && (int) $host_event->host_member_id === (int) Auth::guard('researchcafe')->id()
+                                    ) {
                                         $hostDashboardActive = true;
                                     }
                                 }
@@ -964,17 +968,49 @@
                         @endphp --}}
                         @php
                             $navHostEvent = null;
-                            $isApprovedHostNav = Auth::guard('researchcafe')->check()
-                                && Auth::guard('researchcafe')->user()->host_dashboard_access == 2;
+                            $authCafeUser = Auth::guard('researchcafe')->user();
+                            $isApprovedHostNav = $authCafeUser && (int) $authCafeUser->host_dashboard_access === 2;
+                            $isCourseWorkshopDetailsPage = false;
                             if (Request::is('event/details/*')) {
                                 $navHostEvent = \App\Models\Event::find(request()->route('id'));
+                                $isCourseWorkshopDetailsPage = $navHostEvent
+                                    && in_array($navHostEvent->create_type, ['course', 'workshop'], true);
                             }
-                            $isHostCreatedEventDetails = $isApprovedHostNav
-                                && $navHostEvent
-                                && (int) $navHostEvent->host_status === 1;
+                            // Only on course/workshop details: creator vs general member
+                            $isHostCreatorOfDetails = $isCourseWorkshopDetailsPage
+                                && $isApprovedHostNav
+                                && (int) $navHostEvent->host_member_id === (int) optional($authCafeUser)->id;
+                            $isGeneralCourseWorkshopDetails = $isCourseWorkshopDetailsPage && !$isHostCreatorOfDetails;
                         @endphp
 
-                        @if (
+                        @if ($isHostCreatorOfDetails)
+                            <li>
+                                <a href="{{ url('/dashboard') }}" class="sub-menu-item">
+                                    Back to Main Dashboard
+                                </a>
+                            </li>
+                            <li class="active">
+                                <a href="{{ url('/consultant-dashboard') }}" class="sub-menu-item">
+                                    Consultant Dashboard
+                                </a>
+                            </li>
+                            <li class="{{ request()->is('consultant-agreement') ? 'active' : '' }}">
+                                <a href="{{ url('/consultant-agreement') }}" class="sub-menu-item">
+                                    Consultant Agreement
+                                </a>
+                            </li>
+                        @elseif ($isGeneralCourseWorkshopDetails)
+                            <li>
+                                <a href="{{ url('/dashboard') }}" class="sub-menu-item">
+                                    Back to Main Dashboard
+                                </a>
+                            </li>
+                            <li class="{{ request()->is('my-booking') ? 'active' : '' }}">
+                                <a href="{{ url('/my-booking') }}" class="sub-menu-item">
+                                    My Booking
+                                </a>
+                            </li>
+                        @elseif (
                             Request::is('consultant-dashboard') ||
                             Request::is('manage-session-details/*') ||
                             Request::is('host-earnings') ||
@@ -982,8 +1018,7 @@
                             Request::is('consultant/workshop/*') ||
                             Request::is('consultant/course/*') ||
                             Request::is('create-workshop-guide') ||
-                            Request::is('create-course-guide') ||
-                            $isHostCreatedEventDetails
+                            Request::is('create-course-guide')
                         )
                             <li>
                                 <a href="{{ url('/dashboard') }}" class="sub-menu-item">
@@ -998,7 +1033,7 @@
                                     'create-workshop-guide',
                                     'create-course-guide',
                                     'manage-session-details/*'
-                                ]) || $isHostCreatedEventDetails ? 'active' : '' }}">
+                                ]) ? 'active' : '' }}">
                                     <a href="{{ url('/consultant-dashboard') }}" class="sub-menu-item">
                                         Consultant Dashboard
                                     </a>
@@ -1016,7 +1051,7 @@
                                 </a>
                             </li> --}}
                         @else
-                            <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
+                            <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Main Dashboard</a></li>
                             {{-- <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}
                             <li><a href="{{ url('/my-booking') }}" class="sub-menu-item">My Booking</a></li>
                             {{-- <li class="has-submenu parent-menu-item">
@@ -1073,7 +1108,7 @@
                                 </ul>
                             </li> --}}
                             {{-- <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Café Community</a></li> --}}
-                            <li><a href="{{ url('my-community-new') }}" class="sub-menu-item">My Community</a></li>
+                            {{-- <li><a href="{{ url('my-community-new') }}" class="sub-menu-item">My Community</a></li> --}}
                             {{-- <li><a href="javascript:void()" class="sub-menu-item modal_view" data-link="{{ url('header-resource-modal') }}">Resource</a></li> --}}
                             {{-- @php
                                 $cafeUser = \Auth::guard('researchcafe')->user();

@@ -48,6 +48,10 @@
 	cursor: default;
     background: #e6f7f5;
     border: 1px solid rgba(13, 148, 136, 0.25);
+    opacity: 0.75;
+}
+#hostInterestGrid .rc-check-item.consultant input {
+    cursor: not-allowed;
 }
 #hostInterestGrid .rc-check-item .light-text {
 	font-weight: 400;
@@ -59,13 +63,20 @@
 }
 </style>
 @section('main')
+@php
+    $workshopSelected = (int) optional($hostUser)->like_to_host_workshop === 1;
+    $courseSelected = (int) optional($hostUser)->like_to_host_course === 1;
+@endphp
+<form class="preference_form" action="{{route('ajax-post', ['name'=>'host_pereference']) }}" method="POST" enctype="multipart/form-data">
+{{ csrf_field() }}
+<input type="hidden" name="id" value="{{ optional($hostUser)->id }}">
 <div class="body-inner">
     <div class="row">
         <div class="col-md-12">
             <div class="row" id="hostInterestGrid">
                 <div class="col-12 mb-3">
-                    <label class="rc-check-item w-100 workshop">
-                        <input type="checkbox" name="like_to_host_workshop" value="1" onchange="toggleCheckItem(this)">
+                    <label class="rc-check-item w-100 workshop {{ $workshopSelected ? 'checked' : '' }}">
+                        <input type="checkbox" name="like_to_host_workshop" value="1" {{ $workshopSelected ? 'checked' : '' }} onchange="toggleCheckItem(this)">
                         <div class="content">
                             <div>Workshop Facilitator</div>
                             <span class="light-text">Deliver online and/or in-person workshops for our members on relevant topics and professional skills.</span>
@@ -73,8 +84,8 @@
                     </label>
                 </div>
                 <div class="col-12 mb-3">
-                    <label class="rc-check-item w-100 course">
-                        <input type="checkbox" name="like_to_host_course" value="1" onchange="toggleCheckItem(this)">
+                    <label class="rc-check-item w-100 course {{ $courseSelected ? 'checked' : '' }}">
+                        <input type="checkbox" name="like_to_host_course" value="1" {{ $courseSelected ? 'checked' : '' }} onchange="toggleCheckItem(this)">
                         <div class="content">
                             <div>Course Instructor</div>
                             <span class="light-text">Design and deliver online and/or in-person courses to support our members' learning and professional development.</span>
@@ -83,7 +94,8 @@
                 </div>
                 <div class="col-12">
                     <label class="rc-check-item w-100 consultant">
-                        <input type="checkbox" name="like_to_host_course" value="" disabled> <div class="content">
+                        <input type="checkbox" name="like_to_host_consultation" value="1" disabled>
+                        <div class="content">
                             <div>Freelance Consultant</div>
                             <span class="light-text">Provide consultation services to members, support their research projects and offer guidance throughout their PhD journey.</span>
                         </div>
@@ -98,12 +110,33 @@
     <div class="modal-footer-actions">
         
     </div>
-    <button class="btn-modal-rc">Save</button>
+    <button type="submit" class="btn-modal-rc">Save</button>
 </div>
+</form>
 @endsection
 
 <script>
     function toggleCheckItem(input) {
         input.closest('.rc-check-item').classList.toggle('checked', input.checked);
     }
+
+    $(document).ready(function(){
+        $('.preference_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+            var workshopChecked = self.find('input[name="like_to_host_workshop"]').is(':checked');
+            var courseChecked = self.find('input[name="like_to_host_course"]').is(':checked');
+
+            if (!workshopChecked && !courseChecked) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg('Please select at least one service (Workshop or Course).', 'error');
+                }
+                return;
+            }
+
+            ajax_form(self, function(res){
+                window.location.reload();
+            });
+        });
+    });
 </script>

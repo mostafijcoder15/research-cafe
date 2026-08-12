@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Host Dashboard @endpush
+@push('title') Consultant Dashboard @endpush
 @push('css')
 <style>
     .hero {
@@ -746,12 +746,14 @@
                                     </div>
                                 </div>
                             </div>
-                            {{-- <div class="col-md-12">
-                                <div class="info-box">
-                                    <i class="fi fi-rr-camera"></i>
-                                    <div>Upload a profile photo so other members can recognize you. Click the camera icon to add a photo, then click it again to save your changes. You can update your photo anytime.</div>
+                            @if(!$hasPhoto)
+                                <div class="col-md-12">
+                                    <div class="info-box">
+                                        <i class="fi fi-rr-camera"></i>
+                                        <div>Upload a profile photo so other members can recognize you. Click the camera icon to add a photo, then click it again to save your changes. You can update your photo anytime.</div>
+                                    </div>
                                 </div>
-                            </div> --}}
+                            @endif
                         </div>
                     </div>
                     <div class="btns">

@@ -244,7 +244,7 @@
 
                     @if($editCourse->audienceCountry)
                         <div class="col-md-3">
-                            <div class="review-meta-key">Country</div>
+                            <div class="review-meta-key">Audience Country</div>
                             <div class="review-meta-val">
                                 {{ optional($editCourse->audienceCountry)->name ?? '' }}
                             </div>
@@ -265,7 +265,7 @@
                         <div class="card-icon">
                             <i class="fi fi-rr-user"></i>
                         </div>
-                        <span class="card-title-rc">Host &amp; Certificates</span>
+                        <span class="card-title-rc"> Certificates</span>
                         <div class="card-header-right">
                             <button type="button" class="btn-edit" onclick="goToPage(1, 'certificates-section')">
                                 <i class="fi fi-rr-pencil"></i> Edit
@@ -273,34 +273,21 @@
                         </div>
                     </div>
                     <div class="row g-3">
-                        <!-- <div class="col-md-3">
-                            <div class="review-meta-key">Host Type</div>
-                            <div class="review-meta-val">{{ $editCourse->host_type == 'member' ? 'Member' : 'Company' }}</div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="review-meta-key">Managed By</div>
-                            <div class="review-meta-val">
-                                 @if(!empty($editCourse->host_member_id))
-                                    {{ $editCourse->hostMember->first_name ?? '' }} {{ $editCourse->hostMember->last_name ?? '' }}
-                                @elseif(!empty($editCourse->host_company_id))
-                                    {{ $editCourse->hostCompany->name ?? '' }}
-                                @endif
-                            </div>
-                        </div> -->
+                         
                         @php
                             $isCompletion = $editCourse->certificate_completion;
                             $isParticipation = $editCourse->certificate_participation;
                         @endphp
-                        @if(!empty($isCompletion))
+                        @if(!is_null($isCompletion))
                             <div class="col-md-3">
-                                <div class="review-meta-key">Cert. Completion</div>
-                                <span class="gen-badge green">{{ $isCompletion == 1 ? 'Yes' : 'No'}}</span>
+                                <div class="review-meta-key">Certificate on Completion</div>
+                                <span class="gen-badge {{ $isCompletion == 1 ? 'green' : 'red' }}">{{ $isCompletion == 1 ? 'Yes' : 'No' }}</span>
                             </div>
                         @endif
-                        @if(!empty($isParticipation))
+                        @if(!is_null($isParticipation))
                             <div class="col-md-3">
-                                <div class="review-meta-key">Cert. Participation</div>
-                                <span class="gen-badge green">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
+                                <div class="review-meta-key">Certificate on Participation</div>
+                                <span class="gen-badge {{ $isParticipation == 1 ? 'green' : 'red' }}">{{ $isParticipation == 1 ? 'Yes' : 'No' }}</span>
                             </div>
                         @endif
                     </div>
