@@ -2236,10 +2236,11 @@ textarea {
                                         @if($isPublished)
                                             <select name="admission_currency" class="form-control" disabled>
                                                 <option selected disabled>Select currency</option>
-                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
-                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
-                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
+                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>GBP £</option>
+                                                <option value="C$" {{ $admissionCurrency == 'C$' ? 'selected' : '' }}>CAD $</option>
+                                                <option value="A$" {{ $admissionCurrency == 'A$' ? 'selected' : '' }}>AUS $</option>
+                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>US $</option>
+                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>BDT ৳</option>
                                         </select>
                                             <input type="hidden"
                                                 name="admission_currency"
@@ -2247,10 +2248,11 @@ textarea {
                                         @else
                                             <select name="admission_currency" class="form-control" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}">
                                                 <option selected disabled>Select currency</option>
-                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
-                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                                <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
-                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
+                                                <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>GBP £</option>
+                                                <option value="C$" {{ $admissionCurrency == 'C$' ? 'selected' : '' }}>CAD $</option>
+                                                <option value="A$" {{ $admissionCurrency == 'A$' ? 'selected' : '' }}>AUS $</option>
+                                                <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>US $</option>
+                                                <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>BDT ৳</option>
                                         </select>
                                         @endif
                                     </div>

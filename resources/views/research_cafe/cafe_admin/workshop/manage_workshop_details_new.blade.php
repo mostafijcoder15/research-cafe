@@ -1258,7 +1258,7 @@
                                     $registrationClosed = !empty($workshopDetails->registration_deadline)
                                         && now()->diffInDays(\Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC'), false) < 0;
 
-                                    $tz = 'UTC';
+                                    $tz = event_timezone($workshopDetails->time_zone);
                                     $now = \Carbon\Carbon::now($tz); 
 
                                     $startDateTime =  \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')
@@ -1365,7 +1365,7 @@
                                     </div>
                                     <div class="stat-item">
                                         @php
-                                            $tz = 'UTC';
+                                            $tz = event_timezone($workshopDetails->time_zone);
 
                                             $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz); 
 
@@ -1408,7 +1408,7 @@
                                     @endphp
                                     @if($isPaid && !empty($amount))
                                         <div class="stat-item">
-                                            <span class="stat-value">{{ $workshopDetails->admission_currency ?? ''}} {{ $formattedAmount}}</span>
+                                            <span class="stat-value">{{ getCurrencyLabel($workshopDetails->admission_currency ?? '') }} {{ $formattedAmount}}</span>
                                             <span class="stat-label">Fee</span>
                                         </div>
                                     @endif
@@ -1715,6 +1715,7 @@
                         <div class="rc-card pb mb-4">
                             <div class="sec-label sec-label--tight">Workshop Info</div>
                             <div class="info-list">
+                                @php $tz = event_timezone($workshopDetails->time_zone); @endphp
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
@@ -1728,6 +1729,11 @@
                                             -  
                                         {{  \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz)->format('g:i A')  }}
                                     </span>
+                                </div>
+                                <div class="info-row">
+                                    <i class="fi fi-rr-globe info-icon"></i>
+                                    <span class="info-key">Timezone</span>
+                                    <span class="info-val">{{ format_event_timezone_label($workshopDetails->time_zone) }}</span>
                                 </div>
                                 <div class="info-row">
                                     <i class="fi fi-rr-hourglass info-icon"></i>
@@ -1796,7 +1802,7 @@
                                         <i class="fi fi-rr-money-bill-wave info-icon"></i>
                                         <span class="info-key">Fee</span>
                                         <span class="info-val info-val--accent">
-                                            {{ $workshopDetails->admission_currency ?? ''}} 
+                                            {{ getCurrencyLabel($workshopDetails->admission_currency ?? '') }} 
                                             {{ $formattedAmount }}
                                          </span>
                                     </div>
@@ -1959,7 +1965,7 @@
                     <div class="row">
                         <div class="col-6 col-lg-3">
                             <div class="stat-card">
-                                <div class="stat-num">{{ $workshopDetails->event_reg_members()->count()  }}</div>
+                                <div class="stat-num">{{ $workshopDetails->event_reg_members_count ?? 0 }}</div>
                                 <div class="stat-lbl">Registered Members</div>
                                 <div class="stat-sub">of {{ $workshopDetails->capacity  }} capacity</div>
                             </div>
@@ -2000,7 +2006,7 @@
                                 <div class="tbl-title">
                                     <i class="fi fi-rr-users"></i>
                                     Registered Members List
-                                   @if($workshopDetails->event_reg_members()->count() > 0) <span class="cnt-badge"> ({{ $workshopDetails->event_reg_members()->count() }})</span> @endif
+                                   @if(($workshopDetails->event_reg_members_count ?? 0) > 0) <span class="cnt-badge"> ({{ $workshopDetails->event_reg_members_count }})</span> @endif
                                 </div>
                             </div>
                             <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">

@@ -501,7 +501,7 @@ font-size: .9rem;
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
-                                                        {{ $event->admission_currency }}
+                                                        {{ getCurrencyLabel($event->admission_currency) }}
                                                         {{ $formattedAmount }}
                                                     </span>
                                                 @else

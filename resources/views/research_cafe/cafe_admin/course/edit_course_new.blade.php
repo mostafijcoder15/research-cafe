@@ -2226,10 +2226,11 @@ textarea {
                                         <label class="form-label">Currency <span class="req">*</span></label>
                                         <select name="admission_currency" class="form-control">
                                             <option selected disabled>Select currency</option>
-                                            <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>$</option>
-                                            <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>£</option>
-                                            <option value="€" {{ $admissionCurrency == '€' ? 'selected' : '' }}>€</option>
-                                            <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>৳</option>
+                                            <option value="£" {{ $admissionCurrency == '£' ? 'selected' : '' }}>GBP £</option>
+                                            <option value="C$" {{ $admissionCurrency == 'C$' ? 'selected' : '' }}>CAD $</option>
+                                            <option value="A$" {{ $admissionCurrency == 'A$' ? 'selected' : '' }}>AUS $</option>
+                                            <option value="$" {{ $admissionCurrency == '$' ? 'selected' : '' }}>US $</option>
+                                            <option value="৳" {{ $admissionCurrency == '৳' ? 'selected' : '' }}>BDT ৳</option>
                                         </select>
                                     </div>
                                 </div>

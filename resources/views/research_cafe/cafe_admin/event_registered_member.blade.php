@@ -373,7 +373,7 @@
                                         <i class="fi fi-rr-pound"></i>
                                         Fee : 
                                         <span class="bold">
-                                            {{ $eventDetails->admission_currency ?? ''}} {{ $formattedAmount}}
+                                            {{ getCurrencyLabel($eventDetails->admission_currency ?? '') }} {{ $formattedAmount}}
                                         </span>
                                     </span>
                                     @endif

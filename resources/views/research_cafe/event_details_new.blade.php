@@ -1155,7 +1155,7 @@ course-page
                                 <!-- <div class="hero-stat">
                                     @if(!$isFree && !empty($amount))
                                         <div class="hero-stat-icon fee text-danger">
-                                            {{ $eventDetails->admission_currency}}
+                                            {{ getCurrencyLabel($eventDetails->admission_currency) }}
                                         </div>
                                     @endif
                                     <div>
@@ -1537,7 +1537,7 @@ course-page
                                         <div class="reg-fee-pill">
                                             Admission Fee:
                                             @if(!$isFree && !empty($amount))
-                                                {{ $eventDetails->admission_currency}}
+                                                {{ getCurrencyLabel($eventDetails->admission_currency) }}
                                                 {{ $formattedAmount }}
                                             @else
                                                 Free
@@ -1588,7 +1588,7 @@ course-page
                                     {{-- <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
                                         <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
                                             <i class="fi fi-rr-check-circle"></i>
-                                            Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}}
+                                            Reserve a Seat—  @if(!$isFree && !empty($amount)){{ getCurrencyLabel($eventDetails->admission_currency) }}
                                             {{ $formattedAmount }} @else Free @endif
                                         </button>
                                     </a> --}}
@@ -1607,7 +1607,7 @@ course-page
                                             <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
                                                 <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
                                                     <i class="fi fi-rr-check-circle"></i>
-                                                    Reserve a Seat—  @if(!$isFree && !empty($amount)){{ $eventDetails->admission_currency}}
+                                                    Reserve a Seat—  @if(!$isFree && !empty($amount)){{ getCurrencyLabel($eventDetails->admission_currency) }}
                                                     {{ $formattedAmount }} @else Free @endif
                                                 </button>
                                             </a>

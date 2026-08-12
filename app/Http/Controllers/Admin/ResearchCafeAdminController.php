@@ -426,7 +426,7 @@ class ResearchCafeAdminController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id);
+        ])->withCount('event_reg_members')->findOrFail($id);
 
         $data =[
             'adminUser'=> $adminUser,
@@ -981,7 +981,7 @@ class ResearchCafeAdminController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id);
+        ])->withCount('event_reg_members')->findOrFail($id);
 
         $data =[
             'adminUser'=> $adminUser,
@@ -1176,7 +1176,7 @@ class ResearchCafeAdminController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id);
+        ])->withCount('event_reg_members')->findOrFail($id);
 
         $data =[
             'adminUser'=> $adminUser,

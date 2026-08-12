@@ -315,7 +315,7 @@
                                         <i class="fi fi-rr-fee-receipt"></i>
                                         Admission Fees:
                                         <span class="bold">
-                                            {{ $workshopDetails->admission_currency ?? ''}} {{ number_format($workshopDetails->admission_amount ?? 0) }}
+                                            {{ getCurrencyLabel($workshopDetails->admission_currency ?? '') }} {{ number_format($workshopDetails->admission_amount ?? 0) }}
 
                                         </span>
                                     </div>

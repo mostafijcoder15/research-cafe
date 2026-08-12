@@ -159,7 +159,7 @@
                                 @if(!$isFree && !empty($amount))
                                     <br>
                                     <span class="admission-price">
-                                        {{ $event->admission_currency }} {{ $formattedAmount }}
+                                        {{ getCurrencyLabel($event->admission_currency) }} {{ $formattedAmount }}
                                     </span>
                                 @endif
                             </td>
@@ -217,9 +217,9 @@
                                 @endif
                                 @if(!$isEnded)
                                     @if($event->host_status == 1 && $event->action_type == 'pending')
-                                        <span class="gen-badge dark-blue">Pending</span>
+                                        <span class="gen-badge dark-blue">In Review</span>
                                     @elseif($event->action_type == 'updated')
-                                        <span class="gen-badge orange">Updated</span>
+                                        <span class="gen-badge orange">In Review - Updated</span>
                                     @elseif($event->action_type =='publish')
                                         <span class="gen-badge green">Published</span>
                                     @else

@@ -625,7 +625,7 @@
                                                                     <span class="item">
                                                                         @if(!$isFree && !empty($amount))
                                                                           <span class="admission-price">
-                                                                            {{ $upcomingSession->admission_currency }}
+                                                                            {{ getCurrencyLabel($upcomingSession->admission_currency) }}
                                                                             {{ $formattedAmount }}
                                                                           </span>
                                                                         @else

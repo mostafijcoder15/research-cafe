@@ -1045,6 +1045,7 @@ course-page
 
                                         $amount = $featuredEvent->admission_amount ?? 0;
                                         $currency = $featuredEvent->admission_currency ?? '£';
+                                        $currencyLabel = getCurrencyLabel($currency);
                                         $max_reservation = (int) ($featuredEvent->max_reservation ?? 0);
 
                                         $remaining = max($maxCapacity - $totalReg, 0);
@@ -1081,7 +1082,7 @@ course-page
                                             <div class="col-md-6 form-group mb-3 text-end">
                                                 <label class="form-label mb-0">Price per seat</label>
                                                 @if($featuredEvent->admission_type === 'paid')
-                                                    <span class="per_seat">{{ $currency }} {{ number_format($amount) }}</span>
+                                                    <span class="per_seat">{{ $currencyLabel }} {{ number_format($amount) }}</span>
                                                     <input type='hidden' class="payment_amount" name='payment_amount' value="{{ $amount}}">
                                                     <input type='hidden' class="payment_currency" name='currency' value="{{ $currency}}">
                                                 @else
@@ -1242,7 +1243,7 @@ course-page
                                     </div>
                                     <div class="col-md-10">
                                         @if($featuredEvent->admission_type === 'paid')
-                                            <button id='pay-btn' type="button" onclick="createToken()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currency}} {{ $amount}} </span></button>
+                                            <button id='pay-btn' type="button" onclick="createToken()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currencyLabel}} {{ $amount}} </span></button>
                                         @else
                                             <button id="fee_booking_btn" type="button" onclick="createFreeBooking()" class="btn gen_btn confirm_btn mt-4">Confirm</button>
                                         @endif
@@ -1342,7 +1343,7 @@ course-page
                                         <div class="item">
                                             <div class="left">Seat x <span class="seat_no">1</span></div>
                                             @if($featuredEvent->admission_type === 'paid')
-                                                <div class="right total_order_seat">{{$currency}} {{ number_format($amount)}}</div>
+                                                <div class="right total_order_seat">{{$currencyLabel}} {{ number_format($amount)}}</div>
                                             @else
                                                 <div class="right">Free</div>
                                             @endif
@@ -1351,7 +1352,7 @@ course-page
                                         @if($featuredEvent->admission_type === 'paid')
                                             <div class="item">
                                                 <div class="left">Total Due</div>
-                                                <div class="right total_due">{{$currency}} {{ number_format($amount)}}</div>
+                                                <div class="right total_due">{{$currencyLabel}} {{ number_format($amount)}}</div>
                                             </div>
                                         @endif
                                     </div>
@@ -1397,6 +1398,7 @@ course-page
     const PRICE_PER_SEAT = {{ (float) ($amount ?? 0) }};
 
     const CURRENCY = @json($currency ?? '');
+    const CURRENCY_LABEL = @json($currencyLabel ?? '');
 
     let qtyInput = document.getElementById("qty");
 
@@ -1435,6 +1437,7 @@ course-page
         let qty = parseInt(qtyInput.value) || 1;
         let total = qty * PRICE_PER_SEAT;
         let currency = CURRENCY;
+        let currencyLabel = CURRENCY_LABEL || currency;
 
         const setText = (selector, value) => {
             const el = document.querySelector(selector);
@@ -1445,12 +1448,12 @@ course-page
             if (el) el.value = value;
         };
 
-        setText('.per_seat', `${currency}${total}`);
+        setText('.per_seat', `${currencyLabel} ${total}`);
         setValue('.payment_amount', `${total}`);
         setValue('.payment_currency', `${currency}`);
-        setText('.total_order_seat', `${currency}${total}`);
-        setText('.total_due', `${currency}${total}`);
-        setText('.confirm_pay', `${currency}${total}`);
+        setText('.total_order_seat', `${currencyLabel} ${total}`);
+        setText('.total_due', `${currencyLabel} ${total}`);
+        setText('.confirm_pay', `${currencyLabel} ${total}`);
         setText('.seat_no', `${qty}`);
     }
 

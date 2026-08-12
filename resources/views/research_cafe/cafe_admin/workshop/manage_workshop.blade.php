@@ -127,7 +127,7 @@
                                             <td>
                                                 <span class="simpl_bdg green_bdg">{{ $workshop->admission_type == "free" ? "Free" : "Paid"}}</span> 
                                                 <br>
-                                                 {{ $workshop->admission_currency ?? ''}} {{ $workshop->admission_amount ?? ''}}
+                                                 {{ getCurrencyLabel($workshop->admission_currency ?? '') }} {{ $workshop->admission_amount ?? ''}}
                                             </td>
                                             <td>
                                                 {{ $workshop->registration_deadline 

@@ -633,7 +633,7 @@ font-size: .9rem;
 
                                         @if(!$isFree && !empty($amount))
                                             <span>
-                                                {{ $latestEvent->admission_currency }}
+                                                {{ getCurrencyLabel($latestEvent->admission_currency) }}
                                                 {{ $formattedAmount }}
                                             </span>
                                         @else
@@ -885,7 +885,7 @@ font-size: .9rem;
                                                 </div>
                                                 <div class="flex-info">
                                                     <div class="flex-label">Admission Fees </div>
-                                                    <div class="bold-line-sm">{{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}</div>
+                                                    <div class="bold-line-sm">{{ getCurrencyLabel($latestEvent->admission_currency ?? '') }} {{ number_format($latestEvent->admission_amount ?? 0) }}</div>
                                                 </div>
                                             </div>
                                         @endif --}}
@@ -1010,7 +1010,7 @@ font-size: .9rem;
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
-                                                        {{ $event->admission_currency }}
+                                                        {{ getCurrencyLabel($event->admission_currency) }}
                                                         {{ $formattedAmount }}
                                                     </span>
                                                 @else

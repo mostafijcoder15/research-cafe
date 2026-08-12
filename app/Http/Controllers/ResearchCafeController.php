@@ -111,6 +111,7 @@ class ResearchCafeController extends Controller
             'hostCompany',
             'speakers',
         ])
+        ->withCount('event_reg_members')
         ->whereIn('action_type', \App\Models\Event::liveActionTypes())
         ->where('status', 1);
 
@@ -363,7 +364,7 @@ class ResearchCafeController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->findOrFail($id);
+        ])->withCount('event_reg_members')->findOrFail($id);
 
         $isCreator = $cafeUser
             && !empty($eventDetails->host_member_id)
@@ -498,6 +499,7 @@ class ResearchCafeController extends Controller
             'hostCompany',
             'speakers',
         ])
+        ->withCount('event_reg_members')
         ->whereIn('action_type', \App\Models\Event::liveActionTypes())
         ->where('status', 1);
 
@@ -525,6 +527,7 @@ class ResearchCafeController extends Controller
                 'hostCompany',
                 'speakers',
             ])
+            ->withCount('event_reg_members')
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
@@ -573,6 +576,7 @@ class ResearchCafeController extends Controller
             'hostCompany',
             'speakers',
         ])
+        ->withCount('event_reg_members')
         ->whereIn('action_type', \App\Models\Event::liveActionTypes())
         ->where('status', 1);
 
@@ -594,6 +598,7 @@ class ResearchCafeController extends Controller
                 'hostCompany',
                 'speakers',
             ])
+            ->withCount('event_reg_members')
             ->where('create_type', Event::TYPE_COURSE)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
@@ -658,7 +663,7 @@ class ResearchCafeController extends Controller
         $featuredEvent = Event::with([
             'hostMember',
             'hostCompany',
-        ])->findOrFail($id);
+        ])->withCount('event_reg_members')->findOrFail($id);
 
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();

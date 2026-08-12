@@ -116,7 +116,7 @@
                                             <td>
                                                 <span class="simpl_bdg green_bdg">{{ $event->admission_type == "free" ? "Free" : "Paid"}}</span> 
                                                 <br>
-                                                 {{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}
+                                                 {{ getCurrencyLabel($event->admission_currency ?? '') }} {{ $event->admission_amount ?? ''}}
                                             </td>
                                             <td>
                                                 {{ date('d-m', strtotime($event->registration_deadline)) }}

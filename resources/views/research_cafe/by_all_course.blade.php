@@ -599,7 +599,7 @@ font-size: .9rem;
                                 <div class="col-auto">
                                     {{-- <span class="gen-badge feat-badge">Featured Course</span> --}}
                                     <span class="gen-badge price-badge ms-2">
-                                        <span>@if(!$isFree && !empty($amount)) {{ $latestCourse->admission_currency }} {{ $formattedAmount }} @else Free @endif</span>
+                                        <span>@if(!$isFree && !empty($amount)) {{ getCurrencyLabel($latestCourse->admission_currency) }} {{ $formattedAmount }} @else Free @endif</span>
                                         <span>Course</span>
                                     </span>
                                 </div>
@@ -797,7 +797,7 @@ font-size: .9rem;
                                                 {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
                                             </button>
                                         </a>
-                                            {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ $latestCourse->admission_currency }} {{ $formattedAmount }}</button> --}}
+                                            {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ getCurrencyLabel($latestCourse->admission_currency) }} {{ $formattedAmount }}</button> --}}
                                         {{-- @endif --}}
                                     </div>
                                 </div>
@@ -890,7 +890,7 @@ font-size: .9rem;
 
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
-                                                        {{ $event->admission_currency }}
+                                                        {{ getCurrencyLabel($event->admission_currency) }}
                                                         {{ $formattedAmount }}
                                                     </span>
                                                 @else

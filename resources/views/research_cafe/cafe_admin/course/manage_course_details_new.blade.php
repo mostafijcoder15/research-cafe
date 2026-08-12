@@ -1346,7 +1346,7 @@
                                     </div>
                                     <div class="stat-item">
                                         @php
-                                            $tz = 'UTC';
+                                            $tz = event_timezone($courseDetails->time_zone);
 
                                             $start = $courseDetails->start_date 
                                                 ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')->setTimezone($tz) 
@@ -1392,7 +1392,7 @@
                                     @endphp
                                     @if($isPaid && !empty($amount))
                                         <div class="stat-item">
-                                            <span class="stat-value">{{ $courseDetails->admission_currency }} {{ $formattedAmount}}</span>
+                                            <span class="stat-value">{{ getCurrencyLabel($courseDetails->admission_currency) }} {{ $formattedAmount}}</span>
                                             <span class="stat-label">Fee</span>
                                         </div>
                                     @endif
@@ -1417,7 +1417,7 @@
                                         <div class="cd-label"> <span id="event_duration_time">Course Starts In </span></div>
                                     </div>
                                     @php
-                                        $tz = 'UTC'; 
+                                        $tz = event_timezone($courseDetails->time_zone);
                                         $startDateTime = $courseDetails->start_date
                                             ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')
                                                 ->setTimezone($tz)
@@ -1715,6 +1715,7 @@
                         <div class="rc-card pb mb-4">
                             <div class="sec-label sec-label--tight">Course Info</div>
                             <div class="info-list">
+                                @php $tz = event_timezone($courseDetails->time_zone); @endphp
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
@@ -1734,9 +1735,13 @@
                                                 : null }}
                                     </span>
                                 </div>
+                                <div class="info-row">
+                                    <i class="fi fi-rr-globe info-icon"></i>
+                                    <span class="info-key">Timezone</span>
+                                    <span class="info-val">{{ format_event_timezone_label($courseDetails->time_zone) }}</span>
+                                </div>
 
                                 @php
-                                    $tz = 'UTC';
                                     $startDateTime = \Carbon\Carbon::parse($courseDetails->start_date, $tz);
                                     $endDateTime = \Carbon\Carbon::parse($courseDetails->end_date, $tz);
                                     // Full start→end difference (not DateInterval h/i, which ignores days)
@@ -1804,7 +1809,7 @@
                                         <i class="fi fi-rr-money-bill-wave info-icon"></i>
                                         <span class="info-key">Fee</span>
                                         <span class="info-val info-val--accent">
-                                            {{ $courseDetails->admission_currency ?? ''}} 
+                                            {{ getCurrencyLabel($courseDetails->admission_currency ?? '') }} 
                                             {{ $formattedAmount }}
                                          </span>
                                     </div>
@@ -2011,7 +2016,7 @@
                     <div class="row">
                         <div class="col-6 col-lg-3">
                             <div class="stat-card">
-                                <div class="stat-num">{{ $courseDetails->event_reg_members()->count()  }}</div>
+                                <div class="stat-num">{{ $courseDetails->event_reg_members_count ?? 0 }}</div>
                                 <div class="stat-lbl">Registered Members</div>
                                 <div class="stat-sub">of {{ $courseDetails->capacity  }} capacity</div>
                             </div>
@@ -2054,7 +2059,7 @@
                                 <div class="tbl-title">
                                     <i class="fi fi-rr-users"></i>
                                     Registered Members List
-                                   @if($courseDetails->event_reg_members()->count() > 0) <span class="cnt-badge"> ({{ $courseDetails->event_reg_members()->count() }})</span> @endif
+                                   @if(($courseDetails->event_reg_members_count ?? 0) > 0) <span class="cnt-badge"> ({{ $courseDetails->event_reg_members_count }})</span> @endif
                                 </div>
                             </div>
                             <div class="col d-flex justify-content-end align-items-center gap-2 flex-wrap">

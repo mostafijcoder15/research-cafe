@@ -140,7 +140,7 @@
                                                 <td>
                                                     <span class="simpl_bdg green_bdg">{{ $event->admission_type == "free" ? "Free" : "Paid"}}</span>
                                                     <br>
-                                                    {{ $event->admission_currency ?? ''}} {{ $event->admission_amount ?? ''}}
+                                                    {{ getCurrencyLabel($event->admission_currency ?? '') }} {{ $event->admission_amount ?? ''}}
                                                 </td>
                                                 <td>
                                                     {{ $event->registration_deadline
@@ -296,7 +296,7 @@
                                             <td>
                                                 <span class="simpl_bdg green_bdg">{{ $workshop->admission_type == "free" ? "Free" : "Paid"}}</span>
                                                 <br>
-                                                 {{ $workshop->admission_currency ?? ''}} {{ $workshop->admission_amount ?? ''}}
+                                                 {{ getCurrencyLabel($workshop->admission_currency ?? '') }} {{ $workshop->admission_amount ?? ''}}
                                             </td>
                                             <td>
                                                 {{ $workshop->registration_deadline
@@ -452,7 +452,7 @@
                                             <td>
                                                 <span class="simpl_bdg green_bdg">{{ $course->admission_type == "free" ? "Free" : "Paid"}}</span>
                                                 <br>
-                                                 {{ $course->admission_currency ?? ''}} {{ $course->admission_amount ?? ''}}
+                                                 {{ getCurrencyLabel($course->admission_currency ?? '') }} {{ $course->admission_amount ?? ''}}
                                             </td>
                                             <td>
                                                 {{ $course->registration_deadline

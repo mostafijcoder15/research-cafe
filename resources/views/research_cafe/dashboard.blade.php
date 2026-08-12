@@ -1636,7 +1636,7 @@
                                                     <div class="right">
                                                         <div class="light_text light_title">Admission Fees</div>
                                                         <div class="bold_text">
-                                                            {{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}
+                                                            {{ getCurrencyLabel($latestEvent->admission_currency ?? '') }} {{ number_format($latestEvent->admission_amount ?? 0) }}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1866,7 +1866,7 @@
                                                     <img src="{{ asset('web/images/test.jpg') }}" class="img-fluid" alt="">
                                                     @if($event->admission_currency && $event->admission_amount)
                                                         <span class="simpl_bdg fees_bdg">
-                                                            {{ $event->admission_currency }}
+                                                            {{ getCurrencyLabel($event->admission_currency) }}
                                                             {{ number_format($event->admission_amount) }} 
                                                         </span> 
                                                     @else
@@ -1998,7 +1998,7 @@
                                             <div class="img_box mb-3">
                                                 <span class="simpl_bdg fees_bdg">
                                                     @if($course->admission_currency && $course->admission_amount)
-                                                        {{ $course->admission_currency }} 
+                                                        {{ getCurrencyLabel($course->admission_currency) }} 
                                                         {{ number_format($course->admission_amount) }} 
                                                     @else
                                                         Free
@@ -2171,7 +2171,7 @@
                                             <div class="img_box mb-3">
                                                 <span class="simpl_bdg fees_bdg">
                                                     @if($workshop->admission_currency && $workshop->admission_amount)
-                                                        {{ $workshop->admission_currency }} 
+                                                        {{ getCurrencyLabel($workshop->admission_currency) }} 
                                                         {{ number_format($workshop->admission_amount) }}
                                                     @else
                                                         Free

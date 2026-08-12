@@ -1709,7 +1709,7 @@
 
                                         @if(!$isFree && !empty($amount))
                                             <span>
-                                                {{ $latestEvent->admission_currency }}
+                                                {{ getCurrencyLabel($latestEvent->admission_currency) }}
                                                 {{ $formattedAmount }}
                                             </span>
                                         @else
@@ -1961,7 +1961,7 @@
                                                 </div>
                                                 <div class="flex-info">
                                                     <div class="flex-label">Admission Fees </div>
-                                                    <div class="bold-line-sm">{{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}</div>
+                                                    <div class="bold-line-sm">{{ getCurrencyLabel($latestEvent->admission_currency ?? '') }} {{ number_format($latestEvent->admission_amount ?? 0) }}</div>
                                                 </div>
                                             </div>
                                         @endif --}}
@@ -2150,7 +2150,7 @@
                                             </div>
                                             @if(!$isFree && !empty($amount))
                                                 <span class="gen-badge price">
-                                                    {{ $event->admission_currency }}
+                                                    {{ getCurrencyLabel($event->admission_currency) }}
                                                     {{ $formattedAmount }}
                                                 </span>
                                             @else
@@ -2404,7 +2404,7 @@
                                     <div class="col-auto">
                                         {{-- <span class="gen-badge feat-badge">Featured Workshop</span> --}}
                                         <span class="gen-badge price-badge ms-2">
-                                            <span>@if(!$isFree && !empty($amount)) {{ $latestWorkshop->admission_currency }} {{ $formattedAmount  }}@else Free @endif</span>
+                                            <span>@if(!$isFree && !empty($amount)) {{ getCurrencyLabel($latestWorkshop->admission_currency) }} {{ $formattedAmount  }}@else Free @endif</span>
                                             <span>Workshop</span>
                                         </span>
                                     </div>
@@ -2603,7 +2603,7 @@
                                                 <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
                                                     @if(!$isFree && !empty($amount))
                                                         —
-                                                        {{ $latestWorkshop->admission_currency }}
+                                                        {{ getCurrencyLabel($latestWorkshop->admission_currency) }}
                                                         {{ $formattedAmount }}
                                                     @endif
                                                 </button>
@@ -2675,7 +2675,7 @@
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
-                                                        {{ $workshop->admission_currency }} {{ $formattedAmount }}
+                                                        {{ getCurrencyLabel($workshop->admission_currency) }} {{ $formattedAmount }}
                                                     </span>
                                                 @else
                                                     <span class="gen-badge price">Free</span>
@@ -2928,7 +2928,7 @@
                                     <div class="col-auto">
                                         {{-- <span class="gen-badge feat-badge">Featured Course</span> --}}
                                         <span class="gen-badge price-badge ms-2">
-                                            <span>@if(!$isFree && !empty($amount)) {{ $latestCourse->admission_currency }} {{ $formattedAmount }} @else Free @endif</span>
+                                            <span>@if(!$isFree && !empty($amount)) {{ getCurrencyLabel($latestCourse->admission_currency) }} {{ $formattedAmount }} @else Free @endif</span>
                                             <span>Course</span>
                                         </span>
                                     </div>
@@ -3126,7 +3126,7 @@
                                                     {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
                                                 </button>
                                             </a>
-                                                {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ $latestCourse->admission_currency }} {{ $formattedAmount }}</button> --}}
+                                                {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ getCurrencyLabel($latestCourse->admission_currency) }} {{ $formattedAmount }}</button> --}}
                                             {{-- @endif --}}
                                         </div>
                                     </div>
@@ -3204,7 +3204,7 @@
 
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
-                                                        {{ $course->admission_currency }} {{ $formattedAmount }}
+                                                        {{ getCurrencyLabel($course->admission_currency) }} {{ $formattedAmount }}
                                                     </span>
                                                 @else
                                                     <span class="gen-badge price">Free</span>

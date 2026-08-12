@@ -598,7 +598,7 @@ font-size: .9rem;
                                 <div class="col-auto">
                                     {{-- <span class="gen-badge feat-badge">Featured Workshop</span> --}}
                                     <span class="gen-badge price-badge ms-2">
-                                        <span>@if(!$isFree && !empty($amount)) {{ $latestWorkshop->admission_currency }} {{ $formattedAmount  }}@else Free @endif</span>
+                                        <span>@if(!$isFree && !empty($amount)) {{ getCurrencyLabel($latestWorkshop->admission_currency) }} {{ $formattedAmount  }}@else Free @endif</span>
                                         <span>Workshop</span>
                                     </span>
                                 </div>
@@ -782,7 +782,7 @@ font-size: .9rem;
                                             <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
                                                 @if(!$isFree && !empty($amount))
                                                     —
-                                                    {{ $latestWorkshop->admission_currency }}
+                                                    {{ getCurrencyLabel($latestWorkshop->admission_currency) }}
                                                     {{ $formattedAmount }}
                                                 @endif
                                             </button>
@@ -880,7 +880,7 @@ font-size: .9rem;
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
-                                                        {{ $event->admission_currency }}
+                                                        {{ getCurrencyLabel($event->admission_currency) }}
                                                         {{ $formattedAmount }}
                                                     </span>
                                                 @else

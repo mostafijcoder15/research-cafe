@@ -275,7 +275,7 @@
                                             <div class="col-md-3">
                                                 <span class="text-muted">Admission Fees - </span>
                                                 @if($event->admission_currency && $event->admission_amount)
-                                                    {{ $event->admission_currency }} {{ $event->admission_amount }}
+                                                    {{ getCurrencyLabel($event->admission_currency) }} {{ $event->admission_amount }}
                                                 @else
                                                     Free
                                                 @endif

@@ -282,7 +282,7 @@
                                     <i class="fi fi-rr-fee-receipt"></i>
                                     Admission Fees: 
                                     <span class="bold">
-                                        {{ $eventDetails->admission_currency ?? ''}} {{ number_format($eventDetails->admission_amount ?? 0) }}
+                                        {{ getCurrencyLabel($eventDetails->admission_currency ?? '') }} {{ number_format($eventDetails->admission_amount ?? 0) }}
 
                                     </span>
                                 </div>

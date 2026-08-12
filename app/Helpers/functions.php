@@ -114,6 +114,34 @@ function lt_to_utc($time_str, $tz='Asia/Dhaka'){
 
 }
 
+if (!function_exists('event_timezone')) {
+    function event_timezone(?string $timeZone = null): string
+    {
+        $tz = trim((string) $timeZone);
+
+        if ($tz === '') {
+            return 'UTC';
+        }
+
+        try {
+            new \DateTimeZone($tz);
+            return $tz;
+        } catch (\Exception $e) {
+            return 'UTC';
+        }
+    }
+}
+
+if (!function_exists('format_event_timezone_label')) {
+    function format_event_timezone_label(?string $timeZone = null): string
+    {
+        $tz = event_timezone($timeZone);
+        $offset = \Carbon\Carbon::now($tz)->format('P');
+
+        return 'UTC' . $offset;
+    }
+}
+
 
 if(!function_exists('age_calculator')){
 	function age_calculator($birthday=NULL){
@@ -403,16 +431,36 @@ function ordinal($number) {
     return $number.'th';
 }
 
+if (!function_exists('getCurrencyLabel')) {
+    function getCurrencyLabel($currency)
+    {
+        $currency = trim((string) $currency);
+
+        return match ($currency) {
+            '£', 'GBP', 'gbp' => 'GBP £',
+            'C$', 'CAD', 'cad' => 'CAD $',
+            'A$', 'AUD', 'aud', 'AUS' => 'AUS $',
+            '$', 'USD', 'usd' => 'US $',
+            '৳', 'BDT', 'bdt' => 'BDT ৳',
+            '€', 'EUR', 'eur' => 'EUR €',
+            default => $currency,
+        };
+    }
+}
+
 if (!function_exists('getCurrencyCode')) {
     function getCurrencyCode($symbol)
     {
+        $symbol = trim((string) $symbol);
+
         return match ($symbol) {
-			'£' => 'gbp',
-			'$' => 'cad',
-			'$' => 'aud', 
-            '$' => 'usd',  
-            '৳' => 'bdt',
-            default => 'usd'
+            '£', 'GBP', 'gbp' => 'gbp',
+            'C$', 'CAD', 'cad' => 'cad',
+            'A$', 'AUD', 'aud', 'AUS' => 'aud',
+            '$', 'USD', 'usd' => 'usd',
+            '৳', 'BDT', 'bdt' => 'bdt',
+            '€', 'EUR', 'eur' => 'eur',
+            default => 'usd',
         };
     }
 }
@@ -420,16 +468,8 @@ if (!function_exists('getCurrencyCode')) {
 if (!function_exists('getCurrencySymbol')) {
     function getCurrencySymbol($currency)
     {
-        $currency = strtolower(trim((string) $currency));
-
-        return match ($currency) {
-			'gbp', '£' => '£',
-			'cad', '$' => '$',
-			'aud', '$' => '$', 
-            'usd', '$' => '$',  
-            'bdt', '৳' => '৳',
-            default => $currency !== '' ? $currency : '£',
-        };
+        // Display label for UI (e.g. GBP £). Stripe still uses getCurrencyCode() on raw stored value.
+        return getCurrencyLabel($currency) ?: 'GBP £';
     }
 }
 

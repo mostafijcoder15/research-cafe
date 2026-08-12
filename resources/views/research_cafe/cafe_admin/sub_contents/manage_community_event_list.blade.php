@@ -73,7 +73,7 @@
                                 @if(!$isFree && !empty($amount))
                                     <br>
                                     <span class="admission-price">
-                                        {{ $event->admission_currency }} {{ $formattedAmount }}
+                                        {{ getCurrencyLabel($event->admission_currency) }} {{ $formattedAmount }}
                                     </span>
                                 @endif
                             </td>

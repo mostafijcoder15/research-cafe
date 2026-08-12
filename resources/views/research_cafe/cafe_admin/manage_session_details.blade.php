@@ -678,7 +678,7 @@
                             @if($isCompleted)
                             <div class="fee-card mt-3">
                                 @php
-                                    $currency = $earnings['currency'] ?? '£';
+                                    $currency = getCurrencyLabel($earnings['currency'] ?? '£');
                                     $feePerMember = (float) ($earnings['fee_per_member'] ?? 0);
                                     $isPaidSession = (bool) ($earnings['is_paid'] ?? false);
                                     $paidCount = (int) ($earnings['paid_count'] ?? 0);
@@ -690,7 +690,7 @@
                                     $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 0);
                                     $earningsAccepted = (bool) ($sessionDetails->earnings_accepted ?? false);
                                     $formatMoney = function ($amount) use ($currency) {
-                                        return $currency . number_format((float) $amount, 2);
+                                        return $currency . ' ' . number_format((float) $amount, 2);
                                     };
                                 @endphp
                                 <div class="fee-card-head">
@@ -866,7 +866,7 @@ function setAttStatus(item, val) {
 let currentStatus = @json($selectedStatus ?? 'upcoming');
 const sessionId = {{ (int) $sessionDetails->id }};
 const SESSION_FEE = {{ (float) ($earnings['fee_per_member'] ?? 0) }};
-const SESSION_CURRENCY = @json($earnings['currency'] ?? '£');
+const SESSION_CURRENCY = @json(getCurrencyLabel($earnings['currency'] ?? '£'));
 const SESSION_IS_PAID = {{ !empty($earnings['is_paid']) ? 'true' : 'false' }};
 const SESSION_COMMISSION_PCT = {{ (float) ($earnings['commission_percent'] ?? 0) }};
 const SESSION_HOST_SHARE_PCT = {{ (float) ($earnings['host_share_percent'] ?? 0) }};
@@ -1195,7 +1195,7 @@ function updateAttendedCount() {
 }
 
 function formatMoney(amount) {
-    return SESSION_CURRENCY + Number(amount || 0).toFixed(2);
+    return SESSION_CURRENCY + ' ' + Number(amount || 0).toFixed(2);
 }
 
 function updateBannerStats(paidCount, waivedCount, grossTotal) {

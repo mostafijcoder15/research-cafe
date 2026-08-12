@@ -2149,10 +2149,11 @@ textarea {
                                         <label class="form-label">Currency <span class="req">*</span></label>
                                         <select name="admission_currency" class="form-control">
                                             <option selected disabled>Select currency</option>
-                                            <option value="$">$</option>
-                                            <option value="£">£</option>
-                                            <option value="€">€</option>
-                                            <option value="৳">৳</option>
+                                            <option value="£">GBP £</option>
+                                            <option value="C$">CAD $</option>
+                                            <option value="A$">AUS $</option>
+                                            <option value="$">US $</option>
+                                            <option value="৳">BDT ৳</option>
                                         </select>
                                     </div>
                                 </div>

@@ -1035,7 +1035,7 @@
                                                 <div class="right">
                                                     <span class="light_text">Admission Fees </span>
                                                     <span class="bold_text d-block">
-                                                        {{ $latestEvent->admission_currency ?? ''}} {{ number_format($latestEvent->admission_amount ?? 0) }}
+                                                        {{ getCurrencyLabel($latestEvent->admission_currency ?? '') }} {{ number_format($latestEvent->admission_amount ?? 0) }}
                                                     </span>
                                                 </div>
                                             </div>
@@ -1125,7 +1125,7 @@
                                             <div class="img_box mb-3">
                                                 <span class="simpl_bdg fees_bdg">
                                                     @if($course->admission_currency && $course->admission_amount)
-                                                        {{ $course->admission_currency }} {{ $course->admission_amount }}
+                                                        {{ getCurrencyLabel($course->admission_currency) }} {{ $course->admission_amount }}
                                                     @else
                                                         Free
                                                     @endif
@@ -1305,7 +1305,7 @@
                                             <div class="img_box mb-3">
                                                 <span class="simpl_bdg fees_bdg">
                                                     @if($workshop->admission_currency && $workshop->admission_amount)
-                                                        {{ $workshop->admission_currency }} {{ $workshop->admission_amount }}
+                                                        {{ getCurrencyLabel($workshop->admission_currency) }} {{ $workshop->admission_amount }}
                                                     @else
                                                         Free
                                                     @endif

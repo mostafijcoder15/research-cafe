@@ -177,11 +177,11 @@
                             <div class="item-stat">
                                 @php
                                     $isPaidSession = ($event->admission_type ?? '') === 'paid';
-                                    $currency = $event->admission_currency ?: '£';
+                                    $currency = getCurrencyLabel($event->admission_currency ?: '£');
                                     $hostEarnings = (float) ($event->host_earnings ?? 0);
                                 @endphp
                                 @if($isPaidSession && $hostEarnings > 0)
-                                    <span class="item-stat-val">{{ $currency . number_format($hostEarnings, 2) }}</span>
+                                    <span class="item-stat-val">{{ $currency . ' ' . number_format($hostEarnings, 2) }}</span>
                                 @else
                                     <span class="item-stat-val">—</span>
                                 @endif
