@@ -73,6 +73,8 @@ class ModalController extends Controller{
             $user = Auth::guard('researchcafe')->user();
             $data['hostUser'] = HostManagement::where('user_id', $user->id)->first();
 
+        }elseif($name=="consultancy_terms"){
+            
         }else $name='default';
 
         return view("modal_pages.{$name}", $data);

@@ -147,6 +147,9 @@
 	margin-top: 2px;
 	cursor: pointer;
 }
+.rc-terms span.bold_text {
+	cursor: pointer;
+}
 .rc-free-note {
     display: flex; 
     align-items: center; 
@@ -423,7 +426,7 @@
                                         <div class="col-12 col-sm-12 form-group">
                                             <label class="rc-terms">
                                                 <input type="checkbox" name="terms_condition" {{ $hostUser->terms_condition == 1 ? 'checked' : '' }}>
-                                                <span>I agree to the <span class="bold_text">Consultancy Terms</span> and <a href="{{ url('community-guideline') }}" target="__blank" class="bold_text hov_clr">Community Guidelines</a>, and confirm the information provided is accurate.</span>
+                                                <span>I agree to the <span class="bold_text hov_clr open_modal_page" data-url="{{ route('modal-get',['name'=>'consultancy_terms'])}}" data-eye_brow="Applicable to all new consultants" data-title="Consultant Terms">Consultancy Terms</span> and <a href="{{ url('community-guideline') }}" target="__blank" class="bold_text hov_clr">Community Guidelines</a>, and confirm the information provided is accurate.</span>
                                             </label>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
