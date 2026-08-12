@@ -1151,6 +1151,10 @@ course-page
                                                         <label for="card_number" class="form-label">Card Number <span class="text-danger">*</span></label>
                                                         <div id="card-element" class="form-control"></div>
                                                     </div>
+                                                    <div class="col-md-12 form-group mb-3">
+                                                        <label for="postal_code" class="form-label">Postal / ZIP Code <span class="text-danger">*</span></label>
+                                                        <input type="text" id="postal_code" name="postal_code" class="form-control" placeholder="e.g. AB12 3UK or 10001" autocomplete="postal-code" maxlength="12" required>
+                                                    </div>
 
                                                 </div>
                                             </div>
@@ -1482,8 +1486,9 @@ course-page
     if (IS_PAID && document.getElementById('card-element')) {
         // var stripe = Stripe('{{ env('STRIPE_KEY') }}')
         stripe = Stripe('{{ config("services.stripe.key") }}');
-        var elements = stripe.elements();
-        cardElement = elements.create('card');
+        var elements = stripe.elements({ locale: 'en-GB' });
+        // Hide Stripe ZIP (numeric-only for many cards); collect alphanumeric postcode ourselves
+        cardElement = elements.create('card', { hidePostalCode: true });
         cardElement.mount('#card-element');
 
         cardElement.on("focus", function () {
@@ -1536,7 +1541,14 @@ course-page
         if (cardHolderName === "") {
             pop_up_error_msg("Please enter the cardholder name.");
             return;
-        } 
+        }
+
+        let postalCodeEl = document.getElementById('postal_code');
+        let postalCode = postalCodeEl ? postalCodeEl.value.trim() : '';
+        if (postalCode === "") {
+            pop_up_error_msg("Please enter your postal / ZIP code.");
+            return;
+        }
 
         // let agreeCheckbox = document.querySelector("input[type='checkbox'][required]");
         // if (!agreeCheckbox.checked) {
@@ -1547,7 +1559,10 @@ course-page
 
         document.getElementById("pay-btn").disabled = true;
         
-        stripe.createToken(cardElement).then(function(result) {
+        stripe.createToken(cardElement, {
+            name: cardHolderName,
+            address_zip: postalCode
+        }).then(function(result) {
 
             if(typeof result.error != 'undefined') {
                 document.getElementById("pay-btn").disabled = false;

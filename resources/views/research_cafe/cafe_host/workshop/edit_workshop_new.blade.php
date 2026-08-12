@@ -1974,7 +1974,7 @@ textarea {
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
                                                             <input id="evt-start-date" name="start_date_online" value="{{ $editEvent->session_format === 'online' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : ''}}"
-                                                            class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                            class="form-control start_date" type="date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time <span class="req">*</span></label>
@@ -2029,7 +2029,7 @@ textarea {
                                                 <div class="row g-2">
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : ''}}"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{ $editEvent->session_format === 'in_person' && $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : ''}}" class="form-control start_date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Time <span class="req">*</span></label>
@@ -2692,14 +2692,16 @@ textarea {
         pill.style.display = 'none';
     }
 
+    const MIN_EVENT_START_DATE = '2026-09-01';
+
     function setMinEndDate() {
         const startDateIp = document.getElementById('evt-start-date-ip')?.value || '';
         const startDate = document.getElementById('evt-start-date')?.value || '';
 
         const endDateIpEl = document.getElementById('evt-end-date-ip');
         const endDateEl = document.getElementById('evt-end-date');
-        if (endDateIpEl) endDateIpEl.min = startDateIp;
-        if (endDateEl) endDateEl.min = startDate;
+        if (endDateIpEl) endDateIpEl.min = startDateIp || MIN_EVENT_START_DATE;
+        if (endDateEl) endDateEl.min = startDate || MIN_EVENT_START_DATE;
 
         // Registration deadline must be before start date (e.g. start 10th => max 9th)
         constrainRegDeadline(document.getElementById('evt-reg-deadline'), startDate);
