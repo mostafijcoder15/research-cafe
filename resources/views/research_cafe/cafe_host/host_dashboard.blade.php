@@ -107,11 +107,16 @@
         font-size: 13px;
     }
     .hero .guide-btn{
-        font-size: 15px;
-        font-weight: 300;
+        font-size: 12px;
+        font-weight: 400;
         color: #4e4b6e;
-        width: 10rem;
+        width: 11.5rem;
         margin-left: auto;
+    }
+    .hero .guide-btn .fi{
+        top: 2px;
+        position: relative;
+        margin-right: 4px;
     }
     /* ── About Section ── */
     .about-section{
@@ -714,8 +719,9 @@
                             </div>
                             <div class="col-auto">
                                 <div class="guide-btn mb-3">
-                                    <span class="bold-line-sm">Not sure how to do? </span>
-                                    <a href="{{ url('create-workshop-course-guide') }}" class="act-link hov_clr d-block">Follow the step-by-step guide</a>
+                                    <i class="fi fi-rr-book-alt"></i>
+                                    Read our 
+                                    <a href="{{ url('community-guideline') }}" class="act-link hov_clr">Community Guideline</a>
                                 </div>
                                 <div class="hero-stats">
                                     <div class="stat-card">
