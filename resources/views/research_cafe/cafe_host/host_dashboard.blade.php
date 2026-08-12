@@ -2,9 +2,6 @@
 @push('title') Consultant Dashboard @endpush
 @push('css')
 <style>
-    .hero {
-        padding: 44px 0 50px;
-    }
     .hero .hero-content .sec-eyebrow {
         color: var(--text-muted);
     }
@@ -96,14 +93,13 @@
     .hero .info-box{
         display: flex;
         gap: 12px;
-        margin: 10px 0 0;
         font-size: 13px;
-        color: #2e9e61;
+        color: #8886aa;
         line-height: 1.6;
     }
     .hero .info-box .fi {
         flex-shrink: 0;
-        margin-top: 1px;
+        margin-top: 2px;
         font-size: 13px;
     }
     .hero .guide-btn{
@@ -526,11 +522,10 @@
     }
     /* Modal */
     .hero .btns{
-        position: absolute;
-        bottom: 18px;
-        right: 24px;
         display: flex;
         gap: 10px;
+        margin-left: auto;
+        width: max-content;
     }
     .hero .btns .preference-btn{
         background: none;
@@ -644,7 +639,7 @@
                     <div class="hero-stripes"></div>
                     <div class="hero-blob-purple"></div>
                     <div class="hero-blob-crimson"></div>
-                    <div class="px-4 hero-content mb-3">
+                    <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
 
@@ -746,23 +741,29 @@
                                     </div>
                                 </div>
                             </div>
-                            @if(!$hasPhoto)
-                                <div class="col-md-12">
-                                    <div class="info-box">
-                                        <i class="fi fi-rr-camera"></i>
-                                        <div>Upload a profile photo so other members can recognize you. Click the camera icon to add a photo, then click it again to save your changes. You can update your photo anytime.</div>
+                            <div class="col-md-12 mt-3">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        @if(!$hasPhoto)
+                                            <div class="info-box">
+                                                <i class="fi fi-rr-camera"></i>
+                                                <div>Upload a profile photo so other members can recognize you. <br> Click the camera icon to add a photo, then click it again to save your changes. You can update your photo anytime.</div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="btns">
+                                            <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
+                                                <i class="fi fi-rr-plus"></i> Create New Session
+                                            </button>
+                                            <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Service Preferences" data-title="Choose and manage your preferred services">
+                                                <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
-                            @endif
+                            </div>
                         </div>
-                    </div>
-                    <div class="btns">
-                        <button class="btn gen_btn create-new-btn" onclick="openCreateModal()">
-                            <i class="fi fi-rr-plus"></i> Create New Session
-                        </button>
-                        <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'host_pereference'])}}" data-eye_brow="Service Preferences" data-title="Choose and manage your preferred services">
-                            <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
-                        </button>
                     </div>
                     <div class="hero-rule"></div>
                 </div>
