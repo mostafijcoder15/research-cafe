@@ -29,8 +29,9 @@
         font-size: 15px;
         font-weight: 800;
         flex-shrink: 0;
-        background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
-        color: #fff;
+        /* background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+        color: #fff; */
+        background: var(--primary-soft);
     }
     .box .flex-box .main-line {
         font-size: 14px;
@@ -193,14 +194,13 @@
                         <div class="box">
                             <div class="flex-box">
                                 <div class="flex-ava">
-                                    <i class="fi fi-rr-globe"></i>
+                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
                                 </div>
                                 <div>
                                     <div class="main-line">United Kingdom Community</div>
                                     <div class="icon-text mt-0">
                                         <div class="item">
-                                            <i class="fi fi-rr-marker"></i>
-                                            Home Country
+                                            You're local country community
                                         </div>
                                     </div>
                                 </div>
