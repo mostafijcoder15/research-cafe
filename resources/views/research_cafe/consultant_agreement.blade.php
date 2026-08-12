@@ -155,7 +155,7 @@
                                             $agreementSignedDate = optional($hostUser)->consultant_signature_date
                                                 ?: optional($hostUser)->consultant_signed_at;
                                             $agreementSignedDateFormatted = $agreementSignedDate
-                                                ? date('d M Y', strtotime($agreementSignedDate))
+                                                ? date('d M Y H:i', strtotime($agreementSignedDate))
                                                 : '';
                                         @endphp
                                         <span class="gen-badge green me-1">You have signed the agreement on {{ $agreementSignedDateFormatted }}</span>
