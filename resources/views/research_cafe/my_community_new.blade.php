@@ -10,8 +10,23 @@
     }
     .box{
         background: #fff;
-        padding: .75rem 1rem;
-        border-radius: .375rem;
+        padding: 1.125rem;
+        border-radius: var(--radius);
+        position: relative;
+        overflow: hidden;
+    }
+    .box .type-stripe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+    }
+    .box.country .type-stripe {
+        background: linear-gradient(90deg, #1e1b3a, var(--primary));
+    }
+    .box.campus .type-stripe {
+        background: linear-gradient(90deg, var(--accent), var(--accent-light));
     }
     .box .flex-box {
         display: flex;
@@ -71,6 +86,10 @@
         font-size: 14px;
         color: var(--primary);
     }
+    .box .person-box .flex-icon img {
+        border-radius: 8px;
+        margin-top: -5.5px;
+    }
     .box .person-box .flex-info {
         line-height: 1.25;
     }
@@ -120,7 +139,7 @@
         font-size: 18px;
         font-weight: 800;
     }
-    .box .third .col-md-9{
+    .box .third .col-md-7{
         align-content: center;
     }
     .box .third .gen-badge .bold{
@@ -191,7 +210,8 @@
 
                 <div class="row">
                     <div class="col-md-8">
-                        <div class="box">
+                        <div class="box country">
+                            <div class="type-stripe"></div>
                             <div class="flex-box">
                                 <div class="flex-ava">
                                     <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
@@ -211,25 +231,53 @@
                             </div>
                             <p>Research Café national hub - regular sessions on research methods, academic writing and open science, plus national events that bring every campus together.</p>
                             <div class="gen-badge country">
-                                <i class="fi fi-rr-book-alt"></i>
+                                <i class="fi fi-rr-unlock"></i>
                                 Research & Academic Only
                             </div>
                             <div class="row mt-3">
-                                <div class="col-md-6">
+                                <div class="col-md-12">
                                     <div class="uppercase-title">Advisor</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <i class="fi fi-rr-user"></i>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="person-box">
+                                                <div class="flex-icon">
+                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                                    {{-- <i class="fi fi-rr-user"></i> --}}
+                                                </div>
+                                                <div class="flex-info">
+                                                    <span class="bold-line-sm">Dr. Rachel Moore</span>
+                                                    <div class="flex-label">Senior Lecturer</div>
+                                                    <div class="flex-label">University of Leads</div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Dr. Rachel Moore</span>
-                                            <div class="flex-label">Senior Lecturer</div>
-                                            <div class="flex-label">University of Leads</div>
+                                        <div class="col-md-4">
+                                            <div class="person-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-user"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <span class="bold-line-sm">John Smith</span>
+                                                    <div class="flex-label">Lecturer</div>
+                                                    <div class="flex-label">University of Leicester</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="person-box">
+                                                <div class="flex-icon">
+                                                    <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                                </div>
+                                                <div class="flex-info">
+                                                    <span class="bold-line-sm">Andy Robert</span>
+                                                    <div class="flex-label">Professor</div>
+                                                    <div class="flex-label">Aston University</div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="uppercase-title w-next mt-3"><i class="fi fi-rr-calendar me-2"></i>What's Next</div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-12 mt-3">
                                     <div class="uppercase-title">Secretary</div>
                                     <div class="person-box">
                                         <div class="flex-icon">
@@ -241,6 +289,7 @@
                                             <div class="flex-label">University of Manchester</div>
                                         </div>
                                     </div>
+                                    <div class="uppercase-title w-next mt-3"><i class="fi fi-rr-calendar me-2"></i>What's Next</div>
                                 </div>
                             </div>
                             <div class="second">
@@ -269,19 +318,21 @@
                                 </div>
                             </div>
                             <div class="row third">
-                                <div class="col-md-9">
+                                <div class="col-md-7">
                                     <span class="gen-badge green me-1"><i class="fi fi-rr-check-circle"></i>You're a Member</span>
                                     <span class="gen-badge me-1"><i class="fi fi-rr-users"></i><span class="bold">312</span> &nbsp;Members</span>
                                     <span class="gen-badge me-1"><i class="fi fi-rr-calendar"></i><span class="bold">12</span> &nbsp;Events</span>
                                 </div>
-                                <div class="col-md-3 text-end">
-                                    <button type="button" class="btn-rc-light">View Community</button>
+                                <div class="col-md-5 text-end">
+                                    <button type="button" class="btn-rc-light">Request to Join</button>
+                                    <button type="button" class="btn-rc-light ms-2">View Community</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="box">
+                        <div class="box campus">
+                            <div class="type-stripe"></div>
                             <div class="flex-box">
                                 <div class="flex-ava">
                                     <i class="fi fi-rr-school"></i>
@@ -302,7 +353,7 @@
                             </div>
                             <p>Brings BSc, MSc and PhD students together for lab skills, peer review and thesis support - run day to day by a student Ambassador.</p>
                             <div class="gen-badge campus">
-                                <i class="fi fi-rr-book-alt"></i>
+                                <i class="fi fi-rr-unlock"></i>
                                 Bachelor, Masters students only
                             </div>
                             <div class="person-list mt-3">
