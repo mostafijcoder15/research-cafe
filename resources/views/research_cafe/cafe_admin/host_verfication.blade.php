@@ -2,116 +2,138 @@
 @push('title') Host Verification @endpush
 @push('css')
 <style>
-.hero .stat-delta {
-    color: var(--text-muted);
-}
-/* ── Controls ── */
-.controls-bar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-    margin-bottom: 20px;
-	flex-wrap: wrap;
-}
-.controls-bar .tab-group {
-	display: flex;
-    align-items: center;
-    gap: 2px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 4px;
-    width: fit-content;
-}
-.controls-bar .tab-group .tab-btn {
-	padding: .48rem .75rem;
-    border-radius: var(--radius-sm);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-    cursor: pointer;
-    border: none;
-    background: transparent;
-    transition: all .18s;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-}
-.controls-bar .tab-group .tab-btn.active {
-	background: #50519e;
-    color: #fff;
-}
-.controls-bar .search-wrap {
-    position: relative;
-}
-.controls-bar .search-wrap input {
-    width: 420px;
-    font-size: 13px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 6px 14px 6px 36px;
-    background: var(--surface);
-    color: var(--navy);
-    outline: none;
-    transition: border-color .15s;
-}
-.controls-bar .search-wrap input:focus {
-    border-color: var(--primary);
-}
-.controls-bar .search-wrap input::placeholder {
-    color: var(--text-muted);
-}
-.controls-bar .search-wrap i {
-    position: absolute;
-    left: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    font-size: 13px;
-    pointer-events: none;
-}
-.table-card td .gen-badge.role-phd-applicant {
-	background: rgba(45, 43, 85, 0.09) !important;
-	color: #3a3870;
-}
-.table-card td .gen-badge.role-phd-student {
-	background: rgba(42, 158, 138, 0.10) !important;
-	color: #1e7a6a;
-}
-.table-card td .gen-badge.role-research {
-	background: rgba(212, 71, 42, 0.10) !important;
-	color: var(--accent);
-}
-.table-card td .gen-badge.role-faculty {
-	background: var(--warning-soft);
-    color: var(--warning);
-}
-.table-card td .gen-badge.role-postdoc {
-	background: rgba(48, 96, 160, 0.10) !important;
-	color: #305898;
-}
-.table-card td .gen-badge.role-student {
-	background: rgba(64, 112, 64, 0.10) !important;
-	color: #3a6e3a;
-}
-.table-card td .gen-badge.role {
-	background: #fff !important;
-    padding: 0;
-    font-weight: 600;
-}
-.table-card td .uni-country .avatar {
-    width: 22px;
-    height: 22px;
-    border-radius: 4px;
-    display: flex;
-}
-.table-card td .review-btn {
-    top: -3px;
-    position: relative;
-    margin-left: 6px;
-}
+    .hero .stat-delta {
+        color: var(--text-muted);
+    }
+    /* ── Controls ── */
+    .controls-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    .controls-bar .tab-group {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 4px;
+        width: fit-content;
+    }
+    .controls-bar .tab-group .tab-btn {
+        padding: .48rem .75rem;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        transition: all .18s;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+    }
+    .controls-bar .tab-group .tab-btn.active {
+        background: #50519e;
+        color: #fff;
+    }
+    .controls-bar .search-wrap {
+        position: relative;
+    }
+    .controls-bar .search-wrap input {
+        width: 420px;
+        font-size: 13px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 6px 14px 6px 36px;
+        background: var(--surface);
+        color: var(--navy);
+        outline: none;
+        transition: border-color .15s;
+    }
+    .controls-bar .search-wrap input:focus {
+        border-color: var(--primary);
+    }
+    .controls-bar .search-wrap input::placeholder {
+        color: var(--text-muted);
+    }
+    .controls-bar .search-wrap i {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 13px;
+        pointer-events: none;
+    }
+    .table-card td .gen-badge.role-phd-applicant {
+        background: rgba(45, 43, 85, 0.09) !important;
+        color: #3a3870;
+    }
+    .table-card td .gen-badge.role-phd-student {
+        background: rgba(42, 158, 138, 0.10) !important;
+        color: #1e7a6a;
+    }
+    .table-card td .gen-badge.role-research {
+        background: rgba(212, 71, 42, 0.10) !important;
+        color: var(--accent);
+    }
+    .table-card td .gen-badge.role-faculty {
+        background: var(--warning-soft);
+        color: var(--warning);
+    }
+    .table-card td .gen-badge.role-postdoc {
+        background: rgba(48, 96, 160, 0.10) !important;
+        color: #305898;
+    }
+    .table-card td .gen-badge.role-student {
+        background: rgba(64, 112, 64, 0.10) !important;
+        color: #3a6e3a;
+    }
+    .table-card td .gen-badge.role {
+        background: #fff !important;
+        padding: 0;
+        font-weight: 600;
+    }
+    .table-card td .uni-country .avatar {
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        display: flex;
+    }
+    .table-card td .review-btn {
+        top: -3px;
+        position: relative;
+        margin-left: 6px;
+    }
+    .host-access-select {
+        min-width: 118px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 4px 28px 4px 10px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--navy);
+        outline: none;
+        cursor: pointer;
+    }
+    .host-access-select.is-active {
+        border-color: rgba(42, 158, 138, 0.45);
+        background: rgba(42, 158, 138, 0.10);
+        color: #1e7a6a;
+    }
+    .host-access-select.is-suspended {
+        border-color: rgba(212, 71, 42, 0.35);
+        background: rgba(212, 71, 42, 0.08);
+        color: var(--accent);
+    }
 </style>
 @endpush
 @section('content')

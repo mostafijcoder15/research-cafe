@@ -735,7 +735,7 @@
                     <div class="next-alert">
                         <div class="next-top">
                             <span><span class="live-dot"></span> Your next booking starts soon — access details are now live</span>
-                            <div class="countdown">Starts in: <span class="cd-unit" id="cdD">00</span>d <span class="cd-unit" id="cdH">00</span>h <span class="cd-unit" id="cdM">00</span>m <span class="cd-unit" id="cdS">00</span>s</div>
+                            <div class="countdown">Starts in: <span id="cdDWrap"><span class="cd-unit" id="cdD">00</span>d </span><span id="cdHWrap"><span class="cd-unit" id="cdH">00</span>h </span><span id="cdMWrap"><span class="cd-unit" id="cdM">00</span>m </span><span class="cd-unit" id="cdS">00</span>s</div>
                         </div>
                         <div class="next-body">
                             <div class="fmt-icon fmt-icon--online">
@@ -753,15 +753,17 @@
 
                                 <div class="icon-text mb-2">
                                     <div class="item">
-                                        <span class="gen-badge course">
                                         @php
                                             $create_type = [
                                               'event' => 'EVENT',
                                               'workshop' => 'WORKSHOP',
                                               'course' => 'COURSE',
                                             ];
+                                            $badgeType = $nextBooking->create_type ?? '';
+                                            $badgeClass = isset($create_type[$badgeType]) ? $badgeType : 'course';
                                         @endphp
-                                         {{ $create_type[$nextBooking->create_type] ?? '' }}
+                                        <span class="gen-badge {{ $badgeClass }}">
+                                         {{ $create_type[$badgeType] ?? '' }}
                                     </span>
                                     </div>
 
@@ -909,60 +911,7 @@
 
                                 <div class="cal-grid" id="calGrid"></div>
                             </div>
-                            {{-- <div class="mini-cal">
-                                <div class="cal-nav">
-                                    <button><i class="fi fi-rr-angle-small-left"></i></button>
-                                    <h4>March 2026</h4>
-                                    <button><i class="fi fi-rr-angle-small-right"></i></button>
-                                </div>
-
-                                <div class="cal-grid">
-                                    <div class="cal-dn">M</div>
-                                    <div class="cal-dn">T</div>
-                                    <div class="cal-dn">W</div>
-                                    <div class="cal-dn">T</div>
-                                    <div class="cal-dn">F</div>
-                                    <div class="cal-dn">S</div>
-                                    <div class="cal-dn">S</div>
-                                    <div class="cal-d other">23</div>
-                                    <div class="cal-d other">24</div>
-                                    <div class="cal-d other">25</div>
-                                    <div class="cal-d other">26</div>
-                                    <div class="cal-d other">27</div>
-                                    <div class="cal-d other">28</div>
-                                    <div class="cal-d has-bk today">1</div>
-                                    <div class="cal-d">2</div>
-                                    <div class="cal-d">3</div>
-                                    <div class="cal-d">4</div>
-                                    <div class="cal-d">5</div>
-                                    <div class="cal-d">6</div>
-                                    <div class="cal-d">7</div>
-                                    <div class="cal-d has-bk">8</div>
-                                    <div class="cal-d">9</div>
-                                    <div class="cal-d">10</div>
-                                    <div class="cal-d">11</div>
-                                    <div class="cal-d">12</div>
-                                    <div class="cal-d">13</div>
-                                    <div class="cal-d has-bk">14</div>
-                                    <div class="cal-d">15</div>
-                                    <div class="cal-d">16</div>
-                                    <div class="cal-d">17</div>
-                                    <div class="cal-d">18</div>
-                                    <div class="cal-d">19</div>
-                                    <div class="cal-d">20</div>
-                                    <div class="cal-d">21</div>
-                                    <div class="cal-d has-bk">22</div>
-                                    <div class="cal-d">23</div>
-                                    <div class="cal-d">24</div>
-                                    <div class="cal-d">25</div>
-                                    <div class="cal-d">26</div>
-                                    <div class="cal-d">27</div>
-                                    <div class="cal-d">28</div>
-                                    <div class="cal-d has-bk">29</div>
-                                    <div class="cal-d">30</div>
-                                    <div class="cal-d">31</div>
-                                </div>
-                            </div> --}}
+                             
                         </div>
                         <!-- Booking References -->
                         {{-- <div class="rc-card mb-4">
@@ -1281,6 +1230,9 @@
         const cdH = document.getElementById("cdH");
         const cdM = document.getElementById("cdM");
         const cdS = document.getElementById("cdS");
+        const cdDWrap = document.getElementById("cdDWrap");
+        const cdHWrap = document.getElementById("cdHWrap");
+        const cdMWrap = document.getElementById("cdMWrap");
 
         // if elements not found
         if (!cdD || !cdH || !cdM || !cdS) {
@@ -1299,6 +1251,9 @@
             cdH.innerText = '00';
             cdM.innerText = '00';
             cdS.innerText = '00';
+            if (cdDWrap) cdDWrap.style.display = '';
+            if (cdHWrap) cdHWrap.style.display = '';
+            if (cdMWrap) cdMWrap.style.display = '';
             return;
         }
 
@@ -1307,10 +1262,15 @@
         const mins = Math.floor((distance / (1000 * 60)) % 60);
         const secs = Math.floor((distance / 1000) % 60);
 
-        document.getElementById("cdD").innerText = String(days).padStart(2, '0');
-        document.getElementById("cdH").innerText = String(hours).padStart(2, '0');
-        document.getElementById("cdM").innerText = String(mins).padStart(2, '0');
-        document.getElementById("cdS").innerText = String(secs).padStart(2, '0');
+        cdD.innerText = String(days).padStart(2, '0');
+        cdH.innerText = String(hours).padStart(2, '0');
+        cdM.innerText = String(mins).padStart(2, '0');
+        cdS.innerText = String(secs).padStart(2, '0');
+
+        // Hide zero units (days / hours / minutes); always show seconds
+        if (cdDWrap) cdDWrap.style.display = days > 0 ? '' : 'none';
+        if (cdHWrap) cdHWrap.style.display = hours > 0 ? '' : 'none';
+        if (cdMWrap) cdMWrap.style.display = mins > 0 ? '' : 'none';
     }
 
     updateCountdown();

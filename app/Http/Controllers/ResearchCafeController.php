@@ -382,6 +382,7 @@ class ResearchCafeController extends Controller
         $data =[
             'cafeUser'=> $cafeUser,
             'eventDetails' => $eventDetails,
+            'isCreator' => (bool) $isCreator,
         ];
         return view('research_cafe.event_details_new',$data);
     }

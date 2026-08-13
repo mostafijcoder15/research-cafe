@@ -1092,15 +1092,24 @@ class AjaxController extends Controller
                 ], 404);
             }
 
-            $host->host_dashboard_access = $req->status;
+            // 2 = Active (dashboard access); 0 = Suspended (blocked)
+            $status = (int) $req->status;
+            if (!in_array($status, [0, 2], true)) {
+                return response()->json([
+                    'msg' => 'Invalid host access status.'
+                ], 422);
+            }
+
+            $host->host_dashboard_access = $status;
+            if ($status === 2 && empty($host->host_approved_at)) {
+                $host->host_approved_at = now();
+            }
             $host->save();
 
-            $hostUser = HostManagement::where('user_id', $host->id)->update([
-                'status', 2
-            ]);
-
             return response()->json([
-                'msg' => 'Host updated successfully.'
+                'msg' => $status === 2
+                    ? 'Host access set to Active.'
+                    : 'Host access Suspended. Dashboard blocked.',
             ]);
         }elseif($name=="member_admin_note"){
 

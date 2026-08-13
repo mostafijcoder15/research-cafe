@@ -215,6 +215,22 @@
     .role-badge .gen-badge.consultant{
         background: #b76b34bf;
     }
+    .nav-booking-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        margin-left: 6px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        background: var(--accent, #c0392b);
+        color: #fff;
+        vertical-align: middle;
+    }
 
 </style>
 
@@ -1008,6 +1024,9 @@
                             <li class="{{ request()->is('my-booking') ? 'active' : '' }}">
                                 <a href="{{ url('/my-booking') }}" class="sub-menu-item">
                                     My Booking
+                                    @if(!empty($upcomingBooking))
+                                        <span class="nav-booking-count">{{ $upcomingBooking }}</span>
+                                    @endif
                                 </a>
                             </li>
                         @elseif (
@@ -1053,7 +1072,14 @@
                         @else
                             <li><a href="{{ url('/dashboard') }}" class="sub-menu-item">Main Dashboard</a></li>
                             {{-- <li><a href="{{ url('/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}
-                            <li><a href="{{ url('/my-booking') }}" class="sub-menu-item">My Booking</a></li>
+                            <li>
+                                <a href="{{ url('/my-booking') }}" class="sub-menu-item">
+                                    My Booking
+                                    @if(!empty($upcomingBooking))
+                                        <span class="nav-booking-count">{{ $upcomingBooking }}</span>
+                                    @endif
+                                </a>
+                            </li>
                             {{-- <li class="has-submenu parent-menu-item">
                                 <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>
                                 <ul class="submenu">

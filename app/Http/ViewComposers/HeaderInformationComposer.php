@@ -4,6 +4,7 @@ namespace App\Http\ViewComposers;
 use Auth;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\DB;
 use App\Models\ResearchCafe;
 use App\Models\EmailVerificationOtp;
 use App\Country;
@@ -19,6 +20,7 @@ class HeaderInformationComposer{
         $cafeProfile = null;
         $pendingVerifiyOtp = false;
         $newEmail = '';
+        $upcomingBooking = 0;
         
         // Check if user is authenticated via researchcafe guard
         if (Auth::guard('researchcafe')->check()) {
@@ -42,6 +44,14 @@ class HeaderInformationComposer{
             } else {
                 $pendingVerifiyOtp = false;
             }
+
+            // Same upcoming booking count as my-booking page
+            $upcomingBooking = (int) DB::table('seat_reservation_memberships as sr')
+                ->join('events as e', 'e.id', '=', 'sr.event_id')
+                ->where('sr.member_id', $user->id)
+                ->whereIn('e.action_type', ['publish', 'updated'])
+                ->where('e.start_date', '>', now())
+                ->count();
         } 
         
         // Get countries
@@ -50,7 +60,8 @@ class HeaderInformationComposer{
         $view->with('cafeProfile', $cafeProfile);
         $view->with('countries', $countries);
         $view->with('pendingVerifiyOtp', $pendingVerifiyOtp);
-        $view->with('newEmail', $newEmail); 
+        $view->with('newEmail', $newEmail);
+        $view->with('upcomingBooking', $upcomingBooking);
        
     }
 }

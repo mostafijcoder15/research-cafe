@@ -579,6 +579,13 @@
 .reg-card .reg-btn.reg-btn-closed i {
 	color: #6B7280;
 }
+.reg-card .reg-btn.reg-btn-under-review {
+	font-size: 12px;
+	padding: 11px 12px;
+}
+.reg-card .reg-btn.reg-btn-under-review i {
+	font-size: 13px;
+}
 .reg-card .reg-note {
 	font-size: 11px;
 	color: var(--text-muted);
@@ -1009,7 +1016,7 @@ course-page
                             </span>
                         @endif
                         @php
-                            $isUnderReview = $eventDetails->action_type === 'pending';
+                            $isUnderReview = in_array($eventDetails->action_type, ['pending', 'updated'], true);
                             $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
                             $daysLeft = now()->diffInDays($deadlineDate, false);
                         @endphp
@@ -1192,12 +1199,27 @@ course-page
                         <div class="event-by big">
                             <img src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
                             <div class="flex-info">
-                                <div class="flex-label"> 
-                                    {{ $contentType }} By
-                                </div>
-                                <div class="bold-line-sm">
-                                   {{  $eventDetails->event_by }}
-                                </div>
+                                @if($isCreator ?? false)
+                                    @php
+                                        $roleMeta = [
+                                            'event'    => 'Host',
+                                            'workshop' => 'Tutor',
+                                            'course'   => 'Instructor',
+                                        ];
+                                        $creatorRole = $roleMeta[$eventDetails->create_type] ?? 'Host';
+                                        $sessionWord = $eventDetails->create_type === 'event' ? 'event' : 'session';
+                                    @endphp
+                                    <div class="flex-label">
+                                        You're the {{ $creatorRole }} for this {{ $sessionWord }}.
+                                    </div>
+                                @else
+                                    <div class="flex-label"> 
+                                        {{ $contentType }} By
+                                    </div>
+                                    <div class="bold-line-sm">
+                                       {{  $eventDetails->event_by }}
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-3">
@@ -1503,7 +1525,7 @@ course-page
                                     $is_booked = false;
                                     $reserved = null;
                                     $registrationClosed = false;
-                                    $isUnderReview = $eventDetails->action_type === 'pending';
+                                    $isUnderReview = in_array($eventDetails->action_type, ['pending', 'updated'], true);
 
                                     if (!empty($eventDetails->registration_deadline)) {
                                         $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
@@ -1526,14 +1548,7 @@ course-page
                                     }
                                 @endphp
                                 <div class="reg-card-hero">
-                                    @if($isUnderReview)
-                                        <div class="reg-fee-pill">
-                                            Status
-                                        </div>
-                                        <div class="reg-heading">
-                                            This session is under review
-                                        </div>
-                                    @elseif(!$is_booked)
+                                    @if(!$is_booked)
                                         <div class="reg-fee-pill">
                                             Admission Fee:
                                             @if(!$isFree && !empty($amount))
@@ -1593,7 +1608,7 @@ course-page
                                         </button>
                                     </a> --}}
                                     @if($isUnderReview)
-                                        <div class="reg-btn reg-btn-closed">
+                                        <div class="reg-btn reg-btn-closed reg-btn-under-review">
                                             <i class="fi fi-rr-hourglass"></i>
                                             This session is under review
                                         </div>

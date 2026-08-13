@@ -152,10 +152,10 @@
                                         <span class="gen-badge orange me-1">You haven't signed the agreement yet</span>
                                     @else
                                         @php
-                                            $agreementSignedDate = optional($hostUser)->consultant_signature_date
-                                                ?: optional($hostUser)->consultant_signed_at;
+                                            $agreementSignedDate = optional($hostUser)->consultant_signed_at
+                                                ?: optional($hostUser)->consultant_signature_date;
                                             $agreementSignedDateFormatted = $agreementSignedDate
-                                                ? date('d M Y H:i', strtotime($agreementSignedDate))
+                                                ? \Carbon\Carbon::parse($agreementSignedDate)->format('d M Y H:i')
                                                 : '';
                                         @endphp
                                         <span class="gen-badge green me-1">You have signed the agreement on {{ $agreementSignedDateFormatted }}</span>

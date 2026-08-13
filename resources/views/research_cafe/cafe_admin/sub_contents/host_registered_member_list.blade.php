@@ -141,8 +141,17 @@
                                 @elseif($row->status == 1)
                                     <span class="gen-badge green">Approved</span>
                                 @elseif($row->status == 2)
-                                    <span class="gen-badge red">Rejected</span> 
-                                @endif
+                                    <span class="gen-badge red">Rejected</span>
+                                @endif 
+                                 
+                                <div class="mt-1">
+                                    <select
+                                        class="host-access-select"
+                                        data-id="{{$row->id}}">
+                                        <option value="2">Active</option>
+                                        <option value="0">Suspended</option>
+                                    </select>
+                                </div> 
                             </td>
                             <td> 
                                 <button class="act-btn danger delete_host_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
@@ -454,6 +463,56 @@
                         pop_up_msg(err_msg(err), 'error');
                     });
                 }
+            });
+        });
+
+        $('.host-access-select').each(function(){
+            $(this).data('prev', $(this).val());
+        });
+
+        $('.host-access-select').on('change', function(){
+            var $select = $(this);
+            var userId = $select.data('user-id');
+            var prev = String($select.data('prev'));
+            var status = String($select.val());
+
+            if (!userId || status === prev) {
+                return;
+            }
+
+            var isActive = status === '2';
+            var form_data = {
+                _token: "{{ csrf_token() }}",
+                id: userId,
+                status: status,
+            };
+
+            swal({
+                title: "Are you sure?",
+                text: isActive
+                    ? "This will restore the host's dashboard access."
+                    : "This will suspend the host and block dashboard access.",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: isActive ? "btn-success" : "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: isActive ? "Yes, activate!" : "Yes, suspend!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(!isConfirm){
+                    $select.val(prev);
+                    return;
+                }
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'host_dashboard_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+                    $select.data('prev', status);
+                })
+                .fail(function(err){
+                    $select.val(prev);
+                    pop_up_msg(err_msg(err), 'error');
+                });
             });
         });
     });
