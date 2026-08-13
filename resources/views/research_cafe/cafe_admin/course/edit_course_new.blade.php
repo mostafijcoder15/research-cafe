@@ -2025,6 +2025,8 @@ textarea {
                                             @php
                                                 $isOnline = ($editCourse->session_format === 'online');
                                                 $isInPerson = ($editCourse->session_format === 'in_person');
+                                                $formStartDate = $editCourse->pending_start_date ?: $editCourse->start_date;
+                                                $hasPendingStart = !empty($editCourse->pending_start_date);
 
                                                 $regDeadlineDate = '';
                                                 $regDeadlineTime = '';
@@ -2044,12 +2046,15 @@ textarea {
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
-                                                             <input id="evt-start-date" name="start_date_online" value="{{ $isOnline && $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('Y-m-d') : ''}}"
+                                                             <input id="evt-start-date" name="start_date_online" value="{{ $isOnline && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('Y-m-d') : ''}}"
                                                             class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                            @if($hasPendingStart && $isOnline)
+                                                                <small class="text-warning d-block mt-1">Host updated start — awaiting approval (live: {{ \Carbon\Carbon::parse($editCourse->start_date)->format('d M Y, H:i') }})</small>
+                                                            @endif
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time <span class="req">*</span></label>
-                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $isOnline &&$editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $isOnline && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
@@ -2098,14 +2103,17 @@ textarea {
                                         <div id="dates-inperson" class="dates-panel">
                                             <div class="dates-inperson-inner active">
                                                 <div class="row g-2">
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{$isInPerson && $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('Y-m-d') : ''}}"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
-                                                    </div>
-                                                    <div class="form-group col-6 mb-3">
-                                                        <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{$isInPerson && $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
-                                                    </div>
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Start Date <span class="req">*</span></label>
+                                                            <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{$isInPerson && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('Y-m-d') : ''}}"  class="form-control start_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                            @if($hasPendingStart && $isInPerson)
+                                                                <small class="text-warning d-block mt-1">Host updated start — awaiting approval (live: {{ \Carbon\Carbon::parse($editCourse->start_date)->format('d M Y, H:i') }})</small>
+                                                            @endif
+                                                        </div>
+                                                        <div class="form-group col-6 mb-3">
+                                                            <label class="form-label">Start Time <span class="req">*</span></label>
+                                                            <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{$isInPerson && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Date <span class="req">*</span></label>
                                                         <input id="evt-end-date-ip" type="date" name="end_date_ip" value="{{$isInPerson && $editCourse->end_date ? \Carbon\Carbon::parse($editCourse->end_date)->format('Y-m-d') : ''}}" class="form-control end_date" oninput="setMinEndDate(); updateBreakdownDuration()"/>

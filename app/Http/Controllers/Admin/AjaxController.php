@@ -572,6 +572,24 @@ class AjaxController extends Controller
             // Only stamp published_at when Admin publishes (pending or updated → publish)
             if ($req->action_type === 'publish') {
                 $updatePayload['published_at'] = Carbon::now();
+
+                // Prefer host's pending start date if still recorded (approve replaces live start)
+                if (!empty($editEvent->pending_start_date)) {
+                    $pendingStart = Carbon::parse($editEvent->pending_start_date)->format('Y-m-d H:i:s');
+                    $formStart = $start_datetime
+                        ? Carbon::parse($start_datetime)->format('Y-m-d H:i:s')
+                        : null;
+                    $liveStart = $editEvent->start_date
+                        ? Carbon::parse($editEvent->start_date)->format('Y-m-d H:i:s')
+                        : null;
+
+                    // If admin left the old live start in the form, apply pending instead
+                    if ($formStart === null || $formStart === $liveStart) {
+                        $updatePayload['start_date'] = $pendingStart;
+                    }
+                }
+
+                $updatePayload['pending_start_date'] = null;
             }
 
             $editEvent->update($updatePayload);

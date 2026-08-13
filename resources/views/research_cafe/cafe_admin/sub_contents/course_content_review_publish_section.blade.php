@@ -170,10 +170,16 @@
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Date</div>
                         <div class="review-meta-val-lg">{{ $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('d M Y') : '' }}</div>
+                        @if(!empty($editCourse->pending_start_date))
+                            <div class="gen-badge orange mt-1">Updated: {{ \Carbon\Carbon::parse($editCourse->pending_start_date)->format('d M Y') }}</div>
+                        @endif
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Time</div>
                         <div class="review-meta-val-lg">{{ $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->setTimezone('UTC')->format('H:i A') : '' }}</div>
+                        @if(!empty($editCourse->pending_start_date))
+                            <div class="gen-badge orange mt-1">Updated: {{ \Carbon\Carbon::parse($editCourse->pending_start_date)->setTimezone('UTC')->format('H:i A') }}</div>
+                        @endif
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Date</div>

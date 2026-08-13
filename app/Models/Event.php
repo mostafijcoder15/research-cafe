@@ -65,6 +65,7 @@ class Event extends Model
         'venue_country',
 
         'start_date',
+        'pending_start_date',
         'start_time',
         'end_date',
         'end_time',

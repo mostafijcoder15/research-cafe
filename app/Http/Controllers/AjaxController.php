@@ -819,6 +819,35 @@ class AjaxController extends Controller
                 }
             }
 
+            $isLiveOrUpdated = in_array($previousAction, ['publish', 'updated'], true);
+            $liveStart = $editEvent->start_date
+                ? Carbon::parse($editEvent->start_date)->format('Y-m-d H:i:s')
+                : null;
+            $proposedStart = $start_datetime
+                ? Carbon::parse($start_datetime)->format('Y-m-d H:i:s')
+                : null;
+
+            // For published/updated courses: keep live start_date until admin approves
+            $startDatePayload = $proposedStart;
+            $pendingStartPayload = null;
+            if ($isLiveOrUpdated) {
+                if ($proposedStart && $proposedStart !== $liveStart) {
+                    $startDatePayload = $editEvent->start_date;
+                    $pendingStartPayload = $proposedStart;
+                    if (!in_array($step, [2, 3], true)) {
+                        $requestedAction = 'updated';
+                    }
+                } elseif ($proposedStart && $proposedStart === $liveStart) {
+                    // Host reverted to live start — clear pending
+                    $startDatePayload = $editEvent->start_date;
+                    $pendingStartPayload = null;
+                } else {
+                    // No usable start in request — keep current live + pending
+                    $startDatePayload = $editEvent->start_date;
+                    $pendingStartPayload = $editEvent->pending_start_date;
+                }
+            }
+
             $editEvent->update([
                 'action_type'  => $requestedAction,
                 'event_by'     => $req->event_by ?? 'Research Café', 
@@ -832,7 +861,8 @@ class AjaxController extends Controller
                 'venue_city'    => $req->venue_city,
                 'venue_post_code'=> $req->venue_post_code,
                 'venue_country' => $req->venue_country,
-                'start_date'    => $start_datetime, 
+                'start_date'    => $startDatePayload,
+                'pending_start_date' => $pendingStartPayload,
                 'end_date'      => $end_datetime, 
                 'registration_deadline' => $reg_datetime, 
                 'time_zone' => $time_zone,

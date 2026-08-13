@@ -1831,6 +1831,10 @@
                     <input type="hidden" name="id" value="{{ $editCourse->id }}" />
                     <input type="hidden" id="btn_action_type" name="action_type" value="{{ $editCourse->action_type }}" />
                     <input type="hidden" id="current_step" name="current_step" value="1">
+                    @php
+                        $formStartDate = $editCourse->pending_start_date ?: $editCourse->start_date;
+                        $hasPendingStart = !empty($editCourse->pending_start_date);
+                    @endphp
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
                     ══════════════════════════════════════ -->
@@ -1976,12 +1980,15 @@
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
-                                                             <input id="evt-start-date" name="start_date_online" value="{{ $editCourse->session_format === 'online' && $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('Y-m-d') : ''}}"
+                                                             <input id="evt-start-date" name="start_date_online" value="{{ $editCourse->session_format === 'online' && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('Y-m-d') : ''}}"
                                                             class="form-control start_date" type="date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                            @if($hasPendingStart && $editCourse->session_format === 'online')
+                                                                <small class="text-warning d-block mt-1">Updated start awaiting admin approval (live: {{ \Carbon\Carbon::parse($editCourse->start_date)->format('d M Y, H:i') }})</small>
+                                                            @endif
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time <span class="req">*</span></label>
-                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editCourse->session_format === 'online' &&$editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
+                                                            <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editCourse->session_format === 'online' && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6">
                                                             <label class="form-label">End Date <span class="req">*</span></label>
@@ -2032,11 +2039,14 @@
                                                 <div class="row g-2">
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{$editCourse->session_format === 'in_person' && $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('Y-m-d') : ''}}" class="form-control start_date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{$editCourse->session_format === 'in_person' && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('Y-m-d') : ''}}" class="form-control start_date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        @if($hasPendingStart && $editCourse->session_format === 'in_person')
+                                                            <small class="text-warning d-block mt-1">Updated start awaiting admin approval (live: {{ \Carbon\Carbon::parse($editCourse->start_date)->format('d M Y, H:i') }})</small>
+                                                        @endif
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Time <span class="req">*</span></label>
-                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{$editCourse->session_format === 'in_person' && $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
+                                                        <input id="evt-start-time-ip" type="time" name="start_time_ip" value="{{$editCourse->session_format === 'in_person' && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('H:i') : '' }}" class="form-control" oninput="updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">End Date <span class="req">*</span></label>
