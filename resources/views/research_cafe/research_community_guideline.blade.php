@@ -107,12 +107,6 @@
         background: var(--accent-soft); 
         color: var(--accent);
     }
-    .contact-btn{
-        width: 100%;
-        margin-top: 1.5rem;
-        padding: .5rem .75rem;
-        font-size: .85rem;
-    }
 </style>
 @endpush
 @section('content')
@@ -391,7 +385,6 @@
                                 <p class="mb-0">Minor issues usually start with a warning and a request to fix the listing. Serious or repeated breaches can lead to suspension.</p>
                             </div>
                         </div>
-                        <button type="button" class="btn gen_btn contact-btn">Contact the Consultant Team</button>
                     </div>
                 </div>
             </div>
