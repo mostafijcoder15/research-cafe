@@ -940,6 +940,24 @@
     background: #1e7a6a;
     color: #fff;
 }
+.hero .hero-content .sec-eyebrow .gen-badge.awaiting-approval {
+    background: #fbf4d7;
+    color: #d97706;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.hero .hero-content .sec-eyebrow .gen-badge.awaiting-approval .s-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d97706;
+    flex-shrink: 0;
+}
+.hero.with-banner .hero-content .sec-eyebrow.for-banner .gen-badge.awaiting-approval {
+    background: #fbf4d7;
+    color: #d97706;
+}
 </style>
 @endpush
 @section('content')
@@ -1023,8 +1041,9 @@ course-page
                         <div class="sec-eyebrow default">
                             {{$contentType}} Details
                             @if($isUnderReview)
-                                <span class="gen-badge dark-blue">
-                                    This session is under review
+                                <span class="gen-badge awaiting-approval">
+                                    <span class="s-dot"></span>
+                                    {{ $eventDetails->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
                                 </span>
                             @elseif($daysLeft >= 0)
                                 <span class="gen-badge green">
@@ -1046,8 +1065,9 @@ course-page
                         <div class="sec-eyebrow for-banner">
                             <span class="gen-badge me-1">{{$contentType}} Details</span>
                             @if($isUnderReview)
-                                <span class="gen-badge dark-blue">
-                                    This session is under review
+                                <span class="gen-badge awaiting-approval">
+                                    <span class="s-dot"></span>
+                                    {{ $eventDetails->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
                                 </span>
                             @elseif($daysLeft >= 0)
                                 <span class="gen-badge green">
