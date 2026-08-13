@@ -44,6 +44,16 @@ class Event extends Model
         return in_array($this->action_type, [self::ACTION_PENDING, self::ACTION_UPDATED], true);
     }
 
+    /**
+     * pending_start_date is used only AFTER admin has published.
+     * Workflow: draft → pending → publish → (host edits start) updated + pending_start_date
+     * Draft / pending never use pending_start_date.
+     */
+    public function requiresStartDateApproval(): bool
+    {
+        return in_array($this->action_type, [self::ACTION_PUBLISH, self::ACTION_UPDATED], true);
+    }
+
     protected $fillable = [
         'create_type',
         'action_type',

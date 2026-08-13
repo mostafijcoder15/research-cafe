@@ -588,7 +588,8 @@ class AjaxController extends Controller
                 'create_type'  => $req->create_type, // 2 = Workshop; 3 = Course
                 'generate_code'=> $generateCode['code'],
                 'content_serial'=> $generateCode['serial'],
-                'action_type'  => $req->action_type,
+                // New content always starts as draft (submit-for-review → pending; admin approve → publish)
+                'action_type'  => in_array($req->action_type, ['draft', 'pending'], true) ? $req->action_type : 'draft',
                 'event_by'     => $req->event_by ?? 'Research Café',
                 'title'        => $req->title,
                 'summary'      => $req->summary,
@@ -600,7 +601,8 @@ class AjaxController extends Controller
                 'venue_city'    => $req->venue_city,
                 'venue_post_code'=> $req->venue_post_code,
                 'venue_country' => $req->venue_country,
-                'start_date'    => $start_datetime, 
+                'start_date'    => $start_datetime,
+                'pending_start_date' => null,
                 'end_date'      => $end_datetime, 
                 'registration_deadline' => $reg_datetime, 
                 'time_zone' => $time_zone,
@@ -819,7 +821,6 @@ class AjaxController extends Controller
                 }
             }
 
-            $isLiveOrUpdated = in_array($previousAction, ['publish', 'updated'], true);
             $liveStart = $editEvent->start_date
                 ? Carbon::parse($editEvent->start_date)->format('Y-m-d H:i:s')
                 : null;
@@ -827,26 +828,42 @@ class AjaxController extends Controller
                 ? Carbon::parse($start_datetime)->format('Y-m-d H:i:s')
                 : null;
 
-            // For published/updated courses: keep live start_date until admin approves
-            $startDatePayload = $proposedStart;
+            /*
+             | Workflow:
+             |   create → draft
+             |   submit for review → pending
+             |   admin approve → publish
+             |   AFTER publish only:
+             |     - any host change → action_type = updated
+             |     - start date/time changed → also store pending_start_date (keep live start_date)
+             |     - start date/time NOT changed → do NOT write pending_start_date
+             |   draft / pending: always write start_date directly, never pending_start_date
+             */
+            $isAfterPublish = in_array($previousAction, ['publish', 'updated'], true);
+            $startDatePayload = $proposedStart ?: $editEvent->start_date;
             $pendingStartPayload = null;
-            if ($isLiveOrUpdated) {
-                if ($proposedStart && $proposedStart !== $liveStart) {
+
+            if ($isAfterPublish) {
+                $startDateChanged = $proposedStart && $proposedStart !== $liveStart;
+
+                if ($startDateChanged) {
+                    // Keep published live start; record the new start for admin approval
                     $startDatePayload = $editEvent->start_date;
                     $pendingStartPayload = $proposedStart;
                     if (!in_array($step, [2, 3], true)) {
                         $requestedAction = 'updated';
                     }
                 } elseif ($proposedStart && $proposedStart === $liveStart) {
-                    // Host reverted to live start — clear pending
+                    // Start unchanged / reverted to live — no pending record
                     $startDatePayload = $editEvent->start_date;
                     $pendingStartPayload = null;
                 } else {
-                    // No usable start in request — keep current live + pending
+                    // No start in request — preserve current live + any existing pending
                     $startDatePayload = $editEvent->start_date;
                     $pendingStartPayload = $editEvent->pending_start_date;
                 }
             }
+            // else draft/pending: $startDatePayload = proposed start, $pendingStartPayload = null
 
             $editEvent->update([
                 'action_type'  => $requestedAction,

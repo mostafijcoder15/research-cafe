@@ -1829,8 +1829,11 @@ textarea {
                     <input type="hidden" id="btn_action_type" name="action_type" value="{{ $editEvent->action_type }}" />
                     <input type="hidden" id="current_step" name="current_step" value="1">
                     @php
-                        $formStartDate = $editEvent->pending_start_date ?: $editEvent->start_date;
-                        $hasPendingStart = !empty($editEvent->pending_start_date);
+                        $requiresStartApproval = $editEvent->requiresStartDateApproval();
+                        $formStartDate = ($requiresStartApproval && $editEvent->pending_start_date)
+                            ? $editEvent->pending_start_date
+                            : $editEvent->start_date;
+                        $hasPendingStart = $requiresStartApproval && !empty($editEvent->pending_start_date);
                     @endphp
 
                     <!-- ══════════════════════════════════════

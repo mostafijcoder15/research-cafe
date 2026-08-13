@@ -1832,8 +1832,11 @@
                     <input type="hidden" id="btn_action_type" name="action_type" value="{{ $editCourse->action_type }}" />
                     <input type="hidden" id="current_step" name="current_step" value="1">
                     @php
-                        $formStartDate = $editCourse->pending_start_date ?: $editCourse->start_date;
-                        $hasPendingStart = !empty($editCourse->pending_start_date);
+                        $requiresStartApproval = $editCourse->requiresStartDateApproval();
+                        $formStartDate = ($requiresStartApproval && $editCourse->pending_start_date)
+                            ? $editCourse->pending_start_date
+                            : $editCourse->start_date;
+                        $hasPendingStart = $requiresStartApproval && !empty($editCourse->pending_start_date);
                     @endphp
                     <!-- ══════════════════════════════════════
                     PAGE 1 — Session Details
