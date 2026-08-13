@@ -5,7 +5,6 @@
         align-items: center;
         gap: 10px;
         background: var(--success-soft);
-        border: 1px solid #a8dfc4;
         border-radius: var(--radius-sm);
         padding: 10px 14px;
         margin-bottom: 18px;
@@ -30,16 +29,16 @@
         margin-top: 1px;
         font-weight: 500;
     }
-    .gray-box {
-        align-items: center;
-        justify-content: space-between;
-        background: var(--surface-alt);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        padding: 10px 14px;
+    .line-box{
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
         position: relative;
     }
-    .gray-box .btn-rc-light-sm {
+    .line-box:last-child{
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .line-box .btn-rc-light-sm {
         font-size: 11px;
         font-weight: 700;
         color: #372580;
@@ -54,10 +53,23 @@
         top: 10px;
         right: 14px;
     }
-    .gray-box .btn-rc-light-sm:hover {
+    .line-box .btn-rc-light-sm:hover {
         background: #372580;
         color: #fff;
     }
+    .body-inner .line-box .text-value {
+        font-weight: 700;
+    }
+    .line-box #confHost .avatar{
+        width: 30px;
+        height: 30px;
+    }
+    .line-box #confHost .avatar img{
+        margin-top: 2px;
+        border-radius: 8px;
+    }
+
+    
 </style>
 @section('main')
 <div class="body-inner">
@@ -81,11 +93,11 @@
             <div class="conf-status-bar">
                 <div class="conf-status-dot"></div>
                 <div>
-                    <div class="conf-status-text" id="confStatus">✓ Reserved @if($totalPaid > 0)& paid @endif</div>
+                    <div class="conf-status-text" id="confStatus">✓ Reserved @if($totalPaid > 0)& Paid @endif</div>
                     <div class="conf-status-sub" id="confStatusSub">Your place is secured. A confirmation was sent to your registered email.</div>
                 </div>
             </div>
-            <div class="gray-box mb-3">
+            <div class="line-box">
                 <div>
                     <div class="text-label">Booking Reference</div>
                     <div class="text-value">{{$bookingRefNumber->ref_no ?? 'N/A'}}</div>
@@ -103,58 +115,59 @@
                 $isInPerson = $bookingConfirmation->session_format == 'in_person';  
                 
             @endphp
-            <div class="row g-2 mb-3">
-                <div class="col-12">
-                    <div class="gray-box">
-                        <div class="text-label">Session</div>
-                        <div class="text-value" id="confSession">{{ $bookingConfirmation->title }}</div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="gray-box">
+            <div class="line-box">
+                <div class="text-label">Session</div>
+                <div class="text-value" id="confSession">{{ $bookingConfirmation->title }}</div>
+            </div>
+            <div class="line-box">
+                <div class="row">
+                    <div class="col-md-6">
                         <div class="text-label">Date</div>
                         <div class="text-value" id="confDate">{{ $startDateTime->format('l') }}, {{ $startDateTime->format('d M Y') }}</div>
                     </div>
-                </div>
-                <div class="col-6">
-                    <div class="gray-box">
+                    <div class="col-md-6">
                         <div class="text-label">Time</div>
                         <div class="text-value" id="confTime">{{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</div>
                     </div>
                 </div>
-                <div class="col-6">
-                    <div class="gray-box">
+            </div>
+            <div class="line-box">
+                <div class="row">
+                    <div class="col-md-6">
                         <div class="text-label">Format</div>
                         <div class="text-value" id="confFormat">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                     </div>
-                </div>
-                <div class="col-6">
-                    <div class="gray-box">
+                    <div class="col-md-6">
                         <div class="text-label">Amount Paid</div>
                         <div class="text-value" id="confAmount">@if($totalPaid > 0){{ $formattedPaid }} @else Free @endif </div>
                     </div>
                 </div>
-                @php
-                    $hostName = null;
-                    $hostMeta = null;
+            </div>
+            @php
+                $hostName = null;
+                $hostMeta = null;
 
-                    if ($bookingConfirmation->host_type === 'member' && !empty($bookingConfirmation->host_member_id)) {
-                        $hostMember = $bookingConfirmation->hostMember;
-                        $hostName = trim(($hostMember->first_name ?? '') . ' ' . ($hostMember->last_name ?? ''));
-                        $hostMeta = collect([
-                            $hostMember->designation ?? null,
-                            $hostMember->university ?? null,
-                            optional($hostMember->country)->name ?? null,
-                        ])->filter()->implode(' · ');
-                    } elseif ($bookingConfirmation->host_type === 'company' && !empty($bookingConfirmation->host_company_id)) {
-                        $hostName = $bookingConfirmation->hostCompany->name ?? '';
-                    }
-                @endphp
+                if ($bookingConfirmation->host_type === 'member' && !empty($bookingConfirmation->host_member_id)) {
+                    $hostMember = $bookingConfirmation->hostMember;
+                    $hostName = trim(($hostMember->first_name ?? '') . ' ' . ($hostMember->last_name ?? ''));
+                    $hostMeta = collect([
+                        $hostMember->designation ?? null,
+                        $hostMember->university ?? null,
+                        optional($hostMember->country)->name ?? null,
+                    ])->filter()->implode(' · ');
+                } elseif ($bookingConfirmation->host_type === 'company' && !empty($bookingConfirmation->host_company_id)) {
+                    $hostName = $bookingConfirmation->hostCompany->name ?? '';
+                }
+            @endphp
+            <div class="line-box">
                 @if(!empty($hostName))
-                    <div class="col-12">
-                        <div class="gray-box">
-                            <div class="text-label">Host</div>
-                            <div class="text-value" id="confHost">
+                    <div class="text-label">Host</div>
+                    <div class="text-value" id="confHost">
+                        <div class="d-flex gap-2">
+                            <div class="avatar">
+                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Flag">
+                            </div>
+                            <div class="d-flex flex-column">
                                 {{ $hostName }}
                                 @if(!empty($hostMeta))
                                     <span class="text-label d-block mt-1 mb-0">{{ $hostMeta }}</span>

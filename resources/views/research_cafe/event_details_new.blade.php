@@ -163,6 +163,14 @@
     width: 20px;
     border-radius: 4px;
 }
+.status-bar .creator-msg {
+    font-size: .85rem;
+}
+.status-bar .creator-msg .fi {
+    top: 2px;
+    position: relative;
+    margin-right: 4px;
+}
 
 /* ── Cards ── */
 .review-banner-placeholder {
@@ -1216,6 +1224,10 @@ course-page
                 <!-- ── Status Bar ── -->
                 <div class="status-bar mb-4">
                     <div class="container-fluid d-flex align-items-center justify-content-between">
+                        {{-- <div class="creator-msg">
+                            <i class="fi fi-rr-employee-man-alt"></i>
+                            You're the Tutor / Facilitator for this session
+                        </div> --}}
                         <div class="event-by big">
                             <img src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
                             <div class="flex-info">

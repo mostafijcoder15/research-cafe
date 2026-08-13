@@ -204,6 +204,9 @@
 	flex-direction: column;
 	gap: .6rem;
 	flex-shrink: 0;
+
+    height: 5.75rem;
+    justify-content: flex-end;
 }
 .link-reveal.locked{
     background: var(--surface-alt);
@@ -786,7 +789,7 @@
                                     @if($hostName)
                                     <div class="item"><i class="fi fi-rr-user"></i>{{ $hostName }}</div>
                                     @endif
-                                    <div class="item"><i class="fi fi-rr-book-alt"></i>Ref: <strong>{{$nextBooking->ref_no ?? 'N/A'}}</strong></div>
+                                    <div class="item"><i class="fi fi-rr-book-alt"></i>Booking Ref. <strong>{{$nextBooking->ref_no ?? 'N/A'}}</strong></div>
                                 </div>
                                 @if($isOnline)
                                     @if($showMeetingLink && $nextBooking->venue_session_link)
@@ -823,7 +826,7 @@
                             </div>
                             <div class="next-actions">
                                 @if($isInPerson)
-                                    <button class="btn-rc-light d-block mb-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$nextBooking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                                    <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$nextBooking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
                                 @endif
                                 @if(!$isFree && !empty($amount))
                                     <button class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ $create_type[$nextBooking->create_type] ?? '' }} - RESERVE A SEAT">Confirmation</button>
