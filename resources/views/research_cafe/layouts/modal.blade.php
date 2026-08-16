@@ -186,6 +186,10 @@
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
 }
+
+#modal_page.consultancy-terms-modal .modal-dialog {
+    max-width: 60rem;
+}
 </style>
 
 @if(Request::is([
@@ -328,34 +332,88 @@ $(function(){
         });
 
         });
+    // $(document).on('click', '.open_modal_page', function(){ 
+    //     let url=$(this).data('url');  
+    //     let title=$(this).data('title'); 
+    //     if(!title) title='Modal Form'; 
+    //     $('.modal-title').html(title); 
+    //     //$('#modal_page').modal({show:true});
+    //     let eye_brow = $(this).data('eye_brow'); 
+    //     if(!eye_brow) eye_brow = ''; 
+    //     $('.modal-eye_brow').html(eye_brow);
+
+    //     let open_modal = new bootstrap.Modal('#modal_page', {
+    //       keyboard: false
+    //     });
+
+    //     open_modal.show(); 
+    //     $('.site-header').css({
+    //       'z-index': '1'
+    //     });
+    //     $('.modal-body').load(url, null, function(){ 
+    //       $('.tooltips').tooltip();
+    //     });
+    //     $('#modal_page').off('hidden.bs.modal').on('hidden.bs.modal', function () {
+    //         $('.site-header').css({
+    //             'z-index': ''
+    //         });
+    //     });
+
+    // }); 
+
     $(document).on('click', '.open_modal_page', function(){ 
-        let url=$(this).data('url');  
-        let title=$(this).data('title'); 
-        if(!title) title='Modal Form'; 
+
+        let url = $(this).data('url');  
+        let title = $(this).data('title'); 
+
+        if(!title) title = 'Modal Form'; 
+
         $('.modal-title').html(title); 
-        //$('#modal_page').modal({show:true});
+
         let eye_brow = $(this).data('eye_brow'); 
+
         if(!eye_brow) eye_brow = ''; 
+
         $('.modal-eye_brow').html(eye_brow);
 
+
+        // Get custom modal class
+        let modalClass = $(this).data('modal-class');
+
+        // Remove previously added custom classes
+        $('#modal_page').removeClass('consultancy-modal');
+
+        // Add custom class if provided
+        if(modalClass) {
+            $('#modal_page').addClass(modalClass);
+        }
+
+
         let open_modal = new bootstrap.Modal('#modal_page', {
-          keyboard: false
+            keyboard: false
         });
 
         open_modal.show(); 
+
         $('.site-header').css({
-          'z-index': '1'
+            'z-index': '1'
         });
+
         $('.modal-body').load(url, null, function(){ 
-          $('.tooltips').tooltip();
+            $('.tooltips').tooltip();
         });
+
         $('#modal_page').off('hidden.bs.modal').on('hidden.bs.modal', function () {
+
             $('.site-header').css({
                 'z-index': ''
             });
+
+            // Remove custom class when modal closes
+            $('#modal_page').removeClass(modalClass);
         });
 
-    }); 
+    });
    
   $('.tooltips').tooltip();
 
