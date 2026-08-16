@@ -1,7 +1,7 @@
 @extends('modal_pages.base')
 <style>
     .consultant-term .scroll_bar {
-        height: calc(100vh - 11rem);
+        height: calc(65vh - 11rem);
     }
     .consultant-term .msg-box {
         display: flex;
