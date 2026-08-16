@@ -477,6 +477,17 @@
 	letter-spacing: -0.3px;
 	line-height: 1.2;
 }
+.reg-card .booking-ref {
+	margin-top: 10px;
+}
+.reg-card .booking-ref .item {
+	color: #fff;
+    font-weight: 300;
+}
+.reg-card .booking-ref .item strong {
+	color: #fff;
+    margin-left: 2px;
+}
 .reg-card .reg-sub {
 	font-size: 12px;
 	color: rgba(255, 255, 255, 0.6);
@@ -1599,6 +1610,12 @@ course-page
                                         </div>
                                         <div class="reg-heading">
                                             Registration Confirmed
+                                        </div>
+                                        <div class="icon-text booking-ref">
+                                            <div class="item">
+                                                <i class="fi fi-rr-book-alt"></i>
+                                                Booking Ref. <strong>5541121</strong>
+                                            </div>
                                         </div>
                                     @endif
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
