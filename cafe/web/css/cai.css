@@ -792,7 +792,7 @@ input.form-control, select.form-control, textarea.form-control {
     color: var(--navy);
 }
 .bold-line {
-    font-size: 13px !important;
+    font-size: 20px !important;
     font-weight: 700;
     color: var(--navy);
     margin-bottom: .3rem;
