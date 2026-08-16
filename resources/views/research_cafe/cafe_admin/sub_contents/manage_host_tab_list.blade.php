@@ -31,15 +31,14 @@
 
             $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
             $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
-            $regDateTime = \Carbon\Carbon::parse($event->registration_deadline, $tz);
+            $regDateTime = event_registration_deadline($event);
 
             $duration = $startDateTime->diff($endDateTime);
 
             $isEnded = $now->greaterThan($endDateTime);  
             
-            $daysLeft = !empty($event->registration_deadline)
-                ? (int) now()->diffInDays(\Carbon\Carbon::parse($event->registration_deadline, 'UTC'), false)
-                : -1;
+            $daysLeft = event_registration_days_left($event);
+            $registrationClosed = is_event_registration_closed($event);
 
             $month = $startDateTime->format('M');      // May
             $day = $startDateTime->format('d');        // 17
@@ -78,12 +77,14 @@
                                     <span class="gen-badge green ms-1">
                                         <i class="fi fi-rr-calendar-xmark"></i>
                                         
-                                        @if($daysLeft > 0)
+                                        @if($registrationClosed)
+                                          <span class="text-danger"> Registration Closed </span>
+                                        @elseif($daysLeft > 0 && $regDateTime)
                                             Registration closes on {{ $regDateTime->format('d M Y') }}  <span class="mx-1">&bull;</span>   {{ $daysLeft }} Days left
-                                        @elseif($daysLeft === 0)
+                                        @elseif($daysLeft === 0 && $regDateTime)
                                            Registration closes on {{ $regDateTime->format('d M Y') }}  <span class="mx-1">&bull;</span> Last day
                                         @else
-                                          <span class="text-danger"> Registration Closed </span>
+                                          Registration Open
                                         @endif
                                     </span>
                                     <div class="bold-line hov_clr">

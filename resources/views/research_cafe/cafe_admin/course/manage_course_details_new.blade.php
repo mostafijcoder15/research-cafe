@@ -1256,18 +1256,8 @@
 
                                     $isPublished = $courseDetails->action_type == 'publish';  
 
-                                    $reg_deadline = null; 
-
-                                    if (!empty($courseDetails->registration_deadline)) {
-                                        $reg_deadline = \Carbon\Carbon::parse(
-                                            $courseDetails->registration_deadline,
-                                            'UTC'
-                                        );
-                                    }
-
-                                    $isRegEnded = $reg_deadline
-                                        ? now()->diffInDays($reg_deadline, false) < 0
-                                        : false;
+                                    $reg_deadline = event_registration_deadline($courseDetails);
+                                    $isRegEnded = is_event_registration_closed($courseDetails);
 
                                     $eventEndDateTime = null;
 
@@ -1868,23 +1858,16 @@
                                             </span>
                                         </div>
                                     
-                                        @php 
-                                            $daysRemaining = null;
-                                            $deadlineDateTime = $courseDetails->registration_deadline;
-
-                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                            $now = \Carbon\Carbon::now();
-
-                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                        @php
+                                            $daysRemaining = event_registration_days_left($courseDetails);
                                         @endphp
-                                        @if($deadline->isPast())
+                                        @if(is_event_registration_closed($courseDetails))
                                             <div class="info-hint--warning">
                                                 <span class="gen-badge red">Registration closed</span>
                                             </div>
-
-                                        @elseif($daysRemaining == 0)
-                                            <div class="info-hint--warning">Deadline is today</div> 
-                                        @else
+                                        @elseif($daysRemaining === 0)
+                                            <div class="info-hint--warning">Deadline is today</div>
+                                        @elseif($daysRemaining > 0)
                                             <div class="info-hint--warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </div>

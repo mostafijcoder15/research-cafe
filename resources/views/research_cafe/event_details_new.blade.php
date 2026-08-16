@@ -134,6 +134,9 @@
 }
 .status-bar .event-by img {
     border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
 }
 .status-bar .event-by .flex-info {
     flex: 1;
@@ -1054,8 +1057,9 @@ course-page
                         @endif
                         @php
                             $isUnderReview = in_array($eventDetails->action_type, ['pending', 'updated'], true);
-                            $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
-                            $daysLeft = now()->diffInDays($deadlineDate, false);
+                            $deadlineInEventTz = event_registration_deadline($eventDetails);
+                            $daysLeft = event_registration_days_left($eventDetails);
+                            $registrationClosed = is_event_registration_closed($eventDetails);
                         @endphp
                         <div class="sec-eyebrow default">
                             {{$contentType}} Details
@@ -1064,15 +1068,17 @@ course-page
                                     <span class="s-dot"></span>
                                     {{ $eventDetails->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
                                 </span>
-                            @elseif($daysLeft >= 0)
+                            @elseif(!$registrationClosed)
                                 <span class="gen-badge green">
                                     <span class="pulse-dot"></span>
                                     Registration Open
-                                    <span class="mx-1">&bull;</span>
-                                    @if($daysLeft > 0)
-                                        <span class="days">{{ $daysLeft }} days left</span>
-                                    @else
-                                        <span class="days">Last day</span>
+                                    @if($daysLeft !== null && $daysLeft >= 0)
+                                        <span class="mx-1">&bull;</span>
+                                        @if($daysLeft > 0)
+                                            <span class="days">{{ $daysLeft }} days left</span>
+                                        @else
+                                            <span class="days">Last day</span>
+                                        @endif
                                     @endif
                                 </span>
                             @else
@@ -1088,15 +1094,17 @@ course-page
                                     <span class="s-dot"></span>
                                     {{ $eventDetails->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
                                 </span>
-                            @elseif($daysLeft >= 0)
+                            @elseif(!$registrationClosed)
                                 <span class="gen-badge green">
                                     <span class="pulse-dot"></span>
                                     Registration Open
-                                    <span class="mx-1">&bull;</span>
-                                    @if($daysLeft > 0)
-                                        <span class="days">{{ $daysLeft }} days left</span>
-                                    @else
-                                        <span class="days">Last day</span>
+                                    @if($daysLeft !== null && $daysLeft >= 0)
+                                        <span class="mx-1">&bull;</span>
+                                        @if($daysLeft > 0)
+                                            <span class="days">{{ $daysLeft }} days left</span>
+                                        @else
+                                            <span class="days">Last day</span>
+                                        @endif
                                     @endif
                                 </span>
                             @else
@@ -1240,7 +1248,13 @@ course-page
                             You're the Tutor / Facilitator for this session
                         </div> --}}
                         <div class="event-by big">
-                            <img src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png" height="32" alt="">
+                            @php
+                                $statusBarPhoto = 'https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png';
+                                if (($isCreator ?? false) && !empty($cafeUser?->profile_photo)) {
+                                    $statusBarPhoto = tmp_aws_media($cafeUser->profile_photo);
+                                }
+                            @endphp
+                            <img src="{{ $statusBarPhoto }}" height="32" width="32" alt="">
                             <div class="flex-info">
                                 @if($isCreator ?? false)
                                     @php
@@ -1475,9 +1489,9 @@ course-page
                                 <div class="rc-card pb mb-3 session-user">
                                     <div class="host-sec-title">
                                         @if($eventDetails->create_type == "workshop")
-                                            Tutor's Profile
+                                            You're the Tutor
                                         @elseif($eventDetails->create_type == "course")
-                                            Instructor's Profile
+                                            You're the Instructor
                                         @endif
                                     </div>
                                     <div class="row">
@@ -1567,14 +1581,6 @@ course-page
                                     $isFull = $remaining === 0;
                                     $is_booked = false;
                                     $reserved = null;
-                                    $registrationClosed = false;
-                                    $isUnderReview = in_array($eventDetails->action_type, ['pending', 'updated'], true);
-
-                                    if (!empty($eventDetails->registration_deadline)) {
-                                        $deadlineDate = \Carbon\Carbon::parse($eventDetails->registration_deadline, 'UTC');
-                                        $daysLeftForReg = now()->diffInDays($deadlineDate, false);
-                                        $registrationClosed = $daysLeftForReg < 0;
-                                    }
 
                                     if (!empty($cafeUser?->id)) {
                                         $is_booked = \DB::table('seat_reservation_memberships')
@@ -1611,12 +1617,14 @@ course-page
                                         <div class="reg-heading">
                                             Registration Confirmed
                                         </div>
-                                        <div class="icon-text booking-ref">
-                                            <div class="item">
-                                                <i class="fi fi-rr-book-alt"></i>
-                                                Booking Ref. <strong>5541121</strong>
+                                        @if(!empty($reserved->ref_no))
+                                            <div class="icon-text booking-ref">
+                                                <div class="item">
+                                                    <i class="fi fi-rr-book-alt"></i>
+                                                    Booking Ref. <strong>{{ $reserved->ref_no }}</strong>
+                                                </div>
                                             </div>
-                                        </div>
+                                        @endif
                                     @endif
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
                                 </div>
@@ -1629,10 +1637,15 @@ course-page
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
                                         @if($registrationClosed)
-                                            Registration closed on {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y') }}
+                                            Registration closed on {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
                                         @else
-                                            Registration closes {{ \Carbon\Carbon::parse($eventDetails->registration_deadline)->format('d M, Y') }}
+                                            Registration closes {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
                                         @endif
+                                    </div>
+                                @elseif($registrationClosed && !$is_booked)
+                                    <div class="reg-deadline">
+                                        <i class="fi fi-rr-clock"></i>
+                                        Registration closed
                                     </div>
                                 @elseif($reserved)
                                     <div class="reg-deadline">

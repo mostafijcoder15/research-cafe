@@ -778,9 +778,8 @@ font-size: .9rem;
                                         @endif --}}
                                         @if(!empty($latestEvent->registration_deadline))
                                             @php
-                                                $deadlineStr = $latestEvent->registration_deadline;
-                                                $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
-                                                $daysLeft = now()->diffInDays($deadlineDate, false);
+                                                $deadlineDate = event_registration_deadline($latestEvent);
+                                                $daysLeft = event_registration_days_left($latestEvent);
                                             @endphp
                                         <div class="flex-box">
                                             <div class="flex-icon">
@@ -1001,7 +1000,7 @@ font-size: .9rem;
                                                     ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
-                                                $regDeadline  = \Carbon\Carbon::parse($event->registration_deadline, $tz);
+                                                $regDeadline = event_registration_deadline($event);
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">

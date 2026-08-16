@@ -362,15 +362,14 @@
                                 $now = \Carbon\Carbon::now($tz);
                                 $startDateTime = \Carbon\Carbon::parse($sessionDetails->start_date, $tz);
                                 $endDateTime = \Carbon\Carbon::parse($sessionDetails->end_date, $tz);
-                                $regDateTime = \Carbon\Carbon::parse($sessionDetails->registration_deadline, $tz);
+                                $regDateTime = event_registration_deadline($sessionDetails);
 
                                 $duration = $startDateTime->diff($endDateTime);
 
                                 $isEnded = $now->greaterThan($endDateTime);
 
-                                $daysLeft = !empty($sessionDetails->registration_deadline)
-                                    ? (int) now()->diffInDays(\Carbon\Carbon::parse($sessionDetails->registration_deadline, 'UTC'), false)
-                                    : -1;
+                                $daysLeft = event_registration_days_left($sessionDetails);
+                                $registrationClosed = is_event_registration_closed($sessionDetails);
 
                                 $totalReg = $sessionDetails->event_reg_members_count ?? 0;
                                 $maxCapacity = (int) ($sessionDetails->capacity ?? 0);
@@ -470,7 +469,7 @@
                                             <div class="stat-value">1</div>
                                             <div class="stat-label">Last Day</div>
                                         </div> 
-                                    @else
+                                    @elseif($registrationClosed)
                                         <div class="stat-card">
                                             <div class="stat-value">0</div>
                                             <div class="stat-label">Closed</div>

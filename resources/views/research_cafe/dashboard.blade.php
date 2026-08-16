@@ -2083,29 +2083,19 @@
                                                     @endif
 
                                                     @php
-                                                        $daysRemaining = null;
+                                                        $registrationClosed = is_event_registration_closed($course);
+                                                        $daysRemaining = event_registration_days_left($course);
                                                     @endphp
 
-                                                    @if(!empty($course->registration_deadline))
-                                                        @php
-                                                            $deadlineDateTime = $course->registration_deadline . ' ' . ($course->registration_deadline_time ?? '23:59:59');
-
-                                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                                            $now = \Carbon\Carbon::now();
-
-                                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
-                                                        @endphp
-
-                                                        @if($deadline->isPast())
-                                                            <span class="mx-1">&bull;</span>
-                                                            Registration closed
-                                                        @elseif($daysRemaining == 0)
-                                                            <span class="mx-1">&bull;</span>
-                                                            Deadline is today
-                                                        @else
-                                                            <span class="mx-1">&bull;</span>
-                                                            {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                        @endif 
+                                                    @if($registrationClosed)
+                                                        <span class="mx-1">&bull;</span>
+                                                        Registration closed
+                                                    @elseif($daysRemaining === 0)
+                                                        <span class="mx-1">&bull;</span>
+                                                        Deadline is today
+                                                    @elseif($daysRemaining > 0)
+                                                        <span class="mx-1">&bull;</span>
+                                                        {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                                     @endif
                                                 </div>
                                             </div>

@@ -671,10 +671,8 @@ font-size: .9rem;
                                             </div>
                                         </div>
                                         @php
-                                            $deadlineDateTime = $latestCourse->registration_deadline;
-
-                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
-                                            $courseDaysLeft = now()->diffInDays($deadline, false); 
+                                            $deadline = event_registration_deadline($latestCourse);
+                                            $courseDaysLeft = event_registration_days_left($latestCourse);
                                         @endphp
 
                                         @if(!empty($deadline))
@@ -765,15 +763,7 @@ font-size: .9rem;
                                                 : number_format($amount, 2);
 
                                             // Registration deadline check
-                                            $registrationClosed = false;
-
-                                            if (!empty($latestCourse->registration_deadline)) {
-                                                $deadline = \Carbon\Carbon::parse($latestCourse->registration_deadline, 'UTC');
-                                                $registrationClosed = now()->diffInDays($deadline, false) < 0;
-                                            }
-
-                                            // Disable registration if full OR deadline passed
-                                            // $isClosed = (!$isFree && !empty($amount)) || $registrationClosed;
+                                            $registrationClosed = is_event_registration_closed($latestCourse);
                                             $isClosed = $registrationClosed;
                                         @endphp
 
@@ -880,7 +870,7 @@ font-size: .9rem;
                                                     ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
-                                                $regDeadline  = \Carbon\Carbon::parse($event->registration_deadline, $tz);
+                                                $regDeadline = event_registration_deadline($event);
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">

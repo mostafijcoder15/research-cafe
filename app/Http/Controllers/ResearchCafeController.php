@@ -666,6 +666,10 @@ class ResearchCafeController extends Controller
             'hostCompany',
         ])->withCount('event_reg_members')->findOrFail($id);
 
+        if (is_event_registration_closed($featuredEvent)) {
+            return redirect('/event/details/' . $id)
+                ->with('error', 'Registration has closed for this session.');
+        }
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
 

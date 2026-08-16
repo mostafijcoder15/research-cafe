@@ -497,7 +497,7 @@ font-size: .9rem;
                                                     ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
-                                                $regDeadline  = \Carbon\Carbon::parse($event->registration_deadline, $tz);
+                                                $regDeadline = event_registration_deadline($event);
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
