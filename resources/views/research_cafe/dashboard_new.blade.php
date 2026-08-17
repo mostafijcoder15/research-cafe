@@ -1854,9 +1854,8 @@
                                         @endif --}}
                                         @if(!empty($latestEvent->registration_deadline))
                                             @php
-                                                $deadlineStr = $latestEvent->registration_deadline;
-                                                $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
-                                                $daysLeft = now()->diffInDays($deadlineDate, false);
+                                                $deadlineDate = event_registration_deadline($latestEvent);
+                                                $daysLeft = event_registration_days_left($latestEvent);
                                             @endphp
                                         <div class="flex-box">
                                             <div class="flex-icon">
@@ -2034,15 +2033,7 @@
                                         $showLimited = $percentBooked >= 80;
 
                                         // Registration deadline check
-                                        $registrationClosed = false;
-
-                                        if (!empty($latestEvent->registration_deadline)) {
-                                            $deadline = \Carbon\Carbon::parse($latestEvent->registration_deadline, 'UTC');
-                                            $registrationClosed = now()->diffInDays($deadline, false) < 0;
-                                        }
-
-                                        // Disable registration if full OR deadline passed
-                                        // $isClosed = $isFull || $registrationClosed;
+                                        $registrationClosed = is_event_registration_closed($latestEvent);
                                         $isClosed = $registrationClosed;
 
 
@@ -2215,8 +2206,7 @@
                                             </div>
                                             @if(!empty($event->registration_deadline) && !$is_booked)
                                                 @php
-                                                    $deadlineStr = $event->registration_deadline;
-                                                    $deadlineDate = \Carbon\Carbon::parse($deadlineStr, 'UTC');
+                                                    $deadlineDate = event_registration_deadline($event);
                                                 @endphp
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes
@@ -2476,10 +2466,8 @@
                                                 </div>
                                             </div>
                                             @php
-                                                $deadlineDateTime = $latestWorkshop->registration_deadline;
-
-                                                $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
-                                                $workDaysLeft = now()->diffInDays($deadline, false);
+                                                $deadline = event_registration_deadline($latestWorkshop);
+                                                $workDaysLeft = event_registration_days_left($latestWorkshop);
                                             @endphp
                                             @if($deadline)
                                             <div class="flex-box">
@@ -2575,14 +2563,7 @@
                                                         ? ($seatsLeft / $capacity) * 100
                                                         : 0;
                                                 // Registration deadline check
-                                                $registrationClosed = false;
-
-                                                if (!empty($latestWorkshop->registration_deadline)) {
-                                                    $deadline = \Carbon\Carbon::parse($latestWorkshop->registration_deadline, 'UTC');
-                                                    $registrationClosed = now()->diffInDays($deadline, false) < 0;
-                                                }
-
-                                                // Disable registration if full OR deadline passed
+                                                $registrationClosed = is_event_registration_closed($latestWorkshop);
                                                 $isClosed = $registrationClosed;
                                             @endphp
                                             <div class="d-flex mb-2">
@@ -2649,7 +2630,7 @@
                                                     ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
-                                                $regDeadline  = \Carbon\Carbon::parse($workshop->registration_deadline, 'UTC');
+                                                $regDeadline = event_registration_deadline($workshop);
 
                                                 $is_booked = false;
                                                 $reserved = null;
@@ -3000,10 +2981,8 @@
                                                 </div>
                                             </div>
                                             @php
-                                                $deadlineDateTime = $latestCourse->registration_deadline;
-
-                                                $deadline  = \Carbon\Carbon::parse($deadlineDateTime, 'UTC');
-                                                $courseDaysLeft = now()->diffInDays($deadline, false); 
+                                                $deadline = event_registration_deadline($latestCourse);
+                                                $courseDaysLeft = event_registration_days_left($latestCourse);
                                             @endphp
 
                                             @if(!empty($deadline))
@@ -3094,15 +3073,7 @@
                                                     : number_format($amount, 2);
 
                                                 // Registration deadline check
-                                                $registrationClosed = false;
-
-                                                if (!empty($latestCourse->registration_deadline)) {
-                                                    $deadline = \Carbon\Carbon::parse($latestCourse->registration_deadline, 'UTC');
-                                                    $registrationClosed = now()->diffInDays($deadline, false) < 0;
-                                                }
-
-                                                // Disable registration if full OR deadline passed
-                                                // $isClosed = (!$isFree && !empty($amount)) || $registrationClosed;
+                                                $registrationClosed = is_event_registration_closed($latestCourse);
                                                 $isClosed = $registrationClosed;
                                             @endphp
 
@@ -3175,7 +3146,7 @@
                                                     ? number_format($amount, 0)
                                                     : number_format($amount, 2);
 
-                                                $regDeadline  = \Carbon\Carbon::parse($course->registration_deadline, 'UTC');
+                                                $regDeadline = event_registration_deadline($course);
 
                                                 $is_booked = false;
                                                 $reserved = null;

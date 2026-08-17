@@ -287,27 +287,21 @@
                                     </span>
                                 </div>
                                 <div class="item">
-                                     @php 
-                                        // $date_time = $event->start_date . ' ' . $event->start_time;
-
-                                        $deadlineDateTime = $eventDetails->registration_deadline . ' ' . $eventDetails->registration_deadline_time;
-
-                                        $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                        $now = \Carbon\Carbon::now();
-
-                                        $daysRemaining  = $now->diffInDays($deadline, false);
-                                    @endphp 
+                                     @php
+                                        $registrationClosed = is_event_registration_closed($eventDetails);
+                                        $daysRemaining = event_registration_days_left($eventDetails);
+                                    @endphp
                                     
                                     <i class="fi fi-rr-calendar-exclamation"></i>
                                     Deadline: 
-                                    @if($deadline->isFuture())
+                                    @if($registrationClosed)
+                                        <span class="bold">Registration closed</span>
+                                    @elseif($daysRemaining === 0)
+                                        <span class="bold">Deadline is today</span>
+                                    @elseif($daysRemaining > 0)
                                         <span class="bold">
                                             {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                         </span>
-                                    @elseif($deadline->isToday())
-                                        <span class="bold">Deadline is today</span>
-                                    @else
-                                        <span class="bold">Registration closed</span>
                                     @endif
                                     {{-- <span class="bold">10 Days left</span> --}}
                                 </div>

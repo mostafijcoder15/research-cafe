@@ -289,35 +289,33 @@
                                     </div>
                                     <div class="right">
                                         <div class="row">
-                                            @php 
-                                                $now = \Carbon\Carbon::now(); 
-                                                $deadlineDateTime = $event->registration_deadline . ' ' . $event->registration_deadline_time; 
-                                                $deadline  = \Carbon\Carbon::parse($deadlineDateTime); 
-                                                $daysRemaining  = $now->diffInDays($deadline, false);  
+                                            @php
+                                                $registrationClosed = is_event_registration_closed($event);
+                                                $daysRemaining = event_registration_days_left($event);
+                                                $deadline = event_registration_deadline($event);
                                             @endphp
                                             <div class="col-md-6">
-                                                @if($event->registration_deadline_time)
+                                                @if($deadline)
                                                     <span class="bold_text">Deadline - </span>
-                                                    {{ $event->registration_deadline ?  date('d M Y', strtotime($event->registration_deadline)) : ''}}
+                                                    {{ $deadline->format('d M Y') }}
                                                 @endif
-                                                @if($deadline->isFuture()) 
+                                                @if($registrationClosed)
+                                                    <span class="text-muted mx-1">&bull;</span>
+                                                    <span class="deadline text-warning">
+                                                        <i class="fi fi-rr-triangle-warning"></i>
+                                                        Closed
+                                                    </span>
+                                                @elseif($daysRemaining === 0)
+                                                    <span class="text-muted mx-1">&bull;</span>
+                                                    <span class="deadline text-warning">
+                                                        <i class="fi fi-rr-triangle-warning"></i>
+                                                        Deadline is today
+                                                    </span>
+                                                @elseif($daysRemaining > 0)
                                                     <span class="text-muted mx-1">&bull;</span>
                                                     <span class="deadline text-warning">
                                                         <i class="fi fi-rr-triangle-warning"></i>
                                                         {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
-                                                    </span>
-                                                    
-                                                @elseif($deadline->isToday())
-                                                    <span class="text-muted mx-1">&bull;</span>
-                                                    <span class="deadline text-warning">
-                                                        <i class="fi fi-rr-triangle-warning"></i>
-                                                        Deadline is today 
-                                                    </span>
-                                                @else
-                                                    <span class="text-muted mx-1">&bull;</span>
-                                                    <span class="deadline text-warning">
-                                                        <i class="fi fi-rr-triangle-warning"></i>
-                                                        Closed 
                                                     </span>
                                                 @endif  
                                             </div>

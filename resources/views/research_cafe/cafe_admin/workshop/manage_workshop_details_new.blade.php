@@ -1255,8 +1255,7 @@
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 @php
-                                    $registrationClosed = !empty($workshopDetails->registration_deadline)
-                                        && now()->diffInDays(\Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC'), false) < 0;
+                                    $registrationClosed = is_event_registration_closed($workshopDetails);
 
                                     $tz = event_timezone($workshopDetails->time_zone);
                                     $now = \Carbon\Carbon::now($tz); 
@@ -1279,15 +1278,8 @@
 
                                     $isPublished = $workshopDetails->action_type == 'publish';  
 
-                                    $reg_deadline = null; 
-
-                                    if (!empty($workshopDetails->registration_deadline)) {
-                                        $reg_deadline = \Carbon\Carbon::parse($workshopDetails->registration_deadline, 'UTC');
-                                    }
-
-                                    $isRegEnded = $reg_deadline
-                                        ? now()->diffInDays($reg_deadline, false) < 0
-                                        : false;
+                                    $reg_deadline = event_registration_deadline($workshopDetails);
+                                    $isRegEnded = is_event_registration_closed($workshopDetails);
 
                                     $eventEndDateTime = null;
 
@@ -1862,23 +1854,16 @@
                                             </span>
                                         </div>
                                     
-                                        @php 
-                                            $daysRemaining = null;
-                                            $deadlineDateTime = $workshopDetails->registration_deadline;
-
-                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                            $now = \Carbon\Carbon::now();
-
-                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
+                                        @php
+                                            $daysRemaining = event_registration_days_left($workshopDetails);
                                         @endphp
-                                        @if($deadline->isPast())
+                                        @if(is_event_registration_closed($workshopDetails))
                                             <div class="info-hint--warning">
                                                 <span class="gen-badge red">Registration closed</span>
                                             </div>
-
-                                        @elseif($daysRemaining == 0)
-                                            <div class="info-hint--warning">Deadline is today</div> 
-                                        @else
+                                        @elseif($daysRemaining === 0)
+                                            <div class="info-hint--warning">Deadline is today</div>
+                                        @elseif($daysRemaining > 0)
                                             <div class="info-hint--warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </div>

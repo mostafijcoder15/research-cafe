@@ -1981,7 +1981,7 @@ textarea {
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
                                                             <input id="evt-start-date" name="start_date_online" value="{{ $editEvent->session_format === 'online' && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('Y-m-d') : ''}}"
-                                                            class="form-control start_date" type="date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                            class="form-control start_date" type="date" min="2026-10-01" onfocus="if(!this.value)this.value='2026-10-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                             @if($hasPendingStart && $editEvent->session_format === 'online')
                                                                 <small class="text-warning d-block mt-1">Updated start awaiting admin approval (live: {{ \Carbon\Carbon::parse($editEvent->start_date)->format('d M Y, H:i') }})</small>
                                                             @endif
@@ -2039,7 +2039,7 @@ textarea {
                                                 <div class="row g-2">
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{ $editEvent->session_format === 'in_person' && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('Y-m-d') : ''}}" class="form-control start_date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" value="{{ $editEvent->session_format === 'in_person' && $formStartDate ? \Carbon\Carbon::parse($formStartDate)->format('Y-m-d') : ''}}" class="form-control start_date" min="2026-10-01" onfocus="if(!this.value)this.value='2026-10-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                         @if($hasPendingStart && $editEvent->session_format === 'in_person')
                                                             <small class="text-warning d-block mt-1">Updated start awaiting admin approval (live: {{ \Carbon\Carbon::parse($editEvent->start_date)->format('d M Y, H:i') }})</small>
                                                         @endif
@@ -2705,7 +2705,7 @@ textarea {
         pill.style.display = 'none';
     }
 
-    const MIN_EVENT_START_DATE = '2026-09-01';
+    const MIN_EVENT_START_DATE = '2026-10-01';
 
     function setMinEndDate() {
         const startDateIp = document.getElementById('evt-start-date-ip')?.value || '';

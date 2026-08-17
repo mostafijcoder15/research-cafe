@@ -17,7 +17,17 @@ class StripePaymentController extends Controller
     public function stripePost(Request $request){ 
  
         $user = Auth::guard('researchcafe')->user();
-        $now = now(); 
+        $now = now();
+
+        $event = Event::with(['hostMember', 'hostCompany'])->find($request->event_id);
+
+        if (!$event) {
+            return back()->with('error', 'Session not found.');
+        }
+
+        if (is_event_registration_closed($event)) {
+            return back()->with('error', 'Registration has closed for this session.');
+        }
 
         $payment_status = 'free';
         $payment_method = null;
@@ -45,8 +55,6 @@ class StripePaymentController extends Controller
             $payment_method = 'card';
         } 
         
-        $event = Event::with(['hostMember', 'hostCompany'])->find($request->event_id);
-
         $paymentDetails = new SeatReservationMembership;
         $paymentDetails->member_id = $user->id;
         $paymentDetails->event_id = $request->event_id;

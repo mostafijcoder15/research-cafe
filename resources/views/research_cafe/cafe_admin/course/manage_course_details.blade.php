@@ -321,32 +321,20 @@
                                     </div>
                                 @endif
 
-                                @php 
-                                    $daysRemaining = null;
+                                @php
+                                    $daysRemaining = event_registration_days_left($courseDetails);
                                 @endphp
 
-                                @if(!empty($courseDetails->registration_deadline))
+                                @if(is_event_registration_closed($courseDetails) || $daysRemaining !== null)
                                     <div class="item">
-
-                                        @php
-                                            $deadlineDateTime = $courseDetails->registration_deadline . ' ' . ($courseDetails->registration_deadline_time ?? '23:59:59');
-
-                                            $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                            $now = \Carbon\Carbon::now();
-
-                                            $daysRemaining = $now->copy()->startOfDay()->diffInDays($deadline->copy()->startOfDay(), false);
-                                        @endphp
-
                                         <i class="fi fi-rr-calendar-exclamation"></i>
                                         Deadline:
 
-                                        @if($deadline->isPast())
+                                        @if(is_event_registration_closed($courseDetails))
                                             <span class="text-danger">Registration closed</span>
-
-                                        @elseif($daysRemaining == 0)
+                                        @elseif($daysRemaining === 0)
                                             <span class="text-info">Deadline is today</span>
-
-                                        @else
+                                        @elseif($daysRemaining > 0)
                                             <span class="text-warning">
                                                 {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                             </span>

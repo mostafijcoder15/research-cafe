@@ -142,6 +142,67 @@ if (!function_exists('format_event_timezone_label')) {
     }
 }
 
+if (!function_exists('event_registration_deadline')) {
+    function event_registration_deadline($event): ?\Carbon\Carbon
+    {
+        if (empty($event) || empty($event->registration_deadline)) {
+            return null;
+        }
+
+        $tz = event_timezone($event->time_zone ?? null);
+
+        return \Carbon\Carbon::parse($event->registration_deadline, $tz);
+    }
+}
+
+if (!function_exists('is_event_registration_closed')) {
+    function is_event_registration_closed($event): bool
+    {
+        if (empty($event)) {
+            return false;
+        }
+
+        $tz = event_timezone($event->time_zone ?? null);
+        $now = \Carbon\Carbon::now($tz);
+
+        $deadline = event_registration_deadline($event);
+        if ($deadline && $now->greaterThan($deadline)) {
+            return true;
+        }
+
+        if (!empty($event->start_date)) {
+            $start = \Carbon\Carbon::parse($event->start_date, $tz);
+            if ($now->greaterThanOrEqualTo($start)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+if (!function_exists('event_registration_days_left')) {
+    function event_registration_days_left($event): ?int
+    {
+        $deadline = event_registration_deadline($event);
+
+        if (!$deadline) {
+            return null;
+        }
+
+        if (is_event_registration_closed($event)) {
+            return -1;
+        }
+
+        $tz = event_timezone($event->time_zone ?? null);
+
+        return (int) \Carbon\Carbon::now($tz)->copy()->startOfDay()->diffInDays(
+            $deadline->copy()->startOfDay(),
+            false
+        );
+    }
+}
+
 
 if(!function_exists('age_calculator')){
 	function age_calculator($birthday=NULL){

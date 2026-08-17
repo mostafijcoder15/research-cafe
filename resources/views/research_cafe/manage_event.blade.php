@@ -84,29 +84,24 @@
                                                  @endif
                                             </td>
                                             <td>
-                                               @php 
+                                               @php
                                                     $date_time = $event->start_date . ' ' . $event->start_time;
-
-                                                    $deadlineDateTime = $event->registration_deadline . ' ' . $event->registration_deadline_time;
-
-                                                    $deadline  = \Carbon\Carbon::parse($deadlineDateTime);
-                                                    $now = \Carbon\Carbon::now();
-
-                                                    $daysRemaining  = $now->diffInDays($deadline, false);
+                                                    $registrationClosed = is_event_registration_closed($event);
+                                                    $daysRemaining = event_registration_days_left($event);
                                                 @endphp
 
                                                 {{ utc_to_ltz($date_time, 'd M Y, g:i A', local_tz($adminUser)) }}
 
                                                 <br>
 
-                                                @if($deadline->isFuture())
+                                                @if($registrationClosed)
+                                                    <span class="text-danger">Registration closed</span>
+                                                @elseif($daysRemaining === 0)
+                                                    <span class="text-info">Deadline is today</span>
+                                                @elseif($daysRemaining > 0)
                                                     <span class="text-warning">
                                                         {{ $daysRemaining }} day{{ $daysRemaining > 1 ? 's' : '' }} remaining
                                                     </span>
-                                                @elseif($deadline->isToday())
-                                                    <span class="text-info">Deadline is today</span>
-                                                @else
-                                                    <span class="text-danger">Registration closed</span>
                                                 @endif
 
                                             </td>
