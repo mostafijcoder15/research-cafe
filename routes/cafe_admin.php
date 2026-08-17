@@ -203,6 +203,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchPayouts'])
                 ->name('admin-cafe-payouts');
 
+        Route::get('invoices',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchInvoices'])
+                ->name('admin-cafe-invoices');
+
         Route::get('sub-content/{name}', [
                 App\Http\Controllers\Admin\SubContentController::class, 'get'
         ])->name('admin.sub-content');
