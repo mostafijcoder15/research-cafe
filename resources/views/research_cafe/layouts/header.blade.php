@@ -545,10 +545,10 @@
                                         '00' => 'Below Undergraduate',
                                         '01' => 'Undergraduate',
                                         '02' => 'PostGraduate',
-                                        '03' => 'PhD Candidate',
-                                        '04' => 'PhD Student',
+                                        '03' => 'PhD Student',
+                                        '04' => 'PhD Candidate',
                                         '05' => 'Post PhD or Higher',
-                                        '06' => 'Below Degree',
+                                        '06' => 'Degree',
                                         '07' => 'Bachelor',
                                         '08' => 'Masters',
                                         '09' => 'MPhil',
@@ -564,7 +564,16 @@
                                         5 => ['07', '08', '09', '10', '05'],         // Academic Faculty
                                         6 => ['00', '01', '02', '03', '04', '05'],   // Research Professional
                                     ];
+
+                                    $storedHeightLevel = $cafeProfile->height_academic_level;
+                                    if ($storedHeightLevel !== null && $storedHeightLevel !== '') {
+                                        $storedHeightLevel = str_pad((string) $storedHeightLevel, 2, '0', STR_PAD_LEFT);
+                                    }
+
                                     $heightLevelOptions = $heightLevelOptionsByCurrentLevel[$cafeProfile->current_level] ?? [];
+                                    if (!empty($storedHeightLevel) && !in_array($storedHeightLevel, $heightLevelOptions, true)) {
+                                        $heightLevelOptions = array_values(array_unique(array_merge([$storedHeightLevel], $heightLevelOptions)));
+                                    }
 
                                     $currentLevelLabels = [
                                         1 => 'Student',
@@ -621,7 +630,7 @@
                                         </tr>
                                         <tr>
                                             <td>Highest Academic Level</td>
-                                            <td>{{ $academicLevels[$cafeProfile->height_academic_level] ?? 'Not specified' }}</td>
+                                            <td>{{ $academicLevels[$storedHeightLevel] ?? 'Not specified' }}</td>
                                             {{-- Old display code
                                             <td>
                                                 @if($cafeProfile->height_academic_level == '00')
@@ -745,9 +754,9 @@
                                         <div class="col-md-12 form-group mb-3">
                                             <label class="form-label" for="height_academic_level">Highest Academic Level</label>
                                             <select name="height_academic_level" class="form-control">
-                                                <option disabled {{ empty($cafeProfile->height_academic_level) ? 'selected' : '' }}>Select your highest academic level</option>
+                                                <option disabled {{ empty($storedHeightLevel) ? 'selected' : '' }}>Select your highest academic level</option>
                                                 @foreach($heightLevelOptions as $levelValue)
-                                                    <option value="{{ $levelValue }}" {{ $cafeProfile->height_academic_level == $levelValue ? 'selected' : '' }}>
+                                                    <option value="{{ $levelValue }}" {{ $storedHeightLevel === $levelValue ? 'selected' : '' }}>
                                                         {{ $academicLevels[$levelValue] ?? $levelValue }}
                                                     </option>
                                                 @endforeach
