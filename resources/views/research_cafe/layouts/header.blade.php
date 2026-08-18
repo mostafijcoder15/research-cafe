@@ -738,6 +738,7 @@
                                                     <option value="09" {{ $cafeProfile->height_academic_level == '09' ? 'selected' : '' }}>MPhil</option>
                                                     @if($cafeProfile->current_level == 5)
                                                         <option value="10" {{ $cafeProfile->height_academic_level == '10' ? 'selected' : '' }}>PhD Candidate</option>
+                                                        <option value="05" {{ $cafeProfile->height_academic_level == '05' ? 'selected' : '' }}>Post PhD or Higher</option>
                                                     @endif
                                                 </select>
                                             @else
