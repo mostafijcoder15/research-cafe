@@ -81,11 +81,11 @@
             <div class="row">
                 <div class="col-md-12">
                     @php
-                        $tz = 'UTC';
-                        $now = \Carbon\Carbon::now($tz);  
-                        $startDateTime = \Carbon\Carbon::parse($bookingEntryPass->start_date, $tz); 
-                        $endDateTime = \Carbon\Carbon::parse($bookingEntryPass->end_date, $tz);  
-                        $isEnded = $now->greaterThan($endDateTime);
+                        $startDateTime = event_session_start($bookingEntryPass);
+                        $endDateTime = event_session_end($bookingEntryPass);
+                        $isExpired = $startDateTime && $endDateTime
+                            ? \Carbon\Carbon::now('UTC')->greaterThanOrEqualTo($endDateTime->copy()->utc())
+                            : false;
 
                         $isOnline = $bookingEntryPass->session_format == 'online';
                         $isInPerson = $bookingEntryPass->session_format == 'in_person';  
@@ -120,11 +120,11 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <div class="text-label">Date</div>
-                            <div class="text-value" id="passDate">{{ $startDateTime->format('l') }}, {{ $startDateTime->format('d M Y') }}</div>
+                            <div class="text-value" id="passDate">{{ $startDateTime?->format('l') }}, {{ $startDateTime?->format('d M Y') }}</div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <div class="text-label">Time</div>
-                            <div class="text-value" id="passTime">{{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</div>
+                            <div class="text-value" id="passTime">{{ $startDateTime?->format('g:i A') }} – {{ $endDateTime?->format('g:i A') }}</div>
                         </div>
                         @php
                             $venueParts = array_values(array_filter([
@@ -186,7 +186,11 @@
 </div>
 <div class="modal-footer-rc">
     <div class="modal-footer-actions">
-        <span class="gen-badge green">✓ &nbsp;VALID FOR ENTRY</span>
+        @if($isExpired)
+            <span class="gen-badge red">Expired</span>
+        @else
+            <span class="gen-badge green">✓ &nbsp;VALID FOR ENTRY</span>
+        @endif
     </div>
     <button class="btn-modal-rc">Save Pass (PDF)</button>
 </div>

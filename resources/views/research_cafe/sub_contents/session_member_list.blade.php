@@ -121,14 +121,14 @@
 
                             $flagIso = strtolower(cn($member, 'presentLocation.iso_3166_2', ''));
                             $sl = $sessionMembers->firstItem() ? ($sessionMembers->firstItem() + $key) : ($key + 1);
-                            $attStatus = in_array($reservation->attendance_status, ['confirmed', 'attended', 'absent', 'pending'], true)
+                            $attStatus = in_array($reservation->attendance_status, ['attended', 'absent', 'pending', 'withdrawn'], true)
                                 ? $reservation->attendance_status
-                                : 'confirmed';
+                                : 'pending';
                             $attLabels = [
-                                'confirmed' => 'Confirmed',
                                 'attended' => 'Attended',
                                 'absent' => 'Absent',
                                 'pending' => 'Pending',
+                                'withdrawn' => 'Withdrawn',
                             ];
                         @endphp
                         <tr data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}">
@@ -187,10 +187,10 @@
                                         {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
                                     </button>
                                     <ul class="att-drop-menu">
-                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'confirmed')">Confirmed</a></li>
                                         <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'attended')">Attended</a></li>
                                         <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'absent')">Absent</a></li>
                                         <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'withdrawn')">Withdrawn</a></li>
                                     </ul>
                                 </div>
                             </td>

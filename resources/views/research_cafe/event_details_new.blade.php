@@ -1139,11 +1139,13 @@ course-page
                                 <div>
                                     <div class="stat-label">Time</div>
                                     @php
-                                        $tz = $eventDetails->time_zone ?? 'UTC';
+                                        $tz = event_timezone($eventDetails->time_zone ?? null);
                                         $now = \Carbon\Carbon::now($tz);
-                                        $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
-                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, $tz);
-                                        $isEnded = $now->greaterThan($endDateTime);
+                                        $startDateTime = event_session_start($eventDetails);
+                                        $endDateTime = event_session_end($eventDetails);
+                                        $isEnded = $startDateTime && $endDateTime
+                                            ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                                            : false;
                                     @endphp
 
                                     <div class="hero-stat-val">
@@ -1267,6 +1269,9 @@ course-page
                                         $sessionWord = $eventDetails->create_type === 'event' ? 'event' : 'session';
                                     @endphp
                                     <div class="flex-label">
+                                        <div class="bold-line-sm">
+                                            {{ trim(($cafeUser->first_name ?? '') . ' ' . ($cafeUser->last_name ?? '')) ?: $eventDetails->event_by }}
+                                        </div>
                                         You're the {{ $creatorRole }} for this {{ $sessionWord }}.
                                     </div>
                                 @else
@@ -1689,18 +1694,37 @@ course-page
                                                 </button>
                                             </a>
                                         @endif
+                                        @php
+                                          $regCancelBeforeBokking = $startDateTime?->copy()->subHours(48);
+                                        @endphp
+                                        @if(!$registrationClosed && $regCancelBeforeBokking)
+                                            <div class="reg-note">You can cancel your registration any time before {{ $regCancelBeforeBokking->format('d M Y, g:i A') }}.</div>
+                                        @endif
                                     @endif
-                                    @php
-                                        $sessionType = [
-                                            'event' => 'event',
-                                            'workshop' => 'session',
-                                            'course' => 'session',
-                                        ];
-                                        $session_type = $sessionType[$eventDetails->create_type];
-                                    @endphp
-                                    @if(!$isUnderReview && !$registrationClosed)
-                                        <div class="reg-note">You can cancel your registration any time before the {{ $session_type }}.</div>
-                                    @endif 
+                                    @if($is_booked)
+                                        @php
+                                            $registrationNote = booked_registration_note($eventDetails, $reserved);
+                                        @endphp
+                                        @if($registrationNote === 'before_48_hours')
+                                            <div class="reg-note">To cancel your booking, please email support@researchadmission.com and include your booking reference number in the email.</div>
+                                        @elseif($registrationNote === 'from_48h_to_6h')
+                                            <div class="reg-note">You can cancel your booking. Please note that a 15% administration fee will be deducted from your refund.</div>
+                                        @elseif($registrationNote === 'from_6h_to_2h')
+                                            <div class="reg-note">If you cancel your booking, a 15% administration fee will be deducted from your refund.</div>
+                                        @elseif($registrationNote === 'from_2h_to_session_start')
+                                            <div class="reg-note">If you cancel your booking, or don't show up, you won't be eligible for a refund.</div>
+                                        @elseif($registrationNote === 'session_in_progress')
+                                            <div class="reg-note">This session is currently in progress.</div>
+                                        @elseif($registrationNote === 'attended')
+                                            <div class="reg-note">Thank you for attending the session.</div>
+                                        @elseif($registrationNote === 'withdrawn')
+                                            <div class="reg-note">You have cancelled your booking.</div>
+                                        @elseif($registrationNote === 'absent')
+                                            <div class="reg-note">You didn't show up.</div>
+                                        @elseif($registrationNote === 'session_ended')
+                                            <div class="reg-note">This session has ended.</div>
+                                        @endif
+                                    @endif
                                 </div>
                             </div>
                             <!-- Event Details -->

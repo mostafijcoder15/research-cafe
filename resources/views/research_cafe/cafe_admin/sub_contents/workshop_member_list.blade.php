@@ -8,10 +8,6 @@
     #workshop_member_list .table-card td {
         overflow: visible;
     }
-    #workshop_member_list .gen-badge.att-confirmed {
-        background: rgba(42, 158, 138, 0.10);
-        color: #1e7a6a;
-    }
     #workshop_member_list .gen-badge.att-attended {
         background-color: var(--primary-soft);
         color: var(--primary);
@@ -23,6 +19,10 @@
     #workshop_member_list .gen-badge.att-pending {
         background: rgba(217, 119, 6, .1);
         color: #d97706;
+    }
+    #workshop_member_list .gen-badge.att-withdrawn {
+        background: rgba(91, 91, 214, 0.10);
+        color: #5b5bd6;
     }
     #workshop_member_list .save-row-btn {
         top: -3px;
@@ -106,14 +106,14 @@
                         @endphp
                         @if($member)
                             @php
-                                $attStatus = in_array($workshop->attendance_status, ['confirmed', 'attended', 'absent', 'pending'], true)
+                                $attStatus = in_array($workshop->attendance_status, ['attended', 'absent', 'pending', 'withdrawn'], true)
                                     ? $workshop->attendance_status
                                     : 'pending';
                                 $attLabels = [
-                                    'confirmed' => 'Confirmed',
                                     'attended' => 'Attended',
                                     'absent' => 'Absent',
                                     'pending' => 'Pending',
+                                    'withdrawn' => 'Withdrawn',
                                 ];
                             @endphp
                             <tr data-id="{{ $workshop->id }}">
@@ -184,10 +184,10 @@
                                             {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
                                         </button>
                                         <ul class="att-drop-menu">
-                                            <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'confirmed')">Confirmed</a></li>
                                             <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'attended')">Attended</a></li>
                                             <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'absent')">Absent</a></li>
                                             <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'pending')">Pending</a></li>
+                                            <li><a href="javascript:void(0)" onclick="setWorkshopAttStatus(this, 'withdrawn')">Withdrawn</a></li>
                                         </ul>
                                     </div>
                                 </td>
@@ -234,10 +234,10 @@
 
 <script>
     window.workshopAttMap = {
-        confirmed : { cls: 'att-confirmed', label: 'Confirmed' },
         attended  : { cls: 'att-attended',  label: 'Attended'  },
         absent    : { cls: 'att-absent',    label: 'Absent'    },
         pending   : { cls: 'att-pending',   label: 'Pending'   },
+        withdrawn : { cls: 'att-withdrawn', label: 'Withdrawn' },
     };
 
     window.toggleWorkshopAttMenu = function (btn) {
@@ -255,7 +255,7 @@
         const toggle = drop ? drop.querySelector('.att-sel') : null;
         if (!toggle || !window.workshopAttMap[val]) return;
 
-        toggle.classList.remove('att-confirmed', 'att-attended', 'att-absent', 'att-pending');
+        toggle.classList.remove('att-attended', 'att-absent', 'att-pending', 'att-withdrawn');
         toggle.classList.add(window.workshopAttMap[val].cls);
 
         const icon = toggle.querySelector('.fi');

@@ -155,6 +155,86 @@ if (!function_exists('event_registration_deadline')) {
     }
 }
 
+if (!function_exists('event_session_start')) {
+    function event_session_start($event): ?\Carbon\Carbon
+    {
+        if (empty($event) || empty($event->start_date)) {
+            return null;
+        }
+
+        $tz = event_timezone($event->time_zone ?? null);
+
+        return \Carbon\Carbon::parse($event->start_date, $tz);
+    }
+}
+
+if (!function_exists('event_session_end')) {
+    function event_session_end($event): ?\Carbon\Carbon
+    {
+        if (empty($event) || empty($event->end_date)) {
+            return null;
+        }
+
+        $tz = event_timezone($event->time_zone ?? null);
+
+        return \Carbon\Carbon::parse($event->end_date, $tz);
+    }
+}
+
+if (!function_exists('booked_registration_note')) {
+    /**
+     * Cancellation note window for a booked member, based on session start/end date+time.
+     * Uses UTC-normalized instants (same approach as admin live-session checks).
+     */
+    function booked_registration_note($event, $reserved): ?string
+    {
+        $start = event_session_start($event);
+        $end = event_session_end($event);
+
+        if (!$start || !$end) {
+            return null;
+        }
+
+        $tz = event_timezone($event->time_zone ?? null);
+        $now = \Carbon\Carbon::now('UTC');
+        $startUtc = $start->copy()->utc();
+        $endUtc = $end->copy()->utc();
+
+        $fortyEightHoursBeforeStart = $startUtc->copy()->subHours(48);
+        $sixHoursBeforeStart = $startUtc->copy()->subHours(6);
+        $twoHoursBeforeStart = $startUtc->copy()->subHours(2);
+
+        if ($now->greaterThanOrEqualTo($endUtc)) {
+            $attendanceStatus = $reserved->attendance_status ?? '';
+
+            return match ($attendanceStatus) {
+                'attended' => 'attended',
+                'withdrawn' => 'withdrawn',
+                'absent' => 'absent',
+                default => 'session_ended',
+            };
+        }
+
+        if ($now->greaterThanOrEqualTo($startUtc)) {
+            return 'session_in_progress';
+        }
+
+        if ($now->lessThan($fortyEightHoursBeforeStart)) {
+            return 'before_48_hours';
+        }
+
+        if ($now->lessThan($sixHoursBeforeStart)) {
+            return 'from_48h_to_6h';
+        }
+
+        if ($now->lessThan($twoHoursBeforeStart)) {
+            return 'from_6h_to_2h';
+        }
+
+        return 'from_2h_to_session_start';
+    }
+}
+
 if (!function_exists('is_event_registration_closed')) {
     function is_event_registration_closed($event): bool
     {
@@ -166,7 +246,7 @@ if (!function_exists('is_event_registration_closed')) {
         $now = \Carbon\Carbon::now($tz);
 
         $deadline = event_registration_deadline($event);
-        if ($deadline && $now->greaterThan($deadline)) {
+        if ($deadline && $now->copy()->startOfDay()->greaterThan($deadline->copy()->startOfDay())) {
             return true;
         }
 

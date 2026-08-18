@@ -1,5 +1,5 @@
 @extends('research_cafe.layouts.master')
-@push('title') Host Registration @endpush
+@push('title') Register as Consultant @endpush
 @push('css')
 <style>
 .hero .hero-content .sec-eyebrow {

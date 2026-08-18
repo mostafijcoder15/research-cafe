@@ -1258,7 +1258,7 @@
                                         '07' => 'Bachelor',
                                         '08' => 'Masters',
                                         '09' => 'MPhil',
-                                        '10' => 'Post Doctoral'
+                                        '10' => 'PhD Candidate'
                                     ];
                                 @endphp
                                 <div class="info-row"><span class="info-key">Highest Qualification</span><span class="info-val">

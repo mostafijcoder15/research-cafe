@@ -1222,7 +1222,7 @@ class AjaxController extends Controller
 
             $validator = \Validator::make($req->all(), [
                 'id' => 'required|integer|exists:seat_reservation_memberships,id',
-                'attendance_status' => 'required|in:confirmed,attended,absent,pending',
+                'attendance_status' => 'required|in:attended,absent,pending,withdrawn',
             ]);
 
             if ($validator->fails()) {
@@ -1252,7 +1252,7 @@ class AjaxController extends Controller
                 'event_id' => 'required|integer|exists:events,id',
                 'items' => 'required|array|min:1',
                 'items.*.id' => 'required|integer|exists:seat_reservation_memberships,id',
-                'items.*.attendance_status' => 'required|in:confirmed,attended,absent,pending',
+                'items.*.attendance_status' => 'required|in:attended,absent,pending,withdrawn',
             ]);
 
             if ($validator->fails()) {

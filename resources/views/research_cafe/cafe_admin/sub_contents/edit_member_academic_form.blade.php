@@ -61,7 +61,7 @@
                     '07' => 'Bachelor',
                     '08' => 'Masters',
                     '09' => 'MPhil',
-                    '10' => 'Post Doctoral',
+                    '10' => 'PhD Candidate',
                 ];
             @endphp
 
@@ -75,7 +75,7 @@
                     <option value="08" {{ $editData->height_academic_level == '08' ? 'selected' : '' }}>Masters</option>
                     <option value="09" {{ $editData->height_academic_level == '09' ? 'selected' : '' }}>MPhil</option>
                     @if($editData->current_level == 5)
-                        <option value="10" {{ $editData->height_academic_level == '10' ? 'selected' : '' }}>Post Doctoral</option>
+                        <option value="10" {{ $editData->height_academic_level == '10' ? 'selected' : '' }}>PhD Candidate</option>
                     @endif
                 </select>
             @else
