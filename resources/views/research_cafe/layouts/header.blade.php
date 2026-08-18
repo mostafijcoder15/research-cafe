@@ -565,6 +565,15 @@
                                         6 => ['00', '01', '02', '03', '04', '05'],   // Research Professional
                                     ];
                                     $heightLevelOptions = $heightLevelOptionsByCurrentLevel[$cafeProfile->current_level] ?? [];
+
+                                    $currentLevelLabels = [
+                                        1 => 'Student',
+                                        2 => 'PhD Applicant',
+                                        3 => 'PhD Student',
+                                        4 => 'Postdoctoral Researcher',
+                                        5 => 'Academic Faculty',
+                                        6 => 'Research Professional',
+                                    ];
                                 @endphp
                                 <table>
                                     <tbody>
@@ -591,6 +600,8 @@
                                         @endif
                                         <tr>
                                             <td>Current Status</td>
+                                            <td>{{ $currentLevelLabels[$cafeProfile->current_level] ?? 'Not specified' }}</td>
+                                            {{-- Old display code
                                             <td>
                                                 @if($cafeProfile->current_level == 1)
                                                     Student
@@ -606,6 +617,7 @@
                                                     Research Professional
                                                 @endif
                                             </td>
+                                            --}}
                                         </tr>
                                         <tr>
                                             <td>Highest Academic Level</td>
@@ -708,31 +720,24 @@
                                         @endif
                                         <div class="col-md-6 form-group mb-3">
                                             <label class="form-label" for="current_level">Current Status</label>
-                                            <select class="form-control" disabled>
-                                                <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>
-                                                    Student
-                                                </option>
-
-                                                <option value="2" {{ $cafeProfile->current_level == 2 ? 'selected' : '' }}>
-                                                    PhD Applicant
-                                                </option>
-
-                                                <option value="3" {{ $cafeProfile->current_level == 3 ? 'selected' : '' }}>
-                                                    PhD Student
-                                                </option>
-
-                                                <option value="4" {{ $cafeProfile->current_level == 4 ? 'selected' : '' }}>
-                                                    Postdoctoral Researcher
-                                                </option>
-
-                                                <option value="5" {{ $cafeProfile->current_level == 5 ? 'selected' : '' }}>
-                                                    Academic Faculty
-                                                </option>
-
-                                                <option value="6" {{ $cafeProfile->current_level == 6 ? 'selected' : '' }}>
-                                                    Research Professional
-                                                </option>
+                                            <select class="form-control" id="current_level" disabled>
+                                                <option disabled {{ empty($cafeProfile->current_level) ? 'selected' : '' }}>Select current status</option>
+                                                @foreach($currentLevelLabels as $levelId => $levelLabel)
+                                                    <option value="{{ $levelId }}" {{ (int) $cafeProfile->current_level === $levelId ? 'selected' : '' }}>
+                                                        {{ $levelLabel }}
+                                                    </option>
+                                                @endforeach
                                             </select>
+                                            {{-- Old form code
+                                            <select class="form-control" disabled>
+                                                <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>Student</option>
+                                                <option value="2" {{ $cafeProfile->current_level == 2 ? 'selected' : '' }}>PhD Applicant</option>
+                                                <option value="3" {{ $cafeProfile->current_level == 3 ? 'selected' : '' }}>PhD Student</option>
+                                                <option value="4" {{ $cafeProfile->current_level == 4 ? 'selected' : '' }}>Postdoctoral Researcher</option>
+                                                <option value="5" {{ $cafeProfile->current_level == 5 ? 'selected' : '' }}>Academic Faculty</option>
+                                                <option value="6" {{ $cafeProfile->current_level == 6 ? 'selected' : '' }}>Research Professional</option>
+                                            </select>
+                                            --}}
 
                                             <input type="hidden" name="current_level" value="{{ $cafeProfile->current_level }}">
 
