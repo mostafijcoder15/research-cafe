@@ -595,3 +595,6 @@ ALTER TABLE `host_managements`
   ADD COLUMN `consultant_signature_date` DATE NULL AFTER `consultant_full_name`,
   ADD COLUMN `consultant_signed_at` TIMESTAMP NULL AFTER `consultant_signature_date`;
 
+ALTER TABLE `host_managements`
+  ADD COLUMN `university_profile_link` VARCHAR(255) NULL AFTER `academic_profile_linkedin`;
+

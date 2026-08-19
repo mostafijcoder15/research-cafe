@@ -825,7 +825,7 @@
                                 @endif
                             </div>
                             <div class="next-actions">
-                                @if($isInPerson)
+                                @if($isInPerson && !$isEnded)
                                     <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$nextBooking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$nextBooking->create_type] ?? '') }} - ENTRY PASS"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
                                 @endif
                                 @if(!$isFree && !empty($amount))

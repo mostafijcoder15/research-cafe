@@ -1706,6 +1706,7 @@ class AjaxController extends Controller
             $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
             $hostUser->like_to_host_course = $req->like_to_host_course;
             $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
+            $hostUser->university_profile_link = $req->university_profile_link;
             $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
             $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
             $hostUser->host_notes = $req->host_notes;

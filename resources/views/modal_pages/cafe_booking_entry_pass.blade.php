@@ -192,6 +192,8 @@
             <span class="gen-badge green">✓ &nbsp;VALID FOR ENTRY</span>
         @endif
     </div>
-    <button class="btn-modal-rc">Save Pass (PDF)</button>
+    @if(!$isExpired)
+        <button class="btn-modal-rc">Save Pass (PDF)</button>
+    @endif
 </div>
 @endsection

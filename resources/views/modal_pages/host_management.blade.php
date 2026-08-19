@@ -120,14 +120,17 @@
                         <div class="text-label">Field of Research</div>
                         <div class="text-value">{{ $host_user->field_of_research }}</div>
                     </div>
-                    @if($host_user->academic_profile_linkedin || $host_user->academic_profile_google_schlar || $host_user->academic_profile_orcid)
+                    @if($host_user->academic_profile_linkedin || $host_user->university_profile_link || $host_user->academic_profile_google_schlar || $host_user->academic_profile_orcid)
                         <div class="col-md-6 mb-3">
                             <div class="text-label">Academic Profile</div>
                             <div class="text-value">
                                 <div class="d-flex social">
+                                    @if($host_user->university_profile_link)
+                                        <a href="{{ $host_user->university_profile_link }}" class="act-link">University ↗</a>
+                                    @endif
                                     @if($host_user->academic_profile_linkedin)
                                         <a href="{{ $host_user->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
-                                    @endif
+                                    @endif 
                                     @if($host_user->academic_profile_google_scholar)
                                         <a href="{{ $host_user->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
                                     @endif

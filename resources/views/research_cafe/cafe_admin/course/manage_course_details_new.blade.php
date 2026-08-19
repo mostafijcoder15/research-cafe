@@ -487,6 +487,10 @@
 	line-height: 1.45;
 }
 .info-row.info-row--venue .info-venue-address {
+	display: block;
+	clear: both;
+	padding-left: 23px;
+	margin-top: 4px;
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--navy);
@@ -1259,22 +1263,33 @@
                                     $reg_deadline = event_registration_deadline($courseDetails);
                                     $isRegEnded = is_event_registration_closed($courseDetails);
 
-                                    $eventEndDateTime = null;
+                                    $sessionStartDateTime = event_session_start($courseDetails);
+                                    $sessionEndDateTime = event_session_end($courseDetails);
+                                    $nowUtc = \Carbon\Carbon::now('UTC');
 
-                                    if (!empty($courseDetails->end_date)) {
-                                        $eventEndDateTime = \Carbon\Carbon::parse(
-                                            $courseDetails->end_date
-                                        );
-                                    } 
-                                        
-                                    $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
+                                    $courseSessionStatusLabel = 'Upcoming Course';
+                                    $isEventEnded = false;
 
-                                    
+                                    if ($sessionStartDateTime && $sessionEndDateTime) {
+                                        $startUtc = $sessionStartDateTime->copy()->utc();
+                                        $endUtc = $sessionEndDateTime->copy()->utc();
+
+                                        if ($nowUtc->greaterThanOrEqualTo($endUtc)) {
+                                            $courseSessionStatusLabel = 'Expired Course';
+                                            $isEventEnded = true;
+                                        } elseif ($nowUtc->greaterThanOrEqualTo($startUtc)) {
+                                            $courseSessionStatusLabel = 'Ongoing Course';
+                                        }
+                                    } elseif ($sessionEndDateTime && $nowUtc->greaterThanOrEqualTo($sessionEndDateTime->copy()->utc())) {
+                                        $courseSessionStatusLabel = 'Expired Course';
+                                        $isEventEnded = true;
+                                    }
+
                                     $isOnline = $courseDetails->session_format == 'online';
                                     $isInPerson = $courseDetails->session_format == 'in_person';
                                 @endphp
                                 <div class="hero-eyebrow default">
-                                    <span class="hero-ey-lbl">{{ $isRegEnded ? 'Expired Course' : 'Upcoming Course' }}</span>
+                                    <span class="hero-ey-lbl">{{ $courseSessionStatusLabel }}</span>
                                     @if($isPublished && !$isRegEnded)
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
@@ -1283,7 +1298,7 @@
                                     @endif
                                 </div>
                                 <div class="hero-eyebrow for-banner">
-                                    <span class="gen-badge me-1">{{ $isRegEnded ? 'Expired Course' : 'Upcoming Course' }}</span>
+                                    <span class="gen-badge me-1">{{ $courseSessionStatusLabel }}</span>
                                     @if($isPublished && !$isRegEnded)
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
@@ -1669,9 +1684,13 @@
                                                     <span class="spk-role">{{ $member->country->name ?? '' }}</span>
                                                     @if($host)
                                                         <div class="d-flex social"> 
+                                                            @if($host->university_profile_link)
+                                                                <a href="{{ $host->university_profile_link }}" class="act-link">University ↗</a>
+                                                            @endif
                                                             @if($host->academic_profile_linkedin)
                                                                 <a href="{{ $host->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
                                                             @endif
+                                                            
                                                             @if($host->academic_profile_google_scholar)
                                                                 <a href="{{ $host->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
                                                             @endif

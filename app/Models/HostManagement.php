@@ -18,6 +18,7 @@ class HostManagement extends Model
         'like_to_host_course',
         'academic_profile_google_scholar',
         'academic_profile_linkedin',
+        'university_profile_link',
         'academic_profile_orcid',
         'terms_condition',
         'host_submitted_at',
