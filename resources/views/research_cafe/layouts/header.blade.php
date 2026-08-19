@@ -540,6 +540,50 @@
                                 </div>
                             </div>
                             <div class="institute_box">
+                                @php
+                                    $academicLevels = [
+                                        '00' => 'Below Undergraduate',
+                                        '01' => 'Undergraduate',
+                                        '02' => 'PostGraduate',
+                                        '03' => 'PhD Student',
+                                        '04' => 'PhD Candidate',
+                                        '05' => 'Post PhD or Higher',
+                                        '06' => 'Degree',
+                                        '07' => 'Bachelor',
+                                        '08' => 'Masters',
+                                        '09' => 'MPhil',
+                                        '10' => 'PhD Candidate',
+                                    ];
+
+                                    // Match signup_form_cafe_demo.blade.php academic level rules per current_level
+                                    $heightLevelOptionsByCurrentLevel = [
+                                        1 => ['06', '07', '08', '09'],              // Student
+                                        2 => ['07', '08', '09'],                     // PhD Applicant
+                                        3 => ['07', '08', '09'],                     // PhD Student
+                                        4 => ['05'],                                 // Postdoctoral Researcher
+                                        5 => ['07', '08', '09', '10', '05'],         // Academic Faculty
+                                        6 => ['00', '01', '02', '03', '04', '05'],   // Research Professional
+                                    ];
+
+                                    $storedHeightLevel = $cafeProfile->height_academic_level;
+                                    if ($storedHeightLevel !== null && $storedHeightLevel !== '') {
+                                        $storedHeightLevel = str_pad((string) $storedHeightLevel, 2, '0', STR_PAD_LEFT);
+                                    }
+
+                                    $heightLevelOptions = $heightLevelOptionsByCurrentLevel[$cafeProfile->current_level] ?? [];
+                                    if (!empty($storedHeightLevel) && !in_array($storedHeightLevel, $heightLevelOptions, true)) {
+                                        $heightLevelOptions = array_values(array_unique(array_merge([$storedHeightLevel], $heightLevelOptions)));
+                                    }
+
+                                    $currentLevelLabels = [
+                                        1 => 'Student',
+                                        2 => 'PhD Applicant',
+                                        3 => 'PhD Student',
+                                        4 => 'Postdoctoral Researcher',
+                                        5 => 'Academic Faculty',
+                                        6 => 'Research Professional',
+                                    ];
+                                @endphp
                                 <table>
                                     <tbody>
                                         @if(!empty($cafeProfile->university))
@@ -565,6 +609,8 @@
                                         @endif
                                         <tr>
                                             <td>Current Status</td>
+                                            <td>{{ $currentLevelLabels[$cafeProfile->current_level] ?? 'Not specified' }}</td>
+                                            {{-- Old display code
                                             <td>
                                                 @if($cafeProfile->current_level == 1)
                                                     Student
@@ -580,34 +626,38 @@
                                                     Research Professional
                                                 @endif
                                             </td>
+                                            --}}
                                         </tr>
                                         <tr>
                                             <td>Highest Academic Level</td>
+                                            <td>{{ $academicLevels[$storedHeightLevel] ?? 'Not specified' }}</td>
+                                            {{-- Old display code
                                             <td>
                                                 @if($cafeProfile->height_academic_level == '00')
                                                     Below Undergraduate
-                                                @elseif($cafeProfile->height_academic_level ==' 01')
+                                                @elseif($cafeProfile->height_academic_level == '01')
                                                     Undergraduate
                                                 @elseif($cafeProfile->height_academic_level == '02')
                                                     PostGraduate
                                                 @elseif($cafeProfile->height_academic_level == '03')
                                                     PhD Student
-                                                @elseif($cafeProfile->height_academic_level =='04')
+                                                @elseif($cafeProfile->height_academic_level == '04')
                                                     PhD Candidate
                                                 @elseif($cafeProfile->height_academic_level == '05')
                                                     Post PhD or Higher
                                                 @elseif($cafeProfile->height_academic_level == '06')
                                                     Degree
                                                 @elseif($cafeProfile->height_academic_level == '07')
-                                                Bachelor
+                                                    Bachelor
                                                 @elseif($cafeProfile->height_academic_level == '08')
                                                     Masters
                                                 @elseif($cafeProfile->height_academic_level == '09')
                                                     MPhil
                                                 @elseif($cafeProfile->height_academic_level == '10')
-                                                    Post Doctoral
+                                                    PhD Candidate
                                                 @endif
                                             </td>
+                                            --}}
                                         </tr>
                                     </tbody>
                                 </table>
@@ -679,55 +729,40 @@
                                         @endif
                                         <div class="col-md-6 form-group mb-3">
                                             <label class="form-label" for="current_level">Current Status</label>
-                                            <select class="form-control" disabled>
-                                                <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>
-                                                    Student
-                                                </option>
-
-                                                <option value="2" {{ $cafeProfile->current_level == 2 ? 'selected' : '' }}>
-                                                    PhD Applicant
-                                                </option>
-
-                                                <option value="3" {{ $cafeProfile->current_level == 3 ? 'selected' : '' }}>
-                                                    PhD Student
-                                                </option>
-
-                                                <option value="4" {{ $cafeProfile->current_level == 4 ? 'selected' : '' }}>
-                                                    Postdoctoral Researcher
-                                                </option>
-
-                                                <option value="5" {{ $cafeProfile->current_level == 5 ? 'selected' : '' }}>
-                                                    Academic Faculty
-                                                </option>
-
-                                                <option value="6" {{ $cafeProfile->current_level == 6 ? 'selected' : '' }}>
-                                                    Research Professional
-                                                </option>
+                                            <select class="form-control" id="current_level" disabled>
+                                                <option disabled {{ empty($cafeProfile->current_level) ? 'selected' : '' }}>Select current status</option>
+                                                @foreach($currentLevelLabels as $levelId => $levelLabel)
+                                                    <option value="{{ $levelId }}" {{ (int) $cafeProfile->current_level === $levelId ? 'selected' : '' }}>
+                                                        {{ $levelLabel }}
+                                                    </option>
+                                                @endforeach
                                             </select>
+                                            {{-- Old form code
+                                            <select class="form-control" disabled>
+                                                <option value="1" {{ $cafeProfile->current_level == 1 ? 'selected' : '' }}>Student</option>
+                                                <option value="2" {{ $cafeProfile->current_level == 2 ? 'selected' : '' }}>PhD Applicant</option>
+                                                <option value="3" {{ $cafeProfile->current_level == 3 ? 'selected' : '' }}>PhD Student</option>
+                                                <option value="4" {{ $cafeProfile->current_level == 4 ? 'selected' : '' }}>Postdoctoral Researcher</option>
+                                                <option value="5" {{ $cafeProfile->current_level == 5 ? 'selected' : '' }}>Academic Faculty</option>
+                                                <option value="6" {{ $cafeProfile->current_level == 6 ? 'selected' : '' }}>Research Professional</option>
+                                            </select>
+                                            --}}
 
                                             <input type="hidden" name="current_level" value="{{ $cafeProfile->current_level }}">
 
                                         </div>
-                                        @php
-                                            $academicLevels = [
-                                                '00' => 'Below Undergraduate',
-                                                '01' => 'Undergraduate',
-                                                '02' => 'PostGraduate',
-                                                '03' => 'PhD Student',
-                                                '04' => 'PhD Candidate',
-                                                '05' => 'Post PhD or Higher',
-                                                '06' => 'Degree',
-                                                '07' => 'Bachelor',
-                                                '08' => 'Masters',
-                                                '09' => 'MPhil',
-                                                '10' => 'Post Doctoral',
-                                            ];
-                                        @endphp
-
                                         <div class="col-md-12 form-group mb-3">
                                             <label class="form-label" for="height_academic_level">Highest Academic Level</label>
+                                            <select name="height_academic_level" class="form-control">
+                                                <option disabled {{ empty($storedHeightLevel) ? 'selected' : '' }}>Select your highest academic level</option>
+                                                @foreach($heightLevelOptions as $levelValue)
+                                                    <option value="{{ $levelValue }}" {{ $storedHeightLevel === $levelValue ? 'selected' : '' }}>
+                                                        {{ $academicLevels[$levelValue] ?? $levelValue }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            {{-- Old form code
                                             @if(in_array($cafeProfile->current_level, [1,2,3,5]))
-                                                {{-- Student / PhD Applicant/ PhD student / Academic Faculty --}}
                                                 <select name="height_academic_level" class="form-control">
                                                     <option disabled>Select your highest academic level</option>
                                                     @if($cafeProfile->current_level == 1)
@@ -737,26 +772,26 @@
                                                     <option value="08" {{ $cafeProfile->height_academic_level == '08' ? 'selected' : '' }}>Masters</option>
                                                     <option value="09" {{ $cafeProfile->height_academic_level == '09' ? 'selected' : '' }}>MPhil</option>
                                                     @if($cafeProfile->current_level == 5)
-                                                        <option value="10" {{ $cafeProfile->height_academic_level == '10' ? 'selected' : '' }}>Post Doctoral</option>
+                                                        <option value="10" {{ $cafeProfile->height_academic_level == '10' ? 'selected' : '' }}>PhD Candidate</option>
+                                                        <option value="05" {{ $cafeProfile->height_academic_level == '05' ? 'selected' : '' }}>Post PhD or Higher</option>
                                                     @endif
                                                 </select>
                                             @else
-                                                {{-- Higher Academic Group --}}
                                                 <select name="height_academic_level" class="form-control">
                                                     <option disabled>Select your highest academic level</option>
-                                                    @if($cafeProfile->current_level == 6) <!--professional-->
+                                                    @if($cafeProfile->current_level == 6)
                                                         <option value="00" {{ $cafeProfile->height_academic_level == '00' ? 'selected' : '' }}>Below Undergraduate</option>
                                                         <option value="01" {{ $cafeProfile->height_academic_level == '01' ? 'selected' : '' }}>Undergraduate</option>
                                                         <option value="02" {{ $cafeProfile->height_academic_level == '02' ? 'selected' : '' }}>PostGraduate</option>
                                                         <option value="03" {{ $cafeProfile->height_academic_level == '03' ? 'selected' : '' }}>PhD Student</option>
                                                         <option value="04" {{ $cafeProfile->height_academic_level == '04' ? 'selected' : '' }}>PhD Candidate</option>
                                                         <option value="05" {{ $cafeProfile->height_academic_level == '05' ? 'selected' : '' }}>Post PhD or Higher</option>
-                                                    @elseif($cafeProfile->current_level == 4) <!--Postdoctoral-->
+                                                    @elseif($cafeProfile->current_level == 4)
                                                         <option value="05" {{ $cafeProfile->height_academic_level == '05' ? 'selected' : '' }}>Post PhD or Higher</option>
                                                     @endif
                                                 </select>
                                             @endif
-
+                                            --}}
                                         </div>
                                         <div class="col-md-12 form-group mb-3">
                                             <label class="form-label" for="joining_purpose">Purpose of Joining</label>

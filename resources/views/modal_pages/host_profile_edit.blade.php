@@ -62,13 +62,16 @@
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">Academic Profile Link</label>
-                <input class="form-control" type="url" name="academic_profile_linkedin" value="{{ $hostUser->academic_profile_linkedin }}" placeholder="LinkedIn">
+                <input class="form-control" type="url" name="university_profile_link" value="{{ $hostUser->university_profile_link }}" placeholder="Provide the URL of your profile on your institution's website.">
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
-                <input class="form-control" type="url" name="academic_profile_orcid" value="{{ $hostUser->academic_profile_orcid }}" placeholder="ORCID">
+                <input class="form-control" type="url" name="academic_profile_linkedin" value="{{ $hostUser->academic_profile_linkedin }}" placeholder="Enter your LinkedIn profile link">
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
-                <input class="form-control" type="url" name="academic_profile_google_scholar" value="{{ $hostUser->academic_profile_google_scholar }}" placeholder="Google Scholar">
+                <input class="form-control" type="url" name="academic_profile_orcid" value="{{ $hostUser->academic_profile_orcid }}" placeholder="Enter your ORCID profile link">
+            </div>
+            <div class="col-12 col-sm-12 form-group mb-3">
+                <input class="form-control" type="url" name="academic_profile_google_scholar" value="{{ $hostUser->academic_profile_google_scholar }}" placeholder="Enter your Google Scholar profile link">
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">What would you like to host? <span class="req">*</span></label>

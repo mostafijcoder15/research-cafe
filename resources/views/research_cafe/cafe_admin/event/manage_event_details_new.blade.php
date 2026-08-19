@@ -486,12 +486,19 @@
 	line-height: 1.45;
 }
 .info-list .info-row.info-row--venue .info-venue-address {
+	display: block;
+	clear: both;
+	padding-left: 23px;
+	margin-top: 4px;
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--navy);
 	line-height: 1.45;
 	word-break: break-word;
 	white-space: normal;
+}
+.info-list .info-row.info-row--venue .info-venue-address span {
+	display: block;
 }
 .info-list .info-hint--warning {
 	font-size: 11px;
@@ -1242,15 +1249,27 @@
                                     $reg_deadline = event_registration_deadline($eventDetails);
                                     $isRegEnded = is_event_registration_closed($eventDetails);
 
-                                    $eventEndDateTime = null;
+                                    $sessionStartDateTime = event_session_start($eventDetails);
+                                    $sessionEndDateTime = event_session_end($eventDetails);
+                                    $nowUtc = \Carbon\Carbon::now('UTC');
 
-                                    if (!empty($eventDetails->end_date)) {
-                                        $eventEndDateTime = \Carbon\Carbon::parse(
-                                            $eventDetails->end_date
-                                        );
+                                    $eventSessionStatusLabel = 'Upcoming Event';
+                                    $isEventEnded = false;
+
+                                    if ($sessionStartDateTime && $sessionEndDateTime) {
+                                        $startUtc = $sessionStartDateTime->copy()->utc();
+                                        $endUtc = $sessionEndDateTime->copy()->utc();
+
+                                        if ($nowUtc->greaterThanOrEqualTo($endUtc)) {
+                                            $eventSessionStatusLabel = 'Expired Event';
+                                            $isEventEnded = true;
+                                        } elseif ($nowUtc->greaterThanOrEqualTo($startUtc)) {
+                                            $eventSessionStatusLabel = 'Ongoing Event';
+                                        }
+                                    } elseif ($sessionEndDateTime && $nowUtc->greaterThanOrEqualTo($sessionEndDateTime->copy()->utc())) {
+                                        $eventSessionStatusLabel = 'Expired Event';
+                                        $isEventEnded = true;
                                     }
-
-                                    $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
 
 
                                     $isOnline = $eventDetails->session_format == 'online';
@@ -1258,7 +1277,7 @@
 
                                 @endphp
                                 <div class="hero-eyebrow default">
-                                    <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Event' : 'Upcoming Event' }}</span>
+                                    <span class="hero-ey-lbl">{{ $eventSessionStatusLabel }}</span>
                                     @if($isPublished && !$isRegEnded)
                                         {{-- <div class="hero-ey-div"></div> --}}
                                         <span class="gen-badge green">
@@ -1268,7 +1287,7 @@
                                     @endif
                                 </div>
                                 <div class="hero-eyebrow for-banner">
-                                    <span class="gen-badge me-1">{{ $registrationClosed ? 'Expired Event' : 'Upcoming Event' }}</span>
+                                    <span class="gen-badge me-1">{{ $eventSessionStatusLabel }}</span>
                                     @if($isPublished && !$isRegEnded)
                                         {{-- <div class="hero-ey-div"></div> --}}
                                         <span class="gen-badge green">
@@ -1698,20 +1717,32 @@
                                 </div>
                                 @if($isInPerson)
                                     @php
-                                        $venueAddressParts = array_filter([
+                                        $venueLineOne = implode(', ', array_filter([
                                             $eventDetails->venue_name,
                                             $eventDetails->venue_address,
+                                        ]));
+                                        $venueLineTwo = implode(', ', array_filter([
                                             $eventDetails->venue_city,
                                             $eventDetails->venue_post_code,
-                                            optional($eventDetails->venueCountry)->name,
-                                        ]);
-                                        $venueFullAddress = implode(', ', $venueAddressParts);
+                                        ]));
+                                        $venueLineThree = optional($eventDetails->venueCountry)->name;
+                                        $venueFullAddress = $venueLineOne || $venueLineTwo || $venueLineThree;
                                     @endphp
                                     @if($venueFullAddress)
                                         <div class="info-row info-row--venue">
                                             <i class="fi fi-rr-home info-icon"></i>
                                             <span class="info-key">Venue</span>
-                                            <span class="info-venue-address">{{ $venueFullAddress }}</span>
+                                            <span class="info-venue-address">
+                                                @if($venueLineOne)
+                                                    <span>{{ $venueLineOne }}</span>
+                                                @endif
+                                                @if($venueLineTwo)
+                                                    <span>{{ $venueLineTwo }}</span>
+                                                @endif
+                                                @if($venueLineThree)
+                                                    <span>{{ $venueLineThree }}</span>
+                                                @endif
+                                            </span>
                                         </div>
                                     @endif
                                 @endif

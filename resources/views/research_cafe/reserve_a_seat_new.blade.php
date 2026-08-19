@@ -982,7 +982,7 @@ course-page
                                                             '07' => 'Bachelor',
                                                             '08' => 'Masters',
                                                             '09' => 'MPhil',
-                                                            '10' => 'Post Doctoral',
+                                                            '10' => 'PhD Candidate',
                                                         ];
                                                     @endphp
                                                     <div class="col-md-6 mb-4">

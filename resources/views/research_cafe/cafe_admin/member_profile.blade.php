@@ -1258,7 +1258,7 @@
                                         '07' => 'Bachelor',
                                         '08' => 'Masters',
                                         '09' => 'MPhil',
-                                        '10' => 'Post Doctoral'
+                                        '10' => 'PhD Candidate'
                                     ];
                                 @endphp
                                 <div class="info-row"><span class="info-key">Highest Qualification</span><span class="info-val">
@@ -1438,14 +1438,17 @@
                                                 <span class="info-key">Field of Research</span>
                                                 <span class="info-val">{{ $hostUser->field_of_research }}</span>
                                             </div>
-                                            @if($hostUser->academic_profile_linkedin || $hostUser->academic_profile_google_schlar || $hostUser->academic_profile_orcid)
+                                            @if($hostUser->academic_profile_linkedin || $hostUser->university_profile_link || $hostUser->academic_profile_google_schlar || $hostUser->academic_profile_orcid)
                                             <div class="info-row">
                                                 <span class="info-key">Academic Profile</span>
                                                 <span class="info-val">
                                                     <div class="d-flex social">
+                                                        @if($hostUser->university_profile_link)
+                                                            <a href="{{ $hostUser->university_profile_link }}" class="act-link">University ↗</a>
+                                                        @endif
                                                         @if($hostUser->academic_profile_linkedin)
                                                             <a href="{{ $hostUser->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
-                                                        @endif
+                                                        @endif 
                                                         @if($hostUser->academic_profile_google_scholar)
                                                             <a href="{{ $hostUser->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
                                                         @endif

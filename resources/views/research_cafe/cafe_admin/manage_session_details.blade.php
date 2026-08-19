@@ -338,10 +338,6 @@
         background: rgba(64, 112, 64, 0.10) !important;
         color: #3a6e3a;
     }
-    .table-card td .gen-badge.att-confirmed {
-        background: rgba(42, 158, 138, 0.10);
-        color: #1e7a6a;
-    }
     .table-card td .gen-badge.att-attended {
         background-color: var(--primary-soft);
         color: var(--primary);
@@ -353,6 +349,10 @@
     .table-card td .gen-badge.att-pending {
         background: rgba(217, 119, 6, .1);
         color: #d97706;
+    }
+    .table-card td .gen-badge.att-withdrawn {
+        background: rgba(91, 91, 214, 0.10);
+        color: #5b5bd6;
     }
     .table-card td .save-row-btn.saved {
         background: var(--success-soft);
@@ -815,10 +815,10 @@
 <script>
 // ── ATTENDANCE DROPDOWN ──
 const attMap = {
-    confirmed : { cls: 'att-confirmed', label: 'Confirmed' },
     attended  : { cls: 'att-attended',  label: 'Attended'  },
     absent    : { cls: 'att-absent',    label: 'Absent'    },
     pending   : { cls: 'att-pending',   label: 'Pending'   },
+    withdrawn : { cls: 'att-withdrawn', label: 'Withdrawn' },
 };
 
 function toggleAttMenu(btn) {
@@ -837,7 +837,7 @@ function setAttStatus(item, val) {
     if (!toggle || !attMap[val]) return;
 
     // Remove all old status classes
-    toggle.classList.remove('att-confirmed', 'att-attended', 'att-absent', 'att-pending');
+    toggle.classList.remove('att-attended', 'att-absent', 'att-pending', 'att-withdrawn');
 
     // Apply new class
     toggle.classList.add(attMap[val].cls);
@@ -1084,7 +1084,7 @@ function saveAllAttendance(btnEl) {
         const hostFeeInput = tr.querySelector('.host-fee-input');
         const item = {
             id: tr.dataset.id,
-            attendance_status: toggle.dataset.val || 'confirmed',
+            attendance_status: toggle.dataset.val || 'pending',
         };
         if (hostFeeInput) {
             item.host_fee = hostFeeInput.value.trim() === '' ? null : hostFeeInput.value.trim();
@@ -1136,7 +1136,7 @@ function saveRow(btn) {
     const toggle = tr ? tr.querySelector('.att-sel') : null;
     const hostFeeInput = tr ? tr.querySelector('.host-fee-input') : null;
     const id = btn.dataset.id || (tr ? tr.dataset.id : null);
-    const attendanceStatus = toggle ? (toggle.dataset.val || 'confirmed') : null;
+    const attendanceStatus = toggle ? (toggle.dataset.val || 'pending') : null;
     const hostFee = hostFeeInput
         ? (hostFeeInput.value.trim() === '' ? null : hostFeeInput.value.trim())
         : null;

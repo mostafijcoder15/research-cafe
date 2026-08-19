@@ -1346,7 +1346,8 @@
                         <option value="07">Bachelor</option>
                         <option value="08">Masters</option>
                         <option value="09">MPhil</option>
-                        <option value="10" class="show_only_faculty">Post Doctoral</option>
+                        {{-- <option value="10" class="show_only_faculty">Post Doctoral</option> --}}
+                        <option value="10" class="show_only_faculty">PhD Candidate</option>
                         <option value="05" class="show_only_faculty">Post PhD or Higher</option>
                     </select>
 

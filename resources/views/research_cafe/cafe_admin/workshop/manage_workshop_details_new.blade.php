@@ -487,12 +487,19 @@
 	line-height: 1.45;
 }
 .info-row.info-row--venue .info-venue-address {
+	display: block;
+	clear: both;
+	padding-left: 23px;
+	margin-top: 4px;
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--navy);
 	line-height: 1.45;
 	word-break: break-word;
 	white-space: normal;
+}
+.info-row.info-row--venue .info-venue-address span {
+	display: block;
 }
 .info-row .info-hint--warning {
 	font-size: 11px;
@@ -1281,13 +1288,27 @@
                                     $reg_deadline = event_registration_deadline($workshopDetails);
                                     $isRegEnded = is_event_registration_closed($workshopDetails);
 
-                                    $eventEndDateTime = null;
+                                    $sessionStartDateTime = event_session_start($workshopDetails);
+                                    $sessionEndDateTime = event_session_end($workshopDetails);
+                                    $nowUtc = \Carbon\Carbon::now('UTC');
 
-                                    if (!empty($workshopDetails->end_date)) {
-                                        $eventEndDateTime = \Carbon\Carbon::parse($workshopDetails->end_date);
-                                    } 
-                                        
-                                    $isEventEnded = $eventEndDateTime ? $now->greaterThan($eventEndDateTime) : false;
+                                    $workshopSessionStatusLabel = 'Upcoming Workshop';
+                                    $isEventEnded = false;
+
+                                    if ($sessionStartDateTime && $sessionEndDateTime) {
+                                        $startUtc = $sessionStartDateTime->copy()->utc();
+                                        $endUtc = $sessionEndDateTime->copy()->utc();
+
+                                        if ($nowUtc->greaterThanOrEqualTo($endUtc)) {
+                                            $workshopSessionStatusLabel = 'Expired Workshop';
+                                            $isEventEnded = true;
+                                        } elseif ($nowUtc->greaterThanOrEqualTo($startUtc)) {
+                                            $workshopSessionStatusLabel = 'Ongoing Workshop';
+                                        }
+                                    } elseif ($sessionEndDateTime && $nowUtc->greaterThanOrEqualTo($sessionEndDateTime->copy()->utc())) {
+                                        $workshopSessionStatusLabel = 'Expired Workshop';
+                                        $isEventEnded = true;
+                                    }
 
                                     
                                     $isOnline = $workshopDetails->session_format == 'online';
@@ -1295,7 +1316,7 @@
 
                                 @endphp
                                 <div class="hero-eyebrow default">
-                                    <span class="hero-ey-lbl">{{ $registrationClosed ? 'Expired Workshop' : 'Upcoming Workshop' }}</span>
+                                    <span class="hero-ey-lbl">{{ $workshopSessionStatusLabel }}</span>
                                     @if($isPublished && !$isRegEnded)
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
@@ -1304,7 +1325,7 @@
                                     @endif
                                 </div>
                                 <div class="hero-eyebrow for-banner">
-                                    <span class="gen-badge me-1">{{ $registrationClosed ? 'Expired Workshop' : 'Upcoming Workshop' }}</span>
+                                    <span class="gen-badge me-1">{{ $workshopSessionStatusLabel }}</span>
                                     @if($isPublished && !$isRegEnded)
                                         <span class="gen-badge green">
                                             <div class="hero-pill-dot"></div>
@@ -1670,9 +1691,13 @@
                                                     <span class="spk-role">{{ $member->country->name ?? '' }}</span>
                                                     @if($host)
                                                         <div class="d-flex social"> 
+                                                            @if($host->university_profile_link)
+                                                                <a href="{{ $host->university_profile_link }}" class="act-link">University ↗</a>
+                                                            @endif
                                                             @if($host->academic_profile_linkedin)
                                                                 <a href="{{ $host->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
                                                             @endif
+                                                            
                                                             @if($host->academic_profile_google_scholar)
                                                                 <a href="{{ $host->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
                                                             @endif
@@ -1761,20 +1786,32 @@
                                 </div>
                                 @if($isInPerson)
                                     @php
-                                        $venueAddressParts = array_filter([
+                                        $venueLineOne = implode(', ', array_filter([
                                             $workshopDetails->venue_name,
                                             $workshopDetails->venue_address,
+                                        ]));
+                                        $venueLineTwo = implode(', ', array_filter([
                                             $workshopDetails->venue_city,
                                             $workshopDetails->venue_post_code,
-                                            optional($workshopDetails->venueCountry)->name,
-                                        ]);
-                                        $venueFullAddress = implode(', ', $venueAddressParts);
+                                        ]));
+                                        $venueLineThree = optional($workshopDetails->venueCountry)->name;
+                                        $venueFullAddress = $venueLineOne || $venueLineTwo || $venueLineThree;
                                     @endphp
                                     @if($venueFullAddress)
                                         <div class="info-row info-row--venue">
                                             <i class="fi fi-rr-home info-icon"></i>
                                             <span class="info-key">Venue</span>
-                                            <span class="info-venue-address">{{ $venueFullAddress }}</span>
+                                            <span class="info-venue-address">
+                                                @if($venueLineOne)
+                                                    <span>{{ $venueLineOne }}</span>
+                                                @endif
+                                                @if($venueLineTwo)
+                                                    <span>{{ $venueLineTwo }}</span>
+                                                @endif
+                                                @if($venueLineThree)
+                                                    <span>{{ $venueLineThree }}</span>
+                                                @endif
+                                            </span>
                                         </div>
                                     @endif
                                 @endif
