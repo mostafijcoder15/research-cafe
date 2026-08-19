@@ -497,6 +497,9 @@
 	word-break: break-word;
 	white-space: normal;
 }
+.info-list .info-row.info-row--venue .info-venue-address span {
+	display: block;
+}
 .info-list .info-hint--warning {
 	font-size: 11px;
 	font-weight: 600;
@@ -1714,20 +1717,32 @@
                                 </div>
                                 @if($isInPerson)
                                     @php
-                                        $venueAddressParts = array_filter([
+                                        $venueLineOne = implode(', ', array_filter([
                                             $eventDetails->venue_name,
                                             $eventDetails->venue_address,
+                                        ]));
+                                        $venueLineTwo = implode(', ', array_filter([
                                             $eventDetails->venue_city,
                                             $eventDetails->venue_post_code,
-                                            optional($eventDetails->venueCountry)->name,
-                                        ]);
-                                        $venueFullAddress = implode(', ', $venueAddressParts);
+                                        ]));
+                                        $venueLineThree = optional($eventDetails->venueCountry)->name;
+                                        $venueFullAddress = $venueLineOne || $venueLineTwo || $venueLineThree;
                                     @endphp
                                     @if($venueFullAddress)
                                         <div class="info-row info-row--venue">
                                             <i class="fi fi-rr-home info-icon"></i>
                                             <span class="info-key">Venue</span>
-                                            <span class="info-venue-address">{{ $venueFullAddress }}</span>
+                                            <span class="info-venue-address">
+                                                @if($venueLineOne)
+                                                    <span>{{ $venueLineOne }}</span>
+                                                @endif
+                                                @if($venueLineTwo)
+                                                    <span>{{ $venueLineTwo }}</span>
+                                                @endif
+                                                @if($venueLineThree)
+                                                    <span>{{ $venueLineThree }}</span>
+                                                @endif
+                                            </span>
                                         </div>
                                     @endif
                                 @endif
