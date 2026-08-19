@@ -818,18 +818,27 @@
             float: right;
         }
 
-        .unable_msg {
-            border: 1px solid #dee2e6;
+        .message_box {
+            display: flex;
+            width: 100%;
             border-radius: .375rem;
-            padding: .5rem .75rem;
+            padding: 0.75rem;
             color: #585757;
-            font-size: .9rem;
+            font-size: .85rem;
             margin-top: 1.5rem;
-            background: #F6F5F7;
+            background: #f3f2f9;
         }
-        .unable_msg .top_line {
+        .message_box .left {
+            width: 1.5rem;
+        }
+        .message_box .right {
+            width: calc(100% - 1.5rem);
+            align-self: center;
+            line-height: 1.25;
+        }
+        .message_box .right .top_line {
             font-size: 0.875rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #585757;
             display: block;
             margin-bottom: .25rem;
@@ -959,8 +968,13 @@
                     <button class="login_button my-3">Get Started</button>
                 </form>
 
-                <div class="unable_msg">
-                    <span class="top_line">Interested in becoming a Consultant?</span> Start by creating your account as a member. Once you're signed in, you'll find the application form in your dashboard.
+                <div class="message_box">
+                    <div class="left">
+                        <i class="fi fi-rr-info"></i>
+                    </div>
+                    <div class="right">
+                        <span class="top_line">Interested in becoming a Consultant?</span> Start by creating your account as a member. Once you're signed in, you'll find the application form in your dashboard.
+                    </div>
                 </div>
             </div>
 
