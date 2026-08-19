@@ -818,6 +818,23 @@
             float: right;
         }
 
+        .unable_msg {
+            border: 1px solid #dee2e6;
+            border-radius: .375rem;
+            padding: .5rem .75rem;
+            color: #585757;
+            font-size: .9rem;
+            margin-top: 1.5rem;
+            background: #F6F5F7;
+        }
+        .unable_msg .top_line {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #585757;
+            display: block;
+            margin-bottom: .25rem;
+        }
+
       </style>
    </head>
 
@@ -941,6 +958,10 @@
                     <input type="hidden" class="current_level_1" name="current_level" value="">
                     <button class="login_button my-3">Get Started</button>
                 </form>
+
+                <div class="unable_msg">
+                    <span class="top_line">Interested in becoming a Consultant?</span> Start by creating your account as a member. Once you're signed in, you'll find the application form in your dashboard.
+                </div>
             </div>
 
             <!-- STEP 2 OTP 1-->
