@@ -1908,7 +1908,7 @@
                                                     <div class="row g-2">
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Date <span class="req">*</span></label>
-                                                            <input type="date" id="evt-start-date" name="start_date_online" class="form-control start_date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                            <input type="date" id="evt-start-date" name="start_date_online" class="form-control start_date" min="2026-10-01" onfocus="if(!this.value)this.value='2026-10-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                         </div>
                                                         <div class="form-group col-6 mb-3">
                                                             <label class="form-label">Start Time <span class="req">*</span></label>
@@ -1963,7 +1963,7 @@
                                                 <div class="row g-2">
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Date <span class="req">*</span></label>
-                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" class="form-control start_date" min="2026-09-01" onfocus="if(!this.value)this.value='2026-09-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                                        <input id="evt-start-date-ip" type="date" name="start_date_ip" class="form-control start_date" min="2026-10-01" onfocus="if(!this.value)this.value='2026-10-01'" oninput="setMinEndDate(); updateBreakdownDuration()"/>
                                                     </div>
                                                     <div class="form-group col-6 mb-3">
                                                         <label class="form-label">Start Time <span class="req">*</span></label>
@@ -2316,7 +2316,7 @@
         pill.style.display = 'none';
     }
 
-    const MIN_EVENT_START_DATE = '2026-09-01';
+    const MIN_EVENT_START_DATE = '2026-10-01';
 
     function setMinEndDate() {
         const startDateIp = document.getElementById('evt-start-date-ip')?.value || '';

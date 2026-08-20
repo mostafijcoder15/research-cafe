@@ -1787,6 +1787,7 @@ course-page
                                         {{ $startDateTime->format('g:i A') }}
                                         -
                                         {{ $endDateTime->format('g:i A') }}
+                                        · {{ format_event_timezone_label($eventDetails->time_zone) }}
                                         @if(!empty($durationParts))
                                             <div>{{ implode(' ', $durationParts) }}</div>
                                         @endif

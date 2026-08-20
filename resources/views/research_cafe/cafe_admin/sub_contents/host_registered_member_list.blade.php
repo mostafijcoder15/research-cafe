@@ -147,9 +147,9 @@
                                 <div class="mt-1">
                                     <select
                                         class="host-access-select"
-                                        data-id="{{$row->id}}">
-                                        <option value="2">Active</option>
-                                        <option value="0">Suspended</option>
+                                        data-user-id="{{ $user->id }}">
+                                        <option value="2" {{ $user->host_dashboard_access == 2 ? 'selected' : '' }}>Active</option>
+                                        <option value="0" {{ $user->host_dashboard_access == 0 ? 'selected' : '' }}>Suspended</option>
                                     </select>
                                 </div> 
                             </td>
@@ -164,265 +164,7 @@
                     <td colspan="6" class="text-danger text-center">No data found.</td>
                  </tr>
                 @endif
-                {{-- <tr data-id="5" data-status="pending" data-search="dr. priya raghavan p.raghavan@nus.edu.sg national university of singapore">
-                    <td>
-                        <div class="d-flex gap-3">
-                            <div class="avatar">
-                                PR
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="theme-bold">Dr. Priya Raghavan</span>
-                                <div class="icon-text">
-                                    <span class="item">
-                                        2502-1008-02
-                                        <span class="mx-1">&bull;</span>
-                                        Azerbaijan
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="mb-1">Consultant</div>
-                        <span class="gen-badge role role-faculty">Academic Faculty</span>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                            <div class="avatar">
-                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="">National University of Singapore </span>
-                                <span class="light-text d-block mt-1">Public Health & Epidemiology</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>13 Jun 2026, 1:11 AM</td>
-                    <td><span class="gen-badge orange">Pending</span></td>
-                    <td><button class="btn-rc-light-sm" onclick="openDetail(5)">Review →</button></td>
-                </tr>
-                <tr data-id="2" data-status="pending" data-search="rohan mehta rohan.mehta@phd.ox.ac.uk university of oxford">
-                    <td>
-                        <div class="d-flex gap-3">
-                            <div class="avatar">
-                                RM
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="theme-bold">Rohan Mehta</span>
-                                <div class="icon-text">
-                                    <span class="item">
-                                        2502-1008-02
-                                        <span class="mx-1">&bull;</span>
-                                        Azerbaijan
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="mb-1">Consultant</div>
-                        <span class="gen-badge role role-phd-applicant">PhD Applicant</span>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                            <div class="avatar">
-                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="">University of Oxford </span>
-                                <span class="light-text d-block mt-1">Quantum Information Theory</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>12 Jun 2026, 1:11 AM</td>
-                    <td><span class="gen-badge orange">Pending</span></td>
-                    <td><button class="btn-rc-light-sm" onclick="openDetail(2)">Review →</button></td>
-                </tr>
-                <tr data-id="1" data-status="pending" data-search="dr. amara okafor amara.okafor@manchester.ac.uk university of manchester">
-                    <td>
-                        <div class="d-flex gap-3">
-                            <div class="avatar">
-                                AO
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="theme-bold">Dr. Amara Okafor</span>
-                                <div class="icon-text">
-                                    <span class="item">
-                                        2502-1008-02
-                                        <span class="mx-1">&bull;</span>
-                                        Azerbaijan
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="mb-1">Consultant</div>
-                        <span class="gen-badge role role-faculty">Academic Faculty</span>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                            <div class="avatar">
-                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="">University of Manchester </span>
-                                <span class="light-text d-block mt-1">Computational Biology</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>10 Jun 2026, 1:11 AM</td>
-                    <td><span class="gen-badge orange">Pending</span></td>
-                    <td><button class="btn-rc-light-sm" onclick="openDetail(1)">Review →</button></td>
-                </tr>
-                <tr data-id="6" data-status="approved" data-search="tomás almeida tomas.almeida@usp.br university of são paulo">
-                    <td>
-                        <div class="d-flex gap-3">
-                            <div class="avatar">
-                                TA
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="theme-bold">Tomás Almeida</span>
-                                <div class="icon-text">
-                                    <span class="item">
-                                        2502-1008-02
-                                        <span class="mx-1">&bull;</span>
-                                        Azerbaijan
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="mb-1">Consultant</div>
-                        <span class="gen-badge role role-phd-applicant">PhD Applicant</span>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                            <div class="avatar">
-                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="">University of São Paulo </span>
-                                <span class="light-text d-block mt-1">Renewable Energy Systems</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>9 Jun 2026, 1:11 AM</td>
-                    <td><span class="gen-badge green">Approved</span></td>
-                    <td><button class="btn-rc-light-sm" onclick="openDetail(6)">Review →</button></td>
-                </tr>
-                <tr data-id="3" data-status="approved" data-search="dr. elena castillo e.castillo@unav.es university of navarra">
-                    <td>
-                        <div class="d-flex gap-3">
-                            <div class="avatar">
-                                EC
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="theme-bold">Dr. Elena Castillo</span>
-                                <div class="icon-text">
-                                    <span class="item">
-                                        2502-1008-02
-                                        <span class="mx-1">&bull;</span>
-                                        Azerbaijan
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="mb-1">Consultant</div>
-                        <span class="gen-badge role role-postdoc">Postdoctoral Researcher</span>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                            <div class="avatar">
-                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="">University of Navarra </span>
-                                <span class="light-text d-block mt-1">Environmental Policy</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>8 Jun 2026, 1:11 AM</td>
-                    <td><span class="gen-badge green">Approved</span></td>
-                    <td><button class="btn-rc-light-sm" onclick="openDetail(3)">Review →</button></td>
-                </tr>
-                <tr data-id="8" data-status="rejected" data-search="daniel obi d.obi@research.ed.ac.uk edinburgh bioscience ltd.">
-                    <td>
-                        <div class="d-flex gap-3">
-                            <div class="avatar">
-                                DO
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="theme-bold">Daniel Obi</span>
-                                <div class="icon-text">
-                                    <span class="item">
-                                        2502-1008-02
-                                        <span class="mx-1">&bull;</span>
-                                        Azerbaijan
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="mb-1">Consultant</div>
-                        <span class="gen-badge role role-research">Research Professional</span>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                            <div class="avatar">
-                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="">Edinburgh Bioscience Ltd </span>
-                                <span class="light-text d-block mt-1">Synthetic Biology</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>7 Jun 2026, 1:11 AM</td>
-                    <td><span class="gen-badge red">Rejected</span></td>
-                    <td><button class="btn-rc-light-sm" onclick="openDetail(8)">Review →</button></td>
-                </tr>
-                <tr data-id="4" data-status="rejected" data-search="james whitfield jwhitfield@gmail.com unaffiliated">
-                    <td>
-                        <div class="d-flex gap-3">
-                            <div class="avatar">
-                                JW
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="theme-bold">James Whitfield</span>
-                                <div class="icon-text">
-                                    <span class="item">
-                                        2502-1008-02
-                                        <span class="mx-1">&bull;</span>
-                                        Azerbaijan
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="mb-1">Consultant</div>
-                        <span class="gen-badge role role-research">Research Professional</span>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2 uni-country mt-2">
-                            <div class="avatar">
-                                <img src="{{ asset('assets/img/flags/4x3/at.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Austria" onerror="this.style.display='none';">
-                            </div>
-                            <div class="d-flex flex-column">
-                                <span class="">Unaffiliated </span>
-                                <span class="light-text d-block mt-1">History of Science</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>5 Jun 2026, 1:11 AM</td>
-                    <td><span class="gen-badge red">Rejected</span></td>
-                    <td><button class="btn-rc-light-sm" onclick="openDetail(4)">Review →</button></td>
-                </tr> --}}
+                
             </tbody>
         </table>
         <div class="empty-state" id="emptyState" style="display:none;">No applications match this filter.</div>
@@ -472,7 +214,7 @@
 
         $('.host-access-select').on('change', function(){
             var $select = $(this);
-            var userId = $select.data('user-id');
+            var userId = $select.data('user-id'); 
             var prev = String($select.data('prev'));
             var status = String($select.val());
 
@@ -508,6 +250,7 @@
                 .done(function(res){
                     pop_up_msg(res.msg);
                     $select.data('prev', status);
+                    window.location.reload();
                 })
                 .fail(function(err){
                     $select.val(prev);
