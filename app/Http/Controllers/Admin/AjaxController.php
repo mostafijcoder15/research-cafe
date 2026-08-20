@@ -1118,25 +1118,31 @@ class AjaxController extends Controller
                 ], 404);
             }
 
-            // 2 = Active (dashboard access); 0 = Suspended (blocked)
+            // 1 = Active (dashboard access); 2 = Suspended (blocked)
             $status = (int) $req->status;
-            if (!in_array($status, [0, 2], true)) {
+            if (!in_array($status, [1, 2], true)) {
                 return response()->json([
                     'msg' => 'Invalid host access status.'
                 ], 422);
             }
+            
+            if($status === 1){
+                $host_dashboard_access = 2;
+            }else{
+                $host_dashboard_access = 0;
+            }
 
-            $host->host_dashboard_access = $status;
-            if ($status === 2 && empty($host->host_approved_at)) {
+            $host->host_dashboard_access = $host_dashboard_access;
+            if ($status === 1 && empty($host->host_approved_at)) {
                 $host->host_approved_at = now();
             }
            
-            if ($status === 0) { 
-                $hosrUser->status = 2; // rejected
+            if ($status === 1) { 
+                $hosrUser->status = 1; // approved
                 $hosrUser->save();
 
             }elseif($status === 2) {
-                $hosrUser->status = 1; // approved
+                $hosrUser->status = 2; //  rejected
                 $hosrUser->save();
             }
 

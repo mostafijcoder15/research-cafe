@@ -143,15 +143,16 @@
                                 @elseif($row->status == 2)
                                     <span class="gen-badge red">Rejected</span>
                                 @endif 
-                                 
-                                <div class="mt-1">
-                                    <select
-                                        class="host-access-select"
-                                        data-user-id="{{ $user->id }}">
-                                        <option value="2" {{ $user->host_dashboard_access == 2 ? 'selected' : '' }}>Active</option>
-                                        <option value="0" {{ $user->host_dashboard_access == 0 ? 'selected' : '' }}>Suspended</option>
-                                    </select>
-                                </div> 
+                                @if($row->status == 1)
+                                    <div class="mt-1">
+                                        <select
+                                            class="host-access-select"
+                                            data-user-id="{{ $user->id }}">
+                                            <option value="1" {{ $row->status == 1 ? 'selected' : '' }}>Active</option>
+                                            <option value="2" {{ $row->status == 2 ? 'selected' : '' }}>Suspended</option>
+                                        </select>
+                                    </div> 
+                                @endif
                             </td>
                             <td> 
                                 <button class="act-btn danger delete_host_member" data-id="{{$row->id}}" title="Remove Member"><i class="fi fi-rr-trash"></i></button>
@@ -222,7 +223,7 @@
                 return;
             }
 
-            var isActive = status === '2';
+            var isActive = status === '1';
             var form_data = {
                 _token: "{{ csrf_token() }}",
                 id: userId,
