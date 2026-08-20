@@ -884,8 +884,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café</span> - 
-                        <span class="light_text">Create account to join our community</span>
+                        <span class="bold_text">Research Café - Become part of a global community</span> - 
+                        <span class="light_text">Membership is always free.</span>
                     </div>
                 </div>
 
