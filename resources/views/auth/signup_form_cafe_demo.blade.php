@@ -163,27 +163,32 @@
         .full_body .order_left .form_box.active {
             display: block;
         }
-        .full_body .order_left .title_box {
+        .full_body .order_left .title-box {
             display: flex;
             width: 100%;
             padding-bottom: 2rem;
         }
-        .full_body .order_left .title_box .left {
-            width: 3.5rem;
+        .full_body .order_left .title-box .left {
+                width: 3.5rem;
         }
-        .full_body .order_left .title_box .right {
-            width: calc(100% - 3.5rem);
-            align-self: center;
-            line-height: 1.25;
+        .full_body .order_left .title-box .right {
+                width: calc(100% - 3.5rem);
+                align-self: center;
+                line-height: 1.25;
         }
-        .full_body .order_left .title_box .left img {
-            width: 2.75rem;
-            height: 2.75rem;
-            border: 1px solid #afaad62e;
-            margin-top: 0.05rem;
+        .full_body .order_left .title-box .left img {
+                width: 2.75rem;
+                height: 2.75rem;
+                border: 1px solid #afaad62e;
+                margin-top: 0.05rem;
+                border-radius: 0.375rem;
         }
-        .full_body .order_left .title_box .right .light_text{
-            font-weight: 400;
+        .full_body .order_left .title-box .right .bold_text{
+                color: #585757;
+                font-weight: 700;
+        }
+        .full_body .order_left .title-box .right .light_text{
+                font-weight: 400;
         }
         .full_body .order_left .title_line{
             margin-bottom: 2rem;
@@ -826,7 +831,7 @@
             color: #585757;
             font-size: .85rem;
             margin-top: 1.5rem;
-            background: #f3f2f9;
+            background: #f1effa;
         }
         .message_box .left {
             width: 1.5rem;
@@ -874,13 +879,13 @@
             <!-- STEP 1 -->
             <div class="form_box step active" id="step1">
 
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Create account to join our community</h5>
+                        <span class="bold_text">Research Café</span> - 
+                        <span class="light_text">Create account to join our community</span>
                     </div>
                 </div>
 
