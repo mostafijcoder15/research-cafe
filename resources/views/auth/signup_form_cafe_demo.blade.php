@@ -163,27 +163,32 @@
         .full_body .order_left .form_box.active {
             display: block;
         }
-        .full_body .order_left .title_box {
+        .full_body .order_left .title-box {
             display: flex;
             width: 100%;
             padding-bottom: 2rem;
         }
-        .full_body .order_left .title_box .left {
-            width: 3.5rem;
+        .full_body .order_left .title-box .left {
+                width: 3.5rem;
         }
-        .full_body .order_left .title_box .right {
-            width: calc(100% - 3.5rem);
-            align-self: center;
-            line-height: 1.25;
+        .full_body .order_left .title-box .right {
+                width: calc(100% - 3.5rem);
+                align-self: center;
+                line-height: 1.25;
         }
-        .full_body .order_left .title_box .left img {
-            width: 2.75rem;
-            height: 2.75rem;
-            border: 1px solid #afaad62e;
-            margin-top: 0.05rem;
+        .full_body .order_left .title-box .left img {
+                width: 2.75rem;
+                height: 2.75rem;
+                border: 1px solid #afaad62e;
+                margin-top: 0.05rem;
+                border-radius: 0.375rem;
         }
-        .full_body .order_left .title_box .right .light_text{
-            font-weight: 400;
+        .full_body .order_left .title-box .right .bold_text{
+                color: #585757;
+                font-weight: 700;
+        }
+        .full_body .order_left .title-box .right .light_text{
+                font-weight: 400;
         }
         .full_body .order_left .title_line{
             margin-bottom: 2rem;
@@ -818,6 +823,32 @@
             float: right;
         }
 
+        .message_box {
+            display: flex;
+            width: 100%;
+            border-radius: .375rem;
+            padding: 0.75rem;
+            color: #585757;
+            font-size: .85rem;
+            margin-top: 1.5rem;
+            background: #f1effa;
+        }
+        .message_box .left {
+            width: 1.5rem;
+        }
+        .message_box .right {
+            width: calc(100% - 1.5rem);
+            align-self: center;
+            line-height: 1.25;
+        }
+        .message_box .right .top_line {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #585757;
+            display: block;
+            margin-bottom: .25rem;
+        }
+
       </style>
    </head>
 
@@ -848,13 +879,13 @@
             <!-- STEP 1 -->
             <div class="form_box step active" id="step1">
 
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Create account to join our community</h5>
+                        <span class="bold_text">Research Café - Become part of a global community</span> - 
+                        <span class="light_text">Membership is always free.</span>
                     </div>
                 </div>
 
@@ -941,6 +972,15 @@
                     <input type="hidden" class="current_level_1" name="current_level" value="">
                     <button class="login_button my-3">Get Started</button>
                 </form>
+
+                <div class="message_box">
+                    <div class="left">
+                        <i class="fi fi-rr-info"></i>
+                    </div>
+                    <div class="right">
+                        <span class="top_line">Interested in becoming a Consultant?</span> Start by creating your account as a member. Once you're signed in, you'll find the application form in your dashboard.
+                    </div>
+                </div>
             </div>
 
             <!-- STEP 2 OTP 1-->

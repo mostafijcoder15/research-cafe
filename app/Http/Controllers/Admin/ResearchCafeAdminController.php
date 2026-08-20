@@ -1596,6 +1596,11 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.payouts');
     }
 
+    public function researchInvoices()
+    {
+        return view('research_cafe.cafe_admin.invoices');
+    }
+
 
     // public function cafeAdminLogout(Request $request)
     // {
