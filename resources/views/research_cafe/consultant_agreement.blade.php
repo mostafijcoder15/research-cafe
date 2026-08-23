@@ -84,20 +84,30 @@
     }
     .offer-msg-box{
         background: azure;
+        display: flex;
+        width: 100%;
+        padding: 0;
+    }
+    .offer-msg-box .left{
+        width: calc(100% - 300px);
+        padding: 1rem;
+    }
+    .offer-msg-box .right{
+        width: 300px;
     }
     .offer-msg-box .gen-badge{
         color: #007474;
-        background: #deffff;
+        background: #c4eded;
         margin-bottom: .75rem;
-        font-weight: 500;
+        font-weight: 700;
         border: 1px solid #b0f6f6;
         font-size: 13px;
         padding: 4px 10px;
     }
     .offer-msg-box p{
-        font-size: .875rem;
+        font-size: .825rem;
         color: #3c3960;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.25rem;
     }
     .offer-msg-box .info-box{
         font-size: 13px;
@@ -111,17 +121,22 @@
         margin-right: 6px;
     }
     .offer-msg-box .bonus-tier{
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 1rem;
-        line-height: 1.65;
-        background: #deffff;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+        line-height: 1.75;
+        background: #c4eded;
+        padding: 12px 16px;
+        min-width: 270px;
+        max-width: 100%;
+        height: 100%;
     }
     .offer-msg-box .bonus-tier ul{
         list-style-type: none;
         padding-left: 0;
-        margin-top: .15rem;
+        margin-top: .25rem;
         margin-bottom: 0;
+        font-size: .825rem;
+        font-weight: 600;
     }
     .bg-table{
         background: #f3f3f5;
@@ -187,24 +202,22 @@
             @if($isFoundingConsultant)
             <div class="col-md-12 mb-4">
                 <div class="rc-card offer-msg-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <div class="gen-badge">Boost your share by up to 20%</div>
-                            {{-- <span class="info-box"><i class="fi fi-rr-info"></i>@if(empty(optional($hostUser)->consultant_signed_at))You're eligible.@else Applicable to you @endif</span> --}}
-                            <p>Host at least one free online workshop or course (on any topic, at any point in a month) and earn a bonus on every paid session you deliver during that same month. <strong>The longer your free session, the bigger your bonus.</strong></p>
-                            <p>If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
-                            <i class="light-text"><strong>Note:</strong> Bonus applies only to sessions delivered within the same calendar month as your free workshop or course.</i>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="bonus-tier">
-                                <strong>Bonus Tiers: </strong>
-                                <ul class="">
-                                    <li>15-min session → +5% bonus</li>
-                                    <li>30-min session → +10% bonus</li>
-                                    <li>45-min session → +15% bonus</li>
-                                    <li>60-min session → +20% bonus</li>
-                                </ul>
-                            </div>
+                    <div class="left">
+                        <div class="gen-badge">Boost your share by up to 20%</div>
+                        {{-- <span class="info-box"><i class="fi fi-rr-info"></i>@if(empty(optional($hostUser)->consultant_signed_at))You're eligible.@else Applicable to you @endif</span> --}}
+                        <p>Host at least one free online workshop or course (on any topic, at any point in a month) and earn a bonus on every paid session you deliver during that same month. <strong>The longer your free session, the bigger your bonus.</strong></p>
+                        <p>If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
+                        <i class="light-text"><strong>Note:</strong> Bonus applies only to sessions delivered within the same calendar month as your free workshop or course.</i>
+                    </div>
+                    <div class="right">
+                        <div class="bonus-tier">
+                            <strong>Bonus Tiers: </strong>
+                            <ul class="">
+                                <li>15-min session → +5% bonus</li>
+                                <li>30-min session → +10% bonus</li>
+                                <li>45-min session → +15% bonus</li>
+                                <li>60-min session → +20% bonus</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
