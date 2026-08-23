@@ -199,7 +199,7 @@
                     <div class="hero-rule"></div>
                 </div>
             </div>
-            @if($isFoundingConsultant)
+            {{-- @if($isFoundingConsultant) --}}
             <div class="col-md-12 mb-4">
                 <div class="rc-card offer-msg-box">
                     <div class="left">
@@ -222,7 +222,7 @@
                     </div>
                 </div>
             </div>
-            @endif
+            {{-- @endif --}}
             <div class="col-md-12 mb-4">
                 <div class="rc-card">
                     <div class="card-header-rc mb-3">
