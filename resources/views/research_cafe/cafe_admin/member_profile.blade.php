@@ -1155,8 +1155,8 @@
                                 <span class="card-title-rc">Membership Details</span>
                                 <div class="card-header-right">
                                     <div class="btn-group btn-group-sm" role="group" aria-label="Basic mixed styles example">
-                                        <button  class="btn @if($registeredMember->account_status == 1) btn-success  @else btn-outline-success @endif member_type"  data-id="{{ $registeredMember->id }}" data-val="1">Active</button>
-                                        <button class="btn member_type @if($registeredMember->account_status == 2) btn-secondary  @else btn-outline-secondary @endif" data-id="{{ $registeredMember->id }}" data-val="2">Suspended</button>
+                                    <button  class="btn @if($registeredMember->account_status == 1) btn-success  @else btn-outline-success @endif member_type"  data-id="{{ $registeredMember->id }}" data-val="1">Active</button>
+                                    <button class="btn member_type @if($registeredMember->account_status == 2) btn-secondary  @else btn-outline-secondary @endif" data-id="{{ $registeredMember->id }}" data-val="2">Suspended</button>
                                     </div>
                                 </div>
                             </div>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{{-- <!DOCTYPE html>
     <html lang="en">
         <head>
             <meta charset="utf-8" />
@@ -311,10 +311,10 @@ tbody, td, tfoot, th, thead, tr {
                         <div class="login-page" style="background-color: white; border-radius: 6px;">                             
                            <div class="card-body p-5" style="height: 540px;">  
                               <h6 class="mt-5 pt-5 mb-4" style="text-align: center; font-weight: 800; font-size: 18px !important;">Login to PhD Applicant Account</h6>
-                              <form method="POST" action="{{ route('research-cafe-login') }}">
+                              <form method="POST" action="{{ route('cafe-signin') }}" id="cafe_login_form">
                                  @csrf
                                  <input type="hidden" id="last_logged_timezone" name="last_logged_timezone"/>
-                                 @if ($message = Session::get('error'))
+                                 @if ($message = Session::get('error') ?? request()->get('error'))
                                     <div class="row">
                                        <div class="col-md-12">
                                           <div class="alert alert-danger">
@@ -324,7 +324,7 @@ tbody, td, tfoot, th, thead, tr {
                                     </div>
                                  @endif
 
-                                 @if ($message = Session::get('success'))
+                                 @if ($message = Session::get('success') ?? request()->get('success'))
                                     <div class="row mb-1">
                                        <div class="col-md-12">
                                              <div class="alert alert-success">
@@ -351,7 +351,7 @@ tbody, td, tfoot, th, thead, tr {
                                        <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password" placeholder="Password"> 
                                        @error('password')
                                              <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
+                                                 <strong>{{ $message }}</strong>
                                              </span>
                                        @enderror
                                     </div>
@@ -400,12 +400,78 @@ tbody, td, tfoot, th, thead, tr {
         <script src="{{ asset('css/moment/min/moment-with-locales.min.js') }}"></script>
         <script src="{{ asset('css/moment-timezone/builds/moment-timezone-with-data.min.js') }}"></script>
         <script>
+            function pop_up_msg(msg='No message specified', type='success', callback=null){
+               new Noty({
+                  theme: 'sunset',
+                  text: msg,
+                  type: type,
+                  timeout: 3500,
+                  callbacks: {
+                     afterClose: callback
+                  }
+               }).show();
+            }
+
+            function err_msg(err){
+               var msg = "Request failed to process, try again later.";
+               if (err.responseJSON && err.responseJSON.msg){
+                  msg = err.responseJSON.msg;
+               }
+               return msg;
+            }
+
+            function wait_me(selector, config=null){
+               if(config){
+                  selector.waitMe(config);
+               } else {
+                  selector.waitMe({
+                     effect: 'facebook',
+                     text: 'Please! Wait ...'
+                  });
+               }
+            }
+
             $(function(){
                $('#last_logged_timezone').val(moment.tz.guess());
+
+               $('#cafe_login_form').on('submit', function(e){
+                  e.preventDefault();
+                  var form = $(this);
+                  var submitBtn = form.find('button[type="submit"]');
+                  submitBtn.prop('disabled', true);
+                  wait_me(form);
+
+                  form.ajaxSubmit({
+                     headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                     },
+                     success: function(res){
+                        wait_me(form, 'hide');
+                        if (res.msg) {
+                           pop_up_msg(res.msg, 'success', function(){
+                              if (res.redirect_url) {
+                                 window.location.replace(res.redirect_url);
+                              } else {
+                                 window.location.replace("{{ route('cafe-dashboard') }}");
+                              }
+                           });
+                        } else if (res.redirect_url) {
+                           window.location.replace(res.redirect_url);
+                        } else {
+                           window.location.replace("{{ route('cafe-dashboard') }}");
+                        }
+                     },
+                     error: function(err){
+                        wait_me(form, 'hide');
+                        submitBtn.prop('disabled', false);
+                        pop_up_msg(err_msg(err), 'error');
+                     }
+                  });
+               });
             });
          </script>
     
         </body>
   </html>
 
-     
+      --}}

@@ -1512,10 +1512,18 @@ course-page
                             @if($eventDetails->create_type == "workshop" || $eventDetails->create_type == "course")
                                 <div class="rc-card pb mb-3 session-user">
                                     <div class="host-sec-title">
-                                        @if($eventDetails->create_type == "workshop")
-                                            You're the Tutor
-                                        @elseif($eventDetails->create_type == "course")
-                                            You're the Instructor
+                                        @if($isCreator ?? false)
+                                            @if($eventDetails->create_type == "workshop")
+                                                You're the Tutor
+                                            @elseif($eventDetails->create_type == "course")
+                                                You're the Instructor
+                                            @endif
+                                        @else
+                                            @if($eventDetails->create_type == "workshop")
+                                                Tutor's Profile 
+                                            @elseif($eventDetails->create_type == "course")
+                                                Instructor's Profile
+                                            @endif
                                         @endif
                                     </div>
                                     <div class="row">
@@ -1673,6 +1681,7 @@ course-page
                                     @endif
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
                                 </div>
+                                 
                                 @if($isUnderReview)
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
@@ -1682,9 +1691,9 @@ course-page
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
                                         @if($registrationClosed)
-                                            Registration closed on {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
+                                            <span style="font-size: 12px !important;"> Registration closed</span> on {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
                                         @else
-                                            Registration closes {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
+                                            <span style="font-size: 12px !important;"> Registration closes </span> {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
                                         @endif
                                     </div>
                                 @elseif($registrationClosed && !$is_booked)
@@ -1695,10 +1704,11 @@ course-page
                                 @elseif($reserved)
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
-                                        Booked on: {{ \Carbon\Carbon::parse($reserved->reserved_at,'UTC')->format('d M Y, h:i A')  }}
+                                        <span style="font-size: 12px !important;"> Booked on: </span> {{ \Carbon\Carbon::parse($reserved->reserved_at,'UTC')->format('d M Y, h:i A')  }}
                                     </div> 
                                 @endif
-                                <div class="reg-body">
+                                <div class="reg-body"> 
+                                   
                                     
                                     {{-- <div class="cap-row">
                                         <span class="cap-label">Seats filled</span>
@@ -1714,45 +1724,53 @@ course-page
                                             {{ $formattedAmount }} @else Free @endif
                                         </button>
                                     </a> --}}
-                                    @if($isUnderReview)
-                                        <div class="reg-btn reg-btn-closed reg-btn-under-review">
-                                            <i class="fi fi-rr-hourglass"></i>
-                                            This session is under review
+                                    @if($isCreator ?? false)
+                                       <div class="reg-btn reg-btn-closed">
+                                            <i class="fi fi-rr-ban"></i>
+                                            You're the session host
                                         </div>
-                                    @elseif(!$is_booked)
-                                        @if($registrationClosed)
-                                            <div class="reg-btn reg-btn-closed">
-                                                <i class="fi fi-rr-ban"></i>
-                                                Registration Closed
+                                    @else
+                                        @if($isUnderReview)
+                                            <div class="reg-btn reg-btn-closed reg-btn-under-review">
+                                                <i class="fi fi-rr-hourglass"></i>
+                                                This session is under review
                                             </div>
-                                        @else
-                                            <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
-                                                <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
-                                                    <i class="fi fi-rr-check-circle"></i>
-                                                    Reserve a Seat—  @if(!$isFree && !empty($amount)){{ getCurrencyLabel($eventDetails->admission_currency) }}
-                                                    {{ $formattedAmount }} @else Free @endif
-                                                </button>
-                                            </a>
+                                        @elseif(!$is_booked)
+                                            @if($registrationClosed)
+                                                <div class="reg-btn reg-btn-closed">
+                                                    <i class="fi fi-rr-ban"></i>
+                                                    Registration Closed
+                                                </div>
+                                            @else
+                                                <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
+                                                    <button class="reg-btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                                        <i class="fi fi-rr-check-circle"></i>
+                                                        Reserve a Seat—  @if(!$isFree && !empty($amount)){{ getCurrencyLabel($eventDetails->admission_currency) }}
+                                                        {{ $formattedAmount }} @else Free @endif
+                                                    </button>
+                                                </a>
+                                            @endif
+                                            @php
+                                            $regCancelBeforeBokking = $startDateTime?->copy()->subHours(48);
+                                            @endphp
+                                            
+                                            @if(!$registrationClosed && $regCancelBeforeBokking)
+                                                <div class="reg-note">You can cancel your registration any time <span style="font-size: 12px !important;">before</span> {{ $regCancelBeforeBokking->format('d M Y, g:i A') }}.</div>
+                                            @endif
                                         @endif
-                                        @php
-                                          $regCancelBeforeBokking = $startDateTime?->copy()->subHours(48);
-                                        @endphp
-                                        @if(!$registrationClosed && $regCancelBeforeBokking)
-                                            <div class="reg-note">You can cancel your registration any time before {{ $regCancelBeforeBokking->format('d M Y, g:i A') }}.</div>
-                                        @endif
-                                    @endif
-                                    @if($is_booked)
-                                        @if($registrationNote === 'before_48_hours')
-                                            <div class="reg-note">To cancel your booking, please email support@researchadmission.com and include your booking reference number in the email.</div>
-                                        @elseif($registrationNote === 'from_48h_to_6h')
-                                            <div class="reg-note">You can cancel your booking. Please note that a 15% administration fee will be deducted from your refund.</div>
-                                        @elseif($registrationNote === 'from_6h_to_2h')
-                                            <div class="reg-note">If you cancel your booking, a 15% administration fee will be deducted from your refund.</div>
-                                        @elseif($registrationNote === 'from_2h_to_session_start')
-                                            <div class="reg-note">If you cancel your booking, or don't show up, you won't be eligible for a refund.</div>
-                                        @elseif($registrationNote === 'session_in_progress')
-                                            <div class="reg-note">This session is currently in progress.</div>
-                                        @endif
+                                        @if($is_booked)
+                                            @if($registrationNote === 'before_48_hours')
+                                                <div class="reg-note">To cancel your booking, please email support@researchadmission.com and include your booking reference number in the email.</div>
+                                            @elseif($registrationNote === 'from_48h_to_6h')
+                                                <div class="reg-note">You can cancel your booking. Please note that a 15% administration fee will be deducted from your refund.</div>
+                                            @elseif($registrationNote === 'from_6h_to_2h')
+                                                <div class="reg-note">If you cancel your booking, a 15% administration fee will be deducted from your refund.</div>
+                                            @elseif($registrationNote === 'from_2h_to_session_start')
+                                                <div class="reg-note">If you cancel your booking, or don't show up, you won't be eligible for a refund.</div>
+                                            @elseif($registrationNote === 'session_in_progress')
+                                                <div class="reg-note">This session is currently in progress.</div>
+                                            @endif
+                                        @endif 
                                     @endif
                                 </div>
                             </div>

@@ -126,6 +126,11 @@
                                         @endif
                                     </span>
                                 @endif
+                                @if($event->host_status == 1)
+                                    <span class="item" data-tooltip="Created by Consultant">
+                                        <i class="fi fi-rr-info"></i>
+                                    </span>
+                                @endif
                             </div>
                             <div class="icon-text">
                                 <span class="item">

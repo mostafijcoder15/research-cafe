@@ -4,18 +4,18 @@
         <meta charset="utf-8" />
         <title></title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
+        <meta name="description" content="Join a global research community to level up your research skills, together." />
         <meta name="keywords" content="" />
         <!-- facebook tags -->
         <meta property="og:url" content="http://www.facebook.com/researchadmission" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Research Café" />
-        <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
+        <meta property="og:title" content="Research Café: Become a member" />
+        <meta property="og:description" content="Join a global research community to level up your research skills, together." />
         <!-- Linkedin tags -->
         <meta property="og:url" content="https://www.linkedin.com/company/researchadmission" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Research Café" />
-        <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
+        <meta property="og:description" content="Join a global research community to level up your research skills, together." />
         <link rel="shortcut icon" href="{{asset('web/images/ra-square-logo.png') }}">
         <link href="{{ asset('web/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
         <link rel="preconnect" href="https://fonts.googleapis.com">

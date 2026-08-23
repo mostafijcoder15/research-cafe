@@ -60,6 +60,11 @@
                                                      {{ cn($row,'country.name','')}}
                                                 @endif  
                                             </span>
+                                            @if($row->account_status == 2)
+                                                <div>
+                                                    <span class="gen-badge red">Suspended</span>
+                                                </div>
+                                            @endif
                                         </div>
                                     </div>
                                 </td>

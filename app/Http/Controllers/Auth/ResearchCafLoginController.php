@@ -53,6 +53,7 @@ class ResearchCafLoginController extends Controller
         */
         $cafeUser = ResearchCafe::where('email', $email)
             ->where('status', 1)
+            ->where('account_status','!=', 2)
             ->first();
 
         if ($cafeUser && Hash::check($password, $cafeUser->password)) {

@@ -41,7 +41,7 @@ Route::post('/cafe-signin',
 )->name('cafe-signin');
 Route::post('/cafe/cafe-signin',
         [App\Http\Controllers\Auth\ResearchCafLoginController::class, 'cafeLogin']
-);
+)->name('research-cafe-login');
 
 
 // Research Cafe
@@ -53,7 +53,8 @@ Route::post('/cafe/cafe-signin',
     Route::post('/password/email',[App\Http\Controllers\Auth\ResearchCafePasswordResetController::class,'sendCafeResetLinkEmail'])->name('password.cafe_request');
     Route::get('password/reset/{token}', [App\Http\Controllers\Auth\ResearchCafePasswordResetController::class,'passwordResetForm']);
     Route::post('password/reset',[App\Http\Controllers\Auth\ResearchCafePasswordResetController::class,'resetPassword']);
-//     Route::get('/login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'showCafeLoginForm'])->name('cafe-login');
+    Route::get('/login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'showCafeLoginForm'])->name('login');
+    Route::get('/cafe/login', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'showCafeLoginForm'])->name('cafe-login');
 // });
 
 // Route::post('/cafe-signin', [App\Http\Controllers\Auth\ResearchCafLoginController::class,'cafeLogin'])->name('cafe-signin');

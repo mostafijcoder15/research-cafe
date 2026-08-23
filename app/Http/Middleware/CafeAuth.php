@@ -19,6 +19,18 @@ class CafeAuth
     public function handle($request, Closure $next)
     {
         if (Auth::guard('researchcafe')->check()) {
+            $cafeUser = Auth::guard('researchcafe')->user();
+
+            if ((int) $cafeUser->account_status === 2) {
+                Auth::guard('researchcafe')->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return redirect()->away($this->applicantLoginUrl())->withErrors([
+                    'email' => 'Your account has been suspended. Please contact support.',
+                ]);
+            }
+
             $request->session()->forget('cafe.login_bounce');
 
             return $next($request);

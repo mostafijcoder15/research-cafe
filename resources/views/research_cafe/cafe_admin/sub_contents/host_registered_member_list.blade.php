@@ -144,12 +144,15 @@
                                     <span class="gen-badge red">Rejected</span>
                                 @endif 
                                 @if($row->status == 1)
+                                    @php
+                                        $isHostActive = ((int) ($user->host_dashboard_access ?? 0) === 2);
+                                    @endphp
                                     <div class="mt-1">
                                         <select
-                                            class="host-access-select"
+                                            class="host-access-select {{ $isHostActive ? 'is-active' : 'is-suspended' }}"
                                             data-user-id="{{ $user->id }}">
-                                            <option value="1" {{ $row->status == 1 ? 'selected' : '' }}>Active</option>
-                                            <option value="2" {{ $row->status == 2 ? 'selected' : '' }}>Suspended</option>
+                                            <option value="1" {{ $isHostActive ? 'selected' : '' }}>Active</option>
+                                            <option value="2" {{ !$isHostActive ? 'selected' : '' }}>Suspended</option>
                                         </select>
                                     </div> 
                                 @endif
