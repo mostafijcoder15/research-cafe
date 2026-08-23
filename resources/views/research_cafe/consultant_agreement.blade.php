@@ -206,7 +206,7 @@
                         <div class="gen-badge">Boost your share by up to 20%</div>
                         {{-- <span class="info-box"><i class="fi fi-rr-info"></i>@if(empty(optional($hostUser)->consultant_signed_at))You're eligible.@else Applicable to you @endif</span> --}}
                         <p>Host at least one free online workshop or course (on any topic, at any point in a month) and earn a bonus on every paid session you deliver during that same month. <strong>The longer your free session, the bigger your bonus.</strong></p>
-                        <p>If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
+                        <p>If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard share.</p>
                         <i class="light-text"><strong>Note:</strong> Bonus applies only to sessions delivered within the same calendar month as your free workshop or course.</i>
                     </div>
                     <div class="right">
