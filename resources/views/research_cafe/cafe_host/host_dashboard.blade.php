@@ -136,6 +136,52 @@
     .about-section .card-header-rc.with-sub .card-icon {
         margin-top: 0.2rem;
     }
+    .offer-msg-box{
+        background: azure;
+    }
+    .offer-msg-box .gen-badge{
+        color: #007474;
+        background: #deffff;
+        margin-bottom: .75rem;
+        font-weight: 500;
+        border: 1px solid #b0f6f6;
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+    .offer-msg-box p{
+        font-size: .875rem;
+        color: #3c3960;
+    }
+    .offer-msg-box .info-box{
+        font-size: 13px;
+        margin-bottom: .75rem;
+        color: #007474;
+        float: right;
+    }
+    .offer-msg-box .info-box .fi{
+        top: 2px;
+        position: relative;
+        margin-right: 6px;
+    }
+    .offer-msg-box .bonus-tier{
+        display: flex;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin: .75rem 0;
+        gap: 1rem;
+    }
+    .offer-msg-box .bonus-tier .left{
+        width: 7rem;
+        background: #f3f3f5;
+        padding: .5rem .75rem;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+    .offer-msg-box .bonus-tier .right{
+        width: calc(100% - 7rem);
+        align-content: space-evenly;
+    }
     /* ── Section Controls Row ── */
     .section-controls {
         display: flex;
@@ -796,6 +842,26 @@
                             </div>
                         </div>
                     </form>
+                </div>
+                <div class="rc-card offer-msg-box mb-4">
+                    <div class="gen-badge">Boost your share by up to 20%</div>
+                    {{-- <span class="info-box"><i class="fi fi-rr-info"></i>@if(empty(optional($hostUser)->consultant_signed_at))You're eligible.@else Applicable to you @endif</span> --}}
+                    <p>Host at least one free online workshop or course (on any topic, at any point in a month) and earn a bonus on every paid session you deliver during that same month. <strong>The longer your free session, the bigger your bonus.</strong></p>
+                    <p class="mb-0">If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
+                    <div class="bonus-tier">
+                        <div class="left">
+                            Bonus Tier
+                        </div>
+                        <div class="right">
+                            <div class="row">
+                                <div class="col-md-3">15-min session → +5% bonus</div>
+                                <div class="col-md-3">30-min session → +10% bonus</div>
+                                <div class="col-md-3">45-min session → +15% bonus</div>
+                                <div class="col-md-3">60-min session → +20% bonus</div>
+                            </div>
+                        </div>
+                    </div>
+                    <i class="light-text"><strong>Note:</strong> Bonus applies only to sessions delivered within the same calendar month as your free workshop or course.</i>
                 </div>
                 <div class="section-controls">
                     <div class="tab-bar">
