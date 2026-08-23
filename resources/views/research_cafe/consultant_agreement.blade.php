@@ -109,6 +109,25 @@
         position: relative;
         margin-right: 6px;
     }
+    .offer-msg-box .bonus-tier{
+        display: flex;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin: .75rem 0;
+        gap: 1rem;
+    }
+    .offer-msg-box .bonus-tier .left{
+        width: 7rem;
+        background: #f3f3f5;
+        padding: .5rem .75rem;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+    .offer-msg-box .bonus-tier .right{
+        width: calc(100% - 7rem);
+        align-content: space-evenly;
+    }
     .bg-table{
         background: #f3f3f5;
         border-radius: 8px;
@@ -173,10 +192,24 @@
             @if($isFoundingConsultant)
             <div class="col-md-12 mb-4">
                 <div class="rc-card offer-msg-box">
-                    <div class="gen-badge">Founding Consultant offer</div>
-                    <span class="info-box"><i class="fi fi-rr-info"></i>@if(empty(optional($hostUser)->consultant_signed_at))You're eligible.@else Applicable to you @endif</span>
-                    <p>Our first 50 consultants to join the platform will be recognized as Founding Consultants. Founding Consultants are eligible to receive a <strong>70% revenue share</strong> on paid <strong>workshops and course sessions</strong> by hosting <strong>one complimentary 15-minute session for our members each calendar month.</strong> </p>
+                    <div class="gen-badge">Boost your share by up to 20%</div>
+                    {{-- <span class="info-box"><i class="fi fi-rr-info"></i>@if(empty(optional($hostUser)->consultant_signed_at))You're eligible.@else Applicable to you @endif</span> --}}
+                    <p>Host at least one free online workshop or course (on any topic, at any point in a month) and earn a bonus on every paid session you deliver during that same month. <strong>The longer your free session, the bigger your bonus.</strong></p>
                     <p class="mb-0">If the monthly complimentary session is not hosted, the revenue share for that month will revert to the standard 50%.</p>
+                    <div class="bonus-tier">
+                        <div class="left">
+                            Bonus Tier
+                        </div>
+                        <div class="right">
+                            <div class="row">
+                                <div class="col-md-3">15-min session → +5% bonus</div>
+                                <div class="col-md-3">30-min session → +10% bonus</div>
+                                <div class="col-md-3">45-min session → +15% bonus</div>
+                                <div class="col-md-3">60-min session → +20% bonus</div>
+                            </div>
+                        </div>
+                    </div>
+                    <i class="light-text"><strong>Note:</strong> Bonus applies only to sessions delivered within the same calendar month as your free workshop or course.</i>
                 </div>
             </div>
             @endif
