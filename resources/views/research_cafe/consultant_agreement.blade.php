@@ -97,6 +97,7 @@
     .offer-msg-box p{
         font-size: .875rem;
         color: #3c3960;
+        margin-bottom: 0.5rem;
     }
     .offer-msg-box .info-box{
         font-size: 13px;
@@ -113,12 +114,13 @@
         border: 1px solid var(--border);
         border-radius: 8px;
         padding: 1rem;
-        line-height: 1.75;
+        line-height: 1.65;
+        background: #deffff;
     }
     .offer-msg-box .bonus-tier ul{
         list-style-type: none;
         padding-left: 0;
-        margin-top: .5rem;
+        margin-top: .15rem;
         margin-bottom: 0;
     }
     .bg-table{
