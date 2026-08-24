@@ -993,8 +993,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café - </span>
-                        <span class="light_text">Creating your account</span>
+                        <span class="bold_text">Research Café</span>
+                        <span class="light_text d-block">Creating New Account</span>
                     </div>
                 </div>
 
@@ -1051,8 +1051,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café - </span>
-                        <span class="light_text">Creating your account</span>
+                        <span class="bold_text">Research Café</span>
+                        <span class="light_text d-block">Creating New Account</span>
                     </div>
                 </div>
 
@@ -1105,8 +1105,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café - </span>
-                        <span class="light_text">Creating your account</span>
+                        <span class="bold_text">Research Café</span>
+                        <span class="light_text d-block">Creating New Account</span>
                     </div>
                 </div>
 
@@ -1148,8 +1148,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café - </span>
-                        <span class="light_text">Creating your account</span>
+                        <span class="bold_text">Research Café</span>
+                        <span class="light_text d-block">Creating New Account</span>
                     </div>
                 </div>
 
@@ -1242,8 +1242,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café - </span>
-                        <span class="light_text">Creating your account</span>
+                        <span class="bold_text">Research Café</span>
+                        <span class="light_text d-block">Creating New Account</span>
                     </div>
                 </div>
 
@@ -1317,8 +1317,8 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café - </span>
-                        <span class="light_text">Creating your account</span>
+                        <span class="bold_text">Research Café</span>
+                        <span class="light_text d-block">Creating New Account</span>
                     </div>
                 </div>
 
