@@ -22,6 +22,22 @@
     .box .flex-box.top {
         padding: 1.125rem;
         background: var(--surface-alt);
+        background: linear-gradient(180deg, #5b5bd663 0%, #eaeaf9 40%, #ffffff 100%);
+    }
+    .box .flex-box.top .right {
+        margin-left: auto;
+    }
+    .box .flex-box.top .right .info {
+        font-size: .825rem;
+        color: #2e9e61;
+    }
+    .box .flex-box.top .right .info.red {
+        color: #e43f52;
+    }
+    .box .flex-box.top .right .info .fi {
+        top: 2px;
+        position: relative;
+        margin-right: 4px;
     }
     .box .flex-box .flex-ava {
         width: 42px;
@@ -41,20 +57,9 @@
         align-content: space-around;
     }
     .box .flex-box .main-line {
-        font-size: 14px;
+        font-size: 16px;
         font-weight: 600;
         color: var(--text);
-    }
-    .box .flex-box.top .gen-badge {
-        margin-left: auto;
-    }
-    .box.country .gen-badge {
-        background: var(--primary-soft);
-        color: var(--primary);
-    }
-    .box.campus .gen-badge {
-        background: var(--accent-soft);
-        color: var(--accent);
     }
     .box .gen-badge.upcoming{
         position: absolute;
@@ -78,6 +83,7 @@
         justify-content: space-between;
         border: 1px solid #afaad64a;
         border-radius: var(--radius);
+        margin-bottom: 80px;
     }
     .box .box-body .counter-box .item {
         flex: 1;
@@ -158,21 +164,64 @@
         right: 1.125rem;
         width: auto;
     }
-    .box .box-body .part .part-footer .btn {
-        width: 100%;
-        padding: .5rem .75rem;
-        font-size: .85rem;
+    .box .box-body .part .part-footer .target .inner{
+        font-size: .825rem;
+        font-weight: 600;
+        display: flex;
     }
-    
-    .box .third .info-box {
-        font-size: 13px;
-        margin-bottom: .75rem;
-        color: #e43f52;
-    }
-    .box .third .info-box .fi {
+    .box .box-body .part .part-footer .target .inner .fi{
+        color: #8886aa;
         top: 2px;
         position: relative;
-        margin-right: 6px;
+        margin-right: 8px;
+    }
+    .box .box-body .part .part-footer .btn {
+        width: 50%;
+        padding: .5rem .75rem;
+        font-size: .85rem;
+        float: right;
+    }
+
+    .box.country .gen-badge {
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
+    .box.campus .gen-badge {
+        background: var(--accent-soft);
+        color: var(--accent);
+    }
+    .box.campus .flex-box.top{
+        background: linear-gradient(180deg, #c0392b38 0%, #fdecea 40%, #ffffff 100%);
+    }
+    .box.campus .box-body .counter-box .item .counter{
+        color: var(--accent);
+    }
+    .box.campus .person-box .flex-icon .fi{
+        color: var(--accent);
+    }
+    .box.campus .act-link{
+        color: var(--accent) !important;
+    }
+    .box.campus .box-body .part .part-footer .btn{
+        background: var(--accent);
+        border-color: inherit;
+    }
+    .box.campus .box-body .part .part-footer .btn:hover{
+        background: #fff;
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+    .box.campus .box-body .part .part-footer .target .fi{
+        color: var(--accent);
+    }
+    .box .no-info{
+        border: 1px solid #afaad64a;
+        border-radius: 8px;
+        padding: .35rem .75rem;
+        font-size: .825rem;
+        font-weight: 600;
+        width: 100%;
+        display: block;
     }
 </style>
 @endpush
@@ -192,10 +241,10 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <div class="sec-eyebrow">Two Communities, One Membership</div>
-                                <h1>The rooms your card unlocks</h1>
+                                <div class="sec-eyebrow">Together we Learn, Practice, and Grow</div>
+                                <h1>Grow with your research community</h1>
                                 <span class="hero-sub">
-                                    One for where you study, one for where you're from - same card, two active groups.
+                                    From your country to your campus, local communities give you the resources, support, and connections to learn and practice alongside fellow researchers.
                                 </span>
                             </div>
                             <div class="col-auto">
@@ -217,14 +266,22 @@
                                     <div class="main-line">United Kingdom Community</div>
                                     <div class="icon-text mt-0">
                                         <div class="item">
-                                            You're local country community
+                                            <i class="fi fi-rr-marker"></i>
+                                            United Kingdom
                                         </div>
                                     </div>
                                 </div>
-                                <span class="gen-badge">
-                                    <i class="fi fi-rr-globe fi-sm"></i>
-                                    Country
-                                </span>
+                                <div class="right">
+                                    <div class="icon-text mt-0">
+                                        <div class="item">
+                                            Your local country community
+                                        </div>
+                                    </div>
+                                    <div class="info red">
+                                        <i class="fi fi-rr-info"></i>
+                                        You're not yet a member
+                                    </div>
+                                </div>
                             </div>
                             <div class="box-body">
                                 <div class="part">
@@ -244,8 +301,12 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="gen-badge mt-4">
-                                            Research & Academic Only
+                                        <div class="target mt-4">
+                                            <div class="uppercase-title mb-1">Restricted To</div>
+                                            <div class="inner">
+                                                {{-- <i class="fi fi-rr-users"></i> --}}
+                                                Bachelor's Students, Master's Students, Academics, PhD Students
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -283,7 +344,7 @@
                                 </div>
                                 <div class="part">
                                     <div class="uppercase-title">What's Next</div>
-                                    <span class="gen-badge upcoming">2 upcoming</span>
+                                    <span class="gen-badge upcoming">2 Upcoming</span>
                                     <div class="flex-box mb-3">
                                         <div class="flex-ava">
                                             <div class="day">Wed</div>
@@ -314,7 +375,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <a href="javascript:void()" class="act-link hov_clr mb-5 d-block">See all 12 events →</a>
+                                    <a href="javascript:void()" class="act-link hov_clr mb-4 d-block">See all 12 events →</a>
                                     <div class="part-footer">
                                         <button type="button" class="btn gen_btn">Request to Join</button>
                                     </div>
@@ -333,14 +394,23 @@
                                     <div class="main-line">Aston University Community</div>
                                     <div class="icon-text mt-0">
                                         <div class="item">
-                                            You're local campus community
+                                            Aston University
+                                            <i class="fi fi-rr-marker ms-2"></i>
+                                            Birmingham, United Kingdom
                                         </div>
                                     </div>
                                 </div>
-                                <span class="gen-badge">
-                                    <i class="fi fi-rr-bank fi-sm"></i>
-                                    Campus
-                                </span>
+                                <div class="right">
+                                    <div class="icon-text mt-0">
+                                        <div class="item">
+                                            Your on-campus community
+                                        </div>
+                                    </div>
+                                    <div class="info">
+                                        <i class="fi fi-rr-info"></i>
+                                        You're a member
+                                    </div>
+                                </div>
                             </div>
                             <div class="box-body">
                                 <div class="part">
@@ -360,8 +430,12 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="gen-badge">
-                                            Bachelor, Masters students only
+                                        <div class="target mt-4">
+                                            <div class="uppercase-title mb-1">Restricted To</div>
+                                            <div class="inner">
+                                                {{-- <i class="fi fi-rr-users"></i> --}}
+                                                Academics, PhD Students
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -400,7 +474,7 @@
                                 </div>
                                 <div class="part">
                                     <div class="uppercase-title">What's Next</div>
-                                    <span class="gen-badge upcoming">2 upcoming</span>
+                                    <span class="gen-badge upcoming">2 Upcoming</span>
                                     <div class="flex-box mb-3">
                                         <div class="flex-ava">
                                             <div class="day">Thu</div>
@@ -431,13 +505,110 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <a href="javascript:void()" class="act-link hov_clr mb-5 d-block">See all 6 events →</a>
+                                    <a href="javascript:void()" class="act-link hov_clr mb-4 d-block">See all 6 events →</a>
                                     <div class="part-footer">
                                         <button type="button" class="btn gen_btn">View</button>
                                     </div>
                                 </div>
                             </div>
                             {{-- <div class="info-box"><i class="fi fi-rr-info"></i>You're not a member yet.</div> --}}
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mt-4">
+                        <div class="box country">
+                            <div class="flex-box top">
+                                <div class="flex-ava">
+                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                </div>
+                                <div>
+                                    <div class="main-line">United Kingdom Community</div>
+                                    <div class="icon-text mt-0">
+                                        <div class="item">
+                                            <i class="fi fi-rr-marker"></i>
+                                            United Kingdom
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <div class="icon-text mt-0">
+                                        <div class="item">
+                                            Your local country community
+                                        </div>
+                                    </div>
+                                    <div class="info red">
+                                        <i class="fi fi-rr-info"></i>
+                                        You're not yet a member
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div class="part">
+                                    <p>Research Café national hub - regular sessions on research methods, academic writing and open science, plus national events that bring every campus together.</p>
+                                    <div class="counter-box">
+                                        <div class="item">
+                                            <div class="counter">312</div>
+                                            <div class="label">Members</div>
+                                        </div>
+                                        <div class="item">
+                                            <div class="counter">12</div>
+                                            <div class="label">Events</div>
+                                        </div>
+                                        <div class="item">
+                                            <div class="counter">2021</div>
+                                            <div class="label">Established</div>
+                                        </div>
+                                    </div>
+                                    <div class="part-footer">
+                                        <div class="target mt-4">
+                                            <div class="uppercase-title mb-1">Restricted To</div>
+                                            <div class="inner">
+                                                {{-- <i class="fi fi-rr-users"></i> --}}
+                                                Bachelor's Students, Master's Students, Academics, PhD Students
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="part">
+                                    <div class="uppercase-title">Advisor</div>
+                                    <div class="person-box">
+                                        <div class="flex-icon">
+                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
+                                            {{-- <i class="fi fi-rr-user"></i> --}}
+                                        </div>
+                                        <div class="flex-info">
+                                            <span class="bold-line-sm">Dr. Rachel Moore</span>
+                                            <div class="flex-label">Senior Lecturer <span class="mx-1">&bull;</span> University of Leads</div>
+                                        </div>
+                                    </div>
+                                    <div class="person-box">
+                                        <div class="flex-icon">
+                                            <i class="fi fi-rr-user"></i>
+                                        </div>
+                                        <div class="flex-info">
+                                            <span class="bold-line-sm">John Smith</span>
+                                            <div class="flex-label">Lecturer <span class="mx-1">&bull;</span> University of Leicester</div>
+                                        </div>
+                                    </div>
+                                    <div class="uppercase-title">Secretary</div>
+                                    <div class="person-box">
+                                        <div class="flex-icon">
+                                            <i class="fi fi-rr-user"></i>
+                                        </div>
+                                        <div class="flex-info">
+                                            <span class="bold-line-sm">Dr. James Sulivan</span>
+                                            <div class="flex-label">Research Fellow <span class="mx-1">&bull;</span> University of Manchester</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="part">
+                                    <div class="uppercase-title">What's Next</div>
+                                    <span class="no-info text-danger">No event available</span>
+                                    <div class="part-footer">
+                                        <button type="button" class="btn gen_btn">Request to Join</button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
