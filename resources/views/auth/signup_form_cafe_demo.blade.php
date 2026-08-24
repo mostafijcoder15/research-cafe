@@ -378,6 +378,9 @@
         } ::placeholder {
             color: #A29CA8;
         }
+        .full_body .order_left a {
+            color: #50519e;
+        }
         .full_body .order_left a:hover{
             color: #f57629;
             transition: all 0.5s ease;
@@ -985,13 +988,13 @@
 
             <!-- STEP 2 OTP 1-->
             <div class="form_box step" id="step2">
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Creating your account</h5>
+                        <span class="bold_text">Research Café - </span>
+                        <span class="light_text">Creating your account</span>
                     </div>
                 </div>
 
@@ -1043,13 +1046,13 @@
 
             <!-- STEP 3 Existing Email Check 2-->
             <div class="form_box step" id="step3">
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Creating your account</h5>
+                        <span class="bold_text">Research Café - </span>
+                        <span class="light_text">Creating your account</span>
                     </div>
                 </div>
 
@@ -1097,13 +1100,13 @@
 
             <!-- STEP 4 Password Match 3 -->
             <div class="form_box step" id="step4">
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Creating your account</h5>
+                        <span class="bold_text">Research Café - </span>
+                        <span class="light_text">Creating your account</span>
                     </div>
                 </div>
 
@@ -1140,13 +1143,13 @@
 
             <!-- STEP 5 Password 4-->
             <div class="form_box step" id="step5">
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Creating your account</h5>
+                        <span class="bold_text">Research Café - </span>
+                        <span class="light_text">Creating your account</span>
                     </div>
                 </div>
 
@@ -1234,13 +1237,13 @@
 
             <!-- STEP 6 Personal Information 5-->
             <div class="form_box step" id="step6">
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Creating your account</h5>
+                        <span class="bold_text">Research Café - </span>
+                        <span class="light_text">Creating your account</span>
                     </div>
                 </div>
 
@@ -1309,13 +1312,13 @@
 
              <!-- STEP 7 Onboard 6-->
             <div class="form_box step" id="step7">
-                <div class="title_box mt-0">
+                <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="light_text">Research Café</span>
-                        <h5 class="mb-0">Creating your account</h5>
+                        <span class="bold_text">Research Café - </span>
+                        <span class="light_text">Creating your account</span>
                     </div>
                 </div>
 

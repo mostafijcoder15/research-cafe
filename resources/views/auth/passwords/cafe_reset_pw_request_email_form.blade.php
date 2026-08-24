@@ -164,6 +164,7 @@
             height: 2.75rem;
             border: 1px solid #afaad62e;
             margin-top: 0.05rem;
+            border-radius: 0.375rem;
       }
       .full_body .order_left .title_box .right .light_text{
             font-weight: 400;
@@ -198,6 +199,9 @@
             color: #A29CA8;
       } ::placeholder {
             color: #A29CA8;
+      }
+      .full_body .order_left a {
+            color: #50519e;
       }
       .full_body .order_left a:hover{
             color: #f57629;
@@ -433,7 +437,7 @@
             <div class="form_box">
                <div class="title_box mt-0">
                   <div class="left">
-                     <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                     <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                   </div>
                   <div class="right">
                      <span class="light_text">Forgot your password?</span>
