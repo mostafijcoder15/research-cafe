@@ -974,7 +974,7 @@ class AjaxController extends Controller
             SeatReservationMembership::create([
                 'event_id'=> $req->event_id,
                 'member_id'=> $req->member_id,
-                'payment_status'=> $req->inline_payment,
+                'inline_payment'=> $req->inline_payment,
                 'attendance_status'=> 'pending',
                 'comments'=> $req->comments,
                 'created_by'=> $adminUser->id,
@@ -1136,10 +1136,6 @@ class AjaxController extends Controller
            
             if ($isActive) { 
                 $hosrUser->status = 1; // approved
-                $hosrUser->save();
-            }else{
-                
-                $hosrUser->status = 2; // suspended
                 $hosrUser->save();
             }
 
