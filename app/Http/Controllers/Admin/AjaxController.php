@@ -1110,9 +1110,9 @@ class AjaxController extends Controller
                 ], 404);
             }
 
-            $hostUser = HostManagement::where('user_id', $host->id)->first();
+            $hosrUser = HostManagement::where('user_id', $host->id)->first();
 
-            if (!$hostUser) {
+            if (!$hosrUser) {
                 return response()->json([
                     'msg' => 'Host not found!'
                 ], 404);
@@ -1120,7 +1120,6 @@ class AjaxController extends Controller
 
             // 1 = Active (dashboard access); 2 = Suspended (blocked)
             $status = (int) $req->status;
-             
             if (!in_array($status, [1, 2], true)) {
                 return response()->json([
                     'msg' => 'Invalid host access status.'
@@ -1136,12 +1135,12 @@ class AjaxController extends Controller
             }
            
             if ($isActive) { 
-                $hostUser->status = 1; // approved
-                $hostUser->save();
+                $hosrUser->status = 1; // approved
+                $hosrUser->save();
             }else{
                 
-                $hostUser->status = 2; // suspended
-                $hostUser->save();
+                $hosrUser->status = 2; // suspended
+                $hosrUser->save();
             }
 
             $host->save();

@@ -1193,7 +1193,7 @@
         <!-- Welcome banner -->
 
             @if(in_array($cafeProfile->current_level, [3,4,5,6]))
-                @if((int) $cafeProfile->host_dashboard_access === 0 && (int) optional($cafeProfile->host_member)->status !== 2)
+                @if((int) $cafeProfile->host_dashboard_access === 0)
                     <div class="host-banner" id="hostBanner">
                         <div class="container">
                             <div class="row">
