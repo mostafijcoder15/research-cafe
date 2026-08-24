@@ -25,7 +25,7 @@ class HeaderInformationComposer{
         // Check if user is authenticated via researchcafe guard
         if (Auth::guard('researchcafe')->check()) {
             $user = Auth::guard('researchcafe')->user();
-            $cafeProfile = ResearchCafe::find($user->id);
+            $cafeProfile = ResearchCafe::with('host_member')->find($user->id);
             
             // Get pending OTP for cafe user
             $pendingVerifiyOtpRecord = EmailVerificationOtp::where('user_id', $user->id)
