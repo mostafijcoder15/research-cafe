@@ -24,10 +24,10 @@
                 <div class="col-sm-6 mt-4 mt-sm-0 pt-2 pt-sm-0">
                     <div class="text-end">
                         <ul class="list-unstyled footer-list terms-service mb-0">
-                            <li class="list-inline-item mb-0"><a href="{{ url('privacy-policy') }}" class="text-foot me-2">Privacy Policy</a></li>
+                            <li class="list-inline-item mb-0"><a href="https://researchadmission.com/privacy-policy" target="__blank" class="text-foot me-2">Privacy Policy</a></li>
                             {{-- <li class="list-inline-item mb-0"><a href="javascript:void(0)" class="text-foot me-2">Cookie Policy</a></li> --}}
-                            <li class="list-inline-item mb-0"><a href="{{ url('terms-of-business') }}" class="text-foot me-2">Terms of Business </a></li>
-                            <li class="list-inline-item mb-0"><a href="{{ url('complaint-policy') }}" class="text-foot">Complaints Policy</a></li>
+                            <li class="list-inline-item mb-0"><a href="https://researchadmission.com/terms-of-business" target="__blank" class="text-foot me-2">Terms of Business </a></li>
+                            <li class="list-inline-item mb-0"><a href="https://researchadmission.com/complaint-policy" target="__blank" class="text-foot">Complaints Policy</a></li>
                         </ul>
                         <p class="mb-0">© <script>document.write(new Date().getFullYear())</script> Research Admission. All rights reserved</p>
                     </div>
