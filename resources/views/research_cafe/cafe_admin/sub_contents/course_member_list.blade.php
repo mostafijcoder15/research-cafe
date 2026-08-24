@@ -14,8 +14,8 @@
             </tr>
             </thead>
             <tbody> 
-                @if($workshopMemberList->count() > 0)
-                    @foreach($workshopMemberList as $key => $workshop)
+                @if($courseMemberList->count() > 0)
+                    @foreach($courseMemberList as $key => $workshop)
                         @php
                             $member = $workshop->member;
                         @endphp
@@ -103,12 +103,12 @@
     </div>
     <!-- PAGINATION -->
     <div class="table-pagination d-flex align-items-center justify-content-between">
-        @if($workshopMemberList->count())
+        @if($courseMemberList->count())
             <span class="page-info">
             Showing 
-            <strong>{{ $workshopMemberList->firstItem() }}–{{ $workshopMemberList->lastItem() }}</strong> 
+            <strong>{{ $courseMemberList->firstItem() }}–{{ $courseMemberList->lastItem() }}</strong> 
             of 
-            <strong>{{ $workshopMemberList->total() }}</strong> members
+            <strong>{{ $courseMemberList->total() }}</strong> members
             </span>
         @else
             <span class="page-info">
@@ -117,7 +117,7 @@
         @endif
          
         <div class="d-flex gap-1">
-            {{ $workshopMemberList->appends(request()->all())->links() }}
+            {{ $courseMemberList->appends(request()->all())->links() }}
         </div>
     </div>
 </div>
