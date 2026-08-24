@@ -2375,7 +2375,7 @@ textarea {
                                 </div>
                             </div>
                             <div class="action-bar">
-                                <a href="{{ url('admin/manage-event')}}" class="btn-rc btn-rc-cancel">Cancel</a>
+                                <a href="{{ url('admin/manage-workshop')}}" class="btn-rc btn-rc-cancel">Cancel</a>
                                 {{-- <button class="btn-rc btn-outline">Save as Draft</button> --}}
                                 <button type="submit" class="btn-rc btn-rc-primary btn-continue" data-step="2">
                                     Continue to Speakers &amp; Content
@@ -3315,6 +3315,15 @@ textarea {
     let spkCount = 0;
 
     function addSpeaker(name = '', designation = '', university = '', email = '', bio = '', social_link = '', id = '', photo = '') {
+        social_link = (social_link && social_link !== 'null') ? social_link : '';
+        name = name ?? '';
+        designation = designation ?? '';
+        university = university ?? '';
+        email = email ?? '';
+        bio = bio ?? '';
+        id = id ?? '';
+        photo = photo ?? '';
+        
         spkCount++;
         const div = document.createElement('div');
         div.className = 'entry-card';

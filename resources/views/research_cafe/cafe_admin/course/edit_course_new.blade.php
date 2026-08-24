@@ -3720,6 +3720,15 @@ textarea {
     let spkCount = 0;
 
     function addSpeaker(name = '', designation = '', university = '', email = '', bio = '', social_link = '', id = '', photo = '') {
+        social_link = (social_link && social_link !== 'null') ? social_link : '';
+        name = name ?? '';
+        designation = designation ?? '';
+        university = university ?? '';
+        email = email ?? '';
+        bio = bio ?? '';
+        id = id ?? '';
+        photo = photo ?? '';
+        
         spkCount++;
         const div = document.createElement('div');
         div.className = 'entry-card';

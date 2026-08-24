@@ -171,8 +171,8 @@
                                         <div class="gen-badge green">Paid</div>
                                     @elseif($workshop->inline_payment =='waived')
                                         <div class="gen-badge dark_blue">Waived</div>
-                                    @else
-                                        <div class="gen-badge orange">Free</div>
+                                    {{-- @else
+                                        <div class="gen-badge orange">Free</div> --}}
                                     @endif
                                 </td>
                                 <td class="text-center">
