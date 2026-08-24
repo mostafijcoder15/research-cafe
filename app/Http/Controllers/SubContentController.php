@@ -376,28 +376,13 @@ class SubContentController extends Controller
                 })
                 ->when($req->filled('payment'), function ($query) use ($req) {
                     if ($req->payment === 'paid') {
-                        $query->where(function ($q) {
-                            $q->where('payment_status', 'paid')
-                                ->orWhere('inline_payment', 'paid');
-                        })->where(function ($q) {
-                            $q->whereNull('inline_payment')
-                                ->orWhere('inline_payment', '!=', 'waived');
-                        });
+                        $query->where('payment_status', 'paid');
                     } elseif ($req->payment === 'waived') {
-                        $query->where('inline_payment', 'waived');
+                        $query->where('payment_status', 'waived');
                     } elseif ($req->payment === 'pending') {
                         $query->where(function ($q) {
                             $q->where('payment_status', 'pending')
-                                ->orWhere(function ($q2) {
-                                    $q2->whereNull('payment_status')
-                                        ->where(function ($q3) {
-                                            $q3->whereNull('inline_payment')
-                                                ->orWhere('inline_payment', 'pending');
-                                        });
-                                });
-                        })->where(function ($q) {
-                            $q->whereNull('inline_payment')
-                                ->orWhere('inline_payment', '!=', 'waived');
+                                ->orWhereNull('payment_status');
                         });
                     }
                 })
@@ -405,18 +390,11 @@ class SubContentController extends Controller
                 ->paginate(20);
 
             $paidCount = SeatReservationMembership::where('event_id', $event->id)
-                ->where(function ($q) {
-                    $q->where('payment_status', 'paid')
-                        ->orWhere('inline_payment', 'paid');
-                })
-                ->where(function ($q) {
-                    $q->whereNull('inline_payment')
-                        ->orWhere('inline_payment', '!=', 'waived');
-                })
+                ->where('payment_status', 'paid')
                 ->count();
 
             $waivedCount = SeatReservationMembership::where('event_id', $event->id)
-                ->where('inline_payment', 'waived')
+                ->where('payment_status', 'waived')
                 ->count();
 
             $data = [

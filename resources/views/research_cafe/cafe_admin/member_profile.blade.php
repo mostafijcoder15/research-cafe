@@ -1063,9 +1063,9 @@
                             <div class="row g-0">
                                 <div class="col hstat">
                                 <div class="hstat-num" style="font-size:13px;font-weight:800;">
-                                    @if(cn($registeredMember,'country'))
-                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'country.name','')}}" onerror="this.style.display='none';" style="width: 12px; height:12px;">
-                                        {{cn($registeredMember,'country.name')}}
+                                    @if(cn($registeredMember,'presentLocation'))
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'presentLocation.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'country.name','')}}" onerror="this.style.display='none';" style="width: 12px; height:12px;">
+                                        {{cn($registeredMember,'presentLocation.name')}}
                                    @endif
                                </div>
                                 <div class="hstat-label">Location</div>
@@ -1133,6 +1133,18 @@
                                         {{cn($registeredMember,'country.name')}}
                                     </span></div>
                                 @endif
+
+                                <div class="info-row">
+                                    <span class="info-label">Present Location</span>
+                                    @if(cn($registeredMember,'presentLocation'))
+                                        <span class="info-val" id="d-present-location">
+                                            <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($registeredMember,'presentLocation.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($registeredMember,'presentLocation.name','')}}" onerror="this.style.display='none';" style="width: 12px; height:12px;">
+                                            {{ cn($registeredMember,'presentLocation.name') }}
+                                        </span>
+                                    @else
+                                        <span class="info-val muted" id="d-present-location">Not specified</span>
+                                    @endif
+                                </div>
 
                                 @if($registeredMember->last_logged_at)
                                     <div class="info-row"><span class="info-label">Last Login</span><span class="info-val muted">{{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</span></div>

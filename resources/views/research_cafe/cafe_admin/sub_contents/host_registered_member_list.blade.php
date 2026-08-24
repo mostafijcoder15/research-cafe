@@ -54,9 +54,9 @@
                                                 @if($row->host_code)
                                                     {{$row->host_code}}
                                                 @endif
-                                                @if($row->host_code && cn($user,'country.name',''))
+                                                @if($row->host_code && cn($user,'presentLocation.name',''))
                                                     <span class="mx-1">&bull;</span>
-                                                    {{ cn($user,'country.name','')}}
+                                                    {{ cn($user,'presentLocation.name','')}}
                                                 @endif
                                             </span>
                                         </div>

@@ -1018,18 +1018,11 @@ class ResearchCafeController extends Controller
             ->findOrFail($id);
 
         $paidCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
-            ->where(function ($q) {
-                $q->where('payment_status', 'paid')
-                    ->orWhere('inline_payment', 'paid');
-            })
-            ->where(function ($q) {
-                $q->whereNull('inline_payment')
-                    ->orWhere('inline_payment', '!=', 'waived');
-            })
+            ->where('payment_status', 'paid')
             ->count();
-
+        
         $waivedCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
-            ->where('inline_payment', 'waived')
+            ->where('payment_status', 'waived')
             ->count();
 
         $feePerMember = (float) ($sessionDetails->admission_amount ?? 0);

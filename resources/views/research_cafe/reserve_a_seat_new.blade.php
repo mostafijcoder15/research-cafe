@@ -1237,7 +1237,7 @@ course-page
                                         <label class="agree-check">
                                             <input type="checkbox" required>
                                             <span class="checkmark"></span>
-                                            I agree to the&nbsp;<a href="{{ url('terms-of-business') }}" class="hov_clr">Terms of Business</a>
+                                            I agree to the&nbsp;<a href="https://researchadmission.com/terms-of-business" class="hov_clr">Terms of Business</a>
                                         </label>
                                     </div>
                                 </div>
@@ -1308,7 +1308,15 @@ course-page
                                                 @endif
                                             </div>
                                             <div class="right">
-                                                <div class="light-text">Host</div>
+                                                @php
+                                                    $roleMeta = [
+                                                        'event'    => 'Host',
+                                                        'workshop' => 'Tutor',
+                                                        'course'   => 'Instructor',
+                                                    ]; 
+                                                    $userType = $roleMeta[$featuredEvent->create_type] ?? '';
+                                                @endphp
+                                                <div class="light-text">{{ $userType }}</div>
                                                 <div class="bold-line-sm">{{ $hostName }}</div>
                                                 @if(!empty($hostDes))
                                                     <div class="light-text">

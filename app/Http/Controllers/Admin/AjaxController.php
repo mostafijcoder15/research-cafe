@@ -974,7 +974,7 @@ class AjaxController extends Controller
             SeatReservationMembership::create([
                 'event_id'=> $req->event_id,
                 'member_id'=> $req->member_id,
-                'inline_payment'=> $req->inline_payment,
+                'payment_status'=> $req->inline_payment,
                 'attendance_status'=> 'pending',
                 'comments'=> $req->comments,
                 'created_by'=> $adminUser->id,

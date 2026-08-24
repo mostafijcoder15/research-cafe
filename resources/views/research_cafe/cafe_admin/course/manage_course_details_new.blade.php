@@ -2140,7 +2140,7 @@
                             </form> 
                             <div id="inlineError" class="inline-error" style="display:none;"></div>
                         </div>
-                        <div id="workshop_member_list"></div>
+                        <div id="course_member_list"></div>
                     </div>
                 </div>
 
@@ -2299,36 +2299,36 @@
 
         var event_id = "{{ $courseDetails->id }}";
         fetch_sub_content(
-            '#workshop_member_list',
-            "{!! route('admin.sub-content', ['name'=>'workshop_member_list']) !!}" + "?event_id=" + event_id,
+            '#course_member_list',
+            "{!! route('admin.sub-content', ['name'=>'course_member_list']) !!}" + "?event_id=" + event_id,
         ); 
 
         $("#type_filtering").on("change", function () {
 
             var value = $(this).val();
 
-            var url = "{{ route('admin.sub-content', ['name'=>'workshop_member_list']) }}" + "?event_id=" + event_id;
+            var url = "{{ route('admin.sub-content', ['name'=>'course_member_list']) }}" + "?event_id=" + event_id;
 
             // Only add param if value exists
             if (value) {
                 url += "&value=" + encodeURIComponent(value);
             }
 
-            fetch_sub_content('#workshop_member_list', url);
+            fetch_sub_content('#course_member_list', url);
         });
 
         $("#search_input").on("keyup", function () {
 
             var search = $(this).val();
 
-            var url = "{{ route('admin.sub-content', ['name'=>'workshop_member_list']) }}" + "?event_id=" + event_id;
+            var url = "{{ route('admin.sub-content', ['name'=>'course_member_list']) }}" + "?event_id=" + event_id;
 
             // Only add param if value exists
             if (search) {
                 url += "&search=" + encodeURIComponent(search);
             }
 
-            fetch_sub_content('#workshop_member_list', url);
+            fetch_sub_content('#course_member_list', url);
         });
      
     });

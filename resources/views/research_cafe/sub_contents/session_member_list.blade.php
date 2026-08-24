@@ -101,11 +101,11 @@
                             $typeLabel = $levelMap[$member->current_level] ?? '';
                             $typeClass = $classMap[$member->current_level] ?? '';
 
-                            if ($reservation->inline_payment === 'waived') {
+                            if ($reservation->payment_status === 'waived') {
                                 $paymentKey = 'waived';
                                 $paymentLabel = 'Waived';
                                 $paymentClass = 'dark-blue';
-                            } elseif ($reservation->payment_status === 'paid' || $reservation->inline_payment === 'paid') {
+                            } elseif ($reservation->payment_status === 'paid') {
                                 $paymentKey = 'paid';
                                 $paymentLabel = 'Paid';
                                 $paymentClass = 'green';

@@ -71,11 +71,11 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if($eventMember->inline_payment =='paid')
+                                    @if($eventMember->payment_status =='paid')
                                         <div class="gen-badge green">Paid</div>
-                                    @elseif($eventMember->inline_payment =='waived')
+                                    @elseif($eventMember->payment_status =='waived')
                                         <div class="gen-badge dark_blue">Waived</div>
-                                    @else
+                                    @elseif($eventMember->payment_status =='free')
                                         <div class="gen-badge orange">Free</div>
                                     @endif
                                 </td>

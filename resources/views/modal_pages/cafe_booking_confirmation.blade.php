@@ -60,6 +60,12 @@
     .body-inner .line-box .text-value {
         font-weight: 700;
     }
+    .line-box #confHost .host-name {
+        font-weight: 800;
+    }
+    .line-box #confHost .host-meta {
+        font-weight: 600;
+    }
     .line-box #confHost .avatar{
         width: 30px;
         height: 30px;
@@ -146,6 +152,12 @@
             @php
                 $hostName = null;
                 $hostMeta = null;
+                $roleMeta = [
+                    'event'    => 'Host',
+                    'workshop' => 'Tutor',
+                    'course'   => 'Instructor',
+                ];
+                $hostLabel = $roleMeta[$bookingConfirmation->create_type] ?? 'Host';
 
                 if ($bookingConfirmation->host_type === 'member' && !empty($bookingConfirmation->host_member_id)) {
                     $hostMember = $bookingConfirmation->hostMember;
@@ -161,16 +173,16 @@
             @endphp
             <div class="line-box">
                 @if(!empty($hostName))
-                    <div class="text-label">Host</div>
-                    <div class="text-value" id="confHost">
+                    <div class="text-label">{{ $hostLabel }}</div>
+                    <div id="confHost">
                         <div class="d-flex gap-2">
                             <div class="avatar">
                                 <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Flag">
                             </div>
                             <div class="d-flex flex-column">
-                                {{ $hostName }}
+                                <div class="text-value host-name">{{ $hostName }}</div>
                                 @if(!empty($hostMeta))
-                                    <span class="text-label d-block mt-1 mb-0">{{ $hostMeta }}</span>
+                                    <div class="text-value host-meta mt-1 mb-0">{{ $hostMeta }}</div>
                                 @endif
                             </div>
                         </div>

@@ -222,7 +222,7 @@ class ResearchCafeAdminController extends Controller
 
     public function researchMemberProfileAdmin($id){
         $data['adminUser'] = Auth::guard('admin')->user();
-        $data['registeredMember'] = ResearchCafe::with('host_member')->find($id);
+        $data['registeredMember'] = ResearchCafe::with(['host_member', 'presentLocation'])->find($id);
 
         $bookingStats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
@@ -1538,18 +1538,11 @@ class ResearchCafeAdminController extends Controller
             ->findOrFail($id);
 
         $paidCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
-            ->where(function ($q) {
-                $q->where('payment_status', 'paid')
-                    ->orWhere('inline_payment', 'paid');
-            })
-            ->where(function ($q) {
-                $q->whereNull('inline_payment')
-                    ->orWhere('inline_payment', '!=', 'waived');
-            })
+            ->where('payment_status', 'paid')
             ->count();
-
+        
         $waivedCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
-            ->where('inline_payment', 'waived')
+            ->where('payment_status', 'waived')
             ->count();
 
         $feePerMember = (float) ($sessionDetails->admission_amount ?? 0);

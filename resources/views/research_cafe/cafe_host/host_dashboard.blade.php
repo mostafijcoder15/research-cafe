@@ -786,9 +786,19 @@
                                         <div class="stat-delta">Next: {{ $nextUpcomingDate ? \Carbon\Carbon::parse($nextUpcomingDate)->format('d M') : '' }}</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value text-warning">—</div>
-                                        <div class="stat-label">Total Earnings (0%)</div>
-                                        <div class="stat-delta"></div>
+                                        @php
+                                            $formatSharePercent = function ($value) {
+                                                if ($value === null || $value === '') {
+                                                    return '0';
+                                                }
+                                                return rtrim(rtrim(number_format((float) $value, 2, '.', ''), '0'), '.');
+                                            };
+                                            $hostSharePercent = $formatSharePercent(optional($hostUser)->host_share);
+                                            $researchSharePercent = $formatSharePercent(optional($hostUser)->research_share);
+                                        @endphp
+                                        <div class="stat-value text-warning"></div>
+                                        <div class="stat-label">Total Earnings</div>
+                                        <div class="stat-delta">Share Split {{ $hostSharePercent }}% / {{ $researchSharePercent }}%</div>
                                     </div>
                                     <div class="stat-card">
                                         <div class="stat-value text-danger">-</div>
