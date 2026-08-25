@@ -1104,6 +1104,12 @@ class ResearchCafeController extends Controller
 
     public function researchHostRegistration(){
         $hostUser = Auth::guard('researchcafe')->user();
+
+        $existingApplication = HostManagement::where('user_id', $hostUser->id)->first();
+        if ($existingApplication) {
+            return redirect()->route('cafe-dashboard');
+        }
+
         $data = [
             'hostUser' => $hostUser,
         ];

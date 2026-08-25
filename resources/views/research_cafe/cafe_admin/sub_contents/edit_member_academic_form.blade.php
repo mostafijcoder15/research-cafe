@@ -65,7 +65,22 @@
                 ];
             @endphp
 
-            @if(in_array($editData->current_level, [1,2,3,5]))
+            <select name="height_academic_level" id="f-gender" class="form-control">
+                <option disabled>Select your highest academic level</option>
+                <option value="00" {{ $editData->height_academic_level == '00' ? 'selected' : '' }}>Below Undergraduate</option>
+                <option value="07" {{ $editData->height_academic_level == '07' ? 'selected' : '' }}>Bachelor</option>
+                <option value="01" {{ $editData->height_academic_level == '01' ? 'selected' : '' }}>Undergraduate</option>
+                <option value="02" {{ $editData->height_academic_level == '02' ? 'selected' : '' }}>PostGraduate</option>
+                <option value="03" {{ $editData->height_academic_level == '03' ? 'selected' : '' }}>PhD Student</option>
+                <option value="04" {{ in_array((string) $editData->height_academic_level, ['04', '10'], true) ? 'selected' : '' }}>PhD Candidate</option>
+                <option value="05" {{ $editData->height_academic_level == '05' ? 'selected' : '' }}>Post PhD or Higher</option> 
+                <option value="06" {{ $editData->height_academic_level == '06' ? 'selected' : '' }}>Degree</option>  
+                <option value="08" {{ $editData->height_academic_level == '08' ? 'selected' : '' }}>Masters</option>
+                <option value="09" {{ $editData->height_academic_level == '09' ? 'selected' : '' }}>MPhil</option> 
+                {{-- <option value="10" {{ $editData->height_academic_level == '10' ? 'selected' : '' }}>PhD Candidate</option>  --}}
+            </select>
+
+            {{-- @if(in_array($editData->current_level, [1,2,3,5]))
                 <select name="height_academic_level" id="f-gender" class="form-control">
                     <option disabled>Select your highest academic level</option>
                     @if($editData->current_level == 1)
@@ -92,7 +107,7 @@
                         <option value="05" {{ $editData->height_academic_level == '05' ? 'selected' : '' }}>Post PhD or Higher</option>
                     @endif
                 </select>
-            @endif
+            @endif --}}
         </div>
         <div class="col-md-6 form-group mb-3">
             <label class="form-label">Field of Study</label>
