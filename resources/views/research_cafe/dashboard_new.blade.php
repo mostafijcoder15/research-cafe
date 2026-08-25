@@ -2043,12 +2043,12 @@
                                         <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
                                             <i class="fi fi-rr-ticket"></i>
                                             @if($isFull)
-                                                Full · Participant limit to {{ $maxCapacity }}
+                                                Full · Maximum Capacity {{ $maxCapacity }}
                                             @else
                                             @if($showLimited)
-                                                Only {{ $remaining }} seats left ·
+                                                {{ $remaining }} Seats remaining
                                             @endif
-                                                Participant limit to {{ $maxCapacity }}
+                                                Maximum Capacity {{ $maxCapacity }}
                                             @endif
                                         </span>
                                         <span class="gen-badge">Live Q&amp;A</span>
