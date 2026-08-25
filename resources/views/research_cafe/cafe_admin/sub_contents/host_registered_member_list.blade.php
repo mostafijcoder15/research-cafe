@@ -1,4 +1,19 @@
-
+<style>
+    .host-notes-tip {
+        color: var(--primary, #50519e);
+        cursor: help;
+        font-size: 14px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+    }
+    .tooltip-popup.wrap {
+        white-space: pre-wrap;
+        max-width: 280px;
+        line-height: 1.4;
+        text-align: left;
+    }
+</style>
 <!-- ── MAIN ── -->
 <div class="sec-label">All Hosts</div>
 <div class="table-card">
@@ -136,13 +151,20 @@
                                 @endif
                             </td>
                             <td>
-                                @if($row->status == 0)
-                                    <span class="gen-badge orange">Pending</span>
-                                @elseif($row->status == 1)
-                                    <span class="gen-badge green">Approved</span>
-                                @elseif($row->status == 2)
-                                    <span class="gen-badge red">Rejected</span>
-                                @endif 
+                                <div class="d-flex align-items-center gap-1">
+                                    @if($row->status == 0)
+                                        <span class="gen-badge orange">Pending</span>
+                                    @elseif($row->status == 1)
+                                        <span class="gen-badge green">Approved</span>
+                                    @elseif($row->status == 2)
+                                        <span class="gen-badge red">Rejected</span>
+                                    @endif
+                                    @if(!empty(trim($row->host_notes ?? '')))
+                                        <i class="fi fi-rr-info host-notes-tip"
+                                           data-tooltip="{{ $row->host_notes }}"
+                                           data-tooltip-wrap></i>
+                                    @endif
+                                </div>
                                 @if($row->status == 1)
                                     @php
                                         $isHostActive = ((int) ($user->host_dashboard_access ?? 0) === 2);

@@ -1326,7 +1326,11 @@ class AjaxController extends Controller
                 return response(['msg'=>$errors[0]], 422);
              }
 
-            $user = Auth::guard('researchcafe')->user(); 
+            $user = Auth::guard('researchcafe')->user();
+
+            if (HostManagement::where('user_id', $user->id)->exists()) {
+                return response(['msg' => 'You have already submitted a consultant application.'], 422);
+            }
 
             $lastHost = HostManagement::latest('id')->first();
 
@@ -1376,11 +1380,9 @@ class AjaxController extends Controller
 
             $validator = \Validator::make($req->all(), [
                 'signature' => 'required|string|max:255',
-                'signature_date' => 'required|string',
                 'full_name' => 'required|string|max:255',
             ],[
                 'signature.required' => 'Signature field is required.',
-                'signature_date.required' => 'Date field is required.',
                 'full_name.required' => 'Full name field is required.',
             ]);
 
@@ -1416,15 +1418,9 @@ class AjaxController extends Controller
                 ], 422);
             }
 
-            try {
-                $signatureDate = Carbon::createFromFormat('d-m-Y', $req->signature_date)->format('Y-m-d');
-            } catch (\Exception $e) {
-                return response(['msg' => 'Invalid signature date format.'], 422);
-            }
-
             $hostUser->consultant_signature = $req->signature;
             $hostUser->consultant_full_name = $registeredName;
-            $hostUser->consultant_signature_date = $signatureDate;
+            $hostUser->consultant_signature_date = Carbon::today()->format('Y-m-d');
             $hostUser->consultant_signed_at = now();
             $hostUser->save();
 

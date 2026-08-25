@@ -306,6 +306,9 @@
         if (position === 'bottom') {
             tooltip.classList.add('bottom');
         }
+        if (target.hasAttribute('data-tooltip-wrap')) {
+            tooltip.classList.add('wrap');
+        }
 
         tooltip.textContent = text;
         document.body.appendChild(tooltip);

@@ -233,7 +233,7 @@
             </div>
         </div>
     </div>
-    @if($hostUser->host_dashboard_access != 2)
+    @if((int) $host_user->status !== 1)
         <div class="modal-footer-rc">
             <div class="modal-footer-actions">
                 <button  class="btn-rc-light verified_btn" data-status="2"><i class="fi fi-rr-cross"></i>Reject</button>

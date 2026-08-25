@@ -2024,7 +2024,7 @@
                                         $totalReg = $latestEvent->event_reg_members_count ?? 0;
                                         $maxCapacity = (int) ($latestEvent->capacity ?? 0);
                                         $remaining = max($maxCapacity - $totalReg, 0); // never negative
-                                        $isFull = $remaining === 0;
+                                        $isFull = $maxCapacity > 0 && $remaining === 0;
 
                                         // percentage booked
                                         $percentBooked = $maxCapacity > 0 ? ($totalReg / $maxCapacity) * 100 : 0;
@@ -2059,8 +2059,8 @@
                                             </button>
                                         </a> --}}
 
-                                        <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
-                                            <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
+                                        <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
+                                            <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
                                                 {{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
                                             </button>
                                         </a>
@@ -2565,6 +2565,7 @@
                                                 // Registration deadline check
                                                 $registrationClosed = is_event_registration_closed($latestWorkshop);
                                                 $isClosed = $registrationClosed;
+                                                $isFull = $capacity > 0 && $seatsLeft === 0;
                                             @endphp
                                             <div class="d-flex mb-2">
                                                 @if($seatsLeft == 0)
@@ -2580,9 +2581,9 @@
                                                 </span>
                                             </div>
                                             @if(!$hastWorkshopBooked)
-                                            <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id) }}">
-                                                <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
-                                                    @if(!$isFree && !empty($amount))
+                                            <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id) }}">
+                                                <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
+                                                    @if(!$isClosed && !$isFree && !empty($amount))
                                                         —
                                                         {{ getCurrencyLabel($latestWorkshop->admission_currency) }}
                                                         {{ $formattedAmount }}
@@ -3075,6 +3076,7 @@
                                                 // Registration deadline check
                                                 $registrationClosed = is_event_registration_closed($latestCourse);
                                                 $isClosed = $registrationClosed;
+                                                $isFull = $capacity > 0 && $seatsLeft === 0;
                                             @endphp
 
                                             <div class="d-flex mb-2">
@@ -3092,8 +3094,8 @@
                                             </div>
                                             {{-- @if($isClosed) --}}
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
-                                                <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id) }}">
-                                                <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
+                                                <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id) }}">
+                                                <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
                                                     {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
                                                 </button>
                                             </a>

@@ -558,7 +558,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label" for="consultant_signature_date">Date</label>
-                                        <input type="text" class="form-control signature-date" id="consultant_signature_date" name="signature_date" placeholder="Date" autocomplete="off" value="{{ $signedDate }}" {{ $isSigned ? 'disabled' : '' }} required>
+                                        <input type="text" class="form-control" id="consultant_signature_date" name="signature_date" value="{{ $signedDate }}" readonly>
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label" for="consultant_full_name">Full name</label>
@@ -587,14 +587,6 @@
 @push('js')
 <script>
 $(document).ready(function () {
-    @if(!$isSigned)
-        $(".signature-date").flatpickr({
-            dateFormat: 'd-m-Y',
-            allowInput: false,
-            defaultDate: 'today'
-        });
-    @endif
-
     $('.consultant_signature_form').on('submit', function(event){
         event.preventDefault();
         var self = $(this);

@@ -1118,6 +1118,13 @@ class AjaxController extends Controller
                 ], 404);
             }
 
+            // Only approved applications can be Active / Suspended.
+            if ((int) $hosrUser->status !== 1) {
+                return response()->json([
+                    'msg' => 'Active / Suspend is only available for approved hosts.'
+                ], 422);
+            }
+
             // 1 = Active (dashboard access); 2 = Suspended (blocked)
             $status = (int) $req->status;
             if (!in_array($status, [1, 2], true)) {
@@ -1133,12 +1140,8 @@ class AjaxController extends Controller
             if ($isActive && empty($host->host_approved_at)) {
                 $host->host_approved_at = now();
             }
-           
-            if ($isActive) { 
-                $hosrUser->status = 1; // approved
-                $hosrUser->save();
-            }
 
+            // Keep application approved (status = 1) for both Active and Suspend.
             $host->save();
 
             return response()->json([
@@ -1642,7 +1645,22 @@ class AjaxController extends Controller
             $user = Auth::guard('admin')->user();
 
             $host = HostManagement::find($req->id);
-            $host->status      = $req->host_type; // 1 for approved ; 2 for reject
+            if (!$host) {
+                return response(['msg' => 'Host application not found.'], 404);
+            }
+
+            $hostType = (int) $req->host_type; // 1 for approved ; 2 for reject
+            if (!in_array($hostType, [1, 2], true)) {
+                return response(['msg' => 'Invalid review decision.'], 422);
+            }
+
+            if ((int) $host->status === 1) {
+                return response([
+                    'msg' => 'This host is already approved. Use Active / Suspend instead.'
+                ], 422);
+            }
+
+            $host->status      = $hostType;
             $host->host_notes  = $req->host_notes;
             $host->host_share  = $req->host_share;
             $host->research_share  = $req->research_share;
@@ -1652,7 +1670,7 @@ class AjaxController extends Controller
 
             $hostUser = ResearchCafe::find($host->user_id);
 
-            if($req->host_type == 1){
+            if($hostType === 1){
 
                 $status = 2; // approved
                 ResearchCafe::where('id', $host->user_id)->update([
@@ -1693,7 +1711,7 @@ class AjaxController extends Controller
 
 
             return response([
-                'msg' => $req->host_type == 1
+                'msg' => $hostType === 1
                     ? 'Host application approved successfully.'
                     : 'Host application rejected successfully.'
             ]);

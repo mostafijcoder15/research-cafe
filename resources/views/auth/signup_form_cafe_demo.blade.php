@@ -3,9 +3,11 @@
    <head>
         <meta charset="utf-8" />
         <title></title>
+        
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Join a global research community to level up your research skills, together." />
         <meta name="keywords" content="" />
+        <meta property="og:image" content="{{ asset('website/cafe_thumbnail.png') }}" />
         <!-- facebook tags -->
         <meta property="og:url" content="http://www.facebook.com/researchadmission" />
         <meta property="og:type" content="website" />
@@ -14,7 +16,7 @@
         <!-- Linkedin tags -->
         <meta property="og:url" content="https://www.linkedin.com/company/researchadmission" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Research Café" />
+        <meta property="og:title" content="Research Café: Become a member" />
         <meta property="og:description" content="Join a global research community to level up your research skills, together." />
         <link rel="shortcut icon" href="{{asset('web/images/ra-square-logo.png') }}">
         <link href="{{ asset('web/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
@@ -1518,7 +1520,7 @@
       <script>
 
         document.addEventListener('DOMContentLoaded', function () {
-            document.title = 'Registering as Member Type • Research Café';
+            document.title = 'Become a Member • Research Café';
         });
 
 
@@ -1530,7 +1532,7 @@
             const levelInput = document.querySelector('.current_level_1');
 
             // Default title
-            document.title = 'Registering as Member Type • Research Café';
+            document.title = 'Become a Member • Research Café';
 
             dropdownItems.forEach(item => {
                 item.addEventListener('click', function () {

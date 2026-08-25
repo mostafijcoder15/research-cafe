@@ -1,3 +1,12 @@
+<style>
+    #course_member_list th:nth-child(2),
+    #course_member_list td:nth-child(2) {
+        min-width: 230px;
+    }
+    #course_member_list .member_ref {
+        white-space: nowrap;
+    }
+</style>
 <div class="table-card">
     <div class="table-responsive">
         <table class="table mb-0">
@@ -31,7 +40,19 @@
                                         @endif
                                         <div class="d-flex flex-column gap-1">
                                             <span class="theme-bold">{{ $member->first_name }} {{ $member->last_name }}</span>
-                                            <span class="member_ref">{{ $member->membership_number }}</span>
+                                            @if(!empty($member->membership_number) || !empty($workshop->ref_no))
+                                                <span class="member_ref text-nowrap">
+                                                    @if(!empty($member->membership_number))
+                                                        {{ $member->membership_number }}
+                                                    @endif
+                                                    @if(!empty($member->membership_number) && !empty($workshop->ref_no))
+                                                        <span class="mx-1">&bull;</span>
+                                                    @endif
+                                                    @if(!empty($workshop->ref_no))
+                                                        Ref: {{ $workshop->ref_no }}
+                                                    @endif
+                                                </span>
+                                            @endif
                                         </div>
                                     </div>
                                 </td>

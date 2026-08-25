@@ -268,7 +268,9 @@
                             @endif --}}
 
                             @php
-                                $showHostDashboard = Auth::guard('researchcafe')->user()->host_dashboard_access == 2;
+                                $showHostDashboard = $cafeProfile
+                                    && (int) $cafeProfile->host_dashboard_access === 2
+                                    && (int) optional($cafeProfile->host_member)->status === 1;
                                 $hostDashboardActive = request()->is([
                                     'consultant-dashboard',
                                     'manage-session-details/*',
@@ -891,7 +893,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            @if($cafeProfile->host_dashboard_access == 2)
+                            @if($cafeProfile->host_dashboard_access == 2 && (int) optional($cafeProfile->host_member)->status === 1)
                                 <hr>
                                 <div class="row">
                                     <div class="col-md-10">
@@ -975,7 +977,7 @@
                 {{-- <span class="gen-badge"><i class="fi fi-rr-user-shield"></i>Community Advisor</span> --}}
                 {{-- <span class="gen-badge"><i class="fi fi-rr-briefcase"></i>Advisor</span> --}}
                 {{-- <span class="gen-badge"><i class="fi fi-rr-auction"></i>Moderator</span> --}}
-                @if($cafeProfile->host_dashboard_access == 2)
+                @if($cafeProfile->host_dashboard_access == 2 && (int) optional($cafeProfile->host_member)->status === 1)
                     <span class="gen-badge consultant"><i class="fi fi-rr-tie"></i>Consultant</span>
                 @endif
                 {{-- <span class="gen-badge"><i class="fi fi-rr-memo-circle-check"></i>Community Secretary</span> --}}
@@ -1020,7 +1022,9 @@
                         @php
                             $navHostEvent = null;
                             $authCafeUser = Auth::guard('researchcafe')->user();
-                            $isApprovedHostNav = $authCafeUser && (int) $authCafeUser->host_dashboard_access === 2;
+                            $isApprovedHostNav = $cafeProfile
+                                && (int) $cafeProfile->host_dashboard_access === 2
+                                && (int) optional($cafeProfile->host_member)->status === 1;
                             $isCourseWorkshopDetailsPage = false;
                             if (Request::is('event/details/*')) {
                                 $navHostEvent = \App\Models\Event::find(request()->route('id'));
@@ -1193,7 +1197,13 @@
         <!-- Welcome banner -->
 
             @if(in_array($cafeProfile->current_level, [3,4,5,6]))
-                @if((int) $cafeProfile->host_dashboard_access === 0)
+                @php
+                    $hasHostApplication = (bool) optional($cafeProfile)->host_member;
+                    $hostAppStatus = (int) optional($cafeProfile->host_member)->status;
+                    $showRegisterBanner = !$hasHostApplication;
+                    $showPendingBanner = $hasHostApplication && $hostAppStatus === 0;
+                @endphp
+                @if($showRegisterBanner)
                     <div class="host-banner" id="hostBanner">
                         <div class="container">
                             <div class="row">
@@ -1217,7 +1227,7 @@
                         </div>
                     </div>
                 @endif
-                @if($cafeProfile->host_dashboard_access === 1)
+                @if($showPendingBanner)
                     <div class="host-banner submitted" id="hostBanner">
                         <div class="container">
                             <div class="row">
