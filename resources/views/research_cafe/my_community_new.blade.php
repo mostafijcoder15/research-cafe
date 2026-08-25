@@ -407,7 +407,7 @@
                                         </div>
                                     </div>
                                     <div class="info">
-                                        <i class="fi fi-rr-info"></i>
+                                        <i class="fi fi-rr-check"></i>
                                         You're a member
                                     </div>
                                 </div>
