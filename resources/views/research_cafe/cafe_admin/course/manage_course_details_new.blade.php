@@ -3,6 +3,9 @@
 @push('css')
 <style>
 /* ── HERO ── */
+.hero{
+    padding: 44px 0 54px;
+}
 .hero .hero-content .hero-eyebrow {
 	display: flex;
 	align-items: center;
@@ -87,17 +90,18 @@
 
 /* ── COUNTDOWN ── */
 .countdown-badge {
-	position: relative;
-	background: rgba(255, 255, 255, .92);
-	backdrop-filter: blur(12px);
-	border: 1px solid rgba(91, 91, 214, .14);
-	border-radius: 20px;
-	padding: 22px 26px 18px;
-	box-shadow: 0 4px 32px rgba(91, 91, 214, .10), 0 1px 0 rgba(255, 255, 255, .9) inset;
-	text-align: center;
-	min-width: 238px;
-	overflow: hidden;
-    margin-top: 5rem;
+    position: relative;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(91, 91, 214, .14);
+    border-radius: 12px;
+    padding: .35rem .5rem;
+    box-shadow: 0 4px 32px rgba(91, 91, 214, .10), 0 1px 0 rgba(255, 255, 255, .9) inset;
+    text-align: center;
+    min-width: 238px;
+    overflow: hidden;
+    max-width: max-content;
+    margin-left: auto;
 }
 
 .countdown-badge::before {
@@ -111,11 +115,11 @@
 
 .cd-header {
 	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 7px;
-	margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 4px;
 }
 
 .cd-dot {
@@ -150,20 +154,20 @@
 
 .cd-num {
 	display: block;
-	font-size: 32px;
-	font-weight: 800;
-	color: var(--navy);
-	line-height: 1;
-	background: var(--surface-alt);
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	padding: 12px 6px 10px;
-	letter-spacing: -1px;
-	transition: color .15s;
-	position: relative;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px 4px 4px;
+    letter-spacing: -1px;
+    transition: color .15s;
+    position: relative;
 }
 
-.cd-num::after {
+/* .cd-num::after {
 	content: '';
 	position: absolute;
 	left: 0;
@@ -172,32 +176,32 @@
 	height: 1px;
 	background: var(--border);
 	opacity: .6;
-}
+} */
 
 .cd-unit-lbl {
 	display: block;
-	font-size: 8px;
-	font-weight: 700;
-	letter-spacing: 1.2px;
-	text-transform: uppercase;
-	color: var(--text-muted);
-	margin-top: 8px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
 }
 
 .cd-sep {
-	font-size: 22px;
-	font-weight: 800;
-	color: var(--primary);
-	align-self: center;
-	padding-bottom: 22px;
-	flex-shrink: 0;
-	opacity: .35;
+	font-size: 15px;
+    font-weight: 800;
+    color: var(--primary);
+    align-self: center;
+    flex-shrink: 0;
+    opacity: .35;
+    margin-top: -20px;
 }
 
 .cd-footer {
 	position: relative;
-	margin-top: 16px;
-	padding-top: 13px;
+	margin-top: 6px;
+	padding-top: 10px;
 	border-top: 1px solid var(--border);
 	display: flex;
 	align-items: center;
@@ -324,89 +328,140 @@
     margin-top: 2px;
 }
 
+/* Learn grid */
+.learn-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	background: var(--surface-alt);
+	border-radius: var(--radius-sm);
+	padding: 12px 14px;
+	font-size: 13px;
+	color: var(--text);
+	line-height: 1.5;
+}
+.learn-item i {
+	color: var(--primary);
+	flex-shrink: 0;
+	font-size: 16px;
+	margin-top: 1px;
+}
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.req-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 13px;
+	color: var(--text);
+	line-height: 1.5;
+	margin-bottom: 9px;
+}
+.req-item:last-child {
+	margin-bottom: 0;
+}
+.req-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent);
+	flex-shrink: 0;
+	margin-top: 6px;
+}
+.divider {
+	height: 1px;
+	background: var(--border);
+	margin: 20px 0;
+}
+.sub-label {
+	font-size: 11px;
+	font-weight: 800;
+	color: var(--text-sublabel);
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin-bottom: 10px;
+}
+
 /* ── AGENDA ── */
 .agenda-item {
 	display: flex;
-	gap: 16px;
-	margin-bottom: 16px;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+.agenda-item:first-of-type {
+	padding-top: 0;
 }
 .agenda-item:last-child {
-	margin-bottom: 0;
+	border-bottom: none;
+	padding-bottom: 0;
 }
-.agenda-item .gen-bdg-bold {
-	height: fit-content;
-    min-width: 90px;
-    text-align: center;
-    margin-top: 3px;
-}
-.agenda-title {
+.agenda-item .agenda-title {
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--text);
-	margin-bottom: 3px;
 }
-.agenda-desc {
-	font-size: 13px;
-	font-weight: 500;
-	color: #4e4b6e;
+.agenda-item .agenda-desc {
+	font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.5;
 }
 
 /* ── SPEAKERS ── */
 .speaker-card {
-	background: var(--surface-alt);
-	border: 1px solid var(--border);
-	border-radius: 14px;
-	padding: 16px 14px;
 	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-	transition: border-color .15s, box-shadow .15s;
-	height: 100%;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
 }
-.speaker-card:hover {
-	border-color: rgba(91, 91, 214, .25);
-	box-shadow: 0 2px 12px rgba(91, 91, 214, .08);
+.speaker-card:first-of-type {
+	padding-top: 0;
 }
+.speaker-card:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
 .speaker-card .sp-av {
 	width: 42px;
 	height: 42px;
-	border-radius: 12px;
-	flex-shrink: 0;
+	border-radius: 10px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-size: 13px;
+	font-size: 15px;
 	font-weight: 800;
-	color: #fff;
+	flex-shrink: 0;
+    background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
+    color: #fff;
+    margin-top: 4px;
 }
 .speaker-card .sp-av img {
 	border-radius: 6px;
+    width: 100%;
+    height: 100%;
 }
 .speaker-card .sp-name {
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--text);
-	line-height: 1.3;
 }
 .speaker-card .sp-role {
-	font-size: 11px;
-	font-weight: 600;
+	font-size: 12px;
 	color: var(--text-muted);
-	margin-top: 3px;
-	line-height: 1.4;
+    line-height: 1;
 }
-.speaker-card .sp-org {
-	font-size: 11px;
-	font-weight: 700;
-	color: var(--primary);
-	margin-top: 5px;
-	display: flex;
-	align-items: center;
-	gap: 4px;
-}
-.speaker-card .sp-org i {
-	font-size: 11px;
-	line-height: 1;
+.speaker-card .sp-bio {
+	font-size: 13px;
+	color: var(--text-body);
+	line-height: 1.7;
+	font-weight: 500;
 }
 
 /* ── INFO LIST ── */
@@ -1157,7 +1212,7 @@
     }
 
     .hero.with-banner{
-        background-image: url('/cafe/web/images/resized_image_768x512.png');
+        /* background-image: url('/cafe/web/images/resized_image_768x512.png'); */
         background-size: cover;
         background-position: center;
     }
@@ -1215,16 +1270,10 @@
         display: block;
     }
     .hero .hero-content .action-box {
+        display: flex;
         position: absolute;
-        right: 10rem;
-        top: 1.65rem;
-        z-index: 1;
-    }
-    .hero .hero-content .action-box button {
-        padding: 8px 12px;
-    }
-    .hero .hero-content .action-box button .fi {
-        font-size: .65rem;
+        right: 1.5rem;
+        margin-top: .75rem;
     }
 
 </style>
@@ -1241,7 +1290,17 @@
                     </ul>
                 </nav>
                 <!-- ── HERO ── -->
-                <div class="hero mb-4 with-banner">
+                @php
+                    $featuredBannerUrl = '';
+                    if (!empty($courseDetails->banner)) {
+                        $featuredBannerUrl = tmp_aws_media($courseDetails->banner, '') ?: '';
+                    }
+                @endphp
+                <div class="hero{{ !empty($featuredBannerUrl) ? ' with-banner' : '' }} mb-4"
+                    @if(!empty($featuredBannerUrl))
+                        style="background-image: url('{{ $featuredBannerUrl }}');"
+                    @endif
+                >
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
@@ -1252,12 +1311,8 @@
                             {{ $courseDetails->admission_type == "free" ? "Free" : "Paid"}}
                             <span>Course</span>
                         </span>
-                        <div class="action-box">
-                            <button type="button" class="btn-rc-light me-1"><i class="fi fi-rr-pencil"></i></button>
-                            <button type="button" class="btn-rc-light"><i class="fi fi-rr-trash"></i></button>
-                        </div>
                         <div class="row align-items-center g-4">
-                            <div class="col-lg-7">
+                            <div class="col-lg-12">
                                 @php
                                     $now = \Carbon\Carbon::now();
 
@@ -1345,6 +1400,8 @@
                                         @endif
                                     </span>
                                 </div>
+                            </div>
+                            <div class="col-lg-9 mt-0">
                                 <div class="stats-glass">
                                     <div class="stat-item">
                                         <span class="stat-value">
@@ -1418,7 +1475,7 @@
                                     @endif
                                 </div>
                             </div>
-                            <div class="col-lg-5 col-xl-5 d-flex justify-content-lg-end">
+                            <div class="col-lg-3 col-xl-3 justify-content-lg-end mt-0">
                                 <div class="countdown-badge">
                                     <div class="cd-header">
                                         <div class="cd-dot"></div>
@@ -1451,7 +1508,7 @@
                                         <div class="cd-sep">:</div>
                                         <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit-lbl">Secs</span></div>
                                     </div>
-                                    @if($courseDetails->start_date)
+                                    {{-- @if($courseDetails->start_date)
                                         <div class="cd-footer">
                                             <strong>{{ $courseDetails->start_date  ? \Carbon\Carbon::parse($courseDetails->start_date)->format('d M Y') : '' }}</strong>
                                             <div class="cd-footer-dot"></div>
@@ -1461,8 +1518,20 @@
                                             <div class="cd-footer-dot"></div>
                                             <span> {{ $courseDetails->venue_city }}</span>
                                         </div>
-                                    @endif
+                                    @endif --}}
                                 </div>
+                            </div>
+                        </div>
+                        <div class="action-box">
+                            <div class="action_btn">
+                                <a href="javascript:void()" class="">
+                                    <i class="fi fi-rr-pencil"></i>
+                                </a>
+                            </div>
+                            <div class="action_btn">
+                                <a href="javascript:void()" class="">
+                                    <i class="fi fi-rr-trash"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -1476,11 +1545,11 @@
                         <!-- About -->
                         <div class="rc-card pb mb-4">
                             <div class="sec-label">Course Details</div>
-                            <div class="row g-3 align-items-start">
-                                <div class="{{ !empty($courseDetails->banner) ? 'col-md-6' : 'col-md-12' }}">
+                            <div class="row g-2">
+                                <div class="col-md-12">
                                     <div class="about-det-body">{!! $courseDetails->description !!}</div>
                                 </div>
-                                @if(!empty($courseDetails->banner))
+                                {{-- @if(!empty($courseDetails->banner))
                                     <div class="col-md-6">
                                         <div class="review-banner-placeholder">
                                             <img src="{{ tmp_aws_media($courseDetails->banner) ?: asset('/web/images/1200360.png') }}"
@@ -1488,7 +1557,7 @@
                                                 alt="Course Banner"> 
                                         </div>
                                     </div>
-                                @endif
+                                @endif --}}
                             </div>
                             <div class="meta-row">
                                 @if($courseDetails->languages && $courseDetails->languages->isNotEmpty())
@@ -1524,6 +1593,46 @@
                                 @endif
                             </div>
                         </div>
+                        @if(
+                            ($courseDetails->learnings && $courseDetails->learnings->isNotEmpty()) ||
+                            ($courseDetails->skills && $courseDetails->skills->isNotEmpty()) ||
+                            ($courseDetails->requirements && $courseDetails->requirements->isNotEmpty())
+                        )
+                            <div class="rc-card pb mb-3">
+                                @if($courseDetails->learnings && $courseDetails->learnings->isNotEmpty())
+                                    <div class="sec-label">What You'll Learn</div>
+                                    <div class="row g-2 mb-3">
+                                        @foreach($courseDetails->learnings as $row)
+                                            <div class="col-12 col-md-6">
+                                                <div class="learn-item">
+                                                    <i class="fi fi-rr-check-circle"></i>
+                                                    {{ $row->learning }}
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
+                                @if($courseDetails->skills && $courseDetails->skills->isNotEmpty())
+                                    <div class="divider"></div>
+                                    <div class="sub-label">Skills You'll Gain</div>
+                                    <div class="pill-row mb-3">
+                                        @foreach($courseDetails->skills as $row)
+                                            <span class="gen-badge">{{ $row->skill }}</span>
+                                        @endforeach
+                                    </div>
+                                @endif
+                                @if($courseDetails->requirements && $courseDetails->requirements->isNotEmpty())
+                                    <div class="divider"></div>
+                                    <div class="sub-label">Requirements</div>
+                                    @foreach($courseDetails->requirements as $row)
+                                        <div class="req-item">
+                                            <div class="req-dot"></div>
+                                            {{ $row->requirement }}
+                                        </div>
+                                    @endforeach
+                                @endif
+                            </div>
+                        @endif
                         <!-- Agenda -->
                         @if($courseDetails->sessions && count($courseDetails->sessions) > 0)
                             <div class="rc-card pb mb-4">
@@ -1569,62 +1678,25 @@
                         @if($courseDetails->speakers && count($courseDetails->speakers) > 0)
                             <div class="rc-card pb mb-4">
                                 <div class="sec-label">Session Speakers</div>
-                                <div class="row g-3">
-                                    @foreach($courseDetails->speakers as $spk)
-                                        <div class="col-md-6">
-                                            <div class="speaker-card">
-                                                <div class="sp-av">
-                                                    @if($spk->photo)
-                                                        <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
-                                                    @else
-                                                        <i class="fi fi-rr-user" style="color: #272727;" data-tooltip="Speaker"></i>
-                                                    @endif                  
-                                                </div>
-                                                <div>
-                                                    <div class="sp-name">{{ $spk->name}}</div>
-                                                    <div class="sp-role">{{ $spk->designation }}</div>
-                                                    <div class="sp-org"><i class="fi fi-rr-building"></i> {{ $spk->university}}</div>
-                                                </div>
-                                            </div>
+                                @foreach($courseDetails->speakers as $spk)
+                                    <div class="speaker-card">
+                                        <div class="sp-av">
+                                            @if($spk->photo)
+                                                <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="Speaker">
+                                            @else
+                                                <i class="fi fi-rr-user" data-tooltip="Speaker"></i>
+                                            @endif                  
                                         </div>
-                                    @endforeach
-                                    {{-- <div class="col-md-6">
-                                        <div class="speaker-card">
-                                            <div class="sp-av">
-                                                <img src="{{ asset('assets/img/flags/4x3/az.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Azerbaijan">
+                                        <div>
+                                            <div class="sp-name">{{ $spk->name}}</div>
+                                            <div class="sp-role">{{ $spk->designation }}</div>
+                                            <div class="sp-role mb-2">
+                                                {{ $spk->university}}
                                             </div>
-                                            <div>
-                                                <div class="sp-name">Sara Chowdhury</div>
-                                                <div class="sp-role">Associate Professor, Data Science</div>
-                                                <div class="sp-org"><i class="fi fi-rr-building"></i> BRAC University</div>
-                                            </div>
+                                            <div class="sp-bio">{{ $spk->bio }}</div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="speaker-card">
-                                            <div class="sp-av">
-                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag" data-tooltip="United kingdom">
-                                            </div>
-                                            <div>
-                                                <div class="sp-name">Dr. Mehedi Ahmed</div>
-                                                <div class="sp-role">Head of Academic Affairs</div>
-                                                <div class="sp-org"><i class="fi fi-rr-building"></i> North South University</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="speaker-card">
-                                            <div class="sp-av">
-                                                <img src="{{ asset('assets/img/flags/4x3/dz.svg') }}" class="img-fluid" alt="Flag" data-tooltip="Algeria">
-                                            </div>
-                                            <div>
-                                                <div class="sp-name">Tahmina Haque</div>
-                                                <div class="sp-role">Senior Research Fellow</div>
-                                                <div class="sp-org"><i class="fi fi-rr-building"></i> Independent University Bangladesh</div>
-                                            </div>
-                                        </div>
-                                    </div> --}}
-                                </div>
+                                @endforeach
                             </div>
                         @endif
 
@@ -1677,9 +1749,7 @@
                                                     {{ $firstInitial }}{{ $lastInitial }}
                                                 </div>
                                                 <div>
-                                                    <div class="spk-name">
-                                                        <a href="{{ url('admin/member-profile')}}/{{$member->id}}" class="bold-line hov_clr">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>
-                                                    </div>
+                                                    <a href="{{ url('admin/member-profile')}}/{{$member->id}}" class="spk-name hov_clr">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>
 
                                                     <div class="spk-role my-1">{{ $member->membership_number ?? '' }}</div>
                                                     <div class="spk-role">{{ $member->designation ?? '' }}</div>
@@ -1966,6 +2036,18 @@
                                     </div>
                                 </div>
                                 @endif
+                            </div>
+                        @endif
+
+                        <!-- Tags -->
+                        @if($courseDetails->tags && $courseDetails->tags != '')
+                            <div class="rc-card pb mb-4">
+                                <div class="sec-label">Keywords</div>
+                                <div class="pill-row">
+                                    @foreach($courseDetails->tags as $tg)
+                                        <span class="gen-badge">{{ $tg->tag }}</span>
+                                    @endforeach
+                                </div>
                             </div>
                         @endif
                         <!-- Share -->
