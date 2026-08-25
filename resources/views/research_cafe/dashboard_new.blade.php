@@ -2041,7 +2041,7 @@
 
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
                                         <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
-                                            <i class="fi fi-rr-user"></i>
+                                            <i class="fi fi-rr-ticket"></i>
                                             @if($isFull)
                                                 Full · Participant limit to {{ $maxCapacity }}
                                             @else
@@ -2569,15 +2569,19 @@
                                             @endphp
                                             <div class="d-flex mb-2">
                                                 @if($seatsLeft == 0)
-                                                    <span class="gen-badge text-success">Full</span>
+                                                    <span class="gen-badge text-success">
+                                                        <i class="fi fi-rr-ticket"></i>
+                                                        Full
+                                                    </span>
                                                 @elseif($remainingPercentage < 20)
                                                     <span class="gen-badge left">
-                                                        Only {{ $seatsLeft }} seats left
+                                                        <i class="fi fi-rr-ticket"></i>
+                                                        {{ $seatsLeft }} Seats remaining 
                                                     </span>
                                                 @endif
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
-                                                    Maximum Participant {{ $capacity }}
+                                                    Maximum Capacity {{ $capacity }}
                                                 </span>
                                             </div>
                                             @if(!$hastWorkshopBooked)
@@ -3081,15 +3085,19 @@
 
                                             <div class="d-flex mb-2">
                                                 @if($seatsLeft == 0)
-                                                    <span class="gen-badge text-success">Full</span>
+                                                    <span class="gen-badge text-success">
+                                                        <i class="fi fi-rr-ticket"></i>
+                                                        Full
+                                                    </span>
                                                 @elseif($remainingPercentage < 20)
                                                     <span class="gen-badge left">
-                                                        Only {{ $seatsLeft }} seats left
+                                                        <i class="fi fi-rr-ticket"></i>
+                                                        {{ $seatsLeft }} Seats remaining
                                                     </span>
                                                 @endif
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
-                                                    Maximum Participant {{ $capacity }}
+                                                    Maximum Capacity {{ $capacity }}
                                                 </span>
                                             </div>
                                             {{-- @if($isClosed) --}}
