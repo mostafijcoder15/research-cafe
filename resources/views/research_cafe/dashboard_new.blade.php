@@ -425,6 +425,11 @@
 .featured-section .feat-footer .flex-box img{
     border-radius: 8px;
 }
+.featured-section .feat-footer .for-seats .fi{
+    display: inline-block; 
+    transform: rotate(270deg);
+    top: 0;
+}
 /* ─── UPCOMING SECTION ─── */
 .upcoming-section .view-all {
     font-size: 11px;
@@ -1243,6 +1248,15 @@
     top: 2px;
     position: relative;
 }
+.featured-work-course .featured-body .feat-col .seats-left {
+    font-size: 12px;
+    font-weight: 600;
+    color: #eae4f8;
+}
+.featured-work-course .featured-body .feat-col .seats-left .fi {
+    display: inline-block;
+    transform: rotate(270deg);
+}
 .featured-work-course .featured-body .feat-desc {
     font-size: 14px;
     font-weight: 500;
@@ -2040,14 +2054,14 @@
                                     @endphp
 
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
-                                        <span class="gen-badge {{ $isFull ? 'gray' : 'red' }}">
+                                        <span class="gen-badge {{ $isFull ? 'gray' : 'red' }} for-seats">
                                             <i class="fi fi-rr-ticket"></i>
                                             @if($isFull)
                                                 Full · Maximum Capacity {{ $maxCapacity }}
                                             @else
-                                            @if($showLimited)
-                                                {{ $remaining }} Seats remaining
-                                            @endif
+                                                @if($showLimited)
+                                                    {{ $remaining }} Seats remaining
+                                                @endif
                                                 Maximum Capacity {{ $maxCapacity }}
                                             @endif
                                         </span>
@@ -2061,7 +2075,7 @@
 
                                         <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
                                             <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
-                                                {{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
+                                                {{ $isClosed ? 'Registration Closed' : 'Reserve a Seat' }}
                                             </button>
                                         </a>
                                     </div>
@@ -2567,18 +2581,20 @@
                                                 $isClosed = $registrationClosed;
                                                 $isFull = $capacity > 0 && $seatsLeft === 0;
                                             @endphp
-                                            <div class="d-flex mb-2">
+                                            <div class="d-flex mb-1">
                                                 @if($seatsLeft == 0)
-                                                    <span class="gen-badge text-success">
-                                                        <i class="fi fi-rr-ticket"></i>
-                                                        Full
+                                                    <span class="seats-left">
+                                                        <i class="fi fi-rr-ticket me-1"></i>
+                                                        Fully booked
                                                     </span>
                                                 @elseif($remainingPercentage < 20)
-                                                    <span class="gen-badge left">
-                                                        <i class="fi fi-rr-ticket"></i>
-                                                        {{ $seatsLeft }} Seats remaining 
+                                                    <span class="seats-left">
+                                                        <i class="fi fi-rr-ticket me-1"></i>
+                                                        {{ $seatsLeft }} Seats remaining
                                                     </span>
                                                 @endif
+                                            </div>
+                                            <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
                                                     Maximum Capacity {{ $capacity }}
@@ -2586,7 +2602,7 @@
                                             </div>
                                             @if(!$hastWorkshopBooked)
                                             <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id) }}">
-                                                <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Reserve Closed' : 'Reserve a Seat' }}
+                                                <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Registration Closed' : 'Reserve a Seat' }}
                                                     @if(!$isClosed && !$isFree && !empty($amount))
                                                         —
                                                         {{ getCurrencyLabel($latestWorkshop->admission_currency) }}
@@ -3083,18 +3099,21 @@
                                                 $isFull = $capacity > 0 && $seatsLeft === 0;
                                             @endphp
 
-                                            <div class="d-flex mb-2">
+                                            <div class="d-flex mb-1">
                                                 @if($seatsLeft == 0)
-                                                    <span class="gen-badge text-success">
-                                                        <i class="fi fi-rr-ticket"></i>
-                                                        Full
+                                                    <span class="seats-left">
+                                                        <i class="fi fi-rr-ticket me-1"></i>
+                                                        Fully booked
                                                     </span>
                                                 @elseif($remainingPercentage < 20)
-                                                    <span class="gen-badge left">
-                                                        <i class="fi fi-rr-ticket"></i>
+                                                    <span class="seats-left">
+                                                        <i class="fi fi-rr-ticket me-1"></i>
                                                         {{ $seatsLeft }} Seats remaining
                                                     </span>
                                                 @endif
+                                            </div>
+
+                                            <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
                                                     Maximum Capacity {{ $capacity }}
@@ -3104,7 +3123,7 @@
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
                                                 <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id) }}">
                                                 <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
-                                                    {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
+                                                    {{ $isClosed ? 'Enrolment Closed' : 'Enroll Now' }}
                                                 </button>
                                             </a>
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ getCurrencyLabel($latestCourse->admission_currency) }} {{ $formattedAmount }}</button> --}}
