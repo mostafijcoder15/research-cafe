@@ -102,6 +102,29 @@
         margin-top: 2px;
         font-size: 13px;
     }
+    .hero .stat-card.share{
+        padding: 0;
+    }
+    .hero .stat-card.share .inner{
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .hero .stat-card.share .inner .part{
+        width: 50%;
+        padding: 16px 20px;
+    }
+    .hero .stat-card.share .inner .part:first-child{
+        border-right: 1px solid var(--border);
+        background: #e3ffc8;
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+    }
+    .hero .stat-card.share .inner .part:last-child{
+        background: #f9eddd;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+    }
     .hero .guide-btn{
         font-size: 12px;
         font-weight: 400;
@@ -699,7 +722,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
 
-                                <div class="sec-eyebrow">Consultant Dashboard</div>
+                                <div class="sec-eyebrow">Consultant Dashboard<i class="fi fi-rr-ticket"></i></div>
                                 <div class="welcome-flex">
                                     <div class="left">
                                         @php
@@ -785,7 +808,29 @@
                                         <div class="stat-label">Upcoming</div>
                                         <div class="stat-delta">Next: {{ $nextUpcomingDate ? \Carbon\Carbon::parse($nextUpcomingDate)->format('d M') : '' }}</div>
                                     </div>
-                                    <div class="stat-card">
+                                    <div class="stat-card share">
+                                        @php
+                                            $formatSharePercent = function ($value) {
+                                                if ($value === null || $value === '') {
+                                                    return '0';
+                                                }
+                                                return rtrim(rtrim(number_format((float) $value, 2, '.', ''), '0'), '.');
+                                            };
+                                            $hostSharePercent = $formatSharePercent(optional($hostUser)->host_share);
+                                            $researchSharePercent = $formatSharePercent(optional($hostUser)->research_share);
+                                        @endphp
+                                        <div class="inner">
+                                            <div class="part">
+                                                <div class="stat-value"> {{ $hostSharePercent }}%</div>
+                                                <div class="stat-label">Your Share</div>
+                                            </div>
+                                            <div class="part">
+                                                <div class="stat-value"> {{ $researchSharePercent }}%</div>
+                                                <div class="stat-label">Platform Share</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- <div class="stat-card">
                                         @php
                                             $formatSharePercent = function ($value) {
                                                 if ($value === null || $value === '') {
@@ -799,7 +844,7 @@
                                         <div class="stat-value text-warning"></div>
                                         <div class="stat-label">Total Earnings</div>
                                         <div class="stat-delta">Share Split {{ $hostSharePercent }}% / {{ $researchSharePercent }}%</div>
-                                    </div>
+                                    </div> --}}
                                     <div class="stat-card">
                                         <div class="stat-value text-danger">-</div>
                                         <div class="stat-label">Pending Actions</div>
