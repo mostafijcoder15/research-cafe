@@ -2046,7 +2046,7 @@
                                 </div>
                                 <div class="row g-3">
                                     <div class="form-group col-md-4 mb-2">
-                                        <label class="form-label">Language</label>
+                                        <label class="form-label">Language<span class="hint">Press Enter to add</span></label>
                                         <div class="tag-input-wrap" id="p1-lang"> 
                                             <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')"/>
                                             <div id="language-hidden"></div>
@@ -2066,7 +2066,7 @@
                                 </div>
                                 <div class="row g-3">
                                     <div class="form-group col-md-4">
-                                        <label class="form-label">Admission Type <span class="req">*</span></label>
+                                        <label class="form-label">Admission Type <span class="req">*</span><span class="hint">Press Enter to add</span></label>
                                         <div class="radio-group">
                                             <label class="radio-card">
                                                 <input type="radio" name="admission_type" value="free" checked/>
@@ -2081,7 +2081,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group col-md-4" id="p1-price" style="display:none;">
-                                        <label class="form-label">Ticket Price <span class="req">*</span></label>
+                                        <label class="form-label">Admission Fee <span class="req">*</span></label>
                                         <input type="number" name="admission_amount" class="form-control" placeholder="0.00" min="0" step="0.01"/>
                                     </div>
                                     <div class="form-group col-md-4" id="p1-currency" style="display:none;">

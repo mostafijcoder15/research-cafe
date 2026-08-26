@@ -83,7 +83,7 @@
         justify-content: space-between;
         border: 1px solid #afaad64a;
         border-radius: var(--radius);
-        margin-bottom: 80px;
+        margin-bottom: 95px;
     }
     .box .box-body .counter-box .item {
         flex: 1;
@@ -301,11 +301,18 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="target mt-4">
-                                            <div class="uppercase-title mb-1">Restricted To</div>
-                                            <div class="inner">
-                                                {{-- <i class="fi fi-rr-users"></i> --}}
-                                                Bachelor's Students, Master's Students, Academics, PhD Students
+                                        <div class="person-box">
+                                            <div class="flex-icon mt-0">
+                                                <i class="fi fi-rr-lock"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="target">
+                                                    <div class="uppercase-title mb-1">Restricted To</div>
+                                                    <div class="inner">
+                                                        {{-- <i class="fi fi-rr-users"></i> --}}
+                                                        Bachelor's Students, Master's Students, Academics, PhD Students
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -351,11 +358,15 @@
                                             <div class="date">20</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">Academic Writing Circle</div>
+                                            <div class="bold-line-sm">Academic Writing Circle</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     5:30 PM &bull; 60 min
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
                                                 </div>
                                             </div>
                                         </div>
@@ -366,11 +377,15 @@
                                             <div class="date">23</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">National Research Day</div>
+                                            <div class="bold-line-sm">National Research Day</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     10:00 AM &bull; 3 hrs
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-users"></i>
+                                                    In Person
                                                 </div>
                                             </div>
                                         </div>
@@ -430,11 +445,18 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="target mt-4">
-                                            <div class="uppercase-title mb-1">Restricted To</div>
-                                            <div class="inner">
-                                                {{-- <i class="fi fi-rr-users"></i> --}}
-                                                Academics, PhD Students
+                                        <div class="person-box">
+                                            <div class="flex-icon mt-0">
+                                                <i class="fi fi-rr-lock"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="target">
+                                                    <div class="uppercase-title mb-1">Restricted To</div>
+                                                    <div class="inner">
+                                                        {{-- <i class="fi fi-rr-users"></i> --}}
+                                                        Academics, PhD Students
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -481,11 +503,15 @@
                                             <div class="date">14</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">Lab Skills Workshop</div>
+                                            <div class="bold-line-sm">Lab Skills Workshop</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     2:00 PM &bull; 90 min
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
                                                 </div>
                                             </div>
                                         </div>
@@ -496,11 +522,15 @@
                                             <div class="date">19</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">Peer Review Circle</div>
+                                            <div class="bold-line-sm">Peer Review Circle</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     4:00 PM &bull; 45 min
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-users"></i>
+                                                    In Person
                                                 </div>
                                             </div>
                                         </div>
@@ -560,11 +590,18 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="target mt-4">
-                                            <div class="uppercase-title mb-1">Restricted To</div>
-                                            <div class="inner">
-                                                {{-- <i class="fi fi-rr-users"></i> --}}
-                                                Bachelor's Students, Master's Students, Academics, PhD Students
+                                        <div class="person-box">
+                                            <div class="flex-icon mt-0">
+                                                <i class="fi fi-rr-lock"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="target">
+                                                    <div class="uppercase-title mb-1">Restricted To</div>
+                                                    <div class="inner">
+                                                        {{-- <i class="fi fi-rr-users"></i> --}}
+                                                        Bachelor's Students, Master's Students, Academics, PhD Students
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

@@ -822,7 +822,7 @@
                                         <div class="inner">
                                             <div class="part">
                                                 <div class="stat-value"> {{ $hostSharePercent }}%</div>
-                                                <div class="stat-label">Your Share</div>
+                                                <div class="stat-label">Your <br> Share</div>
                                             </div>
                                             <div class="part">
                                                 <div class="stat-value"> {{ $researchSharePercent }}%</div>

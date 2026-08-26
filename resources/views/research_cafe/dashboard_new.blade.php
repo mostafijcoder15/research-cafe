@@ -2057,12 +2057,12 @@
                                         <span class="gen-badge {{ $isFull ? 'gray' : 'red' }} for-seats">
                                             <i class="fi fi-rr-ticket"></i>
                                             @if($isFull)
-                                                Full · Maximum Capacity {{ $maxCapacity }}
+                                                Full · Seats Available {{ $maxCapacity }}
                                             @else
                                                 @if($showLimited)
                                                     {{ $remaining }} Seats remaining
                                                 @endif
-                                                Maximum Capacity {{ $maxCapacity }}
+                                                Seats Available {{ $maxCapacity }}
                                             @endif
                                         </span>
                                         <span class="gen-badge">Live Q&amp;A</span>
@@ -2597,7 +2597,7 @@
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
-                                                    Maximum Capacity {{ $capacity }}
+                                                    Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
                                             @if(!$hastWorkshopBooked)
@@ -3116,7 +3116,7 @@
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
-                                                    Maximum Capacity {{ $capacity }}
+                                                    Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
                                             {{-- @if($isClosed) --}}
