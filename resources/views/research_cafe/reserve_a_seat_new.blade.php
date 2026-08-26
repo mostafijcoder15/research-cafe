@@ -1406,6 +1406,7 @@ course-page
     // FIX: define early so free/paid handlers never hit TDZ if later code throws
     const IS_ONLINE = {{ $isOnline ? 'true' : 'false' }};
     const IS_PAID = {{ $featuredEvent->admission_type === 'paid' ? 'true' : 'false' }};
+    const MEMBERSHIP_NUMBER = @json($cafeUser->membership_number ?? '');
 
     const PRICE_PER_SEAT = {{ (float) ($amount ?? 0) }};
 
@@ -1567,8 +1568,13 @@ course-page
 
         document.getElementById("pay-btn").disabled = true;
         
+        let stripeCardName = cardHolderName;
+        if (MEMBERSHIP_NUMBER) {
+            stripeCardName = cardHolderName + ' | ' + MEMBERSHIP_NUMBER;
+        }
+
         stripe.createToken(cardElement, {
-            name: cardHolderName,
+            name: stripeCardName,
             address_zip: postalCode
         }).then(function(result) {
 

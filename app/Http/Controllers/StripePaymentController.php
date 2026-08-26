@@ -34,6 +34,8 @@ class StripePaymentController extends Controller
         $amount = null;
         $currency = null;
         $charge = null;
+        $bookingRef = bookingRefNumber($event->create_type, $user->current_level, $event->admission_type);
+        $eventRef = $event->generate_code;
 
         if($request->admission_type === 'paid'){
 
@@ -48,7 +50,7 @@ class StripePaymentController extends Controller
                 "amount" => (int) ($amount * 100),
                 "currency" => $currencyCode,
                 "source" => $request->stripeToken,
-                "description" => "Reserve a seat"
+                "description" => "{$eventRef} | {$bookingRef}"
             ]);
 
             $payment_status = 'paid';
@@ -58,7 +60,7 @@ class StripePaymentController extends Controller
         $paymentDetails = new SeatReservationMembership;
         $paymentDetails->member_id = $user->id;
         $paymentDetails->event_id = $request->event_id;
-        $paymentDetails->ref_no = bookingRefNumber($event->create_type, $user->current_level, $event->admission_type);
+        $paymentDetails->ref_no = $bookingRef;
         $paymentDetails->card_holder_name = $request->cardholder_name ?? null;
         $paymentDetails->quantity = $request->qty;
         $paymentDetails->currency = $currency;

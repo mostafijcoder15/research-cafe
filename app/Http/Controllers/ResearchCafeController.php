@@ -122,11 +122,13 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc')
             ->first();
 
-        $hasEventBooked = $latestEvent?->id
-                ? SeatReservationMembership::where('member_id', $cafeUser->id)
-                    ->where('event_id', $latestEvent->id)
-                    ->exists()
-                : false;
+        $hasEventBooked = false;
+        if (!empty($cafeUser?->id) && !empty($latestEvent?->id)) {
+            $hasEventBooked = DB::table('seat_reservation_memberships')
+                ->where('member_id', $cafeUser->id)
+                ->where('event_id', $latestEvent->id)
+                ->exists();
+        }
 
         $upcomingEvents = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT)
@@ -144,6 +146,14 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc')
             ->first();
 
+        $hasCourseBooked = false;
+        if (!empty($cafeUser?->id) && !empty($latestCourse?->id)) {
+            $hasCourseBooked = DB::table('seat_reservation_memberships')
+                ->where('member_id', $cafeUser->id)
+                ->where('event_id', $latestCourse->id)
+                ->exists();
+        }
+
         $upcomingCourse = (clone $baseQuery)
             ->where('create_type', Event::TYPE_COURSE)
             //->whereDate('start_date', '>', Carbon::today())
@@ -160,11 +170,13 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc')
             ->first();
 
-        $hastWorkshopBooked =  $latestWorkshop?->id
-            ? SeatReservationMembership::where('member_id', $cafeUser->id)
+        $hastWorkshopBooked = false;
+        if (!empty($cafeUser?->id) && !empty($latestWorkshop?->id)) {
+            $hastWorkshopBooked = DB::table('seat_reservation_memberships')
+                ->where('member_id', $cafeUser->id)
                 ->where('event_id', $latestWorkshop->id)
-                ->exists()
-            : false;
+                ->exists();
+        }
 
         $upcomingWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP)
@@ -187,6 +199,7 @@ class ResearchCafeController extends Controller
             'latestWorkshop' => $latestWorkshop,
             'upcomingWorkshop'=> $upcomingWorkshop,
             'hasEventBooked' => $hasEventBooked,
+            'hasCourseBooked' => $hasCourseBooked,
             'hastWorkshopBooked' => $hastWorkshopBooked,
         ];
         return view('research_cafe.dashboard_new', $data);
