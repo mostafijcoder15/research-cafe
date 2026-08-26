@@ -1756,7 +1756,13 @@ course-page
                                     @if($isCreator ?? false)
                                        <div class="reg-btn reg-btn-closed">
                                             <i class="fi fi-rr-ban"></i>
-                                            You're the session host
+                                            @if($eventDetails->create_type == 'workshop')
+                                                You're the Tutor
+                                            @elseif($eventDetails->create_type == 'course')
+                                                You're the Instructor
+                                            @else
+                                                You're the Host
+                                            @endif
                                         </div>
                                     @else
                                         @if($isUnderReview)
