@@ -1761,7 +1761,7 @@ course-page
                                             @elseif($eventDetails->create_type == 'course')
                                                 You're the Instructor
                                             @else
-                                                You're the Host
+                                                You're the session host
                                             @endif
                                         </div>
                                     @else
