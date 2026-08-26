@@ -50,7 +50,7 @@ class StripePaymentController extends Controller
                 "amount" => (int) ($amount * 100),
                 "currency" => $currencyCode,
                 "source" => $request->stripeToken,
-                "description" => "{$eventRef} | {$bookingRef}"
+                "description" => "{$eventRef}, Booking Ref. {$bookingRef}"
             ]);
 
             $payment_status = 'paid';

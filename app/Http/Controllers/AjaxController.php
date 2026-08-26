@@ -515,6 +515,15 @@ class AjaxController extends Controller
 
             $user = Auth::guard('researchcafe')->user();
 
+            if (($req->action_type ?? '') === 'pending') {
+                $agreementSigned = HostManagement::where('user_id', $user->id)
+                    ->whereNotNull('consultant_signed_at')
+                    ->exists();
+                if (!$agreementSigned) {
+                    return response(['msg' => 'Please sign the consultant agreement before submitting for review.'], 422);
+                }
+            }
+
             if ($req->session_format == 'online') {
 
                 $start_datetime = ($req->start_date_online && $req->start_time_online)
@@ -864,6 +873,18 @@ class AjaxController extends Controller
                 }
             }
             // else draft/pending: $startDatePayload = proposed start, $pendingStartPayload = null
+
+            $isFirstSubmitForReview = $requestedAction === 'pending'
+                && !in_array($previousAction, ['pending', 'publish', 'updated'], true);
+
+            if ($isFirstSubmitForReview) {
+                $agreementSigned = HostManagement::where('user_id', $user->id)
+                    ->whereNotNull('consultant_signed_at')
+                    ->exists();
+                if (!$agreementSigned) {
+                    return response(['msg' => 'Please sign the consultant agreement before submitting for review.'], 422);
+                }
+            }
 
             $editEvent->update([
                 'action_type'  => $requestedAction,
@@ -1284,7 +1305,12 @@ class AjaxController extends Controller
         }elseif($name=="update_about_yourself"){
 
             $validator = \Validator::make($req->all(), [
-                'about_yourself' => 'required|string',
+                'about_yourself' => ['required', 'string', function ($attribute, $value, $fail) {
+                    $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
+                    if (count($words) > 150) {
+                        $fail('Short bio must be 150 words or fewer.');
+                    }
+                }],
             ],[
                 'about_yourself.required'=>'The about yourself field is required.',
             ]);

@@ -897,7 +897,8 @@
                         <div class="row edit-about-form mt-3"> 
                             <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                             <div class="col-md-10 pe-0">
-                                <textarea class="form-control" name="about_yourself"  rows="2" placeholder="Enter text here ...">{{ $hostUser->about_yourself }}</textarea>
+                                <textarea class="form-control" name="about_yourself" id="about_yourself" rows="4" placeholder="Enter text here ..." oninput="limitBioWords(this)">{{ $hostUser->about_yourself }}</textarea>
+                                <div class="light-text text-end mt-1"><span id="bio-word-count">0</span> / 150 words</div>
                             </div>
                             <div class="col-md-2 text-center">
                                 <button type="button" class="btn gen_btn_cl mt-2 close-about-form">
@@ -1174,10 +1175,22 @@
 
         $('.update_about_form').on('submit', function(event){
             event.preventDefault();
-            var self = $(this); 
+            var self = $(this);
+            const bio = this.querySelector('[name="about_yourself"]');
+            if (bio && countBioWords(bio.value) > 150) {
+                if (typeof pop_up_error_msg === 'function') {
+                    pop_up_error_msg('Short bio must be 150 words or fewer.');
+                } else {
+                    alert('Short bio must be 150 words or fewer.');
+                }
+                return;
+            }
             ajax_form(self, function(form, res){ 
                 $('.about-text').text(res.about_yourself);
                 form.find('textarea[name="about_yourself"]').val(res.about_yourself);
+                if (bio) {
+                    limitBioWords(bio);
+                }
                 $(".edit-about-form").slideUp(300);
                 $(".about-text").slideToggle(300);
             });
@@ -1186,10 +1199,31 @@
 
     
 
+    function countBioWords(text) {
+        const trimmed = (text || '').trim();
+        return trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+    }
+
+    function limitBioWords(el) {
+        const max = 150;
+        const words = el.value.trim() === '' ? [] : el.value.trim().split(/\s+/);
+        if (words.length > max) {
+            el.value = words.slice(0, max).join(' ');
+        }
+        const countEl = document.getElementById('bio-word-count');
+        if (countEl) {
+            countEl.textContent = countBioWords(el.value);
+        }
+    }
+
     $(".edit-about-form").hide();
     $(".edit-about").click(function () {
         $(".about-text").slideToggle(300);
         $(".edit-about-form").slideToggle(300);
+        const bioEl = document.getElementById('about_yourself');
+        if (bioEl) {
+            limitBioWords(bioEl);
+        }
     });
     $(".close-about-form").click(function () {
         $(".edit-about-form").slideUp(300);

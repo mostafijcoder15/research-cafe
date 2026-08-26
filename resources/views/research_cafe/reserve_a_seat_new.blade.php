@@ -1570,7 +1570,7 @@ course-page
         
         let stripeCardName = cardHolderName;
         if (MEMBERSHIP_NUMBER) {
-            stripeCardName = cardHolderName + ' | ' + MEMBERSHIP_NUMBER;
+            stripeCardName = cardHolderName + ', Member Ref - ' + MEMBERSHIP_NUMBER;
         }
 
         stripe.createToken(cardElement, {

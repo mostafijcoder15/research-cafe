@@ -1,3 +1,4 @@
+@php $canSubmitForReview = !empty($agreementSigned); @endphp
 <div class="page-container">
     <div class="form-topbar">
         <div class="form-topbar-left">
@@ -402,9 +403,14 @@
                         </button>
                     @else
                         <button class="btn-rc btn-outline" type="submit" data-action="draft">Save as Draft</button>
-                        <button class="btn-rc btn-rc-primary" type="submit" data-action="pending" onclick="document.getElementById('pub-modal').classList.add('active')">
-                            <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
-                        </button>
+                        <span @unless($canSubmitForReview) title="Please sign the consultant agreement before submitting for review." class="d-inline-block" @endunless>
+                            <button class="btn-rc btn-rc-primary{{ $canSubmitForReview ? '' : ' opacity-50 pointer-events-none' }}"
+                                type="{{ $canSubmitForReview ? 'submit' : 'button' }}"
+                                data-action="pending"
+                                @if($canSubmitForReview) onclick="document.getElementById('pub-modal').classList.add('active')" @else disabled @endif>
+                                <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
+                            </button>
+                        </span>
                     @endif
                 </div>
             </div>
@@ -442,10 +448,19 @@
                     </button>
                 @else
                     <div class="publish-panel-title">Ready to go live?</div>
-                    <div class="publish-panel-desc">Submit for Admin review. Your workshop will go live only after Admin publishes it.</div>
-                    <button class="btn btn-white w-100 justify-content-center" type="submit" data-action="pending" onclick="document.getElementById('pub-modal').classList.add('active')">
-                        <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
-                    </button>
+                    <div class="publish-panel-desc">Submit for Admin review. Your workshop will go live only after Admin publishes it.
+                        @unless($canSubmitForReview)
+                            Please <a href="{{ url('/consultant-agreement') }}" style="color:inherit;text-decoration:underline;">sign the consultant agreement</a> first.
+                        @endunless
+                    </div>
+                    <span @unless($canSubmitForReview) title="Please sign the consultant agreement before submitting for review." class="d-block w-100" @endunless>
+                        <button class="btn btn-white w-100 justify-content-center{{ $canSubmitForReview ? '' : ' opacity-50 pointer-events-none' }}"
+                            type="{{ $canSubmitForReview ? 'submit' : 'button' }}"
+                            data-action="pending"
+                            @if($canSubmitForReview) onclick="document.getElementById('pub-modal').classList.add('active')" @else disabled @endif>
+                            <i class="fi fi-rr-check-circle d-flex"></i>Submit for Review
+                        </button>
+                    </span>
                     <button class="btn-ghost-white w-100" type="submit" data-action="draft">Save as Draft</button>
                 @endif
             </div>
