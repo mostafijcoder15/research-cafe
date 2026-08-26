@@ -198,10 +198,10 @@
                                         max="70"
                                         class="form-control"
                                         placeholder="Host Share"
-                                        value="{{ ($host_user->host_share !== null && $host_user->host_share !== '') ? $host_user->host_share : 70 }}">
+                                        value="{{ ($host_user->host_share !== null && $host_user->host_share !== '') ? $host_user->host_share : 50 }}">
 
                                     <span class="input-group-text fw-bold text-success" id="hostPercent">
-                                        {{ ($host_user->host_share !== null && $host_user->host_share !== '') ? $host_user->host_share : 70 }}%
+                                        {{ ($host_user->host_share !== null && $host_user->host_share !== '') ? $host_user->host_share : 50 }}%
                                     </span>
                                 </div>
                             </div>
@@ -219,11 +219,11 @@
                                         max="100"
                                         class="form-control"
                                         placeholder="Research Café Share"
-                                        value="{{ ($host_user->research_share !== null && $host_user->research_share !== '') ? $host_user->research_share : 30 }}"
+                                        value="{{ ($host_user->research_share !== null && $host_user->research_share !== '') ? $host_user->research_share : 50 }}"
                                         readonly>
 
                                     <span class="input-group-text fw-bold text-success" id="researchPercent">
-                                        {{ ($host_user->research_share !== null && $host_user->research_share !== '') ? $host_user->research_share : 30 }}%
+                                        {{ ($host_user->research_share !== null && $host_user->research_share !== '') ? $host_user->research_share : 50 }}%
                                     </span>
                                 </div>
                             </div>

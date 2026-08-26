@@ -512,19 +512,31 @@
 .reg-card .reg-deadline {
 	display: flex;
 	align-items: center;
+	flex-wrap: nowrap;
 	gap: 8px;
-	padding: 9px 22px;
+	padding: 9px 16px;
 	background: var(--warning-soft);
 	border-top: 1px solid rgba(201, 122, 16, 0.18);
 	border-bottom: 1px solid var(--border);
 	font-size: 11px;
 	font-weight: 600;
 	color: var(--warning);
+	line-height: 1.45;
+	white-space: nowrap;
 }
 .reg-card .reg-deadline i {
 	font-size: 15px;
-    top: 3px;
-    position: relative;
+	flex-shrink: 0;
+	position: relative;
+	top: 1px;
+}
+.reg-card .reg-deadline span {
+	min-width: 0;
+	flex: 1 1 auto;
+	white-space: nowrap;
+}
+.reg-card .reg-deadline .reg-deadline-label {
+	font-size: 13px;
 }
 .reg-card .reg-body {
 	padding: 18px 22px 20px;
@@ -623,11 +635,15 @@
 	font-size: 13px;
 }
 .reg-card .reg-note {
-	font-size: 11px;
+	font-size: 13px;
 	color: var(--text-muted);
 	text-align: center;
 	line-height: 1.5;
 	margin-bottom: 14px;
+}
+.reg-card .reg-note .reg-note-em {
+	font-size: 15px;
+	font-weight: 700;
 }
 
 /* Event Details card */
@@ -1056,7 +1072,7 @@ course-page
                     <div class="hero-rule"></div>
 
                     <div class="px-4 hero-content">
-                        @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
+                        <!-- @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
                             <span class="gen-badge audience-badge ms-2">
                                 {{-- @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
                                     <i class="fi fi-rr-globe"></i>
@@ -1068,7 +1084,22 @@ course-page
                                 Free
                                 <span>{{ $contentType }}</span>
                             </span>
-                        @endif
+                        @endif -->
+                        @php
+                            $isFree = $eventDetails->admission_type === 'free';
+                            $amount = $eventDetails->admission_amount;
+                            $formattedAmount = fmod((float) $amount, 1) == 0
+                                ? number_format((float) $amount, 0)
+                                : number_format((float) $amount, 2);
+                        @endphp
+                        <span class="gen-badge audience-badge ms-2">
+                            @if(!$isFree && !empty($amount))
+                                {{ getCurrencyLabel($eventDetails->admission_currency) }} {{ $formattedAmount }}
+                            @else
+                                Free
+                            @endif
+                            <span>{{ $contentType }}</span>
+                        </span>
                         @php
                             $isUnderReview = in_array($eventDetails->action_type, ['pending', 'updated'], true);
                             $deadlineInEventTz = event_registration_deadline($eventDetails);
@@ -1209,13 +1240,6 @@ course-page
                             @php
                                 $isOnline = $eventDetails->session_format == 'online';
                                 $isInPerson = $eventDetails->session_format == 'in_person';
-
-                                $isFree = $eventDetails->admission_type === 'free';
-
-                                $amount = $eventDetails->admission_amount;
-                                $formattedAmount = fmod($amount, 1) == 0
-                                    ? number_format($amount, 0)
-                                    : number_format($amount, 2);
                             @endphp
                             <div class="hero-stat">
                                 <div class="hero-stat-icon">
@@ -1688,13 +1712,18 @@ course-page
                                         Waiting for approval before registration opens
                                     </div>
                                 @elseif(!empty($eventDetails->registration_deadline) && !$is_booked)
+                                    @php
+                                        $regDeadlineAt = $deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline);
+                                    @endphp
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
-                                        @if($registrationClosed)
-                                            <span style="font-size: 12px !important;"> Registration closed</span> on {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
-                                        @else
-                                            <span style="font-size: 12px !important;"> Registration closes </span> {{ ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline))->format('d M, Y') }}
-                                        @endif
+                                        <span>
+                                            @if($registrationClosed)
+                                                <span class="reg-deadline-label">Registration closed on</span> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}
+                                            @else
+                                                <span class="reg-deadline-label">Registration closes</span> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}
+                                            @endif
+                                        </span>
                                     </div>
                                 @elseif($registrationClosed && !$is_booked)
                                     <div class="reg-deadline">
@@ -1704,7 +1733,7 @@ course-page
                                 @elseif($reserved)
                                     <div class="reg-deadline">
                                         <i class="fi fi-rr-clock"></i>
-                                        <span style="font-size: 12px !important;"> Booked on: </span> {{ \Carbon\Carbon::parse($reserved->reserved_at,'UTC')->format('d M Y, h:i A')  }}
+                                        <span>Booked on: {{ \Carbon\Carbon::parse($reserved->reserved_at,'UTC')->format('d M Y, g:i A') }}</span>
                                     </div> 
                                 @endif
                                 <div class="reg-body"> 
@@ -1755,7 +1784,7 @@ course-page
                                             @endphp
                                             
                                             @if(!$registrationClosed && $regCancelBeforeBokking)
-                                                <div class="reg-note">You can cancel your registration any time <span style="font-size: 12px !important;">before</span> {{ $regCancelBeforeBokking->format('d M Y, g:i A') }}.</div>
+                                                <div class="reg-note">You can cancel your registration any time <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, g:i A') }}.</div>
                                             @endif
                                         @endif
                                         @if($is_booked)

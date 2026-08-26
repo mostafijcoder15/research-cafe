@@ -425,8 +425,11 @@
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
-                                            <textarea class="form-control" name="about_yourself" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…">{{ $hostUser->about_yourself }}</textarea>
-                                            <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
+                                            <textarea class="form-control" name="about_yourself" id="about_yourself" rows="4" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…" oninput="limitBioWords(this)">{{ $hostUser->about_yourself }}</textarea>
+                                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                                <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
+                                                <div class="rc-hint text-nowrap"><span id="bio-word-count">0</span> / 150 words</div>
+                                            </div>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
                                             <label class="rc-terms">
@@ -517,6 +520,24 @@
 function toggleCheckItem(input) {
     input.closest('.rc-check-item').classList.toggle('checked', input.checked);
 }
+
+function countBioWords(text) {
+    const trimmed = (text || '').trim();
+    return trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+}
+
+function limitBioWords(el) {
+    const max = 150;
+    const words = el.value.trim() === '' ? [] : el.value.trim().split(/\s+/);
+    if (words.length > max) {
+        el.value = words.slice(0, max).join(' ');
+    }
+    const countEl = document.getElementById('bio-word-count');
+    if (countEl) {
+        countEl.textContent = countBioWords(el.value);
+    }
+}
+
 function submitHostForm(e) {
     e.preventDefault();
     const checked = document.querySelectorAll('#hostInterestGrid input:checked');
@@ -536,9 +557,23 @@ function resetHostForm() {
 }
 
 $(function(){
+    const bioEl = document.getElementById('about_yourself');
+    if (bioEl) {
+        limitBioWords(bioEl);
+    }
+
     $('.host_reg_form').on('submit', function(event){
         event.preventDefault();
-        var self = $(this); 
+        var self = $(this);
+        const bio = this.querySelector('[name="about_yourself"]');
+        if (bio && countBioWords(bio.value) > 150) {
+            if (typeof pop_up_error_msg === 'function') {
+                pop_up_error_msg('Short bio must be 150 words or fewer.');
+            } else {
+                alert('Short bio must be 150 words or fewer.');
+            }
+            return;
+        }
         ajax_form(self, function(form, res){ 
             const baseUrl = window.location.origin;
             window.location.href = `${baseUrl}/cafe/dashboard`;
