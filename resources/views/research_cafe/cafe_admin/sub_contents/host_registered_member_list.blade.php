@@ -42,20 +42,21 @@
                                         $hasPhoto = !empty($user->profile_photo);
                                     @endphp
                                     @if($hasPhoto)
-                                        <img
-                                            src="{{ tmp_aws_media($user->profile_photo) }}"
-                                            class=""
-                                            alt="Profile" width="40px" height="40px">
+                                        <span class="avatar">
+                                            <img
+                                                src="{{ tmp_aws_media($user->profile_photo) }}"
+                                                class=""
+                                                alt="Profile" width="100%">
+                                        </span>
                                     @else
-                                    <span class="avatar">
-                                        {{
-                                            strtoupper(
-                                                substr($user->first_name ?? '', 0, 1) .
-                                                substr($user->last_name ?? '', 0, 1)
-                                            )
-                                        }}
-                                    </span>
-
+                                        <span class="avatar">
+                                            {{
+                                                strtoupper(
+                                                    substr($user->first_name ?? '', 0, 1) .
+                                                    substr($user->last_name ?? '', 0, 1)
+                                                )
+                                            }}
+                                        </span>
                                     @endif
 
                                     <div class="d-flex flex-column">
