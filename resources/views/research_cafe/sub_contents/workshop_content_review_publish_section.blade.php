@@ -279,7 +279,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="row g-3"> 
+                    <div class="row g-3">
                         @php
                             $isCompletion = $editEvent->certificate_completion;
                             $isParticipation = $editEvent->certificate_participation;
@@ -374,7 +374,7 @@
                 </div>
              @endif
             <!-- Speakers -->
-             
+
             <div class="review-action-bar">
                 <button type="button" class="btn-rc btn-rc-cancel" onclick="goToPage(2)"><i class="fi fi-rr-arrow-left d-flex"></i>Back</button>
                 <div class="d-flex gap-3 align-items-center flex-wrap">
@@ -422,6 +422,12 @@
             <!-- Publish panel -->
             <div class="publish-panel">
                 @php $workflowStatus = $editEvent->action_type ?: 'draft'; @endphp
+                @unless($canSubmitForReview)
+                    <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+                        <span aria-hidden="true">⚠️</span>
+                        <span>You're yet to sign the agreement.</span>
+                    </div>
+                @endunless
                 @if($workflowStatus === 'pending')
                     <div class="publish-panel-title">Status: Pending</div>
                     <div class="publish-panel-desc">Your workshop is with Admin for review. You can still edit and save changes below.</div>
