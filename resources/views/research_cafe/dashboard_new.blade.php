@@ -2097,7 +2097,7 @@
                                     </div>
                                 @else
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
-                                        <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
+                                        <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="Go to My Booking">
                                             <span class="gen-badge gray"> You are already registered </span>
                                         </a>
                                     </div>
@@ -2643,7 +2643,7 @@
                                             </a>
                                             @else
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
-                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
+                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="Go to My Booking">
                                                         <span class="gen-badge gray"> You are already registered </span>
                                                     </a>
                                                 </div>
@@ -3175,7 +3175,7 @@
                                             </a>
                                             @else
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
-                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
+                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="Go to My Booking">
                                                         <span class="gen-badge gray"> You are already registered </span>
                                                     </a>
                                                 </div>
