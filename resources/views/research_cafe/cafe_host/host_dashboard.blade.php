@@ -722,7 +722,7 @@
                         <div class="row align-items-center hero-inner">
                             <div class="col">
 
-                                <div class="sec-eyebrow">Consultant Dashboard<i class="fi fi-rr-ticket"></i></div>
+                                <div class="sec-eyebrow">Consultant Dashboard</div>
                                 <div class="welcome-flex">
                                     <div class="left">
                                         @php

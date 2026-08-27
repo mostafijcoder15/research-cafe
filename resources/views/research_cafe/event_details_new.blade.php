@@ -516,7 +516,7 @@
 	color: rgba(255, 255, 255, 0.6);
 }
 
-.reg-card .reg-card-hero .info-item {
+.reg-card .info-item {
     display: flex;
     gap: 8px;
     font-size: 12px;
@@ -524,17 +524,29 @@
     font-weight: 400;
     margin-top: 6px;
 }
-.reg-card .reg-card-hero .info-item .fi {
+.reg-card .info-item .fi {
     flex-shrink: 0;
     margin-top: 2px;
     font-size: 11px;
 }
-.reg-card .reg-card-hero .info-item .fi.fi-rr-ticket {
+.reg-card .info-item .fi.fi-rr-ticket {
     display: inline-block; 
     transform: rotate(270deg);
     top: -1px;
     position: relative;
     left: 1px;
+}
+.reg-card .info-item.status {
+    background: #ddd2db;
+    color: inherit;
+    margin-top: 0;
+    padding: 6px 22px;
+}
+.reg-card .info-item.status.green {
+    color: #1e7a6a;
+}
+.reg-card .info-item.status.red {
+    color: #d4472a;
 }
 /* .reg-card .reg-deadline {
 	display: flex;
@@ -780,7 +792,7 @@
     align-items: start;
 }
 .host-row .host-ava {
-	width: 42px;
+	/* width: 42px;
 	height: 42px;
 	border-radius: 10px;
 	background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
@@ -790,7 +802,11 @@
 	justify-content: center;
 	font-size: 13px;
 	font-weight: 800;
-	flex-shrink: 0;
+	flex-shrink: 0; */
+    align-items: center;
+    font-size: 18px;
+    margin-top: 2px;
+    color: var(--primary);
 }
 .host-row .host-ava img {
 	border-radius: 10px;
@@ -804,10 +820,10 @@
 	font-size: 11px;
 	color: var(--text-muted);
 }
-.host-row:nth-last-child(-n+2) .host-ava{
+/* .host-row:nth-last-child(-n+2) .host-ava{
     background: var(--primary-soft);
     color: var(--primary);
-}
+} */
 
 .cert-box {
 	background: var(--surface-alt);
@@ -1205,6 +1221,39 @@ course-page
                                         {{ $endDateTime->format('g:i A') }}
 
                                         {{-- {{ $eventDetails->time_zone }} --}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-icon">
+                                    <i class="fi fi-rr-hourglass"></i>
+                                </div>
+                                <div>
+                                    <div class="stat-label">Duration</div>
+                                    @php
+                                        $tz = event_timezone($eventDetails->time_zone);
+
+                                        $start = \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz); 
+
+                                        $end = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz); 
+                                            
+                                        if ($start && $end && $end->lessThan($start)) {
+                                            $end->addDay(); // handle overnight event
+                                        }
+                                    @endphp
+                                    <div class="hero-stat-val">
+                                        @if($start && $end)
+                                            @php
+                                                $diff = $start->diff($end);
+                                                $hours = $diff->h;
+                                                $minutes = $diff->i;
+                                            @endphp
+
+                                            {{ 
+                                                ($hours ? $hours . ' hrs ' : '') . 
+                                                ($minutes ? $minutes . ' min' : '') 
+                                            }}
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -1744,29 +1793,30 @@ course-page
                                         </div>
                                     @endif
 
-                                    @if(!$is_booked)
+                                </div>
+
+                                @if(!$is_booked)
                                         
-                                    @else
-                                        @if(in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
-                                            @if($registrationNote === 'attended')
-                                                <div class="info-item">
-                                                    <i class="fi fi-rr-check-circle"></i>
-                                                    <div>Thank you for attending the session.</div>
-                                                </div>
-                                            @elseif($registrationNote === 'withdrawn')
-                                                <div class="info-item">
-                                                    <i class="fi fi-rr-cross-circle"></i>
-                                                    <div>You have cancelled your booking.</div>
-                                                </div>
-                                            @elseif($registrationNote === 'absent')
-                                                <div class="info-item">
-                                                    <i class="fi fi-rr-user-time"></i>
-                                                    <div>You didn't show up.</div>
-                                                </div>
-                                            @endif
+                                @else
+                                    @if(in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
+                                        @if($registrationNote === 'attended')
+                                            <div class="info-item status green">
+                                                <i class="fi fi-rr-check"></i>
+                                                <div>Thank you for attending the session.</div>
+                                            </div>
+                                        @elseif($registrationNote === 'withdrawn')
+                                            <div class="info-item status red">
+                                                <i class="fi fi-rr-cross"></i>
+                                                <div>You have cancelled your booking.</div>
+                                            </div>
+                                        @elseif($registrationNote === 'absent')
+                                            <div class="info-item status">
+                                                <i class="fi fi-rr-eye-crossed"></i>
+                                                <div>You didn't show up.</div>
+                                            </div>
                                         @endif
                                     @endif
-                                </div>
+                                @endif
                                 
                                 <div class="reg-body"> 
                                     

@@ -2227,7 +2227,7 @@ textarea {
                                         </div>
                                     </div>
                                    <div class="form-group col-md-4" id="p1-price" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}">
-                                        <label class="form-label">Admission Fee <span class="req">*</span></label>
+                                        <label class="form-label">Admission Fee <span class="req">*</span><span class="hint">Per Person</span></label>
                                         <input type="number" name="admission_amount" value="{{ $admissionAmount }}" class="form-control" placeholder="0.00" min="0" step="0.01"/>
                                     </div>
                                     <div class="form-group col-md-4" id="p1-currency" style="{{ $admissionType == 'paid' ? '' : 'display:none;' }}>

@@ -349,7 +349,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Target Audience</td>
-                                                    <td>Students, Academics, Professionals, General Public, or All.</td>
+                                                    <td>Student (Bachelor & Masters Level), PhD Applicant, PhD Candidate, Post Doctoral Researcher, Academic Faculties, Research Professional (Non-Academic Member)</td>
                                                 </tr>
                                                 <tr>
                                                     <td>Audience Country</td>
