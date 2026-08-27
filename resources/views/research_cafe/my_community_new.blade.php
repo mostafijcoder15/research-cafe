@@ -8,6 +8,66 @@
     .hero .hero-content .sec-eyebrow::before {
         background: var(--text-muted);
     }
+    .hero .hero-content .hero-sub {
+        font-weight: 400;
+    }
+    .hero .hero-content .right-box {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 12px;
+        line-height: 1.35;
+    }
+    .hero .hero-content .right-box .item-part {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .hero .hero-content .right-box .item-part .ava {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 800;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        display: block;
+        text-align: center;
+        line-height: 1;
+        align-content: space-around;
+    }
+    .hero .hero-content .right-box .item-part .light-text {
+        font-size: 13.5px;
+    }
+    .hero .hero-content .right-box .item-part .main-text {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+    }
+    .hero .hero-content .right-box .item-part:first-child {
+        border-bottom: 1px solid #afaad64a;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+    .hero .hero-content .right-box .item-part:first-child {
+        color: var(--primary);
+    }
+    .hero .hero-content .right-box .item-part:last-child {
+        color: var(--accent);
+    }
+    .hero .hero-content .right-box .item-part:first-child .main-text {
+        color: var(--primary);
+    }
+    .hero .hero-content .right-box .item-part:last-child .main-text {
+        color: var(--accent);
+    }
+    .hero .hero-content .right-box .item-part .main-text img {
+        width: 1.25rem;
+        border-radius: .25rem;
+        margin-left: .25rem;
+    }
     .box{
         background: #fff;
         border-radius: var(--radius);
@@ -181,6 +241,20 @@
         font-size: .85rem;
         float: right;
     }
+    .box .box-body .part .part-footer .info-box {
+        font-size: .825rem;
+        color: #d97706;
+        font-weight: 500;
+        float: right;
+        background: rgba(217, 119, 6, .1);
+        padding: 8px 14px;
+        border-radius: 0.375rem;
+    }
+    .box .box-body .part .part-footer .info-box .fi {
+        top: 2px;
+        position: relative;
+        margin-right: 4px;
+    }
 
     .box.country .gen-badge {
         background: var(--primary-soft);
@@ -240,15 +314,37 @@
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
-                            <div class="col">
-                                <div class="sec-eyebrow">Together we Learn, Practice, and Grow</div>
-                                <h1>Grow with your research community</h1>
+                            <div class="col-md-7">
+                                <div class="sec-eyebrow">Learn, Practice and Grow Together</div>
+                                <h1>Grow with a community <br> that's already around you</h1>
                                 <span class="hero-sub">
                                     From your country to your campus, local communities give you the resources, support, and connections to learn and practice alongside fellow researchers.
                                 </span>
                             </div>
-                            <div class="col-auto">
-                                
+                            <div class="col-md-5">
+                                <div class="right-box">
+                                    <div class="item-part">
+                                        <div class="ava">
+                                            <i class="fi fi-rr-marker"></i>
+                                        </div>
+                                        <div>
+                                            <div class="light-text mt-0">You're based in</div>
+                                            <div class="main-text">
+                                                United Kingdom
+                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item-part">
+                                        <div class="ava">
+                                            <i class="fi fi-rr-school"></i>
+                                        </div>
+                                        <div>
+                                            <div class="light-text mt-0">You're a student of</div>
+                                            <div class="main-text">University A, United Kingdom</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -392,7 +488,11 @@
                                     </div>
                                     <a href="javascript:void()" class="act-link hov_clr mb-4 d-block">See all 12 events →</a>
                                     <div class="part-footer">
-                                        <button type="button" class="btn gen_btn">Request to Join</button>
+                                        {{-- <button type="button" class="btn gen_btn">Request to Join</button> --}}
+                                        <div class="info-box">
+                                            <i class="fi fi-rr-duration"></i>
+                                            Awaiting for Approval
+                                        </div>
                                     </div>
                                 </div>
                             </div>

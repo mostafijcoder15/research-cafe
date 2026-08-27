@@ -1773,12 +1773,12 @@ course-page
                                         @if($registrationClosed)
                                         <div class="info-item">
                                             <i class="fi fi-rr-clock"></i>
-                                            <div>Registration closed on <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}</div>
+                                            <div><strong>Registration closed on</strong> <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}</div>
                                         </div>
                                         @else
                                         <div class="info-item">
                                             <i class="fi fi-rr-clock"></i>
-                                            <div>Registration closes <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}</div>
+                                            <div><strong>Registration closes</strong> <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}</div>
                                         </div>
                                         @endif
                                     @elseif($registrationClosed && !$is_booked)
@@ -1853,7 +1853,7 @@ course-page
                                                 </div>
                                             @else
                                                 <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
-                                                    <button class="btn gen_btn {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
+                                                    <button class="btn gen_btn mb-3 {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
                                                         <i class="fi fi-rr-check-circle"></i>
                                                         Reserve a Seat —  @if(!$isFree && !empty($amount)){{ getCurrencyLabel($eventDetails->admission_currency) }}
                                                         {{ $formattedAmount }} @else Free @endif
