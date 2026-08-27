@@ -530,7 +530,7 @@
     font-size: 11px;
 }
 .reg-card .info-item .fi.fi-rr-ticket {
-    display: inline-block; 
+    display: inline-block;
     transform: rotate(270deg);
     top: -1px;
     position: relative;
@@ -1233,10 +1233,10 @@ course-page
                                     @php
                                         $tz = event_timezone($eventDetails->time_zone);
 
-                                        $start = \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz); 
+                                        $start = \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz);
 
-                                        $end = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz); 
-                                            
+                                        $end = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz);
+
                                         if ($start && $end && $end->lessThan($start)) {
                                             $end->addDay(); // handle overnight event
                                         }
@@ -1247,12 +1247,11 @@ course-page
                                                 $diff = $start->diff($end);
                                                 $hours = $diff->h;
                                                 $minutes = $diff->i;
+                                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                             @endphp
 
-                                            {{ 
-                                                ($hours ? $hours . ' hrs ' : '') . 
-                                                ($minutes ? $minutes . ' min' : '') 
-                                            }}
+                                            {{ $hourLabel . $minuteLabel }}
                                         @endif
                                     </div>
                                 </div>
@@ -1272,7 +1271,7 @@ course-page
                                 </div>
                             @endif --}}
 
-                            
+
                            {{-- @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
                                 <div class="hero-stat">
                                     <div class="hero-stat-icon">
@@ -1313,7 +1312,7 @@ course-page
                                             @if(!$isFree && !empty($amount))
                                                 {{ $formattedAmount }}
                                             @else
-                                                Free 
+                                                Free
                                             @endif
                                         </div>
                                     </div>
@@ -1368,7 +1367,7 @@ course-page
                                         You're the {{ $creatorRole }} for this {{ $sessionWord }}.
                                     </div>
                                 @else
-                                    <div class="flex-label"> 
+                                    <div class="flex-label">
                                         {{ $contentType }} By
                                     </div>
                                     <div class="bold-line-sm">
@@ -1396,10 +1395,10 @@ course-page
                             {{-- @php
                                 $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
                             @endphp
-                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span> 
-                                
+                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span>
+
                                 {{ $eventDetails->action_type =='publish' ? 'Published' : 'Draft'}}
-                                
+
                             </div>
                             @if($eventDetails->action_type == 'publish')
                             <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
@@ -1474,7 +1473,7 @@ course-page
                                         @endif
                                     </div>
                                     <div class="col-md-4">
-                                        
+
                                     </div>
                                 </div>
                             </div>
@@ -1554,7 +1553,7 @@ course-page
                                             @endif
                                         </div>
                                     </div>
-                                @endforeach 
+                                @endforeach
                             </div>
                         @endif
                         <!-- Speakers -->
@@ -1579,7 +1578,7 @@ course-page
                                             <div class="spk-bio">{{ $spk->bio }}</div>
                                         </div>
                                     </div>
-                                @endforeach 
+                                @endforeach
                             </div>
                         @endif
                         @if($eventDetails->host_member_id || $eventDetails->host_company_id)
@@ -1594,7 +1593,7 @@ course-page
                                             @endif
                                         @else
                                             @if($eventDetails->create_type == "workshop")
-                                                Tutor's Profile 
+                                                Tutor's Profile
                                             @elseif($eventDetails->create_type == "course")
                                                 Instructor's Profile
                                             @endif
@@ -1606,7 +1605,7 @@ course-page
                                                 $member = $eventDetails->hostMember;
                                                 $company = $eventDetails->hostCompany;
                                                 $host = $eventDetails->hostMember?->host_member;
-        
+
                                                 $firstInitial = $member && $member->first_name ? strtoupper($member->first_name[0]) : '';
                                                 $lastInitial  = $member && $member->last_name ? strtoupper($member->last_name[0]) : '';
                                             @endphp
@@ -1636,7 +1635,7 @@ course-page
                                                             {{ $company->name }}
                                                         @endif
                                                     </div>
-        
+
                                                     @if($eventDetails->host_member_id && $member)
                                                         <div class="spk-role">{{ $member->designation ?? '' }}</div>
                                                         <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
@@ -1649,14 +1648,14 @@ course-page
                                                             @endif
                                                             @if($host->academic_profile_linkedin)
                                                                 <a href="{{ $host->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
-                                                            @endif 
+                                                            @endif
                                                             @if($host->academic_profile_google_scholar)
                                                                 <a href="{{ $host->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
                                                             @endif
                                                             @if($host->academic_profile_orcid)
                                                                 <a href="{{ $host->academic_profile_orcid }}" class="act-link">ORCID ↗</a>
                                                             @endif
-                                                        </div> 
+                                                        </div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -1723,6 +1722,11 @@ course-page
                                         <div class="reg-heading">
                                             Reserve Your Spot
                                         </div>
+
+                                        <div class="info-item">
+                                            <i class="fi fi-rr-ticket"></i>
+                                            <div>Seats available {{ $remaining }}</div>
+                                        </div>
                                     @else
                                         {{-- <div class="reg-fee-pill">
                                             Status
@@ -1756,11 +1760,8 @@ course-page
                                         @endif --}}
                                     @endif
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
-                                    
-                                    <div class="info-item">
-                                        <i class="fi fi-rr-ticket"></i>
-                                        <div>Seats available 25</div>
-                                    </div>
+
+
                                     @if($isUnderReview)
                                         <div class="info-item">
                                             <i class="fi fi-rr-clock"></i>
@@ -1795,9 +1796,7 @@ course-page
 
                                 </div>
 
-                                @if(!$is_booked)
-                                        
-                                @else
+                                @if($is_booked)
                                     @if(in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
                                         @if($registrationNote === 'attended')
                                             <div class="info-item status green">
@@ -1817,9 +1816,9 @@ course-page
                                         @endif
                                     @endif
                                 @endif
-                                
-                                <div class="reg-body"> 
-                                    
+
+                                <div class="reg-body">
+
                                     {{-- <div class="cap-row">
                                         <span class="cap-label">Seats filled</span>
                                         <span class="cap-count">{{ $totalRegMembers }} / {{ $capacity }}</span>
@@ -1837,7 +1836,15 @@ course-page
                                     @if($isCreator ?? false)
                                         <div class="icon-box green">
                                             <i class="fi fi-rr-talent-alt"></i>
-                                            <span class="gen-badge green">You're the session host</span>
+                                            <span class="gen-badge green">
+                                                @if($eventDetails->create_type == 'workshop')
+                                                    You're the Tutor
+                                                @elseif($eventDetails->create_type == 'course')
+                                                    You're the Instructor
+                                                @else
+                                                    You're the session host
+                                                @endif
+                                            </span>
                                         </div>
                                     @else
                                         @if($isUnderReview)
@@ -1863,7 +1870,7 @@ course-page
                                             @php
                                             $regCancelBeforeBokking = $startDateTime?->copy()->subHours(48);
                                             @endphp
-                                            
+
                                             @if(!$registrationClosed && $regCancelBeforeBokking)
                                                 <div class="reg-note">You can cancel your registration any time <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, g:i A') }}.</div>
                                             @endif
@@ -1880,7 +1887,7 @@ course-page
                                             @elseif($registrationNote === 'session_in_progress')
                                                 <div class="reg-note">This session is currently in progress.</div>
                                             @endif
-                                        @endif 
+                                        @endif
                                     @endif
                                 </div>
                             </div>
@@ -2024,7 +2031,7 @@ course-page
                                 $isParticipation = $eventDetails->certificate_participation;
                             @endphp
                             @if($isCompletion || $isParticipation)
-                                <div class="rc-card pb mb-3">    
+                                <div class="rc-card pb mb-3">
                                     @if(!is_null($isCompletion) && $isCompletion == 1)
                                         <div class="host-row">
                                             <div class="host-ava">
@@ -2050,7 +2057,7 @@ course-page
                                                 </div>
                                             </div>
                                         </div>
-                                    @endif  
+                                    @endif
                                 </div>
                             @endif
 

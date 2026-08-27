@@ -101,7 +101,15 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="gen-badge green">Confirmed</div>
+                                    @if($eventMember->attendance_status == 'attended')
+                                        <div class="gen-badge green">Attended</div>
+                                    @elseif($eventMember->attendance_status == 'absent')
+                                        <div class="gen-badge red">Absent</div>
+                                    @elseif($eventMember->attendance_status == 'pending')
+                                        <div class="gen-badge orange">Pending</div>
+                                    @elseif($eventMember->attendance_status == 'withdrawn')
+                                        <div class="gen-badge dark_blue">Withdrawn</div>  
+                                    @endif
                                 </td>
                                 <td>
                                     {{ !empty($eventMember->created_at) ? date('d M Y, h:i A', strtotime($eventMember->created_at)) : '' }}

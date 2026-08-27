@@ -7,6 +7,14 @@
         display: inline-flex;
         align-items: center;
     }
+    .host-agreement-warn {
+        color: var(--warning, #d97706);
+        cursor: help;
+        font-size: 14px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+    }
     .tooltip-popup.wrap {
         white-space: pre-wrap;
         max-width: 280px;
@@ -164,6 +172,10 @@
                                         <i class="fi fi-rr-info host-notes-tip"
                                            data-tooltip="{{ $row->host_notes }}"
                                            data-tooltip-wrap></i>
+                                    @endif
+                                    @if(empty($row->consultant_signed_at))
+                                        <i class="fi fi-rr-triangle-warning host-agreement-warn"
+                                           data-tooltip="Agreement Not Signed"></i>
                                     @endif
                                 </div>
                                 @if($row->status == 1)

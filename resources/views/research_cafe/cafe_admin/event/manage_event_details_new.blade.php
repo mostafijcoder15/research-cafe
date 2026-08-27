@@ -1517,12 +1517,12 @@
                         </div>
                         <div class="action-box">
                             <div class="action_btn">
-                                <a href="javascript:void()" class="">
+                                <a href="{{ url('/admin/event/edit/'.$eventDetails->id)}}" class="">
                                     <i class="fi fi-rr-pencil"></i>
                                 </a>
                             </div>
                             <div class="action_btn">
-                                <a href="javascript:void()" class="">
+                                <a href="javascript:void()" class="delete_event" data-id="{{$eventDetails->id}}">
                                     <i class="fi fi-rr-trash"></i>
                                 </a>
                             </div>
@@ -2430,6 +2430,34 @@
             }
 
             fetch_sub_content('#event_member_list', url);
+        });
+
+        $('.delete_event').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_content']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.href = "{{ url('/admin/manage-event') }}";
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
         });
 
     });

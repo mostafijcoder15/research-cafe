@@ -152,6 +152,7 @@
             @php
                 $hostName = null;
                 $hostMeta = null;
+                $photo = null;
                 $roleMeta = [
                     'event'    => 'Host',
                     'workshop' => 'Tutor',
@@ -161,23 +162,33 @@
 
                 if ($bookingConfirmation->host_type === 'member' && !empty($bookingConfirmation->host_member_id)) {
                     $hostMember = $bookingConfirmation->hostMember;
-                    $hostName = trim(($hostMember->first_name ?? '') . ' ' . ($hostMember->last_name ?? ''));
-                    $hostMeta = collect([
-                        $hostMember->designation ?? null,
-                        $hostMember->university ?? null,
-                        optional($hostMember->country)->name ?? null,
-                    ])->filter()->implode(' · ');
+                    if ($hostMember) {
+                        $hostName = trim(($hostMember->first_name ?? '') . ' ' . ($hostMember->last_name ?? ''));
+                        $hostMeta = collect([
+                            $hostMember->designation ?? null,
+                            $hostMember->university ?? null,
+                            optional($hostMember->country)->name ?? null,
+                        ])->filter()->implode(' · ');
+                        $photo = $hostMember->profile_photo ?? null;
+                    }
+
                 } elseif ($bookingConfirmation->host_type === 'company' && !empty($bookingConfirmation->host_company_id)) {
-                    $hostName = $bookingConfirmation->hostCompany->name ?? '';
+                    $hostCompany = $bookingConfirmation->hostCompany;
+
+                    if ($hostCompany) {
+                        $hostName = $hostCompany->name ?? '';
+                        $photo = $hostCompany->logo ?? null;
+                    }
                 }
+                $photoUrl = !empty($photo) ? tmp_aws_media($photo) : asset('web/images/01.jpg');
             @endphp
             <div class="line-box">
                 @if(!empty($hostName))
                     <div class="text-label">{{ $hostLabel }}</div>
                     <div id="confHost">
                         <div class="d-flex gap-2">
-                            <div class="avatar">
-                                <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="Flag">
+                            <div class="avatar"> 
+                                <img src="{{ $photoUrl }}" class="img-fluid" alt="{{ $hostName }}">
                             </div>
                             <div class="d-flex flex-column">
                                 <div class="text-value host-name">{{ $hostName }}</div>

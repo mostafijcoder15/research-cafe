@@ -726,7 +726,7 @@
                                 <div class="welcome-flex">
                                     <div class="left">
                                         @php
-                                            $hostUserDetails = $hostUser->user; 
+                                            $hostUserDetails = $hostUser->user;
                                             $hasPhoto = !empty($hostUserDetails->profile_photo);
                                         @endphp
                                         <form class="photo_form" method="POST" action="{{ route('ajax-post',['name'=>'profile_photo_upload']) }}" enctype="multipart/form-data">
@@ -778,7 +778,7 @@
                                     Hello,
                                     <br>
                                     @php
-                                       $hostUserDetails = $hostUser->user; 
+                                       $hostUserDetails = $hostUser->user;
                                     @endphp
                                     <span>{{ $hostUserDetails->first_name }} {{ $hostUserDetails->last_name }}</span>
                                 </h1>
@@ -794,7 +794,7 @@
                             <div class="col-auto">
                                 <div class="guide-btn mb-3">
                                     <i class="fi fi-rr-book-alt"></i>
-                                    Read our 
+                                    Read our
                                     <a href="{{ url('community-guideline') }}" class="act-link hov_clr">Community Guideline</a>
                                 </div>
                                 <div class="hero-stats">
@@ -894,10 +894,15 @@
 
                     <p class="mt-3 mb-0 about-text">{{ $hostUser->about_yourself }}</p>
                     <form method="POST" action="{{route('ajax-post', ['name'=>'update_about_yourself'])}}"  class="update_about_form">
-                        <div class="row edit-about-form mt-3"> 
+                        <div class="row edit-about-form mt-3">
                             <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                             <div class="col-md-10 pe-0">
-                                <textarea class="form-control" name="about_yourself"  rows="2" placeholder="Enter text here ...">{{ $hostUser->about_yourself }}</textarea>
+                                <textarea class="form-control" name="about_yourself" id="about_yourself" rows="4"
+                                placeholder="Enter text here ..."
+                                onbeforeinput="return blockBioWordLimit(event, this)"
+                                oninput="limitBioWords(this)"
+                                >{{ $hostUser->about_yourself }}</textarea>
+                                <div class="light-text text-end mt-1"><span id="bio-word-count">0</span> / 150 words</div>
                             </div>
                             <div class="col-md-2 text-center">
                                 <button type="button" class="btn gen_btn_cl mt-2 close-about-form">
@@ -940,7 +945,7 @@
                         @if($workshopCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="workshop" id="tab-workshop">Workshops <span class="tab-count" id="cnt-workshop">{{ $workshopCount }}</span></button>
                         @endif
-                        @if($archiveCount > 0)  
+                        @if($archiveCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="archive" id="tab-archive">Archive <span class="tab-count" id="cnt-archive">{{ $archiveCount }}</span></button>
                         @endif
                         @if($draftCount > 0)
@@ -948,7 +953,7 @@
                         @endif
                         @if($approvalAwaitingCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="approval_awaiting" id="tab-approval"><i class="fi fi-rr-triangle-warning"></i>Approval Awaiting <span class="tab-count" id="cnt-approval">{{ $approvalAwaitingCount }}</span></button>
-                        @endif 
+                        @endif
                     </div>
                     <div class="section-filter-group">
                         <div class="bc-search">
@@ -973,7 +978,7 @@
                 </div>
                 <!-- Cards Grid -->
                 <div class="list-view" id="cardsGrid">
-                    <div id="manage_host_tab_list"></div>  
+                    <div id="manage_host_tab_list"></div>
                 </div>
                 <!-- /cardsGrid -->
                 <!-- No Results -->
@@ -1003,7 +1008,7 @@
                         </div>
                         <div class="create-label">Course</div>
                         <div class="create-desc">Multi-module</div>
-                    </a> 
+                    </a>
                 </div>
             @endif
             @if($hostUser->like_to_host_workshop == 1)
@@ -1013,8 +1018,8 @@
                             <i class="fi fi-rr-tools"></i>
                         </div>
                         <div class="create-label">Workshop</div>
-                        <div class="create-desc">Hands-on session</div> 
-                    </a> 
+                        <div class="create-desc">Hands-on session</div>
+                    </a>
                 </div>
             @endif
         </div>
@@ -1160,12 +1165,12 @@
         // $(".search_section").on("keyup", function(){
         //     var search_value = $(this).val();
         //     var obj ={
-        //         'search_value':search_value, 
+        //         'search_value':search_value,
         //     }
 
         //     var form_data =$.param(obj);
 
-        //     var url = "{{ route('cafe.sub-content', ['name'=>'manage_host_tab_list']) }}?"+form_data;  
+        //     var url = "{{ route('cafe.sub-content', ['name'=>'manage_host_tab_list']) }}?"+form_data;
 
         //     fetch_sub_content(
         //         '#manage_host_tab_list',url
@@ -1174,22 +1179,73 @@
 
         $('.update_about_form').on('submit', function(event){
             event.preventDefault();
-            var self = $(this); 
-            ajax_form(self, function(form, res){ 
+            var self = $(this);
+            const bio = this.querySelector('[name="about_yourself"]');
+            if (bio && countWords(bio.value) > 150) {
+                if (typeof pop_up_error_msg === 'function') {
+                    pop_up_error_msg('Short bio must be 150 words or fewer.');
+                } else {
+                    alert('Short bio must be 150 words or fewer.');
+                }
+                return;
+            }
+            ajax_form(self, function(form, res){
                 $('.about-text').text(res.about_yourself);
                 form.find('textarea[name="about_yourself"]').val(res.about_yourself);
+                if (bio) {
+                    limitBioWords(bio);
+                }
                 $(".edit-about-form").slideUp(300);
                 $(".about-text").slideToggle(300);
             });
         });
     });
 
-    
+
+
+     const BIO_MAX_WORDS = 150;
+
+    function countWords(text) {
+        return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+    }
+
+    // Hard-blocks ANY new character once the word limit is reached
+    function blockBioWordLimit(e, el) {
+        // Always allow deletions/backspace/cut
+        if (e.inputType && e.inputType.startsWith('delete')) {
+            return true;
+        }
+
+        const currentWordCount = countWords(el.value);
+
+        if (currentWordCount >= BIO_MAX_WORDS) {
+            e.preventDefault();
+            return false;
+        }
+
+        return true;
+    }
+
+    // Fallback safety net (covers paste, drag-and-drop, older browsers without beforeinput)
+    function limitBioWords(el) {
+        const words = el.value.trim() === '' ? [] : el.value.trim().split(/\s+/);
+        if (words.length > BIO_MAX_WORDS) {
+            el.value = words.slice(0, BIO_MAX_WORDS).join(' ');
+        }
+        const countEl = document.getElementById('bio-word-count');
+        if (countEl) {
+            countEl.textContent = countWords(el.value);
+        }
+    }
 
     $(".edit-about-form").hide();
     $(".edit-about").click(function () {
         $(".about-text").slideToggle(300);
         $(".edit-about-form").slideToggle(300);
+        const bioEl = document.getElementById('about_yourself');
+        if (bioEl) {
+            limitBioWords(bioEl);
+        }
     });
     $(".close-about-form").click(function () {
         $(".edit-about-form").slideUp(300);
@@ -1383,7 +1439,7 @@ function showToast(msg, type) {
         t.style.transition = 'opacity .3s';
         setTimeout(() => t.remove(), 320);
     }, 3000);
-} 
+}
 
 
 </script>

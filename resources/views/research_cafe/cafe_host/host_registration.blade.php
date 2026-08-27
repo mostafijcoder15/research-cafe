@@ -123,8 +123,8 @@
     height: fit-content;
 }
 .rc-hint {
-    font-size: 10.5px; 
-    font-weight: 500; 
+    font-size: 10.5px;
+    font-weight: 500;
     color: var(--text-muted);
     margin-top: 4px;
 }
@@ -152,16 +152,16 @@
     font-weight: 700;
 }
 .rc-free-note {
-    display: flex; 
-    align-items: center; 
+    display: flex;
+    align-items: center;
     gap: 6px;
-    font-size: 12px; 
-    font-weight: 700; 
+    font-size: 12px;
+    font-weight: 700;
     color: #2e9e61;
 }
-.rc-free-note::before { 
-    content: '✓'; 
-    font-weight: 900; 
+.rc-free-note::before {
+    content: '✓';
+    font-weight: 900;
 }
 /* ── Success State ── */
 .rc-success {
@@ -280,17 +280,17 @@
                                 <div class="right-box">
                                     <div class="gen-badge green mb-2 join-consult">
                                         <i class="fi fi-rr-free me-2"></i>
-                                        Join as a Consultant 
+                                        Join as a Consultant
                                     </div>
                                     <div class="gen-badge green">
                                         <i class="fi fi-rr-user me-2"></i>
                                         You qualify as
                                         <span class="role-type ms-1">
-                                             
+
                                             {{-- <span class="gen-badge user-type role-phd-applicant">PhD Applicant</span>
                                             <span class="gen-badge role-faculty">Academic Faculty</span>
                                             <span class="gen-badge role-research">Research Professional</span> --}}
-    
+
                                             @php
                                                 $levelType = [
                                                     1 => [
@@ -319,7 +319,7 @@
                                                     ]
                                                 ];
                                             @endphp
-    
+
                                             @if(isset($levelType[$hostUser->current_level]))
                                                 <span class="gen-badge user-type {{ $levelType[$hostUser->current_level]['class'] }}">
                                                     {{ $levelType[$hostUser->current_level]['label'] }}
@@ -347,7 +347,7 @@
                                 {{-- <div class="sec-label mb-1">Registration Form</div> --}}
                                 <form method="POST"  id="hostRegisterForm" action="{{route('ajax-post', ['name'=>'host_registration'])}}"  class="host_reg_form">
                                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                               
+
                                     <div class="row mt-4">
                                         <div class="col-12 col-sm-6 form-group mb-3">
                                             <label class="form-label">Full Name <span class="req">*</span></label>
@@ -367,7 +367,7 @@
                                                 ];
                                                 $designationValue = $studentDesignations[$hostUser->current_level] ?? $hostUser->designation;
                                             @endphp
-                                            <input class="form-control" type="text" name="designation" value="{{ $designationValue }}" readonly> 
+                                            <input class="form-control" type="text" name="designation" value="{{ $designationValue }}" readonly>
                                         </div>
                                         <div class="col-12 col-sm-6 form-group mb-3">
                                             <label class="form-label">Institute currently associated with <span class="req">*</span></label>
@@ -384,7 +384,7 @@
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <input class="form-control" type="url" name="academic_profile_linkedin" value="{{ $hostUser->academic_profile_linkedin }}" placeholder="Enter your LinkedIn profile link">
                                         </div>
-                                        
+
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <input class="form-control" type="url" name="academic_profile_orcid" value="{{ $hostUser->academic_profile_orcid }}" placeholder="Enter your ORCID profile link">
                                         </div>
@@ -425,7 +425,12 @@
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
-                                            <textarea class="form-control" name="about_yourself" id="about_yourself" rows="4" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…" oninput="limitBioWords(this)">{{ $hostUser->about_yourself }}</textarea>
+                                            <textarea class="form-control" name="about_yourself"
+                                            id="about_yourself" rows="4"
+                                            placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…"
+                                            onbeforeinput="return blockBioWordLimit(event, this)"
+                                            oninput="limitBioWords(this)"
+                                            >{{ $hostUser->about_yourself }}</textarea>
                                             <div class="d-flex justify-content-between align-items-start gap-3">
                                                 <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
                                                 <div class="rc-hint text-nowrap"><span id="bio-word-count">0</span> / 150 words</div>
@@ -521,22 +526,63 @@ function toggleCheckItem(input) {
     input.closest('.rc-check-item').classList.toggle('checked', input.checked);
 }
 
-function countBioWords(text) {
-    const trimmed = (text || '').trim();
-    return trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+// function countBioWords(text) {
+//     const trimmed = (text || '').trim();
+//     return trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+// }
+
+const BIO_MAX_WORDS = 150;
+
+function countWords(text) {
+    return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
 }
 
+// Hard-blocks ANY new character once the word limit is reached
+function blockBioWordLimit(e, el) {
+    // Always allow deletions/backspace/cut
+    if (e.inputType && e.inputType.startsWith('delete')) {
+        return true;
+    }
+
+    const currentWordCount = countWords(el.value);
+
+    if (currentWordCount >= BIO_MAX_WORDS) {
+        e.preventDefault();
+        return false;
+    }
+
+    return true;
+}
+
+// Fallback safety net (covers paste, drag-and-drop, older browsers without beforeinput)
 function limitBioWords(el) {
-    const max = 150;
     const words = el.value.trim() === '' ? [] : el.value.trim().split(/\s+/);
-    if (words.length > max) {
-        el.value = words.slice(0, max).join(' ');
+    if (words.length > BIO_MAX_WORDS) {
+        el.value = words.slice(0, BIO_MAX_WORDS).join(' ');
     }
     const countEl = document.getElementById('bio-word-count');
     if (countEl) {
-        countEl.textContent = countBioWords(el.value);
+        countEl.textContent = countWords(el.value);
     }
 }
+
+// Run once on load in case the textarea is pre-filled (edit form)
+document.addEventListener('DOMContentLoaded', function () {
+    const el = document.getElementById('about_yourself');
+    if (el) limitBioWords(el);
+});
+
+// function limitBioWords(el) {
+//     const max = 150;
+//     const words = el.value.trim() === '' ? [] : el.value.trim().split(/\s+/);
+//     if (words.length > max) {
+//         el.value = words.slice(0, max).join(' ');
+//     }
+//     const countEl = document.getElementById('bio-word-count');
+//     if (countEl) {
+//         countEl.textContent = countBioWords(el.value);
+//     }
+// }
 
 function submitHostForm(e) {
     e.preventDefault();
@@ -566,7 +612,7 @@ $(function(){
         event.preventDefault();
         var self = $(this);
         const bio = this.querySelector('[name="about_yourself"]');
-        if (bio && countBioWords(bio.value) > 150) {
+        if (bio && countWords(bio.value) > 150) {
             if (typeof pop_up_error_msg === 'function') {
                 pop_up_error_msg('Short bio must be 150 words or fewer.');
             } else {
@@ -574,7 +620,7 @@ $(function(){
             }
             return;
         }
-        ajax_form(self, function(form, res){ 
+        ajax_form(self, function(form, res){
             const baseUrl = window.location.origin;
             window.location.href = `${baseUrl}/cafe/dashboard`;
         });
