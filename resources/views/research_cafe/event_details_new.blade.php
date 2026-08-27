@@ -1247,12 +1247,11 @@ course-page
                                                 $diff = $start->diff($end);
                                                 $hours = $diff->h;
                                                 $minutes = $diff->i;
+                                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                             @endphp
 
-                                            {{
-                                                ($hours ? $hours . ' hrs ' : '') .
-                                                ($minutes ? $minutes . ' min' : '')
-                                            }}
+                                            {{ $hourLabel . $minuteLabel }}
                                         @endif
                                     </div>
                                 </div>
@@ -1723,6 +1722,11 @@ course-page
                                         <div class="reg-heading">
                                             Reserve Your Spot
                                         </div>
+
+                                        <div class="info-item">
+                                            <i class="fi fi-rr-ticket"></i>
+                                            <div>Seats available {{ $remaining }}</div>
+                                        </div>
                                     @else
                                         {{-- <div class="reg-fee-pill">
                                             Status
@@ -1757,10 +1761,7 @@ course-page
                                     @endif
                                     {{-- <div class="reg-sub">Members only · Open registration</div> --}}
 
-                                    <div class="info-item">
-                                        <i class="fi fi-rr-ticket"></i>
-                                        <div>Seats available 25</div>
-                                    </div>
+
                                     @if($isUnderReview)
                                         <div class="info-item">
                                             <i class="fi fi-rr-clock"></i>
@@ -1795,9 +1796,7 @@ course-page
 
                                 </div>
 
-                                @if(!$is_booked)
-
-                                @else
+                                @if($is_booked)
                                     @if(in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
                                         @if($registrationNote === 'attended')
                                             <div class="info-item status green">

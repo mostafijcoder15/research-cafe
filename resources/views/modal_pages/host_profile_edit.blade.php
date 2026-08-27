@@ -44,8 +44,8 @@
     background: var(--accent-soft);
 }
 .rc-hint {
-    font-size: 10.5px; 
-    font-weight: 500; 
+    font-size: 10.5px;
+    font-weight: 500;
     color: var(--text-muted);
     margin-top: 4px;
 }
@@ -90,7 +90,11 @@
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
                 <label class="form-label">Short Bio / Areas of Expertise <span class="req">*</span></label>
-                <textarea class="form-control" name="about_yourself" id="about_yourself" rows="4" placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…" oninput="limitBioWords(this)">{{ $hostUser->about_yourself }}</textarea>
+                <textarea class="form-control" name="about_yourself" id="about_yourself" rows="4"
+                placeholder="Briefly describe your research background, expertise, and what you could offer to the Research Café community…"
+                onbeforeinput="return blockBioWordLimit(event, this)"
+                oninput="limitBioWords(this)"
+                >{{ $hostUser->about_yourself }}</textarea>
                 <div class="d-flex justify-content-between align-items-start gap-3">
                     <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
                     <div class="rc-hint text-nowrap"><span id="bio-word-count">0</span> / 150 words</div>
@@ -138,22 +142,42 @@
         input.closest('.rc-check-item').classList.toggle('checked', input.checked);
     }
 
-    function countBioWords(text) {
-        const trimmed = (text || '').trim();
-        return trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+    const BIO_MAX_WORDS = 150;
+
+    function countWords(text) {
+        return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
     }
 
+    // Hard-blocks ANY new character once the word limit is reached
+    function blockBioWordLimit(e, el) {
+        // Always allow deletions/backspace/cut
+        if (e.inputType && e.inputType.startsWith('delete')) {
+            return true;
+        }
+
+        const currentWordCount = countWords(el.value);
+
+        if (currentWordCount >= BIO_MAX_WORDS) {
+            e.preventDefault();
+            return false;
+        }
+
+        return true;
+    }
+
+    // Fallback safety net (covers paste, drag-and-drop, older browsers without beforeinput)
     function limitBioWords(el) {
-        const max = 150;
         const words = el.value.trim() === '' ? [] : el.value.trim().split(/\s+/);
-        if (words.length > max) {
-            el.value = words.slice(0, max).join(' ');
+        if (words.length > BIO_MAX_WORDS) {
+            el.value = words.slice(0, BIO_MAX_WORDS).join(' ');
         }
         const countEl = document.getElementById('bio-word-count');
         if (countEl) {
-            countEl.textContent = countBioWords(el.value);
+            countEl.textContent = countWords(el.value);
         }
     }
+
+
 
     $(function(){
         const bioEl = document.getElementById('about_yourself');
@@ -165,7 +189,7 @@
             event.preventDefault();
             var self = $(this);
             const bio = this.querySelector('[name="about_yourself"]');
-            if (bio && countBioWords(bio.value) > 150) {
+            if (bio && countWords(bio.value) > 150) {
                 if (typeof pop_up_error_msg === 'function') {
                     pop_up_error_msg('Short bio must be 150 words or fewer.');
                 } else {
@@ -177,7 +201,7 @@
                // pop_up_msg(res.msg);
                 window.location.reload();
             });
-        }); 
+        });
     });
 
     const host = document.getElementById('host_share');
