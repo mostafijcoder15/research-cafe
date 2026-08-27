@@ -104,6 +104,9 @@
     .box .flex-box.top .right * {
         color: #fff;
     }
+    .box .flex-box.top .right .icon-text .item {
+        color: #c8c6c4;
+    }
     .box .flex-box.top .right .info {
         font-size: .825rem;
         /* color: #2e9e61; */
