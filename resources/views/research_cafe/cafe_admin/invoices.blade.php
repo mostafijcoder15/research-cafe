@@ -587,6 +587,127 @@
         color:var(--navy);
         font-weight:700;
     }
+
+
+    /* ═══ PRINT OVERLAY ═══ */
+    .print-overlay{
+        position:fixed;
+        inset:0;
+        background:rgba(30,27,58,.55);
+        z-index:1000;
+        display:none;
+        align-items:flex-start;
+        justify-content:center;
+        padding:40px 20px;
+        overflow-y:auto;
+    }
+    .print-overlay.open{
+        display:flex;
+    }
+    .print-sheet{
+        background:#fff;
+        width:100%;
+        max-width:760px;
+        border-radius:var(--radius);
+        overflow:hidden;
+    }
+    .print-toolbar{
+        padding:14px 20px;
+        border-bottom:1px solid var(--border);
+        background:var(--surface-alt);
+    }
+    .print-toolbar-title{
+        font-size:13px;
+        font-weight:700;
+        color:var(--navy);
+    }
+    .print-btn{
+        font-size:12px;
+        font-weight:600;
+        border:none;
+        border-radius:var(--radius-sm);
+        padding:7px 14px;
+        margin-left:8px;
+        cursor:pointer;
+    }
+    .print-btn.close{
+        background:var(--surface);
+        color:var(--text-muted);
+        border:1px solid var(--border);
+    }
+    .print-btn.print{
+        background:var(--primary);
+        color:#fff;
+    }
+    .print-body{
+        padding:28px;
+    }
+
+    /* @media print{
+        body *{
+            visibility:hidden;
+        }
+        .print-overlay, .print-overlay *{
+            visibility:visible;
+        }
+        .print-overlay{
+            position:absolute;
+            inset:0;
+            background:#fff;
+            padding:0;
+        }
+        .print-toolbar{
+            display:none;
+        }
+        .print-sheet{
+            max-width:none;
+            border-radius:0;
+        }
+    } */
+    @media print{
+        /* body-এর সরাসরি চাইল্ডদের মধ্যে শুধু কনটেন্ট সেকশনটা রাখো, বাকি সব (header/footer/modal) হাইড */
+        body{
+            background: #fff !important;
+        }
+        body > *:not(.section.blur_profile){
+            display:none !important;
+        }
+        .section.blur_profile{
+            padding:0 !important;
+            margin:0 !important;
+            min-height:auto !important;
+        }
+        .section.blur_profile > .container{
+            padding:0 !important;
+            margin:0 !important;
+            max-width:none !important;
+        }
+        /* container-এর ভেতরে যা কিছু আছে, print-overlay ছাড়া সব হাইড */
+        .section.blur_profile > .container > *:not(.print-overlay){
+            display:none !important;
+        }
+        .print-overlay{
+            display:flex !important;
+            position:static !important;
+            height:auto !important;
+            max-height:none !important;
+            overflow:visible !important;
+            background:#fff !important;
+            padding:0 !important;
+        }
+        .print-toolbar{
+            display:none !important;
+        }
+        .print-sheet{
+            width:100% !important;
+            max-width:none !important;
+            border-radius:0 !important;
+            box-shadow:none !important;
+        }
+        .print-body{
+            padding:0 !important;
+        }
+    }
     
 
 </style>
@@ -1131,7 +1252,7 @@
 </div>
 
 <!-- ═══ PRINT OVERLAY ═══ -->
-{{-- <div class="print-overlay" id="printOverlay" onclick="closePrintOverlay()">
+<div class="print-overlay" id="printOverlay" onclick="closePrintOverlay()">
     <div class="print-sheet" onclick="event.stopPropagation()">
         <div class="print-toolbar d-flex align-items-center justify-content-between">
         <div class="print-toolbar-title" id="printToolbarTitle">Invoice — INV-2026-031</div>
@@ -1144,7 +1265,7 @@
         <!-- populated by JS -->
         </div>
     </div>
-</div> --}}
+</div>
 @endsection
 
 @push('js')
@@ -1155,394 +1276,297 @@
 // shows gross earned, less the 30% platform fee, arriving at the
 // net amount Research Café owes the host.
 const RC = {
-  name:'Research Café Ltd',
-  id:'Company No. 12345678',
-  address:'42 Knowledge Row, London EC1A 1BB',
-  email:'finance@researchcafe.io',
-  vat:'GB 123 456 789'
+    name:'Research Café Ltd',
+    id:'Company No. 12345678',
+    address:'42 Knowledge Row, London EC1A 1BB',
+    email:'finance@researchcafe.io',
+    vat:'GB 123 456 789'
 };
 
 const invoices = {
-  'INV-2026-031': {
-    ref:'INV-2026-031', status:'overdue',
-    // Host is the ISSUER
-    from:{ name:'Dr. Layla Mostafa', id:'#HOST-0038', email:'l.mostafa@researchu.ac.uk', address:'Research University, London, UK', bank:{ name:'HSBC Business', sort:'40-12-34', account:'98076521', ref:'INV-2026-031' } },
-    // Research Café is BILLED
-    to: RC,
-    issueDate:'5 Mar 2026', dueDate:'19 Mar 2026',
-    session:'Qualitative Research Methods — Cohort 3',
-    gross:1540.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'Qualitative Research Methods — Cohort 3 · 20 attendees', qty:1, unit:1540.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-462.00, type:'deduction' }
-    ],
-    subtotal:1540.00, deduction:462.00, total:1078.00,
-    notes:'This invoice is overdue. Please process the net payout of £1,078.00 to the host\'s registered bank account immediately. Reference this invoice number on all transfers.',
-  },
-  'INV-2026-024': {
-    ref:'INV-2026-024', status:'overdue',
-    from:{ name:'Prof. James Osei', id:'#HOST-0029', email:'j.osei@imperialresearch.ac.uk', address:'Imperial Research Centre, London, UK', bank:{ name:'Lloyds Business', sort:'30-94-12', account:'11223344', ref:'INV-2026-024' } },
-    to: RC,
-    issueDate:'18 Mar 2026', dueDate:'25 Mar 2026',
-    session:'Publishing in High-Impact Journals',
-    gross:1260.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'Publishing in High-Impact Journals · 17 attendees', qty:1, unit:1260.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-378.00, type:'deduction' }
-    ],
-    subtotal:1260.00, deduction:378.00, total:882.00,
-    notes:'Payment is overdue. Please transfer the net amount to the host\'s bank account. Any queries: j.osei@imperialresearch.ac.uk.',
-  },
-  'INV-2026-038': {
-    ref:'INV-2026-038', status:'pending',
-    from:{ name:'Dr. Tanvir Ahmed', id:'#HOST-0041', email:'t.ahmed@researchcafe.io', address:'Research Hub, Gulshan-1, Dhaka, Bangladesh', bank:{ name:'Barclays Business', sort:'20-44-53', account:'14882901', ref:'INV-2026-038' } },
-    to: RC,
-    issueDate:'10 Mar 2026', dueDate:'24 Mar 2026',
-    session:'3rd Research Café Session',
-    gross:252.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'3rd Research Café Session · 12 attendees', qty:1, unit:252.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-75.60, type:'deduction' }
-    ],
-    subtotal:252.00, deduction:75.60, total:176.40,
-    notes:'Thank you for using Research Café. Please remit the net payout of £176.40 within the payment terms. Bank details provided below.',
-  },
-  'INV-2026-041': {
-    ref:'INV-2026-041', status:'pending',
-    from:{ name:'Nour Al-Hassan', id:'#HOST-0055', email:'n.alhassan@uni.ac.uk', address:'University of London, Bloomsbury, London, UK', bank:{ name:'NatWest Business', sort:'60-14-28', account:'33124488', ref:'INV-2026-041' } },
-    to: RC,
-    issueDate:'20 Mar 2026', dueDate:'3 Apr 2026',
-    session:'Academic CV & Cover Letter Workshop',
-    gross:330.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'Academic CV & Cover Letter Workshop · 11 attendees', qty:1, unit:330.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-99.00, type:'deduction' }
-    ],
-    subtotal:330.00, deduction:99.00, total:231.00,
-    notes:'Please process the net payout as per the hosting agreement. Payment within 14 days of issue date.',
-  },
-  'INV-2026-043': {
-    ref:'INV-2026-043', status:'pending',
-    from:{ name:'Sofia Reyes', id:'#HOST-0071', email:'s.reyes@grantwriters.co.uk', address:'14 Innovation Lane, Manchester M1 4BT', bank:{ name:'Monzo Business', sort:'04-00-26', account:'77654321', ref:'INV-2026-043' } },
-    to: RC,
-    issueDate:'22 Mar 2026', dueDate:'5 Apr 2026',
-    session:'Grant Writing Essentials Bootcamp',
-    gross:560.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'Grant Writing Essentials Bootcamp · 14 attendees', qty:1, unit:560.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-168.00, type:'deduction' }
-    ],
-    subtotal:560.00, deduction:168.00, total:392.00,
-    notes:'Net payout due within 14 days. Please reference this invoice number in the bank transfer.',
-  },
-  'INV-2026-036': {
-    ref:'INV-2026-036', status:'paid',
-    from:{ name:'Dr. Tanvir Ahmed', id:'#HOST-0041', email:'t.ahmed@researchcafe.io', address:'Research Hub, Gulshan-1, Dhaka, Bangladesh', bank:{ name:'Barclays Business', sort:'20-44-53', account:'14882901', ref:'INV-2026-036' } },
-    to: RC,
-    issueDate:'15 Feb 2026', dueDate:'1 Mar 2026',
-    paidDate:'26 Feb 2026',
-    session:'Academic Writing Fundamentals',
-    gross:540.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'Academic Writing Fundamentals · 18 attendees', qty:1, unit:540.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-162.00, type:'deduction' }
-    ],
-    subtotal:540.00, deduction:162.00, total:378.00,
-    notes:'Payout confirmed and processed. Thank you for hosting with Research Café.',
-  },
-  'INV-2026-027': {
-    ref:'INV-2026-027', status:'paid',
-    from:{ name:'Dr. Amina Sow', id:'#HOST-0062', email:'a.sow@dataresearch.org', address:'Data Research Institute, Edinburgh EH1 2NG', bank:{ name:'Monzo Business', sort:'04-00-26', account:'22913344', ref:'INV-2026-027' } },
-    to: RC,
-    issueDate:'22 Mar 2026', dueDate:'5 Apr 2026',
-    paidDate:'28 Mar 2026',
-    session:'Data Visualisation for Researchers',
-    gross:440.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'Data Visualisation for Researchers · 14 attendees', qty:1, unit:440.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-132.00, type:'deduction' }
-    ],
-    subtotal:440.00, deduction:132.00, total:308.00,
-    notes:'Payout processed. Thank you for hosting.',
-  },
-  'INV-2026-021': {
-    ref:'INV-2026-021', status:'paid',
-    from:{ name:'Dr. Layla Mostafa', id:'#HOST-0038', email:'l.mostafa@researchu.ac.uk', address:'Research University, London, UK', bank:{ name:'HSBC Business', sort:'40-12-34', account:'98076521', ref:'INV-2026-021' } },
-    to: RC,
-    issueDate:'5 Mar 2026', dueDate:'19 Mar 2026',
-    paidDate:'12 Mar 2026',
-    session:'Qualitative Research Methods — Cohort 2',
-    gross:1400.00, feeRate:0.30,
-    items:[
-      { desc:'Session hosting services', detail:'Qualitative Research Methods — Cohort 2 · 20 attendees', qty:1, unit:1400.00, type:'gross' },
-      { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-420.00, type:'deduction' }
-    ],
-    subtotal:1400.00, deduction:420.00, total:980.00,
-    notes:'Payout processed. Thank you.',
-  },
+    'INV-2026-031': {
+        ref:'INV-2026-031', status:'overdue',
+        // Host is the ISSUER
+        from:{ name:'Dr. Layla Mostafa', id:'#HOST-0038', email:'l.mostafa@researchu.ac.uk', address:'Research University, London, UK', bank:{ name:'HSBC Business', sort:'40-12-34', account:'98076521', ref:'INV-2026-031' } },
+        // Research Café is BILLED
+        to: RC,
+        issueDate:'5 Mar 2026', dueDate:'19 Mar 2026',
+        session:'Qualitative Research Methods — Cohort 3',
+        gross:1540.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'Qualitative Research Methods — Cohort 3 · 20 attendees', qty:1, unit:1540.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-462.00, type:'deduction' }
+        ],
+        subtotal:1540.00, deduction:462.00, total:1078.00,
+        notes:'This invoice is overdue. Please process the net payout of £1,078.00 to the host\'s registered bank account immediately. Reference this invoice number on all transfers.',
+    },
+    'INV-2026-024': {
+        ref:'INV-2026-024', status:'overdue',
+        from:{ name:'Prof. James Osei', id:'#HOST-0029', email:'j.osei@imperialresearch.ac.uk', address:'Imperial Research Centre, London, UK', bank:{ name:'Lloyds Business', sort:'30-94-12', account:'11223344', ref:'INV-2026-024' } },
+        to: RC,
+        issueDate:'18 Mar 2026', dueDate:'25 Mar 2026',
+        session:'Publishing in High-Impact Journals',
+        gross:1260.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'Publishing in High-Impact Journals · 17 attendees', qty:1, unit:1260.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-378.00, type:'deduction' }
+        ],
+        subtotal:1260.00, deduction:378.00, total:882.00,
+        notes:'Payment is overdue. Please transfer the net amount to the host\'s bank account. Any queries: j.osei@imperialresearch.ac.uk.',
+    },
+    'INV-2026-038': {
+        ref:'INV-2026-038', status:'pending',
+        from:{ name:'Dr. Tanvir Ahmed', id:'#HOST-0041', email:'t.ahmed@researchcafe.io', address:'Research Hub, Gulshan-1, Dhaka, Bangladesh', bank:{ name:'Barclays Business', sort:'20-44-53', account:'14882901', ref:'INV-2026-038' } },
+        to: RC,
+        issueDate:'10 Mar 2026', dueDate:'24 Mar 2026',
+        session:'3rd Research Café Session',
+        gross:252.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'3rd Research Café Session · 12 attendees', qty:1, unit:252.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-75.60, type:'deduction' }
+        ],
+        subtotal:252.00, deduction:75.60, total:176.40,
+        notes:'Thank you for using Research Café. Please remit the net payout of £176.40 within the payment terms. Bank details provided below.',
+    },
+    'INV-2026-041': {
+        ref:'INV-2026-041', status:'pending',
+        from:{ name:'Nour Al-Hassan', id:'#HOST-0055', email:'n.alhassan@uni.ac.uk', address:'University of London, Bloomsbury, London, UK', bank:{ name:'NatWest Business', sort:'60-14-28', account:'33124488', ref:'INV-2026-041' } },
+        to: RC,
+        issueDate:'20 Mar 2026', dueDate:'3 Apr 2026',
+        session:'Academic CV & Cover Letter Workshop',
+        gross:330.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'Academic CV & Cover Letter Workshop · 11 attendees', qty:1, unit:330.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-99.00, type:'deduction' }
+        ],
+        subtotal:330.00, deduction:99.00, total:231.00,
+        notes:'Please process the net payout as per the hosting agreement. Payment within 14 days of issue date.',
+    },
+    'INV-2026-043': {
+        ref:'INV-2026-043', status:'pending',
+        from:{ name:'Sofia Reyes', id:'#HOST-0071', email:'s.reyes@grantwriters.co.uk', address:'14 Innovation Lane, Manchester M1 4BT', bank:{ name:'Monzo Business', sort:'04-00-26', account:'77654321', ref:'INV-2026-043' } },
+        to: RC,
+        issueDate:'22 Mar 2026', dueDate:'5 Apr 2026',
+        session:'Grant Writing Essentials Bootcamp',
+        gross:560.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'Grant Writing Essentials Bootcamp · 14 attendees', qty:1, unit:560.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-168.00, type:'deduction' }
+        ],
+        subtotal:560.00, deduction:168.00, total:392.00,
+        notes:'Net payout due within 14 days. Please reference this invoice number in the bank transfer.',
+    },
+    'INV-2026-036': {
+        ref:'INV-2026-036', status:'paid',
+        from:{ name:'Dr. Tanvir Ahmed', id:'#HOST-0041', email:'t.ahmed@researchcafe.io', address:'Research Hub, Gulshan-1, Dhaka, Bangladesh', bank:{ name:'Barclays Business', sort:'20-44-53', account:'14882901', ref:'INV-2026-036' } },
+        to: RC,
+        issueDate:'15 Feb 2026', dueDate:'1 Mar 2026',
+        paidDate:'26 Feb 2026',
+        session:'Academic Writing Fundamentals',
+        gross:540.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'Academic Writing Fundamentals · 18 attendees', qty:1, unit:540.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-162.00, type:'deduction' }
+        ],
+        subtotal:540.00, deduction:162.00, total:378.00,
+        notes:'Payout confirmed and processed. Thank you for hosting with Research Café.',
+    },
+    'INV-2026-027': {
+        ref:'INV-2026-027', status:'paid',
+        from:{ name:'Dr. Amina Sow', id:'#HOST-0062', email:'a.sow@dataresearch.org', address:'Data Research Institute, Edinburgh EH1 2NG', bank:{ name:'Monzo Business', sort:'04-00-26', account:'22913344', ref:'INV-2026-027' } },
+        to: RC,
+        issueDate:'22 Mar 2026', dueDate:'5 Apr 2026',
+        paidDate:'28 Mar 2026',
+        session:'Data Visualisation for Researchers',
+        gross:440.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'Data Visualisation for Researchers · 14 attendees', qty:1, unit:440.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-132.00, type:'deduction' }
+        ],
+        subtotal:440.00, deduction:132.00, total:308.00,
+        notes:'Payout processed. Thank you for hosting.',
+    },
+    'INV-2026-021': {
+        ref:'INV-2026-021', status:'paid',
+        from:{ name:'Dr. Layla Mostafa', id:'#HOST-0038', email:'l.mostafa@researchu.ac.uk', address:'Research University, London, UK', bank:{ name:'HSBC Business', sort:'40-12-34', account:'98076521', ref:'INV-2026-021' } },
+        to: RC,
+        issueDate:'5 Mar 2026', dueDate:'19 Mar 2026',
+        paidDate:'12 Mar 2026',
+        session:'Qualitative Research Methods — Cohort 2',
+        gross:1400.00, feeRate:0.30,
+        items:[
+        { desc:'Session hosting services', detail:'Qualitative Research Methods — Cohort 2 · 20 attendees', qty:1, unit:1400.00, type:'gross' },
+        { desc:'Platform fee deduction (30%)', detail:'Agreed commission retained by Research Café Ltd', qty:1, unit:-420.00, type:'deduction' }
+        ],
+        subtotal:1400.00, deduction:420.00, total:980.00,
+        notes:'Payout processed. Thank you.',
+    },
 };
 
 let currentInvId = null;
 
 // ═══ PREVIEW ═══
 function previewInvoice(id, rowEl) {
-  currentInvId = id;
-  document.querySelectorAll('.inv-row').forEach(r => r.classList.remove('active-preview'));
-  rowEl.classList.add('active-preview');
+    currentInvId = id;
+    document.querySelectorAll('.inv-row').forEach(r => r.classList.remove('active-preview'));
+    rowEl.classList.add('active-preview');
 
-  const data = invoices[id];
-  document.getElementById('previewEmpty').classList.add('hidden');
-  const doc = document.getElementById('invoiceDoc');
-  doc.classList.remove('hidden');
-  document.getElementById('previewTitle').textContent = 'Preview — ' + id;
+    const data = invoices[id];
+    document.getElementById('previewEmpty').classList.add('hidden');
+    const doc = document.getElementById('invoiceDoc');
+    doc.classList.remove('hidden');
+    document.getElementById('previewTitle').textContent = 'Preview — ' + id;
 
-  // Update main action button based on status
-  const mainBtn = document.getElementById('prevMainBtn');
-  if (!data) {
-    doc.innerHTML = buildGenericPreview(id);
-    return;
-  }
-  if (data.status === 'paid') {
-    mainBtn.className = 'btn-edit'; mainBtn.innerHTML = '<i class="fi fi-rr-download fs-10"></i> Receipt';
-    mainBtn.onclick = () => showToast('Downloading receipt…','success');
-  } else if (data.status === 'overdue' || data.status === 'pending') {
-    mainBtn.className = 'btn-edit'; mainBtn.innerHTML = '<i class="fi fi-rr-money-bill-wave fs-10"></i> Process Payout';
-    mainBtn.onclick = () => showToast('Processing payout to ' + data.from.name + '…','success');
-  } else {
-    mainBtn.className = 'prev-btn primary'; mainBtn.innerHTML = '<i class="fi fi-rr-check fs-10"></i> Approve';
-    mainBtn.onclick = () => showToast('Invoice approved.','success');
-  }
+    // Update main action button based on status
+    const mainBtn = document.getElementById('prevMainBtn');
+    if (!data) {
+        doc.innerHTML = buildGenericPreview(id);
+        return;
+    }
+    if (data.status === 'paid') {
+        mainBtn.className = 'btn-edit'; mainBtn.innerHTML = '<i class="fi fi-rr-download fs-10"></i> Receipt';
+        mainBtn.onclick = () => showToast('Downloading receipt…','success');
+    } else if (data.status === 'overdue' || data.status === 'pending') {
+        mainBtn.className = 'btn-edit'; mainBtn.innerHTML = '<i class="fi fi-rr-money-bill-wave fs-10"></i> Process Payout';
+        mainBtn.onclick = () => showToast('Processing payout to ' + data.from.name + '…','success');
+    } else {
+        mainBtn.className = 'prev-btn primary'; mainBtn.innerHTML = '<i class="fi fi-rr-check fs-10"></i> Approve';
+        mainBtn.onclick = () => showToast('Invoice approved.','success');
+    }
 
-  doc.innerHTML = buildPreviewHTML(data);
+    doc.innerHTML = buildPreviewHTML(data);
 }
 
 function buildPreviewHTML(d) {
-  const itemRows = d.items.map(it => {
-    const isDeduction = it.type === 'deduction';
-    const amtStr = isDeduction
-      ? `<span class="txt-danger font-mono-bold">− £${Math.abs(it.unit).toFixed(2)}</span>`
-      : `<span class="font-mono-bold">£${it.unit.toFixed(2)}</span>`;
+    const itemRows = d.items.map(it => {
+        const isDeduction = it.type === 'deduction';
+        const amtStr = isDeduction
+        ? `<span class="txt-danger font-mono-bold">− £${Math.abs(it.unit).toFixed(2)}</span>`
+        : `<span class="font-mono-bold">£${it.unit.toFixed(2)}</span>`;
+        return `
+        <tr>
+        <td><div class="item-name ${isDeduction?'txt-danger':''}">${it.desc}</div><div class="item-desc">${it.detail||''}</div></td>
+        <td class="txt-center">${it.qty}</td>
+        <td class="txt-right">${isDeduction ? `<span class="txt-danger">−30%</span>` : `£${it.unit.toFixed(2)}`}</td>
+        <td class="txt-right">${amtStr}</td>
+        </tr>`;
+    }).join('');
+
+    const feeRate = Math.round((d.feeRate||0.30)*100);
+
     return `
-    <tr>
-      <td><div class="item-name ${isDeduction?'txt-danger':''}">${it.desc}</div><div class="item-desc">${it.detail||''}</div></td>
-      <td class="txt-center">${it.qty}</td>
-      <td class="txt-right">${isDeduction ? `<span class="txt-danger">−30%</span>` : `£${it.unit.toFixed(2)}`}</td>
-      <td class="txt-right">${amtStr}</td>
-    </tr>`;
-  }).join('');
-
-  const feeRate = Math.round((d.feeRate||0.30)*100);
-
-  return `
-    <!-- Header: host logo/name top-left, INVOICE word top-right -->
-    <div class="inv-doc-header">
-      <div class="inv-doc-logo">
-        <div class="inv-doc-logo-mark logo-mark-gold fs-12">${d.from.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
-        <div>
-          <div class="inv-doc-brand">${d.from.name}</div>
-          <div class="inv-doc-brand-sub">${d.from.id} · Session Host</div>
+        <!-- Header: host logo/name top-left, INVOICE word top-right -->
+        <div class="inv-doc-header">
+            <div class="inv-doc-logo">
+                <div class="inv-doc-logo-mark logo-mark-gold fs-12">${d.from.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+                <div>
+                <div class="inv-doc-brand">${d.from.name}</div>
+                <div class="inv-doc-brand-sub">${d.from.id} · Session Host</div>
+                </div>
+            </div>
+            <div class="inv-doc-meta">
+                <div class="inv-doc-title">Invoice</div>
+                <div class="inv-doc-ref">${d.ref}</div>
+                <div class="inv-doc-status-wrap"><span class="status-pill ${d.status}">${d.status}</span></div>
+                ${d.paidDate?`<div class="paid-note">Paid on ${d.paidDate}</div>`:''}
+            </div>
         </div>
-      </div>
-      <div class="inv-doc-meta">
-        <div class="inv-doc-title">Invoice</div>
-        <div class="inv-doc-ref">${d.ref}</div>
-        <div class="inv-doc-status-wrap"><span class="status-pill ${d.status}">${d.status}</span></div>
-        ${d.paidDate?`<div class="paid-note">Paid on ${d.paidDate}</div>`:''}
-      </div>
-    </div>
 
-    <!-- Parties: host (from) on left, RC (to) on right -->
-    <div class="inv-doc-parties">
-      <div class="inv-party-block">
-        <div class="inv-party-label">Issued By (Host)</div>
-        <div class="inv-party-name">${d.from.name}</div>
-        <div class="inv-party-detail">${d.from.id}<br>${d.from.email}<br>${d.from.address}</div>
-      </div>
-      <div class="inv-party-block party-block-highlight">
-        <div class="inv-party-label party-label-primary">Billed To (Platform)</div>
-        <div class="inv-party-name">${d.to.name}</div>
-        <div class="inv-party-detail">${d.to.id}<br>${d.to.email}<br>${d.to.address}<br>VAT: ${d.to.vat}</div>
-      </div>
-    </div>
-
-    <!-- Dates + session -->
-    <div class="inv-doc-dates">
-      <div class="inv-date-chip"><div class="inv-date-chip-label">Issue Date</div><div class="inv-date-chip-val">${d.issueDate}</div></div>
-      <div class="inv-date-chip"><div class="inv-date-chip-label">Due Date</div><div class="inv-date-chip-val ${d.status==='overdue'?'txt-danger':'txt-navy'}">${d.dueDate}</div></div>
-      <div class="inv-date-chip"><div class="inv-date-chip-label">Session</div><div class="inv-date-chip-val fs-11">${d.session}</div></div>
-    </div>
-
-    <!-- Line items -->
-    <table class="inv-items-table">
-      <thead><tr><th>Description</th><th class="txt-center">Qty</th><th class="txt-right">Rate</th><th class="txt-right">Amount</th></tr></thead>
-      <tbody>${itemRows}</tbody>
-    </table>
-
-    <!-- Totals: gross, deduction, net -->
-    <div class="flex-end">
-      <div class="inv-totals">
-        <div class="inv-total-row">
-          <span class="lbl">Gross session revenue</span>
-          <span class="val">£${d.subtotal.toFixed(2)}</span>
+        <!-- Parties: host (from) on left, RC (to) on right -->
+        <div class="inv-doc-parties">
+            <div class="inv-party-block">
+                <div class="inv-party-label">Issued By (Host)</div>
+                <div class="inv-party-name">${d.from.name}</div>
+                <div class="inv-party-detail">${d.from.id}<br>${d.from.email}<br>${d.from.address}</div>
+            </div>
+            <div class="inv-party-block party-block-highlight">
+                <div class="inv-party-label party-label-primary">Billed To (Platform)</div>
+                <div class="inv-party-name">${d.to.name}</div>
+                <div class="inv-party-detail">${d.to.id}<br>${d.to.email}<br>${d.to.address}<br>VAT: ${d.to.vat}</div>
+            </div>
         </div>
-        <div class="inv-total-row">
-          <span class="lbl txt-danger">Platform fee (${feeRate}%)</span>
-          <span class="val red">− £${d.deduction.toFixed(2)}</span>
-        </div>
-        <div class="inv-total-final">
-          <span class="lbl">Net Payout Due</span>
-          <span class="val txt-success">£${d.total.toFixed(2)}</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Footer: notes + host bank details -->
-    <div class="inv-doc-footer">
-      <div>
-        <div class="inv-footer-block-label">Notes</div>
-        <div class="inv-footer-block-text">${d.notes}</div>
-      </div>
-      <div>
-        <div class="inv-footer-block-label">Pay To (Host Bank Details)</div>
-        <div class="inv-footer-block-text">
-          <strong>${d.from.bank.name}</strong><br>
-          Sort Code: <strong>${d.from.bank.sort}</strong><br>
-          Account: <strong>${d.from.bank.account}</strong><br>
-          Reference: <strong>${d.from.bank.ref}</strong>
+        <!-- Dates + session -->
+        <div class="inv-doc-dates">
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Issue Date</div><div class="inv-date-chip-val">${d.issueDate}</div></div>
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Due Date</div><div class="inv-date-chip-val ${d.status==='overdue'?'txt-danger':'txt-navy'}">${d.dueDate}</div></div>
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Session</div><div class="inv-date-chip-val fs-11">${d.session}</div></div>
         </div>
-      </div>
-    </div>`;
+
+        <!-- Line items -->
+        <table class="inv-items-table">
+            <thead><tr><th>Description</th><th class="txt-center">Qty</th><th class="txt-right">Rate</th><th class="txt-right">Amount</th></tr></thead>
+            <tbody>${itemRows}</tbody>
+        </table>
+
+        <!-- Totals: gross, deduction, net -->
+        <div class="flex-end">
+            <div class="inv-totals">
+                <div class="inv-total-row">
+                <span class="lbl">Gross session revenue</span>
+                <span class="val">£${d.subtotal.toFixed(2)}</span>
+                </div>
+                <div class="inv-total-row">
+                <span class="lbl txt-danger">Platform fee (${feeRate}%)</span>
+                <span class="val red">− £${d.deduction.toFixed(2)}</span>
+                </div>
+                <div class="inv-total-final">
+                <span class="lbl">Net Payout Due</span>
+                <span class="val txt-success">£${d.total.toFixed(2)}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer: notes + host bank details -->
+        <div class="inv-doc-footer">
+            <div>
+                <div class="inv-footer-block-label">Notes</div>
+                <div class="inv-footer-block-text">${d.notes}</div>
+            </div>
+            <div>
+                <div class="inv-footer-block-label">Pay To (Host Bank Details)</div>
+                <div class="inv-footer-block-text">
+                <strong>${d.from.bank.name}</strong><br>
+                Sort Code: <strong>${d.from.bank.sort}</strong><br>
+                Account: <strong>${d.from.bank.account}</strong><br>
+                Reference: <strong>${d.from.bank.ref}</strong>
+                </div>
+            </div>
+        </div>`;
 }
 
 function buildGenericPreview(id) {
-  return `<div class="preview-fallback">
-    <div class="preview-fallback-icon"><i class="fi fi-rr-file-invoice"></i></div>
-    <strong class="txt-navy">${id}</strong><br>Full preview not available for this invoice.
-  </div>`;
+    return `<div class="preview-fallback">
+        <div class="preview-fallback-icon"><i class="fi fi-rr-file-invoice"></i></div>
+        <strong class="txt-navy">${id}</strong><br>Full preview not available for this invoice.
+    </div>`;
 }
 
 // ═══ PRINT OVERLAY ═══
 function openCurrentPrint() { if (currentInvId) openPrintOverlay(currentInvId); }
 
 function openPrintOverlay(id) {
-  const data = invoices[id];
-  document.getElementById('printToolbarTitle').textContent = 'Invoice — ' + id;
-  const body = document.getElementById('printBody');
-  if (!data) { body.innerHTML = `<p class="print-fallback">Print preview not available.</p>`; }
-  else { body.innerHTML = buildPrintHTML(data); }
-  document.getElementById('printOverlay').classList.add('open');
+    document.getElementById('printToolbarTitle').textContent = 'Invoice — ' + id;
+    document.getElementById('printBody').innerHTML = document.getElementById('invoiceDoc').innerHTML;
+    document.getElementById('printOverlay').classList.add('open');
 }
 
 function closePrintOverlay() { document.getElementById('printOverlay').classList.remove('open'); }
 
-function buildPrintHTML(d) {
-  const feeRate = Math.round((d.feeRate||0.30)*100);
-  const initials = d.from.name.split(' ').map(w=>w[0]).slice(0,2).join('');
-
-  const itemRows = d.items.map(it => {
-    const isDeduction = it.type === 'deduction';
-    return `
-    <tr>
-      <td>
-        <div class="td-name ${isDeduction?'txt-danger':''}">${it.desc}</div>
-        <div class="td-desc">${it.detail||''}</div>
-      </td>
-      <td class="txt-center">${it.qty}</td>
-      <td class="txt-right">${isDeduction ? `<span class="txt-danger">−${feeRate}%</span>` : `£${it.unit.toFixed(2)}`}</td>
-      <td class="${isDeduction?'txt-danger':''}">
-        ${isDeduction ? `− £${Math.abs(it.unit).toFixed(2)}` : `£${it.unit.toFixed(2)}`}
-      </td>
-    </tr>`;
-  }).join('');
-
-  return `
-    <!-- Print header: host brand on left, INVOICE on right -->
-    <div class="pd-header">
-      <div class="pd-brand">
-        <div class="pd-logo-mark logo-mark-gold fs-15">${initials}</div>
-        <div>
-          <div class="pd-brand-name">${d.from.name}</div>
-          <div class="pd-brand-addr">${d.from.id} · Session Host<br>${d.from.address}<br>${d.from.email}</div>
-        </div>
-      </div>
-      <div class="pd-inv-meta">
-        <div class="pd-inv-word">Invoice</div>
-        <div class="pd-inv-ref">${d.ref}</div>
-        <div class="pd-inv-status"><span class="status-pill ${d.status}">${d.status}</span></div>
-        ${d.paidDate?`<div class="stamp-wrap"><div class="pd-stamp"><div class="pd-stamp-inner">PAID</div></div></div>`:''}
-      </div>
-    </div>
-
-    <div class="pd-rule"></div>
-
-    <!-- Parties: host issued-by left, RC billed-to right -->
-    <div class="pd-parties">
-      <div>
-        <div class="pd-party-label">Issued By (Host)</div>
-        <div class="pd-party-name">${d.from.name}</div>
-        <div class="pd-party-detail">${d.from.id}<br>${d.from.email}<br>${d.from.address}</div>
-      </div>
-      <div class="pd-party-block-highlight">
-        <div class="pd-party-label party-label-primary">Billed To (Platform)</div>
-        <div class="pd-party-name">${d.to.name}</div>
-        <div class="pd-party-detail">${d.to.id}<br>${d.to.email}<br>${d.to.address}<br>VAT: ${d.to.vat}</div>
-      </div>
-    </div>
-
-    <!-- Dates -->
-    <div class="pd-dates-row">
-      <div class="pd-date-box"><div class="pd-date-label">Issue Date</div><div class="pd-date-val">${d.issueDate}</div></div>
-      <div class="pd-date-box"><div class="pd-date-label">Due Date</div><div class="pd-date-val ${d.status==='overdue'?'txt-danger':'txt-navy'}">${d.dueDate}</div></div>
-      ${d.paidDate?`<div class="pd-date-box"><div class="pd-date-label">Date Paid</div><div class="pd-date-val txt-success">${d.paidDate}</div></div>`:''}
-    </div>
-
-    <!-- Line items -->
-    <table class="pd-table">
-      <thead><tr><th>Description</th><th class="txt-center">Qty</th><th class="txt-right">Rate</th><th class="txt-right">Amount</th></tr></thead>
-      <tbody>${itemRows}</tbody>
-    </table>
-
-    <!-- Totals -->
-    <div class="flex-end">
-      <div class="pd-totals">
-        <div class="pd-total-row"><span class="lbl">Gross session revenue</span><span class="val">£${d.subtotal.toFixed(2)}</span></div>
-        <div class="pd-total-row"><span class="lbl txt-danger">Platform fee (${feeRate}%)</span><span class="val txt-danger">− £${d.deduction.toFixed(2)}</span></div>
-        <div class="pd-total-final"><span class="lbl">Net Payout Due</span><span class="val txt-success">£${d.total.toFixed(2)}</span></div>
-      </div>
-    </div>
-
-    <!-- Footer: notes + host's bank details for RC to pay into -->
-    <div class="pd-footer">
-      <div>
-        <div class="pd-footer-label">Notes</div>
-        <div class="pd-footer-text">${d.notes}</div>
-      </div>
-      <div>
-        <div class="pd-footer-label">Pay To — Host Bank Details</div>
-        <div class="pd-footer-text">
-          <strong>${d.from.bank.name}</strong><br>
-          Sort Code: <strong>${d.from.bank.sort}</strong><br>
-          Account No: <strong>${d.from.bank.account}</strong><br>
-          Reference: <strong>${d.from.bank.ref}</strong>
-        </div>
-      </div>
-    </div>`;
-}
-
 // ═══ FILTER / SEARCH ═══
 function filterTab(status, btn) {
-  document.querySelectorAll('.inv-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.inv-row').forEach(r => {
-    r.style.display = (status === 'all' || r.dataset.status === status) ? '' : 'none';
-  });
+    document.querySelectorAll('.inv-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.inv-row').forEach(r => {
+        r.style.display = (status === 'all' || r.dataset.status === status) ? '' : 'none';
+    });
 }
 
 function searchInvoices(q) {
-  q = q.toLowerCase();
-  document.querySelectorAll('.inv-row').forEach(r => {
-    r.style.display = (!q || r.textContent.toLowerCase().includes(q)) ? '' : 'none';
-  });
+    q = q.toLowerCase();
+    document.querySelectorAll('.inv-row').forEach(r => {
+        r.style.display = (!q || r.textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
 }
 
 function filterType(type) { showToast('Filtering by ' + (type||'all') + '…'); }
@@ -1551,80 +1575,18 @@ function filterType(type) { showToast('Filtering by ' + (type||'all') + '…'); 
 const bulkSelected = new Set();
 
 function toggleCheck(id, el) {
-  if (bulkSelected.has(id)) { bulkSelected.delete(id); el.classList.remove('checked'); }
-  else { bulkSelected.add(id); el.classList.add('checked'); }
-  const bar = document.getElementById('bulkBar');
-  document.getElementById('bulkCount').textContent = bulkSelected.size;
-  bar.classList.toggle('hidden', bulkSelected.size === 0);
+    if (bulkSelected.has(id)) { bulkSelected.delete(id); el.classList.remove('checked'); }
+    else { bulkSelected.add(id); el.classList.add('checked'); }
+    const bar = document.getElementById('bulkBar');
+    document.getElementById('bulkCount').textContent = bulkSelected.size;
+    bar.classList.toggle('hidden', bulkSelected.size === 0);
 }
 
 function clearBulk() {
-  bulkSelected.forEach(id => { const c = document.getElementById('chk-'+id); if(c) c.classList.remove('checked'); });
-  bulkSelected.clear();
-  document.getElementById('bulkBar').classList.add('hidden');
+    bulkSelected.forEach(id => { const c = document.getElementById('chk-'+id); if(c) c.classList.remove('checked'); });
+    bulkSelected.clear();
+    document.getElementById('bulkBar').classList.add('hidden');
 }
 
-function markBulkPaid() {
-  bulkSelected.forEach(id => markRowPaid(id));
-  clearBulk();
-}
-
-function markRowPaid(id) {
-  const row = document.querySelector(`[data-id="${id}"]`);
-  if (!row) return;
-  row.dataset.status = 'paid';
-  const pill = row.querySelector('.status-pill');
-  if (pill) { pill.className = 'status-pill paid'; pill.innerHTML = '⬤ Paid'; }
-  const amt = row.querySelector('.inv-amount');
-  if (amt) { amt.classList.remove('red'); }
-  showToast(`Invoice ${id} marked as paid.`, 'success');
-}
-
-// ═══ NEW INVOICE MODAL ═══
-function openNewInvoiceModal() { document.getElementById('newInvModal').classList.add('open'); }
-function closeNewInvModal()    { document.getElementById('newInvModal').classList.remove('open'); }
-
-function addLineItem() {
-  const tbody = document.getElementById('lineItemsBody');
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><input class="li-input" placeholder="Description" oninput="recalcTotal()"/></td>
-    <td><input class="li-input li-qty" type="number" value="1" min="1" oninput="recalcTotal()"/></td>
-    <td><input class="li-input li-price" type="number" placeholder="0.00" oninput="recalcTotal()"/></td>
-    <td class="li-total li-total-cell">£0.00</td>
-    <td><button class="li-del-btn" onclick="removeLineItem(this)" type="button">×</button></td>`;
-  tbody.appendChild(tr);
-}
-
-function removeLineItem(btn) {
-  btn.closest('tr').remove();
-  recalcTotal();
-}
-
-function recalcTotal() {
-  let total = 0;
-  document.querySelectorAll('#lineItemsBody tr').forEach(tr => {
-    const qty = parseFloat(tr.querySelector('input[type="number"]')?.value) || 0;
-    const price = parseFloat(tr.querySelector('.li-price')?.value) || 0;
-    const lineTotal = qty * price;
-    const totalCell = tr.querySelector('.li-total');
-    if (totalCell) totalCell.textContent = '£' + lineTotal.toFixed(2);
-    total += lineTotal;
-  });
-  document.getElementById('modalTotal').textContent = '£' + total.toFixed(2);
-}
-
-function saveDraft()      { closeNewInvModal(); showToast('Invoice saved as draft.'); }
-function createAndSend()  { closeNewInvModal(); showToast('Invoice created and sent successfully!','success'); }
-
-// ═══ TOAST ═══
-function showToast(msg, type) {
-  const wrap = document.getElementById('toastWrap');
-  const t = document.createElement('div');
-  t.className = 'toast-msg' + (type ? ' ' + type : '');
-  t.textContent = msg;
-  wrap.appendChild(t);
-  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),320); }, 3500);
-}
 </script>
 @endpush
