@@ -1503,8 +1503,8 @@
         margin: 14px 0;
     }
     .text-muted-sm {
-        font-size: 12px;
-        color: var(--text-muted);
+        font-size: 14px;
+        /* color: var(--text-muted); */
     }
 
     /* ═══════════════════════════════════════
