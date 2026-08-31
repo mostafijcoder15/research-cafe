@@ -15,37 +15,12 @@
     flex-flow: wrap;
 }
 .hero .stat-card {
-    min-width: 155px;
+    min-width: 10.25rem;
 }
 /* ── EARNINGS BREAKDOWN CARD ── */
 .earn-breakdown {
-	background: linear-gradient(135deg, #1e1b3a 0%, #2d2a52 60%, #3a3070 100%);
 	position: relative;
 	overflow: hidden;
-}
-.earn-breakdown::before {
-	content: '';
-	position: absolute;
-	right: -40px;
-	top: -40px;
-	width: 300px;
-	height: 300px;
-	border-radius: 50%;
-	background: radial-gradient(circle, rgba(183, 134, 11, .2) 0%, transparent 65%);
-	filter: blur(40px);
-	pointer-events: none;
-}
-.earn-breakdown::after {
-	content: '';
-	position: absolute;
-	left: 30%;
-	bottom: -60px;
-	width: 200px;
-	height: 160px;
-	border-radius: 50%;
-	background: radial-gradient(circle, rgba(46, 158, 97, .15) 0%, transparent 65%);
-	filter: blur(30px);
-	pointer-events: none;
 }
 .earn-breakdown .eb-inner {
 	position: relative;
@@ -61,16 +36,15 @@
 }
 .earn-breakdown .eb-inner .eb-top .eb-label {
 	font-size: 10px;
-	font-weight: 800;
-	letter-spacing: 1.5px;
-	text-transform: uppercase;
-	color: rgba(255, 255, 255, .5);
-	margin-bottom: 6px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .9px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
 }
 .earn-breakdown .eb-inner .eb-top .eb-gross {
 	font-size: 42px;
 	font-weight: 800;
-	color: #fff;
 	line-height: 1;
 	letter-spacing: -1px;
 }
@@ -80,32 +54,46 @@
 	vertical-align: super;
 	letter-spacing: 0;
 }
-.earn-breakdown .eb-inner .eb-top .eb-period-note {
-	font-size: 12px;
-	font-weight: 500;
-	color: rgba(255, 255, 255, .5);
-	margin-top: 6px;
-}
 .earn-breakdown .eb-inner .eb-top .eb-split-right {
     display: flex;
     flex-direction: column;
     gap: 6px;
     align-items: flex-end;
+    width: 16rem;
 }
-.earn-breakdown .eb-inner .eb-top .eb-split-right .eb-split-label {
-	font-size: 11px;
-	font-weight: 600;
-	color: rgba(255, 255, 255, .5);
+.earn-breakdown .eb-inner .eb-top .eb-split-right .inner {
+    display: flex;
+    width: 100%;
+    height: 100%;
 }
-.earn-breakdown .eb-inner .eb-top .eb-split-right .eb-split-ratio {
-	font-size: 28px;
-	font-weight: 800;
-	color: #f0c040;
-	line-height: 1;
+.earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part {
+    width: 50%;
+    padding: 16px 20px;
+    text-align: center;
 }
-.earn-breakdown .eb-inner .eb-top .eb-split-right .eb-split-sub {
-	font-size: 10px;
-	color: rgba(255, 255, 255, .4);
+.earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part:first-child {
+    border-right: 1px solid var(--border);
+    background: #e3ffc8;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+.earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part:last-child {
+    background: #f9eddd;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+.earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part .stat-value {
+	font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+}
+.earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part .stat-label {
+	font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
 }
 .earn-breakdown .eb-inner .eb-split-row {
 	display: flex;
@@ -118,14 +106,14 @@
 	padding: 14px 16px;
 	border-radius: 10px;
 	background: rgba(255, 255, 255, .07);
-	border: 1px solid rgba(255, 255, 255, .1);
+	border: 1px solid #afaad64a;
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-label {
-	font-size: 9px;
-	font-weight: 800;
-	letter-spacing: 1.2px;
-	text-transform: uppercase;
-	color: rgba(255, 255, 255, .45);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
 	margin-bottom: 4px;
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val {
@@ -143,63 +131,6 @@
 	color: #6ee7a0;
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.amber {
-	color: #fbbf24;
-}
-.earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-sub {
-	font-size: 10px;
-	font-weight: 500;
-	color: rgba(255, 255, 255, .4);
-	margin-top: 3px;
-}
-.earn-breakdown .eb-inner .eb-progress-wrap {
-	margin-top: 20px;
-}
-.earn-breakdown .eb-inner .eb-progress-wrap .eb-progress-label {
-	display: flex;
-	justify-content: space-between;
-	font-size: 10px;
-	font-weight: 700;
-	color: rgba(255, 255, 255, .45);
-	margin-bottom: 6px;
-}
-.earn-breakdown .eb-inner .eb-progress-wrap .eb-progress-bar {
-	height: 6px;
-	background: rgba(255, 255, 255, .12);
-	border-radius: 20px;
-	overflow: hidden;
-}
-.earn-breakdown .eb-inner .eb-progress-wrap .eb-progress-bar .eb-progress-fill {
-	height: 100%;
-	background: linear-gradient(90deg, #f0c040, #b7860b);
-	border-radius: 20px;
-	transition: width .8s ease;
-}
-.earn-breakdown .eb-inner .eb-info-row {
-	display: flex;
-	gap: 12px;
-	margin-top: 14px;
-	flex-wrap: wrap;
-}
-.earn-breakdown .eb-inner .eb-info-row .eb-info-pill {
-	font-size: 10.5px;
-	font-weight: 600;
-	padding: 4px 10px;
-	border-radius: 20px;
-	background: rgba(255, 255, 255, .08);
-	color: rgba(255, 255, 255, .6);
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-}
-.earn-breakdown .eb-inner .eb-info-row .eb-info-pill .fi {
-	font-size: 10px;
-    margin-top: 4px;
-    margin-right: 6px;
-}
-.earn-breakdown .eb-inner .eb-info-row .eb-info-pill .fi.green {
-	color: #6ee7a0;
-}
-.earn-breakdown .eb-inner .eb-info-row .eb-info-pill .fi.amber {
 	color: #fbbf24;
 }
 
@@ -241,15 +172,14 @@
 	border-radius: 50%;
 	flex-shrink: 0;
 }
-.sec-label .sec-label-actions .chart-legend .legend-dot.legend-dot--gold {
-	background: var(--host-gold);
+.sec-label .sec-label-actions .chart-legend .legend-dot.legend-dot-course {
+	background: var(--accent-c);
 }
-.sec-label .sec-label-actions .chart-legend .legend-dot.legend-dot--green {
+.sec-label .sec-label-actions .chart-legend .legend-dot.legend-dot-consultation {
+	background: #b76b34bf;
+}
+.sec-label .sec-label-actions .chart-legend .legend-dot.legend-dot-workshop {
 	background: var(--success);
-}
-.sec-label .sec-label-actions .chart-legend .legend-dot.legend-dot--red {
-	background: var(--accent);
-	border-radius: 2px;
 }
 .data-card .card-header .card-header-right .table-toolbar {
     display: flex;
@@ -316,14 +246,9 @@
 .notice-banner .notice-text strong {
     font-weight: 700;
 }
-.notice-banner .notice-text a {
-    color: var(--warning);
-    font-weight: 700;
-    text-decoration: underline;
-}
-.data-card .table-card .gen-badge.event {
-    background: var(--primary-soft);
-    color: var(--primary);
+.data-card .table-card .gen-badge.consultation {
+    background: #e8b48f61;
+    color: #b76b34bf;
 }
 .data-card .table-card .gen-badge.workshop {
     background: var(--success-soft);
@@ -451,13 +376,13 @@
 	border-radius: 2px;
 	flex-shrink: 0;
 }
-.donut-legend .donut-legend-item .donut-legend-label .donut-legend-dot--event {
-	background: var(--primary);
-}
-.donut-legend .donut-legend-item .donut-legend-label .donut-legend-dot--course {
+.donut-legend .donut-legend-item .donut-legend-label .donut-legend-dot-course {
 	background: var(--accent-c);
 }
-.donut-legend .donut-legend-item .donut-legend-label .donut-legend-dot--workshop {
+.donut-legend .donut-legend-item .donut-legend-label .donut-legend-dot-consultaion {
+	background: #b76b34bf;
+}
+.donut-legend .donut-legend-item .donut-legend-label .donut-legend-dot-workshop {
 	background: var(--success);
 }
 .donut-legend .donut-legend-item .donut-legend-val {
@@ -526,35 +451,35 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <div class="sec-eyebrow">Earnings Overview</div>
-                                <h1>Your Financial Summary</h1>
-                                <p class="hero-sub">You've earned <span class="bold">£1,820</span> net this year across <span class="bold">14 sessions</span>. <span class="bold">£238</span> is pending admin approval and will be credited to your <a href="javascript:void()" class="hero-sub-link">Wallet</a> once approved.</p>
+                                <div class="sec-eyebrow">Overview</div>
+                                <h1>Your Earning Summary</h1>
+                                <p class="hero-sub">You've earned <span class="bold">£1,820</span> this year across <span class="bold">14 sessions</span>. <span class="bold">2 sessions</span> delivered, but payment is awaiting. <span class="bold">10 consultation</span> delivered, but payment is awaiting.</p>
                             </div>
                             <div class="col-md-6">
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">£2,600</div>
-                                        <div class="stat-label">Gross Earnings</div>
+                                        <div class="stat-value">10</div>
+                                        <div class="stat-label">Workshop Delivered</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">£1,820</div>
-                                        <div class="stat-label">Your Net (70%)</div>
+                                        <div class="stat-value">10</div>
+                                        <div class="stat-label">Course Delivered</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">£780</div>
-                                        <div class="stat-label">Platform Fees (30%)</div>
+                                        <div class="stat-value">100</div>
+                                        <div class="stat-label">Consultation Session</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">£1,248</div>
-                                        <div class="stat-label">Wallet Balance</div>
+                                        <div class="stat-value">£500</div>
+                                        <div class="stat-label">Workshop</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">67</div>
-                                        <div class="stat-label">Paying Members</div>
+                                        <div class="stat-value">£750</div>
+                                        <div class="stat-label">Course</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">£185</div>
-                                        <div class="stat-label">Avg. per Session</div>
+                                        <div class="stat-value">£1300</div>
+                                        <div class="stat-label">Consultaion</div>
                                     </div>
                                 </div>
                             </div>
@@ -569,51 +494,47 @@
                             <div class="eb-inner">
                                 <div class="eb-top">
                                     <div>
-                                        <div class="eb-label">Total Gross — Jan to Mar 2026</div>
+                                        <div class="eb-label">Total — Across 14 sessions</div>
                                         <div class="eb-gross"><sup>£</sup>2,600</div>
-                                        <div class="eb-period-note">Across 14 sessions · 67 members</div>
+                                        <div class="light-text">2026</div>
                                     </div>
                                     <div class="eb-split-right">
-                                        <div class="eb-split-label">Platform split</div>
+                                        <div class="inner">
+                                            <div class="part">
+                                                <div class="stat-value"> 0%</div>
+                                                <div class="stat-label">Your Share</div>
+                                            </div>
+                                            <div class="part">
+                                                <div class="stat-value"> 0%</div>
+                                                <div class="stat-label">Platform Share</div>
+                                            </div>
+                                        </div>
+                                        {{-- <div class="eb-split-label">Platform split</div>
                                         <div class="eb-split-ratio">70 / 30</div>
-                                        <div class="eb-split-sub">Host / Platform</div>
+                                        <div class="eb-split-sub">Host / Platform</div> --}}
                                     </div>
                                 </div>
                                 <div class="eb-split-row">
                                     <div class="eb-split-cell">
                                         <div class="eb-split-cell-label">Your Share</div>
                                         <div class="eb-split-cell-val green">£1,820</div>
-                                        <div class="eb-split-cell-sub">70% of gross</div>
+                                        <div class="light-text">70% of gross</div>
                                     </div>
                                     <div class="eb-split-cell">
                                         <div class="eb-split-cell-label">Platform Fee</div>
                                         <div class="eb-split-cell-val red">£780</div>
-                                        <div class="eb-split-cell-sub">30% of gross</div>
+                                        <div class="light-text">30% of gross</div>
                                     </div>
                                     <div class="eb-split-cell">
                                         <div class="eb-split-cell-label">In Your Wallet</div>
                                         <div class="eb-split-cell-val gold">£1,248</div>
-                                        <div class="eb-split-cell-sub">Available to withdraw</div>
+                                        <div class="light-text">Available to withdraw</div>
                                     </div>
                                     <div class="eb-split-cell">
                                         <div class="eb-split-cell-label">Pending Approval</div>
                                         <div class="eb-split-cell-val amber">£238</div>
-                                        <div class="eb-split-cell-sub">Admin review needed</div>
+                                        <div class="light-text">Admin review needed</div>
                                     </div>
-                                </div>
-                                <div class="eb-progress-wrap">
-                                    <div class="eb-progress-label">
-                                        <span>Paid out: £1,582</span>
-                                        <span>Remaining: £238</span>
-                                    </div>
-                                    <div class="eb-progress-bar">
-                                        <div class="eb-progress-fill" style="width:0;"></div>
-                                    </div>
-                                </div>
-                                <div class="eb-info-row">
-                                    <span class="eb-info-pill"><i class="fi fi-rr-calendar"></i> Last credited: 19 Feb 2026</span>
-                                    <span class="eb-info-pill"><i class="fi fi-rr-wallet green"></i> Wallet balance: £1,248.40</span>
-                                    <span class="eb-info-pill"><i class="fi fi-rr-clock amber"></i> Pending approval: £238.00</span>
                                 </div>
                             </div>
                         </div>
@@ -624,16 +545,16 @@
                                 <div class="sec-label-actions">
                                     <div class="chart-legend">
                                         <div class="legend-item">
-                                            <div class="legend-dot legend-dot--gold"></div>
-                                            Gross
+                                            <div class="legend-dot legend-dot-course"></div>
+                                            Course
                                         </div>
                                         <div class="legend-item">
-                                            <div class="legend-dot legend-dot--green"></div>
-                                            Your Share
+                                            <div class="legend-dot legend-dot-consultation"></div>
+                                            Consultaion
                                         </div>
                                         <div class="legend-item">
-                                            <div class="legend-dot legend-dot--red"></div>
-                                            Platform Fee
+                                            <div class="legend-dot legend-dot-workshop"></div>
+                                            Workshop
                                         </div>
                                     </div>
                                 </div>
@@ -809,15 +730,15 @@
                             </div>
                             <div class="donut-legend">
                                 <div class="donut-legend-item">
-                                    <div class="donut-legend-label"><div class="donut-legend-dot donut-legend-dot--event"></div> Events</div>
+                                    <div class="donut-legend-label"><div class="donut-legend-dot donut-legend-dot-course"></div> Course</div>
                                     <div class="donut-legend-val">£756 <span class="donut-legend-pct">(29%)</span></div>
                                 </div>
                                 <div class="donut-legend-item">
-                                    <div class="donut-legend-label"><div class="donut-legend-dot donut-legend-dot--course"></div> Courses</div>
+                                    <div class="donut-legend-label"><div class="donut-legend-dot donut-legend-dot-consultaion"></div> Consultation</div>
                                     <div class="donut-legend-val">£1,260 <span class="donut-legend-pct">(48%)</span></div>
                                 </div>
                                 <div class="donut-legend-item">
-                                    <div class="donut-legend-label"><div class="donut-legend-dot donut-legend-dot--workshop"></div> Workshops</div>
+                                    <div class="donut-legend-label"><div class="donut-legend-dot donut-legend-dot-workshop"></div> Workshops</div>
                                     <div class="donut-legend-val">£584 <span class="donut-legend-pct">(22%)</span></div>
                                 </div>
                             </div>
@@ -826,24 +747,24 @@
                             <div class="sec-label">This Month's Snapshot</div>
                             <div class="mini-stat-grid">
                                 <div class="mini-stat">
-                                    <span class="mini-stat-val text-warning">£700</span>
-                                    <span class="mini-stat-lbl">Gross Mar</span>
-                                    <div class="mini-stat-delta">↑ £120 vs Feb</div>
+                                    <span class="mini-stat-val">£700</span>
+                                    <span class="mini-stat-lbl">Course</span>
+                                    <div class="mini-stat-delta">20 Sessions</div>
                                 </div>
                                 <div class="mini-stat">
-                                    <span class="mini-stat-val text-success">£490</span>
-                                    <span class="mini-stat-lbl">Your Share</span>
-                                    <div class="mini-stat-delta">↑ £84 vs Feb</div>
+                                    <span class="mini-stat-val">£490</span>
+                                    <span class="mini-stat-lbl">Workshop</span>
+                                    <div class="mini-stat-delta">25 Sessions</div>
                                 </div>
                                 <div class="mini-stat">
                                     <span class="mini-stat-val">3</span>
                                     <span class="mini-stat-lbl">Sessions</span>
-                                    <div class="mini-stat-delta">= Same as Feb</div>
+                                    <div class="mini-stat-delta">Consultation</div>
                                 </div>
                                 <div class="mini-stat">
                                     <span class="mini-stat-val">£233</span>
-                                    <span class="mini-stat-lbl">Avg / Session</span>
-                                    <div class="mini-stat-delta">↑ £40 vs Feb</div>
+                                    <span class="mini-stat-lbl">Total Earning</span>
+                                    <div class="mini-stat-delta">↑ From last month</div>
                                 </div>
                             </div>
                             <div class="notice-banner success notice-banner--no-bottom mx-0">
@@ -860,7 +781,7 @@
                                     <div class="table-toolbar">
                                         <select class="t-filter-sel" onchange="filterTable(this.value)">
                                             <option value="all">All Types</option>
-                                            <option value="event">Events</option>
+                                            <option value="consultation">Consultation</option>
                                             <option value="course">Courses</option>
                                             <option value="workshop">Workshops</option>
                                         </select>
@@ -877,7 +798,7 @@
                                 <i class="fi fi-rr-triangle-warning notice-icon"></i>
                                 <div class="notice-text">
                                     <strong>2 sessions have pending payouts.</strong> 
-                                    Attendance must be marked before payouts can be processed. <a href="#">Mark attendance →</a>
+                                    Attendance must be marked before payouts can be processed.
                                 </div>
                             </div>
                             <div class="table-card">
@@ -895,10 +816,10 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr data-type="event">
+                                            <tr data-type="consultation">
                                                 <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">3rd Research Café Session</a>
-                                                    <span class="gen-badge event mt-1">Event</span>
+                                                    <span class="gen-badge consultation mt-1">Consultation</span>
                                                     <span class="light-text mx-1">&bull;</span>
                                                     <span class="gen-badge green mt-1">Completed</span>
                                                 </td>
@@ -943,10 +864,10 @@
                                                     <span class="gen-badge green">Paid</span>
                                                 </td>
                                             </tr>
-                                            <tr data-type="event">
+                                            <tr data-type="consultation">
                                                 <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">2nd Research Café Session</a>
-                                                    <span class="gen-badge event mt-1">Event</span>
+                                                    <span class="gen-badge consultation mt-1">Consultation</span>
                                                     <span class="light-text mx-1">&bull;</span>
                                                     <span class="gen-badge green mt-1">Completed</span>
                                                 </td>
@@ -975,7 +896,7 @@
                                                     <span class="gen-badge green">Paid</span>
                                                 </td>
                                             </tr>
-                                            <tr data-type="event">
+                                            <tr data-type="consultation">
                                                 <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">Intro to Academic Writing</a>
                                                     <span class="gen-badge course mt-1">Course</span>
@@ -991,10 +912,10 @@
                                                     <span class="gen-badge dark-blue">Processing</span>
                                                 </td>
                                             </tr>
-                                            <tr data-type="event">
+                                            <tr data-type="consultation">
                                                 <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">Open Research Night</a>
-                                                    <span class="gen-badge event mt-1">Event</span>
+                                                    <span class="gen-badge consultation mt-1">Consultation</span>
                                                     <span class="light-text mx-1">&bull;</span>
                                                     <span class="gen-badge dark-blue mt-1">Ongoing</span>
                                                 </td>
@@ -1011,7 +932,7 @@
                                     </table>
                                     <div class="pagination-bar">
                                         <span class="pagination-info">
-                                            <span>Showing 7 sessions &nbsp;·&nbsp; Total gross: <span class="bold_text">£1,976</span> &nbsp;·&nbsp; Your share: <span class="bold_text text-success">£1,383.20</span></span>
+                                            <span>Showing 7 sessions</span>
                                         </span>
 
                                         <div class="pagination-controls">
@@ -1070,28 +991,28 @@ const earningsChart = new Chart(ctx, {
         labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
         datasets: [
         {
-            label: 'Gross',
+            label: 'Course',
             data: [320, 410, 580, 460, 580, 700],
-            backgroundColor: 'rgba(183,134,11,0.18)',
-            borderColor: '#b7860b',
+            backgroundColor: '#fdecea',
+            borderColor: '#c43e0e',
             borderWidth: 2,
             borderRadius: 6,
             borderSkipped: false,
         },
         {
-            label: 'Your Share',
+            label: 'Consultation',
             data: [224, 287, 406, 322, 406, 490],
-            backgroundColor: 'rgba(46,158,97,0.18)',
-            borderColor: '#2e9e61',
+            backgroundColor: '#e8b48f61',
+            borderColor: '#b76b34bf',
             borderWidth: 2,
             borderRadius: 6,
             borderSkipped: false,
         },
         {
-            label: 'Platform Fee',
+            label: 'Workshop',
             data: [96, 123, 174, 138, 174, 210],
-            backgroundColor: 'rgba(192,57,43,0.12)',
-            borderColor: '#c0392b',
+            backgroundColor: '#e4f7ee',
+            borderColor: '#2e9e61',
             borderWidth: 1.5,
             borderRadius: 6,
             borderSkipped: false,
@@ -1136,10 +1057,10 @@ const dctx = document.getElementById('donutChart').getContext('2d');
 new Chart(dctx, {
     type: 'doughnut',
     data: {
-        labels: ['Events', 'Courses', 'Workshops'],
+        labels: ['Course', 'Consultation', 'Workshops'],
         datasets: [{
         data: [756, 1260, 584],
-        backgroundColor: ['#5b5bd6', '#e8521a', '#059669'],
+        backgroundColor: ['#c43e0e', '#b76b34bf', '#2e9e61'],
         borderColor: '#ffffff',
         borderWidth: 3,
         hoverOffset: 6
