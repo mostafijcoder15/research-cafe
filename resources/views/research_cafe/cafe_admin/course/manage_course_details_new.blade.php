@@ -1550,6 +1550,13 @@
                             </div>
                         </div>
                         <div class="action-box">
+                            @if(!$isPublished)
+                                <div class="action_btn" data-tooltip="Publish">
+                                    <a href="javascript:void()" class="publish_conntent" data-id="{{$courseDetails->id}}">
+                                        <i class="fi fi-rr-rocket"></i>
+                                    </a>
+                                </div>
+                            @endif
                             <div class="action_btn">
                                 <a href="{{ url('/admin/course/edit/'.$courseDetails->id)}}" class="">
                                     <i class="fi fi-rr-pencil"></i>
@@ -2458,6 +2465,34 @@
                     ).done(function(res){
                         pop_up_msg(res.msg);
                         window.location.href = "{{ url('/admin/manage-course') }}";
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+
+        $('.publish_conntent').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                publish_id: id,
+            }
+            swal({
+                title: "Publish this course?",
+                text: "It will become visible to members and registration will open.",
+                type: "info",
+                showCancelButton: true,
+                confirmButtonClass: "btn-success",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, publish!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'publish_content']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
                     }).fail(function(err){
                         pop_up_msg(err_msg(err), 'error');
                     });

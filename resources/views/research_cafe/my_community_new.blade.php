@@ -350,20 +350,27 @@
                                         <div>
                                             <div class="light-text mt-0">You're based in</div>
                                             <div class="main-text">
-                                                United Kingdom
-                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                                {{ $cafeUser->presentLocation->name ?? 'United Kingdom' }}
+                                                @php
+                                                    $flagCode = strtolower($cafeUser->presentLocation->iso_3166_2 ?? 'gb');
+                                                @endphp
+                                                <img src="{{ asset('assets/img/flags/4x3/'.$flagCode.'.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
                                             </div>
                                         </div>
                                     </div>
+                                    @if(in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
                                     <div class="item-part">
                                         <div class="ava">
                                             <i class="fi fi-rr-school"></i>
                                         </div>
                                         <div>
                                             <div class="light-text mt-0">You're a student of</div>
-                                            <div class="main-text">University A, United Kingdom</div>
+                                            <div class="main-text">
+                                                {{ $cafeUser->university ?? 'University A' }} @if(!empty($cafeUser->instituteCountry->name)), {{ $cafeUser->instituteCountry->name }}@endif
+                                            </div>
                                         </div>
                                     </div>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -379,11 +386,11 @@
                                     <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
                                 </div>
                                 <div>
-                                    <div class="main-line">United Kingdom Community</div>
+                                    <div class="main-line">{{ $cafeUser->presentLocation->name ?? 'United Kingdom' }} Community</div>
                                     <div class="icon-text mt-0">
                                         <div class="item">
                                             <i class="fi fi-rr-marker"></i>
-                                            United Kingdom
+                                            {{ $cafeUser->presentLocation->name ?? 'United Kingdom' }}
                                         </div>
                                     </div>
                                 </div>

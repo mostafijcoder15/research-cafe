@@ -47,6 +47,16 @@ class SubContentController extends Controller
                 });
             }
 
+            // Filter by joining date (created_at)
+            if($req->filled('joining_date')){
+                $query->whereDate('created_at', $req->joining_date);
+            }
+
+            // Filter by last login date (last_logged_at)
+            if($req->filled('login_date')){
+                $query->whereDate('last_logged_at', $req->login_date);
+            }
+
             if($req->sort == 'name'){
                 $query->orderBy('first_name','ASC');
             }

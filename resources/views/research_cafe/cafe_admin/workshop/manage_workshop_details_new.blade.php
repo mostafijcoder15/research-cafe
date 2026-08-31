@@ -1553,12 +1553,19 @@
                             </div>
                         </div>
                         <div class="action-box">
-                            <div class="action_btn">
+                            @if(!$isPublished)
+                                <div class="action_btn" data-tooltip="Publish">
+                                    <a href="javascript:void()" class="publish_conntent" data-id="{{$workshopDetails->id}}">
+                                        <i class="fi fi-rr-rocket"></i>
+                                    </a>
+                                </div>
+                            @endif
+                            <div class="action_btn" data-tooltip="Edit">
                                 <a href="{{ url('/admin/workshop/edit/'.$workshopDetails->id)}}" class="">
                                     <i class="fi fi-rr-pencil"></i>
                                 </a>
                             </div>
-                            <div class="action_btn">
+                            <div class="action_btn" data-tooltip="Delete">
                                 <a href="javascript:void()" class="delete_workshop" data-id="{{$workshopDetails->id}}">
                                     <i class="fi fi-rr-trash"></i>
                                 </a>
@@ -2416,7 +2423,35 @@
                 }
             });
         });
-     
+
+        $('.publish_conntent').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                publish_id: id,
+            }
+            swal({
+                title: "Publish this workshop?",
+                text: "It will become visible to members and registration will open.",
+                type: "info",
+                showCancelButton: true,
+                confirmButtonClass: "btn-success",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, publish!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'publish_content']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+
     });
 </script>
 @endpush
