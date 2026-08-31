@@ -7,6 +7,14 @@
         display: inline-flex;
         align-items: center;
     }
+    .host-agreement-warn {
+        color: var(--warning, #d97706);
+        cursor: help;
+        font-size: 14px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+    }
     .tooltip-popup.wrap {
         white-space: pre-wrap;
         max-width: 280px;
@@ -42,20 +50,21 @@
                                         $hasPhoto = !empty($user->profile_photo);
                                     @endphp
                                     @if($hasPhoto)
-                                        <img
-                                            src="{{ tmp_aws_media($user->profile_photo) }}"
-                                            class=""
-                                            alt="Profile" width="40px" height="40px">
+                                        <span class="avatar">
+                                            <img
+                                                src="{{ tmp_aws_media($user->profile_photo) }}"
+                                                class=""
+                                                alt="Profile" width="100%">
+                                        </span>
                                     @else
-                                    <span class="avatar">
-                                        {{
-                                            strtoupper(
-                                                substr($user->first_name ?? '', 0, 1) .
-                                                substr($user->last_name ?? '', 0, 1)
-                                            )
-                                        }}
-                                    </span>
-
+                                        <span class="avatar">
+                                            {{
+                                                strtoupper(
+                                                    substr($user->first_name ?? '', 0, 1) .
+                                                    substr($user->last_name ?? '', 0, 1)
+                                                )
+                                            }}
+                                        </span>
                                     @endif
 
                                     <div class="d-flex flex-column">
@@ -163,6 +172,10 @@
                                         <i class="fi fi-rr-info host-notes-tip"
                                            data-tooltip="{{ $row->host_notes }}"
                                            data-tooltip-wrap></i>
+                                    @endif
+                                    @if(empty($row->consultant_signed_at))
+                                        <i class="fi fi-rr-triangle-warning host-agreement-warn"
+                                           data-tooltip="Agreement Not Signed"></i>
                                     @endif
                                 </div>
                                 @if($row->status == 1)

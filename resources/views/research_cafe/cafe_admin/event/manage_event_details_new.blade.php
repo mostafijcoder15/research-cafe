@@ -595,7 +595,7 @@
     align-items: start;
 }
 .host-row .host-ava {
-	width: 42px;
+	/* width: 42px;
 	height: 42px;
 	border-radius: 10px;
 	background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
@@ -605,7 +605,11 @@
 	justify-content: center;
 	font-size: 13px;
 	font-weight: 800;
-	flex-shrink: 0;
+	flex-shrink: 0; */
+    align-items: center;
+    font-size: 18px;
+    margin-top: 2px;
+    color: var(--primary);
 }
 .host-row .host-ava img {
 	border-radius: 10px;
@@ -619,10 +623,10 @@
 	font-size: 11px;
 	color: var(--text-muted);
 }
-.host-row:nth-last-child(-n+2) .host-ava{
+/* .host-row:nth-last-child(-n+2) .host-ava{
     background: var(--primary-soft);
     color: var(--primary);
-}
+} */
 .cert-box {
 	background: var(--surface-alt);
 	border-radius: var(--radius-sm);
@@ -1157,6 +1161,14 @@
         background: #1e7a6a;
         color: #fff;
     }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.orange {
+        background: #d97706;
+        color: #fff;
+    }
+    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.dark-blue {
+        background: var(--primary);
+        color: #fff;
+    }
     .hero.with-banner .hero-content .hero-id {
         width: fit-content;
     }
@@ -1343,15 +1355,27 @@
                                             Registration Open
                                         </span>
                                     @endif
+
+                                    @if($isPublished && !$isEventEnded)
+                                        <span class="gen-badge green">Published</span>
+                                    @elseif(!$isPublished && !$isEventEnded)
+                                        <span class="gen-badge orange">Draft</span>
+                                    @endif
                                 </div>
                                 <div class="hero-eyebrow for-banner">
                                     <span class="gen-badge me-1">{{ $eventSessionStatusLabel }}</span>
                                     @if($isPublished && !$isRegEnded)
                                         {{-- <div class="hero-ey-div"></div> --}}
-                                        <span class="gen-badge green">
+                                        <span class="gen-badge green me-1">
                                             <div class="hero-pill-dot"></div>
                                             Registration Open
                                         </span>
+                                    @endif
+
+                                    @if($isPublished && !$isEventEnded)
+                                        <span class="gen-badge green">Published</span>
+                                    @elseif(!$isPublished && !$isEventEnded)
+                                        <span class="gen-badge orange">Draft</span>
                                     @endif
                                 </div>
                                 <h1>{{ $eventDetails->title }}</h1>
@@ -1363,13 +1387,13 @@
                                     <span class="hero-id__sep">·</span>
                                     <span>Created {{ date('d M Y', strtotime($eventDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
-                                    <span class="hero-id__status">
+                                    {{-- <span class="hero-id__status">
                                         @if($isPublished && !$isEventEnded)
                                             Published
                                         @elseif(!$isPublished && !$isEventEnded)
                                             Draft
                                         @endif
-                                    </span>
+                                    </span> --}}
                                 </div>
                                 <div class="hero-id for-banner gen-badge">
                                     @if($eventDetails->generate_code)
@@ -1378,13 +1402,13 @@
                                     <span class="hero-id__sep">·</span>
                                     <span>Created {{ date('d M Y', strtotime($eventDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
-                                    <span class="hero-id__status">
+                                    {{-- <span class="hero-id__status">
                                         @if($isPublished && !$isEventEnded)
                                             Published
                                         @elseif(!$isPublished && !$isEventEnded)
                                             Draft
                                         @endif
-                                    </span>
+                                    </span> --}}
                                 </div>
                             </div>
                             <div class="col-lg-9 mt-0">
@@ -1493,12 +1517,12 @@
                         </div>
                         <div class="action-box">
                             <div class="action_btn">
-                                <a href="javascript:void()" class="">
+                                <a href="{{ url('/admin/event/edit/'.$eventDetails->id)}}" class="">
                                     <i class="fi fi-rr-pencil"></i>
                                 </a>
                             </div>
                             <div class="action_btn">
-                                <a href="javascript:void()" class="">
+                                <a href="javascript:void()" class="delete_event" data-id="{{$eventDetails->id}}">
                                     <i class="fi fi-rr-trash"></i>
                                 </a>
                             </div>
@@ -2406,6 +2430,34 @@
             }
 
             fetch_sub_content('#event_member_list', url);
+        });
+
+        $('.delete_event').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                delete_id: id,
+            }
+            swal({
+                title: "Are you sure?",
+                text: "You will not be able to recover this data!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, delete!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'delete_content']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.href = "{{ url('/admin/manage-event') }}";
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
         });
 
     });

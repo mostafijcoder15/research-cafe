@@ -8,6 +8,66 @@
     .hero .hero-content .sec-eyebrow::before {
         background: var(--text-muted);
     }
+    .hero .hero-content .hero-sub {
+        font-weight: 400;
+    }
+    .hero .hero-content .right-box {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 12px;
+        line-height: 1.35;
+    }
+    .hero .hero-content .right-box .item-part {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .hero .hero-content .right-box .item-part .ava {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 800;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        display: block;
+        text-align: center;
+        line-height: 1;
+        align-content: space-around;
+    }
+    .hero .hero-content .right-box .item-part .light-text {
+        font-size: 13.5px;
+    }
+    .hero .hero-content .right-box .item-part .main-text {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+    }
+    .hero .hero-content .right-box .item-part:first-child {
+        border-bottom: 1px solid #afaad64a;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+    .hero .hero-content .right-box .item-part:first-child {
+        color: var(--primary);
+    }
+    .hero .hero-content .right-box .item-part:last-child {
+        color: var(--accent);
+    }
+    .hero .hero-content .right-box .item-part:first-child .main-text {
+        color: var(--primary);
+    }
+    .hero .hero-content .right-box .item-part:last-child .main-text {
+        color: var(--accent);
+    }
+    .hero .hero-content .right-box .item-part .main-text img {
+        width: 1.25rem;
+        border-radius: .25rem;
+        margin-left: .25rem;
+    }
     .box{
         background: #fff;
         border-radius: var(--radius);
@@ -21,18 +81,38 @@
     }
     .box .flex-box.top {
         padding: 1.125rem;
-        background: var(--surface-alt);
-        background: linear-gradient(180deg, #5b5bd663 0%, #eaeaf9 40%, #ffffff 100%);
+        /* background: var(--surface-alt);
+        background: linear-gradient(180deg, #5b5bd663 0%, #eaeaf9 40%, #ffffff 100%); */
     }
     .box .flex-box.top .right {
         margin-left: auto;
+
+        background: var(--primary);
+        border-radius: 32px;
+        padding: 8px 22px;
+        right: 0;
+        position: absolute;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    .box.country .flex-box.top .right {
+        background: var(--primary);
+    }
+    .box.campus .flex-box.top .right {
+        background: var(--accent);
+    }
+    .box .flex-box.top .right * {
+        color: #fff;
+    }
+    .box .flex-box.top .right .icon-text .item {
+        color: #c8c6c4;
     }
     .box .flex-box.top .right .info {
         font-size: .825rem;
-        color: #2e9e61;
+        /* color: #2e9e61; */
     }
     .box .flex-box.top .right .info.red {
-        color: #e43f52;
+        /* color: #e43f52; */
     }
     .box .flex-box.top .right .info .fi {
         top: 2px;
@@ -83,7 +163,7 @@
         justify-content: space-between;
         border: 1px solid #afaad64a;
         border-radius: var(--radius);
-        margin-bottom: 80px;
+        margin-bottom: 95px;
     }
     .box .box-body .counter-box .item {
         flex: 1;
@@ -181,6 +261,20 @@
         font-size: .85rem;
         float: right;
     }
+    .box .box-body .part .part-footer .info-box {
+        font-size: .825rem;
+        color: #d97706;
+        font-weight: 500;
+        float: right;
+        background: rgba(217, 119, 6, .1);
+        padding: 8px 14px;
+        border-radius: 0.375rem;
+    }
+    .box .box-body .part .part-footer .info-box .fi {
+        top: 2px;
+        position: relative;
+        margin-right: 4px;
+    }
 
     .box.country .gen-badge {
         background: var(--primary-soft);
@@ -191,7 +285,7 @@
         color: var(--accent);
     }
     .box.campus .flex-box.top{
-        background: linear-gradient(180deg, #c0392b38 0%, #fdecea 40%, #ffffff 100%);
+        /* background: linear-gradient(180deg, #c0392b38 0%, #fdecea 40%, #ffffff 100%); */
     }
     .box.campus .box-body .counter-box .item .counter{
         color: var(--accent);
@@ -240,15 +334,37 @@
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
-                            <div class="col">
-                                <div class="sec-eyebrow">Together we Learn, Practice, and Grow</div>
-                                <h1>Grow with your research community</h1>
+                            <div class="col-md-7">
+                                <div class="sec-eyebrow">Learn, Practice and Grow Together</div>
+                                <h1>Grow with a community <br> that's already around you</h1>
                                 <span class="hero-sub">
                                     From your country to your campus, local communities give you the resources, support, and connections to learn and practice alongside fellow researchers.
                                 </span>
                             </div>
-                            <div class="col-auto">
-                                
+                            <div class="col-md-5">
+                                <div class="right-box">
+                                    <div class="item-part">
+                                        <div class="ava">
+                                            <i class="fi fi-rr-marker"></i>
+                                        </div>
+                                        <div>
+                                            <div class="light-text mt-0">You're based in</div>
+                                            <div class="main-text">
+                                                United Kingdom
+                                                <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item-part">
+                                        <div class="ava">
+                                            <i class="fi fi-rr-school"></i>
+                                        </div>
+                                        <div>
+                                            <div class="light-text mt-0">You're a student of</div>
+                                            <div class="main-text">University A, United Kingdom</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -301,11 +417,18 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="target mt-4">
-                                            <div class="uppercase-title mb-1">Restricted To</div>
-                                            <div class="inner">
-                                                {{-- <i class="fi fi-rr-users"></i> --}}
-                                                Bachelor's Students, Master's Students, Academics, PhD Students
+                                        <div class="person-box">
+                                            <div class="flex-icon mt-0">
+                                                <i class="fi fi-rr-lock"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="target">
+                                                    <div class="uppercase-title mb-1">Restricted To</div>
+                                                    <div class="inner">
+                                                        {{-- <i class="fi fi-rr-users"></i> --}}
+                                                        Bachelor's Students, Master's Students, Academics, PhD Students
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -351,11 +474,15 @@
                                             <div class="date">20</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">Academic Writing Circle</div>
+                                            <div class="bold-line-sm">Academic Writing Circle</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     5:30 PM &bull; 60 min
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
                                                 </div>
                                             </div>
                                         </div>
@@ -366,18 +493,26 @@
                                             <div class="date">23</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">National Research Day</div>
+                                            <div class="bold-line-sm">National Research Day</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     10:00 AM &bull; 3 hrs
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-users"></i>
+                                                    In Person
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <a href="javascript:void()" class="act-link hov_clr mb-4 d-block">See all 12 events →</a>
                                     <div class="part-footer">
-                                        <button type="button" class="btn gen_btn">Request to Join</button>
+                                        {{-- <button type="button" class="btn gen_btn">Request to Join</button> --}}
+                                        <div class="info-box">
+                                            <i class="fi fi-rr-duration"></i>
+                                            Awaiting for Approval
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -430,11 +565,18 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="target mt-4">
-                                            <div class="uppercase-title mb-1">Restricted To</div>
-                                            <div class="inner">
-                                                {{-- <i class="fi fi-rr-users"></i> --}}
-                                                Academics, PhD Students
+                                        <div class="person-box">
+                                            <div class="flex-icon mt-0">
+                                                <i class="fi fi-rr-lock"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="target">
+                                                    <div class="uppercase-title mb-1">Restricted To</div>
+                                                    <div class="inner">
+                                                        {{-- <i class="fi fi-rr-users"></i> --}}
+                                                        Academics, PhD Students
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -481,11 +623,15 @@
                                             <div class="date">14</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">Lab Skills Workshop</div>
+                                            <div class="bold-line-sm">Lab Skills Workshop</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     2:00 PM &bull; 90 min
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-computer"></i>
+                                                    Online
                                                 </div>
                                             </div>
                                         </div>
@@ -496,11 +642,15 @@
                                             <div class="date">19</div>
                                         </div>
                                         <div>
-                                            <div class="main-line">Peer Review Circle</div>
+                                            <div class="bold-line-sm">Peer Review Circle</div>
                                             <div class="icon-text mt-0">
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i>
                                                     4:00 PM &bull; 45 min
+                                                </div>
+                                                <div class="item">
+                                                    <i class="fi fi-rr-users"></i>
+                                                    In Person
                                                 </div>
                                             </div>
                                         </div>
@@ -560,11 +710,18 @@
                                         </div>
                                     </div>
                                     <div class="part-footer">
-                                        <div class="target mt-4">
-                                            <div class="uppercase-title mb-1">Restricted To</div>
-                                            <div class="inner">
-                                                {{-- <i class="fi fi-rr-users"></i> --}}
-                                                Bachelor's Students, Master's Students, Academics, PhD Students
+                                        <div class="person-box">
+                                            <div class="flex-icon mt-0">
+                                                <i class="fi fi-rr-lock"></i>
+                                            </div>
+                                            <div class="flex-info">
+                                                <div class="target">
+                                                    <div class="uppercase-title mb-1">Restricted To</div>
+                                                    <div class="inner">
+                                                        {{-- <i class="fi fi-rr-users"></i> --}}
+                                                        Bachelor's Students, Master's Students, Academics, PhD Students
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

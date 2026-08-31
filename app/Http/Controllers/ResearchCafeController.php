@@ -12,7 +12,7 @@ use App\Models\EventLearning;
 use App\Models\EventRequirement;
 use App\Models\EventSession;
 use App\Models\EventSkill;
-use App\Models\EventSpeaker; 
+use App\Models\EventSpeaker;
 use App\Models\EventTag;
 use App\Models\SeatReservationMembership;
 use App\Models\HostManagement;
@@ -122,11 +122,13 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc')
             ->first();
 
-        $hasEventBooked = $latestEvent?->id
-                ? SeatReservationMembership::where('member_id', $cafeUser->id)
-                    ->where('event_id', $latestEvent->id)
-                    ->exists()
-                : false;
+        $hasEventBooked = false;
+        if (!empty($cafeUser?->id) && !empty($latestEvent?->id)) {
+            $hasEventBooked = DB::table('seat_reservation_memberships')
+                ->where('member_id', $cafeUser->id)
+                ->where('event_id', $latestEvent->id)
+                ->exists();
+        }
 
         $upcomingEvents = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT)
@@ -144,6 +146,14 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc')
             ->first();
 
+        $hasCourseBooked = false;
+        if (!empty($cafeUser?->id) && !empty($latestCourse?->id)) {
+            $hasCourseBooked = DB::table('seat_reservation_memberships')
+                ->where('member_id', $cafeUser->id)
+                ->where('event_id', $latestCourse->id)
+                ->exists();
+        }
+
         $upcomingCourse = (clone $baseQuery)
             ->where('create_type', Event::TYPE_COURSE)
             //->whereDate('start_date', '>', Carbon::today())
@@ -160,11 +170,13 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'desc')
             ->first();
 
-        $hastWorkshopBooked =  $latestWorkshop?->id
-            ? SeatReservationMembership::where('member_id', $cafeUser->id)
+        $hastWorkshopBooked = false;
+        if (!empty($cafeUser?->id) && !empty($latestWorkshop?->id)) {
+            $hastWorkshopBooked = DB::table('seat_reservation_memberships')
+                ->where('member_id', $cafeUser->id)
                 ->where('event_id', $latestWorkshop->id)
-                ->exists()
-            : false;
+                ->exists();
+        }
 
         $upcomingWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP)
@@ -187,6 +199,7 @@ class ResearchCafeController extends Controller
             'latestWorkshop' => $latestWorkshop,
             'upcomingWorkshop'=> $upcomingWorkshop,
             'hasEventBooked' => $hasEventBooked,
+            'hasCourseBooked' => $hasCourseBooked,
             'hastWorkshopBooked' => $hastWorkshopBooked,
         ];
         return view('research_cafe.dashboard_new', $data);
@@ -689,7 +702,7 @@ class ResearchCafeController extends Controller
         $stats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->whereIn('e.action_type', ['publish', 'updated'])  
+            ->whereIn('e.action_type', ['publish', 'updated'])
             ->selectRaw("
                 COUNT(*) as total_bookings,
                 COALESCE(SUM(sr.quantity), 0) as total_seats,
@@ -809,11 +822,11 @@ class ResearchCafeController extends Controller
         $bookingDates = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')
             ->where('sr.member_id', $userId)
-            ->whereIn('e.action_type', ['publish', 'updated']) 
+            ->whereIn('e.action_type', ['publish', 'updated'])
             ->selectRaw("DATE(e.start_date) as date, COUNT(*) as total")
-            ->groupByRaw("DATE(e.start_date)") 
+            ->groupByRaw("DATE(e.start_date)")
             ->pluck('total', 'date') // key => value
-            ->toArray(); 
+            ->toArray();
 
         $data = [
             'totalBookings'   => $stats->total_bookings,
@@ -865,7 +878,7 @@ class ResearchCafeController extends Controller
 
         if($user->host_dashboard_access != 2){
             return redirect()->route('cafe-dashboard');
-        } 
+        }
 
         $hostUser = HostManagement::with('user')->where('user_id', $user->id)->first();
 
@@ -874,7 +887,7 @@ class ResearchCafeController extends Controller
         if (!$hostUserId) {
 
             $data = [
-                'hostUser' => null, 
+                'hostUser' => null,
                 'totalSession' => 0,
                 'allCount' => 0,
                 'eventCount' => 0,
@@ -882,7 +895,7 @@ class ResearchCafeController extends Controller
                 'courseCount' => 0,
                 'approvalAwaitingCount' => 0,
                 'archiveCount' => 0,
-                'draftCount' => 0, 
+                'draftCount' => 0,
                 'totalUpcoming' => 0,
                 'totalUpcomingCurrentMonth' => 0,
                 'nextUpcomingDate' => null,
@@ -974,10 +987,10 @@ class ResearchCafeController extends Controller
             ->orderBy('start_date', 'asc')
             ->value('start_date');
 
-         
-        $data = [ 
 
-            'hostUser' => $hostUser, 
+        $data = [
+
+            'hostUser' => $hostUser,
             'totalSession' => $totalSession,
 
             'allCount' => $counts->allCount ?? 0,
@@ -1020,7 +1033,7 @@ class ResearchCafeController extends Controller
         $paidCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
             ->where('payment_status', 'paid')
             ->count();
-        
+
         $waivedCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
             ->where('payment_status', 'waived')
             ->count();
@@ -1105,10 +1118,10 @@ class ResearchCafeController extends Controller
     public function researchHostRegistration(){
         $hostUser = Auth::guard('researchcafe')->user();
 
-        $existingApplication = HostManagement::where('user_id', $hostUser->id)->first();
-        if ($existingApplication) {
-            return redirect()->route('cafe-dashboard');
-        }
+        // $existingApplication = HostManagement::where('user_id', $hostUser->id)->first();
+        // if ($existingApplication) {
+        //     return redirect()->route('cafe-dashboard');
+        // }
 
         $data = [
             'hostUser' => $hostUser,

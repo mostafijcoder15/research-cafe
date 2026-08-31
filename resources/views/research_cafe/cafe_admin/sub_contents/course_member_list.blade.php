@@ -101,7 +101,15 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="gen-badge green">Confirmed</div>
+                                    @if($workshop->attendance_status == 'attended')
+                                        <div class="gen-badge green">Attended</div>
+                                    @elseif($workshop->attendance_status == 'absent')
+                                        <div class="gen-badge red">Absent</div>
+                                    @elseif($workshop->attendance_status == 'pending')
+                                        <div class="gen-badge orange">Pending</div>
+                                    @elseif($workshop->attendance_status == 'withdrawn')
+                                        <div class="gen-badge dark_blue">Withdrawn</div>  
+                                    @endif
                                 </td>
                                 <td>
                                     {{ !empty($workshop->created_at) ? date('d M Y,  h:i A', strtotime($workshop->created_at)) : '' }}

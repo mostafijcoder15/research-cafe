@@ -296,6 +296,9 @@ class SubContentController extends Controller
                 'completed' => $completed,
                 'percentage'=> $percentage,
                 'completion'=> $completion,
+                'agreementSigned' => HostManagement::where('user_id', Auth::guard('researchcafe')->id())
+                    ->whereNotNull('consultant_signed_at')
+                    ->exists(),
             ];
         }elseif($name=="workshop_content_review_publish_section"){
 
@@ -337,6 +340,9 @@ class SubContentController extends Controller
                 'completed' => $completed,
                 'percentage'=> $percentage,
                 'completion'=> $completion,
+                'agreementSigned' => HostManagement::where('user_id', Auth::guard('researchcafe')->id())
+                    ->whereNotNull('consultant_signed_at')
+                    ->exists(),
             ];
         }elseif($name=="session_member_list"){
 

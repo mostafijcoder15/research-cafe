@@ -2033,7 +2033,23 @@
                                         </div>
                                     </div>
                                 </div>
-                                @if(!$hasEventBooked)
+                                @php
+                                    $hasEventBooked = false;
+                                    if (!empty($cafeUser?->id) && !empty($latestEvent->id)) {
+                                        $hasEventBooked = \DB::table('seat_reservation_memberships')
+                                            ->where('event_id', $latestEvent->id)
+                                            ->where('member_id', $cafeUser->id)
+                                            ->exists();
+                                    }
+                                    $isEventCreator = !empty($cafeUser?->id)
+                                        && !empty($latestEvent->host_member_id)
+                                        && (int) $latestEvent->host_member_id === (int) $cafeUser->id;
+                                @endphp
+                                @if($isEventCreator)
+                                    <div class="col d-flex justify-content-end align-items-center gap-3">
+                                        <span class="gen-badge gray">You're the Host</span>
+                                    </div>
+                                @elseif(!$hasEventBooked)
                                     @php
                                         $totalReg = $latestEvent->event_reg_members_count ?? 0;
                                         $maxCapacity = (int) ($latestEvent->capacity ?? 0);
@@ -2057,12 +2073,12 @@
                                         <span class="gen-badge {{ $isFull ? 'gray' : 'red' }} for-seats">
                                             <i class="fi fi-rr-ticket"></i>
                                             @if($isFull)
-                                                Full · Maximum Capacity {{ $maxCapacity }}
+                                                Full · Seats Available {{ $maxCapacity }}
                                             @else
                                                 @if($showLimited)
                                                     {{ $remaining }} Seats remaining
                                                 @endif
-                                                Maximum Capacity {{ $maxCapacity }}
+                                                Seats Available {{ $maxCapacity }}
                                             @endif
                                         </span>
                                         <span class="gen-badge">Live Q&amp;A</span>
@@ -2075,14 +2091,14 @@
 
                                         <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
                                             <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
-                                                {{ $isClosed ? 'Registration Closed' : 'Reserve a Seat' }}
+                                                {{ ($isClosed || $isFull) ? 'Registration Closed' : 'Reserve a Seat' }}
                                             </button>
                                         </a>
                                     </div>
                                 @else
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
-                                        <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
-                                            <span class="gen-badge gray"> You have already reserved </span>
+                                        <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="Go to My Booking">
+                                            <span class="gen-badge gray"> You are already registered </span>
                                         </a>
                                     </div>
                                 @endif
@@ -2580,6 +2596,17 @@
                                                 $registrationClosed = is_event_registration_closed($latestWorkshop);
                                                 $isClosed = $registrationClosed;
                                                 $isFull = $capacity > 0 && $seatsLeft === 0;
+
+                                                $hastWorkshopBooked = false;
+                                                if (!empty($cafeUser?->id) && !empty($latestWorkshop->id)) {
+                                                    $hastWorkshopBooked = \DB::table('seat_reservation_memberships')
+                                                        ->where('event_id', $latestWorkshop->id)
+                                                        ->where('member_id', $cafeUser->id)
+                                                        ->exists();
+                                                }
+                                                $isWorkshopCreator = !empty($cafeUser?->id)
+                                                    && !empty($latestWorkshop->host_member_id)
+                                                    && (int) $latestWorkshop->host_member_id === (int) $cafeUser->id;
                                             @endphp
                                             <div class="d-flex mb-1">
                                                 @if($seatsLeft == 0)
@@ -2597,13 +2624,17 @@
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
-                                                    Maximum Capacity {{ $capacity }}
+                                                    Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
-                                            @if(!$hastWorkshopBooked)
+                                            @if($isWorkshopCreator)
+                                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                                    <span class="gen-badge gray">You're the Tutor</span>
+                                                </div>
+                                            @elseif(!$hastWorkshopBooked)
                                             <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id) }}">
-                                                <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">{{ $isClosed ? 'Registration Closed' : 'Reserve a Seat' }}
-                                                    @if(!$isClosed && !$isFree && !empty($amount))
+                                                <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">{{ ($isClosed || $isFull) ? 'Registration Closed' : 'Reserve a Seat' }}
+                                                    @if(!$isClosed && !$isFull && !$isFree && !empty($amount))
                                                         —
                                                         {{ getCurrencyLabel($latestWorkshop->admission_currency) }}
                                                         {{ $formattedAmount }}
@@ -2612,8 +2643,8 @@
                                             </a>
                                             @else
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
-                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="My Booking">
-                                                        <span class="gen-badge gray"> You have already reserved </span>
+                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="Go to My Booking">
+                                                        <span class="gen-badge gray"> You are already registered </span>
                                                     </a>
                                                 </div>
                                             @endif
@@ -3097,6 +3128,17 @@
                                                 $registrationClosed = is_event_registration_closed($latestCourse);
                                                 $isClosed = $registrationClosed;
                                                 $isFull = $capacity > 0 && $seatsLeft === 0;
+
+                                                $hasCourseBooked = false;
+                                                if (!empty($cafeUser?->id) && !empty($latestCourse->id)) {
+                                                    $hasCourseBooked = \DB::table('seat_reservation_memberships')
+                                                        ->where('event_id', $latestCourse->id)
+                                                        ->where('member_id', $cafeUser->id)
+                                                        ->exists();
+                                                }
+                                                $isCourseCreator = !empty($cafeUser?->id)
+                                                    && !empty($latestCourse->host_member_id)
+                                                    && (int) $latestCourse->host_member_id === (int) $cafeUser->id;
                                             @endphp
 
                                             <div class="d-flex mb-1">
@@ -3116,16 +3158,28 @@
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-square-info me-1"></i>
-                                                    Maximum Capacity {{ $capacity }}
+                                                    Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
                                             {{-- @if($isClosed) --}}
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
+                                            @if($isCourseCreator)
+                                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                                    <span class="gen-badge gray">You're the Instructor</span>
+                                                </div>
+                                            @elseif(!$hasCourseBooked)
                                                 <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id) }}">
                                                 <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
-                                                    {{ $isClosed ? 'Enrolment Closed' : 'Enroll Now' }}
+                                                    {{ ($isClosed || $isFull) ? 'Enrolment Closed' : 'Enroll Now' }}
                                                 </button>
                                             </a>
+                                            @else
+                                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="Go to My Booking">
+                                                        <span class="gen-badge gray"> You are already registered </span>
+                                                    </a>
+                                                </div>
+                                            @endif
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ getCurrencyLabel($latestCourse->admission_currency) }} {{ $formattedAmount }}</button> --}}
                                             {{-- @endif --}}
                                         </div>
