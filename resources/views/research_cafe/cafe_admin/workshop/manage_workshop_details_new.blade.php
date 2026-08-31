@@ -1474,9 +1474,9 @@
                                             }
                                         @endphp
                                         <span class="stat-value">
-                                            {{ $start && $end 
-                                            ? $start->format('g') . '–' . $end->format('g A') 
-                                            : ($start ? $start->format('g A') : '') }}
+                                            {{ $start->format('g:i A') }}
+                                            -
+                                            {{ $end->format('g:i A') }}
                                         </span>
                                         <span class="stat-label">Time</span>
                                     </div>
@@ -1487,12 +1487,10 @@
                                                     $diff = $start->diff($end);
                                                     $hours = $diff->h;
                                                     $minutes = $diff->i;
-                                                @endphp
-
-                                                {{ 
-                                                    ($hours ? $hours . ' hrs ' : '') . 
-                                                    ($minutes ? $minutes . ' min' : '') 
-                                                }}
+                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                @endphp 
+                                                {{ $hourLabel }}{{ $minuteLabel }}
                                             @endif
                                         </span>
                                         <span class="stat-label">Duration</span>
@@ -1853,23 +1851,22 @@
                                 <div class="info-row">
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
-                                    @php
-                                        // Full start→end difference (not DateInterval h/i, which ignores days)
-                                        $totalMinutes = abs($startDate->diffInMinutes($endDate));
-                                        $hours = intdiv($totalMinutes, 60);
-                                        $mins = $totalMinutes % 60;
+                                    @php  
+                                        $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz);
+
+                                        $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz);
+
+                                        if ($start && $end && $end->lessThan($start)) {
+                                            $end->addDay(); // handle overnight event
+                                        }
+                                        $diff = $start->diff($end);
+                                        $hours = $diff->h;
+                                        $minutes = $diff->i;
+                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                     @endphp
                                     <span class="info-val">
-                                        @if($totalMinutes <= 0)
-                                            —
-                                        @elseif($hours > 0 && $mins > 0)
-                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
-                                        @elseif($hours > 0)
-                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                        @else
-                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
-                                        @endif
+                                        {{ $hourLabel }}{{ $minuteLabel }}
                                     </span>
                                 </div>
                                  

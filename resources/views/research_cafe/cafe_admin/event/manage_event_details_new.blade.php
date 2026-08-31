@@ -1433,27 +1433,24 @@
                                             if ($start && $end && $end->lessThan($start)) {
                                                 $end->addDay(); // handle overnight event
                                             }
+
+                                            $duration = $start->diff($end);
+                                            $hours = $duration->h;
+                                            $minutes = $duration->i;
+                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                         @endphp
                                         <span class="stat-value">
-                                            {{ $start && $end
-                                            ? $start->format('g') . '–' . $end->format('g A')
-                                            : ($start ? $start->format('g A') : '') }}
+                                            {{ $start->format('g:i A') }}
+                                            -
+                                            {{ $end->format('g:i A') }}
                                         </span>
                                         <span class="stat-label">Time</span>
                                     </div>
                                     <div class="stat-item">
                                         <span class="stat-value">
                                             @if($start && $end)
-                                                @php
-                                                    $diff = $start->diff($end);
-                                                    $hours = $diff->h;
-                                                    $minutes = $diff->i;
-                                                @endphp
-
-                                                {{
-                                                    ($hours ? $hours . ' hrs ' : '') .
-                                                    ($minutes ? $minutes . ' min' : '')
-                                                }}
+                                                {{ $hourLabel . $minuteLabel }}
                                             @endif
                                         </span>
                                         <span class="stat-label">Duration</span>
@@ -1786,22 +1783,20 @@
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
                                     @php
-                                        // Full start→end difference (not DateInterval h/i, which ignores days)
-                                        $totalMinutes = abs($startDate->diffInMinutes($endDate));
-                                        $hours = intdiv($totalMinutes, 60);
-                                        $mins = $totalMinutes % 60;
+                                        $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date, $tz);
+                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, $tz);
+                                        if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                            $endDateTime->addDay(); // handle overnight event
+                                        }
+
+                                        $duration = $startDateTime->diff($endDateTime);
+                                        $hours = $duration->h;
+                                        $minutes = $duration->i;
+                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                     @endphp
                                     <span class="info-val">
-                                        @if($totalMinutes <= 0)
-                                            —
-                                        @elseif($hours > 0 && $mins > 0)
-                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
-                                        @elseif($hours > 0)
-                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                        @else
-                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
-                                        @endif
+                                        {{ $hourLabel . $minuteLabel }}
                                     </span>
                                 </div>
 
