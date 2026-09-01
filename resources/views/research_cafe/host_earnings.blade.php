@@ -8,6 +8,12 @@
 .hero .hero-content .sec-eyebrow::before {
     background: var(--text-muted);
 }
+.hero .hero-sub .fi {
+    font-size: .8rem;
+    margin-right: 4px;
+    top: 2px;
+    position: relative;
+}
 .hero .hero-sub .bold {
     font-weight: 700;
 }
@@ -16,6 +22,24 @@
 }
 .hero .stat-card {
     min-width: 10.25rem;
+}
+.hero .stat-card.workshop {
+    background: var(--success-soft);
+}
+.hero .stat-card.workshop * {
+    color: var(--success);
+}
+.hero .stat-card.course {
+    background: var(--accent-soft);
+}
+.hero .stat-card.course * {
+    color: var(--accent-c);
+}
+.hero .stat-card.consultation {
+    background: #e8b48f61;
+}
+.hero .stat-card.consultation * {
+    color: #a14f13;
 }
 /* ── EARNINGS BREAKDOWN CARD ── */
 .earn-breakdown {
@@ -30,7 +54,7 @@
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	margin-bottom: 24px;
+	margin-bottom: 16px;
 	flex-wrap: wrap;
 	gap: 16px;
 }
@@ -59,7 +83,7 @@
     flex-direction: column;
     gap: 6px;
     align-items: flex-end;
-    width: 16rem;
+    width: 19rem;
 }
 .earn-breakdown .eb-inner .eb-top .eb-split-right .inner {
     display: flex;
@@ -68,8 +92,11 @@
 }
 .earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part {
     width: 50%;
-    padding: 16px 20px;
-    text-align: center;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 .earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part:first-child {
     border-right: 1px solid var(--border);
@@ -95,6 +122,19 @@
     text-transform: uppercase;
     color: var(--text-muted);
 }
+.earn-breakdown .eb-inner .eb-bottom{
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgb(244 242 251);
+}
+.earn-breakdown .eb-inner .year {
+	font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .9px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
 .earn-breakdown .eb-inner .eb-split-row {
 	display: flex;
 	gap: 16px;
@@ -105,8 +145,9 @@
 	min-width: 120px;
 	padding: 14px 16px;
 	border-radius: 10px;
-	background: rgba(255, 255, 255, .07);
+	/* background: rgba(255, 255, 255, .07); */
 	border: 1px solid #afaad64a;
+    background: #fff;
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-label {
     font-size: 9.5px;
@@ -121,17 +162,17 @@
 	font-weight: 800;
 	line-height: 1;
 }
-.earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.gold {
-	color: #f0c040;
-}
-.earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.red {
-	color: #f87171;
+.earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.theme {
+	color: #50519e;
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.green {
-	color: #6ee7a0;
+	color: #2e9e61;
 }
-.earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.amber {
-	color: #fbbf24;
+.earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.orange {
+	color: #d97706;
+}
+.earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.red {
+	color: #e43f52;
 }
 
 /* ── SEC LABEL ACTIONS ── */
@@ -511,31 +552,33 @@
                             <div class="col">
                                 <div class="sec-eyebrow">Overview</div>
                                 <h1>Your Earning Summary</h1>
-                                <p class="hero-sub">You've earned <span class="bold">£1,820</span> this year across <span class="bold">14 sessions</span>. <span class="bold">2 sessions</span> delivered, but payment is awaiting. <span class="bold">10 consultation</span> delivered, but payment is awaiting.</p>
+                                <p class="hero-sub mb-0">You've earned <span class="bold">£1,820</span> this year across <span class="bold">14 sessions</span>.</p>
+                                <p class="hero-sub mb-0"><i class="fi fi-rr-duration me-2"></i><span class="bold">2 sessions</span> delivered, but payment is awaiting.</p>
+                                <p class="hero-sub"><i class="fi fi-rr-duration me-2"></i><span class="bold">10 consultation</span> delivered, but payment is awaiting.</p>
                             </div>
                             <div class="col-md-6">
                                 <div class="hero-stats">
-                                    <div class="stat-card">
+                                    <div class="stat-card workshop">
                                         <div class="stat-value">10</div>
                                         <div class="stat-label">Workshop Delivered</div>
                                     </div>
-                                    <div class="stat-card">
+                                    <div class="stat-card course">
                                         <div class="stat-value">10</div>
                                         <div class="stat-label">Course Delivered</div>
                                     </div>
-                                    <div class="stat-card">
+                                    <div class="stat-card consultation">
                                         <div class="stat-value">100</div>
                                         <div class="stat-label">Consultation Session</div>
                                     </div>
-                                    <div class="stat-card">
+                                    <div class="stat-card workshop">
                                         <div class="stat-value">£500</div>
                                         <div class="stat-label">Workshop</div>
                                     </div>
-                                    <div class="stat-card">
+                                    <div class="stat-card course">
                                         <div class="stat-value">£750</div>
                                         <div class="stat-label">Course</div>
                                     </div>
-                                    <div class="stat-card">
+                                    <div class="stat-card consultation">
                                         <div class="stat-value">£1300</div>
                                         <div class="stat-label">Consultaion</div>
                                     </div>
@@ -554,9 +597,9 @@
                                     <div>
                                         <div class="eb-label">Total — Across 14 sessions</div>
                                         <div class="eb-gross"><sup>£</sup>2,600</div>
-                                        <div class="light-text">2026</div>
                                     </div>
                                     <div class="eb-split-right">
+                                        <div class="eb-label mb-1">Remuneration Model</div>
                                         <div class="inner">
                                             <div class="part">
                                                 <div class="stat-value"> 0%</div>
@@ -572,26 +615,25 @@
                                         <div class="eb-split-sub">Host / Platform</div> --}}
                                     </div>
                                 </div>
-                                <div class="eb-split-row">
-                                    <div class="eb-split-cell">
-                                        <div class="eb-split-cell-label">Your Share</div>
-                                        <div class="eb-split-cell-val green">£1,820</div>
-                                        <div class="light-text">70% of gross</div>
-                                    </div>
-                                    <div class="eb-split-cell">
-                                        <div class="eb-split-cell-label">Platform Fee</div>
-                                        <div class="eb-split-cell-val red">£780</div>
-                                        <div class="light-text">30% of gross</div>
-                                    </div>
-                                    <div class="eb-split-cell">
-                                        <div class="eb-split-cell-label">In Your Wallet</div>
-                                        <div class="eb-split-cell-val gold">£1,248</div>
-                                        <div class="light-text">Available to withdraw</div>
-                                    </div>
-                                    <div class="eb-split-cell">
-                                        <div class="eb-split-cell-label">Pending Approval</div>
-                                        <div class="eb-split-cell-val amber">£238</div>
-                                        <div class="light-text">Admin review needed</div>
+                                <div class="eb-bottom">
+                                    <div class="year">2026</div>
+                                    <div class="eb-split-row">
+                                        <div class="eb-split-cell">
+                                            <div class="eb-split-cell-label">Your Earning</div>
+                                            <div class="eb-split-cell-val theme">£1,820</div>
+                                        </div>
+                                        <div class="eb-split-cell">
+                                            <div class="eb-split-cell-label">Paid</div>
+                                            <div class="eb-split-cell-val green">£780</div>
+                                        </div>
+                                        <div class="eb-split-cell">
+                                            <div class="eb-split-cell-label">Payment In Process</div>
+                                            <div class="eb-split-cell-val orange">£1,248</div>
+                                        </div>
+                                        <div class="eb-split-cell">
+                                            <div class="eb-split-cell-label">Due</div>
+                                            <div class="eb-split-cell-val red">£238</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -876,7 +918,7 @@
                                             <tr>
                                                 <th>&nbsp;</th>
                                                 <th style="width: 35%;">Session</th>
-                                                <th style="width: 13%;">Date</th>
+                                                <th style="width: 15%;">Date</th>
                                                 <th class="text-center">Attendee</th>
                                                 <th class="text-end">Gross</th>
                                                 <th class="text-end">Platform (30%)</th>
@@ -897,7 +939,7 @@
                                                 </td>
                                                 <td>
                                                     10 Mar 2026 <br>
-                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                    <span class="light-text">11 AM - 12 PM <span class="mx-1">&bull;</span> 1 hr</span>
                                                 </td>
                                                 <td class="text-center">12</td>
                                                 <td class="text-end">£252</td>
@@ -919,7 +961,7 @@
                                                 </td>
                                                 <td>
                                                     15 Feb 2026 <br>
-                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                    <span class="light-text">11 AM - 12 PM <span class="mx-1">&bull;</span> 1 hr</span>
                                                 </td>
                                                 <td class="text-center">18</td>
                                                 <td class="text-end">£540</td>
@@ -941,7 +983,7 @@
                                                 </td>
                                                 <td>
                                                     28 Jan 2026 <br>
-                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                    <span class="light-text">11 AM - 12 PM <span class="mx-1">&bull;</span> 1 hr</span>
                                                 </td>
                                                 <td class="text-center">11</td>
                                                 <td class="text-end">£275</td>
@@ -963,7 +1005,7 @@
                                                 </td>
                                                 <td>
                                                     10 Jan 2026 <br>
-                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                    <span class="light-text">11 AM - 12 PM <span class="mx-1">&bull;</span> 1 hr</span>
                                                 </td>
                                                 <td class="text-center">9</td>
                                                 <td class="text-end">£189</td>
@@ -985,7 +1027,7 @@
                                                 </td>
                                                 <td>
                                                     20 Dec 2025 <br>
-                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                    <span class="light-text">11 AM - 12 PM <span class="mx-1">&bull;</span> 1 hr</span>
                                                 </td>
                                                 <td class="text-center">14</td>
                                                 <td class="text-end">£420</td>
@@ -1007,7 +1049,7 @@
                                                 </td>
                                                 <td>
                                                     22 Mar 2026 <br>
-                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                    <span class="light-text">11 AM - 12 PM <span class="mx-1">&bull;</span> 1 hr</span>
                                                 </td>
                                                 <td class="text-center">10</td>
                                                 <td class="text-end">£300</td>
@@ -1029,7 +1071,7 @@
                                                 </td>
                                                 <td>
                                                     28 Apr 2026 <br>
-                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                    <span class="light-text">11 AM - 12 PM <span class="mx-1">&bull;</span> 1 hr</span>
                                                 </td>
                                                 <td class="text-center">3</td>
                                                 <td class="text-end">—</td>
