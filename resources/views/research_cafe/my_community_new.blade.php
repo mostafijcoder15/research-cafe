@@ -99,7 +99,7 @@
         background: var(--primary);
     }
     .box.campus .flex-box.top .right {
-        background: var(--accent);
+        background: #e46822;
     }
     .box .flex-box.top .right * {
         color: #fff;
@@ -227,15 +227,22 @@
         font-size: 12px !important;
     }
     .box .flex-box .flex-ava .day {
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: .8px;
         color: var(--text-muted);
     }
     .box .flex-box .flex-ava .date {
-        font-size: 18px;
-        font-weight: 800;
+        font-size: 13px;
+        font-weight: 700;
+    }
+    .box .flex-box .flex-ava .month {
+        font-size: 9px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        color: var(--text-muted);
     }
     .box .box-body .part .part-footer {
         position: absolute;
@@ -288,25 +295,25 @@
         /* background: linear-gradient(180deg, #c0392b38 0%, #fdecea 40%, #ffffff 100%); */
     }
     .box.campus .box-body .counter-box .item .counter{
-        color: var(--accent);
+        color: #e46822;
     }
     .box.campus .person-box .flex-icon .fi{
-        color: var(--accent);
+        color: #e46822;
     }
     .box.campus .act-link{
-        color: var(--accent) !important;
+        color: #e46822 !important;
     }
     .box.campus .box-body .part .part-footer .btn{
-        background: var(--accent);
+        background: #e46822;
         border-color: inherit;
     }
     .box.campus .box-body .part .part-footer .btn:hover{
         background: #fff;
-        color: var(--accent);
-        border-color: var(--accent);
+        color: #e46822;
+        border-color: #e46822;
     }
     .box.campus .box-body .part .part-footer .target .fi{
-        color: var(--accent);
+        color: #e46822;
     }
     .box .no-info{
         border: 1px solid #afaad64a;
@@ -317,12 +324,33 @@
         width: 100%;
         display: block;
     }
+
+    .box.blank{
+        padding: 1.125rem;
+        height: 20rem;
+        display: flex;
+        align-items: center;
+        border: 2px dashed #afaad64a;
+        background: #ffffff73;
+    }
 </style>
 @endpush
 @section('content')
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item">
+                            <a href="{{ url('dashboard') }}">
+                                Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">Community Details</li>
+                    </ul>
+                </nav>
+            </div>
             <div class="col-md-12">
 
                 <!-- ── Hero Banner ── -->
@@ -479,6 +507,7 @@
                                         <div class="flex-ava">
                                             <div class="day">Wed</div>
                                             <div class="date">20</div>
+                                            <div class="month">Jul</div>
                                         </div>
                                         <div>
                                             <div class="bold-line-sm">Academic Writing Circle</div>
@@ -498,6 +527,7 @@
                                         <div class="flex-ava">
                                             <div class="day">Sat</div>
                                             <div class="date">23</div>
+                                            <div class="month">Feb</div>
                                         </div>
                                         <div>
                                             <div class="bold-line-sm">National Research Day</div>
@@ -628,6 +658,7 @@
                                         <div class="flex-ava">
                                             <div class="day">Thu</div>
                                             <div class="date">14</div>
+                                            <div class="month">Jul</div>
                                         </div>
                                         <div>
                                             <div class="bold-line-sm">Lab Skills Workshop</div>
@@ -647,6 +678,7 @@
                                         <div class="flex-ava">
                                             <div class="day">Tue</div>
                                             <div class="date">19</div>
+                                            <div class="month">Feb</div>
                                         </div>
                                         <div>
                                             <div class="bold-line-sm">Peer Review Circle</div>
@@ -772,6 +804,16 @@
                                         <button type="button" class="btn gen_btn">Request to Join</button>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-12 mt-4">
+                        <div class="box blank">
+                            <div class="inner">
+                                <p class="text-danger">No campus community available</p>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam explicabo dignissimos repudiandae quod nam vitae eum! Minus, eaque? Veniam fugit facilis nihil totam accusantium earum.</p>
+                                <button type="button" class="btn-rc-light">Lorem Button</button>
                             </div>
                         </div>
                     </div>

@@ -350,7 +350,7 @@
 	color: var(--text);
 }
 .agenda-row .ag-desc {
-	font-size: 12px;
+	font-size: 13px;
     color: var(--text-muted);
     margin-top: 3px;
     line-height: 1.5;
@@ -519,9 +519,9 @@
 .reg-card .info-item {
     display: flex;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13px;
     color: #fff;
-    font-weight: 400;
+    font-weight: 300;
     margin-top: 6px;
 }
 .reg-card .info-item .fi {
@@ -535,6 +535,9 @@
     top: -1px;
     position: relative;
     left: 1px;
+}
+.reg-card .info-item strong {
+    font-weight: 500;
 }
 .reg-card .info-item.status {
     background: #ddd2db;
@@ -650,7 +653,6 @@
 .reg-card .reg-note {
 	font-size: 13px;
 	color: var(--text-muted);
-	text-align: center;
 	line-height: 1.5;
 	margin-bottom: 14px;
 }

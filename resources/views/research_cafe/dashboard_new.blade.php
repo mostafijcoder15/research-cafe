@@ -1245,7 +1245,9 @@
     color: #eae4f8;
 }
 .featured-work-course .featured-body .feat-col .max-participant .fi {
-    top: 2px;
+    display: inline-block;
+    transform: rotate(270deg);
+    top: 0;
     position: relative;
 }
 .featured-work-course .featured-body .feat-col .seats-left {
@@ -2680,7 +2682,7 @@
                                             </div>
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
-                                                    <i class="fi fi-rr-square-info me-1"></i>
+                                                    <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
@@ -3261,7 +3263,7 @@
 
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
-                                                    <i class="fi fi-rr-square-info me-1"></i>
+                                                    <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
