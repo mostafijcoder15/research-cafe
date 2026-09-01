@@ -480,10 +480,13 @@ font-size: .9rem;
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
-                                                $tz = 'UTC';
+                                                $tz = event_timezone($event->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                }
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isFree = $event->admission_type === 'free';
@@ -538,16 +541,10 @@ font-size: .9rem;
                                                             $duration = $startDateTime->diff($endDateTime);
                                                             $hours = $duration->h;
                                                             $minutes = $duration->i;
+                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                                         @endphp
-
-                                                        @if($hours > 0 || $minutes > 0)
-                                                            @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                            @endif
-                                                            @if($minutes > 0)
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                            @endif
-                                                        @endif
+                                                        {{ $hourLabel . $minuteLabel }}
                                                     @endif
                                                 </div>
                                                 <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>

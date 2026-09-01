@@ -545,23 +545,15 @@ font-size: .9rem;
                             </div>
                         </div>
                         @php
-                            $tz = 'UTC';
+                            $tz = event_timezone($latestCourse->time_zone);
                             $now = \Carbon\Carbon::now($tz);
                             $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date, $tz);
                             $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz);
+                            if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                $endDateTime->addDay(); // handle overnight event
+                            }
 
-                            // $diffInDays = $startDateTime->diffInDays($endDateTime);
-
-                            // $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
                             $duration = $startDateTime->diff($endDateTime);
-
-                            // $hours = floor($totalMinutes / 60);
-                            //$minutes = $totalMinutes % 60;
-
-                            // round weeks
-                            // $weeks = max(1, round($diffInDays / 7));
-
-                            // $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
 
                             $formats = [
                                 'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
@@ -628,30 +620,13 @@ font-size: .9rem;
                                                 <div class="flex-label">Time &amp; Duration </div>
                                                 <span class="bold-line-sm">
                                                     {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
-                                                    @if($duration->days || $duration->h || $duration->i)
-                                                        &middot;
-                                                        @if($duration->days)
-                                                            {{ $duration->days }}d
-                                                        @endif
-
-                                                        @if($duration->h)
-                                                            {{ $duration->h }}h
-                                                        @endif
-
-                                                        @if($duration->i)
-                                                            {{ $duration->i }}m
-                                                        @endif
-
-                                                    @endif
-                                                    {{-- @if($hours > 0 || $minutes > 0)
-                                                    &middot;
-                                                        @if($hours > 0)
-                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                        @endif
-                                                        @if($minutes > 0)
-                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                        @endif
-                                                    @endif --}}
+                                                    @php
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                    @endphp
+                                                    {{ $hourLabel . $minuteLabel }}
                                                 </span>
                                             </div>
                                         </div>
@@ -782,7 +757,64 @@ font-size: .9rem;
                                         </div>
                                         {{-- @if($isClosed) --}}
                                             {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
-                                            <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
+                                            @php
+                                                $cafeUser = Auth::guard('researchcafe')->user();
+                                                $courseReserveUrl = $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id);
+                                                $courseIsInPerson = ($latestCourse->session_format === 'in_person');
+                                                $reserveAudienceList = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Candidate',
+                                                    4 => 'Post Doctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                                $reserveLevelMap = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Student',
+                                                    4 => 'Postdoctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                                $courseUserLevel = (int) ($cafeUser?->current_level ?? 0);
+                                                $courseAudienceIds = ($latestCourse->audiences && $latestCourse->audiences->isNotEmpty())
+                                                    ? $latestCourse->audiences->pluck('audience')->map(fn ($id) => (int) $id)->all()
+                                                    : [];
+                                                $courseAudienceMatches = empty($courseAudienceIds) || in_array($courseUserLevel, $courseAudienceIds, true);
+                                                $courseAudienceLabel = empty($courseAudienceIds)
+                                                    ? 'all'
+                                                    : collect($courseAudienceIds)->map(fn ($id) => $reserveAudienceList[$id] ?? '')->filter()->implode(', ');
+                                                $courseCurrentLevelLabel = $reserveLevelMap[$courseUserLevel] ?? 'Not specified';
+                                                $courseCountryId = (int) ($latestCourse->audience_country ?? 0);
+                                                $courseIsOpenToAllLocations = $courseCountryId == 1000;
+                                                $courseCountryLabel = $courseIsOpenToAllLocations
+                                                    ? 'all locations'
+                                                    : (optional($latestCourse->audienceCountry)->name ?? 'Not specified');
+                                                $courseCurrentLocationLabel = optional($cafeUser?->presentLocation)->name ?? 'Not specified';
+                                                // audience_country = 1000 → open to all locations (no location warning)
+                                                $courseLocationMatches = $courseIsOpenToAllLocations
+                                                    || (
+                                                        !empty($cafeUser?->present_location)
+                                                        && $courseCountryId > 0
+                                                        && (int) $cafeUser->present_location === $courseCountryId
+                                                    );
+                                                $courseNeedsValidationGate = $courseIsInPerson && (!$courseAudienceMatches || !$courseLocationMatches);
+                                            @endphp
+                                            <a href="{{ $courseNeedsValidationGate ? 'javascript:void(0)' : $courseReserveUrl }}"
+                                               @if(!$isClosed && $courseNeedsValidationGate)
+                                                   class="js-reserve-seat-location-check"
+                                                   data-reserve-url="{{ url('reserve-a-seat-new/'.$latestCourse->id) }}"
+                                                   data-audience-match="{{ $courseAudienceMatches ? '1' : '0' }}"
+                                                   data-location-match="{{ $courseLocationMatches ? '1' : '0' }}"
+                                                   data-item-label="course"
+                                                   data-event-country="{{ $courseCountryLabel }}"
+                                                   data-event-audience="{{ $courseAudienceLabel }}"
+                                                   data-current-level="{{ $courseCurrentLevelLabel }}"
+                                                   data-current-location="{{ $courseCurrentLocationLabel }}"
+                                                   data-event-location="{{ $courseCountryLabel }}"
+                                               @endif
+                                            >
                                                 <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
                                                     {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
                                                 </button>
@@ -854,15 +886,13 @@ font-size: .9rem;
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
-                                                $tz = 'UTC';
+                                                $tz = event_timezone($event->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
-
-                                                $diffInDays = $startDateTime->diffInDays($endDateTime);
-                                                // round weeks
-                                                $weeks = max(1, round($diffInDays / 7));
-                                                $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
+                                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                }
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
@@ -910,7 +940,14 @@ font-size: .9rem;
                                             </a>
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
-                                                    {{$duration}}
+                                                    @php
+                                                        $duration = $startDateTime->diff($endDateTime);
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                    @endphp
+                                                    {{ $hourLabel . $minuteLabel }}
                                                 </div>
                                                 <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>
                                                     @if(!empty($regDeadline))
@@ -1037,5 +1074,56 @@ $(document).ready(function () {
         allowInput: false
     });
 });
+</script>
+<script>
+(function () {
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('a.js-reserve-seat-location-check');
+        if (!link) return;
+
+        e.preventDefault();
+
+        var reserveUrl = link.getAttribute('data-reserve-url');
+        var audienceMatches = link.getAttribute('data-audience-match') === '1';
+        var locationMatches = link.getAttribute('data-location-match') === '1';
+        var itemLabel = link.getAttribute('data-item-label') || 'event/course/workshop';
+        var eventCountry = link.getAttribute('data-event-country') || 'the event location';
+        var eventAudience = link.getAttribute('data-event-audience') || 'the selected';
+        var currentLevel = link.getAttribute('data-current-level') || 'Not specified';
+        var currentLocation = link.getAttribute('data-current-location') || 'Not specified';
+        var eventLocation = link.getAttribute('data-event-location') || eventCountry;
+
+        if (!reserveUrl) return;
+
+        if (!audienceMatches) {
+            var audienceText = (itemLabel === 'event')
+                ? 'This <strong style="color:#000;">event</strong> is suitable for <strong style="color:#000;">' + eventAudience + '</strong> only.'
+                : 'This <strong style="color:#000;">' + itemLabel + '</strong> is designed for <strong style="color:#000;">' + eventAudience + '</strong> Only.';
+
+            swal({
+                title: "You're not eligible",
+                text: audienceText,
+                html: true,
+                type: 'warning',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+
+        if (locationMatches || eventLocation === 'all locations') {
+            window.location.href = reserveUrl;
+            return;
+        }
+
+        swal({
+            title: 'Location Check',
+            text: 'This is an in-person <strong>' + itemLabel + '</strong> in <strong style="color:#000;">' + eventLocation + '</strong>.<br>' +
+                  'Your current location is showing as <strong style="color:#000;">' + currentLocation + '</strong>.',
+            html: true,
+            type: 'warning',
+            confirmButtonText: 'OK'
+        });
+    });
+})();
 </script>
 @endpush

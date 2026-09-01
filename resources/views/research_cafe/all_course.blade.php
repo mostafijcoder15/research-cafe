@@ -481,15 +481,13 @@ font-size: .9rem;
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
-                                                $tz = 'UTC';
+                                                $tz = event_timezone($event->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
-
-                                                $diffInDays = $startDateTime->diffInDays($endDateTime);
-                                                // round weeks
-                                                $weeks = max(1, round($diffInDays / 7));
-                                                $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
+                                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                }
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
@@ -537,7 +535,14 @@ font-size: .9rem;
                                             </a>
                                             <div class="icon-text mb-2">
                                                 <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
-                                                    {{$duration}}
+                                                    @php
+                                                        $duration = $startDateTime->diff($endDateTime);
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                    @endphp
+                                                    {{ $hourLabel . $minuteLabel }}
                                                 </div>
                                                 <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>
                                                     @if(!empty($regDeadline))
