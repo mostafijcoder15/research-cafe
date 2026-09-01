@@ -181,6 +181,9 @@
 .sec-label .sec-label-actions .chart-legend .legend-dot.legend-dot-workshop {
 	background: var(--success);
 }
+.data-card .card-header {
+    padding-bottom: 32px;
+}
 .data-card .card-header .card-header-right .table-toolbar {
     display: flex;
     align-items: center;
@@ -198,6 +201,33 @@
     color: var(--navy);
     outline: none;
     cursor: pointer;
+}
+.data-card .card-header .counter{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: absolute;
+    top: 3.25rem;
+}
+.data-card .card-header .counter .item {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    transition: all .15s;
+    white-space: nowrap;
+    display: flex;
+}
+.data-card .card-header .counter .item .count {
+    background: #fff;
+    border-radius: 10px;
+    padding: 0 6px;
+    margin-left: 4px;
+    color: #50519e;
 }
 /* ── EMPTY / NOTICE BANNERS ── */
 .notice-banner {
@@ -248,7 +278,7 @@
 }
 .data-card .table-card .gen-badge.consultation {
     background: #e8b48f61;
-    color: #b76b34bf;
+    color: #a14f13;
 }
 .data-card .table-card .gen-badge.workshop {
     background: var(--success-soft);
@@ -257,6 +287,34 @@
 .data-card .table-card .gen-badge.course {
     background: var(--accent-soft);
     color: var(--accent-c);
+}
+.data-card .table-card .box-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    display: flex;
+    justify-content: center;
+    color: var(--primary);
+    flex-shrink: 0;
+    font-size: 14px;
+    line-height: 32px;
+}
+.data-card .table-card .box-icon.completed {
+    background: rgba(42, 158, 138, 0.10);
+    color: #1e7a6a;
+}
+.data-card .table-card .box-icon.cancelled {
+    background: #fbeeec;
+    color: #d4472a;
+}
+.data-card .table-card .box-icon.upcoming {
+    background: rgba(217, 119, 6, .1);
+    color: #d97706;
+}
+.data-card .table-card .box-icon.ongoing {
+    background: var(--primary-soft);
+    color: var(--primary);
 }
 /* ── PAYOUT TIMELINE ── */
 .payout-list {
@@ -793,6 +851,16 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="counter">
+                                    <div class="item">
+                                        Completed
+                                        <span class="count">3</span>
+                                    </div>
+                                    <div class="item">
+                                        Cancelled
+                                        <span class="count">1</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="notice-banner warn">
                                 <i class="fi fi-rr-triangle-warning notice-icon"></i>
@@ -806,8 +874,9 @@
                                     <table class="table mb-0" id="earningsTable">
                                         <thead>
                                             <tr>
+                                                <th>&nbsp;</th>
                                                 <th style="width: 35%;">Session</th>
-                                                <th>Date</th>
+                                                <th style="width: 13%;">Date</th>
                                                 <th class="text-center">Attendee</th>
                                                 <th class="text-end">Gross</th>
                                                 <th class="text-end">Platform (30%)</th>
@@ -818,12 +887,18 @@
                                         <tbody>
                                             <tr data-type="consultation">
                                                 <td>
+                                                    <div class="box-icon completed" data-tooltip="Completed">
+                                                        <i class="fi fi-rr-check"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">3rd Research Café Session</a>
                                                     <span class="gen-badge consultation mt-1">Consultation</span>
-                                                    <span class="light-text mx-1">&bull;</span>
-                                                    <span class="gen-badge green mt-1">Completed</span>
                                                 </td>
-                                                <td>10 Mar 2026</td>
+                                                <td>
+                                                    10 Mar 2026 <br>
+                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                </td>
                                                 <td class="text-center">12</td>
                                                 <td class="text-end">£252</td>
                                                 <td class="text-end">− £75.60</td>
@@ -834,12 +909,18 @@
                                             </tr>
                                             <tr data-type="course">
                                                 <td>
+                                                    <div class="box-icon completed" data-tooltip="Completed">
+                                                        <i class="fi fi-rr-check"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">Academic Writing Fundamentals</a>
                                                     <span class="gen-badge course mt-1">Course</span>
-                                                    <span class="light-text mx-1">&bull;</span>
-                                                    <span class="gen-badge green mt-1">Completed</span>
                                                 </td>
-                                                <td>15 Feb 2026</td>
+                                                <td>
+                                                    15 Feb 2026 <br>
+                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                </td>
                                                 <td class="text-center">18</td>
                                                 <td class="text-end">£540</td>
                                                 <td class="text-end">− £162.00</td>
@@ -850,12 +931,18 @@
                                             </tr>
                                             <tr data-type="workshop">
                                                 <td>
+                                                    <div class="box-icon cancelled" data-tooltip="Cancelled">
+                                                        <i class="fi fi-rr-ban"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">Academic CV &amp; Cover Letter</a>
                                                     <span class="gen-badge workshop mt-1">Workshop</span>
-                                                    <span class="light-text mx-1">&bull;</span>
-                                                    <span class="gen-badge red mt-1">Cancelled</span>
                                                 </td>
-                                                <td>28 Jan 2026</td>
+                                                <td>
+                                                    28 Jan 2026 <br>
+                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                </td>
                                                 <td class="text-center">11</td>
                                                 <td class="text-end">£275</td>
                                                 <td class="text-end">− £82.50</td>
@@ -866,12 +953,18 @@
                                             </tr>
                                             <tr data-type="consultation">
                                                 <td>
+                                                    <div class="box-icon completed" data-tooltip="Completed">
+                                                        <i class="fi fi-rr-check"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">2nd Research Café Session</a>
                                                     <span class="gen-badge consultation mt-1">Consultation</span>
-                                                    <span class="light-text mx-1">&bull;</span>
-                                                    <span class="gen-badge green mt-1">Completed</span>
                                                 </td>
-                                                <td>10 Jan 2026</td>
+                                                <td>
+                                                    10 Jan 2026 <br>
+                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                </td>
                                                 <td class="text-center">9</td>
                                                 <td class="text-end">£189</td>
                                                 <td class="text-end">− £56.70</td>
@@ -882,12 +975,18 @@
                                             </tr>
                                             <tr data-type="course">
                                                 <td>
+                                                    <div class="box-icon upcoming" data-tooltip="Upcoming">
+                                                        <i class="fi fi-rr-calendar-clock"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">Qualitative Research Methods</a>
                                                     <span class="gen-badge course mt-1">Course</span>
-                                                    <span class="light-text mx-1">&bull;</span>
-                                                    <span class="gen-badge orange mt-1">Upcoming</span>
                                                 </td>
-                                                <td>20 Dec 2025</td>
+                                                <td>
+                                                    20 Dec 2025 <br>
+                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                </td>
                                                 <td class="text-center">14</td>
                                                 <td class="text-end">£420</td>
                                                 <td class="text-end">− £126.00</td>
@@ -898,12 +997,18 @@
                                             </tr>
                                             <tr data-type="consultation">
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">Intro to Academic Writing</a>
-                                                    <span class="gen-badge course mt-1">Course</span>
-                                                    <span class="light-text mx-1">&bull;</span>
-                                                    <span class="gen-badge dark-blue mt-1">Ongoing</span>
+                                                    <div class="box-icon ongoing" data-tooltip="Ongoing">
+                                                        <i class="fi fi-rr-rotate-left"></i>
+                                                    </div>
                                                 </td>
-                                                <td>22 Mar 2026</td>
+                                                <td>
+                                                    <a href="#" class="theme-bold hov_clr d-block">Intro to Academic Writing</a>
+                                                    <span class="gen-badge consultation mt-1">Consultation</span>
+                                                </td>
+                                                <td>
+                                                    22 Mar 2026 <br>
+                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                </td>
                                                 <td class="text-center">10</td>
                                                 <td class="text-end">£300</td>
                                                 <td class="text-end">− £90.00</td>
@@ -914,12 +1019,18 @@
                                             </tr>
                                             <tr data-type="consultation">
                                                 <td>
+                                                    <div class="box-icon ongoing" data-tooltip="Ongoing">
+                                                        <i class="fi fi-rr-rotate-left"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
                                                     <a href="#" class="theme-bold hov_clr d-block">Open Research Night</a>
                                                     <span class="gen-badge consultation mt-1">Consultation</span>
-                                                    <span class="light-text mx-1">&bull;</span>
-                                                    <span class="gen-badge dark-blue mt-1">Ongoing</span>
                                                 </td>
-                                                <td>28 Apr 2026</td>
+                                                <td>
+                                                    28 Apr 2026 <br>
+                                                    <span class="bold_text">11 AM - 12 PM, 1 hr</span>
+                                                </td>
                                                 <td class="text-center">3</td>
                                                 <td class="text-end">—</td>
                                                 <td class="text-end">—</td>
