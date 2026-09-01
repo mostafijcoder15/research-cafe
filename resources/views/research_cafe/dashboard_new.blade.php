@@ -1550,7 +1550,7 @@
                                                             6 => 'Research Professional',
                                                         ];
                                                     @endphp
-                                                    <div class="bold-line-sm">{{ $levelMap[$cafeUser->current_level]}}</div>
+                                                    <div class="bold-line-sm">{{ $levelMap[$cafeUser?->current_level]}}</div>
                                                 </div>
                                             </div>
                                             <div class="flex-box">
@@ -2089,7 +2089,63 @@
                                             </button>
                                         </a> --}}
 
-                                        <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
+                                        @php
+                                            $eventReserveUrl = ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id);
+                                            $eventIsInPerson = ($latestEvent->session_format === 'in_person');
+                                            $reserveAudienceList = [
+                                                1 => 'Student',
+                                                2 => 'PhD Applicant',
+                                                3 => 'PhD Candidate',
+                                                4 => 'Post Doctoral Researcher',
+                                                5 => 'Academic Faculty',
+                                                6 => 'Research Professional',
+                                            ];
+                                            $reserveLevelMap = [
+                                                1 => 'Student',
+                                                2 => 'PhD Applicant',
+                                                3 => 'PhD Student',
+                                                4 => 'Postdoctoral Researcher',
+                                                5 => 'Academic Faculty',
+                                                6 => 'Research Professional',
+                                            ];
+                                            $eventUserLevel = (int) ($cafeUser?->current_level ?? 0);
+                                            $eventAudienceIds = ($latestEvent->audiences && $latestEvent->audiences->isNotEmpty())
+                                                ? $latestEvent->audiences->pluck('audience')->map(fn ($id) => (int) $id)->all()
+                                                : [];
+                                            $eventAudienceMatches = empty($eventAudienceIds) || in_array($eventUserLevel, $eventAudienceIds, true);
+                                            $eventAudienceLabel = empty($eventAudienceIds)
+                                                ? 'all'
+                                                : collect($eventAudienceIds)->map(fn ($id) => $reserveAudienceList[$id] ?? '')->filter()->implode(', ');
+                                            $eventCurrentLevelLabel = $reserveLevelMap[$eventUserLevel] ?? 'Not specified';
+                                            $eventCountryId = (int) ($latestEvent->audience_country ?? 0);
+                                            $eventIsOpenToAllLocations = $eventCountryId == 1000;
+                                            $eventCountryLabel = $eventIsOpenToAllLocations
+                                                ? 'all locations'
+                                                : (optional($latestEvent->audienceCountry)->name ?? 'the event location');
+                                            $eventCurrentLocationLabel = optional($cafeUser?->presentLocation)->name ?? 'Not specified';
+                                            // audience_country = 1000 → open to all locations (no location warning)
+                                            $eventLocationMatches = $eventIsOpenToAllLocations
+                                                || (
+                                                    !empty($cafeUser?->present_location)
+                                                    && $eventCountryId > 0
+                                                    && (int) $cafeUser->present_location === $eventCountryId
+                                                );
+                                            $eventNeedsValidationGate = $eventIsInPerson && (!$eventAudienceMatches || !$eventLocationMatches);
+                                        @endphp
+                                        <a href="{{ $eventNeedsValidationGate ? 'javascript:void(0)' : $eventReserveUrl }}"
+                                           @if(!$isClosed && !$isFull && $eventNeedsValidationGate)
+                                               class="js-reserve-seat-location-check"
+                                               data-reserve-url="{{ url('reserve-a-seat-new/'.$latestEvent->id) }}"
+                                               data-audience-match="{{ $eventAudienceMatches ? '1' : '0' }}"
+                                               data-location-match="{{ $eventLocationMatches ? '1' : '0' }}"
+                                               data-item-label="event"
+                                               data-event-country="{{ $eventCountryLabel }}"
+                                               data-event-audience="{{ $eventAudienceLabel }}"
+                                               data-current-level="{{ $eventCurrentLevelLabel }}"
+                                               data-current-location="{{ $eventCurrentLocationLabel }}"
+                                               data-event-location="{{ $eventCountryLabel }}"
+                                           @endif
+                                        >
                                             <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
                                                 {{ ($isClosed || $isFull) ? 'Registration Closed' : 'Reserve a Seat' }}
                                             </button>
@@ -2633,7 +2689,63 @@
                                                     <span class="gen-badge gray">You're the Tutor</span>
                                                 </div>
                                             @elseif(!$hastWorkshopBooked)
-                                            <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id) }}">
+                                            @php
+                                                $workshopReserveUrl = ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshop->id);
+                                                $workshopIsInPerson = ($latestWorkshop->session_format === 'in_person');
+                                                $reserveAudienceList = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Candidate',
+                                                    4 => 'Post Doctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                                $reserveLevelMap = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Student',
+                                                    4 => 'Postdoctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                                $workshopUserLevel = (int) ($cafeUser?->current_level ?? 0);
+                                                $workshopAudienceIds = ($latestWorkshop->audiences && $latestWorkshop->audiences->isNotEmpty())
+                                                    ? $latestWorkshop->audiences->pluck('audience')->map(fn ($id) => (int) $id)->all()
+                                                    : [];
+                                                $workshopAudienceMatches = empty($workshopAudienceIds) || in_array($workshopUserLevel, $workshopAudienceIds, true);
+                                                $workshopAudienceLabel = empty($workshopAudienceIds)
+                                                    ? 'all'
+                                                    : collect($workshopAudienceIds)->map(fn ($id) => $reserveAudienceList[$id] ?? '')->filter()->implode(', ');
+                                                $workshopCurrentLevelLabel = $reserveLevelMap[$workshopUserLevel] ?? 'Not specified';
+                                                $workshopCountryId = (int) ($latestWorkshop->audience_country ?? 0);
+                                                $workshopIsOpenToAllLocations = $workshopCountryId == 1000;
+                                                $workshopCountryLabel = $workshopIsOpenToAllLocations
+                                                    ? 'all locations'
+                                                    : (optional($latestWorkshop->audienceCountry)->name ?? 'the event location');
+                                                $workshopCurrentLocationLabel = optional($cafeUser?->presentLocation)->name ?? 'Not specified';
+                                                // audience_country = 1000 → open to all locations (no location warning)
+                                                $workshopLocationMatches = $workshopIsOpenToAllLocations
+                                                    || (
+                                                        !empty($cafeUser?->present_location)
+                                                        && $workshopCountryId > 0
+                                                        && (int) $cafeUser->present_location === $workshopCountryId
+                                                    );
+                                                $workshopNeedsValidationGate = $workshopIsInPerson && (!$workshopAudienceMatches || !$workshopLocationMatches);
+                                            @endphp
+                                            <a href="{{ $workshopNeedsValidationGate ? 'javascript:void(0)' : $workshopReserveUrl }}"
+                                               @if(!$isClosed && !$isFull && $workshopNeedsValidationGate)
+                                                   class="js-reserve-seat-location-check"
+                                                   data-reserve-url="{{ url('reserve-a-seat-new/'.$latestWorkshop->id) }}"
+                                                   data-audience-match="{{ $workshopAudienceMatches ? '1' : '0' }}"
+                                                   data-location-match="{{ $workshopLocationMatches ? '1' : '0' }}"
+                                                   data-item-label="workshop"
+                                                   data-event-country="{{ $workshopCountryLabel }}"
+                                                   data-event-audience="{{ $workshopAudienceLabel }}"
+                                                   data-current-level="{{ $workshopCurrentLevelLabel }}"
+                                                   data-current-location="{{ $workshopCurrentLocationLabel }}"
+                                                   data-event-location="{{ $workshopCountryLabel }}"
+                                               @endif
+                                            >
                                                 <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">{{ ($isClosed || $isFull) ? 'Registration Closed' : 'Reserve a Seat' }}
                                                     @if(!$isClosed && !$isFull && !$isFree && !empty($amount))
                                                         —
@@ -3160,7 +3272,63 @@
                                                     <span class="gen-badge gray">You're the Instructor</span>
                                                 </div>
                                             @elseif(!$hasCourseBooked)
-                                                <a href="{{ ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id) }}">
+                                                @php
+                                                    $courseReserveUrl = ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestCourse->id);
+                                                    $courseIsInPerson = ($latestCourse->session_format === 'in_person');
+                                                    $reserveAudienceList = [
+                                                        1 => 'Student',
+                                                        2 => 'PhD Applicant',
+                                                        3 => 'PhD Candidate',
+                                                        4 => 'Post Doctoral Researcher',
+                                                        5 => 'Academic Faculty',
+                                                        6 => 'Research Professional',
+                                                    ];
+                                                    $reserveLevelMap = [
+                                                        1 => 'Student',
+                                                        2 => 'PhD Applicant',
+                                                        3 => 'PhD Student',
+                                                        4 => 'Postdoctoral Researcher',
+                                                        5 => 'Academic Faculty',
+                                                        6 => 'Research Professional',
+                                                    ];
+                                                    $courseUserLevel = (int) ($cafeUser?->current_level ?? 0);
+                                                    $courseAudienceIds = ($latestCourse->audiences && $latestCourse->audiences->isNotEmpty())
+                                                        ? $latestCourse->audiences->pluck('audience')->map(fn ($id) => (int) $id)->all()
+                                                        : [];
+                                                    $courseAudienceMatches = empty($courseAudienceIds) || in_array($courseUserLevel, $courseAudienceIds, true);
+                                                    $courseAudienceLabel = empty($courseAudienceIds)
+                                                        ? 'all'
+                                                        : collect($courseAudienceIds)->map(fn ($id) => $reserveAudienceList[$id] ?? '')->filter()->implode(', ');
+                                                    $courseCurrentLevelLabel = $reserveLevelMap[$courseUserLevel] ?? 'Not specified';
+                                                    $courseCountryId = (int) ($latestCourse->audience_country ?? 0);
+                                                    $courseIsOpenToAllLocations = $courseCountryId == 1000;
+                                                    $courseCountryLabel = $courseIsOpenToAllLocations
+                                                        ? 'all locations'
+                                                        : (optional($latestCourse->audienceCountry)->name ?? 'Not specified');
+                                                    $courseCurrentLocationLabel = optional($cafeUser?->presentLocation)->name ?? 'Not specified';
+                                                    // audience_country = 1000 → open to all locations (no location warning)
+                                                    $courseLocationMatches = $courseIsOpenToAllLocations
+                                                        || (
+                                                            !empty($cafeUser?->present_location)
+                                                            && $courseCountryId > 0
+                                                            && (int) $cafeUser->present_location === $courseCountryId
+                                                        );
+                                                    $courseNeedsValidationGate = $courseIsInPerson && (!$courseAudienceMatches || !$courseLocationMatches);
+                                                @endphp
+                                                <a href="{{ $courseNeedsValidationGate ? 'javascript:void(0)' : $courseReserveUrl }}"
+                                                   @if(!$isClosed && !$isFull && $courseNeedsValidationGate)
+                                                       class="js-reserve-seat-location-check"
+                                                       data-reserve-url="{{ url('reserve-a-seat-new/'.$latestCourse->id) }}"
+                                                       data-audience-match="{{ $courseAudienceMatches ? '1' : '0' }}"
+                                                       data-location-match="{{ $courseLocationMatches ? '1' : '0' }}"
+                                                       data-item-label="course"
+                                                       data-event-country="{{ $courseCountryLabel }}"
+                                                       data-event-audience="{{ $courseAudienceLabel }}"
+                                                       data-current-level="{{ $courseCurrentLevelLabel }}"
+                                                       data-current-location="{{ $courseCurrentLocationLabel }}"
+                                                       data-event-location="{{ $courseCountryLabel }}"
+                                                   @endif
+                                                >
                                                 <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">
                                                     {{ ($isClosed || $isFull) ? 'Enrolment Closed' : 'Enroll Now' }}
                                                 </button>
@@ -3516,6 +3684,58 @@ document.addEventListener('click', () => {
 });
 
 
+</script>
+<script>
+(function () {
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('a.js-reserve-seat-location-check');
+        if (!link) return;
+
+        e.preventDefault();
+
+        var reserveUrl = link.getAttribute('data-reserve-url');
+        var audienceMatches = link.getAttribute('data-audience-match') === '1';
+        var locationMatches = link.getAttribute('data-location-match') === '1';
+        var itemLabel = link.getAttribute('data-item-label') || 'event/course/workshop';
+        var eventCountry = link.getAttribute('data-event-country') || 'the event location';
+        var eventAudience = link.getAttribute('data-event-audience') || 'the selected';
+        var currentLevel = link.getAttribute('data-current-level') || 'Not specified';
+        var currentLocation = link.getAttribute('data-current-location') || 'Not specified';
+        var eventLocation = link.getAttribute('data-event-location') || eventCountry;
+
+        if (!reserveUrl) return;
+
+        if (!audienceMatches) {
+            var audienceText = (itemLabel === 'event')
+                ? 'This <strong style="color:#000;">event</strong> is suitable for <strong style="color:#000;">' + eventAudience + '</strong> only.'
+                : 'This <strong style="color:#000;">' + itemLabel + '</strong> is designed for <strong style="color:#000;">' + eventAudience + '</strong> Only.';
+
+            swal({
+                title: "You're not eligible",
+                text: audienceText,
+                html: true,
+                type: 'warning',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+
+        if (locationMatches || eventLocation === 'all locations') {
+            window.location.href = reserveUrl;
+            return;
+        }
+
+        swal({
+            title: 'Location Check',
+            text: 'This is an in-person <strong>' + itemLabel + '</strong> in <strong style="color:#000;">' + eventLocation + '</strong>.<br>' +
+                  'Your current location is showing as <strong style="color:#000;">' + currentLocation + '</strong>.',
+            html: true,
+            type: 'warning',
+            confirmButtonText: 'OK'
+        });
+        return;
+    });
+})();
 </script>
 
 @endpush

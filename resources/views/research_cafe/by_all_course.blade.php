@@ -783,10 +783,10 @@ font-size: .9rem;
                                         {{-- @if($isClosed) --}}
                                             {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
                                             <a href="{{ $isClosed ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestEvent->id) }}">
-                                            <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
-                                                {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
-                                            </button>
-                                        </a>
+                                                <button class="btn-rc btn-rc-primary {{ $isClosed ? 'pointer-events-none opacity-50' : '' }}">
+                                                    {{ $isClosed ? 'Enroll Closed' : 'Enroll Now' }}
+                                                </button>
+                                            </a>
                                             {{-- <button class="btn-rc btn-rc-primary">Enroll Now — {{ getCurrencyLabel($latestCourse->admission_currency) }} {{ $formattedAmount }}</button> --}}
                                         {{-- @endif --}}
                                     </div>

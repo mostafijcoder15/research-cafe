@@ -1859,7 +1859,69 @@ course-page
                                                     <span class="gen-badge red">Registration Closed</span>
                                                 </div>
                                             @else
-                                                <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $eventDetails->id }}">
+                                                @php
+                                                    $detailsReserveUrl = $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$eventDetails->id);
+                                                    $detailsIsInPerson = ($eventDetails->session_format === 'in_person');
+                                                    $reserveAudienceList = [
+                                                        1 => 'Student',
+                                                        2 => 'PhD Applicant',
+                                                        3 => 'PhD Candidate',
+                                                        4 => 'Post Doctoral Researcher',
+                                                        5 => 'Academic Faculty',
+                                                        6 => 'Research Professional',
+                                                    ];
+                                                    $reserveLevelMap = [
+                                                        1 => 'Student',
+                                                        2 => 'PhD Applicant',
+                                                        3 => 'PhD Student',
+                                                        4 => 'Postdoctoral Researcher',
+                                                        5 => 'Academic Faculty',
+                                                        6 => 'Research Professional',
+                                                    ];
+                                                    $detailsUserLevel = (int) ($cafeUser?->current_level ?? 0);
+                                                    $detailsAudienceIds = ($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
+                                                        ? $eventDetails->audiences->pluck('audience')->map(fn ($id) => (int) $id)->all()
+                                                        : [];
+                                                    $detailsAudienceMatches = empty($detailsAudienceIds) || in_array($detailsUserLevel, $detailsAudienceIds, true);
+                                                    $detailsAudienceLabel = empty($detailsAudienceIds)
+                                                        ? 'all'
+                                                        : collect($detailsAudienceIds)->map(fn ($id) => $reserveAudienceList[$id] ?? '')->filter()->implode(', ');
+                                                    $detailsCurrentLevelLabel = $reserveLevelMap[$detailsUserLevel] ?? 'Not specified';
+                                                    $detailsCountryId = (int) ($eventDetails->audience_country ?? 0);
+                                                    $detailsIsOpenToAllLocations = $detailsCountryId == 1000;
+                                                    $detailsCountryLabel = $detailsIsOpenToAllLocations
+                                                        ? 'all locations'
+                                                        : (optional($eventDetails->audienceCountry)->name ?? 'Not specified');
+                                                    $detailsCurrentLocationLabel = optional($cafeUser?->presentLocation)->name ?? 'Not specified';
+                                                    // audience_country = 1000 → open to all locations (no location warning)
+                                                    $detailsLocationMatches = $detailsIsOpenToAllLocations
+                                                        || (
+                                                            !empty($cafeUser?->present_location)
+                                                            && $detailsCountryId > 0
+                                                            && (int) $cafeUser->present_location === $detailsCountryId
+                                                        );
+                                                    $detailsNeedsValidationGate = $detailsIsInPerson && (!$detailsAudienceMatches || !$detailsLocationMatches);
+                                                    $detailsItemLabel = 'event';
+                                                    if (($eventDetails->create_type ?? '') === 'workshop') {
+                                                        $detailsItemLabel = 'workshop';
+                                                    } elseif (($eventDetails->create_type ?? '') === 'course') {
+                                                        $detailsItemLabel = 'course';
+                                                    }
+                                                @endphp
+                                                <a href="{{ $detailsNeedsValidationGate ? 'javascript:void(0)' : $detailsReserveUrl }}"
+                                                   @if(!$isFull && $detailsNeedsValidationGate)
+                                                       class="js-reserve-seat-location-check"
+                                                       data-reserve-url="{{ url('reserve-a-seat-new/'.$eventDetails->id) }}"
+                                                       data-audience-match="{{ $detailsAudienceMatches ? '1' : '0' }}"
+                                                       data-location-match="{{ $detailsLocationMatches ? '1' : '0' }}"
+                                                       data-item-label="{{ $detailsItemLabel }}"
+                                                       data-event-country="{{ $detailsCountryLabel }}"
+                                                       data-event-audience="{{ $detailsAudienceLabel }}"
+                                                       data-current-level="{{ $detailsCurrentLevelLabel }}"
+                                                       data-current-location="{{ $detailsCurrentLocationLabel }}"
+                                                       data-event-location="{{ $detailsCountryLabel }}"
+                                                   @endif
+                                                >
                                                     <button class="btn gen_btn mb-3 {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
                                                         <i class="fi fi-rr-check-circle"></i>
                                                         Reserve a Seat —  @if(!$isFree && !empty($amount)){{ getCurrencyLabel($eventDetails->admission_currency) }}
@@ -2090,5 +2152,56 @@ course-page
         const lbl = document.getElementById('copy-label');
         if (lbl) { lbl.textContent = 'Copied!'; setTimeout(() => lbl.textContent = 'Copy Link', 2000); }
     }
+</script>
+<script>
+(function () {
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('a.js-reserve-seat-location-check');
+        if (!link) return;
+
+        e.preventDefault();
+
+        var reserveUrl = link.getAttribute('data-reserve-url');
+        var audienceMatches = link.getAttribute('data-audience-match') === '1';
+        var locationMatches = link.getAttribute('data-location-match') === '1';
+        var itemLabel = link.getAttribute('data-item-label') || 'event/course/workshop';
+        var eventCountry = link.getAttribute('data-event-country') || 'the event location';
+        var eventAudience = link.getAttribute('data-event-audience') || 'the selected';
+        var currentLevel = link.getAttribute('data-current-level') || 'Not specified';
+        var currentLocation = link.getAttribute('data-current-location') || 'Not specified';
+        var eventLocation = link.getAttribute('data-event-location') || eventCountry;
+
+        if (!reserveUrl) return;
+
+        if (!audienceMatches) {
+            var audienceText = (itemLabel === 'event')
+                ? 'This <strong style="color:#000;">event</strong> is suitable for <strong style="color:#000;">' + eventAudience + '</strong> only.'
+                : 'This <strong style="color:#000;">' + itemLabel + '</strong> is designed for <strong style="color:#000;">' + eventAudience + '</strong> Only.';
+
+            swal({
+                title: "You're not eligible",
+                text: audienceText,
+                html: true,
+                type: 'warning',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+
+        if (locationMatches || eventLocation === 'all locations') {
+            window.location.href = reserveUrl;
+            return;
+        }
+
+        swal({
+            title: 'Location Check',
+            text: 'This is an in-person <strong>' + itemLabel + '</strong> in <strong style="color:#000;">' + eventLocation + '</strong>.<br>' +
+                  'Your current location is showing as <strong style="color:#000;">' + currentLocation + '</strong>.',
+            html: true,
+            type: 'warning',
+            confirmButtonText: 'OK'
+        });
+    });
+})();
 </script>
 @endpush
