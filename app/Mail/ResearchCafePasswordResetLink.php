@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Password;
 use App\Models\ResearchCafe;
 
 class ResearchCafePasswordResetLink extends Mailable
@@ -18,7 +19,7 @@ class ResearchCafePasswordResetLink extends Mailable
     {
         $this->student=$student;
         $this->info['header']="Set a New Password";
-        $this->info['token']=app('auth.password.broker')->createToken($student);
+        $this->info['token']=Password::broker('researchcafes')->createToken($student);
 
         $token = $this->info['token'];
         $email = $student->email; 

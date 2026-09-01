@@ -2138,10 +2138,13 @@
                                         <div class="thumb-overlay"></div>
                                         <div class="thumb-badges">
                                             @php
-                                                $tz = 'UTC';
+                                                $tz = event_timezone($event->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                }
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isFree = $event->admission_type === 'free';
@@ -2207,10 +2210,14 @@
                                                 @else
                                                     @php
                                                         $duration = $startDateTime->diff($endDateTime);
-                                                        //$hours = $duration->h;
-                                                        //$minutes = $duration->i;
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                        
                                                     @endphp
-                                                    @if($duration->days || $duration->h || $duration->i)
+                                                     {{ $hourLabel . $minuteLabel }}
+                                                    {{-- @if($duration->days || $duration->h || $duration->i)
                                                         (
                                                         @if($duration->days)
                                                             {{ $duration->days }}d
@@ -2224,16 +2231,8 @@
                                                             {{ $duration->i }}m
                                                         @endif
                                                         )
-                                                    @endif
-
-                                                    {{-- @if($hours > 0 || $minutes > 0)
-                                                        @if($hours > 0)
-                                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                        @endif
-                                                        @if($minutes > 0)
-                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                        @endif
-                                                    @endif --}}
+                                                    @endif  --}}
+                                                     
                                                 @endif
                                             </div>
                                             @if(!empty($event->registration_deadline) && !$is_booked)
@@ -2373,17 +2372,15 @@
                                 </div>
                             </div>
                             @php
-                                $tz = 'UTC';
+                                $tz = event_timezone($latestWorkshop->time_zone);
                                 $now = \Carbon\Carbon::now($tz);
                                 $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
                                 $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
-
-                                // $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
-                                $duration = $startDateTime->diff($endDateTime);
-
-                                //$hours = floor($totalMinutes / 60);
-                                //$minutes = $totalMinutes % 60;
-
+                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                    $endDateTime->addDay(); // handle overnight event
+                                } 
+                                 
+                                //$duration = $startDateTime->diff($endDateTime); 
 
                                 $formats = [
                                     'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
@@ -2455,7 +2452,19 @@
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
                                                         {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
-                                                        @if($duration->days || $duration->h || $duration->i)
+                   
+                                                        @php
+                                                            $duration = $startDateTime->diff($endDateTime);
+                                                            $hours = $duration->h;
+                                                            $minutes = $duration->i;
+                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                        @endphp
+
+                                                        &middot; {{ $hourLabel . $minuteLabel }}
+                                                         
+                                                        
+                                                        {{-- @if($duration->days || $duration->h || $duration->i)
                                                             &middot;
                                                             @if($duration->days)
                                                                 {{ $duration->days }}d
@@ -2469,16 +2478,8 @@
                                                                 {{ $duration->i }}m
                                                             @endif
 
-                                                        @endif
-                                                        {{-- @if($hours > 0 || $minutes > 0)
-                                                        &middot;
-                                                            @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                            @endif
-                                                            @if($minutes > 0)
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                            @endif
                                                         @endif --}}
+                                                        
                                                     </span>
                                                 </div>
                                             </div>
@@ -2669,10 +2670,13 @@
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
-                                                $tz = 'UTC';
+                                                $tz = event_timezone($workshop->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($workshop->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($workshop->end_date, $tz);
+                                                if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                }
                                                 $isEnded = $now->greaterThan($endDateTime);
 
                                                 $isOnline = $workshop->session_format == 'online';
@@ -2736,11 +2740,16 @@
                                                 @else
                                                     @php
                                                         $duration = $startDateTime->diff($endDateTime);
-                                                        //$hours = $duration->h;
-                                                        //$minutes = $duration->i;
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+
                                                     @endphp
 
-                                                    @if($duration->days || $duration->h || $duration->i)
+                                                    {{ $hourLabel . $minuteLabel }}
+
+                                                    {{-- @if($duration->days || $duration->h || $duration->i)
                                                         @if($duration->days)
                                                             {{ $duration->days }}d
                                                         @endif
@@ -2753,17 +2762,8 @@
                                                             {{ $duration->i }}m
                                                         @endif
 
-                                                    @endif
-
-
-                                                    {{-- @if($hours > 0 || $minutes > 0)
-                                                        @if($hours > 0)
-                                                            {{ $hours }} {{ \Str::plural('hour', $hours) }}
-                                                        @endif
-                                                        @if($minutes > 0)
-                                                            {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                        @endif
-                                                    @endif --}}
+                                                    @endif  --}}
+                                                     
                                                 @endif
                                                 </div>
                                                 @if(!empty($regDeadline) && !$is_booked)
@@ -2909,23 +2909,13 @@
                                 </div>
                             </div>
                             @php
-                                $tz = 'UTC';
+                                $tz = event_timezone($latestCourse->time_zone);
                                 $now = \Carbon\Carbon::now($tz);
                                 $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date, $tz);
                                 $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz);
-
-                                // $diffInDays = $startDateTime->diffInDays($endDateTime);
-
-                               // $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
-                                $duration = $startDateTime->diff($endDateTime);
-
-                               // $hours = floor($totalMinutes / 60);
-                                //$minutes = $totalMinutes % 60;
-
-                                // round weeks
-                                // $weeks = max(1, round($diffInDays / 7));
-
-                                // $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
+                                if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                    $endDateTime->addDay(); // handle overnight event
+                                } 
 
                                 $formats = [
                                     'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
@@ -2992,7 +2982,17 @@
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
                                                         {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
-                                                        @if($duration->days || $duration->h || $duration->i)
+
+                                                        @php
+                                                            $duration = $startDateTime->diff($endDateTime);
+                                                            $hours = $duration->h;
+                                                            $minutes = $duration->i;
+                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+
+                                                        @endphp
+                                                       {{ $hourLabel . $minuteLabel }}
+                                                        {{-- @if($duration->days || $duration->h || $duration->i)
                                                             &middot;
                                                             @if($duration->days)
                                                                 {{ $duration->days }}d
@@ -3006,16 +3006,8 @@
                                                                 {{ $duration->i }}m
                                                             @endif
 
-                                                        @endif
-                                                        {{-- @if($hours > 0 || $minutes > 0)
-                                                        &middot;
-                                                            @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                            @endif
-                                                            @if($minutes > 0)
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                            @endif
                                                         @endif --}}
+                                                         
                                                     </span>
                                                 </div>
                                             </div>
@@ -3203,24 +3195,18 @@
                                             </div>
                                             <div class="thumb-overlay"></div>
                                             @php
-                                                $tz = 'UTC';
+                                                $tz = event_timezone($course->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
                                                 $startDateTime = \Carbon\Carbon::parse($course->start_date, $tz);
                                                 $endDateTime = \Carbon\Carbon::parse($course->end_date, $tz);
 
-                                                $totalMinutes = $startDateTime->diffInMinutes($endDateTime);
-                                                $duration = $startDateTime->diff($endDateTime);
-
-                                                $hours = floor($totalMinutes / 60);
-                                                $minutes = $totalMinutes % 60;
-                                                //$isEnded = $now->greaterThan($endDateTime);
-
-                                                // $diffInDays = $startDateTime->diffInDays($endDateTime);
-
-                                                // // round weeks
-                                                // $weeks = max(1, round($diffInDays / 7));
-
-                                                // $duration = $weeks . ' week' . ($weeks > 1 ? 's' : '');
+                                                if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                } 
+                                                
+                                                //$duration = $startDateTime->diff($endDateTime); 
+                                                
+                                                //$isEnded = $now->greaterThan($endDateTime); 
 
                                                 $isOnline = $course->session_format == 'online';
                                                 $isInPerson = $course->session_format == 'in_person';
@@ -3282,7 +3268,17 @@
                                                 <div class="item"><i class="fi fi-rr-stats"></i>
                                                     Duration
                                                     <strong>
-                                                        @if($duration->days || $duration->h || $duration->i)
+                                                        @php
+                                                            $duration = $startDateTime->diff($endDateTime);
+                                                            $hours = $duration->h;
+                                                            $minutes = $duration->i;
+                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+
+                                                        @endphp
+                                                       {{ $hourLabel . $minuteLabel }}
+                                                        
+                                                        {{-- @if($duration->days || $duration->h || $duration->i)
                                                             @if($duration->days)
                                                                 {{ $duration->days }}d
                                                             @endif
@@ -3295,15 +3291,8 @@
                                                                 {{ $duration->i }}m
                                                             @endif
 
-                                                        @endif
-                                                        {{-- @if($hours > 0 || $minutes > 0)
-                                                            @if($hours > 0)
-                                                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                                            @endif
-                                                            @if($minutes > 0)
-                                                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
-                                                            @endif
                                                         @endif --}}
+                                                         
                                                     </strong>
                                                     @if(!empty($regDeadline) && !$is_booked)
                                                         <div class="col-auto">

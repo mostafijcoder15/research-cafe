@@ -1474,9 +1474,9 @@
                                             }
                                         @endphp
                                         <span class="stat-value">
-                                            {{ $start && $end 
-                                            ? $start->format('g') . '–' . $end->format('g A') 
-                                            : ($start ? $start->format('g A') : '') }}
+                                            {{ $start->format('g:i A') }}
+                                            -
+                                            {{ $end->format('g:i A') }}
                                         </span>
                                         <span class="stat-label">Time</span>
                                     </div>
@@ -1487,12 +1487,10 @@
                                                     $diff = $start->diff($end);
                                                     $hours = $diff->h;
                                                     $minutes = $diff->i;
-                                                @endphp
-
-                                                {{ 
-                                                    ($hours ? $hours . ' hrs ' : '') . 
-                                                    ($minutes ? $minutes . ' min' : '') 
-                                                }}
+                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                @endphp 
+                                                {{ $hourLabel }}{{ $minuteLabel }}
                                             @endif
                                         </span>
                                         <span class="stat-label">Duration</span>
@@ -1555,12 +1553,19 @@
                             </div>
                         </div>
                         <div class="action-box">
-                            <div class="action_btn">
+                            @if(!$isPublished)
+                                <div class="action_btn" data-tooltip="Publish">
+                                    <a href="javascript:void()" class="publish_conntent" data-id="{{$workshopDetails->id}}">
+                                        <i class="fi fi-rr-rocket"></i>
+                                    </a>
+                                </div>
+                            @endif
+                            <div class="action_btn" data-tooltip="Edit">
                                 <a href="{{ url('/admin/workshop/edit/'.$workshopDetails->id)}}" class="">
                                     <i class="fi fi-rr-pencil"></i>
                                 </a>
                             </div>
-                            <div class="action_btn">
+                            <div class="action_btn" data-tooltip="Delete">
                                 <a href="javascript:void()" class="delete_workshop" data-id="{{$workshopDetails->id}}">
                                     <i class="fi fi-rr-trash"></i>
                                 </a>
@@ -1853,23 +1858,22 @@
                                 <div class="info-row">
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
-                                    @php
-                                        // Full start→end difference (not DateInterval h/i, which ignores days)
-                                        $totalMinutes = abs($startDate->diffInMinutes($endDate));
-                                        $hours = intdiv($totalMinutes, 60);
-                                        $mins = $totalMinutes % 60;
+                                    @php  
+                                        $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz);
+
+                                        $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz);
+
+                                        if ($start && $end && $end->lessThan($start)) {
+                                            $end->addDay(); // handle overnight event
+                                        }
+                                        $diff = $start->diff($end);
+                                        $hours = $diff->h;
+                                        $minutes = $diff->i;
+                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                     @endphp
                                     <span class="info-val">
-                                        @if($totalMinutes <= 0)
-                                            —
-                                        @elseif($hours > 0 && $mins > 0)
-                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
-                                        @elseif($hours > 0)
-                                            {{ $hours }} {{ \Str::plural('Hour', $hours) }}
-                                        @else
-                                            {{ $mins }} {{ \Str::plural('min', $mins) }}
-                                        @endif
+                                        {{ $hourLabel }}{{ $minuteLabel }}
                                     </span>
                                 </div>
                                  
@@ -2419,7 +2423,35 @@
                 }
             });
         });
-     
+
+        $('.publish_conntent').on('click', function(){
+            var id = $(this).attr("data-id");
+            var form_data={
+                _token: "{{ csrf_token() }}",
+                publish_id: id,
+            }
+            swal({
+                title: "Publish this workshop?",
+                text: "It will become visible to members and registration will open.",
+                type: "info",
+                showCancelButton: true,
+                confirmButtonClass: "btn-success",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes, publish!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('admin.ajax-post', ['name'=>'publish_content']) }}",form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        window.location.reload();
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+
     });
 </script>
 @endpush

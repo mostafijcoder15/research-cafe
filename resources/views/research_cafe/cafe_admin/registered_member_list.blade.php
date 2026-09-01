@@ -64,6 +64,28 @@
 	flex-shrink: 0;
     margin-right: 6px;
 }
+/* ── Date filters (Joining / Login) ── */
+.date-filter{
+    display: inline-flex;
+}
+.date-input{
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    background: #fff;
+    color: #161c2d;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.date-input::placeholder{
+    color: var(--text-muted, #9ca3af);
+}
+.date-input:focus{
+    border-color: var(--accent, #4f46e5);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+}
 </style>
 @endpush
 @section('content')
@@ -115,7 +137,25 @@
                         <p class="result-count mb-0"></p>
 
                         {{-- <form method="GET" id="filterForm"> --}}
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <div class="date-filter">
+                                    <input
+                                        class="date-input flatpickr-input"
+                                        type="text"
+                                        name="joining_date"
+                                        id="joiningDate"
+                                        placeholder="Joining Date"
+                                        autocomplete="off">
+                                </div>
+                                <div class="date-filter">
+                                    <input
+                                        class="date-input flatpickr-input"
+                                        type="text"
+                                        name="login_date"
+                                        id="loginDate"
+                                        placeholder="Login Date"
+                                        autocomplete="off">
+                                </div>
                                 <div class="search-wrap">
                                     <i class="fi fi-rr-search"></i>
                                     <input
@@ -163,10 +203,14 @@
         function loadMembers(){
             let searchInput = $('#searchInput').val();
             let sortSelecte = $('#sortSelecte option:selected').val();
+            let joiningDate = $('#joiningDate').val();
+            let loginDate = $('#loginDate').val();
 
             let obj = {
                 search: searchInput,
                 sort: sortSelecte,
+                joining_date: joiningDate,
+                login_date: loginDate,
             };
 
             let form_data = $.param(obj);
@@ -176,6 +220,8 @@
                 // restore values after content reload
                 $('#searchInput').val(searchInput);
                 $('#sortSelecte').val(sortSelecte);
+                $('#joiningDate').val(joiningDate);
+                $('#loginDate').val(loginDate);
             });
         }
 
@@ -187,6 +233,23 @@
         // sort change
         $('#sortSelecte').on('change', function () {
             loadMembers();
+        });
+
+        // date filters (Flatpickr)
+        $('#joiningDate').flatpickr({
+            dateFormat: 'Y-m-d',
+            allowInput: true,
+            onChange: function() {
+                loadMembers();
+            }
+        });
+
+        $('#loginDate').flatpickr({
+            dateFormat: 'Y-m-d',
+            allowInput: true,
+            onChange: function() {
+                loadMembers();
+            }
         });
 
         $(document).on('click', '.delete_member', function () {

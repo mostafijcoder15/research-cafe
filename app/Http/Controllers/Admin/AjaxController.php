@@ -957,6 +957,20 @@ class AjaxController extends Controller
                 ['msg'=>'Deleted successfully.']
             );
 
+        }elseif($name=="publish_content"){
+
+            $event = Event::findOrFail($req->publish_id);
+
+            $event->action_type = 'publish';
+            if (empty($event->published_at)) {
+                $event->published_at = Carbon::now();
+            }
+            $event->save();
+
+            return response(
+                ['msg'=>'Published successfully.']
+            );
+
         }elseif($name=="create_membership_event"){
             $validator=\Validator::make($req->all(), [
                 'member_id' =>'required',

@@ -803,7 +803,7 @@
                                                         @elseif($event->action_type =='publish')
                                                             <span class="gen-badge green">Published</span>
                                                         @else
-                                                            <span class="gen-badge orange">Draft</span>
+                                                            <span class="gen-badge orange">Saved</span>
                                                         @endif
                                                     @endif
                                                 </td>
@@ -1077,7 +1077,7 @@
                                                         @elseif($event->action_type =='publish')
                                                             <span class="gen-badge green">Published</span>
                                                         @else
-                                                            <span class="gen-badge orange">Draft</span>
+                                                            <span class="gen-badge orange">Saved</span>
                                                         @endif
                                                     @endif
                                                 </td>
@@ -1352,7 +1352,7 @@
                                                         @elseif($event->action_type =='publish')
                                                             <span class="gen-badge green">Published</span>
                                                         @else
-                                                            <span class="gen-badge orange">Draft</span>
+                                                            <span class="gen-badge orange">Saved</span>
                                                         @endif
                                                     @endif
                                                 </td>
