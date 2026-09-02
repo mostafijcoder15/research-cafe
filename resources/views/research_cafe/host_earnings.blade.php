@@ -19,9 +19,10 @@
 }
 .hero .hero-stats {
     flex-flow: wrap;
+    justify-content: right;
 }
 .hero .stat-card {
-    min-width: 10.25rem;
+    min-width: 11.5rem;
 }
 .hero .stat-card.workshop {
     background: var(--success-soft);
@@ -559,34 +560,34 @@
                                 <div class="sec-eyebrow">Overview</div>
                                 <h1>Your Earning Summary</h1>
                                 <p class="hero-sub mb-0">You've earned <span class="bold">£1,820</span> this year across <span class="bold">14 sessions</span>.</p>
-                                <p class="hero-sub mb-0"><i class="fi fi-rr-duration me-2"></i><span class="bold">2 sessions</span> delivered, but payment is awaiting.</p>
-                                <p class="hero-sub"><i class="fi fi-rr-duration me-2"></i><span class="bold">10 consultation</span> delivered, but payment is awaiting.</p>
+                                <p class="hero-sub mb-0"><i class="fi fi-rr-duration me-2"></i><span class="bold">2 workshop sessions</span> delivered, payment awaiting</p>
+                                <p class="hero-sub"><i class="fi fi-rr-duration me-2"></i><span class="bold">10 consultations</span> delivered, payment awaiting</p>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-7">
                                 <div class="hero-stats">
                                     <div class="stat-card workshop">
                                         <div class="stat-value">10</div>
-                                        <div class="stat-label">Workshop Delivered</div>
+                                        <div class="stat-label">Workshops delivered</div>
                                     </div>
                                     <div class="stat-card course">
                                         <div class="stat-value">10</div>
-                                        <div class="stat-label">Course Delivered</div>
+                                        <div class="stat-label">Courses delivered</div>
                                     </div>
                                     <div class="stat-card consultation">
                                         <div class="stat-value">100</div>
-                                        <div class="stat-label">Consultation Session</div>
+                                        <div class="stat-label">Consultations delivered</div>
                                     </div>
                                     <div class="stat-card workshop">
                                         <div class="stat-value">£500</div>
-                                        <div class="stat-label">Workshop</div>
+                                        <div class="stat-label">Workshop earnings</div>
                                     </div>
                                     <div class="stat-card course">
                                         <div class="stat-value">£750</div>
-                                        <div class="stat-label">Course</div>
+                                        <div class="stat-label">Course earnings</div>
                                     </div>
                                     <div class="stat-card consultation">
                                         <div class="stat-value">£1300</div>
-                                        <div class="stat-label">Consultaion</div>
+                                        <div class="stat-label">Consultaion earnings</div>
                                     </div>
                                 </div>
                             </div>
