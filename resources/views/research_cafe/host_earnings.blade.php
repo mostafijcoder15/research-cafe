@@ -263,6 +263,12 @@
     white-space: nowrap;
     display: flex;
 }
+.data-card .card-header .counter .item .fi {
+    top: 1.5px;
+    position: relative;
+    margin-right: 6px;
+    font-size: 12px;
+}
 .data-card .card-header .counter .item .count {
     background: #fff;
     border-radius: 10px;
@@ -879,6 +885,7 @@
                                 <div class="sec-label">Session Earnings Breakdown</div>
                                 <div class="card-header-right">
                                     <div class="table-toolbar">
+                                        <input type="text" class="t-filter-sel date_range" name="date_range" placeholder="Select date range" autocomplete="off">
                                         <select class="t-filter-sel" onchange="filterTable(this.value)">
                                             <option value="all">All Types</option>
                                             <option value="consultation">Consultation</option>
@@ -895,12 +902,18 @@
                                 </div>
                                 <div class="counter">
                                     <div class="item">
+                                        <i class="fi fi-rr-check d-flex fi-2"></i>
                                         Completed
                                         <span class="count">3</span>
                                     </div>
                                     <div class="item">
+                                        <i class="fi fi-rr-ban d-flex fi-2"></i>
                                         Cancelled
                                         <span class="count">1</span>
+                                    </div>
+                                    <div class="item">
+                                        Total Amount
+                                        <span class="count">£5525</span>
                                     </div>
                                 </div>
                             </div>
@@ -917,12 +930,13 @@
                                         <thead>
                                             <tr>
                                                 <th>&nbsp;</th>
-                                                <th style="width: 35%;">Session</th>
-                                                <th style="width: 15%;">Date</th>
+                                                <th style="width: 33%;">Session</th>
+                                                <th style="width: 17%;">Date</th>
                                                 <th class="text-center">Attendee</th>
                                                 <th class="text-end">Gross</th>
                                                 <th class="text-end">Platform (30%)</th>
                                                 <th class="text-end">Your Share (70%)</th>
+                                                <th class="text-center">Invoice</th>
                                                 <th class="text-center">Status</th>
                                             </tr>
                                         </thead>
@@ -943,10 +957,22 @@
                                                 </td>
                                                 <td class="text-center">12</td>
                                                 <td class="text-end">£252</td>
-                                                <td class="text-end">− £75.60</td>
+                                                <td class="text-end">
+                                                    − £75.60
+                                                    <div class="light-text mt-1">15%</div>
+                                                    <div class="gen-badge mt-1">15% Bonus</div>
+                                                </td>
                                                 <td class="text-end">£176.40</td>
                                                 <td class="text-center">
+                                                    <div class="d-inline-flex gap-1">
+                                                        <a href="javascript:void()" class="act-btn" title="Invoice">
+                                                            <i class="fi fi-rr-file-invoice-dollar"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
                                                     <span class="gen-badge green">Paid</span>
+                                                    <div class="light-text">25 Feb 2026</div>
                                                 </td>
                                             </tr>
                                             <tr data-type="course">
@@ -965,10 +991,22 @@
                                                 </td>
                                                 <td class="text-center">18</td>
                                                 <td class="text-end">£540</td>
-                                                <td class="text-end">− £162.00</td>
+                                                <td class="text-end">
+                                                    − £162.00
+                                                    <div class="light-text mt-1">15%</div>
+                                                    <div class="gen-badge mt-1">15% Bonus</div>
+                                                </td>
                                                 <td class="text-end">£378.00</td>
                                                 <td class="text-center">
+                                                    <div class="d-inline-flex gap-1">
+                                                        <a href="javascript:void()" class="act-btn" title="Invoice">
+                                                            <i class="fi fi-rr-file-invoice-dollar"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
                                                     <span class="gen-badge green">Paid</span>
+                                                    <div class="light-text">25 Feb 2026</div>
                                                 </td>
                                             </tr>
                                             <tr data-type="workshop">
@@ -987,10 +1025,18 @@
                                                 </td>
                                                 <td class="text-center">11</td>
                                                 <td class="text-end">£275</td>
-                                                <td class="text-end">− £82.50</td>
+                                                <td class="text-end">
+                                                    − £82.50
+                                                    <div class="light-text mt-1">15%</div>
+                                                    <div class="gen-badge mt-1">15% Bonus</div>
+                                                </td>
                                                 <td class="text-end">£192.50</td>
                                                 <td class="text-center">
+                                                    —
+                                                </td>
+                                                <td class="text-center">
                                                     <span class="gen-badge green">Paid</span>
+                                                    <div class="light-text">25 Feb 2026</div>
                                                 </td>
                                             </tr>
                                             <tr data-type="consultation">
@@ -1009,10 +1055,22 @@
                                                 </td>
                                                 <td class="text-center">9</td>
                                                 <td class="text-end">£189</td>
-                                                <td class="text-end">− £56.70</td>
+                                                <td class="text-end">
+                                                    − £56.70
+                                                    <div class="light-text mt-1">15%</div>
+                                                    <div class="gen-badge mt-1">15% Bonus</div>
+                                                </td>
                                                 <td class="text-end">£132.30</td>
                                                 <td class="text-center">
+                                                    <div class="d-inline-flex gap-1">
+                                                        <a href="javascript:void()" class="act-btn" title="Invoice">
+                                                            <i class="fi fi-rr-file-invoice-dollar"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
                                                     <span class="gen-badge green">Paid</span>
+                                                    <div class="light-text">25 Feb 2026</div>
                                                 </td>
                                             </tr>
                                             <tr data-type="course">
@@ -1031,10 +1089,18 @@
                                                 </td>
                                                 <td class="text-center">14</td>
                                                 <td class="text-end">£420</td>
-                                                <td class="text-end">− £126.00</td>
+                                                <td class="text-end">
+                                                    − £126.00
+                                                    <div class="light-text mt-1">15%</div>
+                                                    <div class="gen-badge mt-1">15% Bonus</div>
+                                                </td>
                                                 <td class="text-end">£294.00</td>
                                                 <td class="text-center">
+                                                    —
+                                                </td>
+                                                <td class="text-center">
                                                     <span class="gen-badge green">Paid</span>
+                                                    <div class="light-text">25 Feb 2026</div>
                                                 </td>
                                             </tr>
                                             <tr data-type="consultation">
@@ -1053,8 +1119,15 @@
                                                 </td>
                                                 <td class="text-center">10</td>
                                                 <td class="text-end">£300</td>
-                                                <td class="text-end">− £90.00</td>
+                                                <td class="text-end">
+                                                    − £90.00
+                                                    <div class="light-text mt-1">15%</div>
+                                                    <div class="gen-badge mt-1">15% Bonus</div>
+                                                </td>
                                                 <td class="text-end">£210.00</td>
+                                                <td class="text-center">
+                                                    —
+                                                </td>
                                                 <td class="text-center">
                                                     <span class="gen-badge dark-blue">Processing</span>
                                                 </td>
@@ -1076,6 +1149,9 @@
                                                 <td class="text-center">3</td>
                                                 <td class="text-end">—</td>
                                                 <td class="text-end">—</td>
+                                                <td class="text-center">
+                                                    —
+                                                </td>
                                                 <td class="text-end">—</td>
                                                 <td class="text-center">
                                                     <span class="gen-badge orange">Pending</span>
@@ -1111,6 +1187,13 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 <script>
+$(document).ready(function () { 
+    $(".date_range").flatpickr({
+        mode: "range",
+        dateFormat: 'd-m-Y',
+        allowInput: false
+    });
+});
 // ── PERIOD TOGGLE ──
 function setPeriod(period, btn) {
     document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
