@@ -127,6 +127,10 @@
         background: var(--accent-soft);
         color: var(--accent-c);
     }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .gen-badge.event{
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
     .rc-card .rc-card-body .list-rows .list-row .type-event {
         color: var(--primary);
         font-size: 12px;
@@ -505,9 +509,11 @@
                                                     {{ $event->title }}
                                                     <div class="mt-1">
                                                         @if($event->create_type=="workshop")
-                                                        <span class="gen-badge workshop me-1">Workshop</span>
+                                                            <span class="gen-badge workshop me-1">Workshop</span>
                                                         @elseif($event->create_type=="course")
-                                                        <span class="gen-badge course me-1">Course</span>
+                                                            <span class="gen-badge course me-1">Course</span>
+                                                        @elseif($event->create_type=="event")
+                                                            <span class="gen-badge event me-1">Event</span>
                                                         @endif
                                                         <span class="light-text mt-0">
                                                             @if($event->hostMember)

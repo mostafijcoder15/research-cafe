@@ -396,16 +396,16 @@ font-size: .9rem;
                         <div class="row">
                             <div class="col-md-9">
                                 <div class="float_item mt-2 no_logo">
-                                    <input type="text" id="search_text" name="search_text" placeholder="" autocomplete="off">
+                                    <input type="text" id="search_text" name="search_text" value="{{ request('search_text') }}" placeholder="" autocomplete="off">
                                     <label for="search_text">Search by course name or keywords</label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
                                     <select name="format" id="session_format">
-                                        <option disabled selected value="">Choose one....</option>
-                                        <option value="online">Online</option>
-                                        <option value="in_person">In Person</option>
+                                        <option value="" {{ !request('format') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="online" {{ request('format') === 'online' ? 'selected' : '' }}>Online</option>
+                                        <option value="in_person" {{ request('format') === 'in_person' ? 'selected' : '' }}>In Person</option>
                                     </select>
                                     <label for="session_format">Choose Format</label>
                                 </div>
@@ -414,16 +414,20 @@ font-size: .9rem;
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
-                                    <input type="text" id="date_range" class="date-range" name="date_range" placeholder="" autocomplete="off">
+                                    <input type="text" id="date_range" class="date-range" name="date_range" value="{{ request('date_range') }}" placeholder="" autocomplete="off">
                                     <label for="date_range">Search by Date</label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
                                     <select name="suitable_for" id="suitable_for">
-                                        <option disabled selected value="">Choose one....</option>
-                                        <option value="">Opt one</option>
-                                        <option value="">Opt two</option>
+                                        <option value="" {{ !request('suitable_for') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="1" {{ request('suitable_for') == '1' ? 'selected' : '' }}>Student</option>
+                                        <option value="2" {{ request('suitable_for') == '2' ? 'selected' : '' }}>PhD Applicant</option>
+                                        <option value="3" {{ request('suitable_for') == '3' ? 'selected' : '' }}>PhD Candidate</option>
+                                        <option value="4" {{ request('suitable_for') == '4' ? 'selected' : '' }}>Post Doctoral Researcher</option>
+                                        <option value="5" {{ request('suitable_for') == '5' ? 'selected' : '' }}>Academic Faculty</option>
+                                        <option value="6" {{ request('suitable_for') == '6' ? 'selected' : '' }}>Research Professional</option>
                                     </select>
                                     <label for="suitable_for">Suitable For</label>
                                 </div>
@@ -431,9 +435,9 @@ font-size: .9rem;
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
                                     <select name="admission_type" id="admission_type">
-                                        <option disabled selected value="">Choose one....</option>
-                                        <option value="free">Free</option>
-                                        <option value="paid">Paid</option>
+                                        <option value="" {{ !request('admission_type') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="free" {{ request('admission_type') === 'free' ? 'selected' : '' }}>Free</option>
+                                        <option value="paid" {{ request('admission_type') === 'paid' ? 'selected' : '' }}>Paid</option>
                                     </select>
                                     <label for="admission_type">Admission Type</label>
                                 </div>
@@ -441,9 +445,9 @@ font-size: .9rem;
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
                                     <select name="audience_country" id="audience_country">
-                                        <option disabled selected value="">Choose one....</option>
+                                        <option value="" {{ !request('audience_country') ? 'selected' : '' }} disabled>Choose one....</option>
                                         @foreach($countries as $country)
-                                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                            <option value="{{ $country->id }}" {{ (string) request('audience_country') === (string) $country->id ? 'selected' : '' }}>{{ $country->name }}</option>
                                         @endforeach
                                     </select>
                                     <label for="audience_country">Audience Country</label>
@@ -452,7 +456,7 @@ font-size: .9rem;
                         </div>
                         <div class="row mt-3">
                             <div class="col-md-12 text-end">
-                                <a href="javascript:void(0)" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
+                                <a href="{{ route('cafe-all-course') }}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
                                 <button type="button" class="btn gen_btn search_button">Search</button>
                             </div>
                         </div>
@@ -563,6 +567,7 @@ font-size: .9rem;
                                                         $hostType = 'Organisation';
                                                     }
                                                 @endphp
+                                                @if(!empty($event->host_member_id) || !empty($event->host_company_id))
                                                 <div class="flex-box host-box drop-pop">
                                                     <div class="flex-icon">
                                                         @php
@@ -596,6 +601,7 @@ font-size: .9rem;
                                                         @endif
                                                     </div>
                                                 </div>
+                                                @endif
                                                 {{-- <div class="icon-text">
                                                     @if($hostName)
                                                         @php
@@ -662,12 +668,33 @@ font-size: .9rem;
 @push('js')
 <script>
 $(document).ready(function () {
-    // Date range picker
     $(".date-range").flatpickr({
         mode: 'range',
         dateFormat: 'd-m-Y',
         minDate: 'today',
-        allowInput: false
+        allowInput: false,
+        defaultDate: @json(request('date_range') ? explode(' to ', request('date_range')) : [])
+    });
+
+    $('.search_button').on('click', function () {
+        var params = new URLSearchParams();
+        var searchText = $('#search_text').val().trim();
+        var format = $('#session_format').val();
+        var dateRange = $('#date_range').val().trim();
+        var suitableFor = $('#suitable_for').val();
+        var admissionType = $('#admission_type').val();
+        var audienceCountry = $('#audience_country').val();
+
+        if (searchText) params.set('search_text', searchText);
+        if (format) params.set('format', format);
+        if (dateRange) params.set('date_range', dateRange);
+        if (suitableFor) params.set('suitable_for', suitableFor);
+        if (admissionType) params.set('admission_type', admissionType);
+        if (audienceCountry) params.set('audience_country', audienceCountry);
+
+        var baseUrl = @json(route('cafe-all-course'));
+        var query = params.toString();
+        window.location.href = query ? baseUrl + '?' + query : baseUrl;
     });
 });
 </script>

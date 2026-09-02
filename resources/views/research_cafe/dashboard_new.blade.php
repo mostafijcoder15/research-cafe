@@ -2132,7 +2132,8 @@
                                                     && $eventCountryId > 0
                                                     && (int) $cafeUser->present_location === $eventCountryId
                                                 );
-                                            $eventNeedsValidationGate = $eventIsInPerson && (!$eventAudienceMatches || !$eventLocationMatches);
+                                            // Audience applies to online + in-person; location only for in-person
+                                                $eventNeedsValidationGate = !$eventAudienceMatches || ($eventIsInPerson && !$eventLocationMatches);
                                         @endphp
                                         <a href="{{ $eventNeedsValidationGate ? 'javascript:void(0)' : $eventReserveUrl }}"
                                            @if(!$isClosed && !$isFull && $eventNeedsValidationGate)
@@ -2732,7 +2733,8 @@
                                                         && $workshopCountryId > 0
                                                         && (int) $cafeUser->present_location === $workshopCountryId
                                                     );
-                                                $workshopNeedsValidationGate = $workshopIsInPerson && (!$workshopAudienceMatches || !$workshopLocationMatches);
+                                                // Audience applies to online + in-person; location only for in-person
+                                                $workshopNeedsValidationGate = !$workshopAudienceMatches || ($workshopIsInPerson && !$workshopLocationMatches);
                                             @endphp
                                             <a href="{{ $workshopNeedsValidationGate ? 'javascript:void(0)' : $workshopReserveUrl }}"
                                                @if(!$isClosed && !$isFull && $workshopNeedsValidationGate)
@@ -2897,6 +2899,7 @@
                                                         $hostType = 'Organisation';
                                                     }
                                                 @endphp
+                                                @if(!empty($workshop->host_member_id) || !empty($workshop->host_company_id))
                                                 <div class="flex-box host-box drop-pop">
                                                     <div class="flex-icon">
                                                         @php
@@ -2930,6 +2933,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
+                                                @endif
 
                                                 @php
                                                     $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
@@ -3315,7 +3319,8 @@
                                                             && $courseCountryId > 0
                                                             && (int) $cafeUser->present_location === $courseCountryId
                                                         );
-                                                    $courseNeedsValidationGate = $courseIsInPerson && (!$courseAudienceMatches || !$courseLocationMatches);
+                                                    // Audience applies to online + in-person; location only for in-person
+                                                    $courseNeedsValidationGate = !$courseAudienceMatches || ($courseIsInPerson && !$courseLocationMatches);
                                                 @endphp
                                                 <a href="{{ $courseNeedsValidationGate ? 'javascript:void(0)' : $courseReserveUrl }}"
                                                    @if(!$isClosed && !$isFull && $courseNeedsValidationGate)
@@ -3491,6 +3496,7 @@
                                                     }
                                                 @endphp
 
+                                                @if(!empty($course->host_member_id) || !empty($course->host_company_id))
                                                 <div class="flex-box host-box drop-pop">
                                                     <div class="flex-icon">
                                                         @php
@@ -3524,6 +3530,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
+                                                @endif
 
                                                 @php
                                                     $hasSpeakers = $course->speakers && $course->speakers->isNotEmpty();
@@ -3709,8 +3716,8 @@ document.addEventListener('click', () => {
 
         if (!audienceMatches) {
             var audienceText = (itemLabel === 'event')
-                ? 'This <strong style="color:#000;">event</strong> is suitable for <strong style="color:#000;">' + eventAudience + '</strong> only.'
-                : 'This <strong style="color:#000;">' + itemLabel + '</strong> is designed for <strong style="color:#000;">' + eventAudience + '</strong> Only.';
+                ? '<span style="color:#000;">This <strong>event</strong> is suitable for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> only.</span>'
+                : '<span style="color:#000;">This <strong>' + itemLabel + '</strong> is designed for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> Only.</span>';
 
             swal({
                 title: "You're not eligible",
@@ -3729,8 +3736,7 @@ document.addEventListener('click', () => {
 
         swal({
             title: 'Location Check',
-            text: 'This is an in-person <strong>' + itemLabel + '</strong> in <strong style="color:#000;">' + eventLocation + '</strong>.<br>' +
-                  'Your current location is showing as <strong style="color:#000;">' + currentLocation + '</strong>.',
+            text: '<span style="color:#000;">This is an in-person <strong>' + itemLabel + '</strong> in <strong>' + eventLocation + '</strong>.</span><br><span style="color:#000;">Your current location is showing as <strong>' + currentLocation + '</strong>.</span>',
             html: true,
             type: 'warning',
             confirmButtonText: 'OK'

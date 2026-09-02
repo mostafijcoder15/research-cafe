@@ -210,7 +210,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.event_details');
     }
 
-    public function researchAllEvent(){
+    public function researchAllEvent(Request $request){
 
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
@@ -226,15 +226,64 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_EVENT)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
-            //->where('start_date', '>=', $now)
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        if ($request->filled('search_text')) {
+            $search = trim($request->search_text);
+            $baseQuery->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('summary', 'like', '%' . $search . '%')
+                    ->orWhereHas('tags', function ($tagQuery) use ($search) {
+                        $tagQuery->where('tag', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+
+        if ($request->filled('format')) {
+            $baseQuery->where('session_format', $request->format);
+        }
+
+        if ($request->filled('admission_type')) {
+            $baseQuery->where('admission_type', $request->admission_type);
+        }
+
+        if ($request->filled('audience_country')) {
+            $countryId = (int) $request->audience_country;
+            $baseQuery->where(function ($q) use ($countryId) {
+                $q->where('audience_country', $countryId)
+                    ->orWhere('audience_country', 1000);
+            });
+        }
+
+        if ($request->filled('suitable_for')) {
+            $audienceId = (int) $request->suitable_for;
+            $baseQuery->whereHas('audiences', function ($q) use ($audienceId) {
+                $q->where('audience', $audienceId);
+            });
+        }
+
+        if ($request->filled('date_range')) {
+            $parts = preg_split('/\s+to\s+/i', trim($request->date_range));
+            try {
+                if (count($parts) >= 2) {
+                    $startDate = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $endDate = Carbon::createFromFormat('d-m-Y', trim($parts[1]))->toDateString();
+                    $baseQuery->whereDate('start_date', '>=', $startDate)
+                        ->whereDate('start_date', '<=', $endDate);
+                } elseif (!empty(trim($parts[0] ?? ''))) {
+                    $date = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $baseQuery->whereDate('start_date', $date);
+                }
+            } catch (\Exception $e) {
+                // Ignore invalid date range input
+            }
+        }
 
         $events = (clone $baseQuery)
-                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
                 ->orderBy('start_date', 'asc')
-                ->paginate(10);
+                ->paginate(10)
+                ->appends($request->query());
 
         $totalUpcoming = (clone $baseQuery)->count();
 
@@ -262,7 +311,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.all_event', $data);
     }
 
-    public function researchAllCourse(){
+    public function researchAllCourse(Request $request){
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
@@ -277,15 +326,64 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_COURSE)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
-            //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        if ($request->filled('search_text')) {
+            $search = trim($request->search_text);
+            $baseQuery->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('summary', 'like', '%' . $search . '%')
+                    ->orWhereHas('tags', function ($tagQuery) use ($search) {
+                        $tagQuery->where('tag', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+
+        if ($request->filled('format')) {
+            $baseQuery->where('session_format', $request->format);
+        }
+
+        if ($request->filled('admission_type')) {
+            $baseQuery->where('admission_type', $request->admission_type);
+        }
+
+        if ($request->filled('audience_country')) {
+            $countryId = (int) $request->audience_country;
+            $baseQuery->where(function ($q) use ($countryId) {
+                $q->where('audience_country', $countryId)
+                    ->orWhere('audience_country', 1000);
+            });
+        }
+
+        if ($request->filled('suitable_for')) {
+            $audienceId = (int) $request->suitable_for;
+            $baseQuery->whereHas('audiences', function ($q) use ($audienceId) {
+                $q->where('audience', $audienceId);
+            });
+        }
+
+        if ($request->filled('date_range')) {
+            $parts = preg_split('/\s+to\s+/i', trim($request->date_range));
+            try {
+                if (count($parts) >= 2) {
+                    $startDate = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $endDate = Carbon::createFromFormat('d-m-Y', trim($parts[1]))->toDateString();
+                    $baseQuery->whereDate('start_date', '>=', $startDate)
+                        ->whereDate('start_date', '<=', $endDate);
+                } elseif (!empty(trim($parts[0] ?? ''))) {
+                    $date = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $baseQuery->whereDate('start_date', $date);
+                }
+            } catch (\Exception $e) {
+                // Ignore invalid date range input
+            }
+        }
 
         $events = (clone $baseQuery)
                 ->orderBy('start_date', 'asc')
-                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
-                ->paginate(10);
+                ->paginate(10)
+                ->appends($request->query());
 
         $totalUpcoming = (clone $baseQuery)->count();
 
@@ -312,7 +410,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.all_course', $data);
     }
 
-    public function researchAllWorkshop(){
+    public function researchAllWorkshop(Request $request){
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
@@ -327,15 +425,64 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
-            //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        if ($request->filled('search_text')) {
+            $search = trim($request->search_text);
+            $baseQuery->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('summary', 'like', '%' . $search . '%')
+                    ->orWhereHas('tags', function ($tagQuery) use ($search) {
+                        $tagQuery->where('tag', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+
+        if ($request->filled('format')) {
+            $baseQuery->where('session_format', $request->format);
+        }
+
+        if ($request->filled('admission_type')) {
+            $baseQuery->where('admission_type', $request->admission_type);
+        }
+
+        if ($request->filled('audience_country')) {
+            $countryId = (int) $request->audience_country;
+            $baseQuery->where(function ($q) use ($countryId) {
+                $q->where('audience_country', $countryId)
+                    ->orWhere('audience_country', 1000);
+            });
+        }
+
+        if ($request->filled('suitable_for')) {
+            $audienceId = (int) $request->suitable_for;
+            $baseQuery->whereHas('audiences', function ($q) use ($audienceId) {
+                $q->where('audience', $audienceId);
+            });
+        }
+
+        if ($request->filled('date_range')) {
+            $parts = preg_split('/\s+to\s+/i', trim($request->date_range));
+            try {
+                if (count($parts) >= 2) {
+                    $startDate = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $endDate = Carbon::createFromFormat('d-m-Y', trim($parts[1]))->toDateString();
+                    $baseQuery->whereDate('start_date', '>=', $startDate)
+                        ->whereDate('start_date', '<=', $endDate);
+                } elseif (!empty(trim($parts[0] ?? ''))) {
+                    $date = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $baseQuery->whereDate('start_date', $date);
+                }
+            } catch (\Exception $e) {
+                // Ignore invalid date range input
+            }
+        }
 
         $events = (clone $baseQuery)
                 ->orderBy('start_date', 'asc')
-                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
-                ->paginate(10);
+                ->paginate(10)
+                ->appends($request->query());
 
         $totalUpcoming = (clone $baseQuery)->count();
 
@@ -428,7 +575,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_service');
     }
 
-    public function researchByAllEvent(){
+    public function researchByAllEvent(Request $request){
 
         $cafeUser = Auth::guard('researchcafe')->user();
         $baseQuery = Event::with([
@@ -444,7 +591,7 @@ class ResearchCafeController extends Controller
         $latestEvent = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT)
             ->where('featured_status', 1)
-            ->where('end_date', '>=', now()) // check full date & time
+            ->where('end_date', '>=', now())
             ->orderBy('start_date', 'desc')
             ->first();
 
@@ -468,15 +615,15 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_EVENT)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
-            //->where('start_date', '>=', $now)
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        $this->applyByAllSessionFilters($baseQuery, $request);
 
         $events = (clone $baseQuery)
-                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
                 ->orderBy('start_date', 'asc')
-                ->paginate(10);
+                ->paginate(10)
+                ->appends($request->query());
 
         $totalUpcoming = (clone $baseQuery)->count();
 
@@ -503,7 +650,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.by_all_event', $data);
     }
 
-    public function researchByAllWorkshop(){
+    public function researchByAllWorkshop(Request $request){
 
         $cafeUser = Auth::guard('researchcafe')->user();
         $baseQuery = Event::with([
@@ -545,15 +692,15 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
-            //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        $this->applyByAllSessionFilters($baseQuery, $request);
 
         $events = (clone $baseQuery)
                 ->orderBy('start_date', 'asc')
-                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
-                ->paginate(10);
+                ->paginate(10)
+                ->appends($request->query());
 
         $totalUpcoming = (clone $baseQuery)->count();
 
@@ -580,7 +727,7 @@ class ResearchCafeController extends Controller
         return view('research_cafe.by_all_workshop', $data);
     }
 
-    public function researchByAllCourse(){
+    public function researchByAllCourse(Request $request){
 
         $cafeUser = Auth::guard('researchcafe')->user();
         $baseQuery = Event::with([
@@ -616,15 +763,15 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_COURSE)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
-            //->where('start_date', '>=', $now);
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
-            //->whereRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') >= ?", [$now]);
+
+        $this->applyByAllSessionFilters($baseQuery, $request);
 
         $events = (clone $baseQuery)
                 ->orderBy('start_date', 'asc')
-                //->orderByRaw("STR_TO_DATE(CONCAT(start_date, ' ', start_time), '%Y-%m-%d %H:%i:%s') ASC")
-                ->paginate(10);
+                ->paginate(10)
+                ->appends($request->query());
 
         $totalUpcoming = (clone $baseQuery)->count();
 
@@ -1363,6 +1510,50 @@ class ResearchCafeController extends Controller
         $loginUrl = trim((string) config('cafe.applicant_login_url'));
 
         return redirect()->away($loginUrl ?: 'https://researchadmission.com/login');
+    }
+
+    /**
+     * Shared list filters for by-all event / workshop / course pages.
+     */
+    private function applyByAllSessionFilters($baseQuery, Request $request)
+    {
+        if ($request->filled('search_text')) {
+            $search = trim($request->search_text);
+            $baseQuery->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('summary', 'like', '%' . $search . '%')
+                    ->orWhereHas('tags', function ($tagQuery) use ($search) {
+                        $tagQuery->where('tag', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+
+        if ($request->filled('format')) {
+            $baseQuery->where('session_format', $request->format);
+        }
+
+        if ($request->filled('admission_type')) {
+            $baseQuery->where('admission_type', $request->admission_type);
+        }
+
+        if ($request->filled('date_range')) {
+            $parts = preg_split('/\s+to\s+/i', trim($request->date_range));
+            try {
+                if (count($parts) >= 2) {
+                    $startDate = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $endDate = Carbon::createFromFormat('d-m-Y', trim($parts[1]))->toDateString();
+                    $baseQuery->whereDate('start_date', '>=', $startDate)
+                        ->whereDate('start_date', '<=', $endDate);
+                } elseif (!empty(trim($parts[0] ?? ''))) {
+                    $date = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $baseQuery->whereDate('start_date', $date);
+                }
+            } catch (\Exception $e) {
+                // Ignore invalid date range input
+            }
+        }
+
+        return $baseQuery;
     }
 
     /**

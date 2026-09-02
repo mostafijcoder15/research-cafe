@@ -792,7 +792,8 @@ font-size: .9rem;
                                                     && $workshopCountryId > 0
                                                     && (int) $cafeUser->present_location === $workshopCountryId
                                                 );
-                                            $workshopNeedsValidationGate = $workshopIsInPerson && (!$workshopAudienceMatches || !$workshopLocationMatches);
+                                            // Audience applies to online + in-person; location only for in-person
+                                            $workshopNeedsValidationGate = !$workshopAudienceMatches || ($workshopIsInPerson && !$workshopLocationMatches);
                                         @endphp
                                         <a href="{{ $workshopNeedsValidationGate ? 'javascript:void(0)' : $workshopReserveUrl }}"
                                            @if(!$isClosed && $workshopNeedsValidationGate)
@@ -834,7 +835,7 @@ font-size: .9rem;
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="float_item mt-2 no_logo">
-                                    <input type="text" id="search_text" placeholder="" name="search_text" required="" autocomplete="off">
+                                    <input type="text" id="search_text" name="search_text" value="{{ request('search_text') }}" placeholder="" autocomplete="off">
                                     <label for="search_text">Search by workshop name or keywords</label>
                                 </div>
                             </div>
@@ -842,35 +843,35 @@ font-size: .9rem;
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="format" id="format" required="">
-                                        <option disabled="" selected="" value="">Choose one....</option>
-                                        <option value="online">Online</option>
-                                        <option value="in_person">In Person</option>
+                                    <select name="format" id="session_format" class="{{ request('format') ? 'has-value' : '' }}">
+                                        <option value="" {{ !request('format') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="online" {{ request('format') === 'online' ? 'selected' : '' }}>Online</option>
+                                        <option value="in_person" {{ request('format') === 'in_person' ? 'selected' : '' }}>In Person</option>
                                     </select>
-                                    <label for="destination">Choose Format</label>
+                                    <label for="session_format">Choose Format</label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="float_item mt-2 no_logo">
-                                    <input type="text" id="" class="date-range" placeholder="" name="" required="" autocomplete="off">
-                                    <label for="search_text">Search by Date</label>
+                                    <input type="text" id="date_range" class="date-range" name="date_range" value="{{ request('date_range') }}" placeholder="" autocomplete="off">
+                                    <label for="date_range">Search by Date</label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="format" id="format" required="">
-                                        <option disabled="" selected="" value="">Choose one....</option>
-                                        <option value="free">Free</option>
-                                        <option value="paid">Paid</option>
+                                    <select name="admission_type" id="admission_type" class="{{ request('admission_type') ? 'has-value' : '' }}">
+                                        <option value="" {{ !request('admission_type') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="free" {{ request('admission_type') === 'free' ? 'selected' : '' }}>Free</option>
+                                        <option value="paid" {{ request('admission_type') === 'paid' ? 'selected' : '' }}>Paid</option>
                                     </select>
-                                    <label for="destination">Suitable For</label>
+                                    <label for="admission_type">Admission Type</label>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="btns text-center">
-                        <a href="{{ url()->current()}}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
-                        <button class="btn gen_btn search_button">Search</button>
+                        <a href="{{ route('cafe-by-all-workshop') }}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
+                        <button type="button" class="btn gen_btn search_button">Search</button>
                     </div>
                 </div>
                 <!-- Upcoming Workshop -->
@@ -974,6 +975,7 @@ font-size: .9rem;
                                                         $hostType = 'Organisation';
                                                     }
                                                 @endphp
+                                                @if(!empty($event->host_member_id) || !empty($event->host_company_id))
                                                 <div class="flex-box host-box drop-pop">
                                                     <div class="flex-icon">
                                                         @php
@@ -1007,6 +1009,7 @@ font-size: .9rem;
                                                         @endif
                                                     </div>
                                                 </div>
+                                                @endif
                                                 {{-- <div class="icon-text">
                                                     @if($hostName)
                                                         @php
@@ -1072,12 +1075,34 @@ font-size: .9rem;
 
 @push('js')
 <script>
-$(document).ready(function () { 
+$(document).ready(function () {
     $(".date-range").flatpickr({
         mode: 'range',
         dateFormat: 'd-m-Y',
-        maxDate: "today",
-        allowInput: false
+        minDate: 'today',
+        allowInput: false,
+        defaultDate: @json(request('date_range') ? explode(' to ', request('date_range')) : [])
+    });
+
+    $('#session_format, #admission_type').on('change', function () {
+        $(this).toggleClass('has-value', !!$(this).val());
+    });
+
+    $('.search_button').on('click', function () {
+        var params = new URLSearchParams();
+        var searchText = ($('#search_text').val() || '').trim();
+        var format = $('#session_format').val();
+        var dateRange = ($('#date_range').val() || '').trim();
+        var admissionType = $('#admission_type').val();
+
+        if (searchText) params.set('search_text', searchText);
+        if (format) params.set('format', format);
+        if (dateRange) params.set('date_range', dateRange);
+        if (admissionType) params.set('admission_type', admissionType);
+
+        var baseUrl = @json(route('cafe-by-all-workshop'));
+        var query = params.toString();
+        window.location.href = query ? baseUrl + '?' + query : baseUrl;
     });
 });
 </script>
@@ -1103,8 +1128,8 @@ $(document).ready(function () {
 
         if (!audienceMatches) {
             var audienceText = (itemLabel === 'event')
-                ? 'This <strong style="color:#000;">event</strong> is suitable for <strong style="color:#000;">' + eventAudience + '</strong> only.'
-                : 'This <strong style="color:#000;">' + itemLabel + '</strong> is designed for <strong style="color:#000;">' + eventAudience + '</strong> Only.';
+                ? '<span style="color:#000;">This <strong>event</strong> is suitable for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> only.</span>'
+                : '<span style="color:#000;">This <strong>' + itemLabel + '</strong> is designed for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> Only.</span>';
 
             swal({
                 title: "You're not eligible",
@@ -1123,8 +1148,7 @@ $(document).ready(function () {
 
         swal({
             title: 'Location Check',
-            text: 'This is an in-person <strong>' + itemLabel + '</strong> in <strong style="color:#000;">' + eventLocation + '</strong>.<br>' +
-                  'Your current location is showing as <strong style="color:#000;">' + currentLocation + '</strong>.',
+            text: '<span style="color:#000;">This is an in-person <strong>' + itemLabel + '</strong> in <strong>' + eventLocation + '</strong>.</span><br><span style="color:#000;">Your current location is showing as <strong>' + currentLocation + '</strong>.</span>',
             html: true,
             type: 'warning',
             confirmButtonText: 'OK'

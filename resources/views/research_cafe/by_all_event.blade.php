@@ -932,7 +932,7 @@ font-size: .9rem;
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="float_item mt-2 no_logo">
-                                    <input type="text" id="search_text" placeholder="" name="search_text" required="" autocomplete="off">
+                                    <input type="text" id="search_text" name="search_text" value="{{ request('search_text') }}" placeholder="" autocomplete="off">
                                     <label for="search_text">Search by event name or keywords</label>
                                 </div>
                             </div>
@@ -940,35 +940,35 @@ font-size: .9rem;
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="format" id="format" required="">
-                                        <option disabled="" selected="" value="">Choose one....</option>
-                                        <option value="online">Online</option>
-                                        <option value="in_person">In Person</option>
+                                    <select name="format" id="session_format" class="{{ request('format') ? 'has-value' : '' }}">
+                                        <option value="" {{ !request('format') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="online" {{ request('format') === 'online' ? 'selected' : '' }}>Online</option>
+                                        <option value="in_person" {{ request('format') === 'in_person' ? 'selected' : '' }}>In Person</option>
                                     </select>
-                                    <label for="destination">Choose Format</label>
+                                    <label for="session_format">Choose Format</label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="float_item mt-2 no_logo">
-                                    <input type="text" id="" class="date-range" placeholder="" name="" required="" autocomplete="off">
-                                    <label for="search_text">Search by Date</label>
+                                    <input type="text" id="date_range" class="date-range" name="date_range" value="{{ request('date_range') }}" placeholder="" autocomplete="off">
+                                    <label for="date_range">Search by Date</label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="format" id="format" required="">
-                                        <option disabled="" selected="" value="">Choose one....</option>
-                                        <option value="free">Free</option>
-                                        <option value="paid">Paid</option>
+                                    <select name="admission_type" id="admission_type" class="{{ request('admission_type') ? 'has-value' : '' }}">
+                                        <option value="" {{ !request('admission_type') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="free" {{ request('admission_type') === 'free' ? 'selected' : '' }}>Free</option>
+                                        <option value="paid" {{ request('admission_type') === 'paid' ? 'selected' : '' }}>Paid</option>
                                     </select>
-                                    <label for="destination">Suitable For</label>
+                                    <label for="admission_type">Admission Type</label>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="btns text-center">
-                        <a href="{{ url()->current()}}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
-                        <button class="btn gen_btn search_button">Search</button>
+                        <a href="{{ route('cafe-by-all-event') }}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
+                        <button type="button" class="btn gen_btn search_button">Search</button>
                     </div>
                 </div>
                 <!-- Upcoming Events -->
@@ -1173,12 +1173,34 @@ font-size: .9rem;
 
 @push('js')
 <script>
-$(document).ready(function () { 
+$(document).ready(function () {
     $(".date-range").flatpickr({
         mode: 'range',
         dateFormat: 'd-m-Y',
-        maxDate: "today",
-        allowInput: false
+        minDate: 'today',
+        allowInput: false,
+        defaultDate: @json(request('date_range') ? explode(' to ', request('date_range')) : [])
+    });
+
+    $('#session_format, #admission_type').on('change', function () {
+        $(this).toggleClass('has-value', !!$(this).val());
+    });
+
+    $('.search_button').on('click', function () {
+        var params = new URLSearchParams();
+        var searchText = ($('#search_text').val() || '').trim();
+        var format = $('#session_format').val();
+        var dateRange = ($('#date_range').val() || '').trim();
+        var admissionType = $('#admission_type').val();
+
+        if (searchText) params.set('search_text', searchText);
+        if (format) params.set('format', format);
+        if (dateRange) params.set('date_range', dateRange);
+        if (admissionType) params.set('admission_type', admissionType);
+
+        var baseUrl = @json(route('cafe-by-all-event'));
+        var query = params.toString();
+        window.location.href = query ? baseUrl + '?' + query : baseUrl;
     });
 });
 </script>
