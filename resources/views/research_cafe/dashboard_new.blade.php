@@ -1,6 +1,9 @@
 @extends('research_cafe.layouts.master')
 @push('title') Dashboard @endpush
 @push('css')
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <style>
 /* ─── WELCOME HERO ─── */
 .hero .hero-rule {
@@ -1425,7 +1428,91 @@
     opacity:1;
 } */
 
-
+/* For New Fonts */
+section.section{
+    font-family: "Inter", sans-serif;
+    letter-spacing: .2px;
+}
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: "Inter", sans-serif;
+    letter-spacing: .35px;
+}
+.hero .hero-content .hero-sub {
+    font-size: 13px;
+}
+.hero .welcome-flex .right .hero-sub .bold {
+    font-weight: 500;
+}
+.flex-box .flex-info .flex-label {
+    font-weight: 300;
+}
+.bold-line-sm {
+    font-weight: 500 !important;
+}
+.featured-section .feat-header .price-badge {
+    font-weight: 300;
+}
+.featured-section .event-banner .inner p {
+    font-weight: 400;
+    font-size: .95rem;
+}
+.upcoming-section .card .card-body .title {
+    font-size: 14px;
+    font-weight: 600;
+}
+.icon-text .item {
+    font-weight: 400;
+}
+.icon-text .item strong {
+    font-weight: 500;
+}
+.upcoming-section .view-all {
+    font-weight: 500;
+}
+.sec-label {
+    font-weight: 600;
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge {
+    font-weight: 300;
+    font-size: 13px;
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
+    font-weight: 300;
+}
+.upcoming-section .card .card-thumb .thumb-badges .price {
+    font-weight: 300;
+}
+.upcoming-section .card .card-thumb .thumb-format {
+    font-weight: 300;
+}
+.featured-work-course .featured-header .price-badge {
+    font-weight: 300;
+}
+.featured-work-course .featured-banner .inner p {
+    font-weight: 400;
+    font-size: .95rem;
+}
+.featured-work-course .featured-body .feat-col .max-participant {
+    font-weight: 400;
+}
+.featured-work-course .featured-body .col-last .btn-rc-primary{
+    font-weight: 400;
+    letter-spacing: .35px;
+}
+.strip-area .content .top-row .left .title {
+    font-size: 18px;
+    font-weight: 600;
+}
+.strip-area .content .top-row .left p {
+    font-weight: 300;
+}
+.strip-area .content .top-row .gen-badge {
+    font-weight: 400;
+}
+.strip-area .content .top-row .right .btn-rc-primary{
+    font-weight: 400;
+    letter-spacing: .35px;
+}
 
 </style>
 @endpush
