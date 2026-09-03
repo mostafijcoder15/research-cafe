@@ -1,6 +1,13 @@
 @extends('research_cafe.layouts.master')
 @push('title') {{ $eventDetails->title }} @endpush
 @push('css')
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <style>
 /* ── Hero ── */
 .hero {
@@ -1028,6 +1035,108 @@
 .hero.with-banner .hero-content .sec-eyebrow.for-banner .gen-badge.awaiting-approval {
     background: #fbf4d7;
     color: #d97706;
+}
+
+/* For New Fonts */
+section.section{
+    font-family: "Inter", sans-serif;
+    letter-spacing: .2px;
+}
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: "Host Grotesk", sans-serif;
+    letter-spacing: .35px;
+}
+.hero .hero-content h1 {
+    font-size: 1.5rem !important;
+}
+.hero-stat-val {
+    font-size: .85rem;
+    font-weight: 500;
+}
+.status-bar .event-by .bold-line-sm {
+    font-weight: 500;
+}
+.status-bar .info-box {
+    font-weight: 500;
+}
+.rc-card h5{
+    font-size: 1.1rem !important;
+    font-weight: 400;
+}
+.hero .hero-content .hero-sub {
+    font-size: .9rem;
+}
+.rc-card .description {
+    font-weight: 300;
+}
+.rc-card .description p span {
+    font-size: .9rem !important;
+    color: #161c2d !important;
+}
+.audience-flex-box .meta-item strong {
+    font-weight: 500;
+}
+.learn-item {
+    font-weight: 500;
+    color: #585757;
+}
+.req-item {
+    font-weight: 500;
+    color: #585757;
+}
+.agenda-row .ag-title {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #585757;
+}
+.agenda-row .ag-desc {
+    font-size: .825rem;
+    font-weight: 300;
+}
+.spk-row .spk-name {
+    font-size: .85rem;
+    font-weight: 500;
+    color: #585757;
+}
+.spk-row .spk-bio {
+    font-weight: 300;
+    font-size: .825rem;
+}
+.spk-row .spk-role {
+    font-size: .825rem;
+    color: #737578;
+    line-height: 1.25;
+    font-weight: 300;
+}
+.info-row .info-val {
+    font-size: .85rem;
+    font-weight: 300;
+    color: #585757;
+}
+.act-link {
+    font-size: .775rem;
+    font-weight: 400;
+}
+.reserve-card .hero .heading {
+    font-family: "Host Grotesk", sans-serif;
+    letter-spacing: .35px;
+}
+.reserve-card .body .part {
+    font-size: .9rem;
+}
+.reserve-card .body .part .title{
+    margin-bottom: 6px;
+}
+.reserve-card .body .part .gen_btn{
+    font-family: "Assistant", serif;
+}
+.reserve-card .body .bottom {
+    font-size: 0.825rem;
+}
+.host-row .host-name {
+    font-weight: 500;
+    font-size: 0.825rem;
+    color: #585757;
 }
 </style>
 @endpush

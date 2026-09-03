@@ -1513,6 +1513,13 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
     font-weight: 400;
     letter-spacing: .35px;
 }
+.featured-section .feat-body .flex-box .flex-icon, .featured-work-course .featured-body .flex-box .flex-icon{
+    background: rgba(0, 0, 0, 0.3);
+}
+.featured-section .feat-body .flex-box .flex-icon .fi, .featured-work-course .featured-body .flex-box .flex-icon .fi{
+    color: #fff;
+}
+
 
 </style>
 @endpush
@@ -1966,7 +1973,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
                                             </div>
                                             <div class="flex-info">
                                                 <div class="flex-label">Registration Closes </div>
-                                                <span class="bold-line-sm">
+                                                <div class="bold-line-sm">
                                                     {{ $deadlineDate->format('d M Y, g:i A') }}
                                                     @if($daysLeft > 0)
                                                         <span class="text-success">({{ $daysLeft }} days left)</span>
@@ -1975,7 +1982,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
                                                     @else
                                                         <span class="text-danger">(Closed)</span>
                                                     @endif
-                                                </span>
+                                                </div>
                                             </div>
                                         </div>
                                         @endif
