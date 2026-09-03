@@ -12,12 +12,6 @@
 .welcome-hero {
 	position: relative;
 }
-.hero .hero-content .sec-eyebrow {
-    color: var(--text-muted);
-}
-.hero .hero-content .sec-eyebrow::before{
-    background: var(--text-muted);
-}
 .welcome-hero .membership-card {
 	position: relative;
 	z-index: 3;
@@ -89,7 +83,7 @@
 }
 .flex-box .flex-info .flex-label {
 	font-size: 12px;
-    font-weight: 500;
+    font-weight: 300;
     color: var(--text-muted);
 }
 
@@ -235,8 +229,8 @@
 }
 .featured-section .event-banner .inner p{
     color: #c4c2d2;
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 0.95rem;
+    font-weight: 400;
 }
 .featured-section .event-banner .inner .speaker-text{
     color: #a6a4bb;
@@ -308,7 +302,7 @@
 .featured-section .feat-header .price-badge {
 	background: var(--primary);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 300;
     color: #fff;
     border-radius: 20px;
     padding: 0 22px;
@@ -372,6 +366,7 @@
 }
 .featured-section .feat-body .flex-box .flex-icon{
     border: 1px solid rgba(68, 68, 170, 0.15);
+    background: rgba(0, 0, 0, 0.3);
 }
 .featured-section .feat-body .flex-box .flex-icon img{
     width: 30px;
@@ -436,7 +431,7 @@
 /* ─── UPCOMING SECTION ─── */
 .upcoming-section .view-all {
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 500;
     color: #3d1f6e;
     text-decoration: none;
     display: flex;
@@ -542,8 +537,8 @@
 	justify-content: space-between;
 }
 .upcoming-section .card .card-thumb .thumb-badges .date-badge {
-	font-size: 14px;
-	font-weight: 800;
+	font-size: 13px;
+	font-weight: 300;
 	color: #fff;
 	background: rgba(30, 27, 58, 0.72);
 	padding: 5px 11px;
@@ -554,14 +549,14 @@
 }
 .upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
 	font-size: 10px;
-	font-weight: 600;
+	font-weight: 300;
 	opacity: 0.82;
 	display: block;
 	margin-top: 1px;
 }
 .upcoming-section .card .card-thumb .thumb-badges .price {
 	font-size: 12px;
-	font-weight: 700;
+	font-weight: 300;
     color: #fff;
 }
 .upcoming-section .card .card-thumb .thumb-format {
@@ -577,6 +572,7 @@
     white-space: nowrap;
     backdrop-filter: blur(6px);
     color: #fff;
+    font-weight: 300;
 }
 .upcoming-section .card .card-thumb .thumb-format .fi {
 	top: 1px;
@@ -593,8 +589,8 @@
     border-bottom-right-radius: var(--radius);
 }
 .upcoming-section .card .card-body .title {
-	font-size: 13px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 	color: var(--navy);
 	line-height: 1.35;
 	margin-bottom: 10px;
@@ -777,8 +773,8 @@
     border-radius: 2px;
 }
 .strip-area .content .top-row .left .title {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 600;
     color: var(--navy);
     letter-spacing: -0.2px;
     line-height: 1.25;
@@ -789,7 +785,7 @@
 }
 .strip-area .content .top-row .left p {
     font-size: .9rem;
-    font-weight: 500;
+    font-weight: 300;
     color: #4a4770;
     line-height: 1.55;
     max-width: 430px;
@@ -797,7 +793,7 @@
 .strip-area .content .top-row .gen-badge {
     border-radius: 20px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 400;
 }
 .strip-area .content .top-row .right .gen-badge {
     background: rgba(255, 255, 255, 0.75) !important;
@@ -1167,8 +1163,8 @@
 }
 .featured-work-course .featured-banner .inner p{
     color: #c4c2d2;
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 0.95rem;
+    font-weight: 400;
 }
 .featured-work-course .featured-header {
     position: relative;
@@ -1190,7 +1186,7 @@
 }
 .featured-work-course .featured-header .price-badge {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 300;
     color: #fff;
     border-radius: 20px;
     padding: 0 22px;
@@ -1244,7 +1240,7 @@
 }
 .featured-work-course .featured-body .feat-col .max-participant {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
     color: #eae4f8;
 }
 .featured-work-course .featured-body .feat-col .max-participant .fi {
@@ -1271,6 +1267,7 @@
 }
 .featured-work-course .featured-body .flex-box .flex-icon{
     border: 1px solid rgba(68, 68, 170, 0.15);
+    background: rgba(0, 0, 0, 0.3);
 }
 .featured-work-course .featured-body .flex-box .flex-icon img{
     width: 30px;
@@ -1345,6 +1342,9 @@
 .featured-work-course.course .featured-body .col-last .btn-rc-primary:hover{
     background: var(--accent-light);
 }
+.featured-section .feat-body .flex-box .flex-icon .fi, .featured-work-course .featured-body .flex-box .flex-icon .fi{
+    color: #fff !important;
+}
 
 .hero .welcome-flex{
     display: flex;
@@ -1413,111 +1413,7 @@
     margin-left: .25rem;
 }
 .hero .welcome-flex .right .hero-sub .bold{
-    font-weight: 700;
-}
-
-/* .delete-btn{
-    position:absolute;
-    top:10px;
-    right:10px;
-    opacity:0;
-    transition:.3s;
-}
-
-.user-box.saved:hover .delete-btn{
-    opacity:1;
-} */
-
-/* For New Fonts */
-section.section{
-    font-family: "Inter", sans-serif;
-    letter-spacing: .2px;
-}
-h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
-    font-family: "Inter", sans-serif;
-    letter-spacing: .35px;
-}
-.hero .hero-content .hero-sub {
-    font-size: 13px;
-}
-.hero .welcome-flex .right .hero-sub .bold {
     font-weight: 500;
-}
-.flex-box .flex-info .flex-label {
-    font-weight: 300;
-}
-.bold-line-sm {
-    font-weight: 500 !important;
-}
-.featured-section .feat-header .price-badge {
-    font-weight: 300;
-}
-.featured-section .event-banner .inner p {
-    font-weight: 400;
-    font-size: .95rem;
-}
-.upcoming-section .card .card-body .title {
-    font-size: 14px;
-    font-weight: 600;
-}
-.icon-text .item {
-    font-weight: 400;
-}
-.icon-text .item strong {
-    font-weight: 500;
-}
-.upcoming-section .view-all {
-    font-weight: 500;
-}
-.sec-label {
-    font-weight: 600;
-}
-.upcoming-section .card .card-thumb .thumb-badges .date-badge {
-    font-weight: 300;
-    font-size: 13px;
-}
-.upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
-    font-weight: 300;
-}
-.upcoming-section .card .card-thumb .thumb-badges .price {
-    font-weight: 300;
-}
-.upcoming-section .card .card-thumb .thumb-format {
-    font-weight: 300;
-}
-.featured-work-course .featured-header .price-badge {
-    font-weight: 300;
-}
-.featured-work-course .featured-banner .inner p {
-    font-weight: 400;
-    font-size: .95rem;
-}
-.featured-work-course .featured-body .feat-col .max-participant {
-    font-weight: 400;
-}
-.featured-work-course .featured-body .col-last .btn-rc-primary{
-    font-weight: 400;
-    letter-spacing: .35px;
-}
-.strip-area .content .top-row .left .title {
-    font-size: 18px;
-    font-weight: 600;
-}
-.strip-area .content .top-row .left p {
-    font-weight: 300;
-}
-.strip-area .content .top-row .gen-badge {
-    font-weight: 400;
-}
-.strip-area .content .top-row .right .btn-rc-primary{
-    font-weight: 400;
-    letter-spacing: .35px;
-}
-.featured-section .feat-body .flex-box .flex-icon, .featured-work-course .featured-body .flex-box .flex-icon{
-    background: rgba(0, 0, 0, 0.3);
-}
-.featured-section .feat-body .flex-box .flex-icon .fi, .featured-work-course .featured-body .flex-box .flex-icon .fi{
-    color: #fff;
 }
 
 

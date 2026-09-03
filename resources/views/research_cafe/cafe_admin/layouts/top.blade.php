@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="{{asset('web/css/sweetalert/sweetalert.css')}}">
 
     <!-- Cai Css -->
-    <link href="{{ asset('web/css/cai.css') }}" rel="stylesheet" type="text/css" id="theme-opt" />
+    <link href="{{ asset('web/css/cai-admin.css') }}" rel="stylesheet" type="text/css" id="theme-opt" />
 
     <script src="{{ asset('css/jquery.min.js') }}"></script>
     <script src="{{ asset('css/jquery-ui.min.js') }}"></script>

@@ -208,7 +208,7 @@
         position: relative;
         overflow: hidden;
         padding: 3px 12px;
-        font-weight: 600;
+        font-weight: 300;
         background: #6a658f;
         color: #fff;
     }
