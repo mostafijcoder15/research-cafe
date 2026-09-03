@@ -100,10 +100,10 @@ body{
 	align-items: center;
 	gap: 8px;
 	font-size: 11px;
-	font-weight: 800;
+	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 2px;
-	color: var(--accent);
+	color: var(--text-muted);
 	margin-bottom: 14px;
 }
 .hero .hero-content .sec-eyebrow::before {
@@ -111,7 +111,7 @@ body{
 	display: block;
 	width: 20px;
 	height: 2px;
-	background: var(--accent);
+	background: var(--text-muted);
 	border-radius: 2px;
 }
 .hero .hero-content h1 {
@@ -126,7 +126,7 @@ body{
 	color: var(--accent);
 }
 .hero .hero-content .hero-sub {
-	font-size: 15px;
+	font-size: 13px;
 	font-weight: 300;
 	color: #4e4b6e;
 	max-width: 520px;
@@ -270,7 +270,7 @@ body{
 	align-items: center;
 	gap: 10px;
 	font-size: 12px;
-	font-weight: 800;
+	font-weight: 600;
 	letter-spacing: 1.2px;
 	text-transform: uppercase;
 	color: var(--navy);
@@ -632,12 +632,13 @@ body{
 	padding: 8px 18px;
 	border-radius: var(--radius-sm);
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 400;
 	font-family: var(--font);
 	cursor: pointer;
 	transition: all 0.18s;
 	border: none;
 	white-space: nowrap;
+    letter-spacing: .35px;
 }
 .btn-rc i {
 	font-size: 14px;
@@ -777,9 +778,9 @@ input.form-control, select.form-control, textarea.form-control {
 	flex-wrap: wrap;
 }
 .icon-text .item{
-	font-size: 12.5px;
+	font-size: 12px;
     color: #75747e;
-    font-weight: 500;
+    font-weight: 300;
 }
 .icon-text .item .fi{
 	top: 1.5px;
@@ -788,7 +789,7 @@ input.form-control, select.form-control, textarea.form-control {
 	font-size: 12px;
 }
 .icon-text .item strong{
-	font-weight: 600;
+	font-weight: 500;
     color: var(--navy);
 }
 .bold-line {
@@ -799,12 +800,12 @@ input.form-control, select.form-control, textarea.form-control {
 }
 .bold-line-sm {
     font-size: 13px !important;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--navy);
 }
 .act-link {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     color: #5b5bd6 !important;
     text-decoration: none;
     cursor: pointer;

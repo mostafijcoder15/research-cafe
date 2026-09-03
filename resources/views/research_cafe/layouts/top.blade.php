@@ -35,6 +35,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
     <link href="{{asset('assets/flaticon-2.6-0/css/uicons-regular-rounded.css')}}" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.6.15/sweetalert2.min.css">
     <link rel="stylesheet" href="{{asset('web/css/sweetalert/sweetalert.css')}}">
@@ -47,19 +55,22 @@
 
     <style>
         body {
-            font-family: "Assistant", serif;
-            font-size: .9rem;
-            font-weight: 400;
+            font-family: "Inter", sans-serif;
+            font-size: .85rem;
+            letter-spacing: .2px;
+            font-weight: 300;
             background-color: #f4f3f8;
-            color: #3f4454;
+            color: #585757;
         }
         h1, h2, h3, h4, h5, h6 {
-            font-family: "Assistant", serif;
+            font-family: "Host Grotesk", sans-serif;
+            letter-spacing: .35px;
         }
         .tagline {
             background: #ddd2db;
             position: initial;
             padding: 6px 0;
+            font-size: 0.8rem;
         }
         .tagline .hi_user {
             background: linear-gradient(90deg, #110d26, #0507b7, #14163980);
@@ -247,7 +258,8 @@
         }
         #topnav .navigation-menu.nav-light > li > a{
             color: inherit;
-            font-weight: 500;
+            font-weight: 400;
+            font-size: .825rem;
             padding-top: 10px;
             padding-bottom: 10px;
             min-height: auto;
@@ -256,8 +268,8 @@
             border: 1px solid #afaad62e;
             text-transform: none;
             padding: 4px 12px;
-            font-family: "Assistant", serif;
-            letter-spacing: .5px;
+            font-family: "Inter", sans-serif;
+            letter-spacing: .2px;
             min-width: 9rem;
             text-align: center;
         }
@@ -785,16 +797,16 @@
             fill: #372580;
         }
         .footer .text-foot {
-            font-size: .875rem;
-            font-weight: 700;
+            font-size: .8rem;
+            font-weight: 400;
             color: #372580;
         }
         .footer .footer-list li a:hover {
             color: #f57629;
         }
         .footer p{
-            font-weight: 400;
-            font-size: .85rem;
+            font-weight: 200;
+            font-size: .825rem;
         }
         .footer .text-foot:hover::after{
             display: none;

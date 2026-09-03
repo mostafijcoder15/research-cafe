@@ -2,15 +2,6 @@
 @push('title') My Community @endpush
 @push('css')
 <style>
-    .hero .hero-content .sec-eyebrow {
-        color: var(--text-muted);
-    }
-    .hero .hero-content .sec-eyebrow::before {
-        background: var(--text-muted);
-    }
-    .hero .hero-content .hero-sub {
-        font-weight: 400;
-    }
     .hero .hero-content .right-box {
         background: #fff;
         padding: 1rem;
@@ -39,11 +30,11 @@
         align-content: space-around;
     }
     .hero .hero-content .right-box .item-part .light-text {
-        font-size: 13.5px;
+        font-size: 13px;
     }
     .hero .hero-content .right-box .item-part .main-text {
-        font-size: 16px;
-        font-weight: 600;
+        font-size: 0.9rem;
+        font-weight: 400;
         color: var(--text);
     }
     .hero .hero-content .right-box .item-part:first-child {
@@ -105,19 +96,7 @@
         color: #fff;
     }
     .box .flex-box.top .right .icon-text .item {
-        color: #c8c6c4;
-    }
-    .box .flex-box.top .right .info {
-        font-size: .825rem;
-        /* color: #2e9e61; */
-    }
-    .box .flex-box.top .right .info.red {
-        /* color: #e43f52; */
-    }
-    .box .flex-box.top .right .info .fi {
-        top: 2px;
-        position: relative;
-        margin-right: 4px;
+        color: #fff;
     }
     .box .flex-box .flex-ava {
         width: 42px;
@@ -179,14 +158,14 @@
     }
     .box .box-body .counter-box .item .label {
         font-size: 10px;
-        font-weight: 800;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: .9px;
         color: var(--text-muted);
     }
     .box .uppercase-title{
         font-size: 10px;
-        font-weight: 800;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: .9px;
         color: var(--text-muted);
@@ -220,10 +199,13 @@
     }
     .box .person-box .flex-info .flex-label {
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 300;
         color: var(--text-muted);
     }
     .box .person-box .flex-info .bold-line-sm {
+        font-size: 12px !important;
+    }
+    .box .box-body .part:last-child .flex-box .bold-line-sm{
         font-size: 12px !important;
     }
     .box .flex-box .flex-ava .day {
@@ -252,8 +234,8 @@
         width: auto;
     }
     .box .box-body .part .part-footer .target .inner{
-        font-size: .825rem;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 500;
         display: flex;
     }
     .box .box-body .part .part-footer .target .inner .fi{
@@ -319,8 +301,8 @@
         border: 1px solid #afaad64a;
         border-radius: 8px;
         padding: .35rem .75rem;
-        font-size: .825rem;
-        font-weight: 600;
+        font-size: .8rem;
+        font-weight: 400;
         width: 100%;
         display: block;
     }
@@ -332,6 +314,121 @@
         align-items: center;
         border: 2px dashed #afaad64a;
         background: #ffffff73;
+    }
+
+    /* ─── Filter ─── */
+    .form_box {
+        background: #fff;
+        border-radius: 0.375rem;
+        display: flex;
+        width: 100%;
+        border: 1px solid #afaad62e;
+    }
+    .form_box .items {
+        background: #ddd2db;
+        padding: 0.5rem 1rem .95rem;
+        width: 100%;
+        border-radius: .375rem;
+    }
+    .form_box .btns {
+        width: 11rem;
+        padding: 0.5rem 1rem;
+        align-content: center;
+    }
+    .form_box .btns .btn {
+        padding: 8px 20px;
+    }
+    .form_box .btns .btn.gen_btn_cl {
+        padding: 8px 11px;
+    }
+    .form_box .btns .btn.gen_btn_cl .fi {
+        font-size: inherit;
+    }
+    .form_box .float_item {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+    .form_box .float_item input {
+        padding: 1rem 0.8rem 0.5rem 3.25rem;
+        border: 1px solid #d0d7df;
+        border-radius: 0.375rem;
+        outline: none;
+        color: rgb(57, 59, 62);
+        font-weight: 500;
+        font-size: .9rem;
+    }
+    .form_box .float_item input:focus {
+        border-color: #afaad6;
+    }
+    .form_box .float_item label {
+        position: absolute;
+        left: 3rem;
+        top: .8rem;
+        font-size: .85rem;
+        font-weight: 400;
+        color: #585757;
+        pointer-events: none;
+        transition: 0.2s ease all;
+        background: white;
+        padding: 0 4px;
+    }
+    .form_box .float_item input:focus + label, .form_box .float_item input:not(:placeholder-shown) + label {
+        top: 0.15rem;
+        left: 2.875rem;
+        font-weight: 500;
+        font-size: .8rem;
+        color: #585757;
+    }
+    .form_box .float_item .logo {
+        width: 2rem;
+        height: 2.2rem;
+        position: absolute;
+        top: .525rem;
+        left: .5rem;
+    }
+    .form_box .float_item.no_logo input {
+        padding: 1rem 0.8rem 0.5rem 0.8rem;
+    }
+    .form_box .float_item.no_logo label {
+        left: 0.55rem;
+        width: stretch;
+    }
+    .form_box .float_item.no_logo input:focus + label, .form_box .float_item.no_logo input:not(:placeholder-shown) + label {
+        left: 0.425rem;
+    }
+    .form_box .float_item select {
+        padding: 1rem 0.8rem 0.5rem 0.8rem;
+        border: 1px solid #d0d7df;
+        border-radius: 0.375rem;
+        outline: none;
+        color: rgb(57, 59, 62);
+        font-weight: 500;
+        font-size: .9rem;
+        appearance: none;
+        background: white;
+    }
+    .form_box .float_item select:focus {
+        border-color: #afaad6;
+    }
+    .form_box .float_item select + label {
+        position: absolute;
+        left: 0.55rem;
+        top: .8rem;
+        font-size: .85rem;
+        font-weight: 400;
+        color: #585757;
+        pointer-events: none;
+        transition: 0.2s ease all;
+        background: white;
+        padding: 0 4px;
+    }
+    .form_box .float_item select:focus + label, .form_box .float_item select.has-value + label {
+        top: 0.15rem;
+        left: 0.425rem;
+        font-weight: 500;
+        font-size: .8rem;
+        color: #585757;
     }
 </style>
 @endpush
@@ -427,10 +524,6 @@
                                         <div class="item">
                                             Your local country community
                                         </div>
-                                    </div>
-                                    <div class="info red">
-                                        <i class="fi fi-rr-info"></i>
-                                        You're not yet a member
                                     </div>
                                 </div>
                             </div>
@@ -578,10 +671,6 @@
                                             Your on-campus community
                                         </div>
                                     </div>
-                                    <div class="info">
-                                        <i class="fi fi-rr-check"></i>
-                                        You're a member
-                                    </div>
                                 </div>
                             </div>
                             <div class="box-body">
@@ -725,10 +814,6 @@
                                             Your local country community
                                         </div>
                                     </div>
-                                    <div class="info red">
-                                        <i class="fi fi-rr-info"></i>
-                                        You're not yet a member
-                                    </div>
                                 </div>
                             </div>
                             <div class="box-body">
@@ -809,13 +894,40 @@
                     </div>
                     
                     <div class="col-md-12 mt-4">
-                        <div class="box blank">
+                        <div class="rc-card">
+                            <div class="bold-line">
+                                A research community two minutes from your seminar room
+                            </div>
+                            <p>We have 10 on-campus communities around the world - search and find yours</p>
+                            <div class="form_box">
+                                <div class="items">
+                                    <div class="row">
+                                        <div class="col-md-10 pe-0">
+                                            <div class="float_item mt-2 no_logo">
+                                                <input type="text" id="search_text" name="search_text" value="" placeholder="" autocomplete="off">
+                                                <label for="search_text">Search your campus...</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 text-center pt-3">
+                                            <a href="javascript:void()" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
+                                            <button type="button" class="btn gen_btn search_button">Search</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="community-bar">
+                            <div>
+
+                            </div>
+                        </div>
+                        {{-- <div class="box blank">
                             <div class="inner">
                                 <p class="text-danger">No campus community available</p>
                                 <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam explicabo dignissimos repudiandae quod nam vitae eum! Minus, eaque? Veniam fugit facilis nihil totam accusantium earum.</p>
                                 <button type="button" class="btn-rc-light">Lorem Button</button>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
