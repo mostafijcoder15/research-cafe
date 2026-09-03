@@ -1871,7 +1871,7 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                 </svg>
-                                <input type="text" class="form-control advisor-search-input" placeholder="Search by name or institution..." autocomplete="off"/>
+                                <input type="text" class="form-control advisor-search-input" placeholder="Search by name or member id" autocomplete="off"/>
                                 <input type="hidden" name="advisor_id[]" class="advisor-id-input" value=""/>
                             </div>
                         </div>
