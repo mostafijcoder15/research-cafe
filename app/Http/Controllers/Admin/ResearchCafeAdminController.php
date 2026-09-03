@@ -1257,17 +1257,41 @@ class ResearchCafeAdminController extends Controller
 
     public function researchCommunityEditAdmin($id){
 
-        $community = Community::findOrFail($id);
+        $community = Community::with(['advisors.advisor'])->findOrFail($id);
 
         $selectedAudiences = CommunityAudience::where('community_id', $id)
         ->pluck('audience')
         ->toArray();
+
+        $selectedAdvisors = $community->advisors
+            ->map(function ($row) {
+                $advisor = $row->advisor;
+                if (!$advisor) {
+                    return null;
+                }
+                return [
+                    'id' => $advisor->id,
+                    'name' => trim(($advisor->first_name ?? '') . ' ' . ($advisor->last_name ?? '')),
+                ];
+            })
+            ->filter()
+            ->values()
+            ->all();
+
+        // Fallback for older communities that only have communities.advisor_id
+        if (empty($selectedAdvisors) && $community->advisor_id && $community->advisor) {
+            $selectedAdvisors = [[
+                'id' => $community->advisor->id,
+                'name' => trim(($community->advisor->first_name ?? '') . ' ' . ($community->advisor->last_name ?? '')),
+            ]];
+        }
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
         $data = [
             'community'=> $community,
             'countries'=> $countries,
             'selectedAudiences'=> $selectedAudiences,
+            'selectedAdvisors'=> $selectedAdvisors,
         ];
         return view('research_cafe.cafe_admin.community_edit', $data);
     }
@@ -1275,7 +1299,7 @@ class ResearchCafeAdminController extends Controller
 
     public function researchCommunityGroup($id){  
         
-        $community = Community::with(['advisor', 'secretary', 'ambassador'])
+        $community = Community::with(['advisor', 'advisors.advisor', 'secretary', 'ambassador'])
             ->withCount([
                 'events as all_events_count' => function ($query) {
                     $query->where('status', 1);

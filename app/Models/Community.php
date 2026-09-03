@@ -37,6 +37,11 @@ class Community extends Model
         return $this->belongsTo(ResearchCafe::class, 'advisor_id','id');
     }
 
+    public function advisors()
+    {
+        return $this->hasMany(CommunityAdvisor::class);
+    }
+
     public function secretary()
     {
         return $this->belongsTo(ResearchCafe::class, 'secretary_id','id');

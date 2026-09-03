@@ -42,9 +42,11 @@ use App\Models\SeatReservationMembership;
 use App\Models\EventTag;
 use App\Models\Community;
 use App\Models\CommunityAudience;
+use App\Models\CommunityAdvisor;
 use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
 use Session;
 use Mail;
 use Auth;
@@ -1185,6 +1187,14 @@ class AjaxController extends Controller
             );
         }elseif($name=="store_community"){
 
+            $req->merge([
+                'advisor_id' => collect(Arr::wrap($req->input('advisor_id', [])))
+                    ->filter(fn ($id) => filled($id))
+                    ->map(fn ($id) => (int) $id)
+                    ->unique()
+                    ->values()
+                    ->all(),
+            ]);
 
             $rules = [
 
@@ -1199,13 +1209,14 @@ class AjaxController extends Controller
                 'country_id'        => 'required|integer|exists:countries,id',
 
                 'institute'         => 'nullable|required_if:community_type,campus|string|max:255',
-                'city'              => 'required|string|max:150',
+                'city'              => 'nullable|required_if:community_type,campus|string|max:150',
 
                 'audience'          => 'required|array|min:1',
 
-                'advisor_id'        => 'required|integer|exists:users,id',
+                'advisor_id'        => 'required|array|min:1',
+                'advisor_id.*'      => 'required|integer|distinct|exists:research_cafes,id',
 
-                'secretary_id'      => 'required|integer|exists:users,id',
+                'secretary_id'      => 'required|integer|exists:research_cafes,id',
 
                 'join_policy'       => 'required|in:request,open,invite',
             ];
@@ -1227,14 +1238,17 @@ class AjaxController extends Controller
                 'country_id.exists'   => 'Selected country is invalid.',
 
                 'institute.required_if' => 'Institute is required for campus communities.',
-                'city.required' => 'City is required.',
+                'city.required_if' => 'City is required for campus communities.',
                 'city.max'      => 'City name must not exceed 150 characters.',
 
                 'audience.required' => 'Please select at least one audience.',
                 'audience.min'      => 'Please select at least one audience.',
 
-                'advisor_id.required' => 'Community advisor is required.',
-                'advisor_id.exists'   => 'Selected advisor is invalid.',
+                'advisor_id.required' => 'Please select at least one community advisor.',
+                'advisor_id.min'      => 'Please select at least one community advisor.',
+                'advisor_id.*.required' => 'Community advisor is required.',
+                'advisor_id.*.distinct' => 'This advisor has already been selected.',
+                'advisor_id.*.exists'   => 'Selected advisor is invalid.',
 
                 'secretary_id.required' => 'Community secretary is required.',
                 'secretary_id.exists'   => 'Selected secretary is invalid.',
@@ -1249,32 +1263,68 @@ class AjaxController extends Controller
                 $messages
             );
 
-            $community = Community::create([
-                'community_type' => $req->community_type,
-                'community_name' => $req->community_name,
-                'slug' => \Str::slug($req->community_name),
-                'short_description' => $req->short_description,
-                'community_bio' => $req->community_bio,
-                'country_id' => $req->country_id,
-                'institute' => $req->institute,
-                'city' => $req->city,
-                'advisor_id' => $req->advisor_id,
-                'secretary_id' => $req->secretary_id,
-                'ambassador_id' => $req->ambassador_id,
-                'join_policy' => $req->join_policy,
-                'visibility' => $req->visibility,
-                'welcome_msg' => $req->welcome_msg,
-                'status' => $req->action_type,
-            ]);
+            if ($validator->fails()) {
+                $errors = $validator->errors()->all();
+                return response(['msg' => $errors[0]], 422);
+            }
 
-            if ($req->filled('audience') && is_array($req->audience)) {
-                foreach ($req->audience as $audience) {
-                    if (empty(trim($audience))) continue;
-                    CommunityAudience::create([
+            $advisorIds = collect($req->advisor_id)
+                ->map(fn ($id) => (int) $id)
+                ->filter()
+                ->unique()
+                ->values();
+
+            // Country can have multiple advisors; campus keeps a single advisor
+            if ($req->community_type === 'campus') {
+                $advisorIds = $advisorIds->take(1)->values();
+            }
+
+            if ($advisorIds->isEmpty()) {
+                return response(['msg' => 'Please select at least one community advisor.'], 422);
+            }
+
+            \DB::beginTransaction();
+            try {
+                $community = Community::create([
+                    'community_type' => $req->community_type,
+                    'community_name' => $req->community_name,
+                    'slug' => \Str::slug($req->community_name),
+                    'short_description' => $req->short_description,
+                    'community_bio' => $req->community_bio,
+                    'country_id' => $req->country_id,
+                    'institute' => $req->institute,
+                    'city' => $req->city ?: null,
+                    'advisor_id' => $advisorIds->first(),
+                    'secretary_id' => $req->secretary_id,
+                    'ambassador_id' => $req->ambassador_id,
+                    'join_policy' => $req->join_policy,
+                    'visibility' => $req->visibility,
+                    'welcome_msg' => $req->welcome_msg,
+                    'status' => $req->action_type,
+                ]);
+
+                foreach ($advisorIds as $advisorId) {
+                    CommunityAdvisor::create([
                         'community_id' => $community->id,
-                        'audience' => $audience,
+                        'advisor_id'   => $advisorId,
                     ]);
                 }
+
+                if ($req->filled('audience') && is_array($req->audience)) {
+                    foreach ($req->audience as $audience) {
+                        $audienceId = (int) $audience;
+                        if ($audienceId < 1 || $audienceId > 6) continue;
+                        CommunityAudience::create([
+                            'community_id' => $community->id,
+                            'audience' => $audienceId,
+                        ]);
+                    }
+                }
+
+                \DB::commit();
+            } catch (\Throwable $e) {
+                \DB::rollBack();
+                return response(['msg' => 'Failed to save community.'], 500);
             }
 
             return response(
@@ -1285,12 +1335,21 @@ class AjaxController extends Controller
 
             $community = Community::findOrFail($req->delete_id);
             $community->audiences()->delete();
+            $community->advisors()->delete();
             $community->delete();
             return response(
                 ['msg'=>'Deleted successfully.']
             );
         }elseif($name=="update_community"){
 
+            $req->merge([
+                'advisor_id' => collect(Arr::wrap($req->input('advisor_id', [])))
+                    ->filter(fn ($id) => filled($id))
+                    ->map(fn ($id) => (int) $id)
+                    ->unique()
+                    ->values()
+                    ->all(),
+            ]);
 
             $rules = [
                 'community_id'      => 'required|exists:communities,id',
@@ -1300,10 +1359,11 @@ class AjaxController extends Controller
                 'community_bio'     => 'required|string',
                 'country_id'        => 'required|integer|exists:countries,id',
                 'institute'         => 'nullable|required_if:community_type,campus|string|max:255',
-                'city'              => 'required|string|max:150',
+                'city'              => 'nullable|required_if:community_type,campus|string|max:150',
                 'audience'          => 'required|array|min:1',
-                'advisor_id'        => 'required|integer|exists:users,id',
-                'secretary_id'      => 'required|integer|exists:users,id',
+                'advisor_id'        => 'required|array|min:1',
+                'advisor_id.*'      => 'required|integer|distinct|exists:research_cafes,id',
+                'secretary_id'      => 'required|integer|exists:research_cafes,id',
                 'join_policy'       => 'required|in:request,open,invite',
             ];
 
@@ -1325,14 +1385,17 @@ class AjaxController extends Controller
 
                 'institute.required_if' => 'Institute is required for campus communities.',
 
-                'city.required' => 'City is required.',
+                'city.required_if' => 'City is required for campus communities.',
                 'city.max'      => 'City name must not exceed 150 characters.',
 
                 'audience.required' => 'Please select at least one audience.',
                 'audience.min'      => 'Please select at least one audience.',
 
-                'advisor_id.required' => 'Community advisor is required.',
-                'advisor_id.exists'   => 'Selected advisor is invalid.',
+                'advisor_id.required' => 'Please select at least one community advisor.',
+                'advisor_id.min'      => 'Please select at least one community advisor.',
+                'advisor_id.*.required' => 'Community advisor is required.',
+                'advisor_id.*.distinct' => 'This advisor has already been selected.',
+                'advisor_id.*.exists'   => 'Selected advisor is invalid.',
 
                 'secretary_id.required' => 'Community secretary is required.',
                 'secretary_id.exists'   => 'Selected secretary is invalid.',
@@ -1347,38 +1410,75 @@ class AjaxController extends Controller
                 $messages
             );
 
+            if ($validator->fails()) {
+                $errors = $validator->errors()->all();
+                return response(['msg' => $errors[0]], 422);
+            }
+
+            $advisorIds = collect($req->advisor_id)
+                ->map(fn ($id) => (int) $id)
+                ->filter()
+                ->unique()
+                ->values();
+
+            // Country can have multiple advisors; campus keeps a single advisor
+            if ($req->community_type === 'campus') {
+                $advisorIds = $advisorIds->take(1)->values();
+            }
+
+            if ($advisorIds->isEmpty()) {
+                return response(['msg' => 'Please select at least one community advisor.'], 422);
+            }
+
             $community = Community::findOrFail($req->community_id);
 
-            $community->update([
-                'community_name' => $req->community_name,
-                'slug' => \Str::slug($req->community_name),
-                'short_description' => $req->short_description,
-                'community_bio' => $req->community_bio,
-                'country_id' => $req->country_id,
-                'institute' => $req->institute,
-                'city' => $req->city,
-                'advisor_id' => $req->advisor_id,
-                'secretary_id' => $req->secretary_id,
-                'ambassador_id' => $req->ambassador_id,
-                'join_policy' => $req->join_policy,
-                'visibility' => $req->visibility,
-                'welcome_msg' => $req->welcome_msg,
-                'status' => $req->action_type,
-            ]);
+            \DB::beginTransaction();
+            try {
+                $community->update([
+                    'community_name' => $req->community_name,
+                    'slug' => \Str::slug($req->community_name),
+                    'short_description' => $req->short_description,
+                    'community_bio' => $req->community_bio,
+                    'country_id' => $req->country_id,
+                    'institute' => $req->institute,
+                    'city' => $req->city ?: null,
+                    'advisor_id' => $advisorIds->first(),
+                    'secretary_id' => $req->secretary_id,
+                    'ambassador_id' => $req->ambassador_id,
+                    'join_policy' => $req->join_policy,
+                    'visibility' => $req->visibility,
+                    'welcome_msg' => $req->welcome_msg,
+                    'status' => $req->action_type,
+                ]);
 
-            // Remove old audiences
-            CommunityAudience::where('community_id', $community->id)->delete();
-
-            // Save new audiences
-            foreach ($req->audience as $audience) {
-                if (empty(trim($audience))) {
-                    continue;
+                CommunityAdvisor::where('community_id', $community->id)->delete();
+                foreach ($advisorIds as $advisorId) {
+                    CommunityAdvisor::create([
+                        'community_id' => $community->id,
+                        'advisor_id'   => $advisorId,
+                    ]);
                 }
 
-                CommunityAudience::create([
-                    'community_id' => $community->id,
-                    'audience'     => $audience,
-                ]);
+                // Remove old audiences
+                CommunityAudience::where('community_id', $community->id)->delete();
+
+                // Save new audiences
+                foreach ($req->audience as $audience) {
+                    $audienceId = (int) $audience;
+                    if ($audienceId < 1 || $audienceId > 6) {
+                        continue;
+                    }
+
+                    CommunityAudience::create([
+                        'community_id' => $community->id,
+                        'audience'     => $audienceId,
+                    ]);
+                }
+
+                \DB::commit();
+            } catch (\Throwable $e) {
+                \DB::rollBack();
+                return response(['msg' => 'Failed to update community.'], 500);
             }
 
             return response(

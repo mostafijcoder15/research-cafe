@@ -652,6 +652,7 @@ class SubContentController extends Controller
             // status: 0 = Pending; 1 = Approved; 2 = Denied
             $community = Community::with([
                     'advisor',
+                    'advisors.advisor',
                     'ambassador',
                     'secretary',
                     'groupMembers' => function ($q) {

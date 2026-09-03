@@ -535,6 +535,73 @@
         background: #fdeaea;
     }
 
+    .advisor-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+    .advisor-row {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+    }
+    .advisor-row .search-area {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        margin-bottom: 0;
+    }
+    .advisor-row .search-wrap {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+    .advisor-row .twitter-typeahead {
+        display: block !important;
+        width: 100% !important;
+    }
+    .advisor-row .tt-input,
+    .advisor-row .tt-hint,
+    .advisor-row .advisor-search-input {
+        width: 100% !important;
+    }
+    .advisor-row .advisor-remove {
+        width: 42px;
+        min-width: 42px;
+        height: auto;
+        align-self: stretch;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: color .15s, background .15s, border-color .15s;
+    }
+    .advisor-row .advisor-remove:hover {
+        color: #e04b4b;
+        background: #fdeaea;
+        border-color: #f5c2c2;
+    }
+    .advisor-add-btn {
+        margin-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .advisor-dup-msg {
+        display: none;
+        font-size: 12px;
+        color: #e04b4b;
+        margin-top: 8px;
+        font-weight: 600;
+    }
+
     .success-wrap {
         animation: pop .3s cubic-bezier(.2,.8,.4,1);
         text-align: center;
@@ -699,6 +766,16 @@
 </style>
 @endpush
 @section('content')
+@php
+    $communityAudienceList = [
+        1 => ['name' => 'Student', 'sub' => 'Undergraduate & postgraduate', 'icon' => 'fi-rr-graduation-cap'],
+        2 => ['name' => 'PhD Applicant', 'sub' => 'Applying for doctoral study', 'icon' => 'fi-rr-book-open-cover'],
+        3 => ['name' => 'PhD Candidate', 'sub' => 'Doctoral researchers', 'icon' => 'fi-rr-microscope'],
+        4 => ['name' => 'Post Doctoral Researcher', 'sub' => 'Postdoctoral researchers', 'icon' => 'fi-rr-flask'],
+        5 => ['name' => 'Academic Faculty', 'sub' => 'Faculty & researchers', 'icon' => 'fi-rr-chalkboard-user'],
+        6 => ['name' => 'Research Professional', 'sub' => 'Industry & research staff', 'icon' => 'fi-rr-briefcase'],
+    ];
+@endphp
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
@@ -832,7 +909,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-6 form-group mb-3">
-                                                        <label class="form-label">Region / City <span class="req">*</span></label>
+                                                        <label class="form-label">Region / City</label>
                                                         <input type="text" name="city" class="form-control" placeholder="e.g. London, Birmingham…"/>
                                                     </div>
                                                     {{-- <div class="col-md-12 form-group">
@@ -865,103 +942,31 @@
                                             <div class="fsec-body">
                                                 <label class="form-label">Audience <span class="req">*</span></label>
                                                 <div class="row g-2" id="audienceGrid">
+                                                    @foreach($communityAudienceList as $audienceId => $audienceItem)
                                                     <div class="col-sm-6 col-lg-4">
                                                         <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Bachelor's Students" class="d-none">
+                                                            <input type="checkbox" name="audience[]" value="{{ $audienceId }}" class="d-none">
                                                             <div class="aud-ic">
-                                                                <i class="fi fi-rr-graduation-cap"></i>
+                                                                <i class="fi {{ $audienceItem['icon'] }}"></i>
                                                             </div>
                                                             <div>
-                                                                <div class="aud-nm">Bachelor's Students</div>
-                                                                <div class="aud-sub">Undergraduate (BSc / BA)</div>
+                                                                <div class="aud-nm">{{ $audienceItem['name'] }}</div>
+                                                                <div class="aud-sub">{{ $audienceItem['sub'] }}</div>
                                                             </div>
                                                             <div class="aud-check">
                                                                 <i class="fi fi-rr-check"></i>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Master's Students" class="d-none">
-                                                            <div class="aud-ic">
-                                                                <i class="fi fi-rr-book-open-cover"></i>
-                                                            </div>
-                                                            <div>
-                                                                <div class="aud-nm">Master's Students</div>
-                                                                <div class="aud-sub">Postgraduate (MSc / MA / MBA)</div>
-                                                            </div>
-                                                            <div class="aud-check">
-                                                                <i class="fi fi-rr-check"></i>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="MPhil Students" class="d-none">
-                                                            <div class="aud-ic">
-                                                                <i class="fi fi-rr-microscope"></i>
-                                                            </div>
-                                                            <div>
-                                                                <div class="aud-nm">MPhil Students</div>
-                                                                <div class="aud-sub">Master of Philosophy</div>
-                                                            </div>
-                                                            <div class="aud-check">
-                                                                <i class="fi fi-rr-check"></i>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="PhD Students" class="d-none">
-                                                            <div class="aud-ic">
-                                                                <i class="fi fi-rr-flask"></i>
-                                                            </div>
-                                                            <div>
-                                                                <div class="aud-nm">PhD Students</div>
-                                                                <div class="aud-sub">Doctoral researchers</div>
-                                                            </div>
-                                                            <div class="aud-check">
-                                                                <i class="fi fi-rr-check"></i>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Academics" class="d-none">
-                                                            <div class="aud-ic">
-                                                                <i class="fi fi-rr-chalkboard-user"></i>
-                                                            </div>
-                                                            <div>
-                                                                <div class="aud-nm">Academics</div>
-                                                                <div class="aud-sub">Faculty &amp; researchers</div>
-                                                            </div>
-                                                            <div class="aud-check">
-                                                                <i class="fi fi-rr-check"></i>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                    @endforeach
                                                 </div>
                                                 <div class="selected-aud mt-3">
+                                                    @foreach($communityAudienceList as $audienceItem)
                                                     <span class="gen-badge">
-                                                        <i class="fi fi-rr-graduation-cap"></i>
-                                                        Bachelor's Students
+                                                        <i class="fi {{ $audienceItem['icon'] }}"></i>
+                                                        {{ $audienceItem['name'] }}
                                                     </span>
-                                                    <span class="gen-badge">
-                                                        <i class="fi fi-rr-book-open-cover"></i>
-                                                        Master's Students
-                                                    </span>
-                                                    <span class="gen-badge">
-                                                        <i class="fi fi-rr-microscope"></i>
-                                                        MPhil Students
-                                                    </span>
-                                                    <span class="gen-badge">
-                                                        <i class="fi fi-rr-flask"></i>
-                                                        PhD Students
-                                                    </span>
-                                                    <span class="gen-badge">
-                                                        <i class="fi fi-rr-chalkboard-user"></i>
-                                                        Academics
-                                                    </span>
+                                                    @endforeach
                                                 </div>
                                                 <div class="field-hint mt-2">Select all that apply — at least one required</div>
                                             </div>
@@ -980,54 +985,11 @@
                                                 <div class="field">
                                                     <label class="form-label">Community Advisor <span class="req">*</span></label>
                                                     <div class="field-hint mb-2" id="advisorHint">A senior academic who will guide the community's direction and strategy</div>
-                                                    <!-- Search area (hides after selection) -->
-                                                    <div class="search-area" id="searchArea">
-                                                        <div class="search-wrap">
-                                                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                                <circle cx="11" cy="11" r="8"/>
-                                                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                                                            </svg>
-                                                            {{-- <input type="text" class="form-control" id="searchInput" placeholder="Search by name or institution..." autocomplete="off" /> --}}
-                                                            <input type="text" class="form-control" id="typeaheadAdvisor" placeholder="Search by name or institution..." autocomplete="off" />
-                                                            <input type="hidden" name="advisor_id" id="advisor_id" value="">
-                                                        </div>
-                                                        <!-- Dropdown -->
-                                                        {{-- <div class="dropdown" id="dropdown">
-                                                            <div class="no-results" id="noResults">No results found</div>
-                                                            <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
-                                                                <div class="avatar">RM</div>
-                                                                <div>
-                                                                    <div class="d-name">Dr. Rachel Moore</div>
-                                                                    <div class="d-meta">Senior Research Fellow · University of Birmingham</div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
-                                                                <div class="avatar">JM</div>
-                                                                <div>
-                                                                    <div class="d-name">Prof. James Miller</div>
-                                                                    <div class="d-meta">Academic Advisor · University of Oxford</div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
-                                                                <div class="avatar">JS</div>
-                                                                <div>
-                                                                    <div class="d-name">Dr. James Sullivan</div>
-                                                                    <div class="d-meta">Associate Professor · University of Edinburgh</div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
-                                                                <div class="avatar">EC</div>
-                                                                <div>
-                                                                    <div class="d-name">Dr. Emily Chen</div>
-                                                                    <div class="d-meta">Postdoctoral Researcher · Imperial College London</div>
-                                                                </div>
-                                                            </div>
-                                                        </div> --}}
-                                                    </div>
-                                                    <!-- Selected section -->
-                                                    <div id="selectedArea">
-                                                        <span class="empty-msg" id="emptyMsg">No one selected yet</span>
-                                                    </div>
+                                                    <div class="advisor-rows" id="advisorRowsCountry" data-form="country"></div>
+                                                    <button type="button" class="btn-rc btn-outline advisor-add-btn" data-target="advisorRowsCountry">
+                                                        <i class="fi fi-rr-plus"></i> Add More
+                                                    </button>
+                                                    <div class="advisor-dup-msg" id="advisorDupMsgCountry">This advisor has already been selected.</div>
                                                 </div>
                                                 <hr class="hr-divider">
                                                 <div class="field">
@@ -1201,26 +1163,12 @@
                                                     <div class="preview-loc" id="prevLoc"><i class="fi fi-rr-marker"></i> —</div>
                                                     {{-- <div class="preview-desc" id="prevDesc"></div> --}}
                                                     <div class="preview-aud">
+                                                        @foreach($communityAudienceList as $audienceItem)
                                                         <span class="gen-badge">
-                                                            <i class="fi fi-rr-graduation-cap"></i>
-                                                            Bachelor's Students
+                                                            <i class="fi {{ $audienceItem['icon'] }}"></i>
+                                                            {{ $audienceItem['name'] }}
                                                         </span>
-                                                        <span class="gen-badge">
-                                                            <i class="fi fi-rr-book-open-cover"></i>
-                                                            Master's Students
-                                                        </span>
-                                                        <span class="gen-badge">
-                                                            <i class="fi fi-rr-microscope"></i>
-                                                            MPhil Students
-                                                        </span>
-                                                        <span class="gen-badge">
-                                                            <i class="fi fi-rr-flask"></i>
-                                                            PhD Students
-                                                        </span>
-                                                        <span class="gen-badge">
-                                                            <i class="fi fi-rr-chalkboard-user"></i>
-                                                            Academics
-                                                        </span>
+                                                        @endforeach
                                                     </div>
                                                 </div>
                                             </div>
@@ -1341,68 +1289,24 @@
                                             <div class="fsec-body">
                                                 <label class="form-label">Audience <span class="req">*</span></label>
                                                 <div class="row g-2" id="audienceGrid2">
+                                                    @foreach($communityAudienceList as $audienceId => $audienceItem)
                                                     <div class="col-sm-6 col-lg-4">
                                                         <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Bachelor's Students" class="d-none">
-                                                            <div class="aud-ic"><i class="fi fi-rr-graduation-cap"></i></div>
+                                                            <input type="checkbox" name="audience[]" value="{{ $audienceId }}" class="d-none">
+                                                            <div class="aud-ic"><i class="fi {{ $audienceItem['icon'] }}"></i></div>
                                                             <div>
-                                                                <div class="aud-nm">Bachelor's Students</div>
-                                                                <div class="aud-sub">Undergraduate (BSc / BA)</div>
+                                                                <div class="aud-nm">{{ $audienceItem['name'] }}</div>
+                                                                <div class="aud-sub">{{ $audienceItem['sub'] }}</div>
                                                             </div>
                                                             <div class="aud-check"><i class="fi fi-rr-check"></i></div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Master's Students" class="d-none">
-                                                            <div class="aud-ic"><i class="fi fi-rr-book-open-cover"></i></div>
-                                                            <div>
-                                                                <div class="aud-nm">Master's Students</div>
-                                                                <div class="aud-sub">Postgraduate (MSc / MA / MBA)</div>
-                                                            </div>
-                                                            <div class="aud-check"><i class="fi fi-rr-check"></i></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="MPhil Students" class="d-none">
-                                                            <div class="aud-ic"><i class="fi fi-rr-microscope"></i></div>
-                                                            <div>
-                                                                <div class="aud-nm">MPhil Students</div>
-                                                                <div class="aud-sub">Master of Philosophy</div>
-                                                            </div>
-                                                            <div class="aud-check"><i class="fi fi-rr-check"></i></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="PhD Students" class="d-none">
-                                                            <div class="aud-ic"><i class="fi fi-rr-flask"></i></div>
-                                                            <div>
-                                                                <div class="aud-nm">PhD Students</div>
-                                                                <div class="aud-sub">Doctoral researchers</div>
-                                                            </div>
-                                                            <div class="aud-check"><i class="fi fi-rr-check"></i></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6 col-lg-4">
-                                                        <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="Academics" class="d-none">
-                                                            <div class="aud-ic"><i class="fi fi-rr-chalkboard-user"></i></div>
-                                                            <div>
-                                                                <div class="aud-nm">Academics</div>
-                                                                <div class="aud-sub">Faculty &amp; researchers</div>
-                                                            </div>
-                                                            <div class="aud-check"><i class="fi fi-rr-check"></i></div>
-                                                        </div>
-                                                    </div>
+                                                    @endforeach
                                                 </div>
                                                 <div class="selected-aud mt-3">
-                                                    <span class="gen-badge"><i class="fi fi-rr-graduation-cap"></i> Bachelor's Students</span>
-                                                    <span class="gen-badge"><i class="fi fi-rr-book-open-cover"></i> Master's Students</span>
-                                                    <span class="gen-badge"><i class="fi fi-rr-microscope"></i> MPhil Students</span>
-                                                    <span class="gen-badge"><i class="fi fi-rr-flask"></i> PhD Students</span>
-                                                    <span class="gen-badge"><i class="fi fi-rr-chalkboard-user"></i> Academics</span>
+                                                    @foreach($communityAudienceList as $audienceItem)
+                                                    <span class="gen-badge"><i class="fi {{ $audienceItem['icon'] }}"></i> {{ $audienceItem['name'] }}</span>
+                                                    @endforeach
                                                 </div>
                                                 <div class="field-hint mt-2">Select all that apply — at least one required</div>
                                             </div>
@@ -1427,29 +1331,9 @@
                                                             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
-                                                            {{-- <input type="text" class="form-control" id="searchInput2" placeholder="Search by name or institution..." autocomplete="off"/> --}}
                                                             <input type="text" class="form-control" id="typeaheadAdvisor2" placeholder="Search by name or institution..." autocomplete="off"/>
                                                             <input type="hidden" name="advisor_id" id="advisor_id2" value="">
                                                         </div>
-                                                        {{-- <div class="dropdown" id="dropdown2">
-                                                            <div class="no-results" id="noResults2">No results found</div>
-                                                            <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
-                                                                <div class="avatar">RM</div>
-                                                                <div><div class="d-name">Dr. Rachel Moore</div><div class="d-meta">Senior Research Fellow · University of Birmingham</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
-                                                                <div class="avatar">JM</div>
-                                                                <div><div class="d-name">Prof. James Miller</div><div class="d-meta">Academic Advisor · University of Oxford</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
-                                                                <div class="avatar">JS</div>
-                                                                <div><div class="d-name">Dr. James Sullivan</div><div class="d-meta">Associate Professor · University of Edinburgh</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
-                                                                <div class="avatar">EC</div>
-                                                                <div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
-                                                            </div>
-                                                        </div> --}}
                                                     </div>
                                                     <div id="selectedArea2">
                                                         <span class="empty-msg" id="emptyMsg2">No one selected yet</span>
@@ -1650,11 +1534,9 @@
                                                     <div class="preview-loc" id="prevLoc2"><i class="fi fi-rr-marker"></i> —</div>
                                                     {{-- <div class="preview-desc" id="prevDesc2"></div> --}}
                                                     <div class="preview-aud" id="previewAud2">
-                                                        <span class="gen-badge"><i class="fi fi-rr-graduation-cap"></i> Bachelor's Students</span>
-                                                        <span class="gen-badge"><i class="fi fi-rr-book-open-cover"></i> Master's Students</span>
-                                                        <span class="gen-badge"><i class="fi fi-rr-microscope"></i> MPhil Students</span>
-                                                        <span class="gen-badge"><i class="fi fi-rr-flask"></i> PhD Students</span>
-                                                        <span class="gen-badge"><i class="fi fi-rr-chalkboard-user"></i> Academics</span>
+                                                        @foreach($communityAudienceList as $audienceItem)
+                                                        <span class="gen-badge"><i class="fi {{ $audienceItem['icon'] }}"></i> {{ $audienceItem['name'] }}</span>
+                                                        @endforeach
                                                     </div>
                                                 </div>
                                             </div>
@@ -1736,23 +1618,26 @@
             checkbox.prop('checked', !checkbox.prop('checked'));
         });
 
-        function initMemberTypeahead(inputSelector, hiddenSelector) {
+        var memberSearchUrl = "{{ url('/admin/search-member') }}/%QUERY";
 
-            var memberSource = new Bloodhound({
+        function createMemberBloodhound() {
+            return new Bloodhound({
                 datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
                     'first_name',
                     'last_name',
                     'email',
                     'membership_number'
                 ),
-
                 queryTokenizer: Bloodhound.tokenizers.whitespace,
-
                 remote: {
-                    url: "{{ url('/admin/search-member') }}/%QUERY",
+                    url: memberSearchUrl,
                     wildcard: '%QUERY'
                 }
             });
+        }
+
+        function initMemberTypeahead(inputSelector, hiddenSelector) {
+            var memberSource = createMemberBloodhound();
 
             $(inputSelector).typeahead(
             {
@@ -1764,15 +1649,11 @@
                 name: 'members',
                 source: memberSource,
                 display: function(item) {
-
                     return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
                 },
-
                 limit: 10,
-
                 templates: {
                     suggestion: function(row) {
-
                         return `
                             <div class="text-left">
                                 ${row.first_name}
@@ -1784,22 +1665,157 @@
                 }
             })
             .on('typeahead:selected', function(event, suggestion) {
-
                 $(inputSelector).val(
                     suggestion.first_name + ' ' + (suggestion.last_name ?? '')
                 );
-
                 $(hiddenSelector).val(suggestion.id);
-
             });
-
         }
 
-        // Advisor
-        initMemberTypeahead(
-            '#typeaheadAdvisor',
-            '#advisor_id'
-        );
+        function initAdvisorMulti(containerId, dupMsgId, initialAdvisors) {
+            var $container = $('#' + containerId);
+            var $dupMsg = $('#' + dupMsgId);
+            var rowIndex = 0;
+
+            function getSelectedIds(exceptInput) {
+                var ids = [];
+                $container.find('input.advisor-id-input').each(function () {
+                    if (exceptInput && this === exceptInput) return;
+                    var val = $(this).val();
+                    if (val) ids.push(String(val));
+                });
+                return ids;
+            }
+
+            function showDupMsg() {
+                $dupMsg.stop(true, true).fadeIn(120).delay(2200).fadeOut(200);
+            }
+
+            function updateRemoveButtons() {
+                var $rows = $container.find('.advisor-row');
+                $rows.find('.advisor-remove').prop('disabled', false).show();
+                if ($rows.length === 1) {
+                    $rows.find('.advisor-remove').hide();
+                }
+            }
+
+            function bindTypeahead($input, $hidden) {
+                var memberSource = createMemberBloodhound();
+
+                try { $input.typeahead('destroy'); } catch (e) {}
+
+                $input.typeahead(
+                {
+                    hint: true,
+                    highlight: true,
+                    minLength: 1
+                },
+                {
+                    name: 'members_' + containerId + '_' + (++rowIndex),
+                    source: function (query, sync, async) {
+                        memberSource.search(query, sync, function (results) {
+                            var selected = getSelectedIds($hidden[0]);
+                            async((results || []).filter(function (item) {
+                                return selected.indexOf(String(item.id)) === -1;
+                            }));
+                        });
+                    },
+                    display: function(item) {
+                        return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
+                    },
+                    limit: 10,
+                    templates: {
+                        suggestion: function(row) {
+                            return `
+                                <div class="text-left">
+                                    ${row.first_name}
+                                    ${row.last_name ? ' ' + row.last_name : ''}
+                                    <strong>(${row.email})</strong>
+                                </div>
+                            `;
+                        }
+                    }
+                })
+                .on('typeahead:selected', function(event, suggestion) {
+                    var selected = getSelectedIds($hidden[0]);
+                    if (selected.indexOf(String(suggestion.id)) !== -1) {
+                        $input.typeahead('val', '');
+                        $hidden.val('');
+                        showDupMsg();
+                        return;
+                    }
+                    $input.typeahead('val', suggestion.first_name + ' ' + (suggestion.last_name ?? ''));
+                    $hidden.val(suggestion.id);
+                    if (typeof updateChecklist === 'function') updateChecklist();
+                    if (typeof updateChecklist2 === 'function') updateChecklist2();
+                });
+
+                $input.on('input', function () {
+                    if (!$(this).val().trim()) {
+                        $hidden.val('');
+                        if (typeof updateChecklist === 'function') updateChecklist();
+                        if (typeof updateChecklist2 === 'function') updateChecklist2();
+                    }
+                });
+            }
+
+            function addRow(prefill) {
+                var id = prefill && prefill.id ? String(prefill.id) : '';
+                var name = prefill && prefill.name ? prefill.name : '';
+                var $row = $(`
+                    <div class="advisor-row">
+                        <div class="search-area">
+                            <div class="search-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                </svg>
+                                <input type="text" class="form-control advisor-search-input" placeholder="Search by name or institution..." autocomplete="off"/>
+                                <input type="hidden" name="advisor_id[]" class="advisor-id-input" value=""/>
+                            </div>
+                        </div>
+                        <button type="button" class="advisor-remove" title="Remove advisor" aria-label="Remove advisor">&times;</button>
+                    </div>
+                `);
+
+                $container.append($row);
+                var $input = $row.find('.advisor-search-input');
+                var $hidden = $row.find('.advisor-id-input');
+                bindTypeahead($input, $hidden);
+
+                if (id) {
+                    $hidden.val(id);
+                    $input.typeahead('val', name);
+                }
+
+                updateRemoveButtons();
+                return $input;
+            }
+
+            $container.on('click', '.advisor-remove', function () {
+                if ($container.find('.advisor-row').length <= 1) return;
+                $(this).closest('.advisor-row').remove();
+                updateRemoveButtons();
+                if (typeof updateChecklist === 'function') updateChecklist();
+                if (typeof updateChecklist2 === 'function') updateChecklist2();
+            });
+
+            if (initialAdvisors && initialAdvisors.length) {
+                initialAdvisors.forEach(function (item) { addRow(item); });
+            } else {
+                addRow();
+            }
+
+            return { addRow: addRow };
+        }
+
+        var countryAdvisors = initAdvisorMulti('advisorRowsCountry', 'advisorDupMsgCountry', []);
+
+        $(document).on('click', '.advisor-add-btn', function () {
+            var $input = countryAdvisors.addRow();
+            if ($input && $input.length) {
+                setTimeout(function () { $input.focus(); }, 50);
+            }
+        });
 
         // Secretary
         initMemberTypeahead(
@@ -1807,80 +1823,19 @@
             '#secretary_id'
         );
 
-
-        function initMemberCampusTypeahead(inputSelector2, hiddenSelector2) {
-
-                var memberSource = new Bloodhound({
-                    datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
-                        'first_name',
-                        'last_name',
-                        'email',
-                        'membership_number'
-                    ),
-
-                    queryTokenizer: Bloodhound.tokenizers.whitespace,
-
-                    remote: {
-                        url: "{{ url('/admin/search-member') }}/%QUERY",
-                        wildcard: '%QUERY'
-                    }
-                });
-
-            $(inputSelector2).typeahead(
-            {
-                hint: true,
-                highlight: true,
-                minLength: 1
-            },
-            {
-                name: 'members',
-                source: memberSource,
-                display: function(item) {
-
-                    return item.first_name + ' ' + (item.last_name ?? '') + ' (' + item.email + ')';
-                },
-
-                limit: 10,
-
-                templates: {
-                    suggestion: function(row) {
-
-                        return `
-                            <div class="text-left">
-                                ${row.first_name}
-                                ${row.last_name ? ' ' + row.last_name : ''}
-                                <strong>(${row.email})</strong>
-                            </div>
-                        `;
-                    }
-                }
-            })
-            .on('typeahead:selected', function(event, suggestion) {
-
-                $(inputSelector2).val(
-                    suggestion.first_name + ' ' + (suggestion.last_name ?? '')
-                );
-
-                $(hiddenSelector2).val(suggestion.id);
-
-            });
-
-        }
-
-        // Advisor
-        initMemberCampusTypeahead(
+        // Campus Advisor (single)
+        initMemberTypeahead(
             '#typeaheadAdvisor2',
             '#advisor_id2'
         );
 
-        // Secretary
-        initMemberCampusTypeahead(
+        initMemberTypeahead(
             '#typeaheadSecretary2',
             '#secretary_id2'
         );
 
-        // Secretary
-        initMemberCampusTypeahead(
+        // Ambassador
+        initMemberTypeahead(
             '#typeaheadAmbassador',
             '#ambassador_id'
         );
@@ -2011,8 +1966,9 @@
         3: () => document.getElementById('fBio')?.value.trim().length > 0,
         4: () => document.getElementById('fCountry')?.value !== '',
 		5: () => document.querySelectorAll('#audienceGrid .aud-card.sel-i').length > 0,
-		6: () => document.querySelectorAll('#selectedArea .sel-card').length > 0,
-		7: () => document.querySelectorAll('#secSelectedArea .sel-card').length > 0,
+		6: () => document.querySelectorAll('#advisorRowsCountry .advisor-id-input').length > 0 &&
+            Array.from(document.querySelectorAll('#advisorRowsCountry .advisor-id-input')).some(el => el.value),
+		7: () => document.getElementById('secretary_id')?.value !== '',
     };
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -2365,7 +2321,7 @@
         4:  () => document.getElementById('fUniversity2')?.value !== '',
         5: () => document.getElementById('fCountry2')?.value !== '',
         6:  () => document.querySelectorAll('#audienceGrid2 .aud-card.sel-i').length > 0,
-        7: () => document.getElementById('advisor_id2')?.value !== '',
+        7:  () => document.getElementById('advisor_id2')?.value !== '',
         8: () => document.getElementById('secretary_id2')?.value !== '',
         9: () => document.getElementById('ambassador_id')?.value !== '',
     };

@@ -598,3 +598,17 @@ ALTER TABLE `host_managements`
 ALTER TABLE `host_managements`
   ADD COLUMN `university_profile_link` VARCHAR(255) NULL AFTER `academic_profile_linkedin`;
 
+ALTER TABLE `communities`
+  MODIFY COLUMN `city` VARCHAR(150) NULL;
+
+CREATE TABLE IF NOT EXISTS `community_advisors` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `community_id` BIGINT UNSIGNED NOT NULL,
+  `advisor_id` BIGINT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `community_advisors_community_id_advisor_id_unique` (`community_id`, `advisor_id`),
+  KEY `community_advisors_advisor_id_index` (`advisor_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

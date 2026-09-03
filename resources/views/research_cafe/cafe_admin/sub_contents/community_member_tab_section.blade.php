@@ -13,28 +13,33 @@
         <span class="card-title-rc">Community Leadership</span>
     </div>
     <div class="flex-item-list mt-4">
-        @if(!empty($community->advisor_id) && $community->advisor)
+        @php
+            $leaderAdvisors = ($community->advisors && $community->advisors->isNotEmpty())
+                ? $community->advisors->pluck('advisor')->filter()
+                : collect($community->advisor ? [$community->advisor] : []);
+        @endphp
+        @foreach($leaderAdvisors as $leaderAdvisor)
             @php
-                $hasPhoto = !empty($community->advisor->profile_photo);
+                $hasPhoto = !empty($leaderAdvisor->profile_photo);
             @endphp
             <div class="flex-item">
                 <div class="left">
                     <span class="{{ $hasPhoto ? 'd-none' : '' }}">
-                        {{ strtoupper(substr(optional($community->advisor)->first_name ?? '', 0, 1) . substr(optional($community->advisor)->last_name ?? '', 0, 1)) }}
+                        {{ strtoupper(substr($leaderAdvisor->first_name ?? '', 0, 1) . substr($leaderAdvisor->last_name ?? '', 0, 1)) }}
                     </span>
                     <img
-                        src="{{ tmp_aws_media(optional($community->advisor)->profile_photo)}}"
+                        src="{{ tmp_aws_media($leaderAdvisor->profile_photo)}}"
                         id="profilePreview"
                         class="img-fluid {{ !$hasPhoto ? 'd-none' : '' }}"
                         alt="Profile">
                 </div>
                 <div class="right">
-                    <div class="bold-line-sm">{{ optional($community->advisor)->first_name ?? ''}} {{ optional($community->advisor)->last_name ?? ''}}</div>
-                    <div class="light-text mt-0">{{ optional($community->advisor)->designation ?? ''}} · {{ optional($community->advisor)->university ?? ''}}</div>
+                    <div class="bold-line-sm">{{ $leaderAdvisor->first_name ?? ''}} {{ $leaderAdvisor->last_name ?? ''}}</div>
+                    <div class="light-text mt-0">{{ $leaderAdvisor->designation ?? ''}} · {{ $leaderAdvisor->university ?? ''}}</div>
                 </div>
                 <span class="gen-badge dark-blue">Advisor</span>
             </div>
-        @endif
+        @endforeach
 
         @if(!empty($community->ambassador_id) && $community->ambassador)
                 @php
