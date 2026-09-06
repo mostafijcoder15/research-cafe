@@ -4,7 +4,7 @@
 <style>
 
     .hero .hero-content h1{
-        font-weight: 400;
+        font-size: 1.5rem !important;
     }
     .hero .hero-sub .fi{
         font-size: .75rem;
@@ -18,7 +18,7 @@
         margin-left: .25rem;
     }
     .hero .hero-sub .bold{
-        font-weight: 700;
+        font-weight: 500;
     }
     .event-page .hero .gen-badge{
         background: var(--primary-soft);
@@ -43,12 +43,6 @@
     }
     .workshop-page .hero .hero-content .sec-eyebrow::before {
         background: var(--success);
-    }
-    .course-page .hero .hero-content .sec-eyebrow {
-        color: var(--accent-c);
-    }
-    .course-page .hero .hero-content .sec-eyebrow::before {
-        background: var(--accent-c);
     }
 
     .page_title .sub_line{
@@ -173,6 +167,7 @@
         font-size: 1.25rem;
         cursor: pointer;
         line-height: 1.25rem;
+        color: #585757;
     }
     .reserve_a_seat .box_body .qty_btn:hover {
         background: #dcdcdc;
@@ -378,10 +373,10 @@
         padding: 1rem;
     }
     .reserve_a_seat .right_box .order_other .light_text.light_title {
-        font-weight: 300;
+        font-weight: 400;
         text-transform: uppercase;
-        font-size: .8rem;
-        color: #2f3132;
+        font-size: .85rem;
+        color: #5a5780;
     }
     .reserve_a_seat .right_box .order_other .order_box .item{
         display: flex;
@@ -393,13 +388,11 @@
     }
     .reserve_a_seat .right_box .order_other .order_box .item .right{
         width: 50%;
-        font-size: .9rem;
         font-weight: 600;
         text-align: right;
     }
     .reserve_a_seat .right_box .order_other .order_box .item:last-child{
         line-height: 1.25;
-        font-size: .9rem;
         letter-spacing: .25px;
         font-weight: 600;
         padding: .75rem 0;
@@ -407,7 +400,7 @@
         border-bottom: 1px solid #afaad652;
     }
     .reserve_a_seat .right_box .order_other .order_box .item:last-child .right{
-        font-weight: 700;
+        /* font-weight: 700; */
     }
     .reserve_a_seat .right_box .order_other .tick_list{
         list-style-type: none;
@@ -473,11 +466,12 @@
         /* border: 1px solid #e5e4f2; */
         border-radius: .375rem;
         width: stretch;
-        font-size: .75rem;
-        font-weight: 500;
+        font-size: .8rem;
+        font-weight: 400;
         color: #50519e;
         text-align: center;
         background: #ebeaf3;
+        border: 1px solid #dbdae2;
     }
     .reserve_a_seat .assurance_box .item .fi{
         display: block;
@@ -929,7 +923,7 @@ course-page
                                         </div>
                                         <div class="right">
                                             <div class="main_line">Personal Information</div>
-                                            <span class="light_text">We'll use this to send your confirmation and joining link</span>
+                                            <span class="light-text">We'll use this to send your confirmation and joining link</span>
                                         </div>
                                     </div>
                                     <div class="box_body">
@@ -1022,7 +1016,7 @@ course-page
                                         </div>
                                         <div class="right">
                                             <div class="main_line">Academic Background</div>
-                                            <span class="light_text">Helps us tailor the session to your needs</span>
+                                            <span class="light-text">Helps us tailor the session to your needs</span>
                                         </div>
                                     </div>
                                     <div class="box_body">
@@ -1065,7 +1059,7 @@ course-page
                                         </div>
                                         <div class="right">
                                             <div class="main_line">Number of Seats</div>
-                                            <span class="light_text">You can book up to {{ $max_reservation }} seats per registration</span>
+                                            <span class="light-text">You can book up to {{ $max_reservation }} seats per registration</span>
                                         </div>
                                     </div>
 
@@ -1086,7 +1080,7 @@ course-page
                                                     <input type='hidden' class="payment_amount" name='payment_amount' value="{{ $amount}}">
                                                     <input type='hidden' class="payment_currency" name='currency' value="{{ $currency}}">
                                                 @else
-                                                    <span class="badge border border-danger text-danger px-3 py-2 rounded-pill fw-bold">
+                                                    <span class="gen-badge green mt-2">
                                                         Free
                                                     </span>
                                                 @endif
@@ -1118,7 +1112,7 @@ course-page
                                             </div>
                                             <div class="right">
                                                 <div class="main_line">Payment Details</div>
-                                                <span class="light_text">Your payment is encrypted and secure</span>
+                                                <span class="light-text">Your payment is encrypted and secure</span>
                                             </div>
                                         </div>
                                         <div class="box_body">

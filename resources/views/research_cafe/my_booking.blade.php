@@ -2,12 +2,6 @@
 @push('title') My Booking @endpush
 @push('css')
 <style>
-.hero .hero-content .sec-eyebrow {
-    color: var(--text-muted);
-}
-.hero .hero-content .sec-eyebrow::before {
-    background: var(--text-muted);
-}
 /* ─────────────────────────────────────────
    TYPE LEGEND
 ───────────────────────────────────────── */
@@ -220,7 +214,7 @@
 .link-reveal.locked .label {
     font-size: 13px;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 400;
 }
 .link-reveal.locked .label .fi {
     color: var(--text-muted);
@@ -253,7 +247,7 @@
 	padding: .48rem 1.05rem;
 	border-radius: var(--radius-sm);
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 500;
 	color: var(--text-muted);
 	cursor: pointer;
 	border: none;
@@ -390,12 +384,12 @@
 }
 .type-summary .ts-item .ts-n {
 	font-size: 16px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1;
 }
 .type-summary .ts-item .ts-l {
 	font-size: 10px;
-	font-weight: 800;
+	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: .8px;
 	margin-top: 3px;
@@ -426,7 +420,7 @@
 }
 .mini-cal .cal-nav h4 {
 	font-size: 13px !important;
-	font-weight: 700;
+	font-weight: 500;
 	color: var(--navy);
 	margin-bottom: 0;
 }
@@ -465,7 +459,7 @@
 	letter-spacing: .8px;
 }
 .mini-cal .cal-grid .cal-d {
-	font-size: 13px;
+	font-size: 12px;
 	color: var(--text-muted);
 	text-align: center;
 	padding: 5px 2px;
@@ -473,7 +467,7 @@
 	cursor: pointer;
 	transition: background .15s;
 	position: relative;
-	font-weight: 500;
+	font-weight: 400;
 }
 .mini-cal .cal-grid .cal-d:hover {
 	background: var(--primary-soft);
