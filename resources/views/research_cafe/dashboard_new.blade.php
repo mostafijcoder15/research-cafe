@@ -1769,7 +1769,7 @@
                                                     -
                                                     {{ $endDateTime->format('g:i A') }}
                                                     @if($duration->days || $duration->h || $duration->i)
-                                                        (
+                                                    <br>
                                                         @if($duration->days)
                                                             {{ $duration->days }}d
                                                         @endif
@@ -1781,7 +1781,6 @@
                                                         @if($duration->i)
                                                             {{ $duration->i }}m
                                                         @endif
-                                                        )
                                                     @endif
 
                                                 </span>
@@ -1869,16 +1868,16 @@
                                             </div>
                                             <div class="flex-info">
                                                 <div class="flex-label">Registration Closes </div>
-                                                <div class="bold-line-sm">
+                                                <span class="bold-line-sm">
                                                     {{ $deadlineDate->format('d M Y, g:i A') }}
                                                     @if($daysLeft > 0)
-                                                        <span class="text-success">({{ $daysLeft }} days left)</span>
+                                                        <div class="text-success">{{ $daysLeft }} days left</div>
                                                     @elseif($daysLeft == 0)
-                                                        <span class="text-warning">(Last day)</span>
+                                                        <div class="text-warning">Last day</div>
                                                     @else
-                                                        <span class="text-danger">(Closed)</span>
+                                                        <div class="text-danger">Closed</div>
                                                     @endif
-                                                </div>
+                                                </span>
                                             </div>
                                         </div>
                                         @endif
@@ -2508,7 +2507,7 @@
                                                             $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                                         @endphp
 
-                                                        &middot; {{ $hourLabel . $minuteLabel }}
+                                                        <br> {{ $hourLabel . $minuteLabel }}
                                                          
                                                         
                                                         {{-- @if($duration->days || $duration->h || $duration->i)
@@ -2559,11 +2558,11 @@
                                                     <span class="bold-line-sm">
                                                         {{$deadline->format('d M Y')}}, {{ $deadline->format('g:i A') }}
                                                         @if($workDaysLeft > 0)
-                                                            <span class="text-success">({{ $workDaysLeft }} days left)</span>
+                                                            <div class="text-success">{{ $workDaysLeft }} days left</div>
                                                         @elseif($workDaysLeft == 0)
-                                                            <span class="text-warning">(Last day)</span>
+                                                            <div class="text-warning">Last day</div>
                                                         @else
-                                                            <span class="text-danger">(Closed)</span>
+                                                            <div class="text-danger">Closed</div>
                                                         @endif
                                                     </span>
                                                 </div>
@@ -3097,7 +3096,7 @@
                                                             $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
 
                                                         @endphp
-                                                       {{ $hourLabel . $minuteLabel }}
+                                                       <br>{{ $hourLabel . $minuteLabel }}
                                                         {{-- @if($duration->days || $duration->h || $duration->i)
                                                             &middot;
                                                             @if($duration->days)
@@ -3147,11 +3146,11 @@
                                                         <span class="bold-line-sm">
                                                             {{ $deadline->format('d M Y , g:i A') }}
                                                             @if($courseDaysLeft > 0)
-                                                                <span class="text-success">({{ $courseDaysLeft }} days left)</span>
+                                                                <div class="text-success">{{ $courseDaysLeft }} days left</div>
                                                             @elseif($courseDaysLeft == 0)
-                                                                <span class="text-warning">(Last day)</span>
+                                                                <div class="text-warning">Last day</div>
                                                             @else
-                                                                <span class="text-danger">(Closed)</span>
+                                                                <div class="text-danger">Closed</div>
                                                             @endif
                                                         </span>
                                                     </div>

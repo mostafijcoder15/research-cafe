@@ -122,7 +122,7 @@
                     <div class="bk-top-row">
                         <span class="gen-badge {{$typeClassLevel[$booking->create_type] ?? ''}}">{{ $create_type[$booking->create_type] ?? '' }}</span>
                         <span class="gen-badge green">✓ Confirmed @if(!$isFree) &amp; Paid @endif</span>
-                        <span class="gen-bdg-semi" data-bs-toggle="tooltip" data-bs-placement="top" title="Booking Reference">{{ $booking->ref_no ?? 'N/A'}}</span>
+                        <span class="gen-bdg-semi">Booking ref. {{ $booking->ref_no ?? 'N/A'}}</span>
                     </div>
                     <a href="{{ url('/event/details/'.$booking->id) }}">
                         <div class="bold-line-sm">{{ $booking->title }} </div>

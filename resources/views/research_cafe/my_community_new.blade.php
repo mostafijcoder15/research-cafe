@@ -348,6 +348,20 @@
         margin-bottom: .75rem;
     }
 
+    .filter-box .bold-line{
+        font-family: "Host Grotesk", sans-serif;
+        letter-spacing: .35px;
+        position: inherit;
+        font-size: 24px !important;
+    }
+    .filter-box p{
+        position: inherit;
+    }
+    .filter-box .form_box{
+        position: inherit;
+        border: none;
+    }
+
     /* ─── Filter ─── */
     .form_box {
         background: #fff;
@@ -461,6 +475,58 @@
         font-weight: 500;
         font-size: .8rem;
         color: #585757;
+    }
+
+    .search-result{
+        font-weight: 500;
+    }
+    .community-bar{
+        display: flex;
+        justify-content: flex-start;
+        border: 1px solid #afaad64a;
+        border-radius: var(--radius);
+        background: #fff;
+        width: 100%;
+        margin-bottom: .5rem;
+    }
+    .community-bar .part{
+        padding: 1.25rem;
+        width: 17%;
+    }
+    .community-bar .part:not(:last-child) {
+        border-right: 1px solid #afaad64a;
+    }
+    .community-bar .part:nth-child(1) {
+        width: 40%;
+    }
+    .community-bar .part:nth-child(2) {
+        width: 21%;
+    }
+    .community-bar .part .flex-box {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .community-bar .part .flex-box .flex-ava {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 800;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        display: block;
+        text-align: center;
+        line-height: 1;
+        align-content: space-around;
+    }
+    .community-bar .part .flex-box .main-line {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
     }
 </style>
 @endpush
@@ -780,18 +846,34 @@
                     @endforelse
 
                     <div class="col-md-12 mt-4">
-                        <div class="rc-card">
+                        <div class="rc-card mb-4 hero filter-box">
+                            <div class="hero-bg"></div>
+                            <div class="hero-dots"></div>
+                            <div class="hero-stripes"></div>
+                            <div class="hero-blob-purple"></div>
+                            <div class="hero-blob-crimson"></div>
                             <div class="bold-line">
                                 A research community two minutes from your seminar room
                             </div>
                             <p>We have 10 on-campus communities around the world - search and find yours</p>
-                            <div class="form_box">
+                            <div class="form_box mb-2">
                                 <div class="items">
                                     <div class="row">
-                                        <div class="col-md-10 pe-0">
+                                        <div class="col-md-8">
                                             <div class="float_item mt-2 no_logo">
                                                 <input type="text" id="search_text" name="search_text" value="" placeholder="" autocomplete="off">
                                                 <label for="search_text">Search your campus...</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="float_item mt-2 no_logo">
+                                                <select name="country" id="">
+                                                    <option value="" selected="" disabled="">Choose one....</option>
+                                                    <option value="">Bangladesh</option>
+                                                    <option value="">Belgium</option>
+                                                    <option value="">United Kingdom</option>
+                                                </select>
+                                                <label for="session_format">Choose Country...</label>
                                             </div>
                                         </div>
                                         <div class="col-md-2 text-center pt-3">
@@ -802,9 +884,140 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="search-result mb-3">3 communities found.</div>
                         <div class="community-bar">
-                            <div>
-
+                            <div class="part">
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-school"></i>
+                                    </div>
+                                    <div>
+                                        <div class="main-line">Aston University Community</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Aston University
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">United Kingdom</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        Birmingham
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">38</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        Total Members
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">5</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        Upcoming Events
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <button type="button" class="btn gen_btn mt-2">Request to Join</button>
+                            </div>
+                        </div>
+                        <div class="community-bar">
+                            <div class="part">
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-school"></i>
+                                    </div>
+                                    <div>
+                                        <div class="main-line">SOAS University Community</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                SOAS University of London
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">United Kingdom</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        London
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">15</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        Total Members
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">2</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        Upcoming Events
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <button type="button" class="btn gen_btn mt-2">Request to Join</button>
+                            </div>
+                        </div>
+                        <div class="community-bar">
+                            <div class="part">
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-school"></i>
+                                    </div>
+                                    <div>
+                                        <div class="main-line">Liverpool University Community</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                University of Liverpool
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">United Kingdom</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        <i class="fi fi-rr-marker"></i>
+                                        Liverpool
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">54</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        Total Members
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <div class="bold-line-sm">13</div>
+                                <div class="icon-text mt-0">
+                                    <div class="item">
+                                        Upcoming Events
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <button type="button" class="btn gen_btn mt-2">Request to Join</button>
                             </div>
                         </div>
                         {{-- <div class="box blank">

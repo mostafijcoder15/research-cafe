@@ -390,7 +390,10 @@
             border: 1px solid #372580;
             border-radius: 0.375rem;
             padding: .25rem .75rem;
-            font-size: .8rem;
+            font-size: .825rem;
+            font-family: "Inter", sans-serif;
+            letter-spacing: .2px;
+            font-weight: 400;
         }
         .gen_btn:hover {
             background: #fff;
