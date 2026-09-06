@@ -312,8 +312,40 @@
         height: 20rem;
         display: flex;
         align-items: center;
+        justify-content: center;
         border: 2px dashed #afaad64a;
         background: #ffffff73;
+    }
+    .box.blank .inner{
+        text-align: center;
+        max-width: 32rem;
+    }
+    .box.blank .inner .blank-icon{
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-size: 1.25rem;
+        margin-bottom: .85rem;
+    }
+    .box.blank .inner .blank-icon .fi{
+        display: flex;
+        line-height: 1;
+    }
+    .box.blank .inner p{
+        margin-bottom: .5rem;
+        font-size: .9rem;
+        color: var(--text-muted);
+    }
+    .box.blank .inner p.text-danger{
+        font-size: 1rem;
+        font-weight: 600;
+        color: #e43f52;
+        margin-bottom: .75rem;
     }
 
     /* ─── Filter ─── */
@@ -504,43 +536,76 @@
                 </div>
 
                 <div class="row">
-                    <div class="col-md-12">
-                        <div class="box country">
+                    @forelse($communities as $community)
+                        @php
+                            $isCountry = $community->community_type === 'country';
+                            $isCampus = $community->community_type === 'campus';
+                            $boxClass = $isCampus ? 'campus' : 'country';
+                            $countryName = optional($community->country)->name ?? '';
+                            $flagCode = strtolower(optional($community->country)->iso_3166_2 ?? 'gb');
+                            $restrictedLabels = $community->audiences
+                                ->pluck('audience')
+                                ->unique()
+                                ->map(fn ($id) => $audienceLabels[(int) $id] ?? null)
+                                ->filter()
+                                ->values();
+                            $membership = $community->groupMembers->first();
+                            $membershipStatus = $membership ? (int) $membership->status : null;
+                            $upcomingEvents = $community->events->take(2);
+                            $upcomingCount = $community->events->count();
+                            $advisorPeople = $community->advisors
+                                ->map(fn ($row) => $row->advisor)
+                                ->filter();
+                        @endphp
+                    <div class="col-md-12 {{ !$loop->first ? 'mt-4' : '' }}">
+                        <div class="box {{ $boxClass }}">
                             <div class="flex-box top">
                                 <div class="flex-ava">
-                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                    @if($isCountry)
+                                        <img src="{{ asset('assets/img/flags/4x3/'.$flagCode.'.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                    @else
+                                        <i class="fi fi-rr-school"></i>
+                                    @endif
                                 </div>
                                 <div>
-                                    <div class="main-line">{{ $cafeUser->presentLocation->name ?? 'United Kingdom' }} Community</div>
+                                    <div class="main-line">{{ $community->community_name }}</div>
                                     <div class="icon-text mt-0">
                                         <div class="item">
-                                            <i class="fi fi-rr-marker"></i>
-                                            {{ $cafeUser->presentLocation->name ?? 'United Kingdom' }}
+                                            @if($isCampus)
+                                                {{ $community->institute }}
+                                                @if($community->city || $countryName)
+                                                    <i class="fi fi-rr-marker ms-2"></i>
+                                                    {{ collect([$community->city, $countryName])->filter()->implode(', ') }}
+                                                @endif
+                                            @else
+                                                <i class="fi fi-rr-marker"></i>
+                                                {{ $countryName }}
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="icon-text mt-0">
                                         <div class="item">
-                                            Your local country community
+                                            {{ $isCampus ? 'Your on-campus community' : 'Your local country community' }}
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="box-body">
                                 <div class="part">
-                                    <p>Research Café national hub - regular sessions on research methods, academic writing and open science, plus national events that bring every campus together.</p>
+                                    <p>{{ $community->short_description }}</p>
                                     <div class="counter-box">
                                         <div class="item">
-                                            <div class="counter">312</div>
+                                            <div class="counter">{{ $community->members_count ?? 0 }}</div>
                                             <div class="label">Members</div>
                                         </div>
                                         <div class="item">
-                                            <div class="counter">12</div>
+                                            <div class="counter">{{ $community->events_count ?? 0 }}</div>
                                             <div class="label">Events</div>
                                         </div>
                                         <div class="item">
-                                            <div class="counter">2021</div>
+                                            <div class="counter">{{ optional($community->created_at)->format('Y') }}</div>
                                             <div class="label">Established</div>
                                         </div>
                                     </div>
@@ -553,8 +618,7 @@
                                                 <div class="target">
                                                     <div class="uppercase-title mb-1">Restricted To</div>
                                                     <div class="inner">
-                                                        {{-- <i class="fi fi-rr-users"></i> --}}
-                                                        Bachelor's Students, Master's Students, Academics, PhD Students
+                                                        {{ $restrictedLabels->isNotEmpty() ? $restrictedLabels->implode(', ') : '—' }}
                                                     </div>
                                                 </div>
                                             </div>
@@ -562,337 +626,159 @@
                                     </div>
                                 </div>
                                 <div class="part">
-                                    <div class="uppercase-title">Advisor</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                            {{-- <i class="fi fi-rr-user"></i> --}}
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Dr. Rachel Moore</span>
-                                            <div class="flex-label">Senior Lecturer <span class="mx-1">&bull;</span> University of Leads</div>
-                                        </div>
-                                    </div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">John Smith</span>
-                                            <div class="flex-label">Lecturer <span class="mx-1">&bull;</span> University of Leicester</div>
-                                        </div>
-                                    </div>
-                                    <div class="uppercase-title">Secretary</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Dr. James Sulivan</span>
-                                            <div class="flex-label">Research Fellow <span class="mx-1">&bull;</span> University of Manchester</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="part">
-                                    <div class="uppercase-title">What's Next</div>
-                                    <span class="gen-badge upcoming">2 Upcoming</span>
-                                    <div class="flex-box mb-3">
-                                        <div class="flex-ava">
-                                            <div class="day">Wed</div>
-                                            <div class="date">20</div>
-                                            <div class="month">Jul</div>
-                                        </div>
-                                        <div>
-                                            <div class="bold-line-sm">Academic Writing Circle</div>
-                                            <div class="icon-text mt-0">
-                                                <div class="item">
-                                                    <i class="fi fi-rr-clock"></i>
-                                                    5:30 PM &bull; 60 min
+                                    @if($advisorPeople->isNotEmpty())
+                                        <div class="uppercase-title">Advisor</div>
+                                        @foreach($advisorPeople as $advisor)
+                                            <div class="person-box">
+                                                <div class="flex-icon">
+                                                    @if(!empty($advisor->profile_photo))
+                                                        <img src="{{ tmp_aws_media($advisor->profile_photo) }}" class="img-fluid" alt="User">
+                                                    @else
+                                                        <i class="fi fi-rr-user"></i>
+                                                    @endif
                                                 </div>
-                                                <div class="item">
-                                                    <i class="fi fi-rr-computer"></i>
-                                                    Online
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex-box mb-3">
-                                        <div class="flex-ava">
-                                            <div class="day">Sat</div>
-                                            <div class="date">23</div>
-                                            <div class="month">Feb</div>
-                                        </div>
-                                        <div>
-                                            <div class="bold-line-sm">National Research Day</div>
-                                            <div class="icon-text mt-0">
-                                                <div class="item">
-                                                    <i class="fi fi-rr-clock"></i>
-                                                    10:00 AM &bull; 3 hrs
-                                                </div>
-                                                <div class="item">
-                                                    <i class="fi fi-rr-users"></i>
-                                                    In Person
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <a href="javascript:void()" class="act-link hov_clr mb-4 d-block">See all 12 events →</a>
-                                    <div class="part-footer">
-                                        {{-- <button type="button" class="btn gen_btn">Request to Join</button> --}}
-                                        <div class="info-box">
-                                            <i class="fi fi-rr-duration"></i>
-                                            Awaiting for Approval
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="col-md-12 mt-4">
-                        <div class="box campus">
-                            <div class="flex-box top">
-                                <div class="flex-ava">
-                                    <i class="fi fi-rr-school"></i>
-                                </div>
-                                <div>
-                                    <div class="main-line">Aston University Community</div>
-                                    <div class="icon-text mt-0">
-                                        <div class="item">
-                                            Aston University
-                                            <i class="fi fi-rr-marker ms-2"></i>
-                                            Birmingham, United Kingdom
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="right">
-                                    <div class="icon-text mt-0">
-                                        <div class="item">
-                                            Your on-campus community
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="box-body">
-                                <div class="part">
-                                    <p>Campus hub for BSc, MSc and PhD students - lab skills, peer review and thesis support, run day to day by student leads.</p>
-                                    <div class="counter-box">
-                                        <div class="item">
-                                            <div class="counter">34</div>
-                                            <div class="label">Members</div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="counter">6</div>
-                                            <div class="label">Events</div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="counter">2023</div>
-                                            <div class="label">Established</div>
-                                        </div>
-                                    </div>
-                                    <div class="part-footer">
-                                        <div class="person-box">
-                                            <div class="flex-icon mt-0">
-                                                <i class="fi fi-rr-lock"></i>
-                                            </div>
-                                            <div class="flex-info">
-                                                <div class="target">
-                                                    <div class="uppercase-title mb-1">Restricted To</div>
-                                                    <div class="inner">
-                                                        {{-- <i class="fi fi-rr-users"></i> --}}
-                                                        Academics, PhD Students
+                                                <div class="flex-info">
+                                                    <span class="bold-line-sm">{{ $advisor->full_name }}</span>
+                                                    <div class="flex-label">
+                                                        {{ $advisor->designation ?? 'Advisor' }}
+                                                        @if(!empty($advisor->university))
+                                                            <span class="mx-1">&bull;</span> {{ $advisor->university }}
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="part">
-                                    <div class="uppercase-title">Advisor</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                            {{-- <i class="fi fi-rr-user"></i> --}}
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Dr. Aisha Khan</span>
-                                            <div class="flex-label">Advisor <span class="mx-1">&bull;</span> Aston University</div>
-                                        </div>
-                                    </div>
-                                    <div class="uppercase-title">Ambassador</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Tom Nguyen</span>
-                                            <div class="flex-label">MSc Data Science <span class="mx-1">&bull;</span> Yr2</div>
-                                        </div>
-                                    </div>
-                                    <div class="uppercase-title">Secretary</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Meera Patel</span>
-                                            <div class="flex-label">BSc Biomedical Science <span class="mx-1">&bull;</span> Yr2</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="part">
-                                    <div class="uppercase-title">What's Next</div>
-                                    <span class="gen-badge upcoming">2 Upcoming</span>
-                                    <div class="flex-box mb-3">
-                                        <div class="flex-ava">
-                                            <div class="day">Thu</div>
-                                            <div class="date">14</div>
-                                            <div class="month">Jul</div>
-                                        </div>
-                                        <div>
-                                            <div class="bold-line-sm">Lab Skills Workshop</div>
-                                            <div class="icon-text mt-0">
-                                                <div class="item">
-                                                    <i class="fi fi-rr-clock"></i>
-                                                    2:00 PM &bull; 90 min
-                                                </div>
-                                                <div class="item">
-                                                    <i class="fi fi-rr-computer"></i>
-                                                    Online
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex-box mb-3">
-                                        <div class="flex-ava">
-                                            <div class="day">Tue</div>
-                                            <div class="date">19</div>
-                                            <div class="month">Feb</div>
-                                        </div>
-                                        <div>
-                                            <div class="bold-line-sm">Peer Review Circle</div>
-                                            <div class="icon-text mt-0">
-                                                <div class="item">
-                                                    <i class="fi fi-rr-clock"></i>
-                                                    4:00 PM &bull; 45 min
-                                                </div>
-                                                <div class="item">
-                                                    <i class="fi fi-rr-users"></i>
-                                                    In Person
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <a href="javascript:void()" class="act-link hov_clr mb-4 d-block">See all 6 events →</a>
-                                    <div class="part-footer">
-                                        <button type="button" class="btn gen_btn">View</button>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- <div class="info-box"><i class="fi fi-rr-info"></i>You're not a member yet.</div> --}}
-                        </div>
-                    </div>
+                                        @endforeach
+                                    @endif
 
-                    <div class="col-md-12 mt-4">
-                        <div class="box country">
-                            <div class="flex-box top">
-                                <div class="flex-ava">
-                                    <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
-                                </div>
-                                <div>
-                                    <div class="main-line">United Kingdom Community</div>
-                                    <div class="icon-text mt-0">
-                                        <div class="item">
-                                            <i class="fi fi-rr-marker"></i>
-                                            United Kingdom
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="right">
-                                    <div class="icon-text mt-0">
-                                        <div class="item">
-                                            Your local country community
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="box-body">
-                                <div class="part">
-                                    <p>Research Café national hub - regular sessions on research methods, academic writing and open science, plus national events that bring every campus together.</p>
-                                    <div class="counter-box">
-                                        <div class="item">
-                                            <div class="counter">312</div>
-                                            <div class="label">Members</div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="counter">12</div>
-                                            <div class="label">Events</div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="counter">2021</div>
-                                            <div class="label">Established</div>
-                                        </div>
-                                    </div>
-                                    <div class="part-footer">
+                                    @if($isCampus && $community->ambassador)
+                                        <div class="uppercase-title">Ambassador</div>
                                         <div class="person-box">
-                                            <div class="flex-icon mt-0">
-                                                <i class="fi fi-rr-lock"></i>
+                                            <div class="flex-icon">
+                                                @if(!empty($community->ambassador->profile_photo))
+                                                    <img src="{{ tmp_aws_media($community->ambassador->profile_photo) }}" class="img-fluid" alt="User">
+                                                @else
+                                                    <i class="fi fi-rr-user"></i>
+                                                @endif
                                             </div>
                                             <div class="flex-info">
-                                                <div class="target">
-                                                    <div class="uppercase-title mb-1">Restricted To</div>
-                                                    <div class="inner">
-                                                        {{-- <i class="fi fi-rr-users"></i> --}}
-                                                        Bachelor's Students, Master's Students, Academics, PhD Students
-                                                    </div>
+                                                <span class="bold-line-sm">{{ $community->ambassador->full_name }}</span>
+                                                <div class="flex-label">
+                                                    {{ $community->ambassador->designation ?? 'Ambassador' }}
+                                                    @if(!empty($community->ambassador->university))
+                                                        <span class="mx-1">&bull;</span> {{ $community->ambassador->university }}
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="part">
-                                    <div class="uppercase-title">Advisor</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <img src="{{ asset('web/images/01.jpg') }}" class="img-fluid" alt="User">
-                                            {{-- <i class="fi fi-rr-user"></i> --}}
+                                    @endif
+
+                                    @if($community->secretary)
+                                        <div class="uppercase-title">Secretary</div>
+                                        <div class="person-box">
+                                            <div class="flex-icon">
+                                                @if(!empty($community->secretary->profile_photo))
+                                                    <img src="{{ tmp_aws_media($community->secretary->profile_photo) }}" class="img-fluid" alt="User">
+                                                @else
+                                                    <i class="fi fi-rr-user"></i>
+                                                @endif
+                                            </div>
+                                            <div class="flex-info">
+                                                <span class="bold-line-sm">{{ $community->secretary->full_name }}</span>
+                                                <div class="flex-label">
+                                                    {{ $community->secretary->designation ?? 'Secretary' }}
+                                                    @if(!empty($community->secretary->university))
+                                                        <span class="mx-1">&bull;</span> {{ $community->secretary->university }}
+                                                    @endif
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Dr. Rachel Moore</span>
-                                            <div class="flex-label">Senior Lecturer <span class="mx-1">&bull;</span> University of Leads</div>
-                                        </div>
-                                    </div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">John Smith</span>
-                                            <div class="flex-label">Lecturer <span class="mx-1">&bull;</span> University of Leicester</div>
-                                        </div>
-                                    </div>
-                                    <div class="uppercase-title">Secretary</div>
-                                    <div class="person-box">
-                                        <div class="flex-icon">
-                                            <i class="fi fi-rr-user"></i>
-                                        </div>
-                                        <div class="flex-info">
-                                            <span class="bold-line-sm">Dr. James Sulivan</span>
-                                            <div class="flex-label">Research Fellow <span class="mx-1">&bull;</span> University of Manchester</div>
-                                        </div>
-                                    </div>
+                                    @endif
                                 </div>
                                 <div class="part">
                                     <div class="uppercase-title">What's Next</div>
-                                    <span class="no-info text-danger">No event available</span>
+                                    @if($upcomingCount > 0)
+                                        <span class="gen-badge upcoming">{{ $upcomingCount }} Upcoming</span>
+                                        @foreach($upcomingEvents as $event)
+                                            @php
+                                                $startDateTime = \Carbon\Carbon::parse($event->start_date);
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date);
+                                                $duration = $startDateTime->diff($endDateTime);
+                                                $hours = $duration->h;
+                                                $minutes = $duration->i;
+                                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') : '';
+                                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                $durationLabel = trim($hourLabel . ' ' . $minuteLabel);
+                                                $formats = [
+                                                    'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
+                                                    'in_person' => ['icon' => 'fi fi-rr-users', 'label' => 'In Person'],
+                                                ];
+                                                $format = $formats[$event->session_format] ?? ['icon' => 'fi fi-rr-marker', 'label' => ucfirst(str_replace('_', ' ', (string) $event->session_format))];
+                                            @endphp
+                                            <div class="flex-box mb-3">
+                                                <div class="flex-ava">
+                                                    <div class="day">{{ $startDateTime->format('D') }}</div>
+                                                    <div class="date">{{ $startDateTime->format('d') }}</div>
+                                                    <div class="month">{{ $startDateTime->format('M') }}</div>
+                                                </div>
+                                                <div>
+                                                    <div class="bold-line-sm">{{ $event->title }}</div>
+                                                    <div class="icon-text mt-0">
+                                                        <div class="item">
+                                                            <i class="fi fi-rr-clock"></i>
+                                                            {{ $startDateTime->format('g:i A') }}
+                                                            @if($durationLabel)
+                                                                &bull; {{ $durationLabel }}
+                                                            @endif
+                                                        </div>
+                                                        <div class="item">
+                                                            <i class="{{ $format['icon'] }}"></i>
+                                                            {{ $format['label'] }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                        <a href="javascript:void(0)" class="act-link hov_clr mb-4 d-block">See all {{ $community->events_count ?? $upcomingCount }} events →</a>
+                                    @else
+                                        <span class="no-info text-danger">No event available</span>
+                                    @endif
                                     <div class="part-footer">
-                                        <button type="button" class="btn gen_btn">Request to Join</button>
+                                        @if($membershipStatus === 0)
+                                            <div class="info-box">
+                                                <i class="fi fi-rr-duration"></i>
+                                                Awaiting for Approval
+                                            </div>
+                                        @elseif($membershipStatus === 1)
+                                            <a href="{{ route('cafe-my-community-details') }}">
+                                                <button type="button" class="btn gen_btn">View</button>
+                                            </a>
+                                        @elseif(($community->join_policy ?? '') === 'invite')
+                                            <div class="info-box">
+                                                <i class="fi fi-rr-lock"></i>
+                                                Invite only
+                                            </div>
+                                        @else
+                                            <button type="button" class="btn gen_btn">Request to Join</button>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
+                    @empty
+                    <div class="col-md-12">
+                        <div class="box blank">
+                            <div class="inner">
+                                <div class="blank-icon">
+                                    <i class="fi fi-rr-users"></i>
+                                </div>
+                                <p class="text-danger">No community available</p>
+                                <p>Communities appear when your location or university matches, and your user type is included in Restricted To.</p>
+                            </div>
+                        </div>
+                    </div>
+                    @endforelse
+
                     <div class="col-md-12 mt-4">
                         <div class="rc-card">
                             <div class="bold-line">

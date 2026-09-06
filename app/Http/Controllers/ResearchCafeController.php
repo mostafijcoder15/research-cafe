@@ -16,6 +16,7 @@ use App\Models\EventSpeaker;
 use App\Models\EventTag;
 use App\Models\SeatReservationMembership;
 use App\Models\HostManagement;
+use App\Models\Community;
 use App\Country;
 use Auth;
 use DB;
@@ -1017,8 +1018,78 @@ class ResearchCafeController extends Controller
 
     public function researchMyCommunityNew(){
         $cafeUser = Auth::guard('researchcafe')->user();
+        $cafeUser->loadMissing(['presentLocation', 'instituteCountry']);
+
+        $userLevel = (int) ($cafeUser->current_level ?? 0);
+        $presentCountryId = (int) ($cafeUser->present_location ?? 0);
+        $userUniversity = trim((string) ($cafeUser->university ?? ''));
+
+        $audienceLabels = [
+            1 => 'Student',
+            2 => 'PhD Applicant',
+            3 => 'PhD Candidate',
+            4 => 'Post Doctoral Researcher',
+            5 => 'Academic Faculty',
+            6 => 'Research Professional',
+        ];
+
+        if ($userLevel < 1 || ($presentCountryId <= 0 && $userUniversity === '')) {
+            $communities = collect();
+        } else {
+            $communities = Community::query()
+                ->with([
+                    'country:id,name,iso_3166_2',
+                    'advisors.advisor',
+                    'secretary',
+                    'ambassador',
+                    'audiences',
+                    'groupMembers' => function ($q) use ($cafeUser) {
+                        $q->where('member_id', $cafeUser->id);
+                    },
+                    'events' => function ($q) {
+                        $q->where('action_type', Event::ACTION_PUBLISH)
+                            ->where('status', 1)
+                            ->where('start_date', '>=', Carbon::now())
+                            ->orderBy('start_date', 'asc');
+                    },
+                ])
+                ->withCount([
+                    'groupMembers as members_count' => function ($q) {
+                        $q->where('status', 1);
+                    },
+                    'events as events_count' => function ($q) {
+                        $q->where('action_type', Event::ACTION_PUBLISH)
+                            ->where('status', 1);
+                    },
+                ])
+                ->where('status', 'published')
+                ->where(function ($q) use ($presentCountryId, $userUniversity) {
+                    if ($presentCountryId > 0) {
+                        $q->orWhere(function ($countryQ) use ($presentCountryId) {
+                            $countryQ->where('community_type', 'country')
+                                ->where('country_id', $presentCountryId);
+                        });
+                    }
+
+                    if ($userUniversity !== '') {
+                        $q->orWhere(function ($campusQ) use ($userUniversity) {
+                            $campusQ->where('community_type', 'campus')
+                                ->whereRaw('LOWER(TRIM(institute)) = ?', [strtolower($userUniversity)]);
+                        });
+                    }
+                })
+                ->whereHas('audiences', function ($q) use ($userLevel) {
+                    $q->where('audience', $userLevel);
+                })
+                ->orderByRaw("FIELD(community_type, 'country', 'campus')")
+                ->orderBy('community_name')
+                ->get();
+        }
+
         return view('research_cafe.my_community_new', [
             'cafeUser' => $cafeUser,
+            'communities' => $communities,
+            'audienceLabels' => $audienceLabels,
         ]);
     }
 

@@ -76,23 +76,19 @@
                                 <span class="item">
                                     <i class="fi fi-rr-clock"></i>
                                     {{ $startDateTime->format('g:i A') }}
-                                        -
+                                        –
                                     {{ $endDateTime->format('g:i A') }}
-                                    
-                                    @if($duration->days || $duration->h || $duration->i) 
-                                        <span class="mx-1">&bull;</span> 
-                                        @if($duration->days)
-                                            {{ $duration->days }}d
-                                        @endif
 
-                                        @if($duration->h)
-                                            {{ $duration->h }}h
-                                        @endif
+                                    @php
+                                        $hours = $duration->h;
+                                        $minutes = $duration->i;
+                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                    @endphp
 
-                                        @if($duration->i)
-                                            {{ $duration->i }}m
-                                        @endif
-
+                                    @if($hours > 0 || $minutes > 0)
+                                        <span class="mx-1">&bull;</span>
+                                        {{ $hourLabel . $minuteLabel }}
                                     @endif
                                 </span>
                             </div>
