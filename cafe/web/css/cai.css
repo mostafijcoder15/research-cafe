@@ -155,14 +155,14 @@ body{
 	border-right: none;
 }
 .hero .hero-content .stat-value {
-	font-size: 19px;
-	font-weight: 800;
+	font-size: 16px;
+	font-weight: 700;
 	color: var(--navy);
 	line-height: 1;
 }
 .hero .hero-content .stat-label {
 	font-size: 10px;
-	font-weight: 700;
+	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.8px;
 	color: #6b689a;
@@ -249,8 +249,7 @@ body{
 	border-radius: var(--radius-sm);
 	padding: 8px 12px;
 	font-size: 12px;
-	font-weight: 600;
-	font-family: var(--font);
+	font-weight: 500;
 	color: #5a5780;
 	outline: none;
 	cursor: pointer;
@@ -606,7 +605,7 @@ body{
     color: #d97706;
 }
 .light-text{
-    font-size: 12.5px;
+    font-size: 12px;
     color: #8886aa;
     margin-top: 4px;
 }
@@ -662,8 +661,6 @@ body{
 }
 .btn-rc-light {
     margin-left: auto;
-    font-size: 12px;
-    font-weight: 600;
     color: #372580;
     background: var(--primary-soft);
     border: 1px solid #c8c8f0;
@@ -672,6 +669,10 @@ body{
     cursor: pointer;
     flex-shrink: 0;
     transition: background .15s;
+	font-size: .825rem;
+    font-family: "Inter", sans-serif;
+    letter-spacing: .2px;
+    font-weight: 400;
 }
 .btn-rc-light:hover {
     background: #372580;
@@ -679,8 +680,8 @@ body{
 }
 .btn-rc-light-sm {
     margin-left: auto;
-    font-size: 11px;
-    font-weight: 700;
+    font-size: .725rem;
+    font-weight: 500;
     color: #372580;
     background: var(--primary-soft);
     border: 1px solid #c8c8f0;
@@ -689,6 +690,8 @@ body{
     cursor: pointer;
     flex-shrink: 0;
     transition: background .15s;
+    font-family: "Inter", sans-serif;
+    letter-spacing: .2px;
 }
 .btn-rc-light-sm:hover {
     background: #372580;
@@ -743,7 +746,7 @@ body{
 }
 .form-label {
     font-size: 10px !important;
-    font-weight: 800 !important;
+    font-weight: 600 !important;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     color: #5a5780;
