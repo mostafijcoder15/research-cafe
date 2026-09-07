@@ -619,9 +619,18 @@
                             $membershipStatus = $membership ? (int) $membership->status : null;
                             $upcomingEvents = $community->events->take(2);
                             $upcomingCount = $community->events->count();
-                            $advisorPeople = $community->advisors
-                                ->map(fn ($row) => $row->advisor)
-                                ->filter();
+
+                            // Country: multiple advisors; Campus: single advisor only
+                            if ($isCampus) {
+                                $campusAdvisor = $community->advisor
+                                    ?? optional($community->advisors->first())->advisor;
+                                $advisorPeople = $campusAdvisor ? collect([$campusAdvisor]) : collect();
+                            } else {
+                                $advisorPeople = $community->advisors
+                                    ->map(fn ($row) => $row->advisor)
+                                    ->filter()
+                                    ->values();
+                            }
                         @endphp
                     <div class="col-md-12 {{ !$loop->first ? 'mt-4' : '' }}">
                         <div class="box {{ $boxClass }}">

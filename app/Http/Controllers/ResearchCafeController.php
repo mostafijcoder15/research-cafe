@@ -1039,6 +1039,7 @@ class ResearchCafeController extends Controller
             $communities = Community::query()
                 ->with([
                     'country:id,name,iso_3166_2',
+                    'advisor',
                     'advisors.advisor',
                     'secretary',
                     'ambassador',
