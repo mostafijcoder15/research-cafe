@@ -141,7 +141,7 @@
                                         </div>
                                     @endif
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="theme-bold">{{ $member->first_name }} {{ $member->last_name }}</span>
+                                        <span class="bold-line-sm">{{ $member->first_name }} {{ $member->last_name }}</span>
                                         @if(!empty($member->membership_number) || !empty($reservation->ref_no))
                                             <span class="light-text mt-0">
                                                 @if(!empty($member->membership_number))
@@ -219,7 +219,7 @@
                 @else
                     <span id="visibleCount">0</span> members shown &nbsp;·&nbsp;
                 @endif
-                <span id="attendedCount" class="table-footer-attended bold_text text-success">0 attended</span>
+                <span id="attendedCount" class="table-footer-attended text-success">0 attended</span>
             </span>
 
             <div class="pagination-controls">

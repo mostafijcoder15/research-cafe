@@ -2,19 +2,12 @@
 @push('title') Manage Session Details @endpush
 @push('css')
 <style>
-    .hero .hero-content .sec-eyebrow {
-        color: var(--text-muted);
-    }
-    .hero .hero-content .sec-eyebrow::before {
-        background: var(--text-muted);
-    }
     .hero .hero-content h1 {
-        font-size: 1.2rem !important;
+        font-size: 1.25rem !important;
         font-weight: 700;
+        color: #161c2d;
+        line-height: 1.5;
 
-    }
-    .hero h1 span {
-        font-weight: 400;
     }
     .hero .hero-sub .fi {
         font-size: .75rem;
@@ -23,7 +16,7 @@
         position: relative;
     }
     .hero .hero-sub .bold {
-        font-weight: 700;
+        font-weight: 500;
     }
     /* ══════════════════════════════════════
     SESSION STATUS CARD
@@ -241,12 +234,12 @@
     .table-toolbar .t-filter-sel {
         font-family: var(--font);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         border: none;
         border-radius: var(--radius-sm);
         padding: 8px 16px 8px 12px;
         background: var(--surface-alt);
-        color: var(--navy);
+        color: #5a5780;
         outline: none;
         cursor: pointer;
     }

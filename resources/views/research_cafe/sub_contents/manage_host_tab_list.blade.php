@@ -53,7 +53,7 @@
                             <div class="item-card-head">
                                 <div>
                                     <span class="gen-badge {{ $event->create_type }}">{{$levelType}}</span>
-                                    <span class="gen-badge green ms-1">
+                                    <span class="gen-badge green">
                                         <i class="fi fi-rr-calendar-xmark"></i>
                                         
                                         @if($registrationClosed)
@@ -66,7 +66,7 @@
                                           Registration Open
                                         @endif
                                     </span>
-                                    <div class="bold-line hov_clr">
+                                    <div class="theme-bold hov_clr">
                                         <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a>
                                     </div>
                                 </div>
