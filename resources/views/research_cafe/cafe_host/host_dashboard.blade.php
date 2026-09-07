@@ -88,7 +88,7 @@
         margin-left: .25rem;
     }
     .hero .welcome-flex .right .hero-sub .bold{
-        font-weight: 700;
+        font-weight: 500;
     }
     .hero .info-box{
         display: flex;
@@ -129,7 +129,7 @@
         font-size: 12px;
         font-weight: 400;
         color: #4e4b6e;
-        width: 11.5rem;
+        width: 12.5rem;
         margin-left: auto;
     }
     .hero .guide-btn .fi{
@@ -176,13 +176,12 @@
         color: #007474;
         background: #c4eded;
         margin-bottom: .75rem;
-        font-weight: 700;
+        font-weight: 600;
         border: 1px solid #b0f6f6;
         font-size: 13px;
         padding: 4px 10px;
     }
     .offer-msg-box p{
-        font-size: .825rem;
         color: #3c3960;
         margin-bottom: 0.25rem;
     }
@@ -212,8 +211,9 @@
         padding-left: 0;
         margin-top: .25rem;
         margin-bottom: 0;
-        font-size: .825rem;
-        font-weight: 600;
+        font-size: .8rem;
+        font-weight: 500;
+        line-height: 2;
     }
     /* ── Section Controls Row ── */
     .section-controls {
@@ -238,7 +238,7 @@
         padding: .48rem .75rem;
         border-radius: var(--radius-sm);
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--text-muted);
         cursor: pointer;
         border: none;
@@ -287,14 +287,13 @@
         gap: 8px;
     }
     .section-controls .section-filter-group .sec-filter {
-        font-family: var(--font);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         border: 1.5px solid var(--border);
         border-radius: var(--radius-sm);
         padding: 5px 28px 5px 10px;
         background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%237a779a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 8px center;
-        color: var(--navy);
+        color: #5a5780;
         outline: none;
         cursor: pointer;
         appearance: none;
@@ -399,8 +398,7 @@
     }
     .list-view .item-card .item-card-body .item-card-head .gen-badge {
         text-transform: uppercase;
-        font-weight: 500;
-        letter-spacing: 1px;
+        font-weight: 400;
     }
     .list-view .item-card .item-card-body .item-card-head .gen-badge.event {
         background: var(--primary-soft);
@@ -420,14 +418,14 @@
         background: #ffffff;
         color: var(--text-muted);
     }
-    .list-view .item-card .item-card-body .item-card-head .bold-line {
+    .list-view .item-card .item-card-body .item-card-head .theme-bold {
         color: var(--navy);
         line-height: 1.3;
         flex: 1;
         margin-top: 6px;
-        margin-bottom: -5px;
+        margin-bottom: 0;
     }
-    .list-view .item-card .item-card-body .item-card-head .bold-line a {
+    .list-view .item-card .item-card-body .item-card-head .theme-bold a {
         color: inherit;
     }
     .list-view .item-card.event-card .item-card-body .flex-box .left .date-box{
@@ -512,16 +510,16 @@
         width: 4rem;
     }
     .list-view .item-card .item-card-footer .item-stats-row .item-stat .item-stat-val {
-        font-size: 15px;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 600;
         color: var(--navy);
         display: block;
         line-height: 1;
     }
     .list-view .item-card .item-card-footer .item-stats-row .item-stat .item-stat-lbl {
         font-size: 9px;
-        font-weight: 700;
-        letter-spacing: .8px;
+        font-weight: 500;
+        letter-spacing: .6px;
         text-transform: uppercase;
         color: var(--text-muted);
         display: block;
@@ -529,7 +527,7 @@
     }
     .list-view .item-card .item-card-footer .status-badge {
         font-size: 10.5px;
-        font-weight: 700;
+        font-weight: 600;
         padding: 3px 10px;
         border-radius: 20px;
         display: inline-flex;

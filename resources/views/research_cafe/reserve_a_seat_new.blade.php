@@ -4,7 +4,10 @@
 <style>
 
     .hero .hero-content h1{
-        font-size: 1.5rem !important;
+        font-size: 1.25rem !important;
+        font-weight: 700;
+        color: #161c2d;
+        line-height: 1.5;
     }
     .hero .hero-sub .fi{
         font-size: .75rem;
@@ -832,7 +835,7 @@ course-page
                                     Reserve Your Seat
                                 </div>
                                 <a href="{{ url('/event/details/'. $featuredEvent->id) }}">
-                                    <h1>{{ $featuredEvent->title }}</h1>
+                                    <h1 class="hov_clr">{{ $featuredEvent->title }}</h1>
                                 </a>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
@@ -865,13 +868,13 @@ course-page
                                     @endphp
                                     Date : <span class="bold">{{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}</span>
                                 </span>
-                                <span class="hero-sub ms-2">
+                                <span class="hero-sub d-block mb-0">
                                     <i class="fi fi-rr-clock"></i>
                                     Time & Duration : <span class="bold">{{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }}
                                             ( {{ implode(' ', $parts) }} )</span>
                                 </span>
                                 @if($isOnline || $isInPerson)
-                                <span class="hero-sub ms-2">
+                                <span class="hero-sub">
                                     @if($isOnline)
                                         <i class="fi fi-rr-computer"></i>
                                     @elseif($isInPerson)

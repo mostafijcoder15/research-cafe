@@ -29,6 +29,9 @@
         font-size: 14px;
         color: #d97706;
     }
+    .msg-box strong{
+        font-weight: 500;
+    }
     .rc-card p {
         font-size: .85rem;
     }
@@ -75,13 +78,11 @@
         display: flex;
         align-items: flex-start;
         gap: 10px;
-        font-weight: 400;
+        font-weight: 300;
         line-height: 1.55;
-        font-size: .85rem;
-        color: #3c3960;
     }
     .rc-card .gl-list .gl-list-item b { 
-        font-weight: 700;
+        font-weight: 500;
         color: var(--navy);
         font-size: .825rem;
     }
@@ -378,10 +379,10 @@
                                 <span class="card-title-rc">FAQs</span>
                             </div>
                             <div class="rc-card-body p-0">
-                                <div class="bold-line-sm mb-1">Why only Courses and Workshops?</div>
+                                <div class="bold-line-sm mb-2">Why only Courses and Workshops?</div>
                                 <p class="mb-0">Keeping listings to structured formats helps members find focused, outcome-driven learning and keeps quality consistent across the platform.</p>
                                 <hr>
-                                <div class="bold-line-sm mb-1">What happens if I break a guideline?</div>
+                                <div class="bold-line-sm mb-2">What happens if I break a guideline?</div>
                                 <p class="mb-0">Minor issues usually start with a warning and a request to fix the listing. Serious or repeated breaches can lead to suspension.</p>
                             </div>
                         </div>

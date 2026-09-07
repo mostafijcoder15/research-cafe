@@ -1416,7 +1416,24 @@
     font-weight: 500;
 }
 
-
+.sweet-alert {
+    width: 450px !important;
+    padding: 3.5rem !important;
+    margin-left: -230px !important;
+}
+.sweet-alert .sa-icon {
+    margin-top: 10px;
+}
+.sweet-alert .lead.text-muted {
+    font-size: .9rem;
+    font-weight: 200;
+    color: #1e1b3a !important;
+}
+.sweet-alert .lead.text-muted strong {
+    color: var(--navy) !important;
+    font-weight: 400;
+    font-size: .85rem;
+}
 </style>
 @endpush
 @section('content')
@@ -3705,8 +3722,8 @@ document.addEventListener('click', () => {
 
         if (!audienceMatches) {
             var audienceText = (itemLabel === 'event')
-                ? '<span style="color:#000;">This <strong>event</strong> is suitable for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> only.</span>'
-                : '<span style="color:#000;">This <strong>' + itemLabel + '</strong> is designed for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> Only.</span>';
+                ? '<span>This <strong>event</strong> is suitable for</span><br><span><strong>' + eventAudience + '</strong> only.</span>'
+                : '<span>This <strong>' + itemLabel + '</strong> is designed for</span><br><span><strong>' + eventAudience + '</strong> Only.</span>';
 
             swal({
                 title: "You're not eligible",

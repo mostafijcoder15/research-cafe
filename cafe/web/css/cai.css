@@ -202,7 +202,7 @@ body{
 }
 .hero .stat-delta {
 	font-size: 11px;
-	font-weight: 600;
+	font-weight: 400;
 	color: #2e9e61;
 	margin-top: 3px;
 }
@@ -320,7 +320,7 @@ body{
 	padding: 14px 18px;
 	text-align: left;
 	font-size: 10px;
-	font-weight: 700;
+	font-weight: 500;
 	text-transform: uppercase;
 	letter-spacing: 1.2px;
 	color: var(--navy);
@@ -478,7 +478,7 @@ body{
 /* Table inner */
 .table-card .sl-num {
 	font-size: 11px;
-	font-weight: 700;
+	font-weight: 500;
 	color: var(--text-muted);
 	font-variant-numeric: tabular-nums;
 }
@@ -577,7 +577,7 @@ body{
 	padding: 3px 10px;
 	border-radius: 4px;
 	font-size: 12px;
-	font-weight: 400;
+	font-weight: 500;
 	white-space: nowrap;
     background: #e5e4f2;
 }
@@ -906,7 +906,7 @@ input.form-control, select.form-control, textarea.form-control {
 }
 .rc-card .card-header-rc .card-title-rc {
 	font-size: 13.5px;
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--navy);
 }
 .rc-card .card-header-rc.with-sub {
@@ -935,8 +935,9 @@ input.form-control, select.form-control, textarea.form-control {
 	padding: 4px 11px;
 	border-radius: 6px;
 	font-size: 12px;
-	font-weight: 600;
-	font-family: var(--font);
+	font-weight: 400;
+	font-family: "Inter", sans-serif;
+    letter-spacing: .2px;
 	cursor: pointer;
 	transition: all 0.18s;
 	background: none;

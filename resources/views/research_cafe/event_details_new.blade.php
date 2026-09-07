@@ -481,7 +481,7 @@
 	margin-bottom: 12px;
 }
 .reg-card .reg-heading {
-	font-size: 18px;
+	font-size: 17px;
 	font-weight: 600;
 	color: #fff;
 	letter-spacing: -0.3px;
@@ -1046,9 +1046,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
     font-family: "Host Grotesk", sans-serif;
     letter-spacing: .35px;
 }
-.hero .hero-content h1 {
-    font-size: 1.5rem !important;
-}
 .hero-stat-val {
     font-size: .85rem;
     font-weight: 500;
@@ -1063,14 +1060,11 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
     font-size: 1.1rem !important;
     font-weight: 400;
 }
-.hero .hero-content .hero-sub {
-    font-size: .9rem;
-}
 .rc-card .description {
     font-weight: 300;
 }
 .rc-card .description p span {
-    font-size: .9rem !important;
+    font-size: .85rem !important;
     color: #161c2d !important;
 }
 .audience-flex-box .meta-item strong {
@@ -1099,8 +1093,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
     color: #585757;
 }
 .spk-row .spk-bio {
-    font-weight: 300;
-    font-size: .825rem;
+    font-weight: 400;
 }
 .spk-row .spk-role {
     font-size: .825rem;
@@ -1109,7 +1102,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
     font-weight: 300;
 }
 .info-row .info-val {
-    font-size: .85rem;
     font-weight: 300;
     color: #585757;
 }
@@ -1137,6 +1129,25 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
     font-weight: 500;
     font-size: 0.825rem;
     color: #585757;
+}
+
+.sweet-alert {
+    width: 450px !important;
+    padding: 3.5rem !important;
+    margin-left: -230px !important;
+}
+.sweet-alert .sa-icon {
+    margin-top: 10px;
+}
+.sweet-alert .lead.text-muted {
+    font-size: .9rem;
+    font-weight: 200;
+    color: #1e1b3a !important;
+}
+.sweet-alert .lead.text-muted strong {
+    color: var(--navy) !important;
+    font-weight: 400;
+    font-size: .85rem;
 }
 </style>
 @endpush
@@ -1306,7 +1317,7 @@ course-page
                                     <i class="fi fi-rr-calendar"></i>
                                 </div>
                                 <div>
-                                    <div class="stat-label"> Date</div>
+                                    <div class="stat-label mt-0"> Date</div>
                                     <div class="hero-stat-val">{{ \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') }}</div>
                                 </div>
                             </div>
@@ -1315,7 +1326,7 @@ course-page
                                     <i class="fi fi-rr-clock"></i>
                                 </div>
                                 <div>
-                                    <div class="stat-label">Time</div>
+                                    <div class="stat-label mt-0">Time</div>
                                     @php
                                         $tz = event_timezone($eventDetails->time_zone ?? null);
                                         $now = \Carbon\Carbon::now($tz);
@@ -1340,7 +1351,7 @@ course-page
                                     <i class="fi fi-rr-hourglass"></i>
                                 </div>
                                 <div>
-                                    <div class="stat-label">Duration</div>
+                                    <div class="stat-label mt-0">Duration</div>
                                     @php
                                         $tz = event_timezone($eventDetails->time_zone);
 
@@ -1406,7 +1417,7 @@ course-page
                                     <i class="fi fi-rr-globe"></i>
                                 </div>
                                 <div>
-                                    <div class="stat-label">Format</div>
+                                    <div class="stat-label mt-0">Format</div>
                                     <div class="hero-stat-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                                 </div>
                             </div>
@@ -1435,7 +1446,7 @@ course-page
                                         <i class="fi fi-rr-marker"></i>
                                     </div>
                                     <div>
-                                        <div class="stat-label">Venue</div>
+                                        <div class="stat-label mt-0">Venue</div>
                                         <div class="hero-stat-val">
                                             {{ $eventDetails->venue_city }}
                                         </div>
@@ -2287,8 +2298,8 @@ course-page
 
         if (!audienceMatches) {
             var audienceText = (itemLabel === 'event')
-                ? '<span style="color:#000;">This <strong>event</strong> is suitable for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> only.</span>'
-                : '<span style="color:#000;">This <strong>' + itemLabel + '</strong> is designed for</span><br><span style="color:#000;"><strong>' + eventAudience + '</strong> Only.</span>';
+                ? '<span>This <strong>event</strong> is suitable for</span><br><span><strong>' + eventAudience + '</strong> only.</span>'
+                : '<span>This <strong>' + itemLabel + '</strong> is designed for</span><br><span><strong>' + eventAudience + '</strong> Only.</span>';
 
             swal({
                 title: "You're not eligible",
@@ -2307,7 +2318,7 @@ course-page
 
         swal({
             title: 'Location Check',
-            text: '<span style="color:#000;">This is an in-person <strong>' + itemLabel + '</strong> in <strong>' + eventLocation + '</strong>.</span><br><span style="color:#000;">Your current location is showing as <strong>' + currentLocation + '</strong>.</span>',
+            text: '<span>This is an in-person <strong>' + itemLabel + '</strong> in <strong>' + eventLocation + '</strong>.</span><br><span>Your current location is showing as <strong>' + currentLocation + '</strong>.</span>',
             html: true,
             type: 'warning',
             confirmButtonText: 'OK'
