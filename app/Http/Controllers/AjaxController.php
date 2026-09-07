@@ -1492,6 +1492,83 @@ class AjaxController extends Controller
             return response([
                 'msg' => 'Service preferences updated successfully.',
             ]);
+        }elseif($name=="community_join_request"){
+            $validator = \Validator::make($req->all(), [
+                'community_id' => 'required|integer|exists:communities,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+            if (!$user) {
+                return response(['msg' => 'Please login to join this community.'], 401);
+            }
+
+            $community = \App\Models\Community::where('id', $req->community_id)
+                ->where('status', 'published')
+                ->first();
+
+            if (!$community) {
+                return response(['msg' => 'Community not found.'], 404);
+            }
+
+            $joinPolicy = $community->join_policy ?? 'request';
+
+            if ($joinPolicy === 'invite') {
+                return response(['msg' => 'This community is invite only.'], 403);
+            }
+
+            // open → auto-approved (status 1); request → pending admin approval (status 0)
+            $isOpen = $joinPolicy === 'open';
+            $newStatus = $isOpen ? 1 : 0;
+
+            $existing = \App\Models\CommunityGroupMember::where('community_id', $community->id)
+                ->where('member_id', $user->id)
+                ->first();
+
+            if ($existing) {
+                if ((int) $existing->status === 1) {
+                    return response([
+                        'msg' => 'You are already a member of this community.',
+                        'membership_status' => 1,
+                    ], 422);
+                }
+                if ((int) $existing->status === 0 && !$isOpen) {
+                    return response([
+                        'msg' => 'Your join request is already awaiting approval.',
+                        'membership_status' => 0,
+                    ]);
+                }
+
+                $existing->status = $newStatus;
+                $existing->joined_at = $existing->joined_at ?? now();
+                $existing->approved_at = $isOpen ? now() : null;
+                $existing->save();
+
+                return response([
+                    'msg' => $isOpen
+                        ? 'Joined community successfully.'
+                        : 'Join request submitted successfully.',
+                    'membership_status' => $newStatus,
+                ]);
+            }
+
+            \App\Models\CommunityGroupMember::create([
+                'community_id' => $community->id,
+                'member_id' => $user->id,
+                'joined_at' => now(),
+                'approved_at' => $isOpen ? now() : null,
+                'status' => $newStatus,
+            ]);
+
+            return response([
+                'msg' => $isOpen
+                    ? 'Joined community successfully.'
+                    : 'Join request submitted successfully.',
+                'membership_status' => $newStatus,
+            ]);
         }
            
     }

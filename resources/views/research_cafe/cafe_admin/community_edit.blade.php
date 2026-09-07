@@ -248,6 +248,9 @@
     .aud-card.sel-o .aud-check {
         opacity: 1;
     }
+    .visibility-hint {
+        display: none;
+    }
     .selected-aud{
         display: flex;
         flex-wrap: wrap;
@@ -1113,6 +1116,7 @@
                                                                 Restricted to specific members
                                                             </option>
                                                         </select>
+                                                        <div class="field-hint visibility-hint mt-2" id="visibilityHint">All members view this</div>
                                                     </div>
                                                     <div class="col-md-12 form-group">
                                                         <label class="form-label">Welcome Message</label>
@@ -1550,6 +1554,7 @@
                                                                 Restricted to specific members
                                                             </option>
                                                         </select>
+                                                        <div class="field-hint visibility-hint mt-2" id="visibilityHint2">All members view this</div>
                                                     </div>
                                                     <div class="col-md-12 form-group">
                                                         <label class="form-label">Welcome Message</label>
@@ -2056,7 +2061,76 @@
         });
     });
 
-    // New code
+    // New code — Audience ↔ Visibility sync (country + campus)
+    function setAudienceCardStateEdit(card, selected) {
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        card.classList.toggle('sel-i', selected);
+        if (checkbox) checkbox.checked = selected;
+    }
+
+    function syncVisibilityAudienceEdit(opts) {
+        const {
+            visibilitySelect,
+            hintEl,
+            cards,
+            updateChecklistFn,
+            onAudienceChange
+        } = opts;
+
+        if (!visibilitySelect || !cards?.length) {
+            return { syncFromAudience() {}, applyFromVisibility() {} };
+        }
+
+        let syncing = false;
+
+        function updateHint() {
+            if (hintEl) {
+                hintEl.style.display = visibilitySelect.value === 'public' ? 'block' : 'none';
+            }
+        }
+
+        function syncFromAudience() {
+            if (syncing) return;
+
+            const total = cards.length;
+            const selectedCount = Array.from(cards).filter(c => c.classList.contains('sel-i')).length;
+
+            syncing = true;
+            if (selectedCount === total && total > 0) {
+                visibilitySelect.value = 'public';
+            } else if (selectedCount > 0) {
+                visibilitySelect.value = 'unlisted';
+            }
+            updateHint();
+            syncing = false;
+
+            if (typeof updateChecklistFn === 'function') updateChecklistFn();
+        }
+
+        function applyFromVisibility() {
+            if (syncing) return;
+
+            syncing = true;
+            const isPublic = visibilitySelect.value === 'public';
+            updateHint();
+
+            if (isPublic) {
+                cards.forEach(card => setAudienceCardStateEdit(card, true));
+            } else {
+                cards.forEach((card, i) => setAudienceCardStateEdit(card, i === 0));
+            }
+            syncing = false;
+
+            if (typeof onAudienceChange === 'function') onAudienceChange();
+            if (typeof updateChecklistFn === 'function') updateChecklistFn();
+        }
+
+        visibilitySelect.addEventListener('change', applyFromVisibility);
+        updateHint();
+
+        return { syncFromAudience, applyFromVisibility };
+    }
+
     function updateAudienceBadges() {
 
         const audienceMeta = {
@@ -2070,6 +2144,8 @@
 
         const container = document.getElementById('selectedAudienceBadges');
         const previewContainer = document.getElementById('previewAudienceBadges');
+
+        if (!container || !previewContainer) return;
 
         container.innerHTML = '';
         previewContainer.innerHTML = '';
@@ -2091,23 +2167,32 @@
             });
     }
 
+    const countryAudCards = document.querySelectorAll('#audienceGrid .aud-card');
+    const countryVisibilitySync = syncVisibilityAudienceEdit({
+        visibilitySelect: document.getElementById('fVisibility'),
+        hintEl: document.getElementById('visibilityHint'),
+        cards: countryAudCards,
+        updateChecklistFn: () => typeof updateChecklist === 'function' && updateChecklist(),
+        onAudienceChange: updateAudienceBadges
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
         updateAudienceBadges();
     });
 
-    document.querySelectorAll('#audienceGrid .aud-card').forEach(card => {
+    countryAudCards.forEach(card => {
 
         card.addEventListener('click', function () {
 
             const checkbox = this.querySelector('input[type="checkbox"]');
+            if (!checkbox) return;
 
             checkbox.checked = !checkbox.checked;
-
             this.classList.toggle('sel-i', checkbox.checked);
 
             updateAudienceBadges();
-
-            updateChecklist();
+            countryVisibilitySync.syncFromAudience();
+            if (typeof updateChecklist === 'function') updateChecklist();
         });
 
     });
@@ -2467,6 +2552,8 @@
         const container = document.getElementById('selectedAudienceBadges2');
         const previewContainer = document.getElementById('previewAudienceBadges2');
 
+        if (!container || !previewContainer) return;
+
         container.innerHTML = '';
         previewContainer.innerHTML = '';
 
@@ -2487,20 +2574,24 @@
             });
     }
 
-
-
+    const campusAudCards = document.querySelectorAll('#audienceGrid2 .aud-card');
+    const campusVisibilitySync = syncVisibilityAudienceEdit({
+        visibilitySelect: document.getElementById('fVisibility2'),
+        hintEl: document.getElementById('visibilityHint2'),
+        cards: campusAudCards,
+        updateChecklistFn: () => typeof updateChecklist2 === 'function' && updateChecklist2(),
+        onAudienceChange: updateAudienceBadges2
+    });
 
     document.addEventListener('DOMContentLoaded', function () {
         updateAudienceBadges2();
     });
 
-
-
-    document.querySelectorAll('#audienceGrid2 .aud-card').forEach(card => {
+    campusAudCards.forEach(card => {
 
         card.addEventListener('click', function () {
 
-            const checkbox = this.parentElement.querySelector('input[type="checkbox"]');
+            const checkbox = this.querySelector('input[type="checkbox"]');
 
             if (!checkbox) {
                 console.log('checkbox not found');
@@ -2508,10 +2599,10 @@
             }
 
             checkbox.checked = !checkbox.checked;
-
             this.classList.toggle('sel-i', checkbox.checked);
 
             updateAudienceBadges2();
+            campusVisibilitySync.syncFromAudience();
 
             if (typeof updateChecklist2 === 'function') {
                 updateChecklist2();

@@ -248,6 +248,14 @@
     .aud-card.sel-o .aud-check {
         opacity: 1;
     }
+    .audience-locked .aud-card {
+        pointer-events: none;
+        opacity: 0.88;
+        cursor: default;
+    }
+    .visibility-hint {
+        display: none;
+    }
     .selected-aud{
         display: flex;
         flex-wrap: wrap;
@@ -1068,10 +1076,11 @@
                                                     </div>
                                                     <div class="col-md-6 form-group mb-3">
                                                         <label class="form-label">Visibility</label>
-                                                        <select class="form-control" name="visibility">
+                                                        <select class="form-control" name="visibility" id="fVisibility">
                                                             <option value="public">Open to all members</option>
-                                                            <option value="unlisted">Restricted to specific members</option>
+                                                            <option value="unlisted" selected>Restricted to specific members</option>
                                                         </select>
+                                                        <div class="field-hint visibility-hint mt-2" id="visibilityHint">All members view this</div>
                                                     </div>
                                                     <div class="col-md-12 form-group">
                                                         <label class="form-label">Welcome Message</label>
@@ -1353,25 +1362,7 @@
                                                             <input type="text" class="form-control" id="typeaheadSecretary2" placeholder="Search by name or institution..." autocomplete="off" />
                                                             <input type="hidden" name="secretary_id" id="secretary_id2" value="">
                                                         </div>
-                                                        {{-- <div class="dropdown" id="secDropdown2">
-                                                            <div class="no-results" id="secNoResults2">No results found</div>
-                                                            <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
-                                                                <div class="avatar">RM</div>
-                                                                <div><div class="d-name">Dr. Rachel Moore</div><div class="d-meta">Senior Research Fellow · University of Birmingham</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
-                                                                <div class="avatar">JM</div>
-                                                                <div><div class="d-name">Prof. James Miller</div><div class="d-meta">Academic Advisor · University of Oxford</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
-                                                                <div class="avatar">JS</div>
-                                                                <div><div class="d-name">Dr. James Sullivan</div><div class="d-meta">Associate Professor · University of Edinburgh</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
-                                                                <div class="avatar">EC</div>
-                                                                <div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
-                                                            </div>
-                                                        </div> --}}
+                                                        
                                                     </div>
                                                     <div id="secSelectedArea2">
                                                         <span class="empty-msg" id="secEmptyMsg2">No one selected yet</span>
@@ -1391,25 +1382,7 @@
                                                             <input type="text" class="form-control" id="typeaheadAmbassador" placeholder="Search by name or institution..." autocomplete="off" />
                                                             <input type="hidden" name="ambassador_id" id="ambassador_id" value="">
                                                         </div>
-                                                        {{-- <div class="dropdown" id="ambDropdown2">
-                                                            <div class="no-results" id="ambNoResults2">No results found</div>
-                                                            <div class="d-row" data-id="1" data-name="Dr. Rachel Moore" data-role="Senior Research Fellow" data-institution="University of Birmingham" data-initials="RM" data-color="#3b3fa0" data-bg="#dddeff">
-                                                                <div class="avatar">RM</div>
-                                                                <div><div class="d-name">Dr. Rachel Moore</div><div class="d-meta">Senior Research Fellow · University of Birmingham</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="2" data-name="Prof. James Miller" data-role="Academic Advisor" data-institution="University of Oxford" data-initials="JM" data-color="#1a6b4a" data-bg="#ccf2e2">
-                                                                <div class="avatar">JM</div>
-                                                                <div><div class="d-name">Prof. James Miller</div><div class="d-meta">Academic Advisor · University of Oxford</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="3" data-name="Dr. James Sullivan" data-role="Associate Professor" data-institution="University of Edinburgh" data-initials="JS" data-color="#a33d1e" data-bg="#fdddd0">
-                                                                <div class="avatar">JS</div>
-                                                                <div><div class="d-name">Dr. James Sullivan</div><div class="d-meta">Associate Professor · University of Edinburgh</div></div>
-                                                            </div>
-                                                            <div class="d-row" data-id="4" data-name="Dr. Emily Chen" data-role="Postdoctoral Researcher" data-institution="Imperial College London" data-initials="EC" data-color="#1455a0" data-bg="#cfe4ff">
-                                                                <div class="avatar">EC</div>
-                                                                <div><div class="d-name">Dr. Emily Chen</div><div class="d-meta">Postdoctoral Researcher · Imperial College London</div></div>
-                                                            </div>
-                                                        </div> --}}
+                                                        
                                                     </div>
                                                     <div id="ambSelectedArea2">
                                                         <span class="empty-msg" id="ambEmptyMsg2">No one selected yet</span>
@@ -1441,8 +1414,9 @@
                                                         <label class="form-label">Visibility</label>
                                                         <select class="form-control" name="visibility" id="fVisibility2">
                                                             <option value="public">Open to all members</option>
-                                                            <option value="unlisted">Restricted to specific members</option>
+                                                            <option value="unlisted" selected>Restricted to specific members</option>
                                                         </select>
+                                                        <div class="field-hint visibility-hint mt-2" id="visibilityHint2">All members view this</div>
                                                     </div>
                                                     <div class="col-md-12 form-group">
                                                         <label class="form-label">Welcome Message</label>
@@ -1610,7 +1584,6 @@
     $(function(){
 
         $('.aud-card').on('click', function () {
-
             $(this).toggleClass('active');
 
             let checkbox = $(this).find('input[type="checkbox"]');
@@ -1919,28 +1892,115 @@
     /* ─── Target & Preview Audience ─── */
     // Map each card's name to its badge (by matching text content)
     const audCards = document.querySelectorAll('#audienceGrid .aud-card');
-    const badges   = document.querySelectorAll('.selected-aud .gen-badge');
-    const previewBadges   = document.querySelectorAll('.preview-aud .gen-badge');
+    const badges   = document.querySelectorAll('#countryForm .selected-aud .gen-badge');
+    const previewBadges   = document.querySelectorAll('#countryForm .preview-aud .gen-badge');
 
     // Hide all badges initially
     badges.forEach(b => b.style.display = 'none');
     previewBadges.forEach(b => b.style.display = 'none');
 
+    function setAudienceCardState(card, selected, badgeList, previewBadgeList) {
+        const cardName = card.querySelector('.aud-nm').textContent.trim();
+        const checkbox = card.querySelector('input[type="checkbox"]');
+
+        card.classList.toggle('sel-i', selected);
+        if (checkbox) checkbox.checked = selected;
+
+        const badge = [...badgeList].find(b =>
+            b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
+        );
+        if (badge) badge.style.display = selected ? 'inline-flex' : 'none';
+
+        const previewBadge = [...previewBadgeList].find(b =>
+            b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
+        );
+        if (previewBadge) previewBadge.style.display = selected ? 'inline-flex' : 'none';
+    }
+
+    /**
+     * Bidirectional Audience ↔ Visibility sync
+     * - Audience: none checked by default
+     * - Some (not all) checked → Restricted
+     * - All checked → Open to all members
+     * - Visibility Open → check all audience
+     * - Visibility Restricted → check first audience only
+     */
+    function syncVisibilityAudience(opts) {
+        const {
+            visibilitySelect,
+            hintEl,
+            cards,
+            badgeList,
+            previewBadgeList,
+            updateChecklistFn,
+            onAudienceChange
+        } = opts;
+
+        if (!visibilitySelect || !cards?.length) {
+            return { syncFromAudience() {}, applyFromVisibility() {} };
+        }
+
+        let syncing = false;
+
+        function updateHint() {
+            if (hintEl) {
+                hintEl.style.display = visibilitySelect.value === 'public' ? 'block' : 'none';
+            }
+        }
+
+        function syncFromAudience() {
+            if (syncing) return;
+
+            const total = cards.length;
+            const selectedCount = Array.from(cards).filter(c => c.classList.contains('sel-i')).length;
+
+            syncing = true;
+            if (selectedCount === total && total > 0) {
+                visibilitySelect.value = 'public';
+            } else if (selectedCount > 0) {
+                visibilitySelect.value = 'unlisted';
+            }
+            updateHint();
+            syncing = false;
+
+            if (typeof updateChecklistFn === 'function') updateChecklistFn();
+        }
+
+        function applyFromVisibility() {
+            if (syncing) return;
+
+            syncing = true;
+            const isPublic = visibilitySelect.value === 'public';
+            updateHint();
+
+            if (isPublic) {
+                cards.forEach(card => setAudienceCardState(card, true, badgeList, previewBadgeList));
+            } else {
+                // Restricted → auto-check first audience only
+                cards.forEach((card, i) => setAudienceCardState(card, i === 0, badgeList, previewBadgeList));
+            }
+            syncing = false;
+
+            if (typeof onAudienceChange === 'function') onAudienceChange();
+            if (typeof updateChecklistFn === 'function') updateChecklistFn();
+        }
+
+        visibilitySelect.addEventListener('change', applyFromVisibility);
+        updateHint();
+
+        return { syncFromAudience, applyFromVisibility };
+    }
+
+    const countryVisibilitySync = {
+        syncFromAudience() {},
+        applyFromVisibility() {}
+    };
+
     audCards.forEach(card => {
 		card.addEventListener('click', () => {
-			const cardName = card.querySelector('.aud-nm').textContent.trim();
-			const isActive = card.classList.toggle('sel-i');
-
-			const badge = [...badges].find(b =>
-				b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
-			);
-			if (badge) badge.style.display = isActive ? 'inline-flex' : 'none';
-
-			// Mirror to preview
-			const previewBadge = [...previewBadges].find(b =>
-				b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
-			);
-			if (previewBadge) previewBadge.style.display = isActive ? 'inline-flex' : 'none';
+			const isActive = !card.classList.contains('sel-i');
+            setAudienceCardState(card, isActive, badges, previewBadges);
+            countryVisibilitySync.syncFromAudience();
 		});
 	});
 
@@ -2046,6 +2106,14 @@
 	}
 
     // Run once on load to sync initial state
+    Object.assign(countryVisibilitySync, syncVisibilityAudience({
+        visibilitySelect: document.getElementById('fVisibility'),
+        hintEl: document.getElementById('visibilityHint'),
+        cards: audCards,
+        badgeList: badges,
+        previewBadgeList: previewBadges,
+        updateChecklistFn: updateChecklist
+    }));
     updateChecklist();
 
 	// ─── Preview Country ───
@@ -2113,14 +2181,32 @@
 		document.querySelector('.empty-state').classList.remove('d-none');
 
 		// Reset audience cards and badges — countryForm
-		document.querySelectorAll('#audienceGrid .aud-card').forEach(c => c.classList.remove('sel-i', 'sel-o'));
+		document.querySelectorAll('#audienceGrid .aud-card').forEach(c => {
+			c.classList.remove('sel-i', 'sel-o', 'active');
+			const cb = c.querySelector('input[type="checkbox"]');
+			if (cb) cb.checked = false;
+		});
 		document.querySelectorAll('#countryForm .selected-aud .gen-badge').forEach(b => b.style.display = 'none');
 		document.querySelectorAll('#countryForm .preview-aud .gen-badge').forEach(b => b.style.display = 'none');
 
 		// Reset audience cards and badges — campusForm
-		document.querySelectorAll('#audienceGrid2 .aud-card').forEach(c => c.classList.remove('sel-i', 'sel-o'));
+		document.querySelectorAll('#audienceGrid2 .aud-card').forEach(c => {
+			c.classList.remove('sel-i', 'sel-o', 'active');
+			const cb = c.querySelector('input[type="checkbox"]');
+			if (cb) cb.checked = false;
+		});
 		document.querySelectorAll('#campusForm .selected-aud .gen-badge').forEach(b => b.style.display = 'none');
 		document.querySelectorAll('#campusForm .preview-aud .gen-badge').forEach(b => b.style.display = 'none');
+
+		// Default: Restricted + empty audience
+		['fVisibility', 'fVisibility2'].forEach(id => {
+			const el = document.getElementById(id);
+			if (el) el.value = 'unlisted';
+		});
+		['visibilityHint', 'visibilityHint2'].forEach(id => {
+			const el = document.getElementById(id);
+			if (el) el.style.display = 'none';
+		});
 
 		// Reset countryForm people
 		resetSearchArea({ set: selected,    allRows: allRows,     selectedArea: selectedArea,    searchArea: searchArea,    emptyMsg: emptyMsg,    searchInput: searchInput,    dropdown: dropdown });
@@ -2293,20 +2379,16 @@
     badges2.forEach(b => b.style.display = 'none');
     previewBadges2.forEach(b => b.style.display = 'none');
 
+    const campusVisibilitySync = {
+        syncFromAudience() {},
+        applyFromVisibility() {}
+    };
+
     audCards2.forEach(card => {
         card.addEventListener('click', () => {
-            const cardName = card.querySelector('.aud-nm').textContent.trim();
-            const isActive = card.classList.toggle('sel-i');
-
-            const badge = [...badges2].find(b =>
-                b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
-            );
-            if (badge) badge.style.display = isActive ? 'inline-flex' : 'none';
-
-            const previewBadge = [...previewBadges2].find(b =>
-                b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)
-            );
-            if (previewBadge) previewBadge.style.display = isActive ? 'inline-flex' : 'none';
+            const isActive = !card.classList.contains('sel-i');
+            setAudienceCardState(card, isActive, badges2, previewBadges2);
+            campusVisibilitySync.syncFromAudience();
         });
     });
 
@@ -2382,6 +2464,14 @@
         if (el) new MutationObserver(updateChecklist2).observe(el, { childList: true });
     });
 
+    Object.assign(campusVisibilitySync, syncVisibilityAudience({
+        visibilitySelect: document.getElementById('fVisibility2'),
+        hintEl: document.getElementById('visibilityHint2'),
+        cards: audCards2,
+        badgeList: badges2,
+        previewBadgeList: previewBadges2,
+        updateChecklistFn: updateChecklist2
+    }));
     updateChecklist2();
 
     /* ─── PREVIEW: Name (campusForm) ─── */

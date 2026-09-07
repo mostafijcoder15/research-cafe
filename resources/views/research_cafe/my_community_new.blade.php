@@ -817,23 +817,29 @@
                                     @else
                                         <span class="no-info text-danger">No event available</span>
                                     @endif
-                                    <div class="part-footer">
-                                        @if($membershipStatus === 0)
+                                    <div class="part-footer" data-community-actions data-community-id="{{ $community->id }}">
+                                        @php $joinPolicy = $community->join_policy ?? 'request'; @endphp
+                                        @if($membershipStatus === 0 && $joinPolicy !== 'open')
                                             <div class="info-box">
                                                 <i class="fi fi-rr-duration"></i>
                                                 Awaiting for Approval
                                             </div>
-                                        @elseif($membershipStatus === 1)
+                                        @elseif($membershipStatus === 1 || $joinPolicy === 'open')
                                             <a href="{{ route('cafe-my-community-details') }}">
                                                 <button type="button" class="btn gen_btn">View</button>
                                             </a>
-                                        @elseif(($community->join_policy ?? '') === 'invite')
+                                        @elseif($joinPolicy === 'invite')
                                             <div class="info-box">
                                                 <i class="fi fi-rr-lock"></i>
                                                 Invite only
                                             </div>
                                         @else
-                                            <button type="button" class="btn gen_btn">Request to Join</button>
+                                            {{-- join_policy = request — View after admin approval --}}
+                                            <button type="button"
+                                                class="btn gen_btn js-request-join"
+                                                data-community-id="{{ $community->id }}">
+                                                Request to Join
+                                            </button>
                                         @endif
                                     </div>
                                 </div>
@@ -1043,3 +1049,51 @@
     </div>
 </div>
 @endsection
+@push('js')
+<script>
+$(function () {
+    $(document).on('click', '.js-request-join', function () {
+        var $btn = $(this);
+        var communityId = $btn.data('community-id');
+        if (!communityId || $btn.prop('disabled')) return;
+
+        $btn.prop('disabled', true).text('Submitting...');
+
+        $.post("{{ route('ajax-post', ['name' => 'community_join_request']) }}", {
+            _token: "{{ csrf_token() }}",
+            community_id: communityId
+        })
+        .done(function (res) {
+            var $footer = $btn.closest('[data-community-actions]');
+            if (res && Number(res.membership_status) === 1) {
+                $footer.html(
+                    '<a href="{{ route('cafe-my-community-details') }}">' +
+                        '<button type="button" class="btn gen_btn">View</button>' +
+                    '</a>'
+                );
+            } else {
+                $footer.html(
+                    '<div class="info-box">' +
+                        '<i class="fi fi-rr-duration"></i> Awaiting for Approval' +
+                    '</div>'
+                );
+            }
+            if (res && res.msg && typeof toastr !== 'undefined') {
+                toastr.success(res.msg);
+            }
+        })
+        .fail(function (xhr) {
+            var msg = (xhr.responseJSON && xhr.responseJSON.msg)
+                ? xhr.responseJSON.msg
+                : 'Unable to submit join request.';
+            if (typeof toastr !== 'undefined') {
+                toastr.error(msg);
+            } else {
+                alert(msg);
+            }
+            $btn.prop('disabled', false).text('Request to Join');
+        });
+    });
+});
+</script>
+@endpush

@@ -1033,7 +1033,8 @@ class ResearchCafeController extends Controller
             6 => 'Research Professional',
         ];
 
-        if ($userLevel < 1 || ($presentCountryId <= 0 && $userUniversity === '')) {
+        // Country / campus match is still required; audience filter depends on visibility.
+        if ($presentCountryId <= 0 && $userUniversity === '') {
             $communities = collect();
         } else {
             $communities = Community::query()
@@ -1079,8 +1080,22 @@ class ResearchCafeController extends Controller
                         });
                     }
                 })
-                ->whereHas('audiences', function ($q) use ($userLevel) {
-                    $q->where('audience', $userLevel);
+                // public → all users in matched country/campus
+                // unlisted → only users whose current_level is in selected audiences
+                ->where(function ($q) use ($userLevel) {
+                    $q->where('visibility', 'public')
+                        ->orWhere(function ($unlistedQ) use ($userLevel) {
+                            $unlistedQ->where('visibility', 'unlisted');
+
+                            if ($userLevel >= 1) {
+                                $unlistedQ->whereHas('audiences', function ($audienceQ) use ($userLevel) {
+                                    $audienceQ->where('audience', $userLevel);
+                                });
+                            } else {
+                                // No level → never match unlisted audience communities
+                                $unlistedQ->whereRaw('1 = 0');
+                            }
+                        });
                 })
                 ->orderByRaw("FIELD(community_type, 'country', 'campus')")
                 ->orderBy('community_name')
