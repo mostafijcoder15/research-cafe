@@ -1172,7 +1172,7 @@
                             <button type="button" class="ctab switch_tab" data-status="events" onclick="switchTab('events', this)">
                                 <i class="fi fi-rr-calendar"></i>
                                 Events
-                                <span class="ctab-badge">5</span>
+                                <span class="ctab-badge" id="eventsTabCount">{{ $community->upcoming_events_count ?? 0 }}</span>
                             </button>
                             <button type="button" class="ctab switch_tab" data-status="members" onclick="switchTab('members', this)">
                                 <i class="fi fi-rr-users"></i>
@@ -1396,7 +1396,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="create-event-form rc-card mb-4">
+                        <div class="create-event-form rc-card mb-4" id="community-create-event-wrap">
                             <form method="POST" action="{{route('admin.ajax-post', ['name'=>'community_event_store'])}}"  class="event_form">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                                 <input type="hidden" name="create_type" value="community_event"/>
@@ -1423,19 +1423,19 @@
                                     </div>
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">Start Date <span class="req">*</span></label>
-                                        <input id="evt-start-date" name="start_date_online" class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                                        <input id="evt-start-date" name="start_date_online" class="form-control start_date" type="date" min="2026-10-01" onfocus="if(!this.value)this.value='2026-10-01'" oninput="setMinEndDate(this); updateBreakdownDuration(this)"/>
                                     </div>
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">Start Time <span class="req">*</span></label>
-                                        <input id="evt-start-time" class="form-control" type="time" name="start_time_online" oninput="updateBreakdownDuration()"/>
+                                        <input id="evt-start-time" class="form-control" type="time" name="start_time_online" oninput="updateBreakdownDuration(this)"/>
                                     </div>
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">End Date <span class="req">*</span></label>
-                                        <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online" oninput="updateBreakdownDuration()"/>
+                                        <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online" oninput="setMinEndDate(this); updateBreakdownDuration(this)"/>
                                     </div>
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">End Time <span class="req">*</span></label>
-                                        <input id="evt-end-time" class="form-control" type="time" name="end_time_online" oninput="updateBreakdownDuration()"/>
+                                        <input id="evt-end-time" class="form-control" type="time" name="end_time_online" oninput="updateBreakdownDuration(this)"/>
                                     </div>
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">Participant Capacity</label>
@@ -1459,7 +1459,7 @@
                                     </div>
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">Registration Deadline</label>
-                                        <input type="date" name="registration_deadline_online" class="form-control reg_deadline"/>
+                                        <input type="date" name="registration_deadline_online" id="evt-reg-deadline" class="form-control reg_deadline"/>
                                     </div>
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">Deadline Time</label>
@@ -1583,7 +1583,17 @@
 
         $(config.container).load(baseRoute + "?" + form_data, null, function () {
             loadedCommunityTabs[cacheKey] = true;
+            if (tab_status === 'events') {
+                var countText = $('#eventContainer .events-tab-filter[data-format="all"] .filter-count-badge').first().text();
+                if (countText !== undefined && countText !== '') {
+                    $('#eventsTabCount').text(countText);
+                }
+            }
         });
+    }
+
+    function refreshCommunityEventsTab() {
+        loadCommunityTab('events', community_id, true);
     }
 
     function switchTab(tab_status, btn) {
@@ -1607,11 +1617,23 @@
         $('.event_form').on('submit', function(event){
             event.preventDefault();
             var self = $(this);
+            var formEl = this;
+            updateBreakdownDuration(formEl.querySelector('[name="end_date_online"]') || formEl);
+            if (typeof formEl.checkValidity === 'function' && !formEl.checkValidity()) {
+                formEl.reportValidity();
+                return;
+            }
             ajax_form(self, function(form, res){
                fetch_sub_content(
                 '#manage_event_list',
                     "{!! route('admin.sub-content', ['name'=>'manage_community_event_list']) !!}"+ "?community_id=" + community_id,
                 );
+                refreshCommunityEventsTab();
+                formEl.reset();
+                if (typeof setMinEndDate === 'function') {
+                    setMinEndDate(formEl);
+                }
+                $('#community-create-event-wrap').slideUp(200);
             });
         });
 
@@ -1620,6 +1642,15 @@
         // prefetch tab content on hover so the first click feels instant
         $(document).on("mouseenter", ".switch_tab", function () {
             loadCommunityTab($(this).attr("data-status"), community_id);
+        });
+
+        $(document).on('click', '#eventContainer .events-tab-filter', function () {
+            var type = $(this).attr('data-format');
+            $('#eventContainer .events-tab-filter').removeClass('act');
+            $(this).addClass('act');
+            $('#eventContainer .community-event-card').each(function () {
+                $(this).toggle(type === 'all' || $(this).attr('data-format') === type);
+            });
         });
 
         $(".filter_section").on("click", function(){
@@ -1707,11 +1738,11 @@
     function toggleRsvp(btn) {
         const isGoing = btn.classList.contains('going');
         if (isGoing) {
-            btn.className = 'rsvp';
+            btn.className = 'btn gen_btn rsvp';
             btn.innerHTML = '<i class="fi fi-rr-check"></i> RSVP';
             showToast('RSVP cancelled.');
         } else {
-            btn.className = 'rsvp going';
+            btn.className = 'btn gen_btn rsvp going';
             btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Going';
             showToast("You're going! Event added to your calendar.");
         }
@@ -1729,23 +1760,46 @@
         }
     }
 
-    /* ── EVENT MODAL ── */
+    /* ── EVENT CREATE (Events tab → existing create form) ── */
     function openEventModal() {
-        document.getElementById('eventModal').classList.remove('hidden');
-        document.getElementById('composeExpanded').classList.remove('open');
+        const tabContent = document.querySelector('.tab-content');
+        const manageEvent = document.querySelector('.manage-event');
+        const composeExpanded = document.getElementById('composeExpanded');
+
+        if (composeExpanded) composeExpanded.classList.remove('open');
+
+        if (manageEvent && manageEvent.classList.contains('d-none')) {
+            if (tabContent) tabContent.classList.add('d-none');
+            manageEvent.classList.remove('d-none');
+            fetch_sub_content(
+                '#manage_event_list',
+                "{!! route('admin.sub-content', ['name'=>'manage_community_event_list']) !!}"+ "?community_id=" + community_id
+            );
+            document.querySelectorAll('.ctab').forEach(el => {
+                el.classList.remove('act');
+            });
+        }
+
+        $('#community-create-event-wrap').slideDown(200);
+        const form = document.querySelector('#community-create-event-wrap .event_form') || document.querySelector('.create-event-form form');
+        if (typeof setMinEndDate === 'function') {
+            setMinEndDate(form);
+        }
+        if (form) {
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     }
 
     function closeEventModal() {
-        document.getElementById('eventModal').classList.add('hidden');
+        $('.create-event-form').slideUp(200);
     }
 
     function closeModalOutside(e) {
-        if (e.target === document.getElementById('eventModal')) closeEventModal();
+        return;
     }
 
     function submitEvent() {
-        showToast('Event created and published!');
-        closeEventModal();
+        return;
     }
 
     /* ── FEED FILTER ── */
@@ -1874,15 +1928,88 @@
         }
     });
 
+    /* ── DATE / TIME VALIDATION (same as cafe host create course) ── */
+    const MIN_EVENT_START_DATE = '2026-10-01';
+
+    function getEventDateEls(el) {
+        const form = (el && el.closest) ? el.closest('form') : document.querySelector('.event_form');
+        if (!form) return {};
+        return {
+            startDate: form.querySelector('[name="start_date_online"]'),
+            endDate: form.querySelector('[name="end_date_online"]'),
+            startTime: form.querySelector('[name="start_time_online"]'),
+            endTime: form.querySelector('[name="end_time_online"]'),
+            regDeadline: form.querySelector('[name="registration_deadline_online"]'),
+        };
+    }
+
+    function updateBreakdownDuration(el) {
+        const { startDate, endDate, startTime, endTime } = getEventDateEls(el);
+        if (!endDate) return;
+
+        endDate.setCustomValidity('');
+
+        const sd = startDate ? startDate.value : '';
+        const st = startTime ? startTime.value : '';
+        const ed = endDate.value;
+        const et = endTime ? endTime.value : '';
+
+        if (sd && st && ed && et) {
+            const start = new Date(`${sd}T${st}`);
+            const end   = new Date(`${ed}T${et}`);
+
+            if (end <= start) {
+                endDate.setCustomValidity('End date/time must be greater than start date/time');
+                endDate.reportValidity();
+            }
+        }
+    }
+
+    function setMinEndDate(el) {
+        const { startDate, endDate, regDeadline } = getEventDateEls(el);
+        const startVal = startDate ? startDate.value : '';
+
+        if (startDate) startDate.min = MIN_EVENT_START_DATE;
+        if (endDate) endDate.min = startVal || MIN_EVENT_START_DATE;
+
+        constrainRegDeadline(regDeadline, startVal);
+    }
+
+    function constrainRegDeadline(el, startDate) {
+        if (!el) return;
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
+        if (startDate) {
+            const maxDate = new Date(startDate + 'T00:00:00');
+            maxDate.setDate(maxDate.getDate() - 1);
+            const yyyy = maxDate.getFullYear();
+            const mm = String(maxDate.getMonth() + 1).padStart(2, '0');
+            const dd = String(maxDate.getDate()).padStart(2, '0');
+            el.max = `${yyyy}-${mm}-${dd}`;
+            if (el.value && el.value >= startDate) el.value = '';
+        } else {
+            el.removeAttribute('max');
+        }
+        if (el.value && el.value < today) el.value = '';
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { setMinEndDate(); });
+    } else {
+        setMinEndDate();
+    }
+
     /* ── CREATE EVENT FORM ── */
-    $(".create-event-form").hide();
+    $("#community-create-event-wrap").hide();
     $(".create-event-btn").click(function(){
-        $(".create-event-form").slideToggle(200);
+        $("#community-create-event-wrap").slideToggle(200);
+        setMinEndDate(document.querySelector('#community-create-event-wrap form'));
     });
 
     $(".cancel-event-btn").click(function () {
         $(this).closest("form")[0].reset();
-        $(".create-event-form").slideUp(200);
+        $("#community-create-event-wrap").slideUp(200);
     });
 
     /* ── SESSION FORMAT ── */

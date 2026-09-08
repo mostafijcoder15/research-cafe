@@ -644,8 +644,23 @@ class SubContentController extends Controller
             ];
         }elseif($name=="community_event_tab_section"){
             $community = Community::findOrFail($req->community_id);
+
+            $communityEvents = Event::where('community_id', $community->id)
+                ->where('status', 1)
+                ->where('action_type', 'publish')
+                ->where('create_type', 'community_event')
+                ->where('end_date', '>=', now())
+                ->with(['audiences', 'added_by'])
+                ->withCount('event_reg_members')
+                ->orderBy('start_date', 'asc')
+                ->get();
+
             $data = [
                 'community' => $community,
+                'communityEvents' => $communityEvents,
+                'allEventsCount' => $communityEvents->count(),
+                'onlineEventsCount' => $communityEvents->where('session_format', 'online')->count(),
+                'inPersonEventsCount' => $communityEvents->where('session_format', 'in_person')->count(),
             ];
         }elseif($name=="community_member_tab_section"){
 

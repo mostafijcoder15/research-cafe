@@ -1334,6 +1334,13 @@ class ResearchCafeAdminController extends Controller
                     $query->where('status', 1);
                 },
 
+                'events as upcoming_events_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->where('action_type', 'publish')
+                        ->where('create_type', 'community_event')
+                        ->where('end_date', '>=', now());
+                },
+
                 // status: 0 = Pending; 1 = Approved; 2 = Denied
                 'groupMembers as approval_waiting_count' => function ($query) {
                     $query->where('status', 0);

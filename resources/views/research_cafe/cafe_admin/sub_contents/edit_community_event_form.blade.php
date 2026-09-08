@@ -1,5 +1,5 @@
 <div class="create-event-form rc-card mb-4">
-    <form method="POST" action="{{route('admin.ajax-post', ['name'=>'community_event_update'])}}"  class="event_form">
+    <form method="POST" action="{{route('admin.ajax-post', ['name'=>'community_event_update'])}}" id="edit-community-event-form" class="event_form">
         <input type="hidden" name="_token" value="{{ csrf_token() }}" /> 
         <input type="hidden" name="id" value="{{ $editEvent->id }}"/> 
         <div class="row">
@@ -24,19 +24,19 @@
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">Start Date <span class="req">*</span></label>
-                <input id="evt-start-date" name="start_date_online" value="{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : '' }}" class="form-control start_date" type="date" oninput="setMinEndDate(); updateBreakdownDuration()"/>
+                <input id="evt-start-date-edit" name="start_date_online" value="{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('Y-m-d') : '' }}" class="form-control start_date" type="date" min="2026-10-01" onfocus="if(!this.value)this.value='2026-10-01'" oninput="setEditEventMinEndDate(); updateEditEventDuration()"/>
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">Start Time <span class="req">*</span></label>
-                <input id="evt-start-time" class="form-control" type="time" name="start_time_online" value="{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
+                <input id="evt-start-time-edit" class="form-control" type="time" name="start_time_online" value="{{ $editEvent->start_date ? \Carbon\Carbon::parse($editEvent->start_date)->format('H:i') : '' }}" oninput="updateEditEventDuration()"/>
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">End Date <span class="req">*</span></label>
-                <input id="evt-end-date" class="form-control end_date" type="date" name="end_date_online" value="{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('Y-m-d') : '' }}"oninput="updateBreakdownDuration()"/>
+                <input id="evt-end-date-edit" class="form-control end_date" type="date" name="end_date_online" value="{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('Y-m-d') : '' }}" oninput="setEditEventMinEndDate(); updateEditEventDuration()"/>
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">End Time <span class="req">*</span></label>
-                <input id="evt-end-time" class="form-control" type="time" name="end_time_online" value="{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('H:i') : '' }}" oninput="updateBreakdownDuration()"/>
+                <input id="evt-end-time-edit" class="form-control" type="time" name="end_time_online" value="{{ $editEvent->end_date ? \Carbon\Carbon::parse($editEvent->end_date)->format('H:i') : '' }}" oninput="updateEditEventDuration()"/>
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">Participant Capacity</label>
@@ -60,11 +60,11 @@
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">Registration Deadline</label>
-                <input type="date" name="registration_deadline_online" value="{{ $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->format('Y-m-d') : '' }}" class="form-control reg_deadline"/>
+                <input type="date" name="registration_deadline_online" id="evt-reg-deadline-edit" value="{{ $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->format('Y-m-d') : '' }}" class="form-control reg_deadline" oninput="setEditEventMinEndDate()"/>
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">Deadline Time</label>
-                <input type="time" name="registration_deadline_time_online" value="{{ $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->setTimezone('UTC')->format('H:i') : '' }}" class="form-control"/>
+                <input type="time" name="registration_deadline_time_online" id="evt-reg-deadline-time-edit" value="{{ $editEvent->registration_deadline ? \Carbon\Carbon::parse($editEvent->registration_deadline)->setTimezone('UTC')->format('H:i') : '' }}" class="form-control" oninput="setEditEventMinEndDate()"/>
             </div>
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">Audience</label>
@@ -195,10 +195,101 @@
     $(document).on('change', '#sessionFormat2', toggleSessionFormat);
     $(document).on('change', '#admissionType2', toggleAdmissionType);
 
-     
+    /* ── DATE / TIME VALIDATION (same as cafe host edit course) ── */
+    const EDIT_MIN_EVENT_START_DATE = '2026-10-01';
+
+    function getEditEventDateEls() {
+        const form = document.getElementById('edit-community-event-form');
+        if (!form) return {};
+        return {
+            form: form,
+            startDate: form.querySelector('[name="start_date_online"]'),
+            endDate: form.querySelector('[name="end_date_online"]'),
+            startTime: form.querySelector('[name="start_time_online"]'),
+            endTime: form.querySelector('[name="end_time_online"]'),
+            regDeadline: form.querySelector('[name="registration_deadline_online"]'),
+            regDeadlineTime: form.querySelector('[name="registration_deadline_time_online"]'),
+        };
+    }
+
+    function constrainEditRegDeadline(el, startDate) {
+        if (!el) return;
+        el.setCustomValidity('');
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        el.min = today;
+        if (startDate) {
+            const maxDate = new Date(startDate + 'T00:00:00');
+            maxDate.setDate(maxDate.getDate() - 1);
+            const yyyy = maxDate.getFullYear();
+            const mm = String(maxDate.getMonth() + 1).padStart(2, '0');
+            const dd = String(maxDate.getDate()).padStart(2, '0');
+            el.max = `${yyyy}-${mm}-${dd}`;
+            if (el.value && el.value >= startDate) el.value = '';
+        } else {
+            el.removeAttribute('max');
+        }
+        if (el.value && el.value < today) el.value = '';
+    }
+
+    function setEditEventMinEndDate() {
+        const { startDate, endDate, regDeadline, regDeadlineTime } = getEditEventDateEls();
+        const startVal = startDate ? startDate.value : '';
+
+        if (startDate) startDate.min = EDIT_MIN_EVENT_START_DATE;
+        if (endDate) endDate.min = startVal || EDIT_MIN_EVENT_START_DATE;
+
+        constrainEditRegDeadline(regDeadline, startVal);
+
+        if (regDeadline) {
+            regDeadline.setCustomValidity('');
+            if (regDeadline.value && startVal && regDeadline.value >= startVal) {
+                regDeadline.setCustomValidity('Registration deadline must be before the start date');
+                regDeadline.reportValidity();
+            }
+        }
+
+        if (regDeadlineTime) {
+            regDeadlineTime.setCustomValidity('');
+            const startTime = document.querySelector('#edit-community-event-form [name="start_time_online"]');
+            if (regDeadline && regDeadline.value && startVal && startTime && startTime.value && regDeadlineTime.value) {
+                const deadlineAt = new Date(`${regDeadline.value}T${regDeadlineTime.value}`);
+                const startAt = new Date(`${startVal}T${startTime.value}`);
+                if (deadlineAt >= startAt) {
+                    regDeadlineTime.setCustomValidity('Registration deadline must be before the start date/time');
+                    regDeadlineTime.reportValidity();
+                }
+            }
+        }
+    }
+
+    function updateEditEventDuration() {
+        const { startDate, endDate, startTime, endTime } = getEditEventDateEls();
+        if (!endDate) return;
+
+        endDate.setCustomValidity('');
+
+        const sd = startDate ? startDate.value : '';
+        const st = startTime ? startTime.value : '';
+        const ed = endDate.value;
+        const et = endTime ? endTime.value : '';
+
+        if (sd && st && ed && et) {
+            const start = new Date(`${sd}T${st}`);
+            const end   = new Date(`${ed}T${et}`);
+
+            if (end <= start) {
+                endDate.setCustomValidity('End date/time must be greater than start date/time');
+                endDate.reportValidity();
+            }
+        }
+    }
+
     $(document).ready(function () {
         toggleSessionFormat();
         toggleAdmissionType();
+        setEditEventMinEndDate();
+        updateEditEventDuration();
     });
 
     $(function(){
@@ -210,14 +301,24 @@
     
         var community_id = "{{ $editEvent->community_id }}";
 
-         $('.event_form').on('submit', function(event){
+         $('#edit-community-event-form').on('submit', function(event){
             event.preventDefault();
-            var self = $(this); 
+            var self = $(this);
+            var formEl = this;
+            setEditEventMinEndDate();
+            updateEditEventDuration();
+            if (typeof formEl.checkValidity === 'function' && !formEl.checkValidity()) {
+                formEl.reportValidity();
+                return;
+            }
             ajax_form(self, function(form, res){  
                fetch_sub_content(
                 '#manage_event_list',
                     "{!! route('admin.sub-content', ['name'=>'manage_community_event_list']) !!}"+ "?community_id=" + community_id,
                 );
+                if (typeof refreshCommunityEventsTab === 'function') {
+                    refreshCommunityEventsTab();
+                }
             });
         });
 
