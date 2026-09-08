@@ -338,12 +338,11 @@
     }
     .box.blank .inner p{
         margin-bottom: .5rem;
-        font-size: .9rem;
         color: var(--text-muted);
     }
     .box.blank .inner p.text-danger{
         font-size: 1rem;
-        font-weight: 600;
+        font-weight: 500;
         color: #e43f52;
         margin-bottom: .75rem;
     }
@@ -352,129 +351,122 @@
         font-family: "Host Grotesk", sans-serif;
         letter-spacing: .35px;
         position: inherit;
-        font-size: 24px !important;
+        font-size: 20px !important;
+        line-height: 1.25;
     }
-    .filter-box p{
-        position: inherit;
+    .filter-box .bold-line span{
+        font-weight: 200;
+        font-size: 18px;
+        color: #e46822;
     }
-    .filter-box .form_box{
-        position: inherit;
-        border: none;
+    .filter-box .right-msg{
+        margin-left: auto;
+        width: fit-content;
+        z-index: 2;
+        position: relative;
+        margin-top: 2rem;
+    }
+    .filter-box .right-msg .fi{
+        top: 1px;
+        position: relative;
+        margin-right: 6px;
     }
 
-    /* ─── Filter ─── */
-    .form_box {
+    .search-part .gen_btn{
+        background: #e46822;
+        border-color: #e46822;
+    }
+    .search-part .gen_btn:hover{
         background: #fff;
-        border-radius: 0.375rem;
-        display: flex;
-        width: 100%;
-        border: 1px solid #afaad62e;
+        color: #e46822;
+        border-color: #e46822;
     }
-    .form_box .items {
-        background: #ddd2db;
-        padding: 0.5rem 1rem .95rem;
-        width: 100%;
-        border-radius: .375rem;
+    .search-part .filter-box p{
+        position: inherit;
     }
-    .form_box .btns {
-        width: 11rem;
-        padding: 0.5rem 1rem;
-        align-content: center;
-    }
-    .form_box .btns .btn {
-        padding: 8px 20px;
-    }
-    .form_box .btns .btn.gen_btn_cl {
-        padding: 8px 11px;
-    }
-    .form_box .btns .btn.gen_btn_cl .fi {
-        font-size: inherit;
-    }
-    .form_box .float_item {
-        display: flex;
-        flex-direction: column;
+    .search-part .filter-box {
         position: relative;
+        overflow: hidden;
+        padding: 1.5rem;
+        background: #f8f9fb;
+        background: #e468222e;
     }
-    .form_box .float_item input {
-        padding: 1rem 0.8rem 0.5rem 3.25rem;
-        border: 1px solid #d0d7df;
-        border-radius: 0.375rem;
-        outline: none;
-        color: rgb(57, 59, 62);
-        font-weight: 500;
-        font-size: .9rem;
-    }
-    .form_box .float_item input:focus {
-        border-color: #afaad6;
-    }
-    .form_box .float_item label {
+    /* Large soft curved shape */
+    .search-part .filter-box::before {
+        content: "";
         position: absolute;
-        left: 3rem;
-        top: .8rem;
+        width: 700px;
+        height: 700px;
+        top: -540px;
+        left: 700px;
+        border-radius: 50%;
+        background: rgba(220, 225, 235, 0.25);
+        background: rgb(234 202 195);
+    }
+    /* Another curved shape */
+    .search-part .filter-box::after {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 600px;
+        top: -510px;
+        right: -250px;
+        border-radius: 50%;
+        background: #f9fbff5e;
+        background: #efc1b7;
+    }
+    .search-part .filter-box .filter {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: .5rem;
+        background: #fff;
+        border-radius: 12px;
+        z-index: 2;
+        position: relative;
+        margin-top: 0.75rem;
+    }
+    .search-part .filter-box .filter .filter-input {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding: 0 .75rem;
+        border-right: 1px solid #afaad64a;
+    }
+    .search-part .filter-box .filter .filter-input input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+    }
+    .search-part .filter-box .filter .filter-input input::placeholder {
+        color: #637083;
+    }
+    .search-part .filter-box .filter .filter-dropdown {
+        width: 35%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding: 0 1.5rem;
+        border-right: 1px solid #afaad64a;
+    }
+    .search-part .filter-box .filter .filter-dropdown select {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #637083;
+        cursor: pointer;
+    }
+    .search-part .filter-box .filter .input-icon{
+        color: #637083c9;
+        margin-right: 0.75rem;
+        margin-top: 3px;
+    }
+    .search-part .filter-box .filter .gen_btn{
+        padding: .5rem .75rem;
         font-size: .85rem;
-        font-weight: 400;
-        color: #585757;
-        pointer-events: none;
-        transition: 0.2s ease all;
-        background: white;
-        padding: 0 4px;
-    }
-    .form_box .float_item input:focus + label, .form_box .float_item input:not(:placeholder-shown) + label {
-        top: 0.15rem;
-        left: 2.875rem;
-        font-weight: 500;
-        font-size: .8rem;
-        color: #585757;
-    }
-    .form_box .float_item .logo {
-        width: 2rem;
-        height: 2.2rem;
-        position: absolute;
-        top: .525rem;
-        left: .5rem;
-    }
-    .form_box .float_item.no_logo input {
-        padding: 1rem 0.8rem 0.5rem 0.8rem;
-    }
-    .form_box .float_item.no_logo label {
-        left: 0.55rem;
-        width: stretch;
-    }
-    .form_box .float_item.no_logo input:focus + label, .form_box .float_item.no_logo input:not(:placeholder-shown) + label {
-        left: 0.425rem;
-    }
-    .form_box .float_item select {
-        padding: 1rem 0.8rem 0.5rem 0.8rem;
-        border: 1px solid #d0d7df;
-        border-radius: 0.375rem;
-        outline: none;
-        color: rgb(57, 59, 62);
-        font-weight: 500;
-        font-size: .9rem;
-        appearance: none;
-        background: white;
-    }
-    .form_box .float_item select:focus {
-        border-color: #afaad6;
-    }
-    .form_box .float_item select + label {
-        position: absolute;
-        left: 0.55rem;
-        top: .8rem;
-        font-size: .85rem;
-        font-weight: 400;
-        color: #585757;
-        pointer-events: none;
-        transition: 0.2s ease all;
-        background: white;
-        padding: 0 4px;
-    }
-    .form_box .float_item select:focus + label, .form_box .float_item select.has-value + label {
-        top: 0.15rem;
-        left: 0.425rem;
-        font-weight: 500;
-        font-size: .8rem;
-        color: #585757;
+        margin: 0 .75rem 0 1.5rem;
     }
 
     .search-result{
@@ -491,10 +483,10 @@
     }
     .community-bar .part{
         padding: 1.25rem;
-        width: 17%;
+        width: 20%;
     }
     .community-bar .part:not(:last-child) {
-        border-right: 1px solid #afaad64a;
+        /* border-right: 1px solid #afaad64a; */
     }
     .community-bar .part:nth-child(1) {
         width: 40%;
@@ -528,6 +520,13 @@
         font-weight: 600;
         color: var(--text);
     }
+    .community-bar .part:nth-child(n+2):nth-child(-n+5) .flex-box .flex-ava {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+    }
+
+    
 </style>
 @endpush
 @section('content')
@@ -859,47 +858,41 @@
                         </div>
                     </div>
                     @endforelse
-
-                    <div class="col-md-12 mt-4">
-                        <div class="rc-card mb-4 hero filter-box">
-                            <div class="hero-bg"></div>
-                            <div class="hero-dots"></div>
-                            <div class="hero-stripes"></div>
-                            <div class="hero-blob-purple"></div>
-                            <div class="hero-blob-crimson"></div>
-                            <div class="bold-line">
-                                A research community two minutes from your seminar room
-                            </div>
-                            <p>We have 10 on-campus communities around the world - search and find yours</p>
-                            <div class="form_box mb-2">
-                                <div class="items">
-                                    <div class="row">
-                                        <div class="col-md-8">
-                                            <div class="float_item mt-2 no_logo">
-                                                <input type="text" id="search_text" name="search_text" value="" placeholder="" autocomplete="off">
-                                                <label for="search_text">Search your campus...</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2">
-                                            <div class="float_item mt-2 no_logo">
-                                                <select name="country" id="">
-                                                    <option value="" selected="" disabled="">Choose one....</option>
-                                                    <option value="">Bangladesh</option>
-                                                    <option value="">Belgium</option>
-                                                    <option value="">United Kingdom</option>
-                                                </select>
-                                                <label for="session_format">Choose Country...</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2 text-center pt-3">
-                                            <a href="javascript:void()" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
-                                            <button type="button" class="btn gen_btn search_button">Search</button>
-                                        </div>
+                    
+                    <div class="col-md-12 mt-4 search-part">
+                        <div class="rc-card mb-4 filter-box">
+                            <div class="row">
+                                <div class="col-md-7">
+                                    <div class="bold-line">
+                                        Join our Research Café community at your campus <br>
+                                        <span>We're just two minutes away from your seminar room</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="right-msg">
+                                        <i class="fi fi-rr-marker"></i>
+                                        We're now active across 10 campuses worldwide.
                                     </div>
                                 </div>
                             </div>
+                            <div class="filter">
+                                <div class="filter-input">
+                                    <i class="fi fi-rr-school input-icon"></i>
+                                    <input type="text" placeholder="Search your campus">
+                                </div>
+                                <div class="filter-dropdown">
+                                    <i class="fi fi-rr-marker input-icon"></i>
+                                    <select>
+                                        <option value="">All countries</option>
+                                        <option value="Austria">Austria</option>
+                                        <option value="Belgium">Belgium</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn gen_btn">Search</button>
+                            </div>
                         </div>
-                        <div class="search-result mb-3">3 communities found.</div>
+                        <div class="search-result mb-3">3 Communities found.</div>
                         <div class="community-bar">
                             <div class="part">
                                 <div class="flex-box">
@@ -917,27 +910,47 @@
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">United Kingdom</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        <i class="fi fi-rr-marker"></i>
-                                        Birmingham
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">Birmingham</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                United Kingdom
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">38</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        Total Members
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-users"></i>
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">54</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Total Members
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">5</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        Upcoming Events
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-calendar"></i>
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">5</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Upcoming Events
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -962,27 +975,47 @@
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">United Kingdom</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        <i class="fi fi-rr-marker"></i>
-                                        London
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">London</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                United Kingdom
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">15</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        Total Members
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-users"></i>
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">15</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Total Members
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">2</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        Upcoming Events
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-calendar"></i>
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">2</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Upcoming Events
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1007,27 +1040,47 @@
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">United Kingdom</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        <i class="fi fi-rr-marker"></i>
-                                        Liverpool
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">Liverpool</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                United Kingdom
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">54</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        Total Members
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-users"></i>
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">54</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Total Members
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="part">
-                                <div class="bold-line-sm">13</div>
-                                <div class="icon-text mt-0">
-                                    <div class="item">
-                                        Upcoming Events
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-calendar"></i>
+                                    </div>
+                                    <div>
+                                        <div class="bold-line-sm">13</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Upcoming Events
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
