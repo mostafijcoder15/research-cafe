@@ -59,6 +59,108 @@
         border-radius: .25rem;
         margin-left: .25rem;
     }
+    .hero.with-invite{
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        margin-bottom: 0 !important;
+    }
+    .invite-box{
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        border-bottom-left-radius: var(--radius);
+        border-bottom-right-radius: var(--radius);
+        padding: 12px 24px;
+    }
+    .invite-box .fi{
+        color: #444c58c9;
+        margin-right: 0.75rem;
+        top: 2px;
+        position: relative;
+    }
+    .invite-box .col-md-8{
+        align-content: center;
+    }
+    .invite-box .col-md-4 .d-flex{
+        margin-left: auto;
+        width: fit-content;
+        gap: 10px;
+    }
+    .invite-box .col-md-4 .d-flex .gen_btn.accept{
+        background: #2eca8b;
+        border-color: #2eca8b;
+    }
+    .invite-box .col-md-4 .d-flex .gen_btn.accept:hover{
+        background: #fff;
+        color: #2eca8b;
+        border-color: #2eca8b;
+    }
+    .invite-box .col-md-4 .d-flex .gen_btn.decline{
+        background: #e43f52;
+        border-color: #e43f52;
+    }
+    .invite-box .col-md-4 .d-flex .gen_btn.decline:hover{
+        background: #fff;
+        color: #e43f52;
+        border-color: #e43f52;
+    }
+    .strip{
+        padding: 1.5rem;
+        background: #fff;
+        border-radius: var(--radius);
+    }
+    .strip .flex-box {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+    }
+    .strip .flex-box .flex-ava {
+        width: 75px;
+        height: 75px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        font-weight: 800;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        display: block;
+        text-align: center;
+        line-height: 1;
+        align-content: space-around;
+    }
+    .strip.country .flex-box .flex-ava {
+        color: var(--primary);
+    }
+    .strip.campus .flex-box .flex-ava {
+        color: #e46822;
+    }
+    .strip .bold-line {
+        font-family: "Host Grotesk", sans-serif;
+        letter-spacing: .35px;
+        position: inherit;
+        font-size: 20px !important;
+        line-height: 1.25;
+    }
+    .strip .bold-line span {
+        font-weight: 200;
+        font-size: .875rem;
+        color: var(--text-muted);
+    }
+    .strip.country{
+        border-left: 3px solid #5b5bd6;
+        /* background: #f4f4f9f2; */
+    }
+    .strip.campus{
+        border-left: 3px solid #e46822;
+        /* background: #e9e1e2; */
+    }
+    .strip.country .bold-line{
+        color: var(--primary);
+    }
+    .strip.campus .bold-line{
+        color: var(--accent);
+    }
     .box{
         background: #fff;
         border-radius: var(--radius);
@@ -309,18 +411,13 @@
 
     .box.blank{
         padding: 1.125rem;
-        height: 20rem;
+        /* height: 20rem;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: center; */
         border: 2px dashed #afaad64a;
-        background: #ffffff73;
     }
-    .box.blank .inner{
-        text-align: center;
-        max-width: 32rem;
-    }
-    .box.blank .inner .blank-icon{
+    .box.blank .blank-icon{
         width: 48px;
         height: 48px;
         border-radius: 12px;
@@ -332,19 +429,15 @@
         font-size: 1.25rem;
         margin-bottom: .85rem;
     }
-    .box.blank .inner .blank-icon .fi{
+    .box.blank .blank-icon .fi{
         display: flex;
         line-height: 1;
     }
-    .box.blank .inner p{
-        margin-bottom: .5rem;
-        color: var(--text-muted);
+    .box.blank .blank-icon.hidden{
+        visibility: hidden;
     }
-    .box.blank .inner p.text-danger{
-        font-size: 1rem;
-        font-weight: 500;
-        color: #e43f52;
-        margin-bottom: .75rem;
+    .box.blank .title{
+        font-size: 15px !important;
     }
 
     .filter-box .bold-line{
@@ -356,8 +449,8 @@
     }
     .filter-box .bold-line span{
         font-weight: 200;
-        font-size: 18px;
-        color: #e46822;
+        font-size: .875rem;
+        color: var(--text-muted);
     }
     .filter-box .right-msg{
         margin-left: auto;
@@ -388,8 +481,7 @@
         position: relative;
         overflow: hidden;
         padding: 1.5rem;
-        background: #f8f9fb;
-        background: #e468222e;
+        background: #e468221a;
     }
     /* Large soft curved shape */
     .search-part .filter-box::before {
@@ -400,8 +492,7 @@
         top: -540px;
         left: 700px;
         border-radius: 50%;
-        background: rgba(220, 225, 235, 0.25);
-        background: rgb(234 202 195);
+        background: rgb(234 202 195 / 37%);
     }
     /* Another curved shape */
     .search-part .filter-box::after {
@@ -412,8 +503,7 @@
         top: -510px;
         right: -250px;
         border-radius: 50%;
-        background: #f9fbff5e;
-        background: #efc1b7;
+        background: #efc1b74d;
     }
     .search-part .filter-box .filter {
         display: flex;
@@ -494,6 +584,9 @@
     .community-bar .part:nth-child(2) {
         width: 21%;
     }
+    .community-bar .part:nth-child(5) {
+        width: 18%;
+    }
     .community-bar .part .flex-box {
         display: flex;
         gap: 12px;
@@ -526,7 +619,50 @@
         border-radius: 8px;
     }
 
-    
+    .suggesion-bar{
+        display: flex;
+        justify-content: flex-start;
+        border: 2px dashed #afaad64a;
+        border-radius: var(--radius);
+        background: #fcf6f6;
+        width: 100%;
+    }
+    .suggesion-bar .part:nth-child(1) {
+        width: 82%;
+    }
+    .suggesion-bar .part:nth-child(2) {
+        width: 18%;
+    }
+    .suggesion-bar .part{
+        padding: 1.25rem;
+        width: 20%;
+    }
+    .suggesion-bar .part .flex-box {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .suggesion-bar .part .flex-box .flex-ava {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 800;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        display: block;
+        text-align: center;
+        line-height: 1;
+        align-content: space-around;
+    }
+    .suggesion-bar .part .flex-box .main-line {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+    }
 </style>
 @endpush
 @section('content')
@@ -548,7 +684,7 @@
             <div class="col-md-12">
 
                 <!-- ── Hero Banner ── -->
-                <div class="hero mb-4">
+                <div class="hero mb-4 with-invite">
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
@@ -599,8 +735,64 @@
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-
+                <div class="invite-box mb-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <i class="fi fi-rr-invite-alt"></i>You have been invited to join the community <span class="bold-line-sm">United Kingdom Community</span>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex">
+                                <button type="button" class="btn gen_btn accept">Accept Invite</button>
+                                <button type="button" class="btn gen_btn decline">Decline</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <div class="strip country">
+                            <div class="row">
+                                <div class="col-md-9">
+                                    <div class="flex-box">
+                                        <div class="flex-ava">
+                                            <i class="fi fi-rr-marker"></i>
+                                        </div>
+                                        <div>
+                                            <div class="bold-line">
+                                                Country Community <br>
+                                                <span>Connect with researchers based in your country - share opportunities, attend local events, and grow together.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 text-end">
+                                    {{-- <div class="gen-badge dark-blue mt-4">Matched by your location</div> --}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mb-4">
+                        <div class="strip campus">
+                            <div class="row">
+                                <div class="col-md-9">
+                                    <div class="flex-box">
+                                        <div class="flex-ava">
+                                            <i class="fi fi-rr-school"></i>
+                                        </div>
+                                        <div>
+                                            <div class="bold-line">
+                                                Campus Community <br>
+                                                <span>Meet researchers from your own institute - matched by the university or campus on your profile.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 text-end">
+                                    {{-- <div class="gen-badge orange mt-4">Matched by your institute</div> --}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     @forelse($communities as $community)
                         @php
                             $isCountry = $community->community_type === 'country';
@@ -619,7 +811,6 @@
                             $upcomingEvents = $community->events->take(2);
                             $upcomingCount = $community->events->count();
 
-                            // Country: multiple advisors; Campus: single advisor only
                             if ($isCampus) {
                                 $campusAdvisor = $community->advisor
                                     ?? optional($community->advisors->first())->advisor;
@@ -833,7 +1024,6 @@
                                                 Invite only
                                             </div>
                                         @else
-                                            {{-- join_policy = request — View after admin approval --}}
                                             <button type="button"
                                                 class="btn gen_btn js-request-join"
                                                 data-community-id="{{ $community->id }}">
@@ -848,12 +1038,24 @@
                     @empty
                     <div class="col-md-12">
                         <div class="box blank">
-                            <div class="inner">
-                                <div class="blank-icon">
-                                    <i class="fi fi-rr-users"></i>
+                            <div class="row">
+                                <div class="col-md-6 text-center px-5">
+                                    <div class="blank-icon">
+                                        <i class="fi fi-rr-not-found-magnifying-glass"></i>
+                                    </div>
+                                    <div class="bold-line-sm title mb-1">We’re Not in Bangladesh Yet</div>
+                                    <p>We’re looking for passionate academic leaders to help establish and represent our community in <span class="bold-line-sm">Bangladesh</span>. If you’re interested in taking an active role in building our community in the country, we’d love to hear from you.</p>
                                 </div>
-                                <p class="text-danger">No community available</p>
-                                <p>Communities appear when your location or university matches, and your user type is included in Restricted To.</p>
+                                <div class="col-md-6 text-center px-5">
+                                    <div class="blank-icon hidden">
+                                        <i class="fi fi-rr-not-found-magnifying-glass"></i>
+                                    </div>
+                                    <div class="bold-line-sm title mb-1">Interested in getting involved?</div>
+                                    <p>Register your interest and tell us a little about yourself. Our team will review your submission and, if there is sufficient interest, we will work with you to establish and grow our local community in <span class="bold-line-sm">Bangladesh</span>.</p>
+                                </div>
+                                <div class="col-md-12 text-center mt-3">
+                                    <button type="button" class="btn-rc-light">Register Your Interest →</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -865,7 +1067,7 @@
                                 <div class="col-md-7">
                                     <div class="bold-line">
                                         Join our Research Café community at your campus <br>
-                                        <span>We're just two minutes away from your seminar room</span>
+                                        <span>Students like you are joining our on-campus communities across the world to learn, practice and exchange research skills.</span>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -1086,6 +1288,26 @@
                             </div>
                             <div class="part">
                                 <button type="button" class="btn gen_btn mt-2">Request to Join</button>
+                            </div>
+                        </div>
+                        <div class="suggesion-bar">
+                            <div class="part">
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-not-found-magnifying-glass"></i>
+                                    </div>
+                                    <div>
+                                        <div class="main-line">Don't see your university?</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                Suggest a campus and we'll help set up a Campus Advisor and Ambassador.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part">
+                                <button type="button" class="btn-rc-light">Suggest a Campus</button>
                             </div>
                         </div>
                         {{-- <div class="box blank">
