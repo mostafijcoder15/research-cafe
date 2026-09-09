@@ -291,9 +291,16 @@
     }
     .compose-box .compose-expanded .compose-toolbar .compose-tool.link-field {
         min-width: 15rem;
+        padding: 0;
+        overflow: hidden;
     }
     .compose-box .compose-expanded .compose-toolbar .compose-tool.link-field .form-control {
         line-height: 14px;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        height: 100%;
+        min-height: 32px;
     }
     /* ── Feed Filter ── */
     .feed-filter {
@@ -749,6 +756,14 @@
         margin-left: auto;
     }
     /* flex item */
+    .flex-item .right .bold-line-sm a {
+        color: inherit;
+        text-decoration: none;
+    }
+    .flex-item .right .bold-line-sm a:hover {
+        color: inherit;
+        text-decoration: underline;
+    }
     .flex-item {
         display: flex;
         align-items: center;
@@ -1177,6 +1192,7 @@
                             <button type="button" class="ctab switch_tab" data-status="members" onclick="switchTab('members', this)">
                                 <i class="fi fi-rr-users"></i>
                                 Members
+                                <span class="ctab-badge" id="membersCount">{{ $community->approved_members_count ?? 0 }}</span>
                             </button>
                             <button type="button" class="ctab switch_tab" data-status="about" onclick="switchTab('about', this)">
                                 <i class="fi fi-rr-info"></i>
@@ -1234,7 +1250,7 @@
                                 <div class="stat-row">
                                     <i class="fi fi-rr-users"></i>
                                     <span class="stat-label">Members</span>
-                                    <span class="stat-val">1,247</span>
+                                    <span class="stat-val">{{ number_format($community->approved_members_count ?? 0) }}</span>
                                 </div>
                                 <div class="stat-row">
                                     <i class="fi fi-rr-globe"></i>
@@ -1249,7 +1265,7 @@
                                 <div class="stat-row">
                                     <i class="fi fi-rr-calendar"></i>
                                     <span class="stat-label">Events</span>
-                                    <span class="stat-val">34 hosted</span>
+                                    <span class="stat-val">{{ ($community->all_events_count ?? 0) > 0 ? number_format($community->all_events_count) . ' hosted' : '—' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -1325,7 +1341,11 @@
                                                 alt="Profile">
                                         </div>
                                         <div class="right">
-                                            <div class="bold-line-sm">{{ $leaderAdvisor->first_name ?? ''}} {{ $leaderAdvisor->last_name ?? ''}}</div>
+                                            <div class="bold-line-sm">
+                                                <a href="{{ route('admin.cafe-member-profile', $leaderAdvisor->id) }}">
+                                                    {{ $leaderAdvisor->first_name ?? ''}} {{ $leaderAdvisor->last_name ?? ''}}
+                                                </a>
+                                            </div>
                                             <div class="light-text mt-0">{{ $leaderAdvisor->designation ?? ''}}</div>
                                         </div>
                                         <span class="gen-badge dark-blue">Advisor</span>
@@ -1348,7 +1368,11 @@
                                                 alt="Profile">
                                         </div>
                                         <div class="right">
-                                            <div class="bold-line-sm">{{ optional($community->ambassador)->first_name ?? ''}} {{ optional($community->ambassador)->last_name ?? ''}}</div>
+                                            <div class="bold-line-sm">
+                                                <a href="{{ route('admin.cafe-member-profile', $community->ambassador->id) }}">
+                                                    {{ optional($community->ambassador)->first_name ?? ''}} {{ optional($community->ambassador)->last_name ?? ''}}
+                                                </a>
+                                            </div>
                                             <div class="light-text mt-0">{{ optional($community->ambassador)->designation ?? ''}}</div>
                                         </div>
                                        <span class="gen-badge red">Ambassador</span>
@@ -1371,7 +1395,11 @@
                                                 alt="Profile">
                                         </div>
                                         <div class="right">
-                                            <div class="bold-line-sm">{{ optional($community->secretary)->full_name ?? ''}} </div>
+                                            <div class="bold-line-sm">
+                                                <a href="{{ route('admin.cafe-member-profile', $community->secretary->id) }}">
+                                                    {{ optional($community->secretary)->full_name ?? ''}}
+                                                </a>
+                                            </div>
                                             <div class="light-text mt-0">{{ optional($community->secretary)->designation ?? ''}}</div>
                                         </div>
                                        <span class="gen-badge">Secretary</span>
@@ -1583,6 +1611,9 @@
 
         $(config.container).load(baseRoute + "?" + form_data, null, function () {
             loadedCommunityTabs[cacheKey] = true;
+            if (tab_status === 'feed' && typeof initQuillEditors === 'function') {
+                initQuillEditors();
+            }
             if (tab_status === 'events') {
                 var countText = $('#eventContainer .events-tab-filter[data-format="all"] .filter-count-badge').first().text();
                 if (countText !== undefined && countText !== '') {
@@ -1691,22 +1722,39 @@
 
     /* ── COMPOSE ── */
     function openCompose() {
-        document.getElementById('composeExpanded').classList.add('open');
-        document.getElementById('composeBox').classList.add('focused');
+        var expanded = document.getElementById('composeExpanded');
+        var box = document.getElementById('composeBox');
+        if (expanded) expanded.classList.add('open');
+        if (box) box.classList.add('focused');
+        setTimeout(function () {
+            var title = document.getElementById('composeTitle');
+            if (title) title.focus();
+        }, 50);
     }
 
     function setComposeType(type, btn) {
-        document.querySelectorAll('.ctype-tab').forEach(b => b.classList.remove('act'));
-        btn.classList.add('act');
+        document.querySelectorAll('#composeBox .ctype-tab').forEach(b => b.classList.remove('act'));
+        if (btn) btn.classList.add('act');
+        var typeInput = document.getElementById('composeType');
+        if (typeInput) typeInput.value = type;
+        var linkField = document.getElementById('composeLinkField');
+        if (linkField) {
+            if (type === 'resource') {
+                linkField.style.display = 'inline-flex';
+                var linkInput = document.getElementById('composeLinkUrl');
+                if (linkInput) linkInput.focus();
+            }
+        }
+    }
+
+    function showFileName(input) {
+        var fileText = document.getElementById('fileText');
+        if (!fileText) return;
+        fileText.innerText = (input.files && input.files.length > 0) ? input.files[0].name : '';
     }
 
     function submitPost() {
-        const text = document.getElementById('composeText').value.trim();
-        if (!text) return;
-        showToast('Post published to UK Community!');
-        document.getElementById('composeText').value = '';
-        document.getElementById('composeExpanded').classList.remove('open');
-        document.getElementById('composeBox').classList.remove('focused');
+        // Create is handled by compose form ajax submit
     }
 
     /* ── LIKE ── */

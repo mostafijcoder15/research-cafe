@@ -43,6 +43,7 @@ use App\Models\EventTag;
 use App\Models\Community;
 use App\Models\CommunityAudience;
 use App\Models\CommunityAdvisor;
+use App\Models\CommunityPost;
 use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
@@ -1885,6 +1886,61 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Host member permanently deleted successfully.']
             );
+        }elseif($name=="community_post_store"){
+
+            $rules = [
+                'community_id' => 'required|exists:communities,id',
+                'type'         => 'required|in:post,resource',
+                'title'        => 'nullable|string|max:255',
+                'body'         => 'nullable|string',
+                'link_url'     => 'nullable|url|max:500',
+                'file'         => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+            ];
+
+            if ($req->type === 'resource') {
+                $rules['link_url'] = 'required|url|max:500';
+            }
+
+            $validator = \Validator::make($req->all(), $rules, [
+                'type.required'     => 'Please select Post or Resource.',
+                'link_url.required' => 'Resource link is required.',
+                'link_url.url'      => 'Please enter a valid URL.',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $plainBody = trim(strip_tags($req->body ?? ''));
+            if ($plainBody === '' && !$req->filled('title') && !$req->hasFile('file') && !$req->filled('link_url')) {
+                return response(['msg' => 'Please write something before posting.'], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            $imageId = null;
+
+            if ($req->hasFile('file')) {
+                $media = upload_aws_media($req->file('file'), [
+                    'model' => CommunityPost::class,
+                    'document_type' => 'community_post_image',
+                ]);
+                $imageId = $media->id;
+            }
+
+            CommunityPost::create([
+                'community_id' => $req->community_id,
+                'created_by'   => $user->id,
+                'updated_by'   => $user->id,
+                'type'         => $req->type,
+                'title'        => $req->title,
+                'body'         => $req->body,
+                'image'        => $imageId,
+                'link_url'     => $req->link_url,
+                'status'       => CommunityPost::STATUS_ACTIVE,
+            ]);
+
+            return response(['msg' => 'Posted successfully.']);
+
         }elseif($name=="community_member_approve"){
             // status: 0 = Pending; 1 = Approved; 2 = Denied
             $groupMember = CommunityGroupMember::findOrFail($req->id);

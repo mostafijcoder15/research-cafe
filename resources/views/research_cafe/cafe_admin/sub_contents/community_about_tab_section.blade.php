@@ -22,7 +22,7 @@
         <div class="stat-row">
             <i class="fi fi-rr-eye"></i>
             <span class="stat-label">Visibility</span>
-            <span class="stat-val">{{ $community->visibility == 'public' ? 'Public' : 'Unlisted'}} </span>
+            <span class="stat-val">{{ $community->visibility == 'public' ? 'Open to all members' : 'Restricted to specific members' }}</span>
         </div>
         <div class="stat-row">
             <i class="fi fi-rr-route"></i>

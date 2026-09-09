@@ -34,7 +34,11 @@
                         alt="Profile">
                 </div>
                 <div class="right">
-                    <div class="bold-line-sm">{{ $leaderAdvisor->first_name ?? ''}} {{ $leaderAdvisor->last_name ?? ''}}</div>
+                    <div class="bold-line-sm">
+                        <a href="{{ route('admin.cafe-member-profile', $leaderAdvisor->id) }}">
+                            {{ $leaderAdvisor->first_name ?? ''}} {{ $leaderAdvisor->last_name ?? ''}}
+                        </a>
+                    </div>
                     <div class="light-text mt-0">{{ $leaderAdvisor->designation ?? ''}} · {{ $leaderAdvisor->university ?? ''}}</div>
                 </div>
                 <span class="gen-badge dark-blue">Advisor</span>
@@ -57,7 +61,11 @@
                         alt="Profile">
                 </div>
                 <div class="right">
-                    <div class="bold-line-sm">{{ optional($community->ambassador)->first_name ?? ''}} {{ optional($community->ambassador)->last_name ?? ''}}</div>
+                    <div class="bold-line-sm">
+                        <a href="{{ route('admin.cafe-member-profile', $community->ambassador->id) }}">
+                            {{ optional($community->ambassador)->first_name ?? ''}} {{ optional($community->ambassador)->last_name ?? ''}}
+                        </a>
+                    </div>
                     <div class="light-text mt-0">{{ optional($community->ambassador)->designation ?? ''}} · {{ optional($community->ambassador)->university ?? ''}}</div>
                 </div>
             <span class="gen-badge red">Ambassador</span>
@@ -80,7 +88,11 @@
                         alt="Profile">
                 </div>
                 <div class="right">
-                    <div class="bold-line-sm">{{ optional($community->secretary)->first_name ?? ''}} {{ optional($community->secretary)->last_name ?? ''}}</div>
+                    <div class="bold-line-sm">
+                        <a href="{{ route('admin.cafe-member-profile', $community->secretary->id) }}">
+                            {{ optional($community->secretary)->first_name ?? ''}} {{ optional($community->secretary)->last_name ?? ''}}
+                        </a>
+                    </div>
                     <div class="light-text mt-0">{{ optional($community->secretary)->designation ?? ''}} · {{ optional($community->secretary)->university ?? ''}}</div>
                 </div>
             <span class="gen-badge">Secretary</span>
@@ -97,7 +109,6 @@
         <span class="card-title-rc">Members</span>
     </div>
     <div class="row mt-3 member-list">
-
         @forelse($community->groupMembers as $groupMember)
             @php
                 $member = $groupMember->member;
@@ -112,7 +123,11 @@
                             class="img-fluid {{ !$hasPhoto ? 'd-none' : '' }}" alt="Profile">
                     </div>
                     <div class="right">
-                        <div class="bold-line-sm">{{ $member->full_name }}</div>
+                        <div class="bold-line-sm">
+                            <a href="{{ route('admin.cafe-member-profile', $member->id) }}">
+                                {{ $member->full_name }}
+                            </a>
+                        </div>
                         @php
                             $levelMap = [
                                 1 => 'Student',
@@ -142,7 +157,6 @@
                 <p class="light-text text-danger">No approved members yet.</p>
             </div>
         @endforelse
-
     </div>
 </div>
 
@@ -176,6 +190,8 @@
                             '#memberContainer',
                                 "{!! route('admin.sub-content', ['name'=>'community_member_tab_section']) !!}"+ "?community_id=" + community_id,
                             );
+                            var membersBadge = $('#membersCount');
+                            membersBadge.text(Math.max(0, parseInt(membersBadge.text() || 0, 10) - 1));
                         }, 1500); // 1.5 seconds delay
                     }).fail(function(err){
                         pop_up_msg(err_msg(err), 'error');

@@ -1345,6 +1345,10 @@ class ResearchCafeAdminController extends Controller
                 'groupMembers as approval_waiting_count' => function ($query) {
                     $query->where('status', 0);
                 },
+
+                'groupMembers as approved_members_count' => function ($query) {
+                    $query->where('status', 1);
+                },
             ])
             ->findOrFail($id);
 

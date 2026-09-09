@@ -67,4 +67,9 @@ class Community extends Model
         return $this->hasMany(CommunityGroupMember::class, 'community_id');
     }
 
+    public function posts()
+    {
+        return $this->hasMany(CommunityPost::class, 'community_id');
+    }
+
 }

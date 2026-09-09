@@ -10,50 +10,69 @@
 </div>
 
 <!-- Compose box -->
-<div class="compose-box" id="composeBox">
+<form
+    class="compose-box"
+    id="composeBox"
+    method="post"
+    enctype="multipart/form-data"
+    action="{{ route('admin.ajax-post', ['name' => 'community_post_store']) }}"
+>
+    @csrf
+    <input type="hidden" name="community_id" value="{{ $community->id }}">
+    <input type="hidden" name="type" id="composeType" value="post">
+
     <div class="compose-head">
         <div class="compose-av">SR</div>
         <input class="compose-input" id="composeToggle" placeholder="Share an update, resource or announcement…" onfocus="openCompose()" readonly/>
     </div>
     <div class="compose-expanded" id="composeExpanded">
         <div class="compose-type-tabs">
-            <button class="ctype-tab act" onclick="setComposeType('post',this)"><i class="fi fi-rr-document"></i> Post</button>
+            <button type="button" class="ctype-tab act" data-type="post" onclick="setComposeType('post',this)"><i class="fi fi-rr-document"></i> Post</button>
             {{-- <button class="ctype-tab event" onclick="openEventModal()"><i class="fi fi-rr-calendar"></i> Create Event</button> --}}
-            <button class="ctype-tab" onclick="setComposeType('resource',this)"><i class="fi fi-rr-link"></i> Resource</button>
+            <button type="button" class="ctype-tab" data-type="resource" onclick="setComposeType('resource',this)"><i class="fi fi-rr-link"></i> Resource</button>
             {{-- <button class="ctype-tab" onclick="setComposeType('poll',this)"><i class="fi fi-rr-chart-pie"></i> Poll</button> --}}
         </div>
-        {{-- <textarea placeholder="What would you like to share with the UK Community?" id="composeText"></textarea> --}}
+        <input
+            type="text"
+            class="form-control mb-2"
+            name="title"
+            id="composeTitle"
+            placeholder="Title"
+            autocomplete="off"
+        >
         <textarea
-            class="form-control description"
-            name="description[]"
-            hidden
-        >What would you like to share with the UK Community?</textarea>
-        <div class="editor mb-2" style="height:150px;">
-            What would you like to share with the UK Community?
-        </div>
+            class="form-control"
+            name="body"
+            id="composeBody"
+            rows="4"
+            placeholder="What would you like to share with the UK Community?"
+        ></textarea>
         <div class="compose-toolbar">
-            <label class="compose-tool">
+            <label class="compose-tool" for="composeFile">
                 <i class="fi fi-rr-picture"></i>
                 Photo
                 <span id="fileText"></span>
-                <input
-                    type="file"
-                    name="file"
-                    accept=".jpg,.png,.jpeg"
-                    hidden
-                    onchange="showFileName(this)"
-                >
             </label>
-            <button class="compose-tool add-link"><i class="fi fi-rr-link"></i> Link</button>
-            <button class="compose-tool link-field p-0">
-                <input type="text" class="form-control" placeholder="Enter link here">
+            <input
+                type="file"
+                name="file"
+                id="composeFile"
+                accept=".jpg,.png,.jpeg"
+                class="d-none"
+                onchange="showFileName(this)"
+            >
+            <button type="button" class="compose-tool add-link" id="composeAddLinkBtn">
+                <i class="fi fi-rr-link"></i> Link
             </button>
+            <div class="compose-tool link-field p-0" id="composeLinkField" style="display:none;">
+                <input type="text" class="form-control" name="link_url" id="composeLinkUrl" placeholder="Enter link here">
+            </div>
             {{-- <button class="compose-tool"><i class="fi fi-rr-tags"></i> Tag</button> --}}
-            <button type="button" class="btn gen_btn_cl ms-auto"><i class="fi fi-rr-cross"></i></button>
-            <button class="btn gen_btn compose-submit" onclick="submitPost()"><i class="fi fi-rr-paper-plane me-1"></i> Post</button>
+            <button type="button" class="btn gen_btn_cl ms-auto" id="composeCancelBtn"><i class="fi fi-rr-cross"></i></button>
+            <button type="submit" class="btn gen_btn compose-submit btn-submit"><i class="fi fi-rr-paper-plane me-1"></i> Post</button>
         </div>
     </div>
-</div>
+</form>
 <!-- Feed filter -->
 <div class="feed-filter mb-4">
     <span class="filter-label">Filter:</span>
@@ -476,3 +495,43 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(function () {
+        var $form = $('#composeBox');
+
+        $('#composeAddLinkBtn').off('click.composeLink').on('click.composeLink', function (e) {
+            e.preventDefault();
+            var $field = $('#composeLinkField');
+            $field.toggle();
+            if ($field.is(':visible')) {
+                $('#composeLinkUrl').focus();
+            }
+        });
+
+        $('#composeCancelBtn').off('click.composeCancel').on('click.composeCancel', function () {
+            resetComposeCreateForm();
+        });
+
+        $form.off('submit.composeCreate').on('submit.composeCreate', function (e) {
+            e.preventDefault();
+            ajax_form($(this), function () {
+                resetComposeCreateForm();
+            });
+        });
+
+        function resetComposeCreateForm() {
+            $('#composeType').val('post');
+            $('#composeTitle').val('');
+            $('#composeBody').val('');
+            $('#composeLinkUrl').val('');
+            $('#composeFile').val('');
+            $('#fileText').text('');
+            $form.find('.ctype-tab').removeClass('act');
+            $form.find('.ctype-tab[data-type="post"]').addClass('act');
+            $('#composeLinkField').hide();
+            $('#composeExpanded').removeClass('open');
+            $form.removeClass('focused');
+        }
+    });
+</script>
