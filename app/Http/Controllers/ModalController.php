@@ -75,6 +75,10 @@ class ModalController extends Controller{
 
         }elseif($name=="consultancy_terms"){
             
+        }elseif($name=="suggest_a_campus"){
+            
+        }elseif($name=="campus_community_details"){
+
         }else $name='default';
 
         return view("modal_pages.{$name}", $data);
